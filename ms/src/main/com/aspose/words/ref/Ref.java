@@ -3,13 +3,13 @@
 package com.aspose.words.ref;
 
 /**
- * Represents Generic Out/Ref constructions
+ * Holds a value for an out or ref parameter.
  */
 public class Ref<T>
 {
 	/**
-	 * Mimics Out/Ref parameter initialisation with given Value.
-	 * Should be used before calling the method with Out/Ref constructions
+	 * Creates the holder with an initial value.
+	 * Pass the holder to a method that has an out or ref parameter.
 	 */
 	public Ref(T value)
 	{
@@ -17,8 +17,8 @@ public class Ref<T>
 	}
 
 	/**
-	 * Gets Out/Ref parameter Value
-	 * Should be used after calling the method with Out/Ref constructions
+	 * Returns the value.
+	 * After the method returns, this is the value it stored.
 	 */
 	public T get()
 	{
@@ -26,8 +26,8 @@ public class Ref<T>
 	}
 
 	/**
-	 * Sets Out/Ref parameter Value
-	 * Should be used inside the method with Out/Ref constructions
+	 * Replaces the value and returns the new value.
+	 * The method that receives the holder calls this to store its result.
 	 */
 	public T set(T anotherValue)
 	{

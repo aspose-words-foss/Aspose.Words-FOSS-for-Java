@@ -7,7 +7,8 @@ import com.aspose.ms.System.Globalization.msDateTimeFormatInfo;
 import com.aspose.words.ReservedForInternalUse;
 
 /**
- * Map for .Net's System.Globalization.DateTimeFormatInfo.
+ * Culture-specific date and time names and formats, the Java counterpart of .NET's
+ * <code>System.Globalization.DateTimeFormatInfo</code>.
  */
 public class DateTimeFormatInfo
 {

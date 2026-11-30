@@ -26,7 +26,9 @@
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <project.build.outputTimestamp>2026-11-03T07:19:46Z</project.build.outputTimestamp>
+    <!-- project.build.outputTimestamp and upstream.commit are NOT set here: the antrun step below takes them from
+         git (the date and the hash of the commit being built, i.e. the release tag in CI) and exports them to Maven.
+         A property defined here would be resolved before that step runs and win. -->
     <maven.compiler.source>1.7</maven.compiler.source>
     <maven.compiler.target>1.7</maven.compiler.target>
   </properties>
@@ -58,7 +60,17 @@
       <plugin>
         <artifactId>maven-antrun-plugin</artifactId><version>3.1.0</version>
         <executions><execution><id>bundle-prebuilt-jars</id><phase>generate-resources</phase><goals><goal>run</goal></goals>
-          <configuration><target>
+          <configuration><exportAntProperties>true</exportAntProperties><target>
+            <!-- The commit being built and its date: Upstream-Source-Commit in the manifest, and the entry timestamps of
+                 the jars (a reproducible build: the same commit gives the same bytes). Outside a git checkout (for
+                 example a plain export) the commit is "unknown" and Maven uses the current time. -->
+            <exec executable="git" dir="${project.basedir}" outputproperty="git.head" errorproperty="git.head.err"
+                  resultproperty="git.head.rc" failifexecutionfails="false"><arg value="rev-parse"/><arg value="HEAD"/></exec>
+            <exec executable="git" dir="${project.basedir}" outputproperty="git.head.time" errorproperty="git.head.time.err"
+                  resultproperty="git.head.time.rc" failifexecutionfails="false"><arg value="log"/><arg value="-1"/><arg value="--format=%cI"/></exec>
+            <condition property="upstream.commit" value="${git.head}" else="unknown"><equals arg1="${git.head.rc}" arg2="0"/></condition>
+            <condition property="project.build.outputTimestamp" value="${git.head.time}"><equals arg1="${git.head.time.rc}" arg2="0"/></condition>
+            <echo level="info" message="Upstream-Source-Commit: ${upstream.commit}, build timestamp: ${git.head.time}"/>
             <fail message="The bundled jars are Git-LFS pointer text, not binaries: check out with Git LFS (lfs: true).">
               <condition><or>
                 <length file="${project.basedir}/ms/lib/woodstox-core-6.5.2-aspose.jar" length="100000" when="less"/>
@@ -109,7 +121,7 @@
             <Implementation-Title>Aspose.Words FOSS for Java</Implementation-Title>
             <Implementation-Vendor>Aspose Pty Ltd</Implementation-Vendor>
             <Implementation-Version>${project.version}</Implementation-Version>
-            <Upstream-Source-Commit>ac299db8593da38cd591dece70fcaab425c98de6</Upstream-Source-Commit>
+            <Upstream-Source-Commit>${upstream.commit}</Upstream-Source-Commit>
           </manifestEntries>
         </archive></configuration>
       </plugin>

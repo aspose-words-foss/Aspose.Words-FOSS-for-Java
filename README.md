@@ -75,7 +75,7 @@ flowchart TD
 - Combine and reorganize documents with `appendDocument`, `deepClone`, and `importNode`, which append, clone, and import content between documents.
 - Find and replace text with regular expressions and formatting-aware options.
 - Work with tracked changes: inspect, accept, or reject revisions with `Revision` and `RevisionCollection`.
-- Update fields with the full field evaluation engine (`Document.updateFields()`). Values that depend on page layout come out as placeholders: after an update the results of `PAGE` and `NUMPAGES` fields were empty in a test, and a table of contents without entries reads "No table of contents entries found".
+- Update fields with the full field evaluation engine (`Document.updateFields()`). Values that depend on page layout come out as placeholders: after an update the results of `PAGE` and `NUMPAGES` fields are empty, and a table of contents without entries reads "No table of contents entries found".
 - Protect documents with `protect` and `unprotect`, open and save password-protected (encrypted) DOCX files, and round-trip macro-enabled files (DOCM/DOTM) with their VBA modules and macro source intact (the `vbaProject.bin` part is written again, not copied byte for byte).
 - Inspect and adjust embedded charts: series values, axes, legend, and data-label formatting through `Chart`, `ChartSeries`, `ChartAxis`, and `ChartDataLabel`. Chart data round-trips intact; rendering the chart to an image is not part of this edition.
 - Verify digital signatures: check whether a DOCX is signed and untampered, inspect the certificates, or remove signatures. Creating new signatures is not included in this edition.
@@ -274,23 +274,23 @@ The primary entry point is `Document`, loaded from a file or stream or created e
 
 | Class | Description |
 |---|---|
-| `CurrentThreadSettings` | This class helps to set thread-isolated Locale and Time Zone for a Aspose.Words application. |
+| `CurrentThreadSettings` | Sets the locale and the time zone that Aspose.Words uses on the current thread, for example when it formats field results. |
 | `FipsUnapprovedOperationException` | Represents the exception that is thrown when incorrectly trying to use cryptography. |
 | `NativeLibSettings` | Process-wide options of the library: the folder for temporary files and the reaction to image errors. |
-| `OverflowException` | Map for .Net's System.OverflowException. |
-| `Ref` | Represents Generic Out/Ref constructions /. |
-| `RefBoolean` | Represents Out/Ref constructions for Boolean primitive type /. |
-| `RefByte` | Represents Out/Ref constructions for Byte primitive type /. |
-| `RefDouble` | Represents Out/Ref constructions for Double primitive type /. |
-| `RefFloat` | Represents Out/Ref constructions for Float primitive type /. |
-| `RefInt` | Represents Out/Ref constructions for Integer primitive type /. |
-| `RefLong` | Represents Out/Ref constructions for Long primitive type /. |
-| `RefPoint` | Represents Out/Ref constructions for Point struct /. |
-| `RefPointF` | Represents Out/Ref constructions for PointF struct /. |
-| `RefShort` | Represents Out/Ref constructions for Short primitive type /. |
-| `RefSize` | Represents Out/Ref constructions for Size struct /. |
-| `RefSizeF` | Represents Out/Ref constructions for SizeF struct /. |
-| `X509Certificate2Wrapper` | JAVA-added public wrapper around ours internal X509Certificate2. |
+| `OverflowException` | Thrown when an arithmetic or conversion operation overflows, the Java counterpart of .NET's `System.OverflowException`. |
+| `Ref` | Holds a value for an out or ref parameter. |
+| `RefBoolean` | Holds a `boolean` value for an out or ref parameter. |
+| `RefByte` | Holds a `byte` value for an out or ref parameter. |
+| `RefDouble` | Holds a `double` value for an out or ref parameter. |
+| `RefFloat` | Holds a `float` value for an out or ref parameter. |
+| `RefInt` | Holds an `int` value for an out or ref parameter. |
+| `RefLong` | Holds a `long` value for an out or ref parameter. |
+| `RefPoint` | Holds a `Point` value for an out or ref parameter. |
+| `RefPointF` | Holds a `PointF` value for an out or ref parameter. |
+| `RefShort` | Holds a `short` value for an out or ref parameter. |
+| `RefSize` | Holds a `Size` value for an out or ref parameter. |
+| `RefSizeF` | Holds a `SizeF` value for an out or ref parameter. |
+| `X509Certificate2Wrapper` | An X.509 certificate together with its private key, loaded from a PKCS#12 (.pfx) file. |
 
 ### Bibliography
 

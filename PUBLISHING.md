@@ -23,9 +23,13 @@ The jar contains this repository's compiled classes **plus two prebuilt librarie
 Dependency scanners cannot see classes bundled inside a jar, so the manifest lists them in `Bundled-Dependencies`:
 `org.bouncycastle:bc-fips:2.0.0;bcutil-fips:2.0.3;bcpkix-fips:2.0.7, com.fasterxml.woodstox:woodstox-core:6.5.2-aspose`.
 
-The bundled Bouncy Castle FIPS jar is **not the certified FIPS 140 module**. The engine in this package is the upstream
-snapshot `ac299db8593da38cd591dece70fcaab425c98de6` and its `BuildVersionInfo.getVersion()` reports the
-engine's own version.
+The bundled Bouncy Castle FIPS jar is **not the certified FIPS 140 module**. `BuildVersionInfo.getVersion()` reports the
+engine's own version, which is the same as the package version.
+
+The manifest entry `Upstream-Source-Commit` is the commit the jar was built from: for a release, the commit of its tag.
+The entry timestamps of the jars are that commit's date, so the build is reproducible: the same commit gives the same
+bytes. The build takes both from `git`. Outside a git checkout the commit is `unknown` and the timestamps are the
+current time. Nothing in `pom.xml` needs updating for them.
 
 The jar also carries this project's `LICENSE` and `THIRD-PARTY-NOTICES.md` under `META-INF/aspose-words-foss/`. The Apache-2.0
 `META-INF/LICENSE` at the root of the jar is the bundled Woodstox's own licence text.

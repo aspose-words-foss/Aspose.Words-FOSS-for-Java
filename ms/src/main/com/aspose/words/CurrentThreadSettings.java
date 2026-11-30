@@ -8,7 +8,8 @@ import java.util.Locale;
 import java.util.TimeZone;
 
 /**
- * This class helps to set thread-isolated Locale and Time Zone for a Aspose.Words application.
+ * Sets the locale and the time zone that Aspose.Words uses on the current thread, for example when it formats
+ * field results. Other threads are not affected.
  */
 public final class CurrentThreadSettings
 {

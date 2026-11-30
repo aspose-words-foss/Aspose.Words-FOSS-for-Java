@@ -30,7 +30,7 @@ Prefer it over alternatives when: the document must open correctly in MS Word af
 Be upfront with your user about these. The commercial subsystems were removed from this edition:
 
 - **No PDF, XPS, or image output. No printing. No page layout at all.** If the task is "convert DOCX to PDF" or "render page N as PNG", this library cannot do it. Options: the commercial [Aspose.Words for Java](https://products.aspose.com/words/java/) (same API — code carries over), or LibreOffice headless for one-off conversions.
-- **Layout-dependent field values evaluate to `0` or placeholders** (page numbers in a TOC, `NUMPAGES`, `PAGE`). Field *structure* updates fine; numbers that require pagination do not.
+- **Layout-dependent field values are not computed**: after `updateFields()` the results of `PAGE` and `NUMPAGES` are empty, and a table of contents gets no page numbers. Field *structure* updates fine; numbers that require pagination do not.
 - **No DOC (binary), RTF, ODT, HTML, EPUB read or write.** DOCX and Flat OPC only, plus Markdown and plain text.
 - **No mail merge, no LINQ Reporting, no document comparison, no creation of digital signatures, no font embedding/subsetting.**
 
@@ -47,7 +47,19 @@ If a missing feature blocks your user's task, [open an issue](../../issues) desc
 
 ## Getting the library
 
-There is no Maven package yet. The [Releases](../../releases) page has the jar, and a zip with the jar and every runtime dependency. You can also build from source with a JDK 8 and `git` with Git LFS: the bundled Ant and the patched jars are LFS files. Ant is bundled:
+The package is on Maven Central as `org.aspose:aspose-words-foss` (the current version is in the [README](README.md#installation)):
+
+```xml
+<dependency>
+  <groupId>org.aspose</groupId>
+  <artifactId>aspose-words-foss</artifactId>
+  <version>26.3.0</version>
+</dependency>
+```
+
+Gradle: `implementation 'org.aspose:aspose-words-foss:26.3.0'`. The build tool fetches the ten ordinary runtime libraries. The two modified ones (Woodstox and Bouncy Castle FIPS) are already inside the jar. The [Releases](../../releases) page has the same jar with its sources and javadoc jars.
+
+To build from source you need a JDK 8 and `git` with Git LFS, because the bundled Ant and the patched jars are LFS files. Ant is bundled:
 
 ```bash
 git clone https://github.com/aspose-words-foss/Aspose.Words-FOSS-for-Java.git
@@ -55,7 +67,7 @@ cd Aspose.Words-FOSS-for-Java
 libs-internal-tools/ant/bin/ant -f words-java.foss.build.xml -Djdk.home=/path/to/jdk8 jar
 ```
 
-(`libs-internal-tools\ant\bin\ant.bat` on Windows.) The result is `lib/aspose-words-foss.jar`. At run time it also needs `ms/lib/woodstox-core-6.5.2-aspose.jar`, `ms/lib/bc-fips.jar` and the jars the build downloaded into `libs/` except the test ones (TestNG, JCommander, SnakeYAML, XMLUnit, JNA); the full list is in the [README](README.md#dependencies). The package is `com.aspose.words`, the same as in the commercial product.
+(`libs-internal-tools\ant\bin\ant.bat` on Windows.) The result is `lib/aspose-words-foss.jar`. Unlike the Maven Central jar, it does not contain the two modified libraries, so at run time it also needs `ms/lib/woodstox-core-6.5.2-aspose.jar`, `ms/lib/bc-fips.jar` and the jars the build downloaded into `libs/` except the test ones (TestNG, JCommander, SnakeYAML, XMLUnit, JNA); the full list is in the [README](README.md#dependencies). The package is `com.aspose.words`, the same as in the commercial product.
 
 ## Recipes for common tasks
 
@@ -132,13 +144,14 @@ The public API is the same as in the commercial Aspose.Words for Java, so the [o
 ## Error behavior you should expect
 
 - Loading a format that is not included (DOC, RTF, ODT, …) throws an exception from the `Document` constructor — for a recognised but excluded format an `UnsupportedOperationException` with the message `FOSS`, for an unrecognised file an `UnsupportedFileFormatException`. Catch it and tell the user the format is not supported in the FOSS edition rather than retrying.
-- Layout-dependent field updates do not throw; they produce `0`/placeholder values silently. Warn the user if their document relies on a TOC with page numbers.
+- Layout-dependent field updates do not throw; they silently leave the results empty. Warn the user if their document relies on a TOC with page numbers.
 - The library never phones home, requires no license file, and has no evaluation watermarks. If output looks wrong, it is a bug — [report it](../../issues).
 
 ## For agents working on this repository
 
 - **How the code is produced.** The engine is written in C#. Almost all Java here is generated from the C# code of [Aspose.Words FOSS for .NET](https://github.com/aspose-words-foss/Aspose.Words-FOSS-for-.NET) by Aspose's C#-to-Java porter; such files carry the line `// ********* THIS FILE IS AUTO PORTED *********` near the top. A change to a generated file is overwritten by the next port, so a real fix belongs in the C# code; propose it as an issue or a pull request against the .NET repository (or describe it in an issue here). Files without that line are hand-written Java (platform-specific code, such as the `Pal/` and `JavaAdded/` folders, and all of `ms/`) and are changed here directly.
 - **Build:** `libs-internal-tools/ant/bin/ant -f words-java.foss.build.xml -Djdk.home=<JDK 8> compile` (production classes into `classes/production`), `compile.tests` (into `classes/test`), `jar`. The first build downloads the third-party jars into `libs/`; later builds work offline. Every build is a full build: the ported sources do not follow the package = folder convention, which `javac` does not require, but which keeps Ant from telling stale classes apart.
+- **Maven:** `pom.xml` is used only to publish to Maven Central. It builds the same classes as the Ant jar and unpacks the two `ms/lib` jars into it; `mvn -B clean verify -Dgpg.skip=true -DskipTests` builds it locally. A `v*` tag starts `.github/workflows/maven-central-release.yml`, which publishes that version to Maven Central (a published version cannot be replaced); see [PUBLISHING.md](PUBLISHING.md). Ant remains the build for development and tests.
 - **Tests:** TestNG. `ant ... fetch-test-data` once (downloads `TestData/`, `TestGold/` and `Aspose.Foundation/TestData/` of the .NET release named by the property `net.ref` into `test-data/`; needs `git` and Git LFS), then `ant ... -Dms.flavour=debug compile compile.tests test`. `-Dnet.dir=<path>` uses another copy of the .NET tree instead. `-Dms.flavour=debug` picks `ms/src/debug` instead of `ms/src/release`, which switches on the test-mode behaviour the gold files expect. Gold files that differ in Java live in `TestGoldJava/`. The suite is `words-java.test.all.xml`; note that a TestNG `<package>` entry is not recursive, so a new test package must be listed there.
 - **Project layout:** `Aspose.Words/` is the engine (document model in `Model/`, DOCX/Markdown/text readers and writers in `RW/`), `Aspose.Foundation/` supporting infrastructure with its test framework `Aspose.TestFx/` and tests, `Aspose.Words.TestFx/` and `Aspose.Words.Tests/` the Words test suite, `ms/` the Java implementation of the .NET base classes that the ported code calls (`com.aspose.ms.*`, with its own tests in `ms/Tests` and the two patched jars in `ms/lib`), `third-party/` how those jars were patched.
 - **IDE:** the repository is an IntelliJ IDEA project (`.idea/` and the module `.iml` files). Open the folder and set a JDK 8 as the project SDK; the run configurations read the test data from `test-data/`.

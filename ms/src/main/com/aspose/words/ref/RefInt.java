@@ -3,13 +3,13 @@
 package com.aspose.words.ref;
 
 /**
- * Represents Out/Ref constructions for Integer primitive type
+ * Holds an <code>int</code> value for an out or ref parameter.
  */
 public class RefInt
 {
 	/**
-	 * Mimics Out/Ref parameter initialisation with given Value.
-	 * Should be used before calling the method with Out/Ref constructions
+	 * Creates the holder with an initial value.
+	 * Pass the holder to a method that has an out or ref parameter.
 	 */
 	public RefInt(int value)
 	{
@@ -17,8 +17,8 @@ public class RefInt
 	}
 
 	/**
-	 * Mimics Out/Ref parameter initialisation with given Value.
-	 * Should be used before calling the method with Out/Ref constructions
+	 * Creates the holder with an initial value.
+	 * Pass the holder to a method that has an out or ref parameter.
 	 */
 	public RefInt(long value)
 	{
@@ -26,8 +26,8 @@ public class RefInt
 	}
 
 	/**
-	 * Gets Out/Ref parameter Value
-	 * Should be used after calling the method with Out/Ref constructions
+	 * Returns the value.
+	 * After the method returns, this is the value it stored.
 	 */
 	public int get()
 	{
@@ -35,8 +35,8 @@ public class RefInt
 	}
 
 	/**
-	 * Sets Out/Ref parameter Value
-	 * Should be used inside the method with Out/Ref constructions
+	 * Replaces the value and returns the new value.
+	 * The method that receives the holder calls this to store its result.
 	 */
 	public int set(int anotherValue)
 	{
@@ -45,8 +45,8 @@ public class RefInt
 	}
 
 	/**
-	 * Sets Out/Ref parameter Value
-	 * Should be used inside the method with Out/Ref constructions
+	 * Replaces the value and returns the new value.
+	 * The method that receives the holder calls this to store its result.
 	 */
 	public int set(long anotherValue)
 	{

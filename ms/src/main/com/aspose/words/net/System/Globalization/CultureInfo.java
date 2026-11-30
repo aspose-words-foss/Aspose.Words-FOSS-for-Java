@@ -9,7 +9,8 @@ import com.aspose.words.ReservedForInternalUse;
 import java.util.Locale;
 
 /**
- * Map for .Net's System.Globalization.CultureInfo.
+ * A culture (language and region) in the form the API uses, the Java counterpart of .NET's
+ * <code>System.Globalization.CultureInfo</code>. Create it from a culture name such as "en-US".
  */
 public class CultureInfo
 {

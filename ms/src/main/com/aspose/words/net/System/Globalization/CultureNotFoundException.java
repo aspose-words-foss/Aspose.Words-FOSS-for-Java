@@ -1,7 +1,8 @@
 package com.aspose.words.net.System.Globalization;
 
 /**
- * Map for .Net's System.Globalization.CultureNotFoundException
+ * Thrown when a culture name or culture ID is not known, the Java counterpart of .NET's
+ * <code>System.Globalization.CultureNotFoundException</code>.
  */
 public final class CultureNotFoundException extends RuntimeException
 {

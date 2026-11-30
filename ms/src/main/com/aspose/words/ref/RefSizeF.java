@@ -5,13 +5,13 @@ package com.aspose.words.ref;
 import com.aspose.ms.System.Drawing.msSizeF;
 
 /**
- * Represents Out/Ref constructions for SizeF struct
+ * Holds a <code>SizeF</code> value for an out or ref parameter.
  */
 public class RefSizeF
 {
 	/**
-	 * Mimics Out/Ref parameter initialisation with given Value.
-	 * Should be used before calling the method with Out/Ref constructions
+	 * Creates the holder with an initial value.
+	 * Pass the holder to a method that has an out or ref parameter.
 	 */
 	public RefSizeF(long value)
 	{
@@ -19,8 +19,8 @@ public class RefSizeF
 	}
 
 	/**
-	 * Gets Out/Ref parameter Value
-	 * Should be used after calling the method with Out/Ref constructions
+	 * Returns the value.
+	 * After the method returns, this is the value it stored.
 	 */
 	public long get()
 	{
@@ -28,8 +28,8 @@ public class RefSizeF
 	}
 
 	/**
-	 * Sets Out/Ref parameter Value
-	 * Should be used inside the method with Out/Ref constructions
+	 * Replaces the value and returns the new value.
+	 * The method that receives the holder calls this to store its result.
 	 */
 	public long set(long anotherValue)
 	{

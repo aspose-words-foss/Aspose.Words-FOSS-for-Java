@@ -5,10 +5,9 @@ import com.aspose.ms.System.Security.Cryptography.X509Certificates.X509Certifica
 import java.security.cert.X509Certificate;
 
 /**
- *  JAVA-added public wrapper around ours internal X509Certificate2.
- *  Needed to smoothly emulate .Net api and simplify java user code.
- *  Ideally we have to use java.security.cert.X509Certificate instead this
- *  but we still didn't manage to get private key from java X509Certificate - may be fix later.
+ * An X.509 certificate together with its private key, loaded from a PKCS#12 (.pfx) file.
+ * It stands where the .NET API has <code>X509Certificate2</code>;
+ * {@link #getJavaCertificateInfo()} gives the certificate as a standard <code>java.security.cert.X509Certificate</code>.
  */
 public class X509Certificate2Wrapper
 {
@@ -38,7 +37,8 @@ public class X509Certificate2Wrapper
     }
 
     /**
-     *  Java certificate is used to get generic certificate info: notBefore, notAfter, etc.
+     * Returns the certificate as a <code>java.security.cert.X509Certificate</code>, for its subject, issuer,
+     * validity dates and other standard fields.
      */
     public X509Certificate getJavaCertificateInfo()
     {

@@ -4,7 +4,8 @@
 package com.aspose.words.net.System;
 
 /**
- * Map for .Net's System.OverflowException.
+ * Thrown when an arithmetic or conversion operation overflows, the Java counterpart of .NET's
+ * <code>System.OverflowException</code>.
  */
 public class OverflowException extends ArithmeticException
 {
