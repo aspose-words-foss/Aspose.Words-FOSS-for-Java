@@ -6,36 +6,42 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the behavior that shall be applied to the contents of the building block
-/// when it is inserted into the main document.
-/// </summary>
-/// <remarks>
-/// 
-/// <para>Corresponds to the <b>ST_DocPartBehavior</b> type in OOXML.</para>
-/// 
-/// <seealso cref="BuildingBlock.Behavior"/>
-/// </remarks>
+/**
+ * Specifies the behavior that shall be applied to the contents of the building block when it is inserted into the main document.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Corresponds to the <b>ST_DocPartBehavior</b> type in OOXML.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.BuildingBlock#getBehavior()
+ * @see com.aspose.words.BuildingBlock#setBehavior(int)
+ */
 public /*enum*/ final class BuildingBlockBehavior
 {
     private BuildingBlockBehavior(){}
     
-    /// <summary>
-    /// Specifies that the building block shall be inserted as inline content.
-    /// </summary>
+    /**
+     * Specifies that the building block shall be inserted as inline content.
+     */
     public static final int CONTENT = 0;
-    /// <summary>
-    /// Specifies that the building block shall be inserted into its own paragraph.
-    /// </summary>
+    /**
+     * Specifies that the building block shall be inserted into its own paragraph.
+     */
     public static final int PARAGRAPH = 1;
-    /// <summary>
-    /// Specifies that the building block shall be added into its own page.
-    /// </summary>
+    /**
+     * Specifies that the building block shall be added into its own page.
+     */
     public static final int PAGE = 2;
 
-    /// <summary>
-    /// Same as <see cref="Content"/>.
-    /// </summary>
+    /**
+     * Same as {@link com.aspose.words.BuildingBlockBehavior#CONTENT}.
+     */
     public static final int DEFAULT = CONTENT;
     
     /// <summary>

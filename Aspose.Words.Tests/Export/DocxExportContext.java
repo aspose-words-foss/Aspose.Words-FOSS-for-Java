@@ -10,7 +10,7 @@ import com.aspose.XmlUtilPal;
 import java.util.ArrayList;
 import com.aspose.ms.System.Collections.msDictionary;
 import java.util.Map;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.IO.MemoryStream;
 import com.aspose.ZipReaderPal;
 import org.testng.Assert;
@@ -112,7 +112,7 @@ class DocxExportContext implements IXmlExportContext
     private Map<String, String> getNamespaceMappings()
     {
         boolean isIsoStrict = mCompliance == OoxmlComplianceCore.ISO_STRICT;
-        Map<String, String> mappings = new HashMap<String, String>();
+        Map<String, String> mappings = new LinkedHashMap<String, String>();
         msDictionary.add(mappings, "w", DocxNamespaces.getNamespace(DocxNamespace.MAIN, isIsoStrict));
         msDictionary.add(mappings, "a", DocxNamespaces.getNamespace(DocxNamespace.DRAWING_ML_MAIN, isIsoStrict));
         msDictionary.add(mappings, "w14", DocxNamespaces.getNamespace(DocxNamespace.W1_4_MARKUP, isIsoStrict));

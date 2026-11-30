@@ -35,7 +35,7 @@ class DocxCustomXmlMarkupReader
     /// <param name="reader">DocxReader to read from. Should be positioned to element start.</param>
     void read(NrxDocumentReaderBase reader) throws Exception
     {
-        // WORDSNET-10749 CustomXml is no longer supported.
+        // FIX 10749. CustomXml is no longer supported.
         reader.warn(WarningType.DATA_LOSS, WarningSource.DOCX, WarningStrings.VIOLATION_I_4_I);
         
         NrxXmlReader xmlReader = reader.getXmlReader();
@@ -47,7 +47,7 @@ class DocxCustomXmlMarkupReader
             switch (gStringSwitchMap.of(xmlReader.getLocalName()))
             {
                 case /*"customXmlPr"*/0:
-                    // WORDSNET-10749 We are not reading CustomXml now and should skip reading its properties too.
+                    // FIX 10749. We are not reading CustomXml now and should skip reading its properties too.
                     break;
                 default:
                     readCustomXmlContent(reader);

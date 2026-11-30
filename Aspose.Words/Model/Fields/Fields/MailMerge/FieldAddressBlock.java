@@ -9,14 +9,24 @@ import com.aspose.ms.java.collections.StringSwitchMap;
 import com.aspose.StringToObjDictionary;
 
 
-/// <summary>
-/// Implements the ADDRESSBLOCK field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Represents an address block. An <i>address block</i> is a block of text specifying information
-/// appropriate for a postal mailing address, in the order required by the destination country.
-/// </remarks>
+/**
+ * Implements the ADDRESSBLOCK field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Represents an address block. An <i>address block</i> is a block of text specifying information appropriate for a postal mailing address, in the order required by the destination country.
+ * </p>
+ */
 public class FieldAddressBlock extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ FieldUpdateAction updateCore()
@@ -24,38 +34,75 @@ public class FieldAddressBlock extends Field implements IFieldCodeTokenInfoProvi
         return MergeFieldUtil.processUnusedField(this, "«AddressBlock»");
     }
 
-    /// <summary>
-    /// Gets or sets whether to format the address according to the country/region of the recipient
-    /// as defined by POST*CODE (Universal Postal Union 2006).
-    /// </summary>
+    /**
+     * Gets whether to format the address according to the country/region of the recipient as defined by POST*CODE (Universal Postal Union 2006).
+     *
+     * @return Whether to format the address according to the country/region of the recipient as defined by POST*CODE (Universal Postal Union 2006).
+     */
     public boolean getFormatAddressOnCountryOrRegion() { return getFieldCodeCache().hasSwitch(FORMAT_ADDRESS_ON_COUNTRY_OR_REGION_SWITCH); }
+    /**
+     * Sets whether to format the address according to the country/region of the recipient as defined by POST*CODE (Universal Postal Union 2006).
+     *
+     * @param value Whether to format the address according to the country/region of the recipient as defined by POST*CODE (Universal Postal Union 2006).
+     */
     public void setFormatAddressOnCountryOrRegion(boolean value) throws Exception { getFieldCodeCache().setSwitch(FORMAT_ADDRESS_ON_COUNTRY_OR_REGION_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to include the name of the country/region.
-    /// </summary>
+    /**
+     * Gets whether to include the name of the country/region.
+     *
+     * @return Whether to include the name of the country/region.
+     */
     public String getIncludeCountryOrRegionName() { return getFieldCodeCache().getSwitchArgumentAsString(INCLUDE_COUNTRY_OR_REGION_NAME_SWITCH); }
+    /**
+     * Sets whether to include the name of the country/region.
+     *
+     * @param value Whether to include the name of the country/region.
+     */
     public void setIncludeCountryOrRegionName(String value) throws Exception { getFieldCodeCache().setSwitchAsInt32(INCLUDE_COUNTRY_OR_REGION_NAME_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the excluded country/region name.
-    /// </summary>
-    /// <dev>TODO DV May be more than one.</dev>
+    /**
+     * Gets the excluded country/region name.
+     *
+     * @return The excluded country/region name.
+     */
     public String getExcludedCountryOrRegionName() { return getFieldCodeCache().getSwitchArgumentAsString(EXCLUDED_COUNTRY_OR_REGION_NAME_SWITCH); }
+    /**
+     * Sets the excluded country/region name.
+     *
+     * @param value The excluded country/region name.
+     */
     public void setExcludedCountryOrRegionName(String value) throws Exception { getFieldCodeCache().setSwitch(EXCLUDED_COUNTRY_OR_REGION_NAME_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the name and address format.
-    /// </summary>
+    /**
+     * Gets the name and address format.
+     *
+     * @return The name and address format.
+     */
     public String getNameAndAddressFormat() { return getFieldCodeCache().getSwitchArgumentAsString(NAME_AND_ADDRESS_FORMAT_SWITCH); }
+    /**
+     * Sets the name and address format.
+     *
+     * @param value The name and address format.
+     */
     public void setNameAndAddressFormat(String value) throws Exception { getFieldCodeCache().setSwitch(NAME_AND_ADDRESS_FORMAT_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the language ID used to format the address.
-    /// </summary>
+    /**
+     * Gets the language ID used to format the address.
+     *
+     * @return The language ID used to format the address.
+     */
     public String getLanguageId() { return getFieldCodeCache().getSwitchArgumentAsString(LANGUAGE_ID_SWITCH); }
+    /**
+     * Sets the language ID used to format the address.
+     *
+     * @param value The language ID used to format the address.
+     */
     public void setLanguageId(String value) throws Exception { getFieldCodeCache().setSwitch(LANGUAGE_ID_SWITCH, value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

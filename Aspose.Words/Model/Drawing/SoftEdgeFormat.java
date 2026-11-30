@@ -7,17 +7,19 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Represents the soft edge formatting for an object.
-/// </summary>
-/// <remarks>
-/// <p>Use the <see cref="ShapeBase.SoftEdge"/> property to access soft edge properties of an object.
-/// You do not create instances of the <see cref="SoftEdgeFormat"/> class directly.</p>
-/// </remarks>
-/// <dev>
-/// This class is the public facade for <see cref="ISoftEdge"/>.
-/// https://learn.microsoft.com/en-us/office/vba/api/word.softedgeformat
-/// </dev>
+/**
+ * Represents the soft edge formatting for an object.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Use the {@link com.aspose.words.ShapeBase#getSoftEdge()} property to access soft edge properties of an object. You do not create instances of the {@link com.aspose.words.SoftEdgeFormat} class directly.
+ * </p>
+ * </p>
+ */
 public class SoftEdgeFormat
 {
     /// <summary>
@@ -28,19 +30,25 @@ public class SoftEdgeFormat
         mParent = parent;
     }
 
-    /// <summary>
-    /// Removes <see cref="SoftEdgeFormat"/> from the parent object.
-    /// </summary>
+    /**
+     * Removes {@link com.aspose.words.SoftEdgeFormat} from the parent object.
+     */
     public void remove()
     {
         mParent.removeSoftEdge();
     }
 
-    /// <summary>
-    /// Gets or sets a double value that represents the length of the radius for a soft edge effect in points (pt).
-    /// The default value is 0.0.
-    /// </summary>
+    /**
+     * Gets a double value that represents the length of the radius for a soft edge effect in points (pt). The default value is 0.0.
+     *
+     * @return A double value that represents the length of the radius for a soft edge effect in points (pt).
+     */
     public double getRadius() { return mParent.getEdgeRadius(); }
+    /**
+     * Sets a double value that represents the length of the radius for a soft edge effect in points (pt). The default value is 0.0.
+     *
+     * @param value A double value that represents the length of the radius for a soft edge effect in points (pt).
+     */
     public void setRadius(double value) { mParent.setEdgeRadius(value); }
 
     /// <summary>

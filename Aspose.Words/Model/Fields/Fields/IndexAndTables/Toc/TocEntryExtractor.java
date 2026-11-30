@@ -75,7 +75,7 @@ class TocEntryExtractor extends FieldExtractor
 
     protected /*override*/ void onFieldExtracted() throws Exception
     {
-        // WORDSNET-7616, 18083: We have to check that TC/SEQ field belongs to range of TOC's bookmark
+        // FIX 7616, 18083: We have to check that TC/SEQ field belongs to range of TOC's bookmark
         if (mTocEntryExtractorOptions.isBookmarkRangeSpecified() && !mIsBookmarkRangeStarted)
             return;
 
@@ -224,7 +224,7 @@ class TocEntryExtractor extends FieldExtractor
 
     private boolean isTableOfFiguresEntry(FieldSeq field) throws Exception
     {
-        // WORDSNET-18448 Skip hidden and preceding numbers
+        // WORDSNET-18448: Skip hidden and preceding numbers
         if (field.getHideFieldResult() || field.getInsertClosestPrecedingNumber())
             return false;
 
@@ -323,11 +323,11 @@ class TocEntryExtractor extends FieldExtractor
         if (isEmptySectionBreakParagraph(paragraph))
             return;
 
-        // WORDSNET-4929 we should not add items, if there are inside field code
+        // WORDSNET-4929 We should not add items, if there are inside field code
         if (isInsideFieldCode() && !paragraph.isListItemFinal())
             return;
 
-        // WORDSNET-5091 It seems that Word requires outline level specified explicitly if a TOC entry switch is present.
+        // FIX 5091 It seems that Word requires outline level specified explicitly if a TOC entry switch is present.
         boolean isExplicitLevelRangeRequired = mTocEntryExtractorOptions.isEntryLevelRangeSpecified() ||
                                             mTocEntryExtractorOptions.getIncludeTocEntryFields();
         if (isExplicitLevelRangeRequired &&
@@ -582,7 +582,7 @@ class TocEntryExtractor extends FieldExtractor
 
     private void addTocEntriesFromLinkedStyle(Paragraph paragraph) throws Exception
     {
-        // WORDSNET-17102 If first runs of a paragraph have HeadingN as a linked style,
+        // FIX 17102 If first runs of a paragraph have HeadingN as a linked style,
         // then they are considered as a TOC entry.
 
         boolean resolveHeadingStyle = canUseHeadingStyle();
@@ -686,11 +686,11 @@ class TocEntryExtractor extends FieldExtractor
         for (int i = 0; i < run.getText().length(); i++)
         {
         	char c = run.getText().charAt(i);
-            // WORDSNET-26724 Skip leading spaces and breaks, with any style.
+            // FIX 26724 Skip leading spaces and breaks, with any style.
             if (!isTextChar(c))
                 continue;
 
-            // WORDSNET-20677 Skip hidden runs.
+            // FIX 20677 Skip hidden runs.
             if (run.isHiddenOrDeleted())
                 continue;
 

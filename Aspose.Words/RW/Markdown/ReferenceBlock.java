@@ -6,7 +6,7 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import com.aspose.ms.System.ms;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msStack;
 import com.aspose.ms.System.msString;
 import com.aspose.StringUtil;
@@ -23,7 +23,7 @@ abstract class ReferenceBlock extends ContainerBlock
     /// <summary>
     /// Resolve destination link.
     /// </summary>
-    boolean resolve(HashMap<String, LinkDefinitionBlock> linkDefinitions, msStack<ReferenceBlock> unresolvedLinks)
+    boolean resolve(LinkedHashMap<String, LinkDefinitionBlock> linkDefinitions, msStack<ReferenceBlock> unresolvedLinks)
     {
         if (resolveCore(getLabel(), linkDefinitions))
         {
@@ -92,7 +92,7 @@ abstract class ReferenceBlock extends ContainerBlock
     /// <summary>
     /// Resolve destination link.
     /// </summary>
-    private boolean resolveCore(String label, HashMap<String, LinkDefinitionBlock> linkDefinitions)
+    private boolean resolveCore(String label, LinkedHashMap<String, LinkDefinitionBlock> linkDefinitions)
     {
         Ref<LinkDefinitionBlock> referenceToMLinkDefinition = new Ref<LinkDefinitionBlock>(mLinkDefinition);
         boolean retValue = (getInlineLinkDestinationBlock() != null) ||

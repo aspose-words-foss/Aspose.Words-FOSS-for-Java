@@ -7,9 +7,9 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Thrown during document load, when the plugin required for reading the document format cannot be loaded.
-/// </summary>
+/**
+ * Thrown during document load, when the plugin required for reading the document format cannot be loaded.
+ */
 public class DocumentReaderPluginLoadException extends Exception
 {
     /// <summary>

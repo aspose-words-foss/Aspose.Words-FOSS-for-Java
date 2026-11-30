@@ -7,15 +7,14 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Implement this interface if you want to control how Aspose.Words saves CSS (Cascading Style Sheet) when 
-/// saving a document to HTML.
-/// </summary>
+/**
+ * Implement this interface if you want to control how Aspose.Words saves CSS (Cascading Style Sheet) when saving a document to HTML.
+ */
 public interface ICssSavingCallback
 {
-    /// <summary>
-    /// Called when Aspose.Words saves an CSS (Cascading Style Sheet).
-    /// </summary>
+    /**
+     * Called when Aspose.Words saves an CSS (Cascading Style Sheet).
+     */
     public void cssSaving(CssSavingArgs args) throws Exception;
 }
 

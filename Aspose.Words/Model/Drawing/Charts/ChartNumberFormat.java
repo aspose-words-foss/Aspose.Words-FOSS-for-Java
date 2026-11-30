@@ -8,10 +8,16 @@ package com.aspose.words;
 import com.aspose.StringUtil;
 
 
-/// <summary>
-/// Represents number formatting of the parent element.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents number formatting of the parent element.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ChartNumberFormat
 {
     ChartNumberFormat(INumberFormatProvider numFmtProvider, DmlChart chart)
@@ -36,27 +42,96 @@ public class ChartNumberFormat
             setNumFmt(new DmlChartNumFormat());
     }
 
-    /// <summary>
-    /// Gets or sets the format code applied to a data label.
-    /// </summary>
-    /// <remarks>
-    /// Number formatting is used to change the way a value appears in data label and can be used in some very creative ways.
-    /// The examples of number formats:
-    /// <para>Number - "#,##0.00"</para>
-    /// <para>Currency - "\"$\"#,##0.00"</para>
-    /// <para>Time - "[$-x-systime]h:mm:ss AM/PM"</para>
-    /// <para>Date - "d/mm/yyyy"</para>
-    /// <para>Percentage - "0.00%"</para>
-    /// <para>Fraction - "# ?/?"</para>
-    /// <para>Scientific - "0.00E+00"</para>
-    /// <para>Text - "@"</para>
-    /// <para>Accounting - "_-\"$\"* #,##0.00_-;-\"$\"* #,##0.00_-;_-\"$\"* \"-\"??_-;_-@_-"</para>
-    /// <para>Custom with color - "[Red]-#,##0.0"</para>
-    /// </remarks>
+    /**
+     * Gets the format code applied to a data label.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Number formatting is used to change the way a value appears in data label and can be used in some very creative ways. The examples of number formats:
+     * <p>
+     * Number - "#,##0.00"
+     * </p>
+     * <p>
+     * Currency - "\"$\"#,##0.00"
+     * </p>
+     * <p>
+     * Time - "[$-x-systime]h:mm:ss AM/PM"
+     * </p>
+     * <p>
+     * Date - "d/mm/yyyy"
+     * </p>
+     * <p>
+     * Percentage - "0.00%"
+     * </p>
+     * <p>
+     * Fraction - "# ?/?"
+     * </p>
+     * <p>
+     * Scientific - "0.00E+00"
+     * </p>
+     * <p>
+     * Text - "@"
+     * </p>
+     * <p>
+     * Accounting - "_-\"$\"* #,##0.00_-;-\"$\"* #,##0.00_-;_-\"$\"* \"-\"??_-;_-@_-"
+     * </p>
+     * <p>
+     * Custom with color - "[Red]-#,##0.0"
+     * </p>
+     * </p>
+     *
+     * @return The format code applied to a data label.
+     */
     public String getFormatCode()
     {
         return (getNumFmt() != null) ? getNumFmt().getSourceFormatCode() : "";
     }
+    /**
+     * Sets the format code applied to a data label.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Number formatting is used to change the way a value appears in data label and can be used in some very creative ways. The examples of number formats:
+     * <p>
+     * Number - "#,##0.00"
+     * </p>
+     * <p>
+     * Currency - "\"$\"#,##0.00"
+     * </p>
+     * <p>
+     * Time - "[$-x-systime]h:mm:ss AM/PM"
+     * </p>
+     * <p>
+     * Date - "d/mm/yyyy"
+     * </p>
+     * <p>
+     * Percentage - "0.00%"
+     * </p>
+     * <p>
+     * Fraction - "# ?/?"
+     * </p>
+     * <p>
+     * Scientific - "0.00E+00"
+     * </p>
+     * <p>
+     * Text - "@"
+     * </p>
+     * <p>
+     * Accounting - "_-\"$\"* #,##0.00_-;-\"$\"* #,##0.00_-;_-\"$\"* \"-\"??_-;_-@_-"
+     * </p>
+     * <p>
+     * Custom with color - "[Red]-#,##0.0"
+     * </p>
+     * </p>
+     *
+     * @param value The format code applied to a data label.
+     */
     public void setFormatCode(String value)
     {
         unlinkFromParent();
@@ -75,15 +150,36 @@ public class ChartNumberFormat
         }
     }
 
-    /// <summary>
-    /// Specifies whether the format code is linked to a source cell.
-    /// Default is true.
-    /// </summary>
-    /// <remarks>The NumberFormat will be reset to general if format code is linked to source.</remarks>
+    /**
+     * Specifies whether the format code is linked to a source cell. Default is true.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The NumberFormat will be reset to general if format code is linked to source.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isLinkedToSource()
     {
         return linkedToSource();
     }
+    /**
+     * Specifies whether the format code is linked to a source cell. Default is true.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The NumberFormat will be reset to general if format code is linked to source.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void isLinkedToSource(boolean value)
     {
         if (linkedToSource() == value)

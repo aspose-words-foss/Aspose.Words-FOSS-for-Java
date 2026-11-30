@@ -9,43 +9,44 @@ import com.aspose.ms.System.ms;
 import com.aspose.Debug;
 
 
-/// <summary>
-/// Allows to control what list formatting is applied to a paragraph.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-lists/">Working with Lists</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>A paragraph in a Microsoft Word document can be bulleted or numbered.
-/// When a paragraph is bulleted or numbered, it is said that list formatting
-/// is applied to the paragraph.</p>
-///
-/// <p>You do not create objects of the <see cref="ListFormat"/> class directly.
-/// You access <see cref="ListFormat"/> as a property of another object that can
-/// have list formatting associated with it. At the moment the objects that can
-/// have list formatting are: <see cref="Aspose.Words.Paragraph"/>,
-/// <see cref="Aspose.Words.Style"/> and <see cref="Aspose.Words.DocumentBuilder"/>.</p>
-///
-/// <p><see cref="ListFormat"/> of a <see cref="Aspose.Words.Paragraph"/> specifies
-/// what list formatting and list level is applied to that particular paragraph.</p>
-///
-/// <p><see cref="ListFormat"/> of a <see cref="Aspose.Words.Style"/> (applicable
-/// to paragraph styles only) allows to specify what list formatting and list level
-/// is applied to all paragraphs of that particular style.</p>
-///
-/// <p><see cref="ListFormat"/> of a <see cref="Aspose.Words.DocumentBuilder"/>
-/// provides access to the list formatting at the current cursor position
-/// inside the <see cref="Aspose.Words.DocumentBuilder"/>.</p>
-///
-/// <p>The list formatting itself is stored inside a <see cref="Lists.List"/>
-/// object that is stored separately from the paragraphs. The list objects
-/// are stored inside a <see cref="ListCollection"/> collection. There is a single
-/// <see cref="ListCollection"/> collection per <see cref="Aspose.Words.Document"/>.</p>
-///
-/// <p>The paragraphs do not physically belong to a list. The paragraphs just
-/// reference a particular list object via the <see cref="List"/> property
-/// and a particular level in the list via the <see cref="ListLevelNumber"/> property.
-/// By setting these two properties you control what bullets and numbering is
-/// applied to a paragraph.</p>
-/// </remarks>
+/**
+ * Allows to control what list formatting is applied to a paragraph.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-lists/">
+ * Working with Lists
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * A paragraph in a Microsoft Word document can be bulleted or numbered. When a paragraph is bulleted or numbered, it is said that list formatting is applied to the paragraph.
+ * </p>
+ * <p>
+ * You do not create objects of the {@link com.aspose.words.ListFormat} class directly. You access {@link com.aspose.words.ListFormat} as a property of another object that can have list formatting associated with it. At the moment the objects that can have list formatting are: {@link com.aspose.words.Paragraph}, {@link com.aspose.words.Style} and {@link com.aspose.words.DocumentBuilder}.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.ListFormat} of a {@link com.aspose.words.Paragraph} specifies what list formatting and list level is applied to that particular paragraph.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.ListFormat} of a {@link com.aspose.words.Style} (applicable to paragraph styles only) allows to specify what list formatting and list level is applied to all paragraphs of that particular style.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.ListFormat} of a {@link com.aspose.words.DocumentBuilder} provides access to the list formatting at the current cursor position inside the {@link com.aspose.words.DocumentBuilder}.
+ * </p>
+ * <p>
+ * The list formatting itself is stored inside a {@link com.aspose.words.List} object that is stored separately from the paragraphs. The list objects are stored inside a {@link com.aspose.words.ListCollection} collection. There is a single {@link com.aspose.words.ListCollection} collection per {@link com.aspose.words.Document}.
+ * </p>
+ * <p>
+ * The paragraphs do not physically belong to a list. The paragraphs just reference a particular list object via the {@link com.aspose.words.ListFormat#getList()} / {@link com.aspose.words.ListFormat#setList(com.aspose.words.List)} property and a particular level in the list via the {@link com.aspose.words.ListFormat#getListLevelNumber()} / {@link com.aspose.words.ListFormat#setListLevelNumber(int)} property. By setting these two properties you control what bullets and numbering is applied to a paragraph.
+ * </p>
+ * </p>
+ */
 public class ListFormat
 {
     /// <summary>
@@ -61,17 +62,25 @@ public class ListFormat
         mLists = lists;
     }
 
-    /// <summary>
-    /// Starts a new default bulleted list and applies it to the paragraph.
-    /// </summary>
-    /// <remarks>
-    /// <p>This is a shortcut method that creates a new list using the default bulleted
-    /// template, applies it to the paragraph and selects the 1st list level.</p>
-    ///
-    /// <seealso cref="List"/>
-    /// <seealso cref="RemoveNumbers"/>
-    /// <seealso cref="ListLevelNumber"/>
-    /// </remarks>
+    /**
+     * Starts a new default bulleted list and applies it to the paragraph.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This is a shortcut method that creates a new list using the default bulleted template, applies it to the paragraph and selects the 1st list level.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ListFormat#getList()
+     * @see com.aspose.words.ListFormat#setList(com.aspose.words.List)
+     * @see com.aspose.words.ListFormat#removeNumbers()
+     * @see com.aspose.words.ListFormat#getListLevelNumber()
+     * @see com.aspose.words.ListFormat#setListLevelNumber(int)
+     */
     public void applyBulletDefault()
     {
         if(mLists.getCount() > MAX_LIST_COUNT)
@@ -83,17 +92,25 @@ public class ListFormat
         invalidate();
     }
 
-    /// <summary>
-    /// Starts a new default numbered list and applies it to the paragraph.
-    /// </summary>
-    /// <remarks>
-    /// <p>This is a shortcut method that creates a new list using the default numbered
-    /// template, applies it to the paragraph and selects the 1st list level.</p>
-    ///
-    /// <seealso cref="List"/>
-    /// <seealso cref="RemoveNumbers"/>
-    /// <seealso cref="ListLevelNumber"/>
-    /// </remarks>
+    /**
+     * Starts a new default numbered list and applies it to the paragraph.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This is a shortcut method that creates a new list using the default numbered template, applies it to the paragraph and selects the 1st list level.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ListFormat#getList()
+     * @see com.aspose.words.ListFormat#setList(com.aspose.words.List)
+     * @see com.aspose.words.ListFormat#removeNumbers()
+     * @see com.aspose.words.ListFormat#getListLevelNumber()
+     * @see com.aspose.words.ListFormat#setListLevelNumber(int)
+     */
     public void applyNumberDefault()
     {
         if (mLists.getCount() > MAX_LIST_COUNT)
@@ -104,28 +121,41 @@ public class ListFormat
         invalidate();
     }
 
-    /// <summary>
-    /// Removes numbers or bullets from the current paragraph and sets list level to zero.
-    /// </summary>
-    /// <remarks>
-    /// <p>Calling this method is equivalent to setting the <see cref="ListFormat.List"/> property to <c>null</c>.</p>
-    /// </remarks>
+    /**
+     * Removes numbers or bullets from the current paragraph and sets list level to zero.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Calling this method is equivalent to setting the {@link com.aspose.words.ListFormat#getList()} / {@link com.aspose.words.ListFormat#setList(com.aspose.words.List)} property to {@code null}.
+     * </p>
+     * </p>
+     */
     public void removeNumbers()
     {
         setList(null);
         invalidate();
     }
 
-    /// <summary>
-    /// Increases the list level of the current paragraph by one level.
-    /// </summary>
-    /// <remarks>
-    /// <p>This method changes the list level and applies formatting properties of the new level.</p>
-    ///
-    /// <p>In Word documents, lists may consist of up to nine levels. List formatting
-    /// for each level specifies what bullet or number is used, left indent, space between
-    /// the bullet and text etc.</p>
-    /// </remarks>
+    /**
+     * Increases the list level of the current paragraph by one level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method changes the list level and applies formatting properties of the new level.
+     * </p>
+     * <p>
+     * In Word documents, lists may consist of up to nine levels. List formatting for each level specifies what bullet or number is used, left indent, space between the bullet and text etc.
+     * </p>
+     * </p>
+     */
     public void listIndent() throws Exception
     {
         if (getListLevelNumberOriginal() < ListLevel.MAX_LEVELS - 1)
@@ -135,16 +165,22 @@ public class ListFormat
         }
     }
 
-    /// <summary>
-    /// Decreases the list level of the current paragraph by one level.
-    /// </summary>
-    /// <remarks>
-    /// <p>This method changes the list level and applies formatting properties of the new level.</p>
-    ///
-    /// <p>In Word documents, lists may consist of up to nine levels. List formatting
-    /// for each level specifies what bullet or number is used, left indent, space between
-    /// the bullet and text etc.</p>
-    /// </remarks>
+    /**
+     * Decreases the list level of the current paragraph by one level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method changes the list level and applies formatting properties of the new level.
+     * </p>
+     * <p>
+     * In Word documents, lists may consist of up to nine levels. List formatting for each level specifies what bullet or number is used, left indent, space between the bullet and text etc.
+     * </p>
+     * </p>
+     */
     public void listOutdent() throws Exception
     {
         if (getListLevelNumberOriginal() > 0)
@@ -154,25 +190,55 @@ public class ListFormat
         }
     }
 
-    /// <summary>
-    /// Gets or sets the list level number (0 to 8) for the paragraph.
-    /// </summary>
-    /// <remarks>
-    /// <p>In Word documents, lists may consist of 1 or 9 levels, numbered 0 to 8.</p>
-    ///
-    /// <p>Has effect only when the <see cref="List"/> property is set to reference a valid list.</p>
-    ///
-    /// <seealso cref="List"/>
-    /// </remarks>
+    /**
+     * Gets the list level number (0 to 8) for the paragraph.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * In Word documents, lists may consist of 1 or 9 levels, numbered 0 to 8.
+     * </p>
+     * <p>
+     * Has effect only when the {@link com.aspose.words.ListFormat#getList()} / {@link com.aspose.words.ListFormat#setList(com.aspose.words.List)} property is set to reference a valid list.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ListFormat#getList()
+     * @see com.aspose.words.ListFormat#setList(com.aspose.words.List)
+     * @return The list level number (0 to 8) for the paragraph.
+     */
     public int getListLevelNumber()
     {
-        // WORDSNET-21552 Return "final" value when selected revised version of a document.
+        // FIX 21552. Return "final" value when selected revised version of a document.
         Document doc = ms.as(mLists.getDocument(), Document.class);
         if ((doc != null) && (doc.getRevisionsView() == RevisionsView.FINAL))
             return getListLevelNumberFinal();
 
         return getListLevelNumberOriginal();
     }
+    /**
+     * Sets the list level number (0 to 8) for the paragraph.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * In Word documents, lists may consist of 1 or 9 levels, numbered 0 to 8.
+     * </p>
+     * <p>
+     * Has effect only when the {@link com.aspose.words.ListFormat#getList()} / {@link com.aspose.words.ListFormat#setList(com.aspose.words.List)} property is set to reference a valid list.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ListFormat#getList()
+     * @see com.aspose.words.ListFormat#setList(com.aspose.words.List)
+     * @param value The list level number (0 to 8) for the paragraph.
+     */
     public void setListLevelNumber(int value)
     {
         mParentParaAttrs.setParaAttr(ParaAttr.LIST_LEVEL, value);
@@ -193,31 +259,66 @@ public class ListFormat
         return getListLevelNumberOriginal();
     }
 
-    /// <summary>
-    /// True when the paragraph has bulleted or numbered formatting applied to it.
-    /// </summary>
+    /**
+     * True when the paragraph has bulleted or numbered formatting applied to it.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isListItem() { return (getListId() != 0); }
 
-    /// <summary>
-    /// Gets or sets the list this paragraph is a member of.
-    /// </summary>
-    /// <remarks>
-    /// <p>The list that is being assigned to this property must belong to the current document.</p>
-    ///
-    /// <p>The list that is being assigned to this property must not be a list style definition.</p>
-    ///
-    /// <p>Setting this property to <c>null</c> removes bullets and numbering from the paragraph
-    /// and sets the list level number to zero. Setting this property to <c>null</c> is equivalent
-    /// to calling <see cref="RemoveNumbers"/>.</p>
-    ///
-    /// <seealso cref="ListLevelNumber"/>
-    /// <seealso cref="RemoveNumbers"/>
-    /// </remarks>
+    /**
+     * Gets the list this paragraph is a member of.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The list that is being assigned to this property must belong to the current document.
+     * </p>
+     * <p>
+     * The list that is being assigned to this property must not be a list style definition.
+     * </p>
+     * <p>
+     * Setting this property to {@code null} removes bullets and numbering from the paragraph and sets the list level number to zero. Setting this property to {@code null} is equivalent to calling {@link com.aspose.words.ListFormat#removeNumbers()}.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ListFormat#getListLevelNumber()
+     * @see com.aspose.words.ListFormat#setListLevelNumber(int)
+     * @see com.aspose.words.ListFormat#removeNumbers()
+     * @return The list this paragraph is a member of.
+     */
     public List getList()
     {
         int listId = getListId();
         return (listId != 0) ? mLists.fetchListByListId(listId) : null;
     }
+    /**
+     * Sets the list this paragraph is a member of.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The list that is being assigned to this property must belong to the current document.
+     * </p>
+     * <p>
+     * The list that is being assigned to this property must not be a list style definition.
+     * </p>
+     * <p>
+     * Setting this property to {@code null} removes bullets and numbering from the paragraph and sets the list level number to zero. Setting this property to {@code null} is equivalent to calling {@link com.aspose.words.ListFormat#removeNumbers()}.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ListFormat#getListLevelNumber()
+     * @see com.aspose.words.ListFormat#setListLevelNumber(int)
+     * @see com.aspose.words.ListFormat#removeNumbers()
+     * @param value The list this paragraph is a member of.
+     */
     public void setList(List value)
     {
         if (value == null)
@@ -245,9 +346,11 @@ public class ListFormat
         return (listId != 0) ? mLists.fetchListByListId(listId) : null;
     }
 
-    /// <summary>
-    /// Returns the list level formatting plus any formatting overrides applied to the current paragraph.
-    /// </summary>
+    /**
+     * Returns the list level formatting plus any formatting overrides applied to the current paragraph.
+     *
+     * @return The list level formatting plus any formatting overrides applied to the current paragraph.
+     */
     
     public ListLevel getListLevel()
     {

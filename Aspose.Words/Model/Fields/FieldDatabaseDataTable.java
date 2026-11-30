@@ -8,31 +8,41 @@ package com.aspose.words;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// Provides data for the <see cref="FieldDatabase"/> field result.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
+/**
+ * Provides data for the {@link com.aspose.words.FieldDatabase} field result.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class FieldDatabaseDataTable
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="FieldDatabaseDataTable"/> class.
-    /// </summary>
+    /**
+     * Initializes a new instance of the {@link com.aspose.words.FieldDatabaseDataTable} class.
+     */
     public FieldDatabaseDataTable(/*params*/ String... columnNames)
     {
         mColumnNames = columnNames;
         mRows = new ArrayList<FieldDatabaseDataRow>();
     }
 
-    /// <summary>
-    /// Gets columns that belong to this table.
-    /// </summary>
+    /**
+     * Gets columns that belong to this table.
+     *
+     * @return Columns that belong to this table.
+     */
     public String[] getColumnNames() { return mColumnNames; };
 
     private  String[] mColumnNames;
 
-    /// <summary>
-    /// Gets rows that belong to this table.
-    /// </summary>
+    /**
+     * Gets rows that belong to this table.
+     *
+     * @return Rows that belong to this table.
+     */
     public ArrayList<FieldDatabaseDataRow> getRows() { return mRows; };
 
     private ArrayList<FieldDatabaseDataRow> mRows;

@@ -27,7 +27,7 @@ import com.aspose.ms.System.Text.RegularExpressions.RegexOptions;
 /// Maybe later can make a public class.
 /// </summary>
 /// <dev>
-/// This is legacy find/replace algorithm, we had to return it after customer complained. See WORDSNET-20007
+/// This is legacy find/replace algorithm, we had to return it after customer complained. See WORDSNET-20007.
 /// </dev>
 class FindReplaceLegacy
 {
@@ -283,7 +283,7 @@ class FindReplaceLegacy
         {
             if (!mIsForward)
             {
-                // WORDSNET-9902 Should rebuild indexes after document tree was changed.
+                // FIX 9902. Should rebuild indexes after document tree was changed.
                 nodeIndexer.update();
             }
             else

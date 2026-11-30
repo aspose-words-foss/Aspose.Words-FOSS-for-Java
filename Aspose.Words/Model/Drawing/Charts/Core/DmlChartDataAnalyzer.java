@@ -13,7 +13,7 @@ import com.aspose.ms.System.msString;
 import com.aspose.MathUtil;
 import java.util.Collections;
 import com.aspose.ms.System.Collections.msArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.StringToObjDictionary;
 import com.aspose.DoubleList;
@@ -344,7 +344,7 @@ class DmlChartDataAnalyzer
             return list;
         }
 
-        HashMap<Integer, String> categoryByIndex = new HashMap<Integer, String>();
+        LinkedHashMap<Integer, String> categoryByIndex = new LinkedHashMap<Integer, String>();
         for (DmlChartValue value : categories)
         {
             DmlChartMultiLvlValue multiLevelValue = (DmlChartMultiLvlValue)value;

@@ -35,7 +35,7 @@ import com.aspose.StreamUtil;
 import com.aspose.ArrayUtil;
 import com.aspose.ms.System.msObject;
 import com.aspose.Language;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import org.testng.annotations.DataProvider;
 
@@ -787,7 +787,7 @@ public class TestExportDocx
 
 
     /// <summary>
-    /// Test is concerned with changes for issue WORDSNET-14928
+    /// Test is concerned with changes for issue WORDSNET-14928.
     /// Checks output result after add a new line to the document.
     /// </summary>
     @Test
@@ -815,7 +815,7 @@ public class TestExportDocx
 
 
     /// <summary>
-    /// Test is concerned with changes for issue WORDSNET-14928
+    /// Test is concerned with changes for issue WORDSNET-14928.
     /// Checks output result after add grouped lines to the document.
     /// </summary>
     @Test
@@ -955,7 +955,7 @@ public class TestExportDocx
     }
 
     /// <summary>
-    /// Related to WORDSNET-9970
+    /// Related to WORDSNET-9970.
     /// The case with "FOPC" format shows, that content of the custom XML can not be cleared.
     /// Such document can not be opened in the Word, so was decided to remove entire problematic part.
     /// </summary>
@@ -1111,7 +1111,7 @@ public class TestExportDocx
 
 
     /// <summary>
-    /// WORDSNET-17319 Tests related and few found issues.
+    /// WORDSNET-17319. Tests related and few found issues.
     /// </summary>
     /// <remarks>
     /// AM. Currently issue is fixed by forcing ShowingPlaceholder but it can be also fixed by changing type of SDT.
@@ -1276,7 +1276,7 @@ public class TestExportDocx
     }
 
     /// <summary>
-    /// Related to WORDSNET-18081
+    /// Related to WORDSNET-18081.
     /// Checks that special characters from the glossary document also converted.
     /// </summary>
     @Test
@@ -1747,7 +1747,7 @@ public class TestExportDocx
     }
 
     /// <summary>
-    /// Related with WORDSNET-22189
+    /// Related with WORDSNET-22189.
     /// Checks that namespaces for document part are written correctly. It may cause that
     /// "storeItemChecksum" will be ignored by the Word.
     /// </summary>
@@ -1843,7 +1843,7 @@ public class TestExportDocx
 
     /// <summary>
     /// WORDSNET-23386 Aspose.Words produces invalid document after open/save/open/save.
-    /// Duplicate of the WORDSNET-23287
+    /// Duplicate of the WORDSNET-23287.
     /// </summary>
     @Test
     public void test23386() throws Exception
@@ -1878,7 +1878,7 @@ public class TestExportDocx
 
 
     /// <summary>
-    /// Additional testing for WORDSNET-23785
+    /// Additional testing for WORDSNET-23785.
     /// Tests that Nil border is preserved.
     /// </summary>
     @Test (groups = "SingleThreadGroup")
@@ -1891,7 +1891,7 @@ public class TestExportDocx
     }
 
     /// <summary>
-    /// Additional testing for WORDSNET-23785
+    /// Additional testing for WORDSNET-23785.
     /// Tests that InvariantCulture locale is preserved.
     /// </summary>
     @Test (groups = "SingleThreadGroup")
@@ -1944,7 +1944,7 @@ public class TestExportDocx
         TestUtil.executeValidator(doc, SaveFormat.DOCX);
 
         // Expected glossary bookmarks.
-        HashMap<String, ArrayList<String>> bookmarksMap = new HashMap<String, ArrayList<String>>();
+        LinkedHashMap<String, ArrayList<String>> bookmarksMap = new LinkedHashMap<String, ArrayList<String>>();
         ArrayList<String> list = new ArrayList<String>(); { list.add("Bookmark1"); list.add("Bookmark2"); list.add("Bookmark3"); }
         msDictionary.add(bookmarksMap, "Building Block 1", list);
         list = new ArrayList<String>(); { list.add("Bookmark2"); list.add("Bookmark3"); }
@@ -1967,7 +1967,7 @@ public class TestExportDocx
     }
 
     /// <summary>
-    /// Related with WORDSNET-24513
+    /// Related with WORDSNET-24513.
     /// Checks the case when glossary contains building blocks with duplicated names and guids.
     /// </summary>
     @Test
@@ -1976,7 +1976,7 @@ public class TestExportDocx
         Document doc = TestUtil.open("ExportDocx\\Test24513BuildingBlocksDuplicate.dotx");
         TestUtil.executeValidator(doc, SaveFormat.DOCX);
 
-        HashMap<String, ArrayList<String>> bookmarksMap = new HashMap<String, ArrayList<String>>();
+        LinkedHashMap<String, ArrayList<String>> bookmarksMap = new LinkedHashMap<String, ArrayList<String>>();
         ArrayList<String> list = new ArrayList<String>(); { list.add("Bookmark2"); list.add("Bookmark3"); }
         msDictionary.add(bookmarksMap, "Building Block 2", list);
         list = new ArrayList<String>(); { list.add("Bookmark3"); }
@@ -1986,7 +1986,7 @@ public class TestExportDocx
         checkBuildingBlockBookmarks(doc, bookmarksMap);
     }
 
-    private void checkBuildingBlockBookmarks(Document doc, HashMap<String, ArrayList<String>> expectedBookmarksMap)
+    private void checkBuildingBlockBookmarks(Document doc, LinkedHashMap<String, ArrayList<String>> expectedBookmarksMap)
     {
         for (BuildingBlock buildingBlock : (Iterable<BuildingBlock>) doc.getGlossaryDocument().getBuildingBlocks())
         {
@@ -2031,7 +2031,7 @@ public class TestExportDocx
     }
 
     /// <summary>
-    /// WORDSNET-25597 - Artifacts are shows after open/save documents
+    /// WORDSNET-25597 Artifacts are shows after open/save documents
     /// Allow non zero line width for None borders.
     /// </summary>
     @Test

@@ -11,15 +11,29 @@ import com.aspose.ms.System.Text.RegularExpressions.Regex;
 import com.aspose.ms.System.Text.RegularExpressions.RegexOptions;
 
 
-/// <summary>
-/// Implements the IF field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>Compares the values designated by the expressions <see cref="LeftExpression"/> and <see cref="RightExpression"/>
-/// in comparison using the operator designated by <see cref="ComparisonOperator"/>.</p>
-/// <p>A field in the following format will be used as a mail merge source: { IF 0 = 0 "{PatientsNameFML}" "" \* MERGEFORMAT }</p>
-/// </remarks>
+/**
+ * Implements the IF field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Compares the values designated by the expressions {@link com.aspose.words.FieldIf#getLeftExpression()} / {@link com.aspose.words.FieldIf#setLeftExpression(java.lang.String)} and {@link com.aspose.words.FieldIf#getRightExpression()} / {@link com.aspose.words.FieldIf#setRightExpression(java.lang.String)} in comparison using the operator designated by {@link com.aspose.words.FieldIf#getComparisonOperator()} / {@link com.aspose.words.FieldIf#setComparisonOperator(java.lang.String)}.
+ * </p>
+ * <p>
+ * A field in the following format will be used as a mail merge source: { IF 0 = 0 "{PatientsNameFML}" "" \* MERGEFORMAT }
+ * </p>
+ * </p>
+ */
 public class FieldIf extends Field implements IMergeFieldSurrogate
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -100,6 +114,10 @@ public class FieldIf extends Field implements IMergeFieldSurrogate
         return new FieldIfComparisonExpression(getFieldCodeCache());
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public String /*IMergeFieldSurrogate.*/getMergeFieldName()
     {
@@ -107,12 +125,20 @@ public class FieldIf extends Field implements IMergeFieldSurrogate
         return msString.trimEnd(msString.trimStart(WordUtil.trimDoubleQuotes(fieldName), '{'), '}');
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IMergeFieldSurrogate.*/canWorkAsMergeField()
     {
         return false;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IMergeFieldSurrogate.*/isMergeValueRequired()
     {
@@ -140,42 +166,76 @@ public class FieldIf extends Field implements IMergeFieldSurrogate
         return comparisonExpression.getFalseResultArgument();
     }
 
-    /// <summary>
-    /// Gets or sets the left part of the comparison expression.
-    /// </summary>
+    /**
+     * Gets the left part of the comparison expression.
+     *
+     * @return The left part of the comparison expression.
+     */
     public String getLeftExpression() { return getFieldCodeCache().getArgumentAsString(LEFT_EXPRESSION_ARGUMENT_INDEX, false); }
+    /**
+     * Sets the left part of the comparison expression.
+     *
+     * @param value The left part of the comparison expression.
+     */
     public void setLeftExpression(String value) throws Exception { getFieldCodeCache().setArgument(LEFT_EXPRESSION_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets the comparison operator.
-    /// </summary>
+    /**
+     * Gets the comparison operator.
+     *
+     * @return The comparison operator.
+     */
     public String getComparisonOperator() { return getFieldCodeCache().getArgumentAsString(COMPARISON_OPERATOR_ARGUMENT_INDEX); }
+    /**
+     * Sets the comparison operator.
+     *
+     * @param value The comparison operator.
+     */
     public void setComparisonOperator(String value) throws Exception { getFieldCodeCache().setArgument(COMPARISON_OPERATOR_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets the right part of the comparison expression.
-    /// </summary>
+    /**
+     * Gets the right part of the comparison expression.
+     *
+     * @return The right part of the comparison expression.
+     */
     public String getRightExpression() { return getFieldCodeCache().getArgumentAsString(RIGHT_EXPRESSION_ARGUMENT_INDEX, false); }
+    /**
+     * Sets the right part of the comparison expression.
+     *
+     * @param value The right part of the comparison expression.
+     */
     public void setRightExpression(String value) throws Exception { getFieldCodeCache().setArgument(RIGHT_EXPRESSION_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets the text displayed if the comparison expression is true.
-    /// </summary>
+    /**
+     * Gets the text displayed if the comparison expression is true.
+     *
+     * @return The text displayed if the comparison expression is true.
+     */
     public String getTrueText() { return getFieldCodeCache().getArgumentAsString(TRUE_TEXT_ARGUMENT_INDEX); }
+    /**
+     * Sets the text displayed if the comparison expression is true.
+     *
+     * @param value The text displayed if the comparison expression is true.
+     */
     public void setTrueText(String value) throws Exception { getFieldCodeCache().setArgument(TRUE_TEXT_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets the text displayed if the comparison expression is <c>false</c>.
-    /// </summary>
+    /**
+     * Gets the text displayed if the comparison expression is {@code false}.
+     *
+     * @return The text displayed if the comparison expression is {@code false}.
+     */
     public String getFalseText() { return getFieldCodeCache().getArgumentAsString(FALSE_TEXT_ARGUMENT_INDEX); }
+    /**
+     * Sets the text displayed if the comparison expression is {@code false}.
+     *
+     * @param value The text displayed if the comparison expression is {@code false}.
+     */
     public void setFalseText(String value) throws Exception { getFieldCodeCache().setArgument(FALSE_TEXT_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Evaluates the condition.
-    /// </summary>
-    /// <returns>
-    /// A <see cref="FieldIfComparisonResult"/> value that represents the result of the condition evaluation.
-    /// </returns>
+    /**
+     * Evaluates the condition.
+     *
+     * @return A {@link com.aspose.words.FieldIfComparisonResult} value that represents the result of the condition evaluation. The returned value is one of {@link com.aspose.words.FieldIfComparisonResult} constants.
+     */
     public /*FieldIfComparisonResult*/int evaluateCondition() throws Exception
     {
         Constant result = evaluateComparisonResult();

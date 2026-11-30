@@ -6,33 +6,33 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the possible positions for tick marks.
-/// </summary>
+/**
+ * Specifies the possible positions for tick marks.
+ */
 public /*enum*/ final class AxisTickMark
 {
     private AxisTickMark(){}
     
     // Corresponds ST_TickMark simple type (5.7.3.49).
 
-    /// <summary>
-    /// Specifies that the tick marks shall cross the axis.
-    /// </summary>
+    /**
+     * Specifies that the tick marks shall cross the axis.
+     */
     public static final int CROSS = 0;
 
-    /// <summary>
-    /// Specifies that the tick marks shall be inside the plot area.
-    /// </summary>
+    /**
+     * Specifies that the tick marks shall be inside the plot area.
+     */
     public static final int INSIDE = 1;
 
-    /// <summary>
-    /// Specifies that the tick marks shall be outside the plot area.
-    /// </summary>
+    /**
+     * Specifies that the tick marks shall be outside the plot area.
+     */
     public static final int OUTSIDE = 2;
 
-    /// <summary>
-    /// Specifies that there shall be no tick marks.
-    /// </summary>
+    /**
+     * Specifies that there shall be no tick marks.
+     */
     public static final int NONE = 3;
     
     /// <summary>

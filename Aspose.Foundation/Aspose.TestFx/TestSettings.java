@@ -7,7 +7,7 @@ package com.aspose;
 
 import com.aspose.ms.java.collections.StringSwitchMap;
 import java.util.Map;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.msString;
 import com.aspose.ms.System.StringSplitOptions;
 import com.aspose.ms.System.IO.File;
@@ -112,7 +112,7 @@ public /*static*/ class TestSettings
         synchronized (gValuesLock)
         {
             init();
-            return new HashMap<String, TestSetting>(gValues);
+            return new LinkedHashMap<String, TestSetting>(gValues);
         }
     }
 
@@ -238,7 +238,7 @@ public /*static*/ class TestSettings
     public static boolean getIgnoreWebTests() throws Exception { return is(B_NOWEB); }
 
     /// <summary>
-    /// WORDSNET-21914 Enable PDF validation on CI server.
+    /// WORDSNET-21914: Enable PDF validation on CI server.
     /// Indicates whether the config is loaded from %USERPROFILE%\Aspose folder (global for all test assemblies)
     /// or from current test assembly output folder (unique for any test assembly).
     /// </summary>
@@ -352,7 +352,7 @@ public /*static*/ class TestSettings
 
     private static void loadDefaults() throws Exception
     {
-        gValues = new HashMap<String, TestSetting>();
+        gValues = new LinkedHashMap<String, TestSetting>();
 
         int index = 0;
         set(index++, B_NOPDFVALIDATION, true, "Do not validate PDF output");
@@ -469,7 +469,7 @@ public /*static*/ class TestSettings
         return System.getProperty("user.home");
     }
 
-    private static HashMap<String, TestSetting> gValues;
+    private static LinkedHashMap<String, TestSetting> gValues;
     private static Object gValuesLock = new Object();
 
     private static final String TEST_CONFIG_FILE_NAME = "TestSettings.config";

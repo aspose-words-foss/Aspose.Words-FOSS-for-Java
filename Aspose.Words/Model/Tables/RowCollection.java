@@ -8,10 +8,16 @@ package com.aspose.words;
 import com.aspose.ms.System.Collections.msArrayList;
 
 
-/// <summary>
-/// Provides typed access to a collection of <see cref="Row"/> nodes.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-tables/">Working with Tables</a> documentation article.</para>
-/// </summary>
+/**
+ * Provides typed access to a collection of {@link com.aspose.words.Row} nodes.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-tables/">
+ * Working with Tables
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class RowCollection extends NodeCollection<Row>
 {
     RowCollection(CompositeNode parent)
@@ -20,17 +26,38 @@ public class RowCollection extends NodeCollection<Row>
 	
     }
 
-    /// <summary>
-    /// Retrieves a <see cref="Row"/> at the given index.
-    /// </summary>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="NodeCollection.IndexerCommon"]/*'/>
-    /// <param name="index">An index into the collection.</param>
+    /**
+     * Retrieves a {@link com.aspose.words.Row} at the given index.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The index is zero-based.
+     * </p>
+     * <p>
+     * Negative indexes are allowed and indicate access from the back of the collection. For example -1 means the last item, -2 means the second before last and so on.
+     * </p>
+     * <p>
+     * If index is greater than or equal to the number of items in the list, this returns a null reference.
+     * </p>
+     * <p>
+     * If index is negative and its absolute value is greater than the number of items in the list, this returns a null reference.
+     * </p>
+     * </p>
+     *
+     * @param index An index into the collection.
+     * @return The corresponding {@link com.aspose.words.Row} value.
+     */
     public /*new*/ Row get(int index) { return (Row)super.get(index); }
 
-    /// <summary>
-    /// Copies all rows from the collection to a new array of rows.
-    /// </summary>
-    /// <returns>An array of rows.</returns>
+    /**
+     * Copies all rows from the collection to a new array of rows.
+     *
+     * @return An array of rows.
+     */
     public /*new*/ Row[] toArray()
     {
         return msArrayList.toArray(this.<Row>toList(), new Row[0]);

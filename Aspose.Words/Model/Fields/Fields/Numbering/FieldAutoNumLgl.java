@@ -7,13 +7,24 @@ package com.aspose.words;
 
 import com.aspose.ms.java.collections.StringSwitchMap;
 
-/// <summary>
-/// Implements the AUTONUMLGL field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Inserts an automatic number in legal format.
-/// </remarks>
+/**
+ * Implements the AUTONUMLGL field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Inserts an automatic number in legal format.
+ * </p>
+ */
 public class FieldAutoNumLgl extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ NodeRange getFakeResult() throws Exception
@@ -21,16 +32,30 @@ public class FieldAutoNumLgl extends Field implements IFieldCodeTokenInfoProvide
         return FieldNumUtil.getFakeResultNodeRange(this);
     }
 
-    /// <summary>
-    /// Gets or sets whether to display the number without a trailing period.
-    /// </summary>
+    /**
+     * Gets whether to display the number without a trailing period.
+     *
+     * @return Whether to display the number without a trailing period.
+     */
     public boolean getRemoveTrailingPeriod() { return getFieldCodeCache().hasSwitch(REMOVE_TRAILING_PERIOD_SWITCH); }
+    /**
+     * Sets whether to display the number without a trailing period.
+     *
+     * @param value Whether to display the number without a trailing period.
+     */
     public void setRemoveTrailingPeriod(boolean value) throws Exception { getFieldCodeCache().setSwitch(REMOVE_TRAILING_PERIOD_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the separator character to be used.
-    /// </summary>
+    /**
+     * Gets the separator character to be used.
+     *
+     * @return The separator character to be used.
+     */
     public String getSeparatorCharacter() { return getFieldCodeCache().getSwitchArgumentAsString(SEPARATOR_CHARACTER_SWITCH); }
+    /**
+     * Sets the separator character to be used.
+     *
+     * @param value The separator character to be used.
+     */
     public void setSeparatorCharacter(String value) throws Exception { getFieldCodeCache().setSwitch(SEPARATOR_CHARACTER_SWITCH, value); }
 
     /// <summary>
@@ -38,6 +63,10 @@ public class FieldAutoNumLgl extends Field implements IFieldCodeTokenInfoProvide
     /// </summary>
     char getSeparatorCharacterCore() { return FieldNumUtil.getSeparatorCharacterCore(getSeparatorCharacter()); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

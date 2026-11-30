@@ -28,14 +28,19 @@ class CssBorder
     /// </summary>
     private CssBorder(boolean isAwBorder)
     {
+        isHidden(false);
+        isNull(false);
+        isNil(false);
+
         mLineStyle = LineStyle.NONE;
         mCssLineStyle = "";
+
         mLineWidth = 0.0;
         mCssLineWidth = 0.0;
+
         mColorInternal = DrColor.EMPTY;
-        mIsHidden = false;
-        mIsUndefined = true;
-        isNil(false);
+
+        isUndefined(true);
         isAwBorder(isAwBorder);
     }
 
@@ -200,11 +205,11 @@ class CssBorder
     {
         // Rule 1: Borders with the 'border-style' of 'hidden' take precedence over all other conflicting borders.
         // Any border with this value suppresses all borders at this location.
-        if (mIsHidden && !other.isHidden())
+        if (isHidden() && !other.isHidden())
             return 1;
-        if (mIsHidden && other.isHidden())
+        if (isHidden() && other.isHidden())
             return 0;
-        if (!mIsHidden && other.isHidden())
+        if (!isHidden() && other.isHidden())
             return -1;
 
         // Rule 2: Borders with a style of 'none' have the lowest priority. Only if the border properties of all the elements meeting at this
@@ -238,12 +243,78 @@ class CssBorder
     /// <summary>
     /// Applies CSS border style, width and color styles to a model border.
     /// </summary>
+    /// <remarks>
+    /// This is an older method that applies standard CSS styles only and don't apply custom styles that we use for
+    /// HTML round-trip.
+    /// </remarks>
     void toModelBorder(Border modelBorder)
     {
         modelBorder.setLineStyleInternal(mLineStyle);
         modelBorder.setLineWidthSafe(mLineWidth);
         modelBorder.setColorInternal(mColorInternal);
-        modelBorder.isNil(isNil());
+    }
+
+    /// <summary>
+    /// Applies CSS border style, width and color styles to a new model border.
+    /// </summary>
+    /// <remarks>
+    /// This is a newer method that also applies 'null', 'nil', 'none' styles used for HTML round-trip.
+    /// </remarks>
+    /// <returns>
+    /// A model border instance with CSS styling applied. Can be <c>null</c>.
+    /// </returns>
+    Border toModelBorder()
+    {
+        if (!isVisibleOrAwBorder())
+        {
+            return null;
+        }
+        if (isAwBorder() && isNull())
+        {
+            return null;
+        }
+
+        Border modelBorder = new Border();
+        if (isAwBorder())
+        {
+            if (isNil())
+            {
+                modelBorder.isNil(true);
+                return modelBorder;
+            }
+            if (isNone())
+            {
+                modelBorder.setLineStyle(LineStyle.NONE);
+                return modelBorder;
+            }
+        }
+
+        modelBorder.setLineStyleInternal(mLineStyle);
+        modelBorder.setLineWidthSafe(mLineWidth);
+        modelBorder.setColorInternal(mColorInternal);
+        return modelBorder;
+    }
+
+    /// <summary>
+    /// Applies CSS border style, width and color styles to a new model border and stores that border in the provided
+    /// collection.
+    /// </summary>
+    /// <remarks>
+    /// This is a newer method that also applies 'null', 'nil', 'none' styles used for HTML round-trip.
+    /// If the CSS border style declares a 'null' or invisible border, the specified attribute of the collection will be
+    /// cleared and no border will be created and stored.
+    /// </remarks>
+    void toModelBorder(AttrCollection attrCollection, int key)
+    {
+        Border border = toModelBorder();
+        if (border != null)
+        {
+            attrCollection.setAttr(key, border);
+        }
+        else
+        {
+            attrCollection.remove(key);
+        }
     }
 
     /// <summary>
@@ -251,7 +322,7 @@ class CssBorder
     /// </summary>
     void toStroke(Stroke stroke)
     {
-        if (mIsHidden)
+        if (isHidden())
         {
             stroke.setOn(false);
             return;
@@ -526,19 +597,29 @@ class CssBorder
 
         if (lineStyleValue.getFirstValue().equals(CssValue.Hidden))
         {
-            mIsHidden = true;
-            mIsUndefined = false;
+            isHidden(true);
+            isUndefined(false);
         }
-        else if (lineStyleValue.getFirstValue().equals(CssValue.None))
+        else if (lineStyleValue.getFirstValue().equals(CssValue.Null))
         {
+            isNull(true);
+            isNil(true);
             mLineStyle = LineStyle.NONE;
-            mIsUndefined = false;
+            isUndefined(false);
         }
         else if (lineStyleValue.getFirstValue().equals(CssValue.Nil))
         {
-            mLineStyle = LineStyle.NONE;
+            isNull(false);
             isNil(true);
-            mIsUndefined = false;
+            mLineStyle = LineStyle.NONE;
+            isUndefined(false);
+        }
+        else if (lineStyleValue.getFirstValue().equals(CssValue.None))
+        {
+            isNull(false);
+            isNil(false);
+            mLineStyle = LineStyle.NONE;
+            isUndefined(false);
         }
         else
         {
@@ -548,11 +629,11 @@ class CssBorder
             if ((mLineStyle != LineStyle.NONE) &&
                 (!MathUtil.isZero(mLineWidth) || preserveZeroWidthBorderStyle))
             {
-                // WORDSNET-15436 ExportImport: Roundtrip border width
+                // FIX 15436 - ExportImport: Roundtrip border width
                 if (convertBorderWidthToLineWidth)
                     convertBorderWidthToLineWidthAfterImport();
 
-                mIsUndefined = false;
+                isUndefined(false);
                 mColorInternal = color;
             }
             else
@@ -674,30 +755,46 @@ class CssBorder
     /// <summary>
     /// Indicates whether the border style is 'hidden'.
     /// </summary>
-    boolean isHidden() { return mIsHidden; }
+    boolean isHidden() { return mIsHidden; }; private void isHidden(boolean value) { mIsHidden = value; };
+
+    private boolean mIsHidden;
+
+    /// <summary>
+    /// Indicates whether the border style is 'null'.
+    /// </summary>
+    boolean isNull() { return mIsNull; }; private void isNull(boolean value) { mIsNull = value; };
+
+    private boolean mIsNull;
+
+    /// <summary>
+    /// Indicates whether the border style is 'nil'.
+    /// </summary>
+    boolean isNil() { return mIsNil; }; private void isNil(boolean value) { mIsNil = value; };
+
+    private boolean mIsNil;
 
     /// <summary>
     /// Indicates whether the border style is 'none'.
     /// </summary>
     boolean isNone() { return mLineStyle == LineStyle.NONE; }
 
-    boolean isNil() { return mIsNil; }; private void isNil(boolean value) { mIsNil = value; };
-
-    private boolean mIsNil;
-
     /// <summary>
     /// Indicates whether the border is undefined.
     /// </summary>
-    boolean isUndefined() { return mIsUndefined; }
+    boolean isUndefined() { return mIsUndefined; }; private void isUndefined(boolean value) { mIsUndefined = value; };
+
+    private boolean mIsUndefined;
 
     /// <summary>
     /// Indicates whether the border is visible.
     /// </summary>
-    boolean isVisible() { return !(mIsUndefined || mIsHidden || isNone()); }
+    boolean isVisible() { return !(isUndefined() || isHidden() || isNull() || isNil() || isNone()); }
 
     boolean isAwBorder() { return mIsAwBorder; }; private void isAwBorder(boolean value) { mIsAwBorder = value; };
 
     private boolean mIsAwBorder;
+
+    boolean isVisibleOrAwBorder() { return isVisible() || isAwBorder(); }
 
     private static double getBorderWidthValue(CssValue cssValue)
     {
@@ -728,13 +825,11 @@ class CssBorder
     private static /*final*/ CssBorder G_EMPTY = new CssBorder(false);
 
     private /*LineStyle*/int mLineStyle;
-    private double mLineWidth;
-    private DrColor mColorInternal;
-    private boolean mIsHidden;
     private String mCssLineStyle;
-    private boolean mIsUndefined;
+    private double mLineWidth;
     private double mCssLineWidth;
     private double mCssBorderWidth;
+    private DrColor mColorInternal;
 
     static/* CssBorder()*/
     {

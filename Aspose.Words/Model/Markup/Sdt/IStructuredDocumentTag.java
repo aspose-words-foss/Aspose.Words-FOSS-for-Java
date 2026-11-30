@@ -8,127 +8,213 @@ package com.aspose.words;
 import java.awt.Color;
 
 
-/// <summary>
-/// Interface to define a common data for <see cref="StructuredDocumentTag"/> and <see cref="StructuredDocumentTagRangeStart"/>.
-/// </summary>
+/**
+ * Interface to define a common data for {@link com.aspose.words.StructuredDocumentTag} and {@link com.aspose.words.StructuredDocumentTagRangeStart}.
+ */
 public interface IStructuredDocumentTag
 {
-    /// <summary>
-    /// Removes just this SDT node itself, but keeps the content of it inside the document tree.
-    /// </summary>
+    /**
+     * Removes just this SDT node itself, but keeps the content of it inside the document tree.
+     */
     public void removeSelfOnly() throws Exception;
 
-    /// <summary>
-    /// Returns a live collection of child nodes that match the specified types.
-    /// </summary>
+    /**
+     * Returns a live collection of child nodes that match the specified types.
+     */
     public NodeCollection getChildNodes(/*NodeType*/int nodeType, boolean isDeep);
 
-    /// <summary>
-    /// Returns true if this instance is a ranged (multi-section) structured document tag.
-    /// </summary>
+    /**
+     * Returns true if this instance is a ranged (multi-section) structured document tag.
+     *
+     * @return True if this instance is a ranged (multi-section) structured document tag.
+     */
     public boolean isMultiSection();
 
-    /// <summary>
-    /// Returns Node object that implements this interface.
-    /// </summary>
+    /**
+     * Returns Node object that implements this interface.
+     *
+     * @return Node object that implements this interface.
+     */
     public Node getNode();
 
-    /// <summary>
-    /// <para>Specifies a unique read-only persistent numerical Id for this <b>SDT</b>.</para>
-    /// </summary>
+    /**
+     * <p>
+     * Specifies a unique read-only persistent numerical Id for this <b>SDT</b>.
+     * </p>
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getId();
 
-    /// <summary>
-    /// Specifies a tag associated with the current SDT node.
-    /// Can not be null.
-    /// </summary>
-    public String getTag(); public void setTag(String value);
+    /**
+     * Specifies a tag associated with the current SDT node. Can not be null.
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
+    public String getTag();
+    /**
+     * Specifies a tag associated with the current SDT node. Can not be null.
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
+    public void setTag(String value);
 
-    /// <summary>
-    /// Specifies the friendly name associated with this <b>SDT</b>.
-    /// Can not be null.
-    /// </summary>
-    public String getTitle(); public void setTitle(String value);
+    /**
+     * Specifies the friendly name associated with this <b>SDT</b>. Can not be null.
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
+    public String getTitle();
+    /**
+     * Specifies the friendly name associated with this <b>SDT</b>. Can not be null.
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
+    public void setTitle(String value);
 
-    /// <summary>
-    /// Gets the <see cref="BuildingBlock"/> containing placeholder text which should be displayed when this SDT run contents are empty, 
-    /// the associated mapped XML element is empty as specified via the <see cref="XmlMapping"/> element
-    /// or the <see cref="IsShowingPlaceholderText"/> element is true. 
-    /// </summary>
-    /// <remarks>Can be null, meaning that the placeholder is not applicable for this Sdt.</remarks>
+    /**
+     * Gets the {@link com.aspose.words.BuildingBlock} containing placeholder text which should be displayed when this SDT run contents are empty, the associated mapped XML element is empty as specified via the {@link com.aspose.words.IStructuredDocumentTag#getXmlMapping()} element or the {@link com.aspose.words.IStructuredDocumentTag#isShowingPlaceholderText()} / {@link com.aspose.words.IStructuredDocumentTag#isShowingPlaceholderText(boolean)} element is true.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Can be null, meaning that the placeholder is not applicable for this Sdt.
+     * </p>
+     *
+     * @return The {@link com.aspose.words.BuildingBlock} containing placeholder text which should be displayed when this SDT run contents are empty, the associated mapped XML element is empty as specified via the {@link com.aspose.words.IStructuredDocumentTag#getXmlMapping()} element or the {@link com.aspose.words.IStructuredDocumentTag#isShowingPlaceholderText()} / {@link com.aspose.words.IStructuredDocumentTag#isShowingPlaceholderText(boolean)} element is true.
+     */
     public BuildingBlock getPlaceholder();
 
-    /// <summary>
-    /// <para>Gets or sets Name of the <see cref="BuildingBlock"/> containing placeholder text.</para>
-    /// </summary>
-    /// <exception cref="InvalidOperationException">Throw if BuildingBlock with this name <see cref="BuildingBlock.Name"/> is not present in <see cref="Document.GlossaryDocument"/>.</exception>
+    /**
+     * <p>
+     * Gets or sets Name of the {@link com.aspose.words.BuildingBlock} containing placeholder text.
+     * </p>
+     *
+     * @throws java.lang.IllegalStateException Throw if BuildingBlock with this name {@link com.aspose.words.BuildingBlock#getName()} / {@link com.aspose.words.BuildingBlock#setName(java.lang.String)} is not present in {@link com.aspose.words.Document#getGlossaryDocument()} / {@link com.aspose.words.Document#setGlossaryDocument(com.aspose.words.GlossaryDocument)}.
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public 
+    /**
+     * <p>
+     * Gets or sets Name of the {@link com.aspose.words.BuildingBlock} containing placeholder text.
+     * </p>
+     *
+     * @throws java.lang.IllegalStateException Throw if BuildingBlock with this name {@link com.aspose.words.BuildingBlock#getName()} / {@link com.aspose.words.BuildingBlock#setName(java.lang.String)} is not present in {@link com.aspose.words.Document#getGlossaryDocument()} / {@link com.aspose.words.Document#setGlossaryDocument(com.aspose.words.GlossaryDocument)}.
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     String getPlaceholderName() throws Exception; public void setPlaceholderName(String value) throws Exception;
 
-    /// <summary>
-    /// Gets or sets the appearance of the structured document tag.
-    /// </summary>
-    public /*SdtAppearance*/int getAppearance(); public void setAppearance(/*SdtAppearance*/int value);
+    /**
+     * Gets the appearance of the structured document tag.
+     *
+     * @return The appearance of the structured document tag. The returned value is one of {@link com.aspose.words.SdtAppearance} constants.
+     */
+    public /*SdtAppearance*/int getAppearance();
+    /**
+     * Sets the appearance of the structured document tag.
+     *
+     * @param value The appearance of the structured document tag. The value must be one of {@link com.aspose.words.SdtAppearance} constants.
+     */
+    public void setAppearance(/*SdtAppearance*/int value);
 
-    /// <summary>
-    /// <para>
-    /// Specifies whether the content of this <b>SDT</b> shall be interpreted to contain placeholder text
-    /// (as opposed to regular text contents within the SDT). 
-    /// </para>
-    /// <para>
-    /// if set to true, this state shall be resumed (showing placeholder text) upon opening this document.
-    /// </para>
-    /// </summary>
-    public boolean isShowingPlaceholderText(); public void isShowingPlaceholderText(boolean value);
+    /**
+     * <p>
+     * Specifies whether the content of this <b>SDT</b> shall be interpreted to contain placeholder text (as opposed to regular text contents within the SDT).
+     * </p>
+     * <p>
+     * if set to true, this state shall be resumed (showing placeholder text) upon opening this document.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
+    public boolean isShowingPlaceholderText();
+    /**
+     * <p>
+     * Specifies whether the content of this <b>SDT</b> shall be interpreted to contain placeholder text (as opposed to regular text contents within the SDT).
+     * </p>
+     * <p>
+     * if set to true, this state shall be resumed (showing placeholder text) upon opening this document.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
+    public void isShowingPlaceholderText(boolean value);
 
-    /// <summary>
-    /// Gets the level at which this <b>SDT</b> occurs in the document tree.
-    /// </summary>
+    /**
+     * Gets the level at which this <b>SDT</b> occurs in the document tree.
+     *
+     * @return The level at which this <b>SDT</b> occurs in the document tree. The returned value is one of {@link com.aspose.words.MarkupLevel} constants.
+     */
     public /*MarkupLevel*/int getLevel();
 
-    /// <summary>
-    /// Gets type of this <b>Structured document tag</b>.
-    /// </summary>
+    /**
+     * Gets type of this <b>Structured document tag</b>.
+     *
+     * @return Type of this <b>Structured document tag</b>. The returned value is one of {@link com.aspose.words.SdtType} constants.
+     */
     public /*SdtType*/int getSdtType();
 
-    /// <summary>
-    /// When set to true, this property will prohibit a user from deleting this <b>SDT</b>.
-    /// </summary>
-    public boolean getLockContentControl(); public void setLockContentControl(boolean value);
+    /**
+     * When set to true, this property will prohibit a user from deleting this <b>SDT</b>.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
+    public boolean getLockContentControl();
+    /**
+     * When set to true, this property will prohibit a user from deleting this <b>SDT</b>.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
+    public void setLockContentControl(boolean value);
 
-    /// <summary>
-    /// When set to true, this property will prohibit a user from editing the contents of this <b>SDT</b>.
-    /// </summary>
-    public boolean getLockContents(); public void setLockContents(boolean value);
+    /**
+     * When set to true, this property will prohibit a user from editing the contents of this <b>SDT</b>.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
+    public boolean getLockContents();
+    /**
+     * When set to true, this property will prohibit a user from editing the contents of this <b>SDT</b>.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
+    public void setLockContents(boolean value);
 
-    /// <summary>
-    /// Gets or sets the color of the structured document tag.
-    /// </summary>
-    public Color getColor(); public void setColor(Color value);
+    /**
+     * Gets the color of the structured document tag.
+     *
+     * @return The color of the structured document tag.
+     */
+    public Color getColor();
+    /**
+     * Sets the color of the structured document tag.
+     *
+     * @param value The color of the structured document tag.
+     */
+    public void setColor(Color value);
 
-    /// <summary>
-    /// Gets an object that represents the mapping of this structured document tag to XML data
-    /// in a custom XML part of the current document.
-    /// </summary>
-    /// <remarks>
-    /// You can use the <see cref="Markup.XmlMapping.SetMapping(CustomXmlPart,string,string)"/> method of this object to map 
-    /// a structured document tag to XML data.
-    /// </remarks>
-    /// <dev> 
-    /// If this element is present and the parent Sdt is not of a rich text type, then the current
-    /// value of the Sdt shall be determined by finding the XML element (if any) which is
-    /// determined by the attributes on this element.
-    /// See Iso29500, chapter 1, 17.5.2.6 dataBinding (XML Mapping).
-    /// If DataBinding information does not result in an XML element, then the
-    /// application can use any algorithm desired to find the closest available match. If this information does result in an
-    /// XML element, then the contents of that element shall be used to replace the current run content within the
-    /// document.
-    /// </dev>
+    /**
+     * Gets an object that represents the mapping of this structured document tag to XML data in a custom XML part of the current document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * You can use the {@link com.aspose.words.XmlMapping#setMapping(com.aspose.words.CustomXmlPart, java.lang.String, java.lang.String)} method of this object to map a structured document tag to XML data.
+     * </p>
+     *
+     * @return An object that represents the mapping of this structured document tag to XML data in a custom XML part of the current document.
+     */
     public XmlMapping getXmlMapping();
 
-    /// <summary>
-    /// Gets a string that represents the XML contained within the node in the <see cref="SaveFormat.FlatOpc"/> format.
-    /// </summary>
+    /**
+     * Gets a string that represents the XML contained within the node in the {@link com.aspose.words.SaveFormat#FLAT_OPC} format.
+     *
+     * @return A string that represents the XML contained within the node in the {@link com.aspose.words.SaveFormat#FLAT_OPC} format.
+     */
     public 
     String getWordOpenXML() throws Exception;
 }

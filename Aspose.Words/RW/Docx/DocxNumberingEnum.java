@@ -73,7 +73,7 @@ class DocxNumberingEnum
 
     static /*ListType*/int docxToListType(String value)
     {
-        // WORDSNET-26739 An incorrect value in the WML file, we need to default to multi-level list to read such files reliably.
+        // FIX 26739 An incorrect value in the WML file, we need to default to multi-level list to read such files reliably.
         return (/*ListType*/int)G_LIST_TYPE_MAP.getValue(value, (int)ListType.HYBRID_MULTI_LEVEL);
     }
 

@@ -7,16 +7,14 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Implement this interface if you want to receive notifications and control how
-/// Aspose.Words saves document parts when exporting a document to <see cref="Words.SaveFormat.Html"/> 
-/// or <see cref="Words.SaveFormat.Epub"/> format.
-/// </summary>
+/**
+ * Implement this interface if you want to receive notifications and control how Aspose.Words saves document parts when exporting a document to {@link com.aspose.words.SaveFormat#HTML} or {@link com.aspose.words.SaveFormat#EPUB} format.
+ */
 public interface IDocumentPartSavingCallback
 {
-    /// <summary>
-    /// Called when Aspose.Words is about to save a document part.
-    /// </summary>
+    /**
+     * Called when Aspose.Words is about to save a document part.
+     */
     public void documentPartSaving(DocumentPartSavingArgs args) throws Exception;
 }
 

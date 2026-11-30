@@ -6,47 +6,63 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Allows to specify the type of a <see cref="VbaReference"/> object.
-/// </summary>
+/**
+ * Allows to specify the type of a {@link com.aspose.words.VbaReference} object.
+ */
 public /*enum*/ final class VbaReferenceType
 {
     private VbaReferenceType(){}
     
-    /// <summary>
-    /// Specifies an Automation type library reference type.
-    /// </summary>
-    /// <remarks>
-    /// This type corresponds to 2.3.4.2.2.5 REFERENCEREGISTERED Record of [MS-OVBA]:
-    /// https://docs.microsoft.com/en-us/openspecs/office_file_formats/ms-ovba/6c39388e-96f5-4b93-b90a-ae625a063fcf 
-    /// </remarks>
+    /**
+     * Specifies an Automation type library reference type.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This type corresponds to 2.3.4.2.2.5 REFERENCEREGISTERED Record of [MS-OVBA]: https://docs.microsoft.com/en-us/openspecs/office_file_formats/ms-ovba/6c39388e-96f5-4b93-b90a-ae625a063fcf
+     * </p>
+     */
     public static final int REGISTERED = 0x0d;
 
-    /// <summary>
-    /// Specified an external VBA project reference type.
-    /// </summary>
-    /// <remarks>
-    /// This type corresponds to 2.3.4.2.2.6 REFERENCEPROJECT Record of [MS-OVBA]:
-    /// https://docs.microsoft.com/en-us/openspecs/office_file_formats/ms-ovba/08280eb0-d628-495c-867f-5985ed020142 
-    /// </remarks>
+    /**
+     * Specified an external VBA project reference type.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This type corresponds to 2.3.4.2.2.6 REFERENCEPROJECT Record of [MS-OVBA]: https://docs.microsoft.com/en-us/openspecs/office_file_formats/ms-ovba/08280eb0-d628-495c-867f-5985ed020142
+     * </p>
+     */
     public static final int PROJECT = 0x0e;
 
-    /// <summary>
-    /// Specifies an original Automation type library reference type.
-    ///  </summary>
-    /// <remarks>
-    /// This type corresponds to 2.3.4.2.2.4 REFERENCEORIGINAL Record of [MS-OVBA]:
-    /// https://docs.microsoft.com/en-us/openspecs/office_file_formats/ms-ovba/3ba66994-8c7a-4634-b2da-f9331ace6686 
-    /// </remarks>
+    /**
+     * Specifies an original Automation type library reference type.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This type corresponds to 2.3.4.2.2.4 REFERENCEORIGINAL Record of [MS-OVBA]: https://docs.microsoft.com/en-us/openspecs/office_file_formats/ms-ovba/3ba66994-8c7a-4634-b2da-f9331ace6686
+     * </p>
+     */
     public static final int ORIGINAL = 0x33;
 
-    /// <summary>
-    /// Specifies a twiddled type library reference type.
-    ///  </summary>
-    /// <remarks>
-    /// This type corresponds to 2.3.4.2.2.3 REFERENCECONTROL Record of [MS-OVBA]:
-    /// https://docs.microsoft.com/en-us/openspecs/office_file_formats/ms-ovba/d64485fa-8562-4726-9c5e-11e8f01a81c0 
-    /// </remarks>
+    /**
+     * Specifies a twiddled type library reference type.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This type corresponds to 2.3.4.2.2.3 REFERENCECONTROL Record of [MS-OVBA]: https://docs.microsoft.com/en-us/openspecs/office_file_formats/ms-ovba/d64485fa-8562-4726-9c5e-11e8f01a81c0
+     * </p>
+     */
     public static final int CONTROL = 0x2f;
     
     /// <summary>

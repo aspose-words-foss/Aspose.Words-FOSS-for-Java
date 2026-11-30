@@ -47,7 +47,7 @@ class Iso29500ComplianceEnforcer
 
         final String SCHEMA_URI = "http://schemas.microsoft.com/office/word";
 
-        // WORDSNET-4777 Add compatibilityMode in order to suppress "Compatibility Mode" ribbon in MS Word.
+        // See FIX 4777, Add compatibilityMode in order to suppress "Compatibility Mode" ribbon in MS Word.
         if (co.getMswVersion() >= MsWordVersionCore.WORD_2003)
             verifyExistenceOrSetProperty(co, "compatibilityMode", SCHEMA_URI, 
                 FormatterPal.intToStr((int)co.getMswVersion()), upgradeForIsoStrict);
@@ -56,7 +56,7 @@ class Iso29500ComplianceEnforcer
         {
             // Without these MS Word 2013 turns compatibility mode on the document.
 
-            // WORDSNET-13797 Do not force this setting to be 1 for Word2007 files unless we explicitly upgrade to ISO Strict.
+            // FIX 13797. Do not force this setting to be 1 for Word2007 files unless we explicitly upgrade to ISO Strict.
             String overrideTableStyleFontSizeAndJustification = getTargetCompatibilityOptionValue(upgradeForIsoStrict, co.getMswVersion());
 
             verifyExistenceOrSetProperty(co, "overrideTableStyleFontSizeAndJustification", SCHEMA_URI, 

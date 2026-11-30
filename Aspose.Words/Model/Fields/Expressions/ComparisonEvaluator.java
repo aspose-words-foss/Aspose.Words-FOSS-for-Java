@@ -195,11 +195,11 @@ class ComparisonEvaluator
 
         if (!areWildcardsAllowed || !hasWildcards)
         {
-            // WORDSNET-4640 Use the StringSort order for comparing.
+            // FIX 4640. Use the StringSort order for comparing.
             return compareDoubles(StringUtil.compareStringSort(leftOperand, rightOperand), 0.0);
         }
 
-        // WORDSNET-5692 Replacing self-written wildcard search algorithm with Regex-based one.
+        // Jira 5692 Replacing self-written wildcard search algorithm with Regex-based one.
         // We don't use static Regex method here as we don't want this Regex to be cached because its pattern is dynamic.
         Regex regex = new Regex(getRegexPattern(rightOperand, leftOperand));
         return regex.isMatch(leftOperand) == isEqualityOperator();

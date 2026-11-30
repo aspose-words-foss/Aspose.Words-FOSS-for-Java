@@ -91,10 +91,10 @@ public class TestVba extends UnifiedTestsBase
     /// Also checks the document events.
     /// Also checks how macros can be programmatically removed.
     ///
-    /// WORDSNET-829 Document OnOpen event no longer fires when opened and saved.
+    /// Defect 829 (fixed) - Document OnOpen event no longer fires when opened and saved.
     /// Really obscure and undocumented behavior from MS Word, cannot solve quickly.
     ///
-    /// WORDSNET-9658 Macros are no longer visible in the Macros window.
+    /// Defect 9658 (fixed) - Macros are no longer visible in the Macros window.
     /// The problem was that vbaData.xml was not processed.
     /// </summary>
     //JAVA: method is internalized
@@ -766,7 +766,7 @@ public class TestVba extends UnifiedTestsBase
 
     /// <summary>
     /// Compression and decompression of [MS-OVBA] examples.
-    /// Core test for WORDSNET-18697
+    /// Core test for WORDSNET-18697.
     /// </summary>
     private static void testCompressionDecompression(String inputText, String expectedCompressedOutput, String expectedDecompressedOutput) throws Exception
     {

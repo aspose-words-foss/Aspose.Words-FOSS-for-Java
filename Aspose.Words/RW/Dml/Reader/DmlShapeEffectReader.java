@@ -202,7 +202,7 @@ class DmlShapeEffectReader extends DmlReaderBase
 
         getXmlReader().moveToElement();
 
-        // WORDSNET-20570 Added resilience to not allow 'null' color for non-empty shadow effect in model.
+        // FIX 20570. Added resilience to not allow 'null' color for non-empty shadow effect in model.
         DmlColor color = DmlColorReader.readColor(getXmlReader(), getComplianceInfo());
         outerShadowEffect.setColor((color == null) ? DmlColor.EMPTY : color);
 

@@ -155,7 +155,7 @@ import com.aspose.ConvertUtilCore;
             (c >= 0xFE70 && c <= 0xFEFF))
             return CharacterCategory.COMPLEX_SCRIPT;
 
-        // WORDSNET-17222 Add detection of the Thai Unicode range.
+        // FIX 17222 - Add detection of the Thai Unicode range.
         if (CharacterClassifier.isThai((char)c))
             return CharacterCategory.COMPLEX_SCRIPT;
 
@@ -808,7 +808,7 @@ import com.aspose.ConvertUtilCore;
     {
         //See http://www.cl.cam.ac.uk/~mgk25/iso-paper.html for more info on paper sizes.
         //Also http://en.wikipedia.org/wiki/Paper_size
-        // WORDSNET-19250 Corrected values for Folio, Ledger and Quarto.
+        // FIX 19250 Corrected values for Folio, Ledger and Quarto.
         int paperSizeCount = EnumUtilPal.getEffectiveArrayLength((20));
         G_PAPER_SIZES = new /*Size*/long[paperSizeCount];
         G_PAPER_SIZES[(int)PaperSize.A3] = ConvertUtilCore.mmToTwip(297.0, 420.0);

@@ -53,7 +53,7 @@ class CommentValidatorItem
 
     boolean isEmptyRange()
     {
-        // WORDSNET-4661 Code assumes that comment range start/end are children of the same parent but it's not true for
+        // FIX 4661. Code assumes that comment range start/end are children of the same parent but it's not true for
         // defect file. Fix avoids to remove such range nodes.
         if(!isSameParent())
             return false;

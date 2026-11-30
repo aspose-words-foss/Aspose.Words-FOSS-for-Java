@@ -6,47 +6,60 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the variant for a gradient fill.
-/// </summary>
-/// <remarks>
-/// Corresponds to the four variants on the Gradient tab in the Fill Effects dialog box in Word.
-/// </remarks>
+/**
+ * Specifies the variant for a gradient fill.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Corresponds to the four variants on the Gradient tab in the Fill Effects dialog box in Word.
+ * </p>
+ */
 public /*enum*/ final class GradientVariant
 {
     private GradientVariant(){}
     
-    /// <summary>
-    /// Gradient variant 'None'.
-    /// </summary>
+    /**
+     * Gradient variant 'None'.
+     */
     public static final int NONE = 0;
 
-    /// <summary>
-    /// Gradient variant 1.
-    /// </summary>
+    /**
+     * Gradient variant 1.
+     */
     public static final int VARIANT_1 = 1;
 
-    /// <summary>
-    /// Gradient variant 2.
-    /// </summary>
+    /**
+     * Gradient variant 2.
+     */
     public static final int VARIANT_2 = 2;
 
-    /// <summary>
-    /// Gradient variant 3.
-    /// </summary>
-    /// <remarks>
-    /// This variant is not applicable to gradient fill with the style <see cref="GradientStyle.FromCenter"/>,
-    /// if object has markup language <see cref="ShapeMarkupLanguage.Vml"/>.
-    /// </remarks>
+    /**
+     * Gradient variant 3.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This variant is not applicable to gradient fill with the style {@link com.aspose.words.GradientStyle#FROM_CENTER}, if object has markup language {@link com.aspose.words.ShapeMarkupLanguage#VML}.
+     * </p>
+     */
     public static final int VARIANT_3 = 3;
 
-    /// <summary>
-    /// Gradient variant 4.
-    /// </summary>
-    /// <remarks>
-    /// This variant is not applicable to gradient fill with the style <see cref="GradientStyle.FromCenter"/>,
-    /// if object has markup language <see cref="ShapeMarkupLanguage.Vml"/>.
-    /// </remarks>
+    /**
+     * Gradient variant 4.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This variant is not applicable to gradient fill with the style {@link com.aspose.words.GradientStyle#FROM_CENTER}, if object has markup language {@link com.aspose.words.ShapeMarkupLanguage#VML}.
+     * </p>
+     */
     public static final int VARIANT_4 = 4;
     
     /// <summary>

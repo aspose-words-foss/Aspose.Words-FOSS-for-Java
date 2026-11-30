@@ -6,40 +6,39 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Determines the flow of the text layout in a textbox. 
-/// </summary>
-/// <seealso cref="TextBox.LayoutFlow"/>
-/// <dev>
-/// Do not renumber. The values are from the RTF spec.
-/// </dev>
+/**
+ * Determines the flow of the text layout in a textbox.
+ *
+ * @see com.aspose.words.TextBox#getLayoutFlow()
+ * @see com.aspose.words.TextBox#setLayoutFlow(int)
+ */
 public /*enum*/ final class LayoutFlow
 {
     private LayoutFlow(){}
     
-    /// <summary>
-    /// Text is displayed horizontally.
-    /// </summary>
+    /**
+     * Text is displayed horizontally.
+     */
     public static final int HORIZONTAL = 0;
-    /// <summary>
-    /// Ideographic text is displayed vertically.
-    /// </summary>
+    /**
+     * Ideographic text is displayed vertically.
+     */
     public static final int TOP_TO_BOTTOM_IDEOGRAPHIC = 1;
-    /// <summary>
-    /// Text is displayed vertically.
-    /// </summary>
+    /**
+     * Text is displayed vertically.
+     */
     public static final int BOTTOM_TO_TOP = 2;
-    /// <summary>
-    /// Text is displayed vertically.
-    /// </summary>
+    /**
+     * Text is displayed vertically.
+     */
     public static final int TOP_TO_BOTTOM = 3;
-    /// <summary>
-    /// Ideographic text is displayed horizontally.
-    /// </summary>
+    /**
+     * Ideographic text is displayed horizontally.
+     */
     public static final int HORIZONTAL_IDEOGRAPHIC = 4;
-    /// <summary>
-    /// Text is displayed vertically.
-    /// </summary>
+    /**
+     * Text is displayed vertically.
+     */
     public static final int VERTICAL = 5;
     
     /// <summary>

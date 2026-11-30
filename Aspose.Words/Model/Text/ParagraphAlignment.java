@@ -7,61 +7,61 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies text alignment in a paragraph.
-/// </summary>
+/**
+ * Specifies text alignment in a paragraph.
+ */
 public /*enum*/ final class ParagraphAlignment
 {
     private ParagraphAlignment(){}
     
-    /// <summary>
-    /// Text is aligned to the left.
-    /// </summary>
+    /**
+     * Text is aligned to the left.
+     */
     public static final int LEFT = 0;
 
-    /// <summary>
-    /// Text is centered horizontally.
-    /// </summary>
+    /**
+     * Text is centered horizontally.
+     */
     public static final int CENTER = 1;
 
-    /// <summary>
-    /// Text is aligned to the right.
-    /// </summary>
+    /**
+     * Text is aligned to the right.
+     */
     public static final int RIGHT = 2;
 
-    /// <summary>
-    /// Text is aligned to both left and right.
-    /// </summary>
+    /**
+     * Text is aligned to both left and right.
+     */
     public static final int JUSTIFY = 3;
 
-    /// <summary>
-    /// Text is evenly distributed.
-    /// </summary>
+    /**
+     * Text is evenly distributed.
+     */
     public static final int DISTRIBUTED = 4;
 
-    /// <summary>
-    /// Arabic only. Kashida length for text is extended to a medium length determined by the consumer.
-    /// </summary>
+    /**
+     * Arabic only. Kashida length for text is extended to a medium length determined by the consumer.
+     */
     public static final int ARABIC_MEDIUM_KASHIDA = 5;
 
-    /// <summary>
-    /// Arabic only. Kashida length for text is extended to its widest possible length.
-    /// </summary>
+    /**
+     * Arabic only. Kashida length for text is extended to its widest possible length.
+     */
     public static final int ARABIC_HIGH_KASHIDA = 7;
 
-    /// <summary>
-    /// Arabic only. Kashida length for text is extended to a slightly longer length.
-    /// </summary>
+    /**
+     * Arabic only. Kashida length for text is extended to a slightly longer length.
+     */
     public static final int ARABIC_LOW_KASHIDA = 8;
 
-    /// <summary>
-    /// Thai only. Text is justified with an optimization for Thai.
-    /// </summary>
+    /**
+     * Thai only. Text is justified with an optimization for Thai.
+     */
     public static final int THAI_DISTRIBUTED = 9;
 
-    /// <summary>
-    /// The only Math element in a line, aligned as 'Centered As Group'.
-    /// </summary>
+    /**
+     * The only Math element in a line, aligned as 'Centered As Group'.
+     */
     public static final int MATH_ELEMENT_CENTER_AS_GROUP = 10;
     
     /// <summary>

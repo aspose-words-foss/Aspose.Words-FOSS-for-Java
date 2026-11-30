@@ -194,7 +194,7 @@ public class TestAltChunk
     }
 
     /// <summary>
-    /// Related to WORDSNET-16555
+    /// Related to WORDSNET-16555.
     /// The case, when first element in the document body is not "AltChunk" document.
     /// </summary>
     @Test

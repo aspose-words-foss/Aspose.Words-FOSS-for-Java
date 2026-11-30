@@ -174,7 +174,7 @@ class TableValidator
             return VisitorAction.CONTINUE;
         }
 
-        // WORDSNET-905 MS Word 2000 crashes if the first cell is merged to previous.
+        // FIX 905 - MS Word 2000 crashes if the first cell is merged to previous.
         Cell firstCell = row.getFirstCell();
         if (firstCell.getCellPr().getHorizontalMerge() == CellMerge.PREVIOUS)
             firstCell.getCellPr().setHorizontalMerge(CellMerge.FIRST);
@@ -293,16 +293,16 @@ class TableValidator
             if(!cell.getCellPr().contains(CellAttr.PREFERRED_WIDTH))
                 cell.getCellPr().setPreferredWidth(PreferredWidth.AUTO);
 
-        // WORDSNET-956 A cell needs at least one paragraph to be valid.
+        // FIX 956 - A cell needs at least one paragraph to be valid.
         cell.ensureMinimum();
 
-        // WORDSNET-5164 RK At first we want to validate width to make sure we don't write zero width to the file.
+        // FIX 5164 RK At first we want to validate width to make sure we don't write zero width to the file.
         // But also, if the width had to be corrected because it was zero it is a good update to recalculate the table to update width.
         // Recalculation of the table will produce better results because validation performs only a basic correction.
         if (cell.getCellPr().validateWidth())
         {
             warn(WarningType.MINOR_FORMATTING_LOSS, WarningStrings.TABLE_VALIDATOR_INVALID_CELL_WIDTH);
-            // WORDSJAVA-898 Table.setAllowAutoFit(false) takes much time as compared to Table.setAllowAutoFit(true)
+            // FIX WORDSJAVA-898: Table.setAllowAutoFit(false) takes much time as compared to Table.setAllowAutoFit(true)
             // If the table contains 1000 cells (e.g. 1000 rows and 1 column) then UpdateLayout() is invoked 1000 times.
             // UpdateLayout() calculates width of each cell by invoking TableLayouter.CalculateColumnLayoutWidths().
             // Thus the inner loop in TableLayouter.CalculateColumnLayoutWidths() may be executed up to 1000 * 1000 times.
@@ -314,7 +314,7 @@ class TableValidator
             }
         }
 
-        // WORDSNET-17118 Cells padding values have to be casted to the two bytes integers, according to the Word behavior.
+        // FIX 17118 - Cells padding values have to be casted to the two bytes integers, according to the Word behavior.
         validateCellPadding(cell);
 
         ThemeColorUpdater.update(cell);

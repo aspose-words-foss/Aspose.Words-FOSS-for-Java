@@ -6,37 +6,39 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how text is wrapped around a shape or picture.
-/// </summary>
-/// <seealso cref="ShapeBase.WrapType"/>
+/**
+ * Specifies how text is wrapped around a shape or picture.
+ *
+ * @see com.aspose.words.ShapeBase#getWrapType()
+ * @see com.aspose.words.ShapeBase#setWrapType(int)
+ */
 public /*enum*/ final class WrapType
 {
     private WrapType(){}
     
-    /// <summary>
-    /// No text wrapping around the shape. The shape is placed behind or in front of text.
-    /// </summary>
+    /**
+     * No text wrapping around the shape. The shape is placed behind or in front of text.
+     */
     public static final int NONE = 3;
-    /// <summary>
-    /// The shape remains on the same layer as text and treated as a character.
-    /// </summary>
+    /**
+     * The shape remains on the same layer as text and treated as a character.
+     */
     public static final int INLINE = 0;
-    /// <summary>
-    /// The text stops at the top of the shape and restarts on the line below the shape.
-    /// </summary>
+    /**
+     * The text stops at the top of the shape and restarts on the line below the shape.
+     */
     public static final int TOP_BOTTOM = 1;
-    /// <summary>
-    /// Wraps text around all sides of the square bounding box of the shape.
-    /// </summary>
+    /**
+     * Wraps text around all sides of the square bounding box of the shape.
+     */
     public static final int SQUARE = 2;
-    /// <summary>
-    /// Wraps tightly around the edges of the shape, instead of wrapping around the bounding box.
-    /// </summary>
+    /**
+     * Wraps tightly around the edges of the shape, instead of wrapping around the bounding box.
+     */
     public static final int TIGHT = 4;
-    /// <summary>
-    /// Same as Tight, but wraps inside any parts of the shape that are open.
-    /// </summary>
+    /**
+     * Same as Tight, but wraps inside any parts of the shape that are open.
+     */
     public static final int THROUGH = 5;
     
     /// <summary>

@@ -12,39 +12,41 @@ import com.aspose.Language;
 import com.aspose.LocaleClassifier;
 
 
-/// <summary>
-/// Represents a Microsoft Word document field.
-/// <para>To learn more, visit the <ms><see href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</see></ms><java><a href="https://docs.aspose.com/words/java/working-with-fields/">Working with Fields</a></java> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>A field in a Word document is a complex structure consisting of multiple nodes that include field start,
-/// field code, field separator, field result and field end. Fields can be nested, contain rich content and span
-/// multiple paragraphs or sections in a document. The <see cref="Field"/> class is a "facade" object that provides
-/// properties and methods that allow to work with a field as a single object. </para>
-///
-/// <para>The <see cref="Start"/>, <see cref="Separator"/> and <see cref="End"/> properties point to the
-/// field start, separator and end nodes of the field respectively.</para>
-///
-/// <para>The content between the field start and separator is the field code. The content between the
-/// field separator and field end is the field result. The field code typically consists of one or more
-/// <see cref="Run"/> objects that specify instructions. The processing application is expected to execute
-/// the field code to calculate the field result.</para>
-///
-/// <para>The process of calculating field results is called the field update. Aspose.Words can update field
-/// results of most of the field types in exactly the same way as Microsoft Word does it. Most notably,
-/// Aspose.Words can calculate results of even the most complex formula fields. To calculate the field
-/// result of a single field use the <see cref="Update()"/> method. To update fields in the whole document
-/// use <see cref="Aspose.Words.Document.UpdateFields"/>.</para>
-///
-/// <para>You can get the plain text version of the field code using the <see cref="GetFieldCode(bool)"/> method.
-/// You can get and set the plain text version of the field result using the <see cref="Result"/> property.
-/// Both the field code and field result can contain complex content, such as nested fields, paragraphs, shapes,
-/// tables and in this case you might want to work with the field nodes directly if you need more control.</para>
-///
-/// <para>You do not create instances of the <see cref="Field"/> class directly.
-/// To create a new field use the <see cref="DocumentBuilder.InsertField(string)"/> method.</para>
-///
-/// </remarks>
+/**
+ * Represents a Microsoft Word document field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * A field in a Word document is a complex structure consisting of multiple nodes that include field start, field code, field separator, field result and field end. Fields can be nested, contain rich content and span multiple paragraphs or sections in a document. The {@link com.aspose.words.Field} class is a "facade" object that provides properties and methods that allow to work with a field as a single object.
+ * </p>
+ * <p>
+ * The {@link com.aspose.words.Field#getStart()}, {@link com.aspose.words.Field#getSeparator()} and {@link com.aspose.words.Field#getEnd()} properties point to the field start, separator and end nodes of the field respectively.
+ * </p>
+ * <p>
+ * The content between the field start and separator is the field code. The content between the field separator and field end is the field result. The field code typically consists of one or more {@link com.aspose.words.Run} objects that specify instructions. The processing application is expected to execute the field code to calculate the field result.
+ * </p>
+ * <p>
+ * The process of calculating field results is called the field update. Aspose.Words can update field results of most of the field types in exactly the same way as Microsoft Word does it. Most notably, Aspose.Words can calculate results of even the most complex formula fields. To calculate the field result of a single field use the {@link com.aspose.words.Field#update()} method. To update fields in the whole document use {@link com.aspose.words.Document#updateFields()}.
+ * </p>
+ * <p>
+ * You can get the plain text version of the field code using the {@link com.aspose.words.Field#getFieldCode(boolean)} method. You can get and set the plain text version of the field result using the {@link com.aspose.words.Field#getResult()} / {@link com.aspose.words.Field#setResult(java.lang.String)} property. Both the field code and field result can contain complex content, such as nested fields, paragraphs, shapes, tables and in this case you might want to work with the field nodes directly if you need more control.
+ * </p>
+ * <p>
+ * You do not create instances of the {@link com.aspose.words.Field} class directly. To create a new field use the {@link com.aspose.words.DocumentBuilder#insertField(java.lang.String)} method.
+ * </p>
+ * </p>
+ */
 public class Field
 {
     protected Field()
@@ -99,21 +101,19 @@ public class Field
             parseFieldCode();
     }
 
-    /// <summary>
-    /// Returns text between field start and field separator (or field end if there is no separator).
-    /// Both field code and field result of child fields are included.
-    /// </summary>
+    /**
+     * Returns text between field start and field separator (or field end if there is no separator). Both field code and field result of child fields are included.
+     */
     public String getFieldCode()
     {
         return getFieldCode(true);
     }
 
-    /// <summary>
-    /// Returns text between field start and field separator (or field end if there is no separator).
-    /// </summary>
-    /// <param name="includeChildFieldCodes">
-    /// <c>true</c> if child field codes should be included.
-    /// </param>
+    /**
+     * Returns text between field start and field separator (or field end if there is no separator).
+     *
+     * @param includeChildFieldCodes {@code true} if child field codes should be included.
+     */
     public String getFieldCode(boolean includeChildFieldCodes)
     {
         return mBundle.getFieldCode(includeChildFieldCodes);
@@ -147,10 +147,9 @@ public class Field
         mBundle.determineFieldType();
     }
 
-    /// <summary>
-    /// Removes the field from the document. Returns a node right after the field. If the field's end is the last child
-    /// of its parent node, returns its parent paragraph. If the field is already removed, returns <c>null</c>.
-    /// </summary>
+    /**
+     * Removes the field from the document. Returns a node right after the field. If the field's end is the last child of its parent node, returns its parent paragraph. If the field is already removed, returns {@code null}.
+     */
     public /*virtual*/ Node remove() throws Exception
     {
         return FieldReplacer.remove(this);
@@ -175,20 +174,19 @@ public class Field
         NodeRemover.remove(getSeparator(), false, getEnd(), false, FieldUtil.getFieldResultRemovalNodeJoinMode(this));
     }
 
-    /// <summary>
-    /// Performs the field update. Throws if the field is being updated already.
-    /// </summary>
+    /**
+     * Performs the field update. Throws if the field is being updated already.
+     */
     public void update() throws Exception
     {
         update(false);
     }
 
-    /// <summary>
-    /// Performs a field update. Throws if the field is being updated already.
-    /// </summary>
-    /// <param name="ignoreMergeFormat">
-    /// If <c>true</c> then direct field result formatting is abandoned, regardless of the MERGEFORMAT switch, otherwise normal update is performed.
-    /// </param>
+    /**
+     * Performs a field update. Throws if the field is being updated already.
+     *
+     * @param ignoreMergeFormat If {@code true} then direct field result formatting is abandoned, regardless of the MERGEFORMAT switch, otherwise normal update is performed.
+     */
     public void update(boolean ignoreMergeFormat) throws Exception
     {
         if (isUpdating())
@@ -208,16 +206,24 @@ public class Field
             getFormat().getGeneralFormats().addOrRemove(GeneralFormat.MERGE_FORMAT, mergeFormat);
     }
 
-    /// <summary>
-    /// Performs the field unlink.
-    /// </summary>
-    /// <remarks>
-    /// <para>Replaces the field with its most recent result.</para>
-    /// <para>Some fields, such as XE (Index Entry) fields and SEQ (Sequence) fields, cannot be unlinked.</para>
-    /// </remarks>
-    /// <returns>
-    /// <c>true</c> if the field has been unlinked, otherwise <c>false</c>.
-    /// </returns>
+    /**
+     * Performs the field unlink.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Replaces the field with its most recent result.
+     * </p>
+     * <p>
+     * Some fields, such as XE (Index Entry) fields and SEQ (Sequence) fields, cannot be unlinked.
+     * </p>
+     * </p>
+     *
+     * @return {@code true} if the field has been unlinked, otherwise {@code false}.
+     */
     public boolean unlink() throws Exception
     {
         if (!isUnlinkable())
@@ -375,7 +381,7 @@ public class Field
         // Code snippet for BIDI resolving below is copied from the last version of FieldUpdateCleanupActionMergeTextField
         // class, which is removed for now. However, this code seems to be error prone in case of AttrBoolEx.Same.
         // But there's no more suitable options, so leave as it is.
-        // WORDSNET-8416 Some fields use the parent paragraph's BIDI attribute in this case.
+        // FIX 8416. Some fields use the parent paragraph's BIDI attribute in this case.
         switch (getType())
         {
             case FieldType.FIELD_PAGE:
@@ -489,10 +495,9 @@ public class Field
         }
     }
 
-    /// <summary>
-    /// Returns the value, indicating whether the old field result must be stored during a field result update
-    /// (for example, to compare the old field result with the new one).
-    /// </summary>
+    /**
+     * Returns the value, indicating whether the old field result must be stored during a field result update (for example, to compare the old field result with the new one).
+     */
     protected /*virtual*/ boolean needStoreOldResultNodes()
     {
         if (FieldUtil.getSeparatorPresence(getType()) == FieldSeparatorPresence.NEVER)
@@ -554,14 +559,18 @@ public class Field
     /// </summary>
     boolean isInHeaderFooter() { return getStart().getAncestor(NodeType.HEADER_FOOTER) != null; }
 
-    /// <summary>
-    /// Gets the node that represents the start of the field.
-    /// </summary>
+    /**
+     * Gets the node that represents the start of the field.
+     *
+     * @return The node that represents the start of the field.
+     */
     public FieldStart getStart() { return mBundle.getStart(); }
 
-    /// <summary>
-    /// Gets the node that represents the field separator. Can be <c>null</c>.
-    /// </summary>
+    /**
+     * Gets the node that represents the field separator. Can be {@code null}.
+     *
+     * @return The node that represents the field separator.
+     */
     public FieldSeparator getSeparator()
     {
         if (mBundle.hasSeparator() == getEnd().hasSeparator())
@@ -574,22 +583,33 @@ public class Field
         return mBundle.getSeparator();
     }
 
-    /// <summary>
-    /// Gets the node that represents the field end.
-    /// </summary>
+    /**
+     * Gets the node that represents the field end.
+     *
+     * @return The node that represents the field end.
+     */
     public FieldEnd getEnd() { return mBundle.getEnd(); }
 
 
-    /// <summary>
-    /// Gets the Microsoft Word field type.
-    /// </summary>
+    /**
+     * Gets the Microsoft Word field type.
+     *
+     * @return The Microsoft Word field type. The returned value is one of {@link com.aspose.words.FieldType} constants.
+     */
     
     public /*virtual*/ /*FieldType*/int getType() { return getStart().getFieldType(); }
 
-    /// <summary>
-    /// Gets or sets text that is between the field separator and field end.
-    /// </summary>
+    /**
+     * Gets text that is between the field separator and field end.
+     *
+     * @return Text that is between the field separator and field end.
+     */
     public String getResult() { return getResult(false); }
+    /**
+     * Sets text that is between the field separator and field end.
+     *
+     * @param value Text that is between the field separator and field end.
+     */
     public void setResult(String value) throws Exception
     {
         ArgumentUtil.checkNotNull(value, "value");
@@ -611,13 +631,19 @@ public class Field
         return new TextResultApplier(this, result);
     }
 
-    /// <summary>
-    /// Gets the text that represents the displayed field result.
-    /// </summary>
-    /// <remarks>
-    /// The <see cref="Words.Document.UpdateListLabels"/> method must be called to obtain correct value for the
-    /// <see cref="FieldListNum"/>, <see cref="FieldAutoNum"/>, <see cref="FieldAutoNumOut"/> and <see cref="FieldAutoNumLgl"/> fields.
-    /// </remarks>
+    /**
+     * Gets the text that represents the displayed field result.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The {@link com.aspose.words.Document#updateListLabels()} method must be called to obtain correct value for the {@link com.aspose.words.FieldListNum}, {@link com.aspose.words.FieldAutoNum}, {@link com.aspose.words.FieldAutoNumOut} and {@link com.aspose.words.FieldAutoNumLgl} fields.
+     * </p>
+     *
+     * @return The text that represents the displayed field result.
+     */
     public String getDisplayResult() throws Exception
     {
         NodeRange fakeResult = getFakeResult();
@@ -654,16 +680,30 @@ public class Field
         return false;
     }
 
-    /// <summary>
-    /// Gets or sets whether the field is locked (should not recalculate its result).
-    /// </summary>
+    /**
+     * Gets whether the field is locked (should not recalculate its result).
+     *
+     * @return Whether the field is locked (should not recalculate its result).
+     */
     public boolean isLocked() { return mBundle.isLocked(); }
+    /**
+     * Sets whether the field is locked (should not recalculate its result).
+     *
+     * @param value Whether the field is locked (should not recalculate its result).
+     */
     public void isLocked(boolean value) { mBundle.isLocked(value); }
 
-    /// <summary>
-    /// Gets or sets whether the current result of the field is no longer correct (stale) due to other modifications made to the document.
-    /// </summary>
+    /**
+     * Gets whether the current result of the field is no longer correct (stale) due to other modifications made to the document.
+     *
+     * @return Whether the current result of the field is no longer correct (stale) due to other modifications made to the document.
+     */
     public boolean isDirty() { return mBundle.isDirty(); }
+    /**
+     * Sets whether the current result of the field is no longer correct (stale) due to other modifications made to the document.
+     *
+     * @param value Whether the current result of the field is no longer correct (stale) due to other modifications made to the document.
+     */
     public void isDirty(boolean value) { mBundle.isDirty(value); }
 
     /// <summary>
@@ -686,15 +726,19 @@ public class Field
     /// </summary>
     boolean hasFieldCodeCache() { return mFieldCodeCache != null; }
 
-    /// <summary>
-    /// Gets a <see cref="FieldFormat"/> object that provides typed access to field's formatting.
-    /// </summary>
+    /**
+     * Gets a {@link com.aspose.words.FieldFormat} object that provides typed access to field's formatting.
+     *
+     * @return A {@link com.aspose.words.FieldFormat} object that provides typed access to field's formatting.
+     */
     public FieldFormat getFormat() { return (mFieldFormatCache != null ? mFieldFormatCache : (mFieldFormatCache = new FieldFormat(this))); }
 
-    /// <summary>
-    /// Gets or sets the LCID of the field.
-    /// </summary>
-    /// <seealso cref="FieldUpdateCultureSource.FieldCode"/>
+    /**
+     * Gets the LCID of the field.
+     *
+     * @see com.aspose.words.FieldUpdateCultureSource#FIELD_CODE
+     * @return The LCID of the field.
+     */
     public int getLocaleId()
     {
         return getFieldCodeCache().getBidi()
@@ -702,6 +746,12 @@ public class Field
             : getFieldCodeCache().getLanguageId();
     }
 
+    /**
+     * Sets the LCID of the field.
+     *
+     * @see com.aspose.words.FieldUpdateCultureSource#FIELD_CODE
+     * @param value The LCID of the field.
+     */
     public void setLocaleId(int value)
     {
         /*Language*/int language = (/*Language*/int)value;

@@ -7,13 +7,24 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Implements the GLOSSARY field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Inserts a glossary entry.
-/// </remarks>
+/**
+ * Implements the GLOSSARY field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Inserts a glossary entry.
+ * </p>
+ */
 public class FieldGlossary extends Field implements IFieldAutoTextCode
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -21,10 +32,17 @@ public class FieldGlossary extends Field implements IFieldAutoTextCode
         return FieldAutoTextUpdater.update(this);
     }
 
-    /// <summary>
-    /// Gets or sets the name of the glossary entry to insert.
-    /// </summary>
+    /**
+     * Gets the name of the glossary entry to insert.
+     *
+     * @return The name of the glossary entry to insert.
+     */
     public String getEntryName() { return getFieldCodeCache().getArgumentAsString(ENTRY_NAME_ARGUMENT_INDEX); }
+    /**
+     * Sets the name of the glossary entry to insert.
+     *
+     * @param value The name of the glossary entry to insert.
+     */
     public void setEntryName(String value) throws Exception { getFieldCodeCache().setArgument(ENTRY_NAME_ARGUMENT_INDEX, value); }
 
     //JAVA-deleted Namesake Explicit Interface Implementation property:

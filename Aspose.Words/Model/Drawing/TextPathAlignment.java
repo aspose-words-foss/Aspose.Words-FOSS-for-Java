@@ -7,37 +7,39 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// WordArt alignment.
-/// </summary>
-/// <seealso cref="TextPath.TextPathAlignment"/>
+/**
+ * WordArt alignment.
+ *
+ * @see com.aspose.words.TextPath#getTextPathAlignment()
+ * @see com.aspose.words.TextPath#setTextPathAlignment(int)
+ */
 public /*enum*/ final class TextPathAlignment
 {
     private TextPathAlignment(){}
     
-    /// <summary>
-    /// Stretch each line of text to fit width.
-    /// </summary>
+    /**
+     * Stretch each line of text to fit width.
+     */
     public static final int STRETCH = 0;      
-    /// <summary>
-    /// Center text on width.
-    /// </summary>
+    /**
+     * Center text on width.
+     */
     public static final int CENTER = 1;       
-    /// <summary>
-    /// Left justify.
-    /// </summary>
+    /**
+     * Left justify.
+     */
     public static final int LEFT = 2;         
-    /// <summary>
-    /// Right justify.
-    /// </summary>
+    /**
+     * Right justify.
+     */
     public static final int RIGHT = 3;        
-    /// <summary>
-    /// Spread letters out to fit width.
-    /// </summary>
+    /**
+     * Spread letters out to fit width.
+     */
     public static final int LETTER_JUSTIFY = 4;   
-    /// <summary>
-    /// Spread words out to fit width.
-    /// </summary>
+    /**
+     * Spread words out to fit width.
+     */
     public static final int WORD_JUSTIFY = 5;
     
     /// <summary>

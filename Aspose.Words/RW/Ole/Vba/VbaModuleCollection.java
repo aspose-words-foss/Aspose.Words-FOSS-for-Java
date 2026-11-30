@@ -13,10 +13,16 @@ import java.util.ArrayList;
 import com.aspose.SortedStringListGeneric;
 
 
-/// <summary>
-/// Represents a collection of <see cref="VbaModule"/> objects.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-vba-macros/">Working with VBA Macros</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents a collection of {@link com.aspose.words.VbaModule} objects.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-vba-macros/">
+ * Working with VBA Macros
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public final class VbaModuleCollection implements Iterable<VbaModule>
 {
     VbaModuleCollection(VbaProject project)
@@ -24,36 +30,43 @@ public final class VbaModuleCollection implements Iterable<VbaModule>
         mProject = project;
     }
 
-    /// <summary>
-    /// Adds a module to the collection.
-    /// </summary>
+    /**
+     * Adds a module to the collection.
+     */
     public void add(VbaModule vbaModule)
     {
         addInternal(vbaModule);
         mProject.markModified();
     }
 
-    /// <summary>
-    /// Retrieves a <see cref="VbaModule"/> object by index.
-    /// </summary>
-    /// <param name="index">Zero-based index of the module to retrieve.</param>
+    /**
+     * Retrieves a {@link com.aspose.words.VbaModule} object by index.
+     *
+     * @param index Zero-based index of the module to retrieve.
+     * @return The corresponding {@link com.aspose.words.VbaModule} value.
+     */
     public VbaModule get(int index) { return mModules.get(index); }
 
-    /// <summary>
-    /// Retrieves a <see cref="VbaModule"/> object by name, or Null if not found.
-    /// </summary>        
+    /**
+     * Retrieves a {@link com.aspose.words.VbaModule} object by name, or Null if not found.
+     *
+     * @return The corresponding {@link com.aspose.words.VbaModule} value.
+     */
     public VbaModule get(String name) { return DictionaryExtension.getValueOrNull(mModulesByName, name); }
 
 
-    /// <summary>
-    /// Returns the number of VBA modules in the collection.
-    /// </summary>
+    /**
+     * Returns the number of VBA modules in the collection.
+     *
+     * @return The number of VBA modules in the collection.
+     */
     public int getCount() { return mModules.size(); }
 
-    /// <summary>
-    /// Removes the specified module from the collection.
-    /// </summary>
-    /// <param name="module">The module to remove.</param>
+    /**
+     * Removes the specified module from the collection.
+     *
+     * @param module The module to remove.
+     */
     public void remove(VbaModule module)
     {
         if (module == null)
@@ -108,6 +121,10 @@ public final class VbaModuleCollection implements Iterable<VbaModule>
         mModulesByName.add(vbaModule.getName(), vbaModule);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Iterator<VbaModule> /*IEnumerable<VbaModule>.*/iterator()
     {

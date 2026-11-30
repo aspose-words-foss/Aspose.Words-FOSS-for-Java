@@ -10,49 +10,109 @@ import com.aspose.ArgumentUtil;
 import com.aspose.ms.System.Drawing.msColor;
 
 
-/// <summary>
-/// Contains options that can be specified when adding a watermark with text.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-watermark/">Working with Watermark</a> documentation article.</para>
-/// </summary>
+/**
+ * Contains options that can be specified when adding a watermark with text.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-watermark/">
+ * Working with Watermark
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class TextWatermarkOptions
 {
-    /// <summary>
-    /// Gets or sets font family name. The default value is "Calibri".
-    /// </summary>
+    /**
+     * Gets font family name. The default value is "Calibri".
+     *
+     * @return Font family name.
+     */
     public String getFontFamily() { return mFontFamily; }
+    /**
+     * Sets font family name. The default value is "Calibri".
+     *
+     * @param value Font family name.
+     */
     public void setFontFamily(String value) { mFontFamily = value; }
 
-    /// <summary>
-    /// Gets or sets font color. The default value is <see cref="Color.Silver"/>.
-    /// </summary>
+    /**
+     * Gets font color. The default value is {@link java.awt.Color#getSilver()}.
+     *
+     * @return Font color.
+     */
     public Color getColor() { return mColor; }
+    /**
+     * Sets font color. The default value is {@link java.awt.Color#getSilver()}.
+     *
+     * @param value Font color.
+     */
     public void setColor(Color value) { mColor = value; }
 
-    /// <summary>
-    /// Gets or sets a font size. The default value is 0 - auto.
-    /// </summary>
-    /// <remarks>
-    /// <p>Valid values range from 0 to 65.5 inclusive.</p>
-    /// <p> Auto font size means that the watermark will be scaled to its max width and max height relative to
-    /// the page margins.</p>
-    /// </remarks>
-    /// <exception cref="ArgumentOutOfRangeException">
-    /// Throws when argument was out of the range of valid values.
-    /// </exception>
+    /**
+     * Gets a font size. The default value is 0 - auto.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when argument was out of the range of valid values.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Valid values range from 0 to 65.5 inclusive.
+     * </p>
+     * <p>
+     *  Auto font size means that the watermark will be scaled to its max width and max height relative to the page margins.
+     * </p>
+     * </p>
+     * @return A font size.
+     */
     public float getFontSize() { return mFontSize; }
+    /**
+     * Sets a font size. The default value is 0 - auto.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when argument was out of the range of valid values.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Valid values range from 0 to 65.5 inclusive.
+     * </p>
+     * <p>
+     *  Auto font size means that the watermark will be scaled to its max width and max height relative to the page margins.
+     * </p>
+     * </p>
+     * @param value A font size.
+     */
     public void setFontSize(float value) { setFontSizeInternal(value); }
 
-    /// <summary>
-    /// Gets or sets a boolean value which is responsible for opacity of the watermark.
-    /// The default value is <c>true</c>.
-    /// </summary>
+    /**
+     * Gets a boolean value which is responsible for opacity of the watermark. The default value is {@code true}.
+     *
+     * @return A boolean value which is responsible for opacity of the watermark.
+     */
     public boolean isSemitrasparent() { return mIsSemitransparent; }
+    /**
+     * Sets a boolean value which is responsible for opacity of the watermark. The default value is {@code true}.
+     *
+     * @param value A boolean value which is responsible for opacity of the watermark.
+     */
     public void isSemitrasparent(boolean value) { mIsSemitransparent = value; }
 
-    /// <summary>
-    /// Gets or sets layout of the watermark. The default value is <see cref="WatermarkLayout.Diagonal"/>.
-    /// </summary>
+    /**
+     * Gets layout of the watermark. The default value is {@link com.aspose.words.WatermarkLayout#DIAGONAL}.
+     *
+     * @return Layout of the watermark. The returned value is one of {@link com.aspose.words.WatermarkLayout} constants.
+     */
     public /*WatermarkLayout*/int getLayout() { return mLayout; }
+    /**
+     * Sets layout of the watermark. The default value is {@link com.aspose.words.WatermarkLayout#DIAGONAL}.
+     *
+     * @param value Layout of the watermark. The value must be one of {@link com.aspose.words.WatermarkLayout} constants.
+     */
     public void setLayout(/*WatermarkLayout*/int value) { mLayout = value; }
 
     boolean isAutoSize() { return mFontSize == AUTO_SIZE; }

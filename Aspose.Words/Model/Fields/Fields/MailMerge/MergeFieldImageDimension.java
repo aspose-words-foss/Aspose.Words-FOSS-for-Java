@@ -10,40 +10,61 @@ import com.aspose.StringUtil;
 import com.aspose.StringToIntDictionary;
 
 
-/// <summary>
-/// Represents an image dimension (i.e. the width or the height) used across a mail merge process.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// To indicate that the image should be inserted with its original dimension during a mail merge,
-/// you should assign a negative value to the <see cref="Value"/> property.
-/// <seealso cref="MergeFieldImageDimensionUnit"/>
-/// </remarks>
+/**
+ * Represents an image dimension (i.e. the width or the height) used across a mail merge process.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * To indicate that the image should be inserted with its original dimension during a mail merge, you should assign a negative value to the {@link com.aspose.words.MergeFieldImageDimension#getValue()} / {@link com.aspose.words.MergeFieldImageDimension#setValue(double)} property.
+ * </p>
+ *
+ * @see com.aspose.words.MergeFieldImageDimensionUnit
+ */
 public class MergeFieldImageDimension implements Cloneable
 {
-    /// <summary>
-    /// Creates an image dimension instance with the given value in points.
-    /// </summary>
-    /// <remarks>
-    /// You should use a negative value to indicate that the original value of the corresponding image dimension
-    /// should be applied.
-    /// </remarks>
-    /// <param name="value">The value.</param>
+    /**
+     * Creates an image dimension instance with the given value in points.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * You should use a negative value to indicate that the original value of the corresponding image dimension should be applied.
+     * </p>
+     *
+     * @param value The value.
+     */
     public MergeFieldImageDimension(double value)
     {
         // Assign through the properties to perform value checks.
         setValue(value);
     }
 
-    /// <summary>
-    /// Creates an image dimension instance with the given value and the given unit.
-    /// </summary>
-    /// <remarks>
-    /// You should use a negative value to indicate that the original value of the corresponding image dimension
-    /// should be applied.
-    /// </remarks>
-    /// <param name="value">The value.</param>
-    /// <param name="unit">The unit.</param>
+    /**
+     * Creates an image dimension instance with the given value and the given unit.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * You should use a negative value to indicate that the original value of the corresponding image dimension should be applied.
+     * </p>
+     *
+     * @param value The value.
+     * @param unit The unit. The value must be one of {@link com.aspose.words.MergeFieldImageDimensionUnit} constants.
+     */
     public MergeFieldImageDimension(double value, /*MergeFieldImageDimensionUnit*/int unit)
     {
         // Assign through the properties to perform value checks.
@@ -138,21 +159,48 @@ public class MergeFieldImageDimension implements Cloneable
         return (imageDimension != null) && (imageDimension.getValue() >= 0);
     }
 
-    /// <summary>
-    /// The value.
-    /// </summary>
-    /// <remarks>
-    /// You should use a negative value to indicate that the original value of the corresponding image dimension
-    /// should be applied.
-    /// </remarks>
-    public double getValue() { return mValue; }; public void setValue(double value) { mValue = value; };
+    /**
+     * The value.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * You should use a negative value to indicate that the original value of the corresponding image dimension should be applied.
+     * </p>
+     *
+     * @return The corresponding {@code double} value.
+     */
+    public double getValue() { return mValue; };
+    /**
+     * The value.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * You should use a negative value to indicate that the original value of the corresponding image dimension should be applied.
+     * </p>
+     *
+     * @param value The corresponding {@code double} value.
+     */
+    public void setValue(double value) { mValue = value; };
 
     private double mValue;
 
-    /// <summary>
-    /// The unit.
-    /// </summary>
+    /**
+     * The unit.
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.MergeFieldImageDimensionUnit} constants.
+     */
     public /*MergeFieldImageDimensionUnit*/int getUnit() { return mUnit; }
+    /**
+     * The unit.
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.MergeFieldImageDimensionUnit} constants.
+     */
     public void setUnit(/*MergeFieldImageDimensionUnit*/int value)
     {
         switch (value)

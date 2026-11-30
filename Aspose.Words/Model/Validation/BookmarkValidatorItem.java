@@ -33,7 +33,7 @@ class BookmarkValidatorItem
         if (getBookmarkEnd() != null)
             return false;
 
-        // WORDSNET-16397 Check BookmarkStart is not removed.
+        // FIX 16397. Check BookmarkStart is not removed.
         if (getBookmarkStart().getParentNode() == null)
             return false;
 

@@ -336,7 +336,7 @@ class CellerTable
                 CellPr curCellNodePr = curCellNode.getCellPr().getFinalPr();
                 int curCellWidth = getCellWidth(curCellNode);
 
-                // WORDSNET-1058 Document fails with 'Index was outside the bounds of the array' exception when saved in AsposePdf xml.
+                // FIX 1058 - Document fails with 'Index was outside the bounds of the array' exception when saved in AsposePdf xml.
                 // Cells that are merged to previous and have zero width seem to be
                 // handled in the loop for extra merged cells below, so skip them here.
                 if (curCellNodePr.isMergedToPrevious() && (curCellWidth == 0))
@@ -351,7 +351,7 @@ class CellerTable
                 int nextCellIdx = mColumnPositions.indexOfKey(rightOfCell);
                 row.getCells()[cellIdx] = cell;
 
-                // WORDSNET-1572 Borders are output incorrectly for the table with many merged cells.
+                // FIX 1572 - Borders are output incorrectly for the table with many merged cells.
                 // For merged cells right and bottom borders should be taken from the respective _last_ cells
                 // in horizontal and vertical chain. Since borders are taken from first cells when exporting anywhere
                 // make this trick only for them
@@ -393,6 +393,13 @@ class CellerTable
                 getCellBorderForExport(cellPr, curCellNode, CellAttr.BORDER_DIAGONAL_DOWN);
                 getCellBorderForExport(cellPr, curCellNode, CellAttr.BORDER_DIAGONAL_UP);
 
+                rememberEffectiveCellBorder(cell, curCellNode, CellAttr.BORDER_TOP);
+                rememberEffectiveCellBorder(cell, curCellNode, CellAttr.BORDER_LEFT);
+                rememberEffectiveCellBorder(cell, cellNodeBottomBorderSource, CellAttr.BORDER_BOTTOM);
+                rememberEffectiveCellBorder(cell, cellNodeRightBorderSource, CellAttr.BORDER_RIGHT);
+                rememberEffectiveCellBorder(cell, curCellNode, CellAttr.BORDER_DIAGONAL_DOWN);
+                rememberEffectiveCellBorder(cell, curCellNode, CellAttr.BORDER_DIAGONAL_UP);
+
                 // The same for paddings.
                 getCellPaddingForExport(cellPr, curCellNode, CellAttr.TOP_PADDING);
                 getCellPaddingForExport(cellPr, curCellNode, CellAttr.LEFT_PADDING);
@@ -418,6 +425,16 @@ class CellerTable
     private void getCellBorderForExport(CellPr destPr, Cell srcNode, int key)
     {
         getCellAttrsForExport(mResolveInheritedBorders, destPr, srcNode, key);
+    }
+
+    private void rememberEffectiveCellBorder(CellerCell cellerCell, Cell srcNode, int key)
+    {
+        Border border = (Border)((ICellAttrSource)srcNode).getDirectCellAttr(key);
+        if (mResolveInheritedBorders && ((border == null) || border.isInherited()))
+        {
+            border = (Border)srcNode.getInheritedCellAttr(key);
+        }
+        cellerCell.setEffectiveBorder(key, border);
     }
 
     /// <summary>

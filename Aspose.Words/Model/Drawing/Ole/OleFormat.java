@@ -19,16 +19,28 @@ import com.aspose.ms.System.Text.Encoding;
 import com.aspose.ms.System.IO.BinaryReader;
 
 
-/// <summary>
-/// Provides access to the data of an OLE object or ActiveX control.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-ole-objects/">Working with Ole Objects</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>Use the <see cref="Shape.OleFormat"/> property to access the data of an OLE object.
-/// You do not create instances of the <see cref="OleFormat"/> class directly.</p>
-///
-/// <seealso cref="Shape.OleFormat"/>
-/// </remarks>
+/**
+ * Provides access to the data of an OLE object or ActiveX control.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-ole-objects/">
+ * Working with Ole Objects
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Use the {@link com.aspose.words.Shape#getOleFormat()} property to access the data of an OLE object. You do not create instances of the {@link com.aspose.words.OleFormat} class directly.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.Shape#getOleFormat()
+ */
 public class OleFormat
 {
     OleFormat(IShapeAttrSource parent)
@@ -37,15 +49,22 @@ public class OleFormat
         mParent = parent;
     }
 
-    /// <summary>
-    /// Saves the data of the embedded object into the specified stream.
-    /// </summary>
-    /// <remarks>
-    /// <p>It is the responsibility of the caller to dispose the stream.</p>
-    /// </remarks>
-    /// <exception cref="InvalidOperationException">Throws if you attempt to save a linked object.</exception>
-    /// <param name="stream">Where to save the object data.</param>
-    /// <javaName>void save(java.io.OutputStream stream)</javaName>
+    /**
+     * Saves the data of the embedded object into the specified stream.
+     *
+     * @throws java.lang.IllegalStateException Throws if you attempt to save a linked object.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * It is the responsibility of the caller to dispose the stream.
+     * </p>
+     * </p>
+     * @param stream Where to save the object data.
+     */
     //JAVA-added public wrapper for internalized member
     public void save(java.io.OutputStream stream) throws Exception
     {
@@ -69,11 +88,12 @@ public class OleFormat
         embeddedObject.saveForUser(stream, mParent);
     }
 
-    /// <summary>
-    /// Saves the data of the embedded object into a file with the specified name.
-    /// </summary>
-    /// <exception cref="InvalidOperationException">Throws if you attempt to save a linked object.</exception>
-    /// <param name="fileName">Name of the file to save the OLE object data.</param>
+    /**
+     * Saves the data of the embedded object into a file with the specified name.
+     *
+     * @throws java.lang.IllegalStateException Throws if you attempt to save a linked object.
+     * @param fileName Name of the file to save the OLE object data.
+     */
     public void save(String fileName) throws Exception
     {
         Stream stream = File.create(fileName);
@@ -100,14 +120,20 @@ public class OleFormat
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Gets OLE object data entry.
+	 *
+	 * @param oleEntryName Case-sensitive name of the OLE data stream.
+	 * @return An OLE data byte array or {@code null}.
+	 */
 	public byte[] getOleEntry(String oleEntryName)
 	{
 		return getOleEntryInternal(oleEntryName).toArray();
 	}
 
-    /// <summary>
-    /// Gets OLE object raw data.
-    /// </summary>
+    /**
+     * Gets OLE object raw data.
+     */
     public byte[] getRawData() throws Exception
     {
         if (getOleObject() != null)
@@ -179,11 +205,14 @@ public class OleFormat
         mParent.setShapeAttr(key, value);
     }
 
-    /// <summary>
-    /// Gets icon caption of OLE object.
-    /// <para>In case if the OLE object does not have an icon or a caption cannot be retrieved, returns an empty
-    /// string.</para>
-    /// </summary>
+    /**
+     * Gets icon caption of OLE object.
+     * <p>
+     * In case if the OLE object does not have an icon or a caption cannot be retrieved, returns an empty string.
+     * </p>
+     *
+     * @return Icon caption of OLE object.
+     */
     public String getIconCaption() throws Exception
     {
         // FOSS simplified.
@@ -200,32 +229,49 @@ public class OleFormat
         return "";
     }
 
-    /// <summary>
-    /// Gets the file extension suggested for the current embedded object if you want to save it into a file.
-    /// </summary>
+    /**
+     * Gets the file extension suggested for the current embedded object if you want to save it into a file.
+     *
+     * @return The file extension suggested for the current embedded object if you want to save it into a file.
+     */
     public String getSuggestedExtension() throws Exception
     {
         IEmbeddedObject embeddedObject = getEmbeddedObject();
         return (embeddedObject != null) ? embeddedObject.getExtensionForUser(getProgId()) : "";
     }
 
-    /// <summary>
-    /// Gets the file name suggested for the current embedded object if you want to save it into a file.
-    /// </summary>
+    /**
+     * Gets the file name suggested for the current embedded object if you want to save it into a file.
+     *
+     * @return The file name suggested for the current embedded object if you want to save it into a file.
+     */
     public String getSuggestedFileName() throws Exception
     {
         IEmbeddedObject embeddedObject = getEmbeddedObject();
         return (embeddedObject != null) ? embeddedObject.getFileNameForUser() : "";
     }
 
-    /// <summary>
-    /// Gets or sets the ProgID of the OLE object.
-    /// </summary>
-    /// <remarks>
-    /// <para>The ProgID property is not always present in Microsoft Word documents and cannot be relied upon.</para>
-    /// <para>Cannot be <c>null</c>.</para>
-    /// <p>The default value is an empty string.</p>
-    /// </remarks>
+    /**
+     * Gets the ProgID of the OLE object.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The ProgID property is not always present in Microsoft Word documents and cannot be relied upon.
+     * </p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * </p>
+     *
+     * @return The ProgID of the OLE object.
+     */
     public String getProgId()
     {
         IEmbeddedObject embeddedObject = getEmbeddedObject();
@@ -234,25 +280,58 @@ public class OleFormat
 
         return (String)fetchAttr(ShapeAttr.OLE_PROG_ID);
     }
+    /**
+     * Sets the ProgID of the OLE object.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The ProgID property is not always present in Microsoft Word documents and cannot be relied upon.
+     * </p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * </p>
+     *
+     * @param value The ProgID of the OLE object.
+     */
     public void setProgId(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
         setAttr(ShapeAttr.OLE_PROG_ID, value);
     }
 
-    /// <summary>
-    /// Returns <c>true</c> if the OLE object is linked (when <see cref="SourceFullName"/> is specified).
-    /// </summary>
+    /**
+     * Returns {@code true} if the OLE object is linked (when {@link com.aspose.words.OleFormat#getSourceFullName()} / {@link com.aspose.words.OleFormat#setSourceFullName(java.lang.String)} is specified).
+     *
+     * @return {@code true} if the OLE object is linked (when {@link com.aspose.words.OleFormat#getSourceFullName()} / {@link com.aspose.words.OleFormat#setSourceFullName(java.lang.String)} is specified).
+     */
     public boolean isLink() throws Exception { return StringUtil.hasChars(getSourceFullName()); }
 
-    /// <summary>
-    /// Gets or sets the path and name of the source file for the linked OLE object.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is an empty string.</p>
-    ///
-    /// <p>If <see cref="SourceFullName"/> is not an empty string, the OLE object is linked.</p>
-    /// </remarks>
+    /**
+     * Gets the path and name of the source file for the linked OLE object.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * <p>
+     * If {@link com.aspose.words.OleFormat#getSourceFullName()} / {@link com.aspose.words.OleFormat#setSourceFullName(java.lang.String)} is not an empty string, the OLE object is linked.
+     * </p>
+     * </p>
+     *
+     * @return The path and name of the source file for the linked OLE object.
+     */
     public String getSourceFullName() throws Exception
     {
         String sourceFullName = (String)fetchAttr(ShapeAttr.OLE_SOURCE_FULL_NAME);
@@ -262,56 +341,154 @@ public class OleFormat
 
         return sourceFullName;
     }
+    /**
+     * Sets the path and name of the source file for the linked OLE object.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * <p>
+     * If {@link com.aspose.words.OleFormat#getSourceFullName()} / {@link com.aspose.words.OleFormat#setSourceFullName(java.lang.String)} is not an empty string, the OLE object is linked.
+     * </p>
+     * </p>
+     *
+     * @param value The path and name of the source file for the linked OLE object.
+     */
     public void setSourceFullName(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
         setAttr(ShapeAttr.OLE_SOURCE_FULL_NAME, value);
     }
 
-    /// <summary>
-    /// Gets or sets a string that is used to identify the portion of the source file that is being linked.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is an empty string.</p>
-    ///
-    /// <p>For example, if the source file is a Microsoft Excel workbook, the <see cref="SourceItem"/>
-    /// property might return "Workbook1!R3C1:R4C2" if the OLE object contains only a few cells from
-    /// the worksheet.</p>
-    /// </remarks>
+    /**
+     * Gets a string that is used to identify the portion of the source file that is being linked.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * <p>
+     * For example, if the source file is a Microsoft Excel workbook, the {@link com.aspose.words.OleFormat#getSourceItem()} / {@link com.aspose.words.OleFormat#setSourceItem(java.lang.String)} property might return "Workbook1!R3C1:R4C2" if the OLE object contains only a few cells from the worksheet.
+     * </p>
+     * </p>
+     *
+     * @return A string that is used to identify the portion of the source file that is being linked.
+     */
     public String getSourceItem() { return (String)fetchAttr(ShapeAttr.OLE_SOURCE_ITEM); }
+    /**
+     * Sets a string that is used to identify the portion of the source file that is being linked.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * <p>
+     * For example, if the source file is a Microsoft Excel workbook, the {@link com.aspose.words.OleFormat#getSourceItem()} / {@link com.aspose.words.OleFormat#setSourceItem(java.lang.String)} property might return "Workbook1!R3C1:R4C2" if the OLE object contains only a few cells from the worksheet.
+     * </p>
+     * </p>
+     *
+     * @param value A string that is used to identify the portion of the source file that is being linked.
+     */
     public void setSourceItem(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
         setAttr(ShapeAttr.OLE_SOURCE_ITEM, value);
     }
 
-    /// <summary>
-    /// Specifies whether the link to the OLE object is automatically updated or not in Microsoft Word.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <c>false</c>.</p>
-    /// </remarks>
+    /**
+     * Specifies whether the link to the OLE object is automatically updated or not in Microsoft Word.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getAutoUpdate() { return (/*boolean*/Boolean)fetchAttr(ShapeAttr.OLE_AUTO_UPDATE); }
+    /**
+     * Specifies whether the link to the OLE object is automatically updated or not in Microsoft Word.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setAutoUpdate(boolean value) { setAttr(ShapeAttr.OLE_AUTO_UPDATE, value); }
 
-    /// <summary>
-    /// Gets the draw aspect of the OLE object. When <c>true</c>, the OLE object is displayed as an icon.
-    /// When <c>false</c>, the OLE object is displayed as content.
-    /// </summary>
-    /// <remarks>
-    /// <para>Aspose.Words does not allow to set this property to avoid confusion. If you were able to change
-    /// the draw aspect in Aspose.Words, Microsoft Word would still display the OLE object in its original
-    /// draw aspect until you edit or update the OLE object in Microsoft Word.</para>
-    /// </remarks>
+    /**
+     * Gets the draw aspect of the OLE object. When {@code true}, the OLE object is displayed as an icon. When {@code false}, the OLE object is displayed as content.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words does not allow to set this property to avoid confusion. If you were able to change the draw aspect in Aspose.Words, Microsoft Word would still display the OLE object in its original draw aspect until you edit or update the OLE object in Microsoft Word.
+     * </p>
+     * </p>
+     *
+     * @return The draw aspect of the OLE object.
+     */
     public boolean getOleIcon() { return (/*boolean*/Boolean)fetchAttr(ShapeAttr.OLE_ICON); }
 
-    /// <summary>
-    /// Specifies whether the link to the OLE object is locked from updates.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <c>false</c>.</p>
-    /// </remarks>
+    /**
+     * Specifies whether the link to the OLE object is locked from updates.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isLocked() { return (/*boolean*/Boolean)fetchAttr(ShapeAttr.OLE_LOCKED); }
+    /**
+     * Specifies whether the link to the OLE object is locked from updates.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void isLocked(boolean value) { setAttr(ShapeAttr.OLE_LOCKED, value); }
 
     /// <summary>
@@ -324,25 +501,31 @@ public class OleFormat
         return (embeddedObject != null) ? new Guid(embeddedObject.getClsidInternal()) : Guid.Empty;
     }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets the CLSID of the OLE object.
+	 *
+	 * @return The CLSID of the OLE object.
+	 */
 	public java.util.UUID getClsid() { return Guid.toJava(getClsidInternal()); }
 
-    /// <summary>
-    /// Provide access to <see cref="Drawing.OlePackage" /> if OLE object is an OLE Package.
-    /// Returns <c>null</c> otherwise.
-    /// </summary>
-    /// <remarks>
-    /// OLE Package is a legacy technology that allows to wrap any file format not present in the OLE registry of
-    /// a Windows system into a generic package allowing to embed almost anything into a document.
-    /// See <see cref="Drawing.OlePackage"/> type for more info.
-    /// </remarks>
-    /// <dev>
-    ///  Has meaning only if ProgId equal to "Package" otherwise is null.
-    /// </dev>
+    /**
+     * Provide access to {@link com.aspose.words.OlePackage} if OLE object is an OLE Package. Returns {@code null} otherwise.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * OLE Package is a legacy technology that allows to wrap any file format not present in the OLE registry of a Windows system into a generic package allowing to embed almost anything into a document. See {@link com.aspose.words.OlePackage} type for more info.
+     * </p>
+     *
+     * @return The corresponding {@link com.aspose.words.OlePackage} value.
+     */
     public OlePackage getOlePackage() throws Exception
     {
         if (mOlePackageCache == null)
         {
-            // WORDSNET-15758 System.InvalidCastException is thrown while loading DOC file.
+            // FIX 15758 - System.InvalidCastException is thrown while loading DOC file.
             // Here EmbeddedObject may be OoxmlObject if OLE object isn't structured.
             if ((msString.equals(getProgId(), OleRegistryInfo.getOlePackage().ProgId)) && (getEmbeddedObject() instanceof OleObject))
             {
@@ -369,14 +552,11 @@ public class OleFormat
         return mOlePackageCache;
     }
 
-    /// <summary>
-    /// Gets <see cref="OleControl"/> objects if this OLE object is an ActiveX control. Otherwise this property is null.
-    /// </summary>
-    /// <dev>
-    /// If value is binary OleObject and it contains Forms2OleControl, then it means we have unparsed
-    /// Forms2OleControl in ShapePr[ShapeAttr.OleObject]. In this case we should parse it and replace
-    /// with new parsed OleControl created from this unparsed OleObject.
-    /// </dev>
+    /**
+     * Gets {@link com.aspose.words.OleFormat#getOleControl()} objects if this OLE object is an ActiveX control. Otherwise this property is null.
+     *
+     * @return {@link com.aspose.words.OleFormat#getOleControl()} objects if this OLE object is an ActiveX control.
+     */
     public OleControl getOleControl() throws Exception
     {
         IEmbeddedObject embeddedObject = getEmbeddedObject();
@@ -412,7 +592,7 @@ public class OleFormat
     {
         setAttrIfNotDefault(ShapeAttr.OLE_OBJECT, value);
 
-        // WORDSNET-15616 Need to rebuild OlePackage after changing EmbeddedObject.
+        // FIX 15616 - Need to rebuild OlePackage after changing EmbeddedObject.
         mOlePackageCache = null;
 
         // We need to update the boolean OleIcon (DrawAspect) by getting data from the OLE object if possible

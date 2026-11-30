@@ -8,33 +8,32 @@ package com.aspose.words;
 import java.util.Set;
 
 
-/// <summary>
-/// Used as a value for the <see cref="BuiltInDocumentProperties.Security"/> property.
-/// Specifies the security level of a document as a numeric value.
-/// </summary>
+/**
+ * Used as a value for the {@link com.aspose.words.BuiltInDocumentProperties#getSecurity()} / {@link com.aspose.words.BuiltInDocumentProperties#setSecurity(int)} property. Specifies the security level of a document as a numeric value.
+ */
 public /*enum*/ final class DocumentSecurity
 {
     private DocumentSecurity(){}
     
-    /// <summary>
-    /// There are no security states specified by the property.
-    /// </summary>
+    /**
+     * There are no security states specified by the property.
+     */
     public static final int NONE = 0x0000;
-    /// <summary>
-    /// The document is password protected. (Note has never been seen in a document so far).
-    /// </summary>
+    /**
+     * The document is password protected. (Note has never been seen in a document so far).
+     */
     public static final int PASSWORD_PROTECTED = 0x0001;
-    /// <summary>
-    /// The document to be opened read-only if possible, but the setting can be overridden.
-    /// </summary>
+    /**
+     * The document to be opened read-only if possible, but the setting can be overridden.
+     */
     public static final int READ_ONLY_RECOMMENDED = 0x0002;
-    /// <summary>
-    /// The document to always be opened read-only.
-    /// </summary>
+    /**
+     * The document to always be opened read-only.
+     */
     public static final int READ_ONLY_ENFORCED = 0x0004;
-    /// <summary>
-    /// The document to always be opened read-only except for annotations.
-    /// </summary>
+    /**
+     * The document to always be opened read-only except for annotations.
+     */
     public static final int READ_ONLY_EXCEPT_ANNOTATIONS = 0x0008;
     
     /// <summary>

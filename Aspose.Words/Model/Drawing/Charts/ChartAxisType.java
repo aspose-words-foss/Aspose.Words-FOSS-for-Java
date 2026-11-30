@@ -6,26 +6,26 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies type of chart axis.
-/// </summary>
+/**
+ * Specifies type of chart axis.
+ */
 public /*enum*/ final class ChartAxisType
 {
     private ChartAxisType(){}
     
-    /// <summary>
-    /// Category axis of a chart.
-    /// </summary>
+    /**
+     * Category axis of a chart.
+     */
     public static final int CATEGORY = 0;
 
-    /// <summary>
-    /// Series axis of a chart.
-    /// </summary>
+    /**
+     * Series axis of a chart.
+     */
     public static final int SERIES = 1;
 
-    /// <summary>
-    /// Value axis of a chart.
-    /// </summary>
+    /**
+     * Value axis of a chart.
+     */
     public static final int VALUE = 2;
     
     /// <summary>

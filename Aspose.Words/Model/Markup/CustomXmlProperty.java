@@ -7,21 +7,35 @@ package com.aspose.words;
 
 import com.aspose.ArgumentUtil;
 
-/// <summary>
-/// Represents a single custom XML attribute or a smart tag property.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-content-control-sdt/">Structured Document Tags or Content Control</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>Used as an item of a <see cref="CustomXmlPropertyCollection"/> collection.</para>
-/// </remarks>
+/**
+ * Represents a single custom XML attribute or a smart tag property.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-content-control-sdt/">
+ * Structured Document Tags or Content Control
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Used as an item of a {@link com.aspose.words.CustomXmlPropertyCollection} collection.
+ * </p>
+ * </p>
+ */
 public class CustomXmlProperty implements Cloneable
 {
-    /// <summary>
-    /// Initializes a new instance of this class.
-    /// </summary>
-    /// <param name="name">The name of the property. Cannot be <c>null</c>.</param>
-    /// <param name="uri">The namespace URI of the property. Cannot be <c>null</c>.</param>
-    /// <param name="value">The value of the property. Cannot be <c>null</c>.</param>
+    /**
+     * Initializes a new instance of this class.
+     *
+     * @param name The name of the property. Cannot be {@code null}.
+     * @param uri The namespace URI of the property. Cannot be {@code null}.
+     * @param value The value of the property. Cannot be {@code null}.
+     */
     public CustomXmlProperty(String name, String uri, String value)
     {
         ArgumentUtil.checkNotNull(name, "name");
@@ -31,37 +45,106 @@ public class CustomXmlProperty implements Cloneable
         setValue(value);
     }
 
-    /// <summary>
-    /// Specifies the name of the custom XML attribute or smart tag property.
-    /// </summary>
-    /// <remarks>
-    /// <para>Cannot be <c>null</c>.</para>
-    /// <para>Default is empty string.</para>
-    /// </remarks>
+    /**
+     * Specifies the name of the custom XML attribute or smart tag property.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getName() { return mName; }
 
-    /// <summary>
-    /// Gets or sets the namespace URI of the custom XML attribute or smart tag property.
-    /// </summary>
-    /// <remarks>
-    /// <para>Cannot be <c>null</c>.</para>
-    /// <para>Default is empty string.</para>
-    /// </remarks>
+    /**
+     * Gets the namespace URI of the custom XML attribute or smart tag property.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * </p>
+     *
+     * @return The namespace URI of the custom XML attribute or smart tag property.
+     */
     public String getUri() { return mUri; }
+    /**
+     * Sets the namespace URI of the custom XML attribute or smart tag property.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * </p>
+     *
+     * @param value The namespace URI of the custom XML attribute or smart tag property.
+     */
     public void setUri(String value)
     {
         ArgumentUtil.checkNotNull(value, "uri");
         mUri = value;
     }
 
-    /// <summary>
-    /// Gets or sets the value of the custom XML attribute or smart tag property.
-    /// </summary>
-    /// <remarks>
-    /// <para>Cannot be <c>null</c>.</para>
-    /// <para>Default is empty string.</para>
-    /// </remarks>
+    /**
+     * Gets the value of the custom XML attribute or smart tag property.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * </p>
+     *
+     * @return The value of the custom XML attribute or smart tag property.
+     */
     public String getValue() { return mValue; }
+    /**
+     * Sets the value of the custom XML attribute or smart tag property.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * </p>
+     *
+     * @param value The value of the custom XML attribute or smart tag property.
+     */
     public void setValue(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");

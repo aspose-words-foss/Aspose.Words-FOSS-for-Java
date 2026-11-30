@@ -6,7 +6,7 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import com.aspose.HashUtil;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.ImageUtil;
 import com.aspose.StringUtil;
@@ -46,7 +46,7 @@ class DmlPicture extends DmlShapeBase
             // so calculate the current image hash and cache HasAlphaChannel value for it in the collection.
             int pictureHash = HashUtil.getSHA512Hash(getBlipFill().getImageBytes()).hashCode();
 
-            HashMap<Integer, Boolean> transparencyFlagCache = (getDml().getDocument() != null)
+            LinkedHashMap<Integer, Boolean> transparencyFlagCache = (getDml().getDocument() != null)
                 ? getDml().getDocument().getImageTransparencyFlagCache()
                 : null;
 
@@ -98,7 +98,7 @@ class DmlPicture extends DmlShapeBase
         nvDrawingPr = (nvDrawingPr == null) ? new DmlNvDrawingProperties(mShape.getId(), "") : nvDrawingPr;
         nvDrawingPr.setHlinkClick((nvDrawingPr.getHlinkClick() == null) ? new DmlHlink() : nvDrawingPr.getHlinkClick());
 
-        // WORDSNET-21498 Update non-visual drawing properties while changing picture hyperlink.
+        // FIX 21498 - Update non-visual drawing properties while changing picture hyperlink.
         nvDrawingPr.getHlinkClick().setId(href);
         getNonVisualPr().setNvDrawingProperties(nvDrawingPr);
     }

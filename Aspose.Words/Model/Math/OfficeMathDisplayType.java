@@ -6,21 +6,21 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the display format type of the equation.
-/// </summary>
+/**
+ * Specifies the display format type of the equation.
+ */
 public /*enum*/ final class OfficeMathDisplayType
 {
     private OfficeMathDisplayType(){}
     
-    /// <summary>
-    /// The Office Math is displayed on its own line.
-    /// </summary>
+    /**
+     * The Office Math is displayed on its own line.
+     */
     public static final int DISPLAY = 0;
 
-    /// <summary>
-    /// The Office Math is displayed inline with the text.
-    /// </summary>
+    /**
+     * The Office Math is displayed inline with the text.
+     */
     public static final int INLINE = 1;
     
     /// <summary>

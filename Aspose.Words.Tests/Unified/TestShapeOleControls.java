@@ -1127,7 +1127,7 @@ public class TestShapeOleControls
     }
 
     /// <summary>
-    /// Relates to WORDSNET-25165
+    /// Relates to WORDSNET-25165.
     /// Tests default value and setting null value.
     /// </summary>
     @Test (expectedExceptions = NullPointerException.class, expectedExceptionsMessageRegExp = "\\QValue cannot be null.\r\nParameter name: GroupName\\E")

@@ -46,7 +46,7 @@ import com.aspose.FormatterPal;
 
                     if (!DateTime.equals(annotation.getDate(), DateTime.MinValue))
                     {
-                        // WORDSNET-21481 MS Word (and AW) writes comment local time without conversion to UTC
+                        // WORDSNET-21481: MS Word (and AW) writes comment local time without conversion to UTC
                         // on saving a document. So, on reading, we need to set Local kind of the date.
                         comment.setLocalDateTime(DateTime.specifyKind(annotation.getDate(), DateTimeKind.LOCAL));
                     }

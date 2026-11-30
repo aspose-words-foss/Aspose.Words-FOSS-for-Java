@@ -21,16 +21,21 @@ import com.aspose.ms.System.Text.msStringBuilder;
 import com.aspose.ms.System.IO.BinaryWriter;
 
 
-/// <summary>
-/// Provides access to VBA project information.
-/// A VBA project inside the document is defined as a collection of VBA modules.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-vba-macros/">Working with VBA Macros</a> documentation article.</para>
-/// </summary>
+/**
+ * Provides access to VBA project information. A VBA project inside the document is defined as a collection of VBA modules.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-vba-macros/">
+ * Working with VBA Macros
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class VbaProject implements Cloneable
 {
-    /// <summary>
-    /// Creates a blank <see cref="VbaProject"/>.
-    /// </summary>
+    /**
+     * Creates a blank {@link com.aspose.words.VbaProject}.
+     */
     public VbaProject()
     {
         mName = "Project";
@@ -129,19 +134,28 @@ public class VbaProject implements Cloneable
         }
     }
 
-    /// <summary>
-    /// Gets or sets VBA project name.
-    /// </summary>
+    /**
+     * Gets VBA project name.
+     *
+     * @return VBA project name.
+     */
     public String getName() { return mName; }
+    /**
+     * Sets VBA project name.
+     *
+     * @param value VBA project name.
+     */
     public void setName(String value)
     {
         mName = value;
         markModified();
     }
 
-    /// <summary>
-    /// Returns collection of VBA project modules.
-    /// </summary>
+    /**
+     * Returns collection of VBA project modules.
+     *
+     * @return Collection of VBA project modules.
+     */
     public VbaModuleCollection getModules()
     {
         if (mModulesCollection == null)
@@ -149,20 +163,40 @@ public class VbaProject implements Cloneable
         return mModulesCollection;
     }
 
-    /// <summary>
-    /// Gets or sets the VBA project’s code page.
-    /// </summary>
-    /// <remarks>
-    /// Please note that VBA is pre-Unicode feature and you have to explicitly set appropriate code page
-    /// to preserve regional character sets.
-    /// </remarks>
+    /**
+     * Gets the VBA project’s code page.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Please note that VBA is pre-Unicode feature and you have to explicitly set appropriate code page to preserve regional character sets.
+     * </p>
+     *
+     * @return The VBA project’s code page.
+     */
     public int getCodePage() { return mCodePage; }
+    /**
+     * Sets the VBA project’s code page.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Please note that VBA is pre-Unicode feature and you have to explicitly set appropriate code page to preserve regional character sets.
+     * </p>
+     *
+     * @param value The VBA project’s code page.
+     */
     public void setCodePage(int value) { mCodePage = (short)value; }
 
-    /// <summary>
-    /// Performs a copy of the <see cref="VbaProject"/>.
-    /// </summary>
-    /// <returns>The cloned <see cref="VbaProject"/>.</returns>
+    /**
+     * Performs a copy of the {@link com.aspose.words.VbaProject}.
+     *
+     * @return The cloned {@link com.aspose.words.VbaProject}.
+     */
     public VbaProject deepClone()
     {
         VbaProject lhs = (VbaProject)memberwiseClone();
@@ -180,24 +214,25 @@ public class VbaProject implements Cloneable
         return lhs;
     }
 
-    /// <summary>
-    /// Shows whether the <see cref="VbaProject"/> is signed or not.
-    /// </summary>
+    /**
+     * Shows whether the {@link com.aspose.words.VbaProject} is signed or not.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isSigned() { return mSignature != null; }
 
-    /// <summary>
-    /// Shows whether the <see cref="VbaProject"/> is password protected.
-    /// </summary>
-    /// <dev>
-    /// Actually we need to parse ProtectionState property but according to spec
-    /// protected project ID MUST be {00000000-0000-0000-0000-000000000000}.
-    /// Lets do this simple way first.
-    /// </dev>
+    /**
+     * Shows whether the {@link com.aspose.words.VbaProject} is password protected.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isProtected() { return "{00000000-0000-0000-0000-000000000000}".equals(mId); }
 
-    /// <summary>
-    /// Gets a collection of VBA project references.
-    /// </summary>
+    /**
+     * Gets a collection of VBA project references.
+     *
+     * @return A collection of VBA project references.
+     */
     public VbaReferenceCollection getReferences()
     {
         if (mReferences == null)

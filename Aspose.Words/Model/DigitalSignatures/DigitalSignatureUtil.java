@@ -22,22 +22,29 @@ import com.aspose.DigestAlgorithm;
 import com.aspose.CertificateHolderInternal;
 
 
-/// <summary>
-/// Provides methods for signing document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-digital-signatures/">Work with Digital Signatures</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>Since digital signature works with file content rather than Document Object Model these methods are put into a separate class.</para>
-/// <para>Supported formats are:
-/// <see cref= "LoadFormat.Doc"/>,
-/// <see cref= "LoadFormat.Dot"/>,
-/// <see cref= "LoadFormat.Docx"/>,
-/// <see cref= "LoadFormat.Dotx"/>,
-/// <see cref= "LoadFormat.Docm"/>,
-/// <see cref= "LoadFormat.Dotm"/>,
-/// <see cref= "LoadFormat.Odt"/>,
-/// <see cref= "LoadFormat.Ott"/>.</para>
-/// </remarks>
+/**
+ * Loads and removes the digital signatures of a document. Creating a signature is not supported in this edition.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-digital-signatures/">
+ * Work with Digital Signatures
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Since digital signature works with file content rather than Document Object Model these methods are put into a separate class.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.DigitalSignatureUtil#loadSignatures(java.lang.String)} reads {@link com.aspose.words.LoadFormat#DOCX}, {@link com.aspose.words.LoadFormat#DOTX}, {@link com.aspose.words.LoadFormat#DOCM} and {@link com.aspose.words.LoadFormat#DOTM} documents; {@link com.aspose.words.DigitalSignatureUtil#removeAllSignatures(java.lang.String, java.lang.String)} also handles {@link com.aspose.words.LoadFormat#DOC} and {@link com.aspose.words.LoadFormat#DOT}. The Sign methods throw a {@link com.aspose.words.net.System.NotSupportedException}.
+ * </p>
+ * </p>
+ */
 public /*static*/ class DigitalSignatureUtil
 {
 	/* Simulation of static class by using private constructor */
@@ -45,24 +52,13 @@ public /*static*/ class DigitalSignatureUtil
 	{}
 
     /// <summary>
-    /// Signs source document using given <see cref="CertificateHolder"/> and <see cref="SignOptions"/>
-    /// with digital signature and writes signed document to destination stream.
-    /// <p>Supported formats are:
-    /// <see cref= "LoadFormat.Doc"/>,
-    /// <see cref= "LoadFormat.Dot"/>,
-    /// <see cref= "LoadFormat.Docx"/>,
-    /// <see cref= "LoadFormat.Dotx"/>,
-    /// <see cref= "LoadFormat.Docm"/>,
-    /// <see cref= "LoadFormat.Dotm"/>,
-    /// <see cref= "LoadFormat.Odt"/>,
-    /// <see cref= "LoadFormat.Ott"/>.</p>
-    /// <p><b>Output will be written to the start of stream and stream size will be updated with content length.</b></p>
+    /// Not supported in this edition: throws a <see cref="NotSupportedException"/> with the message "FOSS".
+    /// The full Aspose.Words signs the document in the source stream with the given <see cref="CertificateHolder"/>
+    /// and <see cref="SignOptions"/> and writes the signed document to the destination stream.
     /// </summary>
     /// <param name="srcStream">The stream which contains the document to sign.</param>
     /// <param name="dstStream">The stream that signed document will be written to.</param>
-    /// <param name="certHolder"><see cref="CertificateHolder"/> object with certificate that used to sign file.
-    /// <ms>The certificate in holder MUST contain private keys and have the X509KeyStorageFlags.Exportable flag set.</ms>
-    /// <cpp>The certificate in holder MUST contain private keys.</cpp></param>
+    /// <param name="certHolder"><see cref="CertificateHolder"/> object with certificate that used to sign file.</param>
     /// <param name="signOptions"><see cref="SignOptions"/> object with various signing options.</param>
     /// <javaName>void sign(java.io.InputStream srcStream,java.io.OutputStream dstStream,com.aspose.words.CertificateHolder certHolder,com.aspose.words.SignOptions signOptions)</javaName>
     //JAVA: method is internalized
@@ -75,11 +71,19 @@ public /*static*/ class DigitalSignatureUtil
 
         signStreams(srcStream, dstStream, certHolder, signOptions);
 
-        // WORDSJAVA-2079 internal MemoryStream should be flushed to public java.io.OutputStream.
+        // WORDSJAVA-2079: internal MemoryStream should be flushed to public java.io.OutputStream.
         dstStream.flush();
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Not supported in this edition: throws a {@link com.aspose.words.net.System.NotSupportedException} with the message "FOSS". The full Aspose.Words signs the document in the source stream with the given {@link com.aspose.words.CertificateHolder} and {@link com.aspose.words.SignOptions} and writes the signed document to the destination stream.
+	 *
+	 * @param srcStream The stream which contains the document to sign.
+	 * @param dstStream The stream that signed document will be written to.
+	 * @param certHolder {@link com.aspose.words.CertificateHolder} object with certificate that used to sign file.
+	 * @param signOptions {@link com.aspose.words.SignOptions} object with various signing options.
+	 */
 	public static  void sign( java.io.InputStream srcStream,  java.io.OutputStream dstStream,CertificateHolder certHolder,SignOptions signOptions) throws Exception
 	{
 		signInternal(Stream.fromJavaInputStream(srcStream), Stream.fromJavaOutputStream(dstStream), certHolder, signOptions);
@@ -110,7 +114,7 @@ public /*static*/ class DigitalSignatureUtil
             case LoadFormat.DOTM:
                 throw new UnsupportedOperationException("FOSS");
 
-            // WORDSNET-25914 Added case for OTT format.
+            // FIX 25914. Added case for OTT format.
             case LoadFormat.OTT:
             case LoadFormat.ODT:
                 throw new UnsupportedOperationException("FOSS");
@@ -119,25 +123,14 @@ public /*static*/ class DigitalSignatureUtil
         }
     }
 
-    /// <summary>
-    /// Signs source document using given <see cref="CertificateHolder"/> and <see cref="SignOptions"/>
-    /// with digital signature and writes signed document to destination file.
-    /// <p>Supported formats are:
-    /// <see cref= "LoadFormat.Doc"/>,
-    /// <see cref= "LoadFormat.Dot"/>,
-    /// <see cref= "LoadFormat.Docx"/>,
-    /// <see cref= "LoadFormat.Dotx"/>,
-    /// <see cref= "LoadFormat.Docm"/>,
-    /// <see cref= "LoadFormat.Dotm"/>,
-    /// <see cref= "LoadFormat.Odt"/>,
-    /// <see cref= "LoadFormat.Ott"/>.</p>
-    /// </summary>
-    /// <param name="srcFileName">The file name of the document to sign.</param>
-    /// <param name="dstFileName">The file name of the signed document output.</param>
-    /// <param name="certHolder"><see cref="CertificateHolder"/> object with certificate that used to sign file.
-    /// <ms>The certificate in holder MUST contain private keys and have the X509KeyStorageFlags.Exportable flag set.</ms>
-    /// <cpp>The certificate in holder MUST contain private keys.</cpp></param>
-    /// <param name="signOptions"><see cref="SignOptions"/> object with various signing options.</param>
+    /**
+     * Not supported in this edition: throws a {@link com.aspose.words.net.System.NotSupportedException} with the message "FOSS". The full Aspose.Words signs the source file with the given {@link com.aspose.words.CertificateHolder} and {@link com.aspose.words.SignOptions} and writes the signed document to the destination file.
+     *
+     * @param srcFileName The file name of the document to sign.
+     * @param dstFileName The file name of the signed document output.
+     * @param certHolder {@link com.aspose.words.CertificateHolder} object with certificate that used to sign file.
+     * @param signOptions {@link com.aspose.words.SignOptions} object with various signing options.
+     */
     public static void sign(String srcFileName, String dstFileName, CertificateHolder certHolder, SignOptions signOptions) throws Exception
     {
         ArgumentUtil.checkHasChars(srcFileName, "srcFileName");
@@ -159,24 +152,13 @@ public /*static*/ class DigitalSignatureUtil
     }
 
     /// <summary>
-    /// Signs source document using given <see cref="CertificateHolder"/> with digital signature
-    /// and writes signed document to destination stream.
-    /// <p>Supported formats are:
-    /// <see cref= "LoadFormat.Doc"/>,
-    /// <see cref= "LoadFormat.Dot"/>,
-    /// <see cref= "LoadFormat.Docx"/>,
-    /// <see cref= "LoadFormat.Dotx"/>,
-    /// <see cref= "LoadFormat.Docm"/>,
-    /// <see cref= "LoadFormat.Dotm"/>,
-    /// <see cref= "LoadFormat.Odt"/>,
-    /// <see cref= "LoadFormat.Ott"/>.</p>
-    /// <p><b>Output will be written to the start of stream and stream size will be updated with content length.</b></p>
+    /// Not supported in this edition: throws a <see cref="NotSupportedException"/> with the message "FOSS".
+    /// The full Aspose.Words signs the document in the source stream with the given <see cref="CertificateHolder"/>
+    /// and writes the signed document to the destination stream.
     /// </summary>
     /// <param name="srcStream">The stream which contains the document to sign.</param>
     /// <param name="dstStream">The stream that signed document will be written to.</param>
-    /// <param name="certHolder"><see cref="CertificateHolder"/> object with certificate that used to sign file.
-    /// <ms>The certificate in holder MUST contain private keys and have the X509KeyStorageFlags.Exportable flag set.</ms>
-    /// <cpp>The certificate in holder MUST contain private keys.</cpp></param>
+    /// <param name="certHolder"><see cref="CertificateHolder"/> object with certificate that used to sign file.</param>
     /// <javaName>void sign(java.io.InputStream srcStream,java.io.OutputStream dstStream,com.aspose.words.CertificateHolder certHolder)</javaName>
     //JAVA: method is internalized
 	
@@ -186,46 +168,36 @@ public /*static*/ class DigitalSignatureUtil
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Not supported in this edition: throws a {@link com.aspose.words.net.System.NotSupportedException} with the message "FOSS". The full Aspose.Words signs the document in the source stream with the given {@link com.aspose.words.CertificateHolder} and writes the signed document to the destination stream.
+	 *
+	 * @param srcStream The stream which contains the document to sign.
+	 * @param dstStream The stream that signed document will be written to.
+	 * @param certHolder {@link com.aspose.words.CertificateHolder} object with certificate that used to sign file.
+	 */
 	public static  void sign( java.io.InputStream srcStream,  java.io.OutputStream dstStream,CertificateHolder certHolder) throws Exception
 	{
 		signInternal(Stream.fromJavaInputStream(srcStream), Stream.fromJavaOutputStream(dstStream), certHolder);
 	}
 
-    /// <summary>
-    /// Signs source document using given <see cref="CertificateHolder"/> with digital signature
-    /// and writes signed document to destination file.
-    /// <p>Supported formats are:
-    /// <see cref= "LoadFormat.Doc"/>,
-    /// <see cref= "LoadFormat.Dot"/>,
-    /// <see cref= "LoadFormat.Docx"/>,
-    /// <see cref= "LoadFormat.Dotx"/>,
-    /// <see cref= "LoadFormat.Docm"/>,
-    /// <see cref= "LoadFormat.Dotm"/>,
-    /// <see cref= "LoadFormat.Odt"/>,
-    /// <see cref= "LoadFormat.Ott"/>.</p>
-    /// </summary>
-    /// <param name="srcFileName">The file name of the document to sign.</param>
-    /// <param name="dstFileName">The file name of the signed document output.</param>
-    /// <param name="certHolder"><see cref="CertificateHolder"/> object with certificate that used to sign file.
-    /// <ms>The certificate in holder MUST contain private keys and have the X509KeyStorageFlags.Exportable flag set.</ms>
-    /// <cpp>The certificate in holder MUST contain private keys.</cpp></param>
+    /**
+     * Not supported in this edition: throws a {@link com.aspose.words.net.System.NotSupportedException} with the message "FOSS". The full Aspose.Words signs the source file with the given {@link com.aspose.words.CertificateHolder} and writes the signed document to the destination file.
+     *
+     * @param srcFileName The file name of the document to sign.
+     * @param dstFileName The file name of the signed document output.
+     * @param certHolder {@link com.aspose.words.CertificateHolder} object with certificate that used to sign file.
+     */
     public static void sign(String srcFileName, String dstFileName, CertificateHolder certHolder) throws Exception
     {
         sign(srcFileName, dstFileName, certHolder, null);
     }
 
-    /// <summary>
-    /// Removes all digital signatures from source file and writes unsigned file to destination file.
-    /// <p>The following formats are compatible for digital signature removal:
-    /// <see cref= "LoadFormat.Doc"/>,
-    /// <see cref= "LoadFormat.Dot"/>,
-    /// <see cref= "LoadFormat.Docx"/>,
-    /// <see cref= "LoadFormat.Dotx"/>,
-    /// <see cref= "LoadFormat.Docm"/>,
-    /// <see cref= "LoadFormat.Dotm"/>,
-    /// <see cref= "LoadFormat.Odt"/>,
-    /// <see cref= "LoadFormat.Ott"/>.</p>
-    /// </summary>
+    /**
+     * Removes all digital signatures from source file and writes unsigned file to destination file.
+     * <p>
+     * The following formats are compatible for digital signature removal: {@link com.aspose.words.LoadFormat#DOC}, {@link com.aspose.words.LoadFormat#DOT}, {@link com.aspose.words.LoadFormat#DOCX}, {@link com.aspose.words.LoadFormat#DOTX}, {@link com.aspose.words.LoadFormat#DOCM}, {@link com.aspose.words.LoadFormat#DOTM}.
+     * </p>
+     */
     public static void removeAllSignatures(String srcFileName, String dstFileName) throws Exception
     {
         // Open source stream with read/write sharing because it can be the same file passed as source and destination.
@@ -252,9 +224,7 @@ public /*static*/ class DigitalSignatureUtil
     /// <see cref= "LoadFormat.Docx"/>,
     /// <see cref= "LoadFormat.Dotx"/>,
     /// <see cref= "LoadFormat.Docm"/>,
-    /// <see cref= "LoadFormat.Dotm"/>,
-    /// <see cref= "LoadFormat.Odt"/>,
-    /// <see cref= "LoadFormat.Ott"/>.</p>
+    /// <see cref= "LoadFormat.Dotm"/>.</p>
     /// </summary>
     /// <javaName>void removeAllSignatures(java.io.InputStream srcStream,java.io.OutputStream dstStream)</javaName>
     //JAVA: method is internalized
@@ -316,8 +286,8 @@ public /*static*/ class DigitalSignatureUtil
                 break;
             }
 
-            // WORDSNET-25043 Implemented signature removing in ODT.
-            // WORDSNET-25411 Added case for OTT.
+            // FIX 25043. Implemented signature removing in ODT.
+            // FIX 25411. Added case for OTT.
             case LoadFormat.ODT:
             case LoadFormat.OTT:
                 throw new UnsupportedOperationException("FOSS");
@@ -327,16 +297,29 @@ public /*static*/ class DigitalSignatureUtil
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Removes all digital signatures from document in source stream and writes unsigned document to destination stream.
+	 * <p>
+	 * <b>Output will be written to the start of stream and stream size will be updated with content length.</b>
+	 * </p>
+	 * <p>
+	 * The following formats are compatible for digital signature removal: {@link com.aspose.words.LoadFormat#DOC}, {@link com.aspose.words.LoadFormat#DOT}, {@link com.aspose.words.LoadFormat#DOCX}, {@link com.aspose.words.LoadFormat#DOTX}, {@link com.aspose.words.LoadFormat#DOCM}, {@link com.aspose.words.LoadFormat#DOTM}.
+	 * </p>
+	 */
 	public static  void removeAllSignatures( java.io.InputStream srcStream,  java.io.OutputStream dstStream) throws Exception
 	{
 		removeAllSignaturesInternal(Stream.fromJavaInputStream(srcStream), Stream.fromJavaOutputStream(dstStream));
 	}
 
-    /// <summary>
-    /// Loads digital signatures from document.
-    /// </summary>
-    /// <param name="fileName">Path to the document.</param>
-    /// <returns>Collection of digital signatures. Returns empty collection if file is not signed.</returns>
+    /**
+     * Loads digital signatures from document.
+     * <p>
+     * Supported formats are {@link com.aspose.words.LoadFormat#DOCX}, {@link com.aspose.words.LoadFormat#DOTX}, {@link com.aspose.words.LoadFormat#DOCM} and {@link com.aspose.words.LoadFormat#DOTM}.
+     * </p>
+     *
+     * @param fileName Path to the document.
+     * @return Collection of digital signatures. Returns empty collection if file is not signed.
+     */
     public static DigitalSignatureCollection loadSignatures(String fileName) throws Exception
     {
         FileStream stream = File.open(fileName, FileMode.OPEN, FileAccess.READ, FileShare.READ);
@@ -349,6 +332,11 @@ public /*static*/ class DigitalSignatureUtil
 
     /// <summary>
     /// Loads digital signatures from document using stream.
+    /// <p>Supported formats are
+    /// <see cref= "LoadFormat.Docx"/>,
+    /// <see cref= "LoadFormat.Dotx"/>,
+    /// <see cref= "LoadFormat.Docm"/> and
+    /// <see cref= "LoadFormat.Dotm"/>.</p>
     /// </summary>
     /// <param name="stream">Stream with the document.</param>
     /// <returns>Collection of digital signatures. Returns empty collection if file is not signed.</returns>
@@ -379,6 +367,15 @@ public /*static*/ class DigitalSignatureUtil
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Loads digital signatures from document using stream.
+	 * <p>
+	 * Supported formats are {@link com.aspose.words.LoadFormat#DOCX}, {@link com.aspose.words.LoadFormat#DOTX}, {@link com.aspose.words.LoadFormat#DOCM} and {@link com.aspose.words.LoadFormat#DOTM}.
+	 * </p>
+	 *
+	 * @param stream Stream with the document.
+	 * @return Collection of digital signatures. Returns empty collection if file is not signed.
+	 */
 	public static DigitalSignatureCollection loadSignatures( java.io.InputStream stream) throws Exception
 	{
 		return loadSignaturesInternal(Stream.fromJavaInputStream(stream));

@@ -7,20 +7,20 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies page orientation.
-/// </summary>
+/**
+ * Specifies page orientation.
+ */
 public /*enum*/ final class Orientation
 {
     private Orientation(){}
     
-    /// <summary>
-    /// Portrait page orientation (narrow and tall).
-    /// </summary>
+    /**
+     * Portrait page orientation (narrow and tall).
+     */
     public static final int PORTRAIT = 1;
-    /// <summary>
-    /// Landscape page orientation (wide and short).
-    /// </summary>
+    /**
+     * Landscape page orientation (wide and short).
+     */
     public static final int LANDSCAPE = 2;
     
     /// <summary>

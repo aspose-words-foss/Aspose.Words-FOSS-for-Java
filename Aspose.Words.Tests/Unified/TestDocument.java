@@ -181,7 +181,7 @@ public class TestDocument
     }
 
     /// <summary>
-    /// WORDSNET-612 Throws "Attempted to copy a by reference attribute '16'.
+    /// Defect 612 (fixed) - Throws "Attempted to copy a by reference attribute '16'.
     /// </summary>
     @Test
     public void testCloneAfterSave() throws Exception

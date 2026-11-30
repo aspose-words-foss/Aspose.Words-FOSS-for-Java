@@ -118,14 +118,14 @@ class DocxStoryReader extends NrxStoryReaderBase
             case /*"altChunk"*/22:
                 DocxAltChunkReader.read(reader);
                 break;
-            // WORDSNET-10436 <w:br> element inside body element. Read it and when new paragraph will be read, insert it there, as MSW does.
+            // FIX 10436. <w:br> element inside body element. Read it and when new paragraph will be read, insert it there, as MSW does.
             case /*"br"*/23:
                 xmlReader.getRunTextBuilder().append(NrxRunReaderBase.readBreak(xmlReader, new RunPr()));
                 break;
-            // WORDSNET-13091 The w:pict element is directly in the w:body element. Cover it with a new paragraph and
+            // FIX 13091. The w:pict element is directly in the w:body element. Cover it with a new paragraph and
             // run like MS Word does.
             case /*"pict"*/24:
-            // WORDSNET-22916 A w:drawing element is located directly in a w:body element. Fix it in the same way as
+            // FIX 22916. A w:drawing element is located directly in a w:body element. Fix it in the same way as
             // for 'pict'.
             case /*"drawing"*/25:
                 CompositeNode savedContainer = null;
@@ -147,7 +147,7 @@ class DocxStoryReader extends NrxStoryReaderBase
 
                 break;
             case /*"sectPr"*/26:
-                // WORDSNET-17627 w:sectPr element is directly in w:document element.
+                // FIX 17627. w:sectPr element is directly in w:document element.
                 reader.readGlobalSectPr(false);
                 break;
             default:

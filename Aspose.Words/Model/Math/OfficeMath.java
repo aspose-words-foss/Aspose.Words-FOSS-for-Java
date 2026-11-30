@@ -10,18 +10,29 @@ import com.aspose.ms.System.Text.msStringBuilder;
 import com.aspose.ms.System.Text.Encoding;
 
 
-/// <summary>
-/// Represents an Office Math object such as function, equation, matrix or alike. Can contain child elements
-/// including runs of mathematical text, bookmarks, comments, other <see cref="OfficeMath"/> instances and some other nodes.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-officemath/">Working with OfficeMath</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>In this version of Aspose.Words, <see cref="OfficeMath"/> nodes do not provide public methods
-/// and properties to create or modify a <see cref="OfficeMath"/> object. In this version you are not able to instantiate
-/// <see cref="Aspose.Words.Math"/> nodes or modify existing except deleting them.</para>
-///
-/// <p><see cref="OfficeMath"/> can only be a child of <see cref="Paragraph"/>.</p>
-/// </remarks>
+/**
+ * Represents an Office Math object such as function, equation, matrix or alike. Can contain child elements including runs of mathematical text, bookmarks, comments, other {@link com.aspose.words.OfficeMath} instances and some other nodes.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-officemath/">
+ * Working with OfficeMath
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * In this version of Aspose.Words, {@link com.aspose.words.OfficeMath} nodes do not provide public methods and properties to create or modify a {@link com.aspose.words.OfficeMath} object. In this version you are not able to instantiate <b>N:Aspose.Words.Math</b> nodes or modify existing except deleting them.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.OfficeMath} can only be a child of {@link com.aspose.words.Paragraph}.
+ * </p>
+ * </p>
+ */
 public class OfficeMath extends CompositeNode<Node> implements IInline, ITrackableNode
 {
     OfficeMath(DocumentBase doc, MathObject mathObject, RunPr runPr)
@@ -41,11 +52,28 @@ public class OfficeMath extends CompositeNode<Node> implements IInline, ITrackab
 	
     }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Node.Accept"]/*'/>
-    /// <remarks>
-    /// Calls <see cref="DocumentVisitor.VisitOfficeMathStart"/>, then calls <see cref="Node.Accept"/> for all
-    /// child nodes of the Office Math and calls <see cref="DocumentVisitor.VisitOfficeMathEnd"/> at the end.
-    /// </remarks>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Enumerates over this node and all of its children. Each node calls a corresponding method on {@link com.aspose.words.DocumentVisitor}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitOfficeMathStart(com.aspose.words.OfficeMath)}, then calls {@link com.aspose.words.Node#accept(com.aspose.words.DocumentVisitor)} for all child nodes of the Office Math and calls {@link com.aspose.words.DocumentVisitor#visitOfficeMathEnd(com.aspose.words.OfficeMath)} at the end.
+     * </p>
+     *
+     * @param visitor The visitor that will visit the nodes.
+     * @return True if all nodes were visited; false if {@link com.aspose.words.DocumentVisitor} stopped the operation before visiting all nodes.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return acceptCore(visitor);
@@ -59,21 +87,23 @@ public class OfficeMath extends CompositeNode<Node> implements IInline, ITrackab
         return lhs;
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the start of the office math.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the start of the office math.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptStart(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitOfficeMathStart(this);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the end of the office math.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the end of the office math.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptEnd(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitOfficeMathEnd(this);
@@ -262,36 +292,60 @@ public class OfficeMath extends CompositeNode<Node> implements IInline, ITrackab
 
     //>>>>>>>> #region  IRunAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key)
     {
         return mRunPr.getDirectAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key, /*RevisionsView*/int revisionsView)
     {
         return mRunPr.getDirectAttr(key, revisionsView);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/fetchInheritedRunAttr(int fontAttr)
     {
         return InlineHelper.fetchInheritedAttr(this, fontAttr);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/setRunAttr(int fontAttr, Object value)
     {
         mRunPr.setAttr(fontAttr, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/removeRunAttr(int key)
     {
         mRunPr.remove(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/clearRunAttrs()
     {
@@ -300,14 +354,18 @@ public class OfficeMath extends CompositeNode<Node> implements IInline, ITrackab
 
     //<<<<<<<< #endregion  IRunAttrSource
 
-    /// <summary>
-    /// Returns <see cref="NodeType.OfficeMath"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#OFFICE_MATH}.
+     *
+     * @return {@link com.aspose.words.NodeType#OFFICE_MATH}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.OFFICE_MATH; }
 
-    /// <summary>
-    /// Retrieves the parent <see cref="Paragraph"/> of this node.
-    /// </summary>
+    /**
+     * Retrieves the parent {@link com.aspose.words.Paragraph} of this node.
+     *
+     * @return The corresponding {@link com.aspose.words.Paragraph} value.
+     */
     public Paragraph getParentParagraph() { return (Paragraph)getAncestor(NodeType.PARAGRAPH); }
 
     /// <summary>
@@ -318,20 +376,40 @@ public class OfficeMath extends CompositeNode<Node> implements IInline, ITrackab
 
     RunPr getRunPr() { return mRunPr; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Paragraph /*IInline.*/getParentParagraph_IInline() { return this.getParentParagraph(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DocumentBase /*IInline.*/getDocument_IInline() { return super.getDocument(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public RunPr /*IInline.*/getExpandedRunPr_IInline(/*RunPrExpandFlags*/int flags)
     {
         return InlineHelper.getExpandedRunPr(this, flags);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public RunPr /*IInline.*/getRunPr_IInline() { return mRunPr; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IInline.*/setRunPr_IInline(RunPr value) { mRunPr = value; }
 
@@ -354,9 +432,11 @@ public class OfficeMath extends CompositeNode<Node> implements IInline, ITrackab
         return sb.toString();
     }
 
-    /// <summary>
-    /// Gets type <see cref="MathObjectType"/> of this Office Math object.
-    /// </summary>
+    /**
+     * Gets type {@link com.aspose.words.OfficeMath#getMathObjectType()} of this Office Math object.
+     *
+     * @return Type {@link com.aspose.words.OfficeMath#getMathObjectType()} of this Office Math object. The returned value is one of {@link com.aspose.words.MathObjectType} constants.
+     */
     public /*MathObjectType*/int getMathObjectType() { return mMathObject.getMathObjectType(); }
 
     /// <summary>
@@ -369,14 +449,27 @@ public class OfficeMath extends CompositeNode<Node> implements IInline, ITrackab
     Encoding getEquationXmlEncoding() { return mEquationXmlEncoding; }
     void setEquationXmlEncoding(Encoding value) { mEquationXmlEncoding = value; }
 
-    /// <summary>
-    /// Gets/sets Office Math justification.
-    /// </summary>
-    /// <remarks>
-    /// <para>Justification cannot be set to the Office Math with display format type <see cref="OfficeMathDisplayType.Inline"/>.</para>
-    /// <para>Inline justification cannot be set to the Office Math with display format type <see cref="OfficeMathDisplayType.Display"/>.</para>
-    /// <para>Corresponding <see cref="DisplayType"/> has to be set before setting Office Math justification.</para>
-    /// </remarks>
+    /**
+     * Gets/sets Office Math justification.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Justification cannot be set to the Office Math with display format type {@link com.aspose.words.OfficeMathDisplayType#INLINE}.
+     * </p>
+     * <p>
+     * Inline justification cannot be set to the Office Math with display format type {@link com.aspose.words.OfficeMathDisplayType#DISPLAY}.
+     * </p>
+     * <p>
+     * Corresponding {@link com.aspose.words.OfficeMath#getDisplayType()} / {@link com.aspose.words.OfficeMath#setDisplayType(int)} has to be set before setting Office Math justification.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.OfficeMathJustification} constants.
+     */
     public /*OfficeMathJustification*/int getJustification()
     {
         if (getDisplayType() == OfficeMathDisplayType.DISPLAY)
@@ -384,6 +477,27 @@ public class OfficeMath extends CompositeNode<Node> implements IInline, ITrackab
 
         return OfficeMathJustification.INLINE;
     }
+    /**
+     * Gets/sets Office Math justification.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Justification cannot be set to the Office Math with display format type {@link com.aspose.words.OfficeMathDisplayType#INLINE}.
+     * </p>
+     * <p>
+     * Inline justification cannot be set to the Office Math with display format type {@link com.aspose.words.OfficeMathDisplayType#DISPLAY}.
+     * </p>
+     * <p>
+     * Corresponding {@link com.aspose.words.OfficeMath#getDisplayType()} / {@link com.aspose.words.OfficeMath#setDisplayType(int)} has to be set before setting Office Math justification.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.OfficeMathJustification} constants.
+     */
     public void setJustification(/*OfficeMathJustification*/int value)
     {
         switch (getDisplayType())
@@ -410,14 +524,24 @@ public class OfficeMath extends CompositeNode<Node> implements IInline, ITrackab
         }
     }
 
-    /// <summary>
-    /// Gets/sets Office Math display format type which represents whether an equation is displayed inline with the text
-    /// or displayed on its own line.
-    /// </summary>
-    /// <remarks>
-    /// <para>Display format type has effect for top level Office Math only.</para>
-    /// <para>Returned display format type is always <see cref="OfficeMathDisplayType.Inline"/> for nested Office Math.</para>
-    /// </remarks>
+    /**
+     * Gets/sets Office Math display format type which represents whether an equation is displayed inline with the text or displayed on its own line.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Display format type has effect for top level Office Math only.
+     * </p>
+     * <p>
+     * Returned display format type is always {@link com.aspose.words.OfficeMathDisplayType#INLINE} for nested Office Math.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.OfficeMathDisplayType} constants.
+     */
     public /*OfficeMathDisplayType*/int getDisplayType()
     {
         if (getMathObject().getMathObjectType() == MathObjectType.O_MATH_PARA)
@@ -425,6 +549,24 @@ public class OfficeMath extends CompositeNode<Node> implements IInline, ITrackab
 
         return OfficeMathDisplayType.INLINE;
     }
+    /**
+     * Gets/sets Office Math display format type which represents whether an equation is displayed inline with the text or displayed on its own line.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Display format type has effect for top level Office Math only.
+     * </p>
+     * <p>
+     * Returned display format type is always {@link com.aspose.words.OfficeMathDisplayType#INLINE} for nested Office Math.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.OfficeMathDisplayType} constants.
+     */
     public void setDisplayType(/*OfficeMathDisplayType*/int value)
     {
         // DisplayType can be changed for top level Office Math only.
@@ -452,26 +594,62 @@ public class OfficeMath extends CompositeNode<Node> implements IInline, ITrackab
     private boolean mIsConvertedFromRuby;
     private boolean mIsConvertedFromEQ;
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public EditRevision /*ITrackableNode.*/getInsertRevision() { return getRunPr().getInsertRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ITrackableNode.*/setInsertRevision(EditRevision value) { getRunPr().setInsertRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public EditRevision /*ITrackableNode.*/getDeleteRevision() { return getRunPr().getDeleteRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ITrackableNode.*/setDeleteRevision(EditRevision value) { getRunPr().setDeleteRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public MoveRevision /*IMoveTrackableNode.*/getMoveFromRevision() { return getRunPr().getMoveFromRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/setMoveFromRevision(MoveRevision value) { getRunPr().setMoveFromRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public MoveRevision /*IMoveTrackableNode.*/getMoveToRevision() { return getRunPr().getMoveToRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/setMoveToRevision(MoveRevision value) { getRunPr().setMoveToRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/removeMoveRevisions()
     {

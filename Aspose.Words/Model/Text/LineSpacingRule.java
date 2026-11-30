@@ -7,28 +7,24 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies line spacing values for a paragraph.
-/// </summary>
+/**
+ * Specifies line spacing values for a paragraph.
+ */
 public /*enum*/ final class LineSpacingRule
 {
     private LineSpacingRule(){}
     
-    /// <summary>
-    /// The line spacing can be greater than or equal to, but never less than,
-    /// the value specified in the <see cref="ParagraphFormat.LineSpacing"/> property.
-    /// </summary>
+    /**
+     * The line spacing can be greater than or equal to, but never less than, the value specified in the {@link com.aspose.words.ParagraphFormat#getLineSpacing()} / {@link com.aspose.words.ParagraphFormat#setLineSpacing(double)} property.
+     */
     public static final int AT_LEAST = 0;
-    /// <summary>
-    /// The line spacing never changes from the value specified in the
-    /// <see cref="ParagraphFormat.LineSpacing"/> property,
-    /// even if a larger font is used within the paragraph.
-    /// </summary>
+    /**
+     * The line spacing never changes from the value specified in the {@link com.aspose.words.ParagraphFormat#getLineSpacing()} / {@link com.aspose.words.ParagraphFormat#setLineSpacing(double)} property, even if a larger font is used within the paragraph.
+     */
     public static final int EXACTLY = 1;
-    /// <summary>
-    /// The line spacing is specified in the <see cref="ParagraphFormat.LineSpacing"/>
-    /// property as the number of lines. One line equals 12 points.
-    /// </summary>
+    /**
+     * The line spacing is specified in the {@link com.aspose.words.ParagraphFormat#getLineSpacing()} / {@link com.aspose.words.ParagraphFormat#setLineSpacing(double)} property as the number of lines. One line equals 12 points.
+     */
     public static final int MULTIPLE = 2;
     
     /// <summary>

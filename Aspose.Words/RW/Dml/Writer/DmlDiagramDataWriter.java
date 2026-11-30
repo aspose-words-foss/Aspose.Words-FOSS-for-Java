@@ -38,7 +38,7 @@ import com.aspose.StringUtil;
 
     static void writeSampleData(String rootTagName, DmlDiagramDataModel data, DocxDocumentWriterBase writer) throws Exception
     {
-        // WORDSNET-17927 According to OOXML spec "sampData", "styleData", "clrData" may be absent. So, skip these items when
+        // FIX-17927 - According to OOXML spec "sampData", "styleData", "clrData" may be absent. So, skip these items when
         // appropriate properties are null.
         if (data != null)
         {

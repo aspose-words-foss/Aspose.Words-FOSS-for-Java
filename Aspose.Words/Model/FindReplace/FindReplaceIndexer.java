@@ -38,7 +38,7 @@ class FindReplaceIndexer extends NodeIndexer
 
     /*override*/ /*IndexerAction*/int onNode(Node node)
     {
-        // WORDSNET-18986 Removed SmartTag from ignore.
+        // FIX 18986. Removed SmartTag from ignore.
         switch (node.getNodeType())
         {
             case NodeType.TABLE:
@@ -75,7 +75,7 @@ class FindReplaceIndexer extends NodeIndexer
 
             case NodeType.FIELD_END:
             {
-                // WORDSNET-23658 There can be situation when customer wants to replace inside some isolated Paragraph
+                // FIX 23658. There can be situation when customer wants to replace inside some isolated Paragraph
                 // and this paragraph contains only FieldEnd, and its FieldStart is located inside another Paragraph.
                 // In this case we are not actually inside a Field and should check it for resilience.
                 if (isInField())
@@ -94,8 +94,8 @@ class FindReplaceIndexer extends NodeIndexer
                 if ((node != getRootNode()) && !(mOptions.getUseLegacyOrder() && ((Shape)node).hasTextbox()))
                 {
                     msArrayList.add(getPendingList(), node);
-                    // WORDSNET-24701 Do not ignore shapes to mimic Word behavior.
-                    // WORDSNET-25115 Introduced an option to control over the behavior.
+                    // FIX 24701. Do not ignore shapes to mimic Word behavior.
+                    // FIX 25115. Introduced an option to control over the behavior.
                     return mOptions.getIgnoreShapes() ? IndexerAction.IGNORE : IndexerAction.COLLAPSE;
                 }
 
@@ -107,7 +107,7 @@ class FindReplaceIndexer extends NodeIndexer
                 if(!isSupportedSdtLevel(sdt.getLevel()))
                     return IndexerAction.SKIP;
 
-                // WORDSNET-24241 Added new option to control the behavior.
+                // FIX 24241. Added new option to control the behavior.
                 if ((!mOptions.getIgnoreStructuredDocumentTags()) && (node != getRootNode()))
                 {
                     msArrayList.add(getPendingList(), node);
@@ -126,7 +126,7 @@ class FindReplaceIndexer extends NodeIndexer
                 break;
         }
 
-        // WORDSNET-20184 Check options after all node types are processed.
+        // FIX 20184. Check options after all node types are processed.
         // Otherwise, some data may be never collected (for example, mFieldCharsCount will be never adjusted).
         return verifyOptions(node);
     }
@@ -154,23 +154,23 @@ class FindReplaceIndexer extends NodeIndexer
     {
         if (mOptions != null)
         {
-            // WORDSNET-19912 New option IgnoreFields is introduced.
-            // WORDSNET-22955 Changed action from 'Ignore' to 'Skip' to allow indexer find 'FieldEnd' correctly.
+            // FIX 19912. New option IgnoreFields is introduced.
+            // FIX 22955. Changed action from 'Ignore' to 'Skip' to allow indexer find 'FieldEnd' correctly.
             if (mOptions.getIgnoreFields() && isInField())
                 return IndexerAction.SKIP;
 
-            // WORDSNET-22686 New option IgnoreFieldCodes is introduced.
+            // FIX 22686. New option IgnoreFieldCodes is introduced.
             if (mOptions.getIgnoreFieldCodes() && isInFieldCode())
                 return IndexerAction.SKIP;
 
-            // WORDSNET-19912 New option IgnoreDeleted is introduced.
-            // WORDSNET-22632 Lets do 'Skip' instead of 'Ignore' for this option
+            // FIX 19912. New option IgnoreDeleted is introduced.
+            // FIX 22632. Lets do 'Skip' instead of 'Ignore' for this option
             // to process child nodes of deleted composite nodes properly.
             if (mOptions.getIgnoreDeleted() && (node instanceof ITrackableNode) && (((ITrackableNode)node).getDeleteRevision() != null))
                 return IndexerAction.SKIP;
 
-            // WORDSNET-19912 New option IgnoreInserted is introduced.
-            // WORDSNET-22632 Lets do 'Skip' instead of 'Ignore' for this option
+            // FIX 19912. New option IgnoreInserted is introduced.
+            // FIX 22632. Lets do 'Skip' instead of 'Ignore' for this option
             // to process child nodes of inserted composite nodes properly.
             if (mOptions.getIgnoreInserted() && (node instanceof ITrackableNode) && (((ITrackableNode)node).getInsertRevision() != null))
                 return IndexerAction.SKIP;
@@ -227,7 +227,7 @@ class FindReplaceIndexer extends NodeIndexer
     {
         super.add(position, node, text);
 
-        // WORDSNET-22814 We now also collect positions of LineBreak('\v') and PageBreak('\f') characters.
+        //FIX 22814. We now also collect positions of LineBreak('\v') and PageBreak('\f') characters.
         int specialIndex = msString.indexOfAny(text, G_SPECIAL_CHARS, 0);
         while (specialIndex != -1)
         {

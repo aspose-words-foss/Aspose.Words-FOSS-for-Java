@@ -7,238 +7,308 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies the type of a Word document node.
-/// </summary>
-/// <dev>
-/// <p>Enumerated node types are provided as a common denominator to ensure all functionality
-/// is accessible to all clients (including COM applications that might not have full access
-/// to the runtime type information).</p>
-/// </dev>
+/**
+ * Specifies the type of a Word document node.
+ */
 public /*enum*/ final class NodeType
 {
     private NodeType(){}
     
-    /// <summary>
-    /// Indicates all node types. Allows to select all children.
-    /// </summary>
+    /**
+     * Indicates all node types. Allows to select all children.
+     */
     public static final int ANY = 0;
 
-    /// <summary>
-    /// <p>A <see cref="Aspose.Words.Document"/> object that, as the root of the document tree,
-    /// provides access to the entire Word document.</p>
-    /// <p>A <see cref="Aspose.Words.Document"/> node can have <see cref="Aspose.Words.Section"/> nodes.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A {@link com.aspose.words.Document} object that, as the root of the document tree, provides access to the entire Word document.
+     * </p>
+     * <p>
+     * A {@link com.aspose.words.Document} node can have {@link com.aspose.words.Section} nodes.
+     * </p>
+     */
     public static final int DOCUMENT = 1;
 
-    /// <summary>
-    /// <p>A <see cref="Aspose.Words.Section"/> object that corresponds to one section in a Word document.</p>
-    /// <p>A <see cref="Aspose.Words.Section"/> node can have <see cref="Aspose.Words.Body"/> and <see cref="Aspose.Words.HeaderFooter"/> nodes.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A {@link com.aspose.words.Section} object that corresponds to one section in a Word document.
+     * </p>
+     * <p>
+     * A {@link com.aspose.words.Section} node can have {@link com.aspose.words.Body} and {@link com.aspose.words.HeaderFooter} nodes.
+     * </p>
+     */
     public static final int SECTION = 2;
 
-    /// <summary>
-    /// <p>A <see cref="Aspose.Words.Body"/> object that contains the main text of a section (main text story).</p>
-    /// <p>A <see cref="Aspose.Words.Body"/> node can have <see cref="Aspose.Words.Paragraph"/> and <see cref="Aspose.Words.Tables.Table"/> nodes.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A {@link com.aspose.words.Body} object that contains the main text of a section (main text story).
+     * </p>
+     * <p>
+     * A {@link com.aspose.words.Body} node can have {@link com.aspose.words.Paragraph} and {@link com.aspose.words.Table} nodes.
+     * </p>
+     */
     public static final int BODY = 3;
 
-    /// <summary>
-    /// <p>A <see cref="Aspose.Words.HeaderFooter"/> object that contains text of a particular header or footer inside a section.</p>
-    /// <p>A <see cref="Aspose.Words.HeaderFooter"/> node can have <see cref="Aspose.Words.Paragraph"/> and <see cref="Aspose.Words.Tables.Table"/> nodes.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A {@link com.aspose.words.HeaderFooter} object that contains text of a particular header or footer inside a section.
+     * </p>
+     * <p>
+     * A {@link com.aspose.words.HeaderFooter} node can have {@link com.aspose.words.Paragraph} and {@link com.aspose.words.Table} nodes.
+     * </p>
+     */
     public static final int HEADER_FOOTER = 4;
 
-    /// <summary>
-    /// <p>A <see cref="Aspose.Words.Tables.Table"/> object that represents a table in a Word document.</p>
-    /// <p>A <see cref="Aspose.Words.Tables.Table"/> node can have <see cref="Aspose.Words.Tables.Row"/> nodes.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A {@link com.aspose.words.Table} object that represents a table in a Word document.
+     * </p>
+     * <p>
+     * A {@link com.aspose.words.Table} node can have {@link com.aspose.words.Row} nodes.
+     * </p>
+     */
     public static final int TABLE = 5;
 
-    /// <summary>
-    /// <p>A row of a table.</p>
-    /// <p>A <see cref="Aspose.Words.Tables.Row"/> node can have <see cref="Aspose.Words.Tables.Cell"/> nodes.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A row of a table.
+     * </p>
+     * <p>
+     * A {@link com.aspose.words.Row} node can have {@link com.aspose.words.Cell} nodes.
+     * </p>
+     */
     public static final int ROW = 6;
 
-    /// <summary>
-    /// <p>A cell of a table row.</p>
-    /// <p>A <see cref="Aspose.Words.Tables.Cell"/> node can have <see cref="Aspose.Words.Paragraph"/> and <see cref="Aspose.Words.Tables.Table"/> nodes.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A cell of a table row.
+     * </p>
+     * <p>
+     * A {@link com.aspose.words.Cell} node can have {@link com.aspose.words.Paragraph} and {@link com.aspose.words.Table} nodes.
+     * </p>
+     */
     public static final int CELL = 7;
 
-    /// <summary>
-    /// <p>A paragraph of text.</p>
-    /// <p>A <see cref="Aspose.Words.Paragraph"/> node is a container for inline level elements
-    /// <see cref="Aspose.Words.Run"/>,
-    /// <see cref="Aspose.Words.Fields.FieldStart"/>,
-    /// <see cref="Aspose.Words.Fields.FieldSeparator"/>,
-    /// <see cref="Aspose.Words.Fields.FieldEnd"/>,
-    /// <see cref="Aspose.Words.Fields.FormField"/>,
-    /// <see cref="Aspose.Words.Drawing.Shape"/>,
-    /// <see cref="Aspose.Words.Drawing.GroupShape"/>,
-    /// <see cref="Aspose.Words.Notes.Footnote"/>,
-    /// <see cref="Aspose.Words.Comment"/>,
-    /// <see cref="Aspose.Words.SpecialChar"/>,
-    /// as well as <see cref="Aspose.Words.BookmarkStart"/> and <see cref="Aspose.Words.BookmarkEnd"/>.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A paragraph of text.
+     * </p>
+     * <p>
+     * A {@link com.aspose.words.Paragraph} node is a container for inline level elements {@link com.aspose.words.Run}, {@link com.aspose.words.FieldStart}, {@link com.aspose.words.FieldSeparator}, {@link com.aspose.words.FieldEnd}, {@link com.aspose.words.FormField}, {@link com.aspose.words.Shape}, {@link com.aspose.words.GroupShape}, {@link com.aspose.words.Footnote}, {@link com.aspose.words.Comment}, {@link com.aspose.words.SpecialChar}, as well as {@link com.aspose.words.BookmarkStart} and {@link com.aspose.words.BookmarkEnd}.
+     * </p>
+     */
     public static final int PARAGRAPH = 8;
 
-    /// <summary>
-    /// <p>A beginning of a bookmark marker.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A beginning of a bookmark marker.
+     * </p>
+     */
     public static final int BOOKMARK_START = 9;
 
-    /// <summary>
-    /// <p>An end of a bookmark marker.</p>
-    /// </summary>
+    /**
+     * <p>
+     * An end of a bookmark marker.
+     * </p>
+     */
     public static final int BOOKMARK_END = 10;
 
-    /// <summary>
-    /// <p>A beginning of an editable range.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A beginning of an editable range.
+     * </p>
+     */
     public static final int EDITABLE_RANGE_START = 11;
 
-    /// <summary>
-    /// <p>An end of an editable range.</p>
-    /// </summary>
+    /**
+     * <p>
+     * An end of an editable range.
+     * </p>
+     */
     public static final int EDITABLE_RANGE_END = 12;
 
-    /// <summary>
-    /// <p>A beginning of an MoveFrom range.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A beginning of an MoveFrom range.
+     * </p>
+     */
     public static final int MOVE_FROM_RANGE_START = 13;
 
-    /// <summary>
-    /// <p>An end of an MoveFrom range.</p>
-    /// </summary>
+    /**
+     * <p>
+     * An end of an MoveFrom range.
+     * </p>
+     */
     public static final int MOVE_FROM_RANGE_END = 14;
 
-    /// <summary>
-    /// <p>A beginning of an MoveTo range.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A beginning of an MoveTo range.
+     * </p>
+     */
     public static final int MOVE_TO_RANGE_START = 15;
 
-    /// <summary>
-    /// <p>An end of an MoveTo range.</p>
-    /// </summary>
+    /**
+     * <p>
+     * An end of an MoveTo range.
+     * </p>
+     */
     public static final int MOVE_TO_RANGE_END = 16;
 
-    /// <summary>
-    /// <p>A group of shapes, images, OLE objects or other group shapes.</p>
-    /// <p>A <see cref="Aspose.Words.Drawing.GroupShape"/> node can contain other
-    /// <see cref="Aspose.Words.Drawing.Shape"/> and <see cref="Aspose.Words.Drawing.GroupShape"/> nodes.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A group of shapes, images, OLE objects or other group shapes.
+     * </p>
+     * <p>
+     * A {@link com.aspose.words.GroupShape} node can contain other {@link com.aspose.words.Shape} and {@link com.aspose.words.GroupShape} nodes.
+     * </p>
+     */
     public static final int GROUP_SHAPE = 17;
 
-    /// <summary>
-    /// <p>A drawing object, such as an OfficeArt shape, image or an OLE object.</p>
-    /// <p>A <see cref="Aspose.Words.Drawing.Shape"/> node can contain <see cref="Aspose.Words.Paragraph"/>
-    /// and <see cref="Aspose.Words.Tables.Table"/> nodes.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A drawing object, such as an OfficeArt shape, image or an OLE object.
+     * </p>
+     * <p>
+     * A {@link com.aspose.words.Shape} node can contain {@link com.aspose.words.Paragraph} and {@link com.aspose.words.Table} nodes.
+     * </p>
+     */
     public static final int SHAPE = 18;
 
-    /// <summary>
-    /// <p>A comment in a Word document.</p>
-    /// <p>A <see cref="Aspose.Words.Comment"/> node can have <see cref="Aspose.Words.Paragraph"/> and <see cref="Aspose.Words.Tables.Table"/> nodes.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A comment in a Word document.
+     * </p>
+     * <p>
+     * A {@link com.aspose.words.Comment} node can have {@link com.aspose.words.Paragraph} and {@link com.aspose.words.Table} nodes.
+     * </p>
+     */
     public static final int COMMENT = 19;
 
-    /// <summary>
-    /// <p>A footnote or endnote in a Word document.</p>
-    /// <p>A <see cref="Aspose.Words.Notes.Footnote"/> node can have <see cref="Aspose.Words.Paragraph"/> and <see cref="Aspose.Words.Tables.Table"/> nodes.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A footnote or endnote in a Word document.
+     * </p>
+     * <p>
+     * A {@link com.aspose.words.Footnote} node can have {@link com.aspose.words.Paragraph} and {@link com.aspose.words.Table} nodes.
+     * </p>
+     */
     public static final int FOOTNOTE = 20;
 
-    /// <summary>
-    /// <p>A run of text.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A run of text.
+     * </p>
+     */
     public static final int RUN = 21;
 
-    /// <summary>
-    /// <p>A special character that designates the start of a Word field.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A special character that designates the start of a Word field.
+     * </p>
+     */
     public static final int FIELD_START = 22;
 
-    /// <summary>
-    /// <p>A special character that separates the field code from the field result.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A special character that separates the field code from the field result.
+     * </p>
+     */
     public static final int FIELD_SEPARATOR = 23;
 
-    /// <summary>
-    /// <p>A special character that designates the end of a Word field.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A special character that designates the end of a Word field.
+     * </p>
+     */
     public static final int FIELD_END = 24;
 
-    /// <summary>
-    /// <p>A form field.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A form field.
+     * </p>
+     */
     public static final int FORM_FIELD = 25;
 
-    /// <summary>
-    /// <p>A special character that is not one of the more specific special character types.</p>
-    /// </summary>
+    /**
+     * <p>
+     * A special character that is not one of the more specific special character types.
+     * </p>
+     */
     public static final int SPECIAL_CHAR = 26;
 
-    /// <summary>
-    /// <para>A smart tag around one or more inline structures (runs, images, fields,etc.) within a paragraph</para>
-    /// </summary>
+    /**
+     * <p>
+     * A smart tag around one or more inline structures (runs, images, fields,etc.) within a paragraph
+     * </p>
+     */
     public static final int SMART_TAG = 27;
 
-    /// <summary>
-    /// <para>Allows to define customer-specific information and its means of presentation.</para>
-    /// </summary>
+    /**
+     * <p>
+     * Allows to define customer-specific information and its means of presentation.
+     * </p>
+     */
     public static final int STRUCTURED_DOCUMENT_TAG = 28;
 
-    /// <summary>
-    /// <para>A start of <b>ranged</b> structured document tag which accepts multi-sections content.</para>
-    /// </summary>
+    /**
+     * <p>
+     * A start of <b>ranged</b> structured document tag which accepts multi-sections content.
+     * </p>
+     */
     public static final int STRUCTURED_DOCUMENT_TAG_RANGE_START = 29;
 
-    /// <summary>
-    /// <para>A end of <b>ranged</b> structured document tag which accepts multi-sections content.</para>
-    /// </summary>
+    /**
+     * <p>
+     * A end of <b>ranged</b> structured document tag which accepts multi-sections content.
+     * </p>
+     */
     public static final int STRUCTURED_DOCUMENT_TAG_RANGE_END = 30;
 
-    /// <summary>
-    /// <para>A glossary document within the main document.</para>
-    /// </summary>
+    /**
+     * <p>
+     * A glossary document within the main document.
+     * </p>
+     */
     public static final int GLOSSARY_DOCUMENT = 31;
 
-    /// <summary>
-    /// <para>A building block within a glossary document (e.g. glossary document entry).</para>
-    /// </summary>
+    /**
+     * <p>
+     * A building block within a glossary document (e.g. glossary document entry).
+     * </p>
+     */
     public static final int BUILDING_BLOCK = 32;
 
-    /// <summary>
-    /// A marker node that represents the start of a commented range.
-    /// </summary>
+    /**
+     * A marker node that represents the start of a commented range.
+     */
     public static final int COMMENT_RANGE_START = 33;
 
-    /// <summary>
-    /// A marker node that represents the end of a commented range.
-    /// </summary>
+    /**
+     * A marker node that represents the end of a commented range.
+     */
     public static final int COMMENT_RANGE_END = 34;
 
-    /// <summary>
-    /// <para> An Office Math object. Can be equation, function, matrix or one of other mathematical objects.
-    /// Can be a collection of mathematical object and also can contain some non-mathematical objects such as runs of text.</para>
-    /// </summary>
+    /**
+     * <p>
+     *  An Office Math object. Can be equation, function, matrix or one of other mathematical objects. Can be a collection of mathematical object and also can contain some non-mathematical objects such as runs of text.
+     * </p>
+     */
     public static final int OFFICE_MATH = 35; 
 
-    /// <summary>
-    /// A subdocument node which is a link to another document.
-    /// </summary>
+    /**
+     * A subdocument node which is a link to another document.
+     */
     public static final int SUB_DOCUMENT = 36;
 
-    /// <summary>
-    /// Reserved for internal use by Aspose.Words.
-    /// </summary>
+    /**
+     * Reserved for internal use by Aspose.Words.
+     */
     public static final int SYSTEM = 37;
 
-    /// <summary>
-    /// Reserved for internal use by Aspose.Words.
-    /// </summary>
+    /**
+     * Reserved for internal use by Aspose.Words.
+     */
     public static final int NULL = 38;
     
     /// <summary>

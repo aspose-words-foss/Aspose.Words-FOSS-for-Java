@@ -8,51 +8,48 @@ package com.aspose.words;
 import java.util.Set;
 
 
-/// <summary>
-/// Specifies how the document is split into parts when saving to <see cref="SaveFormat.Html"/>,
-/// <see cref="SaveFormat.Epub"/> or <see cref="SaveFormat.Azw3"/> format.
-/// </summary>
-/// <remarks>
-/// <p><see cref="DocumentSplitCriteria" /> is a set of flags which can be combined. For instance you can split the document
-/// at page breaks and heading paragraphs in the same export operation.</p>
-/// 
-/// <p>Different criteria can partially overlap. For instance, <b>Heading 1</b> style is frequently given 
-/// <see cref="ParagraphFormat.PageBreakBefore" /> property so it falls under two criteria: <see cref="PageBreak" /> and 
-/// <see cref="HeadingParagraph" />. Some section breaks can cause page breaks and so on. 
-/// In typical cases specifying only one flag is the most practical option.</p>
-/// 
-/// <seealso cref="HtmlSaveOptions.DocumentSplitCriteria"/>
-/// </remarks>
+/**
+ * Specifies how the document is split into parts when saving to {@link com.aspose.words.SaveFormat#HTML}, {@link com.aspose.words.SaveFormat#EPUB} or {@link com.aspose.words.SaveFormat#AZW_3} format.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * {@link com.aspose.words.DocumentSplitCriteria} is a set of flags which can be combined. For instance you can split the document at page breaks and heading paragraphs in the same export operation.
+ * </p>
+ * <p>
+ * Different criteria can partially overlap. For instance, <b>Heading 1</b> style is frequently given {@link com.aspose.words.ParagraphFormat#getPageBreakBefore()} / {@link com.aspose.words.ParagraphFormat#setPageBreakBefore(boolean)} property so it falls under two criteria: {@link com.aspose.words.DocumentSplitCriteria#PAGE_BREAK} and {@link com.aspose.words.DocumentSplitCriteria#HEADING_PARAGRAPH}. Some section breaks can cause page breaks and so on. In typical cases specifying only one flag is the most practical option.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.HtmlSaveOptions#getDocumentSplitCriteria()
+ * @see com.aspose.words.HtmlSaveOptions#setDocumentSplitCriteria(int)
+ */
 public /*enum*/ final class DocumentSplitCriteria
 {
     private DocumentSplitCriteria(){}
     
-    /// <summary>
-    /// The document is not split.
-    /// </summary>
+    /**
+     * The document is not split.
+     */
     public static final int NONE = 0x0000;
-    /// <summary>
-    /// The document is split into parts at explicit page breaks.
-    /// A page break can be specified by a <see cref="ControlChar.PageBreak"/> character, 
-    /// a section break specifying start of new section on a new page,
-    /// or a paragraph that has its <see cref="ParagraphFormat.PageBreakBefore" /> property set to <c>true</c>.
-    /// </summary>
+    /**
+     * The document is split into parts at explicit page breaks. A page break can be specified by a {@link com.aspose.words.ControlChar#PAGE_BREAK} character, a section break specifying start of new section on a new page, or a paragraph that has its {@link com.aspose.words.ParagraphFormat#getPageBreakBefore()} / {@link com.aspose.words.ParagraphFormat#setPageBreakBefore(boolean)} property set to {@code true}.
+     */
     public static final int PAGE_BREAK = 0x0001;
-    /// <summary>
-    /// The document is split into parts at column breaks.
-    /// A column break can be specified by a <see cref="ControlChar.ColumnBreak"/> character or
-    /// a section break specifying start of new section in a new column.
-    /// </summary>
+    /**
+     * The document is split into parts at column breaks. A column break can be specified by a {@link com.aspose.words.ControlChar#COLUMN_BREAK} character or a section break specifying start of new section in a new column.
+     */
     public static final int COLUMN_BREAK = 0x0002;
-    /// <summary>
-    /// The document is split into parts at a section break of any type.
-    /// </summary>
+    /**
+     * The document is split into parts at a section break of any type.
+     */
     public static final int SECTION_BREAK = 0x0004;
-    /// <summary>
-    /// The document is split into parts at a paragraph formatted using a heading style <b>Heading 1</b>, <b>Heading 2</b> etc. 
-    /// Use together with <see cref="HtmlSaveOptions.DocumentSplitHeadingLevel"/> to specify the heading levels 
-    /// (from 1 to the specified level) at which to split.
-    /// </summary>
+    /**
+     * The document is split into parts at a paragraph formatted using a heading style <b>Heading 1</b>, <b>Heading 2</b> etc. Use together with {@link com.aspose.words.HtmlSaveOptions#getDocumentSplitHeadingLevel()} / {@link com.aspose.words.HtmlSaveOptions#setDocumentSplitHeadingLevel(int)} to specify the heading levels (from 1 to the specified level) at which to split.
+     */
     public static final int HEADING_PARAGRAPH = 0x0008;
     
     /// <summary>

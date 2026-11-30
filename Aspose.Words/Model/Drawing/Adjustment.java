@@ -9,9 +9,9 @@ import com.aspose.ms.System.msString;
 import com.aspose.FormatterPal;
 
 
-/// <summary>
-/// Represents adjustment values that are applied to the specified shape.
-/// </summary>
+/**
+ * Represents adjustment values that are applied to the specified shape.
+ */
 public class Adjustment
 {
     /// <summary>
@@ -36,23 +36,43 @@ public class Adjustment
         mShape = shape;
     }
 
-    /// <summary>
-    /// Gets the name of the adjustment.
-    /// </summary>
+    /**
+     * Gets the name of the adjustment.
+     *
+     * @return The name of the adjustment.
+     */
     public String getName() { return mName; }
 
-    /// <summary>
-    /// Gets or sets the raw value of the adjustment.
-    /// </summary>
-    /// <remarks>
-    /// An adjust value is simply a guide that has a value based formula specified.
-    /// That is, no calculation takes place for an adjust value guide.
-    /// Instead, this guide specifies a parameter value that is used for calculations within the shape guides.
-    /// </remarks>
+    /**
+     * Gets the raw value of the adjustment.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * An adjust value is simply a guide that has a value based formula specified. That is, no calculation takes place for an adjust value guide. Instead, this guide specifies a parameter value that is used for calculations within the shape guides.
+     * </p>
+     *
+     * @return The raw value of the adjustment.
+     */
     public int getValue()
     {
         return mValue;
     }
+    /**
+     * Sets the raw value of the adjustment.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * An adjust value is simply a guide that has a value based formula specified. That is, no calculation takes place for an adjust value guide. Instead, this guide specifies a parameter value that is used for calculations within the shape guides.
+     * </p>
+     *
+     * @param value The raw value of the adjustment.
+     */
     public void setValue(int value)
     {
         if (mValue == value)

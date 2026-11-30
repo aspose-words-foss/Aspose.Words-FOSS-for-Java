@@ -6,9 +6,9 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Provides data for the <see cref="IResourceLoadingCallback.ResourceLoading"/> method.
-/// </summary>
+/**
+ * Provides data for the {@link com.aspose.words.IResourceLoadingCallback#resourceLoading(com.aspose.words.ResourceLoadingArgs)} method.
+ */
 public class ResourceLoadingArgs
 {
     /// <summary>
@@ -24,36 +24,52 @@ public class ResourceLoadingArgs
         setUri(absoluteUri);
     }
 
-    /// <summary>
-    /// Type of resource.
-    /// </summary>
+    /**
+     * Type of resource.
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.ResourceType} constants.
+     */
     public /*ResourceType*/int getResourceType() { return mResourceType; };
 
     private /*ResourceType*/int mResourceType;
 
-    /// <summary>
-    /// <para>URI of the resource which is used for downloading
-    /// if <see cref="IResourceLoadingCallback.ResourceLoading"/>
-    /// returns <see cref="ResourceLoadingAction.Default"/>.</para>
-    /// <para>Initially it's set to absolute URI of the resource,
-    /// but user can redefine it to any value.</para>
-    /// </summary>
-    public String getUri() { return mUri; }; public void setUri(String value) { mUri = value; };
+    /**
+     * <p>
+     * URI of the resource which is used for downloading if {@link com.aspose.words.IResourceLoadingCallback#resourceLoading(com.aspose.words.ResourceLoadingArgs)} returns {@link com.aspose.words.ResourceLoadingAction#DEFAULT}.
+     * </p>
+     * <p>
+     * Initially it's set to absolute URI of the resource, but user can redefine it to any value.
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
+    public String getUri() { return mUri; };
+    /**
+     * <p>
+     * URI of the resource which is used for downloading if {@link com.aspose.words.IResourceLoadingCallback#resourceLoading(com.aspose.words.ResourceLoadingArgs)} returns {@link com.aspose.words.ResourceLoadingAction#DEFAULT}.
+     * </p>
+     * <p>
+     * Initially it's set to absolute URI of the resource, but user can redefine it to any value.
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
+    public void setUri(String value) { mUri = value; };
 
     private String mUri;
 
-    /// <summary>
-    /// Original URI of the resource as specified in imported document.
-    /// </summary>
+    /**
+     * Original URI of the resource as specified in imported document.
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getOriginalUri() { return mOriginalUri; };
 
     private  String mOriginalUri;
 
-    /// <summary>
-    /// Sets user provided data of the resource which is used
-    /// if <see cref="IResourceLoadingCallback.ResourceLoading"/>
-    /// returns <see cref="ResourceLoadingAction.UserProvided"/>.
-    /// </summary>
+    /**
+     * Sets user provided data of the resource which is used if {@link com.aspose.words.IResourceLoadingCallback#resourceLoading(com.aspose.words.ResourceLoadingArgs)} returns {@link com.aspose.words.ResourceLoadingAction#USER_PROVIDED}.
+     */
     public void setData(byte[] data)
     {
         mData = data;

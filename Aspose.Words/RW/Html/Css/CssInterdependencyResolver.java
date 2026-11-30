@@ -48,7 +48,7 @@ class CssInterdependencyResolver
             CssDeclaration borderCollapse = declarations.get("border-collapse");
             if ((borderCollapse != null) && borderCollapse.getValue().equals(CssValue.Collapse))
             {
-                // WORDSNET-9462 According to w3w we should ignore border-spacing if value of 'border-collapse' equals to 'collapse'.
+                // FIX 9462 - According to w3w we should ignore border-spacing if value of 'border-collapse' equals to 'collapse'.
                 declarations.addOrReplace(new CssSpecifiedDeclaration("border-spacing", CssValue.Zero));
                 declarations.markUserAgent("border-spacing");
             }

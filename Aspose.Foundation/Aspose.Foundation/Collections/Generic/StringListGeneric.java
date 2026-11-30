@@ -7,7 +7,7 @@ package com.aspose;
 
 import java.util.Map;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msArrayList;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.ms.System.msString;
@@ -34,7 +34,7 @@ public class StringListGeneric<TValue> implements Iterable<Map.Entry<String, TVa
         mStringList = new ArrayList<String>();
         mValuesList = new ArrayList<TValue>();
 
-        mCache = new HashMap<String, TValue>();
+        mCache = new LinkedHashMap<String, TValue>();
     }
 
     /// <summary>
@@ -50,7 +50,7 @@ public class StringListGeneric<TValue> implements Iterable<Map.Entry<String, TVa
 
         mStringList = new ArrayList<String>(keys.length);
         mValuesList = new ArrayList<TValue>(values.length);
-        mCache = new HashMap<String, TValue>(keys.length);
+        mCache = new LinkedHashMap<String, TValue>(keys.length);
 
         for (int i = 0; i < keys.length; i++)
         {
@@ -300,6 +300,6 @@ public class StringListGeneric<TValue> implements Iterable<Map.Entry<String, TVa
     /// <summary>
     /// The cache for fast access to <see cref="StringListGeneric{TValue}"/> when its keys are unique.
     /// </summary>
-    private /*final*/ HashMap<String, TValue> mCache;
+    private /*final*/ LinkedHashMap<String, TValue> mCache;
 }
 

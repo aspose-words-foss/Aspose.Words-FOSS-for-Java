@@ -97,7 +97,7 @@ class CssBackgroundPositionPropertyDef extends CssIndividualPropertyDef
                cssValue.equals(CssValue.Left) ||
                cssValue.equals(CssValue.Center) ||
                cssValue.equals(CssValue.Right) ||
-               // WORDSNET-10223 We must read 'x' position in number values
+               // FIX 10223 - We must read 'x' position in number values
                // which is applied by some browsers in quirks mode.
                (cssValue.getValueType() == CssValueType.NUMBER);
     }
@@ -109,7 +109,7 @@ class CssBackgroundPositionPropertyDef extends CssIndividualPropertyDef
                cssValue.equals(CssValue.Top) ||
                cssValue.equals(CssValue.Center) ||
                cssValue.equals(CssValue.Bottom) ||
-               // WORDSNET-10223 We must read 'y' position in number values
+               // FIX 10223 - We must read 'y' position in number values
                // which is applied by some browsers in quirks mode.
                (cssValue.getValueType() == CssValueType.NUMBER);
     }

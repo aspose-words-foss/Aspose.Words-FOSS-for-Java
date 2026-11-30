@@ -7,21 +7,22 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Defines the footnote position.
-/// </summary>
-/// <seealso cref="FootnoteOptions"/>
+/**
+ * Defines the footnote position.
+ *
+ * @see com.aspose.words.FootnoteOptions
+ */
 public /*enum*/ final class FootnotePosition
 {
     private FootnotePosition(){}
     
-    /// <summary>
-    /// Footnotes are output at the bottom of each page.
-    /// </summary>
+    /**
+     * Footnotes are output at the bottom of each page.
+     */
     public static final int BOTTOM_OF_PAGE = 1;
-    /// <summary>
-    /// Footnotes are output beneath text on each page.
-    /// </summary>
+    /**
+     * Footnotes are output beneath text on each page.
+     */
     public static final int BENEATH_TEXT = 2;
     
     /// <summary>

@@ -8,13 +8,24 @@ package com.aspose.words;
 import com.aspose.ms.java.collections.StringSwitchMap;
 
 
-/// <summary>
-/// Implements the INCLUDETEXT field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Inserts all or part of the text and graphics contained in another document.
-/// </remarks>
+/**
+ * Implements the INCLUDETEXT field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Inserts all or part of the text and graphics contained in another document.
+ * </p>
+ */
 public class FieldIncludeText extends Field implements IFieldCodeTokenInfoProvider, IFieldIncludeTextCode
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -22,58 +33,121 @@ public class FieldIncludeText extends Field implements IFieldCodeTokenInfoProvid
         return FieldIncludeTextUpdater.update(this);
     }
 
-    /// <summary>
-    /// Gets or sets the location of the document using an IRI.
-    /// </summary>
+    /**
+     * Gets the location of the document using an IRI.
+     *
+     * @return The location of the document using an IRI.
+     */
     public String getSourceFullName() { return getFieldCodeCache().getArgumentAsString(SOURCE_FULL_NAME_ARGUMENT_INDEX); }
+    /**
+     * Sets the location of the document using an IRI.
+     *
+     * @param value The location of the document using an IRI.
+     */
     public void setSourceFullName(String value) throws Exception { getFieldCodeCache().setArgument(SOURCE_FULL_NAME_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets the name of the bookmark in the document to include.
-    /// </summary>
+    /**
+     * Gets the name of the bookmark in the document to include.
+     *
+     * @return The name of the bookmark in the document to include.
+     */
     public String getBookmarkName() { return getFieldCodeCache().getArgumentAsString(BOOKMARK_NAME_INDEX); }
+    /**
+     * Sets the name of the bookmark in the document to include.
+     *
+     * @param value The name of the bookmark in the document to include.
+     */
     public void setBookmarkName(String value) throws Exception { getFieldCodeCache().setArgument(BOOKMARK_NAME_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets whether to prevent fields in the included document from being updated.
-    /// </summary>
+    /**
+     * Gets whether to prevent fields in the included document from being updated.
+     *
+     * @return Whether to prevent fields in the included document from being updated.
+     */
     public boolean getLockFields() { return getFieldCodeCache().hasSwitch(LOCK_FIELDS_SWITCH); }
+    /**
+     * Sets whether to prevent fields in the included document from being updated.
+     *
+     * @param value Whether to prevent fields in the included document from being updated.
+     */
     public void setLockFields(boolean value) throws Exception { getFieldCodeCache().setSwitch(LOCK_FIELDS_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the name of the text converter for the format of the included file.
-    /// </summary>
+    /**
+     * Gets the name of the text converter for the format of the included file.
+     *
+     * @return The name of the text converter for the format of the included file.
+     */
     public String getTextConverter() { return getFieldCodeCache().getSwitchArgumentAsString(TEXT_CONVERTER_SWITCH); }
+    /**
+     * Sets the name of the text converter for the format of the included file.
+     *
+     * @param value The name of the text converter for the format of the included file.
+     */
     public void setTextConverter(String value) throws Exception { getFieldCodeCache().setSwitch(TEXT_CONVERTER_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the namespace mappings for XPath queries.
-    /// </summary>
+    /**
+     * Gets the namespace mappings for XPath queries.
+     *
+     * @return The namespace mappings for XPath queries.
+     */
     public String getNamespaceMappings() { return getFieldCodeCache().getSwitchArgumentAsString(NAMESPACE_MAPPINGS_SWITCH); }
+    /**
+     * Sets the namespace mappings for XPath queries.
+     *
+     * @param value The namespace mappings for XPath queries.
+     */
     public void setNamespaceMappings(String value) throws Exception { getFieldCodeCache().setSwitch(NAMESPACE_MAPPINGS_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the location of XSL Transformation to format XML data.
-    /// </summary>
+    /**
+     * Gets the location of XSL Transformation to format XML data.
+     *
+     * @return The location of XSL Transformation to format XML data.
+     */
     public String getXslTransformation() { return getFieldCodeCache().getSwitchArgumentAsString(XSL_TRANSFORMATION_SWITCH); }
+    /**
+     * Sets the location of XSL Transformation to format XML data.
+     *
+     * @param value The location of XSL Transformation to format XML data.
+     */
     public void setXslTransformation(String value) throws Exception { getFieldCodeCache().setSwitch(XSL_TRANSFORMATION_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets XPath for the desired portion of the XML file.
-    /// </summary>
+    /**
+     * Gets XPath for the desired portion of the XML file.
+     *
+     * @return XPath for the desired portion of the XML file.
+     */
     public String getXPath() { return getFieldCodeCache().getSwitchArgumentAsString(X_PATH_SWITCH); }
+    /**
+     * Sets XPath for the desired portion of the XML file.
+     *
+     * @param value XPath for the desired portion of the XML file.
+     */
     public void setXPath(String value) throws Exception { getFieldCodeCache().setSwitch(X_PATH_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the encoding applied to the data within the referenced file.
-    /// </summary>
+    /**
+     * Gets the encoding applied to the data within the referenced file.
+     *
+     * @return The encoding applied to the data within the referenced file.
+     */
     public String getEncoding() { return getFieldCodeCache().getSwitchArgumentAsString(ENCODING_SWITCH); }
+    /**
+     * Sets the encoding applied to the data within the referenced file.
+     *
+     * @param value The encoding applied to the data within the referenced file.
+     */
     public void setEncoding(String value) throws Exception { getFieldCodeCache().setSwitch(ENCODING_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the MIME type of the referenced file.
-    /// </summary>
+    /**
+     * Gets the MIME type of the referenced file.
+     *
+     * @return The MIME type of the referenced file.
+     */
     public String getMimeType() { return getFieldCodeCache().getSwitchArgumentAsString(MIME_TYPE_SWITCH); }
+    /**
+     * Sets the MIME type of the referenced file.
+     *
+     * @param value The MIME type of the referenced file.
+     */
     public void setMimeType(String value) throws Exception { getFieldCodeCache().setSwitch(MIME_TYPE_SWITCH, value); }
 
     //JAVA-deleted Namesake Explicit Interface Implementation property:
@@ -91,9 +165,17 @@ public class FieldIncludeText extends Field implements IFieldCodeTokenInfoProvid
     //JAVA-deleted Namesake Explicit Interface Implementation property:
     //String IFieldIncludeTextCode.XPath
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public int /*IFieldIncludeTextCode.*/getSourceFullNameArgumentIndex() { return SOURCE_FULL_NAME_ARGUMENT_INDEX; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

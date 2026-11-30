@@ -6,65 +6,56 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the set of possible aliases (or editing groups) which can be used as aliases to
-/// determine if the current user shall be allowed to edit a single range 
-/// defined by an editable range within a document.
-/// </summary>
+/**
+ * Specifies the set of possible aliases (or editing groups) which can be used as aliases to determine if the current user shall be allowed to edit a single range defined by an editable range within a document.
+ */
 public /*enum*/ final class EditorType
 {
     private EditorType(){}
     
-    /// <summary>
-    /// Means that editor type is not specified.
-    /// </summary>
+    /**
+     * Means that editor type is not specified.
+     */
     public static final int UNSPECIFIED = 0;
 
-    /// <summary>
-    /// Specifies that users associated with the Administrators group shall be allowed to edit editable ranges using
-    /// this editing type when document protection is enabled.
-    /// </summary>
+    /**
+     * Specifies that users associated with the Administrators group shall be allowed to edit editable ranges using this editing type when document protection is enabled.
+     */
     public static final int ADMINISTRATORS = 1;
 
-    /// <summary>
-    /// Specifies that users associated with the Contributors group shall be allowed to edit editable ranges using
-    /// this editing type when document protection is enabled.
-    /// </summary>
+    /**
+     * Specifies that users associated with the Contributors group shall be allowed to edit editable ranges using this editing type when document protection is enabled.
+     */
     public static final int CONTRIBUTORS = 2;
 
-    /// <summary>
-    /// Specifies that users associated with the Current group shall be allowed to edit editable ranges using this
-    /// editing type when document protection is enabled.
-    /// </summary>
+    /**
+     * Specifies that users associated with the Current group shall be allowed to edit editable ranges using this editing type when document protection is enabled.
+     */
     public static final int CURRENT = 3;
 
-    /// <summary>
-    /// Specifies that users associated with the Editors group shall be allowed to edit editable ranges using this
-    /// editing type when document protection is enabled.
-    /// </summary>
+    /**
+     * Specifies that users associated with the Editors group shall be allowed to edit editable ranges using this editing type when document protection is enabled.
+     */
     public static final int EDITORS = 4;
 
-    /// <summary>
-    /// Specifies that all users that open the document shall be allowed to edit editable ranges using this editing
-    /// type when document protection is enabled.
-    /// </summary>
+    /**
+     * Specifies that all users that open the document shall be allowed to edit editable ranges using this editing type when document protection is enabled.
+     */
     public static final int EVERYONE = 5;
 
-    /// <summary>
-    /// Specifies that none of the users that open the document shall be allowed to edit editable ranges
-    /// using this editing type when document protection is enabled.
-    /// </summary>
+    /**
+     * Specifies that none of the users that open the document shall be allowed to edit editable ranges using this editing type when document protection is enabled.
+     */
     public static final int NONE = 6;
 
-    /// <summary>
-    /// Specifies that users associated with the Owners group shall be allowed to edit editable ranges using this
-    /// editing type when document protection is enabled.
-    /// </summary>
+    /**
+     * Specifies that users associated with the Owners group shall be allowed to edit editable ranges using this editing type when document protection is enabled.
+     */
     public static final int OWNERS = 7;
 
-    /// <summary>
-    /// Same as <see cref="Unspecified"/>.
-    /// </summary>
+    /**
+     * Same as {@link com.aspose.words.EditorType#UNSPECIFIED}.
+     */
     public static final int DEFAULT = UNSPECIFIED;
     
     /// <summary>

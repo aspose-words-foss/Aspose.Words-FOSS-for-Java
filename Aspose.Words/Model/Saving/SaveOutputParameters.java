@@ -7,11 +7,16 @@ package com.aspose.words;
 
 import com.aspose.ArgumentUtil;
 
-/// <summary>
-/// This object is returned to the caller after a document is saved and contains additional information that 
-/// has been generated or calculated during the save operation. The caller can use or ignore this object.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/save-a-document/">Save a Document</a> documentation article.</para>
-/// </summary>
+/**
+ * This object is returned to the caller after a document is saved and contains additional information that has been generated or calculated during the save operation. The caller can use or ignore this object.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/save-a-document/">
+ * Save a Document
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class SaveOutputParameters
 {
     SaveOutputParameters(String contentType)
@@ -25,9 +30,11 @@ public class SaveOutputParameters
         mContentType = contentType;
     }
 
-    /// <summary>
-    /// Returns the Content-Type string (Internet Media Type) that identifies the type of the saved document.
-    /// </summary>
+    /**
+     * Returns the Content-Type string (Internet Media Type) that identifies the type of the saved document.
+     *
+     * @return The Content-Type string (Internet Media Type) that identifies the type of the saved document.
+     */
     public String getContentType() { return mContentType; }
 
     /// <summary>

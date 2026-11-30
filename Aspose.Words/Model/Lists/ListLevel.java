@@ -17,26 +17,29 @@ import com.aspose.ConvertUtilCore;
 import com.aspose.DrColor;
 
 
-/// <summary>
-/// Defines formatting for a list level.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-lists/">Working with Lists</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>You do not create objects of this class. List level objects are created automatically
-/// when a list is created. You access <see cref="ListLevel"/> objects via the
-/// <see cref="ListLevelCollection"/> collection.</p>
-///
-/// <p>Use the properties of <see cref="ListLevel"/> to specify list formatting
-/// for individual list levels.</p>
-///
-/// </remarks>
-/// <dev>
-/// Not sure where lvlElt.tplc is stored in the DOC file.
-/// Sounds like it is a template code for individual list levels.
-/// VA: All tplc are stored in a separate table in a document.
-///     They can be seen in binary going one after another.
-///     Not sure how to locate them in the document structure though.
-/// </dev>
+/**
+ * Defines formatting for a list level.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-lists/">
+ * Working with Lists
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * You do not create objects of this class. List level objects are created automatically when a list is created. You access {@link com.aspose.words.ListLevel} objects via the {@link com.aspose.words.ListLevelCollection} collection.
+ * </p>
+ * <p>
+ * Use the properties of {@link com.aspose.words.ListLevel} to specify list formatting for individual list levels.
+ * </p>
+ * </p>
+ */
 public class ListLevel implements IRunAttrSource, Cloneable
 {
     /// <summary>
@@ -73,13 +76,17 @@ public class ListLevel implements IRunAttrSource, Cloneable
         mParentRunAttrSource = parentRunAttrs;
     }
 
-    /// <summary>
-    /// Creates picture bullet shape for the current list level.
-    /// </summary>
-    /// <remarks>Please note, <see cref="NumberStyle"/> will be set to <see cref="NumberStyle.Bullet"/> and
-    /// <see cref="NumberFormat"/> to "\xF0B7" to properly display picture bullet.
-    /// Red cross image will be set as picture bullet image upon creating.
-    /// To change it please use <see cref="ImageData"/>.</remarks>
+    /**
+     * Creates picture bullet shape for the current list level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Please note, {@link com.aspose.words.ListLevel#getNumberStyle()} / {@link com.aspose.words.ListLevel#setNumberStyle(int)} will be set to {@link com.aspose.words.NumberStyle#BULLET} and {@link com.aspose.words.ListLevel#getNumberFormat()} / {@link com.aspose.words.ListLevel#setNumberFormat(java.lang.String)} to "\xF0B7" to properly display picture bullet. Red cross image will be set as picture bullet image upon creating. To change it please use {@link com.aspose.words.ListLevel#getImageData()}.
+     * </p>
+     */
     public void createPictureBullet() throws Exception
     {
         Shape shape = new Shape(mDocument, ShapeType.IMAGE);
@@ -97,10 +104,17 @@ public class ListLevel implements IRunAttrSource, Cloneable
         shape.getImageData().setImage(ImageUtil.getNoImageStream());
     }
 
-    /// <summary>
-    /// Deletes picture bullet for the current list level.
-    /// </summary>
-    /// <remarks>Default bullet will be shown after deleting.</remarks>
+    /**
+     * Deletes picture bullet for the current list level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Default bullet will be shown after deleting.
+     * </p>
+     */
     public void deletePictureBullet()
     {
         if (hasPictureBullet())
@@ -114,29 +128,16 @@ public class ListLevel implements IRunAttrSource, Cloneable
         }
     }
 
-    /// <summary>
-    /// Reports the string representation of the <see cref="ListLevel"/> object for the specified index
-    /// of the list item. Parameters specify the <see cref="Words.NumberStyle"/> and an optional format string
-    /// used when <see cref="Aspose.Words.NumberStyle.Custom"/> is specified.
-    /// </summary>
-    /// <param name="index">The index of the list item (must be in the range from 1 to 32767).</param>
-    /// <param name="numberStyle">
-    /// The <see cref="Words.NumberStyle"/> of the <see cref="ListLevel"/> object.
-    /// </param>
-    /// <param name="customNumberStyleFormat">
-    /// The optional format string used when <see cref="Aspose.Words.NumberStyle.Custom"/> is specified (e.g. "a, ç, ĝ, ...").
-    /// In other cases, this parameter must be <c>null</c> or empty.
-    /// </param>
-    /// <returns>
-    /// The string representation of the <see cref="ListLevel"/> object, described by the <paramref name="numberStyle"/> parameter and
-    /// the <paramref name="customNumberStyleFormat"/> parameter, in the list item at the position determined by the <paramref name="index"/> parameter.
-    /// </returns>
-    /// <exception cref="ArgumentException">
-    /// <paramref name="customNumberStyleFormat"/> is <c>null</c> or empty when the <paramref name="numberStyle"/> is custom.-or-
-    /// <paramref name="customNumberStyleFormat"/> is not <c>null</c> or empty when the <paramref name="numberStyle"/> is non-custom.-or-
-    /// <paramref name="customNumberStyleFormat"/> is invalid.
-    /// </exception>
-    /// <exception cref="ArgumentOutOfRangeException">index is out of range.</exception>
+    /**
+     * Reports the string representation of the {@link com.aspose.words.ListLevel} object for the specified index of the list item. Parameters specify the {@link com.aspose.words.NumberStyle} and an optional format string used when {@link com.aspose.words.NumberStyle#CUSTOM} is specified.
+     *
+     * @throws java.lang.IllegalArgumentException {@code customNumberStyleFormat} is {@code null} or empty when the {@code numberStyle} is custom.-or- {@code customNumberStyleFormat} is not {@code null} or empty when the {@code numberStyle} is non-custom.-or- {@code customNumberStyleFormat} is invalid.
+     * @throws java.lang.IllegalArgumentException index is out of range.
+     * @param index The index of the list item (must be in the range from 1 to 32767).
+     * @param numberStyle The {@link com.aspose.words.NumberStyle} of the {@link com.aspose.words.ListLevel} object. The value must be one of {@link com.aspose.words.NumberStyle} constants.
+     * @param customNumberStyleFormat The optional format string used when {@link com.aspose.words.NumberStyle#CUSTOM} is specified (e.g. "a, ç, ĝ, ..."). In other cases, this parameter must be {@code null} or empty.
+     * @return The string representation of the {@link com.aspose.words.ListLevel} object, described by the {@code numberStyle} parameter and the {@code customNumberStyleFormat} parameter, in the list item at the position determined by the {@code index} parameter.
+     */
     public static String getEffectiveValue(int index, /*NumberStyle*/int numberStyle, String customNumberStyleFormat)
     {
         final int MIN_INDEX = 1;
@@ -175,9 +176,9 @@ public class ListLevel implements IRunAttrSource, Cloneable
         return lhs;
     }
 
-    /// <summary>
-    /// Compares with the specified ListLevel.
-    /// </summary>
+    /**
+     * Compares with the specified ListLevel.
+     */
     public boolean equals(ListLevel level)
     {
         return equalsCore(level, new HashSetGeneric<Pair>());
@@ -203,7 +204,7 @@ public class ListLevel implements IRunAttrSource, Cloneable
             return false;
 
         // Compare formatting of linked styles.
-        // WORDSNET-19497 Compare linked styles from existing ones.
+        // FIX 19497. Compare linked styles from existing ones.
         Style linkedStyle = mDocument.getStyles().getByIstd(getParaStyleIstd(), false);
         Style levelLinkedStyle = level.mDocument.getStyles().getByIstd(level.getParaStyleIstd(), false);
 
@@ -213,15 +214,9 @@ public class ListLevel implements IRunAttrSource, Cloneable
         return true;
     }
 
-    /// <summary>
-    /// Calculates hash code for this object.
-    /// </summary>
-    /// <dev>
-    /// To be compatible with the <see cref="Equals(ListLevel)"/> method, only properties that affect visual
-    /// representation of the list are included into the calculation. Object ID and similar properties should
-    /// be ignored.
-    /// </dev>
-    /// <javaName>int hashCode()</javaName>
+    /**
+     * Calculates hash code for this object.
+     */
     public /*override*/ int hashCode()
     {
         int hashCode = /*enum.hashCode()=(int)value*/getNumberStyle();
@@ -348,13 +343,37 @@ public class ListLevel implements IRunAttrSource, Cloneable
                 MathUtil.areEqual(getTextPosition(), level.getTextPosition()));
     }
 
-    /// <summary>
-    /// Returns or sets the starting number for this list level.
-    /// </summary>
-    /// <remarks>
-    /// <p>Default value is 1.</p>
-    /// </remarks>
+    /**
+     * Gets the starting number for this list level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Default value is 1.
+     * </p>
+     * </p>
+     *
+     * @return The starting number for this list level.
+     */
     public int getStartAt() { return getGetInstance().mStartAt; }
+    /**
+     * Sets the starting number for this list level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Default value is 1.
+     * </p>
+     * </p>
+     *
+     * @param value The starting number for this list level.
+     */
     public void setStartAt(int value)
     {
         if (!isStartAtValid(value))
@@ -363,10 +382,17 @@ public class ListLevel implements IRunAttrSource, Cloneable
         getGetInstance().mStartAt = value;
     }
 
-    /// <summary>
-    /// Returns or sets the number style for this list level.
-    /// </summary>
+    /**
+     * Gets the number style for this list level.
+     *
+     * @return The number style for this list level. The returned value is one of {@link com.aspose.words.NumberStyle} constants.
+     */
     public /*NumberStyle*/int getNumberStyle() { return getGetInstance().mNumberStyle; }
+    /**
+     * Sets the number style for this list level.
+     *
+     * @param value The number style for this list level. The value must be one of {@link com.aspose.words.NumberStyle} constants.
+     */
     public void setNumberStyle(/*NumberStyle*/int value)
     {
         if (value != NumberStyle.CUSTOM)
@@ -374,10 +400,17 @@ public class ListLevel implements IRunAttrSource, Cloneable
         getGetInstance().mNumberStyle = value;
     }
 
-    /// <summary>
-    /// Gets or sets the custom number style format for this list level. For example: "a, ç, ĝ, ...".
-    /// </summary>
+    /**
+     * Gets the custom number style format for this list level. For example: "a, ç, ĝ, ...".
+     *
+     * @return The custom number style format for this list level.
+     */
     public String getCustomNumberStyleFormat() { return getCustomNumberStyle(); }
+    /**
+     * Sets the custom number style format for this list level. For example: "a, ç, ĝ, ...".
+     *
+     * @param value The custom number style format for this list level.
+     */
     public void setCustomNumberStyleFormat(String value)
     {
         ArgumentUtil.checkNotNull(value, "CustomNumberStyleFormat");
@@ -435,20 +468,49 @@ public class ListLevel implements IRunAttrSource, Cloneable
         }
     }
 
-    /// <summary>
-    /// Returns or sets the number format for the list level.
-    /// </summary>
-    /// <remarks>
-    /// <p>Among normal text characters, the string can contain placeholder characters \x0000 to \x0008
-    /// representing the numbers from the corresponding list levels.</p>
-    ///
-    /// <p>For example, the string "\x0000.\x0001)" will generate a list label
-    /// that looks something like "1.5)". The number "1" is the current number from
-    /// the 1st list level, the number "5" is the current number from the 2nd list level.</p>
-    ///
-    /// <p>Null is not allowed, but an empty string meaning no number is valid.</p>
-    /// </remarks>
+    /**
+     * Gets the number format for the list level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Among normal text characters, the string can contain placeholder characters \x0000 to \x0008 representing the numbers from the corresponding list levels.
+     * </p>
+     * <p>
+     * For example, the string "\x0000.\x0001)" will generate a list label that looks something like "1.5)". The number "1" is the current number from the 1st list level, the number "5" is the current number from the 2nd list level.
+     * </p>
+     * <p>
+     * Null is not allowed, but an empty string meaning no number is valid.
+     * </p>
+     * </p>
+     *
+     * @return The number format for the list level.
+     */
     public String getNumberFormat() { return getGetInstance().mNumberFormat; }
+    /**
+     * Sets the number format for the list level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Among normal text characters, the string can contain placeholder characters \x0000 to \x0008 representing the numbers from the corresponding list levels.
+     * </p>
+     * <p>
+     * For example, the string "\x0000.\x0001)" will generate a list label that looks something like "1.5)". The number "1" is the current number from the 1st list level, the number "5" is the current number from the 2nd list level.
+     * </p>
+     * <p>
+     * Null is not allowed, but an empty string meaning no number is valid.
+     * </p>
+     * </p>
+     *
+     * @param value The number format for the list level.
+     */
     public void setNumberFormat(String value)
     {
         if (!isNumberFormatValid(value))
@@ -457,28 +519,83 @@ public class ListLevel implements IRunAttrSource, Cloneable
         getGetInstance().mNumberFormat = value;
     }
 
-    /// <summary>
-    /// Gets or sets the justification of the actual number of the list item.
-    /// </summary>
-    /// <remarks>
-    /// <p>The list label is justified relative to the <see cref="NumberPosition"/> property.</p>
-    /// </remarks>
+    /**
+     * Gets the justification of the actual number of the list item.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The list label is justified relative to the {@link com.aspose.words.ListLevel#getNumberPosition()} / {@link com.aspose.words.ListLevel#setNumberPosition(double)} property.
+     * </p>
+     * </p>
+     *
+     * @return The justification of the actual number of the list item. The returned value is one of {@link com.aspose.words.ListLevelAlignment} constants.
+     */
     public /*ListLevelAlignment*/int getAlignment() { return getGetInstance().mAlignment; }
+    /**
+     * Sets the justification of the actual number of the list item.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The list label is justified relative to the {@link com.aspose.words.ListLevel#getNumberPosition()} / {@link com.aspose.words.ListLevel#setNumberPosition(double)} property.
+     * </p>
+     * </p>
+     *
+     * @param value The justification of the actual number of the list item. The value must be one of {@link com.aspose.words.ListLevelAlignment} constants.
+     */
     public void setAlignment(/*ListLevelAlignment*/int value) { getGetInstance().mAlignment = value; }
 
-    /// <summary>
-    /// True if the level turns all inherited numbers to Arabic, false if it preserves their number style.
-    /// </summary>
+    /**
+     * True if the level turns all inherited numbers to Arabic, false if it preserves their number style.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isLegal() { return getGetInstance().mIsLegal; }
+    /**
+     * True if the level turns all inherited numbers to Arabic, false if it preserves their number style.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void isLegal(boolean value) { getGetInstance().mIsLegal = value; }
 
-    /// <summary>
-    /// Sets or returns the list level that must appear before the specified list level restarts numbering.
-    /// </summary>
-    /// <remarks>
-    /// <para>The value of -1 means the numbering will continue.</para>
-    /// </remarks>
+    /**
+     * Gets the list level that must appear before the specified list level restarts numbering.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The value of -1 means the numbering will continue.
+     * </p>
+     * </p>
+     *
+     * @return The list level that must appear before the specified list level restarts numbering.
+     */
     public int getRestartAfterLevel() { return getGetInstance().mRestartAfterLevel; }
+    /**
+     * Sets the list level that must appear before the specified list level restarts numbering.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The value of -1 means the numbering will continue.
+     * </p>
+     * </p>
+     *
+     * @param value The list level that must appear before the specified list level restarts numbering.
+     */
     public void setRestartAfterLevel(int value)
     {
         if (!isRestartAfterLevelValid(value))
@@ -487,15 +604,24 @@ public class ListLevel implements IRunAttrSource, Cloneable
         getGetInstance().mRestartAfterLevel = value;
     }
 
-    /// <summary>
-    /// Returns or sets the character inserted after the number for the list level.
-    /// </summary>
+    /**
+     * Gets the character inserted after the number for the list level.
+     *
+     * @return The character inserted after the number for the list level. The returned value is one of {@link com.aspose.words.ListTrailingCharacter} constants.
+     */
     public /*ListTrailingCharacter*/int getTrailingCharacter() { return getGetInstance().mTrailingCharacter; }
+    /**
+     * Sets the character inserted after the number for the list level.
+     *
+     * @param value The character inserted after the number for the list level. The value must be one of {@link com.aspose.words.ListTrailingCharacter} constants.
+     */
     public void setTrailingCharacter(/*ListTrailingCharacter*/int value) { getGetInstance().mTrailingCharacter = value; }
 
-    /// <summary>
-    /// Specifies character formatting used for the list label.
-    /// </summary>
+    /**
+     * Specifies character formatting used for the list label.
+     *
+     * @return The corresponding {@link com.aspose.words.Font} value.
+     */
     public Font getFont()
     {
         if (mFont == null)
@@ -504,21 +630,50 @@ public class ListLevel implements IRunAttrSource, Cloneable
         return mFont;
     }
 
-    /// <summary>
-    /// Returns or sets the tab position (in points) for the list level.
-    /// </summary>
-    /// <remarks>
-    /// <p>Has effect only when <see cref="TrailingCharacter"/> is a tab.</p>
-    ///
-    /// <seealso cref="NumberPosition"/>
-    /// <seealso cref="TextPosition"/>
-    /// </remarks>
+    /**
+     * Gets the tab position (in points) for the list level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Has effect only when {@link com.aspose.words.ListLevel#getTrailingCharacter()} / {@link com.aspose.words.ListLevel#setTrailingCharacter(int)} is a tab.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ListLevel#getNumberPosition()
+     * @see com.aspose.words.ListLevel#setNumberPosition(double)
+     * @see com.aspose.words.ListLevel#getTextPosition()
+     * @see com.aspose.words.ListLevel#setTextPosition(double)
+     * @return The tab position (in points) for the list level.
+     */
     public double getTabPosition()
     {
         if ((getParaPr().getTabStops() != null) && (getParaPr().getTabStops().getCount() > 0))
             return getParaPr().getTabStops().get(0).getPosition();
         return 0.0;
     }
+    /**
+     * Sets the tab position (in points) for the list level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Has effect only when {@link com.aspose.words.ListLevel#getTrailingCharacter()} / {@link com.aspose.words.ListLevel#setTrailingCharacter(int)} is a tab.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ListLevel#getNumberPosition()
+     * @see com.aspose.words.ListLevel#setNumberPosition(double)
+     * @see com.aspose.words.ListLevel#getTextPosition()
+     * @see com.aspose.words.ListLevel#setTextPosition(double)
+     * @param value The tab position (in points) for the list level.
+     */
     public void setTabPosition(double value)
     {
         if (getParaPr().getTabStops() == null)
@@ -529,16 +684,45 @@ public class ListLevel implements IRunAttrSource, Cloneable
         getParaPr().getTabStops().add(value, TabAlignment.LIST, TabLeader.NONE);
     }
 
-    /// <summary>
-    /// Returns or sets the position (in points) of the number or bullet for the list level.
-    /// </summary>
-    /// <remarks>
-    /// <p><see cref="NumberPosition"/> corresponds to LeftIndent plus FirstLineIndent of the paragraph.</p>
-    ///
-    /// <seealso cref="TextPosition"/>
-    /// <seealso cref="TabPosition"/>
-    /// </remarks>
+    /**
+     * Gets the position (in points) of the number or bullet for the list level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * {@link com.aspose.words.ListLevel#getNumberPosition()} / {@link com.aspose.words.ListLevel#setNumberPosition(double)} corresponds to LeftIndent plus FirstLineIndent of the paragraph.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ListLevel#getTextPosition()
+     * @see com.aspose.words.ListLevel#setTextPosition(double)
+     * @see com.aspose.words.ListLevel#getTabPosition()
+     * @see com.aspose.words.ListLevel#setTabPosition(double)
+     * @return The position (in points) of the number or bullet for the list level.
+     */
     public double getNumberPosition() { return ConvertUtilCore.twipToPoint(getParaPr().getLeftIndent() + getParaPr().getFirstLineIndent()); }
+    /**
+     * Sets the position (in points) of the number or bullet for the list level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * {@link com.aspose.words.ListLevel#getNumberPosition()} / {@link com.aspose.words.ListLevel#setNumberPosition(double)} corresponds to LeftIndent plus FirstLineIndent of the paragraph.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ListLevel#getTextPosition()
+     * @see com.aspose.words.ListLevel#setTextPosition(double)
+     * @see com.aspose.words.ListLevel#getTabPosition()
+     * @see com.aspose.words.ListLevel#setTabPosition(double)
+     * @param value The position (in points) of the number or bullet for the list level.
+     */
     public void setNumberPosition(double value)
     {
         // Lets' say left indent is 100 and the user sets a new number position 80.
@@ -546,16 +730,45 @@ public class ListLevel implements IRunAttrSource, Cloneable
         getParaPr().setFirstLineIndent(ConvertUtilCore.pointToTwip(value) - getParaPr().getLeftIndent());
     }
 
-    /// <summary>
-    /// Returns or sets the position (in points) for the second line of wrapping text for the list level.
-    /// </summary>
-    /// <remarks>
-    /// <p><see cref="TextPosition"/> corresponds to LeftIndent of the paragraph.</p>
-    ///
-    /// <seealso cref="NumberPosition"/>
-    /// <seealso cref="TabPosition"/>
-    /// </remarks>
+    /**
+     * Gets the position (in points) for the second line of wrapping text for the list level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * {@link com.aspose.words.ListLevel#getTextPosition()} / {@link com.aspose.words.ListLevel#setTextPosition(double)} corresponds to LeftIndent of the paragraph.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ListLevel#getNumberPosition()
+     * @see com.aspose.words.ListLevel#setNumberPosition(double)
+     * @see com.aspose.words.ListLevel#getTabPosition()
+     * @see com.aspose.words.ListLevel#setTabPosition(double)
+     * @return The position (in points) for the second line of wrapping text for the list level.
+     */
     public double getTextPosition() { return ConvertUtilCore.twipToPoint(getParaPr().getLeftIndent()); }
+    /**
+     * Sets the position (in points) for the second line of wrapping text for the list level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * {@link com.aspose.words.ListLevel#getTextPosition()} / {@link com.aspose.words.ListLevel#setTextPosition(double)} corresponds to LeftIndent of the paragraph.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ListLevel#getNumberPosition()
+     * @see com.aspose.words.ListLevel#setNumberPosition(double)
+     * @see com.aspose.words.ListLevel#getTabPosition()
+     * @see com.aspose.words.ListLevel#setTabPosition(double)
+     * @param value The position (in points) for the second line of wrapping text for the list level.
+     */
     public void setTextPosition(double value)
     {
         // TextPosition corresponds to LeftIndent of the paragraph, but
@@ -567,13 +780,21 @@ public class ListLevel implements IRunAttrSource, Cloneable
         setNumberPosition(oldNumberPosition);
     }
 
-    /// <summary>
-    /// Gets or sets the paragraph style that is linked to this list level.
-    /// </summary>
-    /// <remarks>
-    /// <p>This property is <c>null</c> when the list level is not linked to a paragraph style.
-    /// This property can be set to <c>null</c>.</p>
-    /// </remarks>
+    /**
+     * Gets the paragraph style that is linked to this list level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property is {@code null} when the list level is not linked to a paragraph style. This property can be set to {@code null}.
+     * </p>
+     * </p>
+     *
+     * @return The paragraph style that is linked to this list level.
+     */
     public Style getLinkedStyle()
     {
         if (getParaStyleIstd() == StyleIndex.NIL)
@@ -581,6 +802,21 @@ public class ListLevel implements IRunAttrSource, Cloneable
         else
             return mDocument.getStyles().getByIstd(getParaStyleIstd(), true);
     }
+    /**
+     * Sets the paragraph style that is linked to this list level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property is {@code null} when the list level is not linked to a paragraph style. This property can be set to {@code null}.
+     * </p>
+     * </p>
+     *
+     * @param value The paragraph style that is linked to this list level.
+     */
     public void setLinkedStyle(Style value)
     {
         if (value == null)
@@ -599,13 +835,19 @@ public class ListLevel implements IRunAttrSource, Cloneable
         }
     }
 
-    /// <summary>
-    /// Returns image data of the picture bullet shape for the current list level.
-    /// </summary>
-    /// <remarks>
-    /// If this level doesn't define picture bullet returns <c>null</c>.
-    /// Before setting new image for non picture bullet shape, please use <see cref="CreatePictureBullet()"/> method first.
-    /// </remarks>
+    /**
+     * Returns image data of the picture bullet shape for the current list level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If this level doesn't define picture bullet returns {@code null}. Before setting new image for non picture bullet shape, please use {@link com.aspose.words.ListLevel#createPictureBullet()} method first.
+     * </p>
+     *
+     * @return Image data of the picture bullet shape for the current list level.
+     */
     public ImageData getImageData()
     {
         if (getPictureBullet() != null)
@@ -825,7 +1067,7 @@ public class ListLevel implements IRunAttrSource, Cloneable
     private int mLegacyIndent;
     private boolean mLegacyPrevSpace;
     private boolean mLegacyPrev;
-    // WORDSNET-3189 Added the default value, otherwise it was referring to the Normal style.
+    // FIX 3189 Added the default value, otherwise it was referring to the Normal style.
     private int mParaStyleIstd = StyleIndex.NIL;
 
     /// <summary>
@@ -863,12 +1105,20 @@ public class ListLevel implements IRunAttrSource, Cloneable
 
     //>>>>>>>> #region  IRunAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key)
     {
         return ((IRunAttrSource)this).getDirectRunAttr(key, RevisionsView.ORIGINAL);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key, /*RevisionsView*/int revisionsView)
     {
@@ -876,6 +1126,10 @@ public class ListLevel implements IRunAttrSource, Cloneable
         return getRunPr().get(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/fetchInheritedRunAttr(int key)
     {
@@ -883,7 +1137,7 @@ public class ListLevel implements IRunAttrSource, Cloneable
             return RunPr.getDefaultAttr(key);
 
         // AM. According to RK comment in ListLabel.FetchInheritedRunAttr don't take decoration from paragraph.
-        // WORDSNET-15727 ListFormat.ListLevel.Font does not report bold attribute properly.
+        // FIX 15727 - ListFormat.ListLevel.Font does not report bold attribute properly.
         // Bold or Italic attributes have to be get from Paragraph if ListLevel is not bullet.
         if (((key == FontAttr.BOLD) || (key == FontAttr.ITALIC)) && (getNumberStyle() == NumberStyle.BULLET))
             return RunPr.getDefaultAttr(key);
@@ -891,18 +1145,30 @@ public class ListLevel implements IRunAttrSource, Cloneable
         return InlineHelper.fetchAttr(mParentRunAttrSource, key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/setRunAttr(int key, Object value)
     {
         getRunPr().setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/removeRunAttr(int key)
     {
         getRunPr().remove(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/clearRunAttrs()
     {

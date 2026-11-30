@@ -56,7 +56,7 @@ public class FileSystem
     {
         mRoot = root;
     }
-
+    
     /// <summary>
     /// Ctor. Creates a new structured storage with an empty Root storage.
     /// </summary>
@@ -91,7 +91,7 @@ public class FileSystem
     }
 
     /// <summary>
-    /// Loads structured storage header, FAT and directory from a stream.
+    /// Loads structured storage header, FAT and directory from a stream. 
     /// Note this always reads from the stream start.
     /// </summary>
     private void load(Stream stream) throws Exception
@@ -110,7 +110,7 @@ public class FileSystem
     }
 
     /// <summary>
-    /// WORDSNET-9530 Resiliency against FAT that consists entirely of zeroes.
+    /// FIX 9530 Resiliency against FAT that consists entirely of zeroes.
     /// </summary>
     private void checkZeroFat()
     {
@@ -157,7 +157,7 @@ public class FileSystem
         MemoryStream memStream = new MemoryStream();
         try /*JAVA: was using*/
         {
-            // WORDSNET-21179 Use a temporary stream to be able to write to the NonSeekStream.
+            // FIX 21179. Use a temporary stream to be able to write to the NonSeekStream.
             saveCore(memStream);
             memStream.setPosition(0);
             StreamUtil.copyStream(memStream, stream);
@@ -205,11 +205,11 @@ public class FileSystem
         mHeader.SectDirStart = writeStream(mDirEntries.toMemoryStream(), true);
 
         mFat.write();
-
+        
         //Finally write the header
         mFileSystemStream.setPosition(0);
         mHeader.write(new BinaryWriter(mFileSystemStream, Encoding.getUnicode()));
-
+        
         mFileSystemStream.setPosition(mFileSystemStream.getLength());
     }
 
@@ -218,8 +218,8 @@ public class FileSystem
     /// Creates directory entries and updates fat.
     /// </summary>
     /// <param name="storage">Storage to write.</param>
-    /// <param name="storageEntry">Directory entry that corresponds to this storage.
-    /// Pass null to indicate root storage.</param>
+    /// <param name="storageEntry">Directory entry that corresponds to this storage. 
+    /// Pass null to indicate root storage.</param> 
     private void writeStorage(MemoryStorage storage, DirEntry storageEntry) throws Exception
     {
         //Create root storage when given a null directory entry.
@@ -228,7 +228,7 @@ public class FileSystem
             storageEntry = new DirEntry("Root Entry", true, storage.getClsid());
             mDirEntries.add(storageEntry);
         }
-
+        
         //Set the pointer to the first child if there is at least one child.
         if (storage.getCount() > 0)
             storageEntry.Child = (/*uint*/int)mDirEntries.getCount();
@@ -249,7 +249,7 @@ public class FileSystem
                 mDirEntries.add(childEntry);
                 writeStorage(itemMemoryStorage, childEntry);
             }
-            else if (itemStream != null)
+            else if (itemStream != null) 
             {
                 //Create a directory entry and write a child stream.
                 childEntry = new DirEntry(itemName, DirEntryType.STREAM, itemStream.getLength());
@@ -293,7 +293,7 @@ public class FileSystem
         //Update fat to include all sectors used by the stream.
         sectorCount.set(MathUtil.divUp(srcStream.getLength(), sectorSize));
         //Start from 1 because first entry in the chain is known from the directory entry.
-        for (/*uint*/int i = 1; (i & 0xFFFFFFFFL) < sectorCount.get(); i++)
+        for (/*uint*/int i = 1; (i & 0xFFFFFFFFL) < sectorCount.get(); i++)    
             fat.add((/*uint*/int)((sectStart & 0xFFFFFFFFL) + (i & 0xFFFFFFFFL)));
         fat.add(FatEntryType.END_OF_CHAIN);
 
@@ -318,7 +318,7 @@ public class FileSystem
     /// Reads all directory entries into a flat list.
     /// </summary>
     /// <remarks>
-    /// This is stored as a stream and it would be nice to read it using ReadStream,
+    /// This is stored as a stream and it would be nice to read it using ReadStream, 
     /// but I cannot since the length of this stream is not known.
     /// </remarks>
     private void readDirectory() throws Exception
@@ -337,7 +337,7 @@ public class FileSystem
         while (sect != FatEntryType.END_OF_CHAIN)
         {
             mFileSystemStream.setPosition(Sector.sectorToOffset(sect, true));
-
+            
             for (int i = 0; i < DIR_ENTRIES_PER_SECTOR; i++)
                 mDirEntries.add(new DirEntry(reader));
 
@@ -365,8 +365,8 @@ public class FileSystem
     /// <param name="isForceFat">True to force reading from FAT. False to let the
     /// code decide whether to read from FAT or MiniFAT.</param>
     private MemoryStream readStream(
-        /*uint*/int sectStart,
-        int streamLength,
+        /*uint*/int sectStart, 
+        int streamLength, 
         int lengthToRead,
         boolean isForceFat) throws Exception
     {
@@ -386,7 +386,7 @@ public class FileSystem
             if ((rootEntry.SectStart != DirEntry.NO_STREAM) && (mMiniStream == null))
                 mMiniStream = readStream(rootEntry.SectStart, (int)rootEntry.Size, (int)rootEntry.Size, true);
 
-            // RK Resiliency. Reading from mini stream is requested, but mini fat or mini stream is
+            // RK Resiliency. Reading from mini stream is requested, but mini fat or mini stream is 
             // missing, therefore return without reading.
             if ((mHeader.getMiniFatLength() == 0) || (mMiniStream == null))
             {
@@ -408,13 +408,13 @@ public class FileSystem
         //Walk the fat and read all sectors of the stream.
         /*uint*/int sect = sectStart;
 
-        // WORDSNET-5326 Missed EndOfChain marker in FAT (FreeSect occurred instead) but it seems OK for Word so we should do the same.
+        // FIX 5326. Missed EndOfChain marker in FAT (FreeSect occurred instead) but it seems OK for Word so we should do the same.
         while ((sect != FatEntryType.END_OF_CHAIN) && (sect != FatEntryType.FREE_SECT))
         {
             long newSrcPos = Sector.sectorToOffset(sect, isFat);
             if (srcPos != newSrcPos)
             {
-                // WORDSNET-20574 Offset beyond the stream.
+                // FIX 20574. Offset beyond the stream.
                 if (newSrcPos > srcStream.getLength())
                     break;
 
@@ -436,8 +436,8 @@ public class FileSystem
             // For example in defect 1049 there are 511 bytes instead of 512 at the end of the file.
             if (bytesRead != bytesToRead)
                 Debug.writeLine("The structured file is probably corrupt. Cannot read all data that was expected, but okay to continue.");
-
-            // WORDSNET-1049 penning document in Aspose.Words fails with 'Object reference not set to an instance of an object.' exception.
+            
+            // FIX 1049 - penning document in Aspose.Words fails with 'Object reference not set to an instance of an object.' exception.
             // Used to add number of bytes read, but should add number of bytes that we intended to read.
             // The file was shorter by 1 byte than expected.
             dstPos += bytesToRead;
@@ -477,12 +477,12 @@ public class FileSystem
     }
 
     /// <summary>
-    /// Recursively reads content of all streams and storages into memory starting from the specified
+    /// Recursively reads content of all streams and storages into memory starting from the specified 
     /// directory entry.
     /// </summary>
     private void readData(DirEntry dirEntry, MemoryStorage parent) throws Exception
     {
-        // WORDSNET-1045 Document hangs up Aspose.Words when opened.
+        // FIX 1045 - Document hangs up Aspose.Words when opened.
         // Lets allow reading structured storage files with circular references in the directory
         // because this is what MS Word allows to do.
         if (dirEntry.IsRead)
@@ -501,7 +501,7 @@ public class FileSystem
             case DirEntryType.STORAGE:
             {
                 MemoryStorage storage = new MemoryStorage(dirEntry.Clsid);
-                // WORDSNET-11915 Prevent reading Root Entry more than once while reading corrupted files.
+                // FIX 11915. Prevent reading Root Entry more than once while reading corrupted files.
                 if ((dirEntry.EntryType == DirEntryType.ROOT) && (mRoot == null))
                     mRoot = storage;
                 else
@@ -516,7 +516,7 @@ public class FileSystem
             }
             case DirEntryType.STREAM:
             {
-                // WORDSNET-22534 Resilience for invalid entry.
+                // FIX 22534. Resilience for invalid entry.
                 if((int)dirEntry.Size >= 0)
                     parent.add(dirEntry.Name, readStream(dirEntry.SectStart, (int)dirEntry.Size, (int)dirEntry.Size, false));
                 break;

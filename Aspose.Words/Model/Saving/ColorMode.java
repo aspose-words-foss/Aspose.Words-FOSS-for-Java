@@ -6,20 +6,20 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how colors are rendered.
-/// </summary>
+/**
+ * Specifies how colors are rendered.
+ */
 public /*enum*/ final class ColorMode
 {
     private ColorMode(){}
     
-    /// <summary>
-    /// Rendering with unmodified colors.
-    /// </summary>
+    /**
+     * Rendering with unmodified colors.
+     */
     public static final int NORMAL = 0;
-    /// <summary>
-    /// Rendering with colors in a range of gray shades from white to black.
-    /// </summary>
+    /**
+     * Rendering with colors in a range of gray shades from white to black.
+     */
     public static final int GRAYSCALE = 1;
     
     /// <summary>

@@ -10,7 +10,7 @@ import com.aspose.Debug;
 import com.aspose.StringUtil;
 import com.aspose.DictionaryExtension;
 import java.util.Collection;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.ArrayList;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.ms.System.Collections.msArrayList;
@@ -269,7 +269,7 @@ import com.aspose.ms.System.Collections.msArrayList;
     /// <summary>
     /// All supported properties, including shorthands.
     /// </summary>
-    private static /*final*/ HashMap<String, CssPropertyDef> G_PROPERTY_DEFS;
+    private static /*final*/ LinkedHashMap<String, CssPropertyDef> G_PROPERTY_DEFS;
 
     /// <summary>
     /// Supported shorthand properties.
@@ -278,7 +278,7 @@ import com.aspose.ms.System.Collections.msArrayList;
 
     static/* CssPropertyDefFactory()*/
     {
-        G_PROPERTY_DEFS = new HashMap<String, CssPropertyDef>();
+        G_PROPERTY_DEFS = new LinkedHashMap<String, CssPropertyDef>();
         G_SHORTHAND_PROPERTY_DEFS = new ArrayList<CssShorthandPropertyDef>();
         fillPropertyDefs();
     }

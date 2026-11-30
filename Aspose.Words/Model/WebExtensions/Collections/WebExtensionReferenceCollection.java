@@ -6,11 +6,16 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies a list of web extension references.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/work-with-office-add-ins/">Work with Office Add-ins</a> documentation article.</para>
-/// </summary>
-/// <dev>2.2.6 CT_OsfWebExtensionReferenceList</dev>
+/**
+ * Specifies a list of web extension references.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/work-with-office-add-ins/">
+ * Work with Office Add-ins
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class WebExtensionReferenceCollection extends BaseWebExtensionCollection<WebExtensionReference>
 {
     // Hide ctr.

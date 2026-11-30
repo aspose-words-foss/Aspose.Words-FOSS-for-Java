@@ -12,16 +12,23 @@ import com.aspose.FormatterPal;
 import com.aspose.StringUtil;
 
 
-/// <summary>
-/// Builds a field from field code tokens (arguments and switches).
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
+/**
+ * Builds a field from field code tokens (arguments and switches).
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class FieldBuilder implements IFieldBuildingBlock
 {
-    /// <summary>
-    /// Initializes an instance of the <see cref="FieldBuilder"/> class.
-    /// </summary>
-    /// <param name="fieldType">The type of the field to build.</param>
+    /**
+     * Initializes an instance of the {@link com.aspose.words.FieldBuilder} class.
+     *
+     * @param fieldType The type of the field to build. The value must be one of {@link com.aspose.words.FieldType} constants.
+     */
     public FieldBuilder(/*FieldType*/int fieldType)
     {
         String fieldCode = FieldUtil.fetchFieldCodeSafe(fieldType);
@@ -39,10 +46,11 @@ public class FieldBuilder implements IFieldBuildingBlock
         msArrayList.add(mBuildingBlocks, mEnd);
     }
 
-    /// <summary>
-    /// Adds a field's argument.
-    /// </summary>
-    /// <param name="argument">The argument value.</param>
+    /**
+     * Adds a field's argument.
+     *
+     * @param argument The argument value.
+     */
     public FieldBuilder addArgument(String argument)
     {
         String encodedArgument = FieldCodeUpdater.encodeArgument(argument);
@@ -52,30 +60,37 @@ public class FieldBuilder implements IFieldBuildingBlock
         return this;
     }
 
-    /// <summary>
-    /// Adds a field's argument.
-    /// </summary>
-    /// <param name="argument">The argument value.</param>
+    /**
+     * Adds a field's argument.
+     *
+     * @param argument The argument value.
+     */
     public FieldBuilder addArgument(int argument)
     {
         return addArgument(FormatterPal.intToStrCurrentCulture(argument));
     }
 
-    /// <summary>
-    /// Adds a field's argument.
-    /// </summary>
-    /// <param name="argument">The argument value.</param>
+    /**
+     * Adds a field's argument.
+     *
+     * @param argument The argument value.
+     */
     public FieldBuilder addArgument(double argument)
     {
         return addArgument(FormatterPal.doubleToStrCurrentCulture(argument));
     }
 
-    /// <summary>
-    /// Adds a child field represented by another <see cref="FieldBuilder"/> to the field's code.
-    /// </summary>
-    /// <remarks>
-    /// This overload is used when the argument consists of a single child field.
-    /// </remarks>
+    /**
+     * Adds a child field represented by another {@link com.aspose.words.FieldBuilder} to the field's code.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This overload is used when the argument consists of a single child field.
+     * </p>
+     */
     public FieldBuilder addArgument(FieldBuilder argument)
     {
         appendBuildingBlockWithDelimiter(argument);
@@ -83,12 +98,17 @@ public class FieldBuilder implements IFieldBuildingBlock
         return this;
     }
 
-    /// <summary>
-    /// Adds a field's argument represented by <see cref="FieldArgumentBuilder"/> to the field's code.
-    /// </summary>
-    /// <remarks>
-    /// This overload is used when the argument consists of a mixture of different parts such as child fields, nodes, and plain text.
-    /// </remarks>
+    /**
+     * Adds a field's argument represented by {@link com.aspose.words.FieldArgumentBuilder} to the field's code.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This overload is used when the argument consists of a mixture of different parts such as child fields, nodes, and plain text.
+     * </p>
+     */
     public FieldBuilder addArgument(FieldArgumentBuilder argument)
     {
         appendBuildingBlockWithQuotesAndDelimiter(argument);
@@ -96,23 +116,30 @@ public class FieldBuilder implements IFieldBuildingBlock
         return this;
     }
 
-    /// <summary>
-    /// Adds a field's switch.
-    /// </summary>
-    /// <remarks>
-    /// This overload adds a flag (switch without argument).
-    /// </remarks>
-    /// <param name="switchName">The switch name.</param>
+    /**
+     * Adds a field's switch.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This overload adds a flag (switch without argument).
+     * </p>
+     *
+     * @param switchName The switch name.
+     */
     public FieldBuilder addSwitch(String switchName)
     {
         return addSwitch(switchName, null);
     }
 
-    /// <summary>
-    /// Adds a field's switch.
-    /// </summary>
-    /// <param name="switchName">The switch name.</param>
-    /// <param name="switchArgument">The switch value.</param>
+    /**
+     * Adds a field's switch.
+     *
+     * @param switchName The switch name.
+     * @param switchArgument The switch value.
+     */
     public FieldBuilder addSwitch(String switchName, String switchArgument)
     {
         final String BACKSLASH = "\\";
@@ -129,39 +156,43 @@ public class FieldBuilder implements IFieldBuildingBlock
         return this;
     }
 
-    /// <summary>
-    /// Adds a field's switch.
-    /// </summary>
-    /// <param name="switchName">The switch name.</param>
-    /// <param name="switchArgument">The switch value.</param>
+    /**
+     * Adds a field's switch.
+     *
+     * @param switchName The switch name.
+     * @param switchArgument The switch value.
+     */
     public FieldBuilder addSwitch(String switchName, int switchArgument)
     {
         return addSwitch(switchName, FormatterPal.intToStrCurrentCulture(switchArgument));
     }
 
-    /// <summary>
-    /// Adds a field's switch.
-    /// </summary>
-    /// <param name="switchName">The switch name.</param>
-    /// <param name="switchArgument">The switch value.</param>
+    /**
+     * Adds a field's switch.
+     *
+     * @param switchName The switch name.
+     * @param switchArgument The switch value.
+     */
     public FieldBuilder addSwitch(String switchName, double switchArgument)
     {
         return addSwitch(switchName, FormatterPal.doubleToStrCurrentCulture(switchArgument));
     }
 
-    /// <summary>
-    /// Builds and inserts a field into the document before the specified inline node.
-    /// </summary>
-    /// <returns>A <see cref="Field"/> object that represents the inserted field.</returns>
+    /**
+     * Builds and inserts a field into the document before the specified inline node.
+     *
+     * @return A {@link com.aspose.words.Field} object that represents the inserted field.
+     */
     public Field buildAndInsert(Inline refNode) throws Exception
     {
         return buildAndInsertInternal(refNode);
     }
 
-    /// <summary>
-    /// Builds and inserts a field into the document to the end of the specified paragraph.
-    /// </summary>
-    /// <returns>A <see cref="Field"/> object that represents the inserted field.</returns>
+    /**
+     * Builds and inserts a field into the document to the end of the specified paragraph.
+     *
+     * @return A {@link com.aspose.words.Field} object that represents the inserted field.
+     */
     public Field buildAndInsert(Paragraph refNode) throws Exception
     {
         return buildAndInsertInternal(refNode);
@@ -177,6 +208,10 @@ public class FieldBuilder implements IFieldBuildingBlock
         return FieldFactory.createField(mStart.getFieldStart(), mEnd.getFieldSeparator(), mEnd.getFieldEnd());
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFieldBuildingBlock.*/buildBlock(DocumentBuilder documentBuilder) throws Exception
     {

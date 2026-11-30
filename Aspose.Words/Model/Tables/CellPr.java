@@ -135,7 +135,7 @@ class CellPr extends WordAttrCollection implements ICellAttrSource
         }
         else
         {
-            // WORDSNET-21986 Do not create format revision if new value equals to original.
+            // FIX 21986. Do not create format revision if new value equals to original.
             Object originalValue = fetchAttr(key, view);
             if (msObject.equals(originalValue, value))
                 return;

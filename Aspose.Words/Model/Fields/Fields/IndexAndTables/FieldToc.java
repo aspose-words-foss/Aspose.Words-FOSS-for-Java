@@ -19,22 +19,31 @@ import com.aspose.FormatterPal;
 import com.aspose.ms.System.StringSplitOptions;
 
 
-/// <summary>
-/// Implements the TOC field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Builds a table of contents (which can also be a table of figures) using the entries specified by TC fields,
-/// their heading levels, and specified styles, and inserts that table at this place in the document.
-/// </remarks>
+/**
+ * Implements the TOC field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Builds a table of contents (which can also be a table of figures) using the entries specified by TC fields, their heading levels, and specified styles, and inserts that table at this place in the document.
+ * </p>
+ */
 public class FieldToc extends Field implements IFieldCodeTokenInfoProvider
 {
-    /// <summary>
-    /// Updates the page numbers for items in this table of contents.
-    /// </summary>
-    /// <returns>
-    /// <c>true</c> if the operation is successful. If any of the related TOC bookmarks was removed, <c>false</c> will be returned.
-    /// </returns>
+    /**
+     * Updates the page numbers for items in this table of contents.
+     *
+     * @return {@code true} if the operation is successful. If any of the related TOC bookmarks was removed, {@code false} will be returned.
+     */
     public boolean updatePageNumbers() throws Exception
     {
         NodeRange resultRange = getFieldResultRange();
@@ -73,7 +82,7 @@ public class FieldToc extends Field implements IFieldCodeTokenInfoProvider
 
         getUpdateContext().joinOldResultNodes();
 
-        // WORDSNET-7485 If temporal paragraph was inserted it need to remove it.
+        // FIX 7485: If temporal paragraph was inserted it need to remove it.
         if (mIsExtraParaWasAdded)
             removeExtraParagraph();
 
@@ -98,7 +107,7 @@ public class FieldToc extends Field implements IFieldCodeTokenInfoProvider
         DocumentBuilder builder = FieldIndexAndTablesUtil.getDocumentBuilder(this);
         boolean isExtraParaAlreadyAdded = !FieldIndexAndTablesUtil.isFirstNonZeroLengthChild(this);
 
-        // WORDSNET-7485 Parent paragraph of the End node might be simultaneously a TOC entry.
+        // FIX 7485: Parent paragraph of the End node might be simultaneously a TOC entry.
         // In this case ParagraphTocEntry instance which will be built with such paragraph
         // will contain invalid mParagraph reference because of inserting of new paragraphs.
         // We insert temporal paragraph to separate End node and TOC entry.
@@ -226,7 +235,7 @@ public class FieldToc extends Field implements IFieldCodeTokenInfoProvider
 
         /*StyleIdentifier*/int styleIdentifier = getStyleIdentifierForLevel(entry.getLevel(), options.isTableOfFigures());
 
-        // WORDSNET-18533 Remember and restore field end paragraph break font
+        // WORDSNET-18533: Remember and restore field end paragraph break font
         RunPr breakRunPr = AttrCollectionExtension.deepClone(getEnd().getParentParagraph().getParagraphBreakRunPr());
 
         // Set the current paragraph's properties.
@@ -252,12 +261,12 @@ public class FieldToc extends Field implements IFieldCodeTokenInfoProvider
         return true;
     }
 
-    // WORDSNET-7485 Insert extra paragraph which will be temporal parent for End node.
+    // FIX 7485: Insert extra paragraph which will be temporal parent for End node.
     private void insertExtraParagraph(DocumentBuilder builder)
     {
         builder.moveTo((getEnd().getNextSibling() != null ? getEnd().getNextSibling() : getEnd().getParentNode()));
 
-        // WORDSNET-17217 Workaround. The DocumentBuilder.InsertParagraph loses ParagraphBreakRunPr.
+        // WORDSNET-17217: Workaround. The DocumentBuilder.InsertParagraph loses ParagraphBreakRunPr.
         RunPr currentParaBreakPr = AttrCollectionExtension.deepClone(builder.getCurrentParagraph().getParagraphBreakRunPr());
 
         builder.ensureAtStructuredDocumentTagEnd();
@@ -274,7 +283,7 @@ public class FieldToc extends Field implements IFieldCodeTokenInfoProvider
         mIsExtraParaWasAdded = true;
     }
 
-    // WORDSNET-7485 Remove temporal parent paragraph of End node.
+    // FIX 7485: Remove temporal parent paragraph of End node.
     private void removeExtraParagraph() throws Exception
     {
         Paragraph endParagraph = getEnd().getParentParagraph();
@@ -322,7 +331,7 @@ public class FieldToc extends Field implements IFieldCodeTokenInfoProvider
             fieldTc = ms.as(refDocTocEntry.getRefTocEntry(), FieldTC.class);
         }
 
-        // WORDSNET-23793 Only un-escape TC argument.
+        // FIX 23793 Only un-escape TC argument.
         fieldTc = (fieldTc != null ? fieldTc : (ms.as(entry, FieldTC.class)));
         if (fieldTc != null)
             compositeModifier.addModifier(new FieldTokenDecoderNodeModifier(fieldTc.getTextRange(), FieldTokenDecoderOptions.ALL));
@@ -445,8 +454,8 @@ public class FieldToc extends Field implements IFieldCodeTokenInfoProvider
 
     private INodeModifier getAttributeModifier(ITocEntry entry)
     {
-        // WORDSNET-23594 Strip duplicate direct formatting from TOC entries
-        // WORDSNET-26975 Wrong colors in TOC.
+        // FIX 23594 Strip duplicate direct formatting from TOC entries
+        // FIX 26975 - Wrong colors in TOC.
         /*StyleIdentifier*/int tocStyleId = getStyleIdentifierForLevel(entry.getLevel(), false);
 
         return getInsertHyperlinks() && entry.hasBookmark()
@@ -503,6 +512,10 @@ public class FieldToc extends Field implements IFieldCodeTokenInfoProvider
         }
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {
@@ -533,104 +546,215 @@ public class FieldToc extends Field implements IFieldCodeTokenInfoProvider
 
     private boolean isPageNumberOmittingLevelRangeSpecified() { return getFieldCodeCache().hasSwitch(PAGE_NUMBER_OMITTING_LEVEL_RANGE_SWITCH); }
 
-    /// <summary>
-    /// Gets or sets the name of the bookmark that marks the portion of the document used to build the table.
-    /// </summary>
+    /**
+     * Gets the name of the bookmark that marks the portion of the document used to build the table.
+     *
+     * @return The name of the bookmark that marks the portion of the document used to build the table.
+     */
     public String getBookmarkName() { return getFieldCodeCache().getSwitchArgumentAsString(BOOKMARK_NAME_SWITCH); }
+    /**
+     * Sets the name of the bookmark that marks the portion of the document used to build the table.
+     *
+     * @param value The name of the bookmark that marks the portion of the document used to build the table.
+     */
     public void setBookmarkName(String value) throws Exception { getFieldCodeCache().setSwitch(BOOKMARK_NAME_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the name of the sequence identifier used when building a table of figures.
-    /// </summary>
+    /**
+     * Gets the name of the sequence identifier used when building a table of figures.
+     *
+     * @return The name of the sequence identifier used when building a table of figures.
+     */
     public String getTableOfFiguresLabel() { return getFieldCodeCache().getSwitchArgumentAsString(TABLE_OF_FIGURES_LABEL_SWITCH); }
+    /**
+     * Sets the name of the sequence identifier used when building a table of figures.
+     *
+     * @param value The name of the sequence identifier used when building a table of figures.
+     */
     public void setTableOfFiguresLabel(String value) throws Exception { getFieldCodeCache().setSwitch(TABLE_OF_FIGURES_LABEL_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the name of the sequence identifier used when building a table of figures that does not include caption's
-    /// label and number.
-    /// </summary>
+    /**
+     * Gets the name of the sequence identifier used when building a table of figures that does not include caption's label and number.
+     *
+     * @return The name of the sequence identifier used when building a table of figures that does not include caption's label and number.
+     */
     public String getCaptionlessTableOfFiguresLabel() { return getFieldCodeCache().getSwitchArgumentAsString(CAPTIONLESS_TABLE_OF_FIGURES_LABEL_SWITCH); }
+    /**
+     * Sets the name of the sequence identifier used when building a table of figures that does not include caption's label and number.
+     *
+     * @param value The name of the sequence identifier used when building a table of figures that does not include caption's label and number.
+     */
     public void setCaptionlessTableOfFiguresLabel(String value) throws Exception { getFieldCodeCache().setSwitch(CAPTIONLESS_TABLE_OF_FIGURES_LABEL_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the character sequence that is used to separate sequence numbers and page numbers.
-    /// </summary>
+    /**
+     * Gets the character sequence that is used to separate sequence numbers and page numbers.
+     *
+     * @return The character sequence that is used to separate sequence numbers and page numbers.
+     */
     public String getSequenceSeparator() { return getFieldCodeCache().getSwitchArgumentAsString(SEQUENCE_SEPARATOR_SWITCH); }
+    /**
+     * Sets the character sequence that is used to separate sequence numbers and page numbers.
+     *
+     * @param value The character sequence that is used to separate sequence numbers and page numbers.
+     */
     public void setSequenceSeparator(String value) throws Exception { getFieldCodeCache().setSwitch(SEQUENCE_SEPARATOR_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a string that should match type identifiers of TC fields being included.
-    /// </summary>
+    /**
+     * Gets a string that should match type identifiers of TC fields being included.
+     *
+     * @return A string that should match type identifiers of TC fields being included.
+     */
     public String getEntryIdentifier() { return getFieldCodeCache().getSwitchArgumentAsString(ENTRY_IDENTIFIER_SWITCH); }
+    /**
+     * Sets a string that should match type identifiers of TC fields being included.
+     *
+     * @param value A string that should match type identifiers of TC fields being included.
+     */
     public void setEntryIdentifier(String value) throws Exception { getFieldCodeCache().setSwitch(ENTRY_IDENTIFIER_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to make the table of contents entries hyperlinks.
-    /// </summary>
+    /**
+     * Gets whether to make the table of contents entries hyperlinks.
+     *
+     * @return Whether to make the table of contents entries hyperlinks.
+     */
     public boolean getInsertHyperlinks() { return getFieldCodeCache().hasSwitch(INSERT_HYPERLINKS_SWITCH); }
+    /**
+     * Sets whether to make the table of contents entries hyperlinks.
+     *
+     * @param value Whether to make the table of contents entries hyperlinks.
+     */
     public void setInsertHyperlinks(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_HYPERLINKS_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a range of levels of the table of contents entries to be included.
-    /// </summary>
+    /**
+     * Gets a range of levels of the table of contents entries to be included.
+     *
+     * @return A range of levels of the table of contents entries to be included.
+     */
     public String getEntryLevelRange() { return getFieldCodeCache().getSwitchArgumentAsString(ENTRY_LEVEL_RANGE_SWITCH); }
+    /**
+     * Sets a range of levels of the table of contents entries to be included.
+     *
+     * @param value A range of levels of the table of contents entries to be included.
+     */
     public void setEntryLevelRange(String value) throws Exception { getFieldCodeCache().setSwitch(ENTRY_LEVEL_RANGE_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a range of levels of the table of contents entries from which to omits page numbers.
-    /// </summary>
+    /**
+     * Gets a range of levels of the table of contents entries from which to omits page numbers.
+     *
+     * @return A range of levels of the table of contents entries from which to omits page numbers.
+     */
     public String getPageNumberOmittingLevelRange() { return getFieldCodeCache().getSwitchArgumentAsString(PAGE_NUMBER_OMITTING_LEVEL_RANGE_SWITCH); }
+    /**
+     * Sets a range of levels of the table of contents entries from which to omits page numbers.
+     *
+     * @param value A range of levels of the table of contents entries from which to omits page numbers.
+     */
     public void setPageNumberOmittingLevelRange(String value) throws Exception { getFieldCodeCache().setSwitch(PAGE_NUMBER_OMITTING_LEVEL_RANGE_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a range of heading levels to include.
-    /// </summary>
+    /**
+     * Gets a range of heading levels to include.
+     *
+     * @return A range of heading levels to include.
+     */
     public String getHeadingLevelRange() { return getFieldCodeCache().getSwitchArgumentAsString(HEADING_LEVEL_RANGE_SWITCH); }
+    /**
+     * Sets a range of heading levels to include.
+     *
+     * @param value A range of heading levels to include.
+     */
     public void setHeadingLevelRange(String value) throws Exception { getFieldCodeCache().setSwitch(HEADING_LEVEL_RANGE_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a sequence of characters that separate an entry and its page number.
-    /// </summary>
+    /**
+     * Gets a sequence of characters that separate an entry and its page number.
+     *
+     * @return A sequence of characters that separate an entry and its page number.
+     */
     public String getEntrySeparator() { return getFieldCodeCache().getSwitchArgumentAsString(ENTRY_SEPARATOR_SWITCH); }
+    /**
+     * Sets a sequence of characters that separate an entry and its page number.
+     *
+     * @param value A sequence of characters that separate an entry and its page number.
+     */
     public void setEntrySeparator(String value) throws Exception { getFieldCodeCache().setSwitch(ENTRY_SEPARATOR_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the identifier of a sequence for which a prefix should be added to the entry's page number.
-    /// </summary>
+    /**
+     * Gets the identifier of a sequence for which a prefix should be added to the entry's page number.
+     *
+     * @return The identifier of a sequence for which a prefix should be added to the entry's page number.
+     */
     public String getPrefixedSequenceIdentifier() { return getFieldCodeCache().getSwitchArgumentAsString(PREFIXED_SEQUENCE_IDENTIFIER_SWITCH); }
+    /**
+     * Sets the identifier of a sequence for which a prefix should be added to the entry's page number.
+     *
+     * @param value The identifier of a sequence for which a prefix should be added to the entry's page number.
+     */
     public void setPrefixedSequenceIdentifier(String value) throws Exception { getFieldCodeCache().setSwitch(PREFIXED_SEQUENCE_IDENTIFIER_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a list of styles other than the built-in heading styles to include in the table of contents.
-    /// </summary>
+    /**
+     * Gets a list of styles other than the built-in heading styles to include in the table of contents.
+     *
+     * @return A list of styles other than the built-in heading styles to include in the table of contents.
+     */
     public String getCustomStyles() { return getFieldCodeCache().getSwitchArgumentAsString(CUSTOM_STYLES_SWITCH); }
+    /**
+     * Sets a list of styles other than the built-in heading styles to include in the table of contents.
+     *
+     * @param value A list of styles other than the built-in heading styles to include in the table of contents.
+     */
     public void setCustomStyles(String value) throws Exception { getFieldCodeCache().setSwitch(CUSTOM_STYLES_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to use the applied paragraph outline level.
-    /// </summary>
+    /**
+     * Gets whether to use the applied paragraph outline level.
+     *
+     * @return Whether to use the applied paragraph outline level.
+     */
     public boolean getUseParagraphOutlineLevel() { return getFieldCodeCache().hasSwitch(USE_PARAGRAPH_OUTLINE_LEVEL_SWITCH); }
+    /**
+     * Sets whether to use the applied paragraph outline level.
+     *
+     * @param value Whether to use the applied paragraph outline level.
+     */
     public void setUseParagraphOutlineLevel(boolean value) throws Exception { getFieldCodeCache().setSwitch(USE_PARAGRAPH_OUTLINE_LEVEL_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to preserve tab entries within table entries.
-    /// </summary>
+    /**
+     * Gets whether to preserve tab entries within table entries.
+     *
+     * @return Whether to preserve tab entries within table entries.
+     */
     public boolean getPreserveTabs() { return getFieldCodeCache().hasSwitch(PRESERVE_TABS_SWITCH); }
+    /**
+     * Sets whether to preserve tab entries within table entries.
+     *
+     * @param value Whether to preserve tab entries within table entries.
+     */
     public void setPreserveTabs(boolean value) throws Exception { getFieldCodeCache().setSwitch(PRESERVE_TABS_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to preserve newline characters within table entries.
-    /// </summary>
+    /**
+     * Gets whether to preserve newline characters within table entries.
+     *
+     * @return Whether to preserve newline characters within table entries.
+     */
     public boolean getPreserveLineBreaks() { return getFieldCodeCache().hasSwitch(PRESERVE_LINE_BREAKS_SWITCH); }
+    /**
+     * Sets whether to preserve newline characters within table entries.
+     *
+     * @param value Whether to preserve newline characters within table entries.
+     */
     public void setPreserveLineBreaks(boolean value) throws Exception { getFieldCodeCache().setSwitch(PRESERVE_LINE_BREAKS_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to hide tab leader and page numbers in Web layout view.
-    /// </summary>
+    /**
+     * Gets whether to hide tab leader and page numbers in Web layout view.
+     *
+     * @return Whether to hide tab leader and page numbers in Web layout view.
+     */
     public boolean getHideInWebLayout() { return getFieldCodeCache().hasSwitch(HIDE_IN_WEB_LAYOUT_SWITCH); }
+    /**
+     * Sets whether to hide tab leader and page numbers in Web layout view.
+     *
+     * @param value Whether to hide tab leader and page numbers in Web layout view.
+     */
     public void setHideInWebLayout(boolean value) throws Exception { getFieldCodeCache().setSwitch(HIDE_IN_WEB_LAYOUT_SWITCH, value); }
 
-    // WORDSNET-7485
+    // FIX 7485
     private boolean mIsExtraParaWasAdded;
 
     private static final String CAPTIONLESS_TABLE_OF_FIGURES_LABEL_SWITCH = "\\a";
@@ -880,7 +1004,7 @@ public class FieldToc extends Field implements IFieldCodeTokenInfoProvider
             String separator = field.fetchDocument().getFieldOptions().getCustomTocStyleSeparator();
             if (msString.isNullOrEmpty(separator))
             {
-                // WORDSNET-16998 Use list separators from the thread culture rather than hardcoded ones.
+                // FIX 16998 - Use list separators from the thread culture rather than hardcoded ones.
                 separator = Character.toString(FormatterPal.getListSeparatorCurrent());
             }
 
@@ -968,7 +1092,7 @@ public class FieldToc extends Field implements IFieldCodeTokenInfoProvider
             if (msString.isNullOrEmpty(styleName))
                 return;
 
-            if (!result.containsKey(styleName)) // WORDSNET-23853 Avoid adding the same style twice.
+            if (!result.containsKey(styleName)) // FIX 23853 Avoid adding the same style twice.
                 result.add(styleName, styleLevel);
         }
 

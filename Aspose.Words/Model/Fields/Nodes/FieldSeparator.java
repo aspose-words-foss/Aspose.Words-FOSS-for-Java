@@ -7,18 +7,35 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Represents a Word field separator that separates the field code from the field result.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p><see cref="FieldSeparator"/> is an inline-level node and represented
-/// by the <see cref="ControlChar.FieldSeparatorChar"/> control character in the document.</p>
-/// 
-/// <p><see cref="FieldSeparator"/> can only be a child of <see cref="Paragraph"/>.</p>
-/// 
-/// <include file='..\..\Docs\Text.xml' path='Topics/Topic[@name="Field.Common"]/*'/>
-/// </remarks>
+/**
+ * Represents a Word field separator that separates the field code from the field result.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * {@link com.aspose.words.FieldSeparator} is an inline-level node and represented by the {@link com.aspose.words.ControlChar#FIELD_SEPARATOR_CHAR} control character in the document.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.FieldSeparator} can only be a child of {@link com.aspose.words.Paragraph}.
+ * </p>
+ * <p>
+ * A complete field in a Microsoft Word document is a complex structure consisting of a field start character, field code, field separator character, field result and field end character. Some fields only have field start, field code and field end.
+ * </p>
+ * <p>
+ * To easily insert a new field into a document, use the {@link com.aspose.words.DocumentBuilder#insertField(java.lang.String)} method.
+ * </p>
+ * </p>
+ */
 public class FieldSeparator extends FieldChar
 {
     /// <summary>
@@ -42,9 +59,11 @@ public class FieldSeparator extends FieldChar
         mOleObject = oleObject;
     }
 
-    /// <summary>
-    /// Returns <see cref="Aspose.Words.NodeType.FieldSeparator"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#FIELD_SEPARATOR}.
+     *
+     * @return {@link com.aspose.words.NodeType#FIELD_SEPARATOR}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.FIELD_SEPARATOR; }
 
     /// <summary>
@@ -68,15 +87,25 @@ public class FieldSeparator extends FieldChar
 
     private OleObject mOleObject;
 
-    /// <summary>
-    /// Accepts a visitor.
-    /// </summary>
-    /// <remarks>
-    /// <p>Calls <see cref="DocumentVisitor.VisitFieldSeparator"/>.</p>
-    /// <p>For more info see the Visitor design pattern.</p>
-    /// </remarks>
-    /// <param name="visitor">The visitor that will visit the node.</param>
-    /// <returns><b>False</b> if the visitor requested the enumeration to stop.</returns>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitFieldSeparator(com.aspose.words.FieldSeparator)}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     *
+     * @param visitor The visitor that will visit the node.
+     * @return <b>False</b> if the visitor requested the enumeration to stop.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return visitorActionToBool(visitor.visitFieldSeparator(this));

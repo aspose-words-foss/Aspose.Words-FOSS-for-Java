@@ -101,7 +101,7 @@ class FieldExpressionParserBehavior implements IExpressionParserBehavior
             ? CellReference.tryParseAsRectangularRange(context, operand, false)
             : null;
 
-        // WORDSNET-5569 Need to check the input parameter, it might be an empty string.
+        // FIX 5569: Need to check the input parameter, it might be an empty string.
         // Bookmark name may not start with a digit, and should it happen, return the cell reference.
         if (StringUtil.hasChars(operand) && Character.isDigit(operand.charAt(0)))
         {

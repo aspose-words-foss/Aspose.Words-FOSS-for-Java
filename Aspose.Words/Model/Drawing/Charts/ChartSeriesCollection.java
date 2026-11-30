@@ -12,10 +12,16 @@ import com.aspose.ms.System.Collections.msArrayList;
 import com.aspose.StringUtil;
 
 
-/// <summary>
-/// Represents collection of a <see cref="ChartSeries"/>.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents collection of a {@link com.aspose.words.ChartSeries}.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ChartSeriesCollection implements Iterable<ChartSeries>
 {
     ChartSeriesCollection(IChartSeriesSource chartSeriesSource)
@@ -23,16 +29,36 @@ public class ChartSeriesCollection implements Iterable<ChartSeries>
         mChartSeriesSource = chartSeriesSource;
     }
 
-    /// <summary>
-    /// Returns a <see cref="ChartSeries"/> at the specified index.
-    /// </summary>
-    /// <include file='..\..\Docs\Text.xml' path='Topics/Topic[@name="NodeCollection.IndexerCommon"]/*'/>
-    /// <param name="index">An index into the collection.</param>
+    /**
+     * Returns a {@link com.aspose.words.ChartSeries} at the specified index.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The index is zero-based.
+     * </p>
+     * <p>
+     * Negative indexes are allowed and indicate access from the back of the collection. For example -1 means the last item, -2 means the second before last and so on.
+     * </p>
+     * <p>
+     * If index is greater than or equal to the number of items in the list, this returns a null reference.
+     * </p>
+     * <p>
+     * If index is negative and its absolute value is greater than the number of items in the list, this returns a null reference.
+     * </p>
+     * </p>
+     *
+     * @param index An index into the collection.
+     * @return A {@link com.aspose.words.ChartSeries} at the specified index.
+     */
     public ChartSeries get(int index) { return getSeries().get(index); }
 
-    /// <summary>
-    /// Returns an enumerator object.
-    /// </summary>
+    /**
+     * Returns an enumerator object.
+     */
     public Iterator<ChartSeries> iterator()
     {
         return getSeries().iterator();
@@ -44,55 +70,61 @@ public class ChartSeriesCollection implements Iterable<ChartSeries>
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    /// <summary>
-    /// Removes a <see cref="ChartSeries"/> at the specified index.
-    /// </summary>
-    /// <param name="index">The zero-based index of the <see cref="ChartSeries"/> to remove.</param>
+    /**
+     * Removes a {@link com.aspose.words.ChartSeries} at the specified index.
+     *
+     * @param index The zero-based index of the {@link com.aspose.words.ChartSeries} to remove.
+     */
     public void removeAt(int index)
     {
         mChartSeriesSource.removeAt(index);
     }
 
-    /// <summary>
-    /// Removes all <see cref="ChartSeries"/> from this collection.
-    /// </summary>
+    /**
+     * Removes all {@link com.aspose.words.ChartSeries} from this collection.
+     */
     public void clear()
     {
         mChartSeriesSource.clear();
     }
 
-    /// <summary>
-    /// Adds new <see cref="ChartSeries"/> to this collection.
-    /// Use this method to add series to any type of Bar, Column, Line and Surface charts.
-    /// </summary>
-    /// <returns>Recently added <see cref="ChartSeries"/> object.</returns>
+    /**
+     * Adds new {@link com.aspose.words.ChartSeries} to this collection. Use this method to add series to any type of Bar, Column, Line and Surface charts.
+     *
+     * @return Recently added {@link com.aspose.words.ChartSeries} object.
+     */
     public ChartSeries add(String seriesName, String[] categories, double[] values)
     {
         return applyStyle(add(getDestinationChart(), seriesName, categories, values));
     }
 
-    /// <summary>
-    /// Adds new <see cref="ChartSeries"/> to this collection.
-    /// Use this method to add series to Waterfall charts.
-    /// </summary>
-    /// <remarks>
-    /// For chart types other than Waterfall, <paramref name="isSubtotal"/> values are ignored.
-    /// </remarks>
-    /// <param name="seriesName">A name of the series to be added.</param>
-    /// <param name="categories">Category names for the X axis.</param>
-    /// <param name="values">Y-axis values.</param>
-    /// <param name="isSubtotal">Values indicating whether the corresponding Y value is a subtotal.</param>
-    /// <returns>Recently added <see cref="ChartSeries"/> object.</returns>
+    /**
+     * Adds new {@link com.aspose.words.ChartSeries} to this collection. Use this method to add series to Waterfall charts.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * For chart types other than Waterfall, {@code isSubtotal} values are ignored.
+     * </p>
+     *
+     * @param seriesName A name of the series to be added.
+     * @param categories Category names for the X axis.
+     * @param values Y-axis values.
+     * @param isSubtotal Values indicating whether the corresponding Y value is a subtotal.
+     * @return Recently added {@link com.aspose.words.ChartSeries} object.
+     */
     public ChartSeries add(String seriesName, String[] categories, double[] values, boolean[] isSubtotal)
     {
         return applyStyle(add(getDestinationChart(), seriesName, categories, values, isSubtotal));
     }
 
-    /// <summary>
-    /// Adds new <see cref="ChartSeries"/> to this collection.
-    /// Use this method to add series to any type of Scatter charts.
-    /// </summary>
-    /// <returns>Recently added <see cref="ChartSeries"/> object.</returns>
+    /**
+     * Adds new {@link com.aspose.words.ChartSeries} to this collection. Use this method to add series to any type of Scatter charts.
+     *
+     * @return Recently added {@link com.aspose.words.ChartSeries} object.
+     */
     public ChartSeries add(String seriesName, double[] xValues, double[] yValues)
     {
         return applyStyle(add(getDestinationChart(), seriesName, xValues, yValues));
@@ -109,39 +141,47 @@ public class ChartSeriesCollection implements Iterable<ChartSeries>
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Adds new {@link com.aspose.words.ChartSeries} to this collection. Use this method to add series to any type of Area, Radar and Stock charts.
+	 */
 	public ChartSeries add(String seriesName, java.util.Date[] dates, double[] values)
 	{
 		return addInternal(seriesName, DateTime.fromJava(dates), values);
 	}
 
-    /// <summary>
-    /// Adds new <see cref="ChartSeries"/> to this collection.
-    /// Use this method to add series to any type of Bubble charts.
-    /// </summary>
-    /// <returns>Recently added <see cref="ChartSeries"/> object.</returns>
+    /**
+     * Adds new {@link com.aspose.words.ChartSeries} to this collection. Use this method to add series to any type of Bubble charts.
+     *
+     * @return Recently added {@link com.aspose.words.ChartSeries} object.
+     */
     public ChartSeries add(String seriesName, double[] xValues, double[] yValues, double[] bubbleSizes)
     {
         return applyStyle(add(getDestinationChart(), seriesName, xValues, yValues, bubbleSizes));
     }
 
-    /// <summary>
-    /// Adds new <see cref="ChartSeries"/> to this collection.
-    /// Use this method to add series that have multi-level data categories.
-    /// </summary>
-    /// <returns>Recently added <see cref="ChartSeries"/> object.</returns>
+    /**
+     * Adds new {@link com.aspose.words.ChartSeries} to this collection. Use this method to add series that have multi-level data categories.
+     *
+     * @return Recently added {@link com.aspose.words.ChartSeries} object.
+     */
     public ChartSeries add(String seriesName, ChartMultilevelValue[] categories, double[] values)
     {
         return applyStyle(add(getDestinationChart(), seriesName, categories, values));
     }
 
-    /// <summary>
-    /// Adds new <see cref="ChartSeries"/> to this collection.
-    /// Use this method to add series to Histogram charts.
-    /// </summary>
-    /// <remarks>
-    /// For chart types other than Histogram, this method adds a series with empty Y values.
-    /// </remarks>
-    /// <returns>Recently added <see cref="ChartSeries"/> object.</returns>
+    /**
+     * Adds new {@link com.aspose.words.ChartSeries} to this collection. Use this method to add series to Histogram charts.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * For chart types other than Histogram, this method adds a series with empty Y values.
+     * </p>
+     *
+     * @return Recently added {@link com.aspose.words.ChartSeries} object.
+     */
     public ChartSeries add(String seriesName, double[] xValues)
     {
         return applyStyle(add(getDestinationChart(), seriesName, xValues));
@@ -207,7 +247,7 @@ public class ChartSeriesCollection implements Iterable<ChartSeries>
 
         series.setXValues(collectDateValues(dates, dmlChart.isChartEx()));
 
-        // WORDSNET-16119 Mark the category axis as date/time. (Except radar chart like MS Word does.)
+        // FIX 16119. Mark the category axis as date/time. (Except radar chart like MS Word does.)
         if (!dmlChart.isRadarChart())
             dmlChart.setXAxisDateCategoryAttribute(true);
 
@@ -612,9 +652,11 @@ public class ChartSeriesCollection implements Iterable<ChartSeries>
         return series;
     }
 
-    /// <summary>
-    /// Returns the number of <see cref="ChartSeries"/> in this collection.
-    /// </summary>
+    /**
+     * Returns the number of {@link com.aspose.words.ChartSeries} in this collection.
+     *
+     * @return The number of {@link com.aspose.words.ChartSeries} in this collection.
+     */
     public int getCount() { return getSeries().size(); }
 
     /// <summary>

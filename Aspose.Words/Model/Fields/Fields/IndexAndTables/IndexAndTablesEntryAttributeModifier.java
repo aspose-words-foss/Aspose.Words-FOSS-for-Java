@@ -45,7 +45,7 @@ abstract class IndexAndTablesEntryAttributeModifier
 
         if (!modifyInlineNode(referenceNode, nodeToModify))
         {
-            // WORDSNET-18798 modify SDT nested inline nodes.
+            // WORDSNET-18798: modify SDT nested inline nodes.
             if (referenceNode.getNodeType() == NodeType.STRUCTURED_DOCUMENT_TAG)
             {
                 NodeEnumerator referenceRange = (NodeEnumerator)new NodeRange(referenceNode, referenceNode).iterator();
@@ -170,7 +170,7 @@ abstract class IndexAndTablesEntryAttributeModifier
     {
         // It seems like font size specified directly is always ignored when building an INDEX, TOC or TOA.
         return (attrKey == FontAttr.SIZE) || (attrKey == FontAttr.SIZE_BI)
-            // WORDSNET-25674 TOC items inherit style formatting after update fields.
+            // FIX 25674 - TOC items inherit style formatting after update fields.
             || (attrKey == FontAttr.ISTD);
     }
 

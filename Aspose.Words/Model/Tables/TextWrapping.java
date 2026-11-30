@@ -6,26 +6,26 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how text is wrapped around the table.
-/// </summary>
+/**
+ * Specifies how text is wrapped around the table.
+ */
 public /*enum*/ final class TextWrapping
 {
     private TextWrapping(){}
     
-    /// <summary>
-    /// Text and table is displayed in the order of their appearance in the document.
-    /// </summary>
+    /**
+     * Text and table is displayed in the order of their appearance in the document.
+     */
     public static final int NONE = 0;
 
-    /// <summary>
-    /// Text is wrapped around the table occupying available side space.
-    /// </summary>
+    /**
+     * Text is wrapped around the table occupying available side space.
+     */
     public static final int AROUND = 1;
 
-    /// <summary>
-    /// Default value.
-    /// </summary>
+    /**
+     * Default value.
+     */
     public static final int DEFAULT = NONE;
     
     /// <summary>

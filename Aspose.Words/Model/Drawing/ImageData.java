@@ -19,16 +19,35 @@ import com.aspose.ms.System.Collections.SortedList;
 
 
 
-/// <summary>
-/// Defines an image for a shape.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-images/">Working with Images</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>Use the <see cref="Shape.ImageData"/> property to access and modify the image inside a shape.
-/// You do not create instances of the <see cref="ImageData"/> class directly.</p>
-///
-/// <include file='..\Docs\Drawing.xml' path='Topics/Topic[@name="IImageData.Ctor"]/*'/>
-/// </remarks>
+/**
+ * Defines an image for a shape.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-images/">
+ * Working with Images
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Use the {@link com.aspose.words.Shape#getImageData()} property to access and modify the image inside a shape. You do not create instances of the {@link com.aspose.words.ImageData} class directly.
+ * </p>
+ * <p>
+ * An image can be stored inside a shape, linked to external file or both (linked and stored in the document).
+ * </p>
+ * <p>
+ * Regardless of whether the image is stored inside the shape or linked, you can always access the actual image using the {@link com.aspose.words.ImageData#toByteArray()}, {@link com.aspose.words.ImageData#toImage()} or {@link com.aspose.words.ImageData#save(java.lang.String)} methods. If the image is stored inside the shape, you can also directly access it using the {@link com.aspose.words.ImageData#getImageBytes()} / {@link com.aspose.words.ImageData#setImageBytes(byte[])} property.
+ * </p>
+ * <p>
+ * To store an image inside a shape use the {@link com.aspose.words.ImageData#setImage(java.lang.String)} method. To link an image to a shape, set the {@link com.aspose.words.ImageData#getSourceFullName()} / {@link com.aspose.words.ImageData#setSourceFullName(java.lang.String)} property.
+ * </p>
+ * </p>
+ */
 public class ImageData implements IBorderAttrSource
 {
     /// <summary>
@@ -46,21 +65,21 @@ public class ImageData implements IBorderAttrSource
             : new ImageDataCore(doc, new DrawingMLImageDataSource(parent));
     }
 
-    /// <summary>
-    /// Sets the image that the shape displays.
-    /// </summary>
-    /// <param name="image">The image object.</param>
+    /**
+     * Sets the image that the shape displays.
+     *
+     * @param image The image object.
+     */
     public void setImage(BufferedImage image) throws Exception
     {
         mImageDataCore.setImage(image);
     }
 
-    /// <summary>
-    /// Sets the image that the shape displays.
-    /// </summary>
-    /// <param name="stream">The stream that contains the image.
-    /// <java> The stream will be read from the current position, so one should be careful about stream position.</java></param>
-    /// <javaName>void setImage(java.io.InputStream stream)</javaName>
+    /**
+     * Sets the image that the shape displays.
+     *
+     * @param stream The stream that contains the image. The stream will be read from the current position, so one should be careful about stream position.
+     */
     //JAVA-added public wrapper for internalized member
     public void setImage(java.io.InputStream stream) throws Exception
     {
@@ -71,28 +90,46 @@ public class ImageData implements IBorderAttrSource
         mImageDataCore.setImage(stream);
     }
 
-    /// <summary>
-    /// Sets the image that the shape displays.
-    /// </summary>
-    /// <param name="fileName">The image file. Can be a file name or a URL.</param>
+    /**
+     * Sets the image that the shape displays.
+     *
+     * @param fileName The image file. Can be a file name or a URL.
+     */
     public void setImage(String fileName) throws Exception
     {
         mImageDataCore.setImage(fileName);
     }
 
-    /// <summary>
-    /// Gets the image stored in the shape as a <ms><see cref="Image"/></ms><java>java <tt>BufferedImage</tt></java><cpp><see cref="Image"/></cpp> object.
-    /// </summary>
-    /// <returns></returns>
-    /// <remarks>
-    ///     <ms><p>A new <see cref="Image"/> object is created every time this method is called.</p></ms>
-    ///     <cpp><p>A new <see cref="Image"/> object is created every time this method is called.</p></cpp>
-    ///     <java>
-    ///         <p>Tries to create a new <tt>java.awt.image.BufferedImage</tt> object from image bytes every time this method is called.
-    /// If <tt>javax.imageio.ImageReader</tt> can't read image bytes (emf, wmf, tiff, etc.) the method returns <c>null</c>.</p>
-    ///     </java>
-    ///     <p>It is the responsibility of the caller to dispose the image object.</p>
-    /// </remarks>
+    /**
+     * Gets the image stored in the shape as a java
+     * <tt>
+     * BufferedImage
+     * </tt>
+     *  object.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Tries to create a new
+     * <tt>
+     * java.awt.image.BufferedImage
+     * </tt>
+     *  object from image bytes every time this method is called. If
+     * <tt>
+     * javax.imageio.ImageReader
+     * </tt>
+     *  can't read image bytes (emf, wmf, tiff, etc.) the method returns {@code null}.
+     * </p>
+     * <p>
+     * It is the responsibility of the caller to dispose the image object.
+     * </p>
+     * </p>
+     *
+     * @return
+     */
     public BufferedImage toImage() throws Exception
     {
         return mImageDataCore.toImage();
@@ -106,33 +143,76 @@ public class ImageData implements IBorderAttrSource
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Creates and returns a stream that contains the image bytes.
+	 * <msonly>
+	 * This is not ported to Java yet.
+	 * </msonly>
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * If the image bytes are stored in the shape, creates and returns a <b></b> object.
+	 * </p>
+	 * <p>
+	 * If the image is linked and stored in a file, opens the file and returns a <b></b> object.
+	 * </p>
+	 * <p>
+	 * If the image is linked and stored in an external URL, opens the URL and returns a <b></b> object.
+	 * </p>
+	 * <p>
+	 * Is it the responsibility of the caller to dispose the stream object.
+	 * </p>
+	 * </p>
+	 */
 	public java.io.InputStream toStream() throws Exception
 	{
 		return Stream.toJavaInputStream(toStreamInternal());
 	}
 
-    /// <summary>
-    /// Returns image bytes for any image regardless whether the image is stored or linked.
-    /// </summary>
-    /// <returns></returns>
-    /// <remarks>
-    ///     <para>If the image is linked, downloads the image every time it is called.</para>
-    ///     <seealso cref="ImageBytes"/>
-    /// </remarks>
+    /**
+     * Returns image bytes for any image regardless whether the image is stored or linked.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If the image is linked, downloads the image every time it is called.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ImageData#getImageBytes()
+     * @see com.aspose.words.ImageData#setImageBytes(byte[])
+     * @return
+     */
     public byte[] toByteArray() throws Exception
     {
         return mImageDataCore.toByteArray();
     }
 
-    /// <summary>
-    /// Saves the image into the specified stream.
-    /// </summary>
-    /// <param name="stream">The stream where to save the image to.</param>
-    /// <overloads>Saves the image of the shape.</overloads>
-    /// <remarks>
-    ///     <p>Is it the responsibility of the caller to dispose the stream object.</p>
-    /// </remarks>
-    /// <javaName>void save(java.io.OutputStream stream)</javaName>
+    /**
+     * Saves the image into the specified stream.
+     * <overloads>
+     * Saves the image of the shape.
+     * </overloads>
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Is it the responsibility of the caller to dispose the stream object.
+     * </p>
+     * </p>
+     *
+     * @param stream The stream where to save the image to.
+     */
     //JAVA-added public wrapper for internalized member
     public void save(java.io.OutputStream stream) throws Exception
     {
@@ -146,18 +226,19 @@ public class ImageData implements IBorderAttrSource
         mImageDataCore.save(stream);
     }
 
-    /// <summary>
-    /// Saves the image into a file.
-    /// </summary>
-    /// <param name="fileName">The file name where to save the image.</param>
+    /**
+     * Saves the image into a file.
+     *
+     * @param fileName The file name where to save the image.
+     */
     public void save(String fileName) throws Exception
     {
         mImageDataCore.save(fileName);
     }
 
-    /// <summary>
-    /// Fits the image data to Shape frame so that the aspect ratio of the image data matches the aspect ratio of Shape frame.
-    /// </summary>
+    /**
+     * Fits the image data to Shape frame so that the aspect ratio of the image data matches the aspect ratio of Shape frame.
+     */
     public void fitImageToShape() throws Exception
     {
         if (mParent.getMarkupLanguage() == ShapeMarkupLanguage.DML)
@@ -227,31 +308,84 @@ public class ImageData implements IBorderAttrSource
         }
     }
 
-    /// <include file='..\Docs\Drawing.xml' path='Topics/Topic[@name="IImageData.ImageBytes"]/*'/>
+    /**
+     * Gets the raw bytes of the image stored in the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Setting the value to {@code null} or an empty array will remove the image from the shape.
+     * </p>
+     * <p>
+     * Returns {@code null} if the image is not stored in the document (e.g the image is probably linked in this case).
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ImageData#setImage(java.lang.String)
+     * @see com.aspose.words.ImageData#toByteArray()
+     * @see com.aspose.words.ImageData#toImage()
+     * @see com.aspose.words.ImageData#save(java.lang.String)
+     * @return The raw bytes of the image stored in the shape.
+     */
     
     public byte[] getImageBytes() throws Exception { return mImageDataCore.getImageBytes(); }
     
+    /**
+     * Sets the raw bytes of the image stored in the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Setting the value to {@code null} or an empty array will remove the image from the shape.
+     * </p>
+     * <p>
+     * Returns {@code null} if the image is not stored in the document (e.g the image is probably linked in this case).
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ImageData#setImage(java.lang.String)
+     * @see com.aspose.words.ImageData#toByteArray()
+     * @see com.aspose.words.ImageData#toImage()
+     * @see com.aspose.words.ImageData#save(java.lang.String)
+     * @param value The raw bytes of the image stored in the shape.
+     */
     public void setImageBytes(byte[] value) throws Exception { mImageDataCore.setImageBytes(value); }
 
-    /// <summary>
-    /// Returns <c>true</c> if the shape has image bytes or links an image.
-    /// </summary>
-    /// <value></value>
+    /**
+     * Returns {@code true} if the shape has image bytes or links an image. <value>(52366,10)
+     *
+     * @return {@code true} if the shape has image bytes or links an image.
+     */
     public boolean hasImage() throws Exception { return mImageDataCore.hasImage(); }
 
-    /// <summary>
-    /// Gets the information about image size and resolution.
-    /// </summary>
-    /// <value></value>
-    /// <remarks>
-    ///     <p>If the image is linked only and not stored in the document, returns zero size.</p>
-    /// </remarks>
+    /**
+     * Gets the information about image size and resolution. <value>(52372,10)
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If the image is linked only and not stored in the document, returns zero size.
+     * </p>
+     * </p>
+     *
+     * @return The information about image size and resolution.
+     */
     public ImageSize getImageSize() throws Exception { return mImageDataCore.getImageSize(); }
 
-    /// <summary>
-    /// Gets the type of the image.
-    /// </summary>
-    /// <value></value>
+    /**
+     * Gets the type of the image. <value>(52381,10)
+     *
+     * @return The type of the image. The returned value is one of {@link com.aspose.words.ImageType} constants.
+     */
     public /*ImageType*/int getImageType() throws Exception { return mImageDataCore.getImageType(); }
 
     /// <summary>
@@ -264,70 +398,253 @@ public class ImageData implements IBorderAttrSource
         return mImageDataCore.setImageSafe(bytes);
     }
 
-    /// <summary>
-    /// Returns <c>true</c> if the image is linked to the shape (when <see cref="SourceFullName"/> is specified).
-    /// </summary>
-    /// <value></value>
+    /**
+     * Returns {@code true} if the image is linked to the shape (when {@link com.aspose.words.ImageData#getSourceFullName()} / {@link com.aspose.words.ImageData#setSourceFullName(java.lang.String)} is specified). <value>(52394,10)
+     *
+     * @return {@code true} if the image is linked to the shape (when {@link com.aspose.words.ImageData#getSourceFullName()} / {@link com.aspose.words.ImageData#setSourceFullName(java.lang.String)} is specified).
+     */
     public boolean isLink() throws Exception { return mImageDataCore.isLink(); }
 
-    /// <summary>
-    /// Returns <c>true</c> if the image is linked and not stored in the document.
-    /// </summary>
-    /// <value></value>
+    /**
+     * Returns {@code true} if the image is linked and not stored in the document. <value>(52400,10)
+     *
+     * @return {@code true} if the image is linked and not stored in the document.
+     */
     public boolean isLinkOnly() throws Exception { return mImageDataCore.isLinkOnly(); }
 
-    /// <summary>
-    /// Gets or sets the path and name of the source file for the linked image.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is an empty string.</p>
-    /// <p>If <see cref="SourceFullName"/> is not an empty string, the image is linked.</p>
-    /// </remarks>
+    /**
+     * Gets the path and name of the source file for the linked image.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * <p>
+     * If {@link com.aspose.words.ImageData#getSourceFullName()} / {@link com.aspose.words.ImageData#setSourceFullName(java.lang.String)} is not an empty string, the image is linked.
+     * </p>
+     * </p>
+     *
+     * @return The path and name of the source file for the linked image.
+     */
     public String getSourceFullName() throws Exception { return mImageDataCore.getSourceFullName(); }
+    /**
+     * Sets the path and name of the source file for the linked image.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * <p>
+     * If {@link com.aspose.words.ImageData#getSourceFullName()} / {@link com.aspose.words.ImageData#setSourceFullName(java.lang.String)} is not an empty string, the image is linked.
+     * </p>
+     * </p>
+     *
+     * @param value The path and name of the source file for the linked image.
+     */
     public void setSourceFullName(String value) throws Exception { mImageDataCore.setSourceFullName(value); }
 
-    /// <summary>
-    /// Defines the title of an image.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is an empty string.</p>
-    /// </remarks>
+    /**
+     * Defines the title of an image.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getTitle()
     {
         return (String)fetchAttr(ShapeAttr.IMAGE_TITLE);
     }
+    /**
+     * Defines the title of an image.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setTitle(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
         setAttr(ShapeAttr.IMAGE_TITLE, value);
     }
 
-    /// <summary>
-    /// Defines the fraction of picture removal from the top side.
-    /// </summary>
-    /// <include file='..\Docs\Drawing.xml' path='Topics/Topic[@name="Cropping"]/*'/>
+    /**
+     * Defines the fraction of picture removal from the top side.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The amount of cropping can range from -1.0 to 1.0. The default value is 0. Note that a value of 1 will display no picture at all. Negative values will result in the picture being squeezed inward from the edge being cropped (the empty space between the picture and the cropped edge will be filled by the fill color of the shape). Positive values less than 1 will result in the remaining picture being stretched to fit the shape.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getCropTop() { return mParent.getGraphicData().getCropTop(); }
+    /**
+     * Defines the fraction of picture removal from the top side.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The amount of cropping can range from -1.0 to 1.0. The default value is 0. Note that a value of 1 will display no picture at all. Negative values will result in the picture being squeezed inward from the edge being cropped (the empty space between the picture and the cropped edge will be filled by the fill color of the shape). Positive values less than 1 will result in the remaining picture being stretched to fit the shape.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code double} value.
+     */
     public void setCropTop(double value) { mParent.getGraphicData().setCropTop(value); }
 
-    /// <summary>
-    /// Defines the fraction of picture removal from the bottom side.
-    /// </summary>
-    /// <include file='..\Docs\Drawing.xml' path='Topics/Topic[@name="Cropping"]/*'/>
+    /**
+     * Defines the fraction of picture removal from the bottom side.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The amount of cropping can range from -1.0 to 1.0. The default value is 0. Note that a value of 1 will display no picture at all. Negative values will result in the picture being squeezed inward from the edge being cropped (the empty space between the picture and the cropped edge will be filled by the fill color of the shape). Positive values less than 1 will result in the remaining picture being stretched to fit the shape.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getCropBottom() { return mParent.getGraphicData().getCropBottom(); }
+    /**
+     * Defines the fraction of picture removal from the bottom side.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The amount of cropping can range from -1.0 to 1.0. The default value is 0. Note that a value of 1 will display no picture at all. Negative values will result in the picture being squeezed inward from the edge being cropped (the empty space between the picture and the cropped edge will be filled by the fill color of the shape). Positive values less than 1 will result in the remaining picture being stretched to fit the shape.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code double} value.
+     */
     public void setCropBottom(double value) { mParent.getGraphicData().setCropBottom(value); }
 
-    /// <summary>
-    /// Defines the fraction of picture removal from the left side.
-    /// </summary>
-    /// <include file='..\Docs\Drawing.xml' path='Topics/Topic[@name="Cropping"]/*'/>
+    /**
+     * Defines the fraction of picture removal from the left side.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The amount of cropping can range from -1.0 to 1.0. The default value is 0. Note that a value of 1 will display no picture at all. Negative values will result in the picture being squeezed inward from the edge being cropped (the empty space between the picture and the cropped edge will be filled by the fill color of the shape). Positive values less than 1 will result in the remaining picture being stretched to fit the shape.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getCropLeft() { return mParent.getGraphicData().getCropLeft(); }
+    /**
+     * Defines the fraction of picture removal from the left side.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The amount of cropping can range from -1.0 to 1.0. The default value is 0. Note that a value of 1 will display no picture at all. Negative values will result in the picture being squeezed inward from the edge being cropped (the empty space between the picture and the cropped edge will be filled by the fill color of the shape). Positive values less than 1 will result in the remaining picture being stretched to fit the shape.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code double} value.
+     */
     public void setCropLeft(double value) { mParent.getGraphicData().setCropLeft(value); }
 
-    /// <summary>
-    /// Defines the fraction of picture removal from the right side.
-    /// </summary>
-    /// <include file='..\Docs\Drawing.xml' path='Topics/Topic[@name="Cropping"]/*'/>
+    /**
+     * Defines the fraction of picture removal from the right side.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The amount of cropping can range from -1.0 to 1.0. The default value is 0. Note that a value of 1 will display no picture at all. Negative values will result in the picture being squeezed inward from the edge being cropped (the empty space between the picture and the cropped edge will be filled by the fill color of the shape). Positive values less than 1 will result in the remaining picture being stretched to fit the shape.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getCropRight() { return mParent.getGraphicData().getCropRight(); }
+    /**
+     * Defines the fraction of picture removal from the right side.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The amount of cropping can range from -1.0 to 1.0. The default value is 0. Note that a value of 1 will display no picture at all. Negative values will result in the picture being squeezed inward from the edge being cropped (the empty space between the picture and the cropped edge will be filled by the fill color of the shape). Positive values less than 1 will result in the remaining picture being stretched to fit the shape.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code double} value.
+     */
     public void setCropRight(double value) { mParent.getGraphicData().setCropRight(value); }
 
     /// <summary>
@@ -338,9 +655,11 @@ public class ImageData implements IBorderAttrSource
         return new ImageCrop(getCropLeft(), getCropRight(), getCropTop(), getCropBottom());
     }
 
-    /// <summary>
-    /// Gets the collection of borders of the image. Borders only have effect for inline images.
-    /// </summary>
+    /**
+     * Gets the collection of borders of the image. Borders only have effect for inline images.
+     *
+     * @return The collection of borders of the image.
+     */
     public BorderCollection getBorders()
     {
         if (mBordersCache == null)
@@ -348,26 +667,73 @@ public class ImageData implements IBorderAttrSource
         return mBordersCache;
     }
 
-    /// <summary>
-    /// Defines the color value of the image that will be treated as transparent.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is 0.</p>
-    /// </remarks>
+    /**
+     * Defines the color value of the image that will be treated as transparent.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getChromaKey() { return getChromaKeyInternal().toNativeColor(); }
+    /**
+     * Defines the color value of the image that will be treated as transparent.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setChromaKey(Color value) { setChromaKeyInternal(DrColor.fromNativeColor(value)); }
 
     DrColor getChromaKeyInternal() { return (DrColor)fetchAttr(ShapeAttr.IMAGE_TRANSPARENT); }
     void setChromaKeyInternal(DrColor value) { setAttr(ShapeAttr.IMAGE_TRANSPARENT, value); }
 
-    /// <summary>
-    /// Gets or sets the brightness of the picture.
-    /// The value for this property must be a number from 0.0 (dimmest) to 1.0 (brightest).
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is 0.5.</p>
-    /// </remarks>
+    /**
+     * Gets the brightness of the picture. The value for this property must be a number from 0.0 (dimmest) to 1.0 (brightest).
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 0.5.
+     * </p>
+     * </p>
+     *
+     * @return The brightness of the picture.
+     */
     public double getBrightness() { return mParent.getGraphicData().getBrightness(); }
+    /**
+     * Sets the brightness of the picture. The value for this property must be a number from 0.0 (dimmest) to 1.0 (brightest).
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 0.5.
+     * </p>
+     * </p>
+     *
+     * @param value The brightness of the picture.
+     */
     public void setBrightness(double value)
     {
         if ((value < 0.0) || (value > 1.0))
@@ -376,14 +742,37 @@ public class ImageData implements IBorderAttrSource
         mParent.getGraphicData().setBrightness(value);
     }
 
-    /// <summary>
-    /// Gets or sets the contrast for the specified picture. The value
-    /// for this property must be a number from 0.0 (the least contrast) to 1.0 (the greatest contrast).
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is 0.5.</p>
-    /// </remarks>
+    /**
+     * Gets the contrast for the specified picture. The value for this property must be a number from 0.0 (the least contrast) to 1.0 (the greatest contrast).
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 0.5.
+     * </p>
+     * </p>
+     *
+     * @return The contrast for the specified picture.
+     */
     public double getContrast() { return mParent.getGraphicData().getContrast(); }
+    /**
+     * Sets the contrast for the specified picture. The value for this property must be a number from 0.0 (the least contrast) to 1.0 (the greatest contrast).
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 0.5.
+     * </p>
+     * </p>
+     *
+     * @param value The contrast for the specified picture.
+     */
     public void setContrast(double value)
     {
         if ((value < 0.0) || (value > 1.0))
@@ -392,22 +781,70 @@ public class ImageData implements IBorderAttrSource
         mParent.getGraphicData().setContrast(value);
     }
 
-    /// <summary>
-    /// Determines whether an image will be displayed in black and white.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <c>false</c>.</p>
-    /// </remarks>
+    /**
+     * Determines whether an image will be displayed in black and white.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getBiLevel() { return mParent.getGraphicData().getBiLevel(); }
+    /**
+     * Determines whether an image will be displayed in black and white.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setBiLevel(boolean value) { mParent.getGraphicData().setBiLevel(value); }
 
-    /// <summary>
-    /// Determines whether a picture will display in grayscale mode.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <c>false</c>.</p>
-    /// </remarks>
+    /**
+     * Determines whether a picture will display in grayscale mode.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getGrayScale() { return mParent.getGraphicData().getGrayScale(); }
+    /**
+     * Determines whether a picture will display in grayscale mode.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setGrayScale(boolean value) { mParent.getGraphicData().setGrayScale(value); }
 
     /// <summary>
@@ -437,7 +874,7 @@ public class ImageData implements IBorderAttrSource
     /// </summary>
     static double contrastToPercent(double escherContrast)
     {
-        // WORDSNET-18766 Although MS Word doesn't allow to enter contrast values less then 0% and greater then 100% via GUI,
+        // FIX 18766. Although MS Word doesn't allow to enter contrast values less then 0% and greater then 100% via GUI,
         // it still processes them normally if they're already specified in the document, and it doesn't skip such
         // out-of-range contrast values while rendering, so we shouldn't check for ContrastMin value here either.
 
@@ -496,24 +933,40 @@ public class ImageData implements IBorderAttrSource
         mParent.setShapeAttrInternal(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IBorderAttrSource.*/getDirectBorderAttr(int key)
     {
         return mParent.getDirectShapeAttrInternal(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IBorderAttrSource.*/fetchInheritedBorderAttr(int key)
     {
         return mParent.fetchInheritedShapeAttrInternal(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IBorderAttrSource.*/setBorderAttr(int key, Object value)
     {
         setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public SortedList<Integer, Integer> /*IBorderAttrSource.*/getPossibleBorderKeys() { return G_IMAGE_BORDERS; }
 

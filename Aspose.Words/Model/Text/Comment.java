@@ -12,28 +12,41 @@ import java.util.ArrayList;
 import com.aspose.ms.System.Collections.msArrayList;
 
 
-/// <summary>
-/// Represents a container for text of a comment.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-comments/">Working with Comments</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>A comment is an annotation which is anchored to a region of text or to a position in text.
-/// A comment can contain an arbitrary amount of block-level content.</para>
-///
-/// <para>If a <see cref="Comment"/> object occurs on its own, the comment is anchored to
-/// the position of the <see cref="Comment"/> object.</para>
-///
-/// <para>To anchor a comment to a region of text three objects are required: <see cref="Comment"/>,
-/// <see cref="CommentRangeStart"/> and <see cref="CommentRangeEnd"/>. All three objects need to share the same
-/// <see cref="Comment.Id"/> value.</para>
-///
-/// <p><see cref="Comment"/> is an inline-level node and can only be a child of <see cref="Paragraph"/>.</p>
-///
-/// <p><see cref="Comment"/> can contain <see cref="Paragraph"/> and <see cref="Aspose.Words.Tables.Table"/> child nodes.</p>
-///
-/// <seealso cref="CommentRangeStart"/>
-/// <seealso cref="CommentRangeEnd"/>
-/// </remarks>
+/**
+ * Represents a container for text of a comment.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-comments/">
+ * Working with Comments
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * A comment is an annotation which is anchored to a region of text or to a position in text. A comment can contain an arbitrary amount of block-level content.
+ * </p>
+ * <p>
+ * If a {@link com.aspose.words.Comment} object occurs on its own, the comment is anchored to the position of the {@link com.aspose.words.Comment} object.
+ * </p>
+ * <p>
+ * To anchor a comment to a region of text three objects are required: {@link com.aspose.words.Comment}, {@link com.aspose.words.CommentRangeStart} and {@link com.aspose.words.CommentRangeEnd}. All three objects need to share the same {@link com.aspose.words.Comment#getId()} / {@link com.aspose.words.Comment#setId(int)} value.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.Comment} is an inline-level node and can only be a child of {@link com.aspose.words.Paragraph}.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.Comment} can contain {@link com.aspose.words.Paragraph} and {@link com.aspose.words.Table} child nodes.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.CommentRangeStart
+ * @see com.aspose.words.CommentRangeEnd
+ */
 public final class Comment extends InlineStory implements INodeWithAnnotationId, IMoveTrackableNode
 {
     /// <summary>
@@ -47,20 +60,27 @@ public final class Comment extends InlineStory implements INodeWithAnnotationId,
         mId = doc.getNextAnnotationId();
     }
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="Comment"/> class.
-    /// </summary>
-    /// <remarks>
-    /// <p>When <see cref="Comment"/> is created, it belongs to the specified document, but is not
-    /// yet part of the document and <see cref="Node.ParentNode"/> is <c>null</c>.</p>
-    ///
-    /// <p>To append <see cref="Comment"/> to the document use <see cref="CompositeNode.InsertAfter{T}(T, Node)"/> or <see cref="CompositeNode.InsertBefore{T}(T, Node)"/>
-    /// on the paragraph where you want the comment inserted.</p>
-    ///
-    /// <para>After creating a comment, don't forget to set its <see cref="Author"/>,
-    /// <see cref="Initial"/> and <see cref="DateTime"/> properties.</para>
-    /// </remarks>
-    /// <param name="doc">The owner document.</param>
+    /**
+     * Initializes a new instance of the {@link com.aspose.words.Comment} class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@link com.aspose.words.Comment} is created, it belongs to the specified document, but is not yet part of the document and {@link com.aspose.words.Node#getParentNode()} is {@code null}.
+     * </p>
+     * <p>
+     * To append {@link com.aspose.words.Comment} to the document use {@link com.aspose.words.CompositeNode#insertAfter(com.aspose.words.Node, com.aspose.words.Node)} or {@link com.aspose.words.CompositeNode#insertBefore(com.aspose.words.Node, com.aspose.words.Node)} on the paragraph where you want the comment inserted.
+     * </p>
+     * <p>
+     * After creating a comment, don't forget to set its {@link com.aspose.words.Comment#getAuthor()} / {@link com.aspose.words.Comment#setAuthor(java.lang.String)}, {@link com.aspose.words.Comment#getInitial()} / {@link com.aspose.words.Comment#setInitial(java.lang.String)} and {@link com.aspose.words.Comment#getDateTime()} / {@link com.aspose.words.Comment#setDateTime(java.util.Date)} properties.
+     * </p>
+     * </p>
+     *
+     * @param doc The owner document.
+     */
     public Comment(DocumentBase doc)
     {
     	this(doc, "", "", DateTime.MinValue);
@@ -86,36 +106,76 @@ public final class Comment extends InlineStory implements INodeWithAnnotationId,
     }
 
 	//JAVA-added public wrapper for internalized ctor
+	/**
+	 * Initializes a new instance of the {@link com.aspose.words.Comment} class.
+	 *
+	 * @param doc The owner document.
+	 * @param author The author name for the comment. Cannot be {@code null}.
+	 * @param initial The author initials for the comment. Cannot be {@code null}.
+	 * @param dateTime The date and time for the comment.
+	 */
 	public Comment(DocumentBase doc, String author, String initial, java.util.Date dateTime)
 	{
 		this(doc, author, initial, DateTime.fromJava(dateTime));
 	}
 
-    /// <summary>
-    /// Returns <see cref="NodeType.Comment"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#COMMENT}.
+     *
+     * @return {@link com.aspose.words.NodeType#COMMENT}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.COMMENT; }
 
-    /// <summary>
-    /// Returns <see cref="StoryType.Comments"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.StoryType#COMMENTS}.
+     *
+     * @return {@link com.aspose.words.StoryType#COMMENTS}. The returned value is one of {@link com.aspose.words.StoryType} constants.
+     */
     public /*override*/ /*StoryType*/int getStoryType() { return StoryType.COMMENTS; }
 
-    /// <summary>
-    /// Gets or sets the comment identifier.
-    /// </summary>
-    /// <remarks>
-    /// <para>The comment identifier allows to anchor a comment to a region of text in the document.
-    /// The region must be demarcated using the <see cref="CommentRangeStart"/> and <see cref="CommentRangeEnd"/>
-    /// object sharing the same identifier value as the <see cref="Comment"/> object.</para>
-    ///
-    /// <para>You would use this value when looking for the <see cref="CommentRangeStart"/> and
-    /// <see cref="CommentRangeEnd"/> nodes that are linked to this comment.</para>
-    ///
-    /// <para>Comment identifiers are supposed to be unique across a document and Aspose.Words automatically
-    /// maintains comment identifiers when loading, saving and combining documents.</para>
-    /// </remarks>
+    /**
+     * Gets the comment identifier.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The comment identifier allows to anchor a comment to a region of text in the document. The region must be demarcated using the {@link com.aspose.words.CommentRangeStart} and {@link com.aspose.words.CommentRangeEnd} object sharing the same identifier value as the {@link com.aspose.words.Comment} object.
+     * </p>
+     * <p>
+     * You would use this value when looking for the {@link com.aspose.words.CommentRangeStart} and {@link com.aspose.words.CommentRangeEnd} nodes that are linked to this comment.
+     * </p>
+     * <p>
+     * Comment identifiers are supposed to be unique across a document and Aspose.Words automatically maintains comment identifiers when loading, saving and combining documents.
+     * </p>
+     * </p>
+     *
+     * @return The comment identifier.
+     */
     public int getId() { return mId; }
+    /**
+     * Sets the comment identifier.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The comment identifier allows to anchor a comment to a region of text in the document. The region must be demarcated using the {@link com.aspose.words.CommentRangeStart} and {@link com.aspose.words.CommentRangeEnd} object sharing the same identifier value as the {@link com.aspose.words.Comment} object.
+     * </p>
+     * <p>
+     * You would use this value when looking for the {@link com.aspose.words.CommentRangeStart} and {@link com.aspose.words.CommentRangeEnd} nodes that are linked to this comment.
+     * </p>
+     * <p>
+     * Comment identifiers are supposed to be unique across a document and Aspose.Words automatically maintains comment identifiers when loading, saving and combining documents.
+     * </p>
+     * </p>
+     *
+     * @param value The comment identifier.
+     */
     public void setId(int value)
     {
         mId = value;
@@ -123,27 +183,69 @@ public final class Comment extends InlineStory implements INodeWithAnnotationId,
             getDocument().markChanged();
     }
 
-    /// <summary>
-    /// INeedImportCommentId
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public int /*INodeWithAnnotationId.*/getIdInternal() { return getId(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*INodeWithAnnotationId.*/setIdInternal(int value) { setId(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public int /*INodeWithAnnotationId.*/getParentIdInternal() { return getParentId(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*INodeWithAnnotationId.*/setParentIdInternal(int value) { setParentId(value); }
 
-    /// <summary>
-    /// Returns or sets the initials of the user associated with a specific comment.
-    /// </summary>
-    /// <remarks>
-    /// <para>Cannot be <c>null</c>.</para>
-    /// <para>Default is empty string.</para>
-    /// </remarks>
+    /**
+     * Gets the initials of the user associated with a specific comment.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * </p>
+     *
+     * @return The initials of the user associated with a specific comment.
+     */
     public String getInitial() { return mInitial; }
+    /**
+     * Sets the initials of the user associated with a specific comment.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * </p>
+     *
+     * @param value The initials of the user associated with a specific comment.
+     */
     public void setInitial(String value)
     {
         ArgumentUtil.checkNotNull(value, "Initial");
@@ -162,6 +264,19 @@ public final class Comment extends InlineStory implements INodeWithAnnotationId,
     //JAVA: property accessor is internalized
 	DateTime getDateTimeInternal() { return mLocalDateTime; }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets the date and time that the comment was made.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * Default is 03.01.0001
+	 * </p>
+	 *
+	 * @return The date and time that the comment was made.
+	 */
 	public java.util.Date getDateTime() { return DateTime.toJava(getDateTimeInternal()); }
     //JAVA: property accessor is internalized
 	void setDateTimeInternal(DateTime value)
@@ -174,6 +289,19 @@ public final class Comment extends InlineStory implements INodeWithAnnotationId,
             mDateTimeUtc = (!DateTime.equals(value, DateTime.MinValue)) ? value.toUniversalTime() : DateTime.MinValue;
     }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets the date and time that the comment was made.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * Default is 03.01.0001
+	 * </p>
+	 *
+	 * @param value The date and time that the comment was made.
+	 */
 	public void setDateTime(java.util.Date value) { setDateTimeInternal(DateTime.fromJava(value)); }
 
     /// <summary>
@@ -196,17 +324,59 @@ public final class Comment extends InlineStory implements INodeWithAnnotationId,
             : DateTime.MinValue;
     }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets the UTC date and time that the comment was made.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * The default value is 03.01.0001
+	 * </p>
+	 *
+	 * @return The UTC date and time that the comment was made.
+	 */
 	public java.util.Date getDateTimeUtc() { return DateTime.toJava(getDateTimeUtcInternal()); }
     void setDateTimeUtc(DateTime value) { mDateTimeUtc = value; }
 
-    /// <summary>
-    /// Returns or sets the author name for a comment.
-    /// </summary>
-    /// <remarks>
-    /// <para>Cannot be <c>null</c>.</para>
-    /// <para>Default is empty string.</para>
-    /// </remarks>
+    /**
+     * Gets the author name for a comment.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * </p>
+     *
+     * @return The author name for a comment.
+     */
     public String getAuthor() { return mAuthor; }
+    /**
+     * Sets the author name for a comment.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * </p>
+     *
+     * @param value The author name for a comment.
+     */
     public void setAuthor(String value)
     {
         ArgumentUtil.checkNotNull(value, "Author");
@@ -236,11 +406,28 @@ public final class Comment extends InlineStory implements INodeWithAnnotationId,
     /// </summary>
     boolean hasReactions() { return (getReactions() != null) && (getReactions().getCount() > 0); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Node.Accept"]/*'/>
-    /// <remarks>
-    /// Calls <see cref="DocumentVisitor.VisitCommentStart"/>, then calls <see cref="Node.Accept"/> for all
-    /// child nodes of the comment and calls <see cref="DocumentVisitor.VisitCommentEnd"/> at the end.
-    /// </remarks>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Enumerates over this node and all of its children. Each node calls a corresponding method on {@link com.aspose.words.DocumentVisitor}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitCommentStart(com.aspose.words.Comment)}, then calls {@link com.aspose.words.Node#accept(com.aspose.words.DocumentVisitor)} for all child nodes of the comment and calls {@link com.aspose.words.DocumentVisitor#visitCommentEnd(com.aspose.words.Comment)} at the end.
+     * </p>
+     *
+     * @param visitor The visitor that will visit the nodes.
+     * @return True if all nodes were visited; false if {@link com.aspose.words.DocumentVisitor} stopped the operation before visiting all nodes.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return acceptCore(visitor);
@@ -294,6 +481,26 @@ public final class Comment extends InlineStory implements INodeWithAnnotationId,
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Adds a reply to this comment.
+	 *
+	 * @throws java.lang.IllegalStateException Throws if this method is called on the existing Reply comment.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * Due to the existing MS Office limitations only 1 level of replies is allowed in the document.
+	 * </p>
+	 * </p>
+	 * @param author The author name for the reply.
+	 * @param initial The author initials for the reply.
+	 * @param dateTime The date and time for the reply.
+	 * @param text The reply text.
+	 * @return The created {@link com.aspose.words.Comment} node for the reply.
+	 */
 	public Comment addReply(String author, String initial, java.util.Date dateTime, String text) throws Exception
 	{
 		return addReplyInternal(author, initial, DateTime.fromJava(dateTime), text);
@@ -365,11 +572,19 @@ public final class Comment extends InlineStory implements INodeWithAnnotationId,
         end.insertNext(insertingRangeEnd);
     }
 
-    /// <summary>
-    /// Removes the specified reply to this comment.
-    /// </summary>
-    /// <remarks>All constituent nodes of the reply will be deleted from the document.</remarks>
-    /// <param name="reply">The comment node of the deleting reply.</param>
+    /**
+     * Removes the specified reply to this comment.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * All constituent nodes of the reply will be deleted from the document.
+     * </p>
+     *
+     * @param reply The comment node of the deleting reply.
+     */
     public void removeReply(Comment reply) throws Exception
     {
         CommentRangeFinder finder = new CommentRangeFinder();
@@ -381,47 +596,60 @@ public final class Comment extends InlineStory implements INodeWithAnnotationId,
         reply.remove();
     }
 
-    /// <summary>
-    /// Removes all replies to this comment.
-    /// </summary>
-    /// <remarks> All constituent nodes of the replies will be deleted from the document.</remarks>
+    /**
+     * Removes all replies to this comment.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     *  All constituent nodes of the replies will be deleted from the document.
+     * </p>
+     */
     public void removeAllReplies() throws Exception
     {
         for (Comment reply : getReplies().<Comment>toList())
             removeReply(reply);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the start of the comment.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the start of the comment.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptStart(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitCommentStart(this);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the end of the comment.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the end of the comment.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptEnd(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitCommentEnd(this);
     }
 
-    /// <summary>
-    /// This is a convenience method that allows to easily set text of the comment.
-    /// </summary>
-    /// <remarks>
-    /// <para>This method allows to quickly set text of a comment from a string. The string can contain
-    /// paragraph breaks, this will create paragraphs of text in the comment accordingly.
-    /// If you want to insert more complex elements into the comment, for example bookmarks
-    /// or tables or apply rich formatting, then you need to use the appropriate node classes to
-    /// build up the comment text.</para>
-    /// </remarks>
-    /// <param name="text">The new text of the comment.</param>
+    /**
+     * This is a convenience method that allows to easily set text of the comment.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method allows to quickly set text of a comment from a string. The string can contain paragraph breaks, this will create paragraphs of text in the comment accordingly. If you want to insert more complex elements into the comment, for example bookmarks or tables or apply rich formatting, then you need to use the appropriate node classes to build up the comment text.
+     * </p>
+     * </p>
+     *
+     * @param text The new text of the comment.
+     */
     public void setText(String text)
     {
         removeAllChildren();
@@ -442,9 +670,11 @@ public final class Comment extends InlineStory implements INodeWithAnnotationId,
         builder.write(text);
     }
 
-    /// <summary>
-    /// Returns the parent <see cref="Comment"/> object. Returns <c>null</c> for top-level comments.
-    /// </summary>
+    /**
+     * Returns the parent {@link com.aspose.words.Comment} object. Returns {@code null} for top-level comments.
+     *
+     * @return The parent {@link com.aspose.words.Comment} object.
+     */
     
     public Comment getAncestor()
     {
@@ -459,9 +689,11 @@ public final class Comment extends InlineStory implements INodeWithAnnotationId,
         return null;
     }
 
-    /// <summary>
-    /// Returns a collection of <see cref="Comment"/> objects that are immediate children of the specified comment.
-    /// </summary>
+    /**
+     * Returns a collection of {@link com.aspose.words.Comment} objects that are immediate children of the specified comment.
+     *
+     * @return A collection of {@link com.aspose.words.Comment} objects that are immediate children of the specified comment.
+     */
     public CommentCollection getReplies()
     {
         if (mReplies == null)
@@ -470,16 +702,30 @@ public final class Comment extends InlineStory implements INodeWithAnnotationId,
         return mReplies;
     }
 
-    /// <summary>
-    /// Gets or sets flag indicating that the comment has been marked done.
-    /// </summary>
+    /**
+     * Gets flag indicating that the comment has been marked done.
+     *
+     * @return Flag indicating that the comment has been marked done.
+     */
     public boolean getDone() { return mDone; }
+    /**
+     * Sets flag indicating that the comment has been marked done.
+     *
+     * @param value Flag indicating that the comment has been marked done.
+     */
     public void setDone(boolean value) { mDone = value; }
 
-    /// <summary>
-    /// Gets or sets the parent comment ID. A value of <c>-1</c> means the comment has no parent.
-    /// </summary>
+    /**
+     * Gets the parent comment ID. A value of {@code -1} means the comment has no parent.
+     *
+     * @return The parent comment ID.
+     */
     public int getParentId() { return mParentId; }
+    /**
+     * Sets the parent comment ID. A value of {@code -1} means the comment has no parent.
+     *
+     * @param value The parent comment ID.
+     */
     public void setParentId(int value)
     {
         mParentId = value;
@@ -513,16 +759,36 @@ public final class Comment extends InlineStory implements INodeWithAnnotationId,
 
     private boolean mIsIntelligentPlaceholder;
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public MoveRevision /*IMoveTrackableNode.*/getMoveFromRevision() { return getRunPr().getMoveFromRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/setMoveFromRevision(MoveRevision value) { getRunPr().setMoveFromRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public MoveRevision /*IMoveTrackableNode.*/getMoveToRevision() { return getRunPr().getMoveToRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/setMoveToRevision(MoveRevision value) { getRunPr().setMoveToRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/removeMoveRevisions()
     {

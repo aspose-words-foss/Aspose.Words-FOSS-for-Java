@@ -11,7 +11,7 @@ import com.aspose.ms.System.msString;
 import com.aspose.StringUtil;
 import com.aspose.FormatterPal;
 import com.aspose.DictionaryExtension;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 class FieldQuoteUpdater
@@ -465,8 +465,8 @@ class FieldQuoteUpdater
             return true;
         }
 
-        private /*final*/ HashMap<Node, Node> mSourceToResultDictionary = new HashMap<Node, Node>();
-        private /*final*/ HashMap<Node, Node> mResultToSourceDictionary = new HashMap<Node, Node>();
+        private /*final*/ LinkedHashMap<Node, Node> mSourceToResultDictionary = new LinkedHashMap<Node, Node>();
+        private /*final*/ LinkedHashMap<Node, Node> mResultToSourceDictionary = new LinkedHashMap<Node, Node>();
 
         private /*final*/ DocumentBase mDocument;
         private /*final*/ ShadowDocument mRoot;

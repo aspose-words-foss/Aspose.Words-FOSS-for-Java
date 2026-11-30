@@ -5,10 +5,8 @@ package com.aspose.words;
 
 // ********* THIS FILE IS AUTO PORTED *********
 
-import com.aspose.ms.System.Collections.msDictionary;
-import com.aspose.SystemPal;
-import com.aspose.ms.System.msString;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
+import com.aspose.ms.System.StringComparer;
 
 
 /*static*/ class DefaultChartTitles
@@ -23,37 +21,24 @@ import java.util.HashMap;
     /// </summary>
     static String getTitle()
     {
-        String cultureName = SystemPal.getCurrentCultureName().toLowerCase();
-
-        if (cultureName == null)
-            return ENGLISH_TITLE_LABEL;
-
-        if (G_TITLES.containsKey(cultureName))
-            return G_TITLES.get(cultureName);
-
-        String langOnly = msString.split(cultureName, G_SEPARATOR)[0].toLowerCase();
-
-        if (G_TITLES.containsKey(langOnly))
-            return G_TITLES.get(langOnly);
-
-        return ENGLISH_TITLE_LABEL;
+        return DmlChartUtil.getTitle(G_CHART_TITLES);
     }
-   
-    private static /*final*/ HashMap<String, String> G_TITLES =
-        new HashMap<String, String>();
-    private static /*final*/ char[] G_SEPARATOR = new char[] { '-', '_' };
-    private static final String ENGLISH_TITLE_LABEL = "Chart Title";
+
+    private static /*final*/ LinkedHashMap<String, String> G_CHART_TITLES =
+        new LinkedHashMap<String, String>();
     static/* DefaultChartTitles()*/
     {
-        msDictionary.add(G_TITLES, "en", ENGLISH_TITLE_LABEL);    // English
-        msDictionary.add(G_TITLES, "ru", "Название диаграммы"); // Russian
-        msDictionary.add(G_TITLES, "ja", "グラフ タイトル");     // Japanese
-        msDictionary.add(G_TITLES, "zh", "图表标题");           // ChineseChina
-        msDictionary.add(G_TITLES, "zh-cn", "图表标题");        // ChineseChina
-        msDictionary.add(G_TITLES, "zh-tw", "圖表標題");        // ChineseTaiwan
-        msDictionary.add(G_TITLES, "fr", "Titre du graphique");// French
-        msDictionary.add(G_TITLES, "es", "Título del gráfico");// Spanish
-        msDictionary.add(G_TITLES, "pt", "Título do gráfico"); // Portuguese
+        G_CHART_TITLES.put(DmlChartUtil.ENGLISH_CULTURE, "Chart Title");// English
+        G_CHART_TITLES.put("ru", "Название диаграммы");      // Russian
+        G_CHART_TITLES.put("ja", "グラフ タイトル");          // Japanese
+        G_CHART_TITLES.put("zh", "图表标题");                // ChineseChina
+        G_CHART_TITLES.put("zh-tw", "圖表標題");             // ChineseTaiwan
+        G_CHART_TITLES.put("fr", "Titre du graphique");     // French
+        G_CHART_TITLES.put("es", "Título del gráfico");     // Spanish
+        G_CHART_TITLES.put("pt", "Título do gráfico");      // Portuguese
+        G_CHART_TITLES.put("it", "Titolo del grafico");     // Italian
+        G_CHART_TITLES.put("de", "Diagrammtitel");          // German
+        G_CHART_TITLES.put("ko", "차트 제목");               // Korean
     }
 }
 

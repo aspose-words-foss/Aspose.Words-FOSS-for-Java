@@ -7,52 +7,52 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies the outline level of a paragraph in the document.
-/// </summary>
+/**
+ * Specifies the outline level of a paragraph in the document.
+ */
 public /*enum*/ final class OutlineLevel
 {
     private OutlineLevel(){}
     
-    /// <summary>
-    /// The paragraph is at the outline level 1 (topmost level).
-    /// </summary>
+    /**
+     * The paragraph is at the outline level 1 (topmost level).
+     */
     public static final int LEVEL_1 = 0;
-    /// <summary>
-    /// The paragraph is at the outline level 2.
-    /// </summary>
+    /**
+     * The paragraph is at the outline level 2.
+     */
     public static final int LEVEL_2 = 1;
-    /// <summary>
-    /// The paragraph is at the outline level 3.
-    /// </summary>
+    /**
+     * The paragraph is at the outline level 3.
+     */
     public static final int LEVEL_3 = 2;
-    /// <summary>
-    /// The paragraph is at the outline level 4.
-    /// </summary>
+    /**
+     * The paragraph is at the outline level 4.
+     */
     public static final int LEVEL_4 = 3;
-    /// <summary>
-    /// The paragraph is at the outline level 5.
-    /// </summary>
+    /**
+     * The paragraph is at the outline level 5.
+     */
     public static final int LEVEL_5 = 4;
-    /// <summary>
-    /// The paragraph is at the outline level 6.
-    /// </summary>
+    /**
+     * The paragraph is at the outline level 6.
+     */
     public static final int LEVEL_6 = 5;
-    /// <summary>
-    /// The paragraph is at the outline level 7.
-    /// </summary>
+    /**
+     * The paragraph is at the outline level 7.
+     */
     public static final int LEVEL_7 = 6;
-    /// <summary>
-    /// The paragraph is at the outline level 8.
-    /// </summary>
+    /**
+     * The paragraph is at the outline level 8.
+     */
     public static final int LEVEL_8 = 7;
-    /// <summary>
-    /// The paragraph is at the outline level 9.
-    /// </summary>
+    /**
+     * The paragraph is at the outline level 9.
+     */
     public static final int LEVEL_9 = 8;
-    /// <summary>
-    /// The paragraph is at the level of the main text.
-    /// </summary>
+    /**
+     * The paragraph is at the level of the main text.
+     */
     public static final int BODY_TEXT = 9;
     
     /// <summary>

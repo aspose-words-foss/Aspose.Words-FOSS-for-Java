@@ -7,29 +7,29 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Represents type of the style.
-/// </summary>
+/**
+ * Represents type of the style.
+ */
 public /*enum*/ final class StyleType
 {
     private StyleType(){}
     
     // Integer value of the type is made to match with std.sgc value.
-    /// <summary>
-    /// The style is a paragraph style.
-    /// </summary>
+    /**
+     * The style is a paragraph style.
+     */
     public static final int PARAGRAPH = 1;
-    /// <summary>
-    /// The style is a character style.
-    /// </summary>
+    /**
+     * The style is a character style.
+     */
     public static final int CHARACTER = 2;
-    /// <summary>
-    /// The style is a table style.
-    /// </summary>
+    /**
+     * The style is a table style.
+     */
     public static final int TABLE = 3;
-    /// <summary>
-    /// The style is a list style.
-    /// </summary>
+    /**
+     * The style is a list style.
+     */
     public static final int LIST = 4;
     
     /// <summary>

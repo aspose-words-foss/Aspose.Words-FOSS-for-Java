@@ -16,10 +16,16 @@ import java.util.Comparator;
 import com.aspose.ms.System.msInt;
 
 
-/// <summary>
-/// Represents a collection of chart legend entries.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents a collection of chart legend entries.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ChartLegendEntryCollection implements Iterable<ChartLegendEntry>
 {
     /// <summary>
@@ -30,9 +36,9 @@ public class ChartLegendEntryCollection implements Iterable<ChartLegendEntry>
         mChartFormat = chartFormat;
     }
 
-    /// <summary>
-    /// Returns an enumerator object.
-    /// </summary>
+    /**
+     * Returns an enumerator object.
+     */
     public Iterator<ChartLegendEntry> iterator()
     {
         return new Enumerator(this);
@@ -191,9 +197,11 @@ public class ChartLegendEntryCollection implements Iterable<ChartLegendEntry>
         return indexes;
     }
 
-    /// <summary>
-    /// Returns the number of <see cref="ChartLegendEntry"/> in this collection.
-    /// </summary>
+    /**
+     * Returns the number of {@link com.aspose.words.ChartLegendEntry} in this collection.
+     *
+     * @return The number of {@link com.aspose.words.ChartLegendEntry} in this collection.
+     */
     public int getCount()
     {
         if (mChartFormat == null)
@@ -212,9 +220,11 @@ public class ChartLegendEntryCollection implements Iterable<ChartLegendEntry>
         return count;
     }
 
-    /// <summary>
-    /// Returns <see cref="ChartLegendEntry"/> for the specified index.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.ChartLegendEntry} for the specified index.
+     *
+     * @return {@link com.aspose.words.ChartLegendEntry} for the specified index.
+     */
     public ChartLegendEntry get(int index)
     {
         if ((index < 0) || (index >= getCount()))

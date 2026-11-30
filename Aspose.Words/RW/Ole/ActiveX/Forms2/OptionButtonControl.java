@@ -8,9 +8,9 @@ package com.aspose.words;
 import com.aspose.NullableBool;
 
 
-/// <summary>
-/// The OptionButton control enables a single choice in a limited set of mutually exclusive choices.
-/// </summary>
+/**
+ * The OptionButton control enables a single choice in a limited set of mutually exclusive choices.
+ */
 public class OptionButtonControl extends MorphDataControl
 {
     /// <summary>
@@ -24,20 +24,40 @@ public class OptionButtonControl extends MorphDataControl
         setSize(mDefaultSize);
     }
 
-    /// <summary>
-    /// Gets type of Forms 2.0 control.
-    /// </summary>
+    /**
+     * Gets type of Forms 2.0 control.
+     *
+     * @return Type of Forms 2.0 control. The returned value is one of {@link com.aspose.words.Forms2OleControlType} constants.
+     */
     public /*override*/ /*Forms2OleControlType*/int getType() { return Forms2OleControlType.OPTION_BUTTON; }
 
-    /// <summary>
-    /// Gets or sets a boolean value indicating either this <see cref="OptionButtonControl"/> is selected or not.
-    /// </summary>
-    /// <remarks>
-    /// Note, this property allows you to select multiple items in a group of <see cref="OptionButtonControl"/>
-    /// with the same <see cref="Forms2OleControl.GroupName"/>. It is up to you to take care of deselecting a previously
-    /// selected item when you make this <see cref="OptionButtonControl"/> selected.
-    /// </remarks>
+    /**
+     * Gets a boolean value indicating either this {@link com.aspose.words.OptionButtonControl} is selected or not.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Note, this property allows you to select multiple items in a group of {@link com.aspose.words.OptionButtonControl} with the same {@link com.aspose.words.Forms2OleControl#getGroupName()} / {@link com.aspose.words.Forms2OleControl#setGroupName(java.lang.String)}. It is up to you to take care of deselecting a previously selected item when you make this {@link com.aspose.words.OptionButtonControl} selected.
+     * </p>
+     *
+     * @return A boolean value indicating either this {@link com.aspose.words.OptionButtonControl} is selected or not.
+     */
     public boolean getSelected() { return (OleUtil.toNullableBool(getValue()) == NullableBool.TRUE); }
+    /**
+     * Sets a boolean value indicating either this {@link com.aspose.words.OptionButtonControl} is selected or not.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Note, this property allows you to select multiple items in a group of {@link com.aspose.words.OptionButtonControl} with the same {@link com.aspose.words.Forms2OleControl#getGroupName()} / {@link com.aspose.words.Forms2OleControl#setGroupName(java.lang.String)}. It is up to you to take care of deselecting a previously selected item when you make this {@link com.aspose.words.OptionButtonControl} selected.
+     * </p>
+     *
+     * @param value A boolean value indicating either this {@link com.aspose.words.OptionButtonControl} is selected or not.
+     */
     public void setSelected(boolean value) { setValue(OleUtil.toString(value? NullableBool.TRUE : NullableBool.FALSE)); }
 
     /// <summary>
@@ -63,9 +83,11 @@ public class OptionButtonControl extends MorphDataControl
     /*ParagraphAlign*/int getParagraphAlign() { return (/*ParagraphAlign*/Integer)Pr.fetchAttr(Forms2Attr.PARAGRAPH_ALIGN); }
     void setParagraphAlign(/*ParagraphAlign*/int value) { Pr.setAttr(Forms2Attr.PARAGRAPH_ALIGN, value); }
 
-    /// <summary>
-    /// Gets a Clsid of the embedded object.
-    /// </summary>
+    /**
+     * Gets a Clsid of the embedded object.
+     *
+     * @return A Clsid of the embedded object.
+     */
     protected /*override*/ String getClsidVirtual() { return OPTION_BUTTON_CONTROL_CLSID; }
 
     private /*final*/ OleSize mDefaultSize = OleSize.fromPoints(108.0, 18.0);

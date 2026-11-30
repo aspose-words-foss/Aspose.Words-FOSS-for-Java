@@ -9,14 +9,14 @@ import java.util.Iterator;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// Represents a list of persons who are bibliography source contributors.
-/// </summary>
+/**
+ * Represents a list of persons who are bibliography source contributors.
+ */
 public final class PersonCollection extends Contributor implements Iterable<Person>
 {
-    /// <summary>
-    /// Initialize a new instance of the <see cref="PersonCollection"/> class.
-    /// </summary>
+    /**
+     * Initialize a new instance of the {@link com.aspose.words.PersonCollection} class.
+     */
     public PersonCollection()
     {
 
@@ -31,69 +31,83 @@ public final class PersonCollection extends Contributor implements Iterable<Pers
             add(person);
     }
 
-    /// <summary>
-    /// Initialize a new instance of the <see cref="PersonCollection"/> class.
-    /// </summary>
+    /**
+     * Initialize a new instance of the {@link com.aspose.words.PersonCollection} class.
+     */
     public PersonCollection(/*params*/ Person... persons)
     {
         for (Person person : persons)
             add(person);
     }
 
-    /// <summary>
-    /// Adds a <see cref="Person"/> to the collection.
-    /// </summary>
-    /// <param name="person">The person to add to the collection.</param>
+    /**
+     * Adds a {@link com.aspose.words.Person} to the collection.
+     *
+     * @param person The person to add to the collection.
+     */
     public void add(Person person)
     {
         mPersons.add(person);
     }
 
-    /// <summary>
-    /// Removes the person from the collection.
-    /// </summary>
-    /// <param name="person">The person to remove from the collection.</param>
+    /**
+     * Removes the person from the collection.
+     *
+     * @param person The person to remove from the collection.
+     */
     public boolean remove(Person person)
     {
         return mPersons.remove(person);
     }
 
-    /// <summary>
-    /// Removes the person at the specified index.
-    /// </summary>
-    /// <param name="index">The zero-based index of the person to remove.</param>
+    /**
+     * Removes the person at the specified index.
+     *
+     * @param index The zero-based index of the person to remove.
+     */
     public void removeAt(int index)
     {
         mPersons.remove(index);
     }
 
-    /// <summary>
-    /// Removes all items from the collection.
-    /// </summary>
+    /**
+     * Removes all items from the collection.
+     */
     public void clear()
     {
         mPersons.clear();
     }
 
-    /// <summary>
-    /// Determines whether the collection contains a specific person.
-    /// </summary>
-    /// <param name="person">The person to locate in the collection.</param>
+    /**
+     * Determines whether the collection contains a specific person.
+     *
+     * @param person The person to locate in the collection.
+     */
     public boolean contains(Person person)
     {
         return mPersons.contains(person);
     }
 
-    /// <summary>
-    /// Gets the number of persons contained in the collection.
-    /// </summary>
+    /**
+     * Gets the number of persons contained in the collection.
+     *
+     * @return The number of persons contained in the collection.
+     */
     public int getCount() { return mPersons.size(); }
 
-    /// <summary>
-    /// Gets or sets a person at the specified index.
-    /// </summary>
-    /// <param name="index">An index into the collection.</param>
+    /**
+     * Gets a person at the specified index.
+     *
+     * @param index An index into the collection.
+     * @return A person at the specified index.
+     */
     public Person get(int index) { return mPersons.get(index); }
+    /**
+     * Sets a person at the specified index.
+     *
+     * @param index An index into the collection.
+     * @param value A person at the specified index.
+     */
     public void set(int index, Person value) { mPersons.set(index, value); }
 
     /*override*/ Contributor deepClone()
@@ -106,6 +120,10 @@ public final class PersonCollection extends Contributor implements Iterable<Pers
         return lhs;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Iterator<Person> /*IEnumerable<Person>.*/iterator()
     {

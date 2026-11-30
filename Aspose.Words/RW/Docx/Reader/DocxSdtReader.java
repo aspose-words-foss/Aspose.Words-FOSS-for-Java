@@ -69,14 +69,14 @@ class DocxSdtReader
                     readSdtEndPr(reader, sdt, xmlReader);
                     break;
                 default:
-                    // RESILIENCY WORDSNET-21161 The problem occurred because there is a paragraph that is a direct child of 'std' element.
+                    // RESILIENCY FIX 21161 - The problem occurred because there is a paragraph that is a direct child of 'std' element.
                     // Earlier we ignored everything except 'sdtContent', 'sdtPr' and 'sdtEndPr',
                     // but it seems any block level element can be child of std. So read them to model.
                     if (mLevel == MarkupLevel.BLOCK)
                     {
                         DocxReaderFactory.getStoryReader().readChild(reader);
                     }
-                    // WORDSNET-14295 A 'pict' element is direct child of an inline-level 'sdt' element.
+                    // FIX 14295 - A 'pict' element is direct child of an inline-level 'sdt' element.
                     else if (mLevel == MarkupLevel.INLINE)
                         mInlineReader.readChild(reader);
                     break;
@@ -251,7 +251,7 @@ class DocxSdtReader
                 case /*"appearance"*/29: // w15:appearance
                 {
                     complianceInfo.isDocxExtensions(true);
-                    // WORDSNET-25278 Do not update SDT content while read appearance.
+                    // FIX 25278. Do not update SDT content while read appearance.
                     sdt.setAppearanceInternal(DocxEnum.docxToSdtAppearance(xmlReader.readVal()));
                     break;
                 }
@@ -288,7 +288,7 @@ class DocxSdtReader
         if (sdt.getSdtType() == SdtType.NONE)
             sdt.setControlProperties(new SdtText(true));
 
-        // WORDSNET-19609 XPath of RepeatingSection should not contain indexer in last node selector.
+        // FIX 19609. XPath of RepeatingSection should not contain indexer in last node selector.
         if (sdt.isRepeatingSection() && !sdt.getXmlMapping().isEmpty())
         {
             String xPath = removeLastIndexer(sdt.getXmlMapping().getXPath());
@@ -300,7 +300,7 @@ class DocxSdtReader
             }
         }
 
-        // WORDSNET-24520 Ignore checksum for all SDT types exclude rich textbox.
+        // FIX 24520. Ignore checksum for all SDT types exclude rich textbox.
         XmlMapping mapping = sdt.getXmlMapping();
         if ((sdt.getSdtType() != SdtType.RICH_TEXT) && !mapping.isEmpty() && StringUtil.hasChars(mapping.getStoreItemChecksum()))
             mapping.setStoreItemChecksum(null);
@@ -415,7 +415,7 @@ class DocxSdtReader
                 case /*"checkedState"*/40:
                 case /*"uncheckedState"*/41:
                 {
-                    // WORDSNET-24098 Use default attribute values while reading a checkbox properties.
+                    // FIX 24098. Use default attribute values while reading a checkbox properties.
                     String fontName = xmlReader.readAttribute("font", "MS Gothic");
                     String charCode = xmlReader.readVal();
 
@@ -531,7 +531,7 @@ class DocxSdtReader
             }
         }
 
-        // WORDSNET-24793 Allow empty value list item during roundtrip.
+        // FIX 24793. Allow empty value list item during roundtrip.
         SdtListItem listItem = (StringUtil.hasChars(value))
             ? new SdtListItem(displayText, value)
             : new SdtListItem(); {listItem.setDisplayText(displayText);};

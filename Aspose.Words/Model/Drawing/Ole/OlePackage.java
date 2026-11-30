@@ -15,24 +15,40 @@ import com.aspose.ms.System.IO.MemoryStream;
 import com.aspose.ms.System.Text.Encoding;
 
 
-/// <summary>
-/// Allows to access OLE Package properties.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-ole-objects/">Working with Ole Objects</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// OLE package is a legacy and "undocumented" way to store embedded object if OLE handler is unknown.
-/// Early Windows versions such as Windows 3.1, 95 and 98 had Packager.exe application which could be used to embed any type of data into document.
-/// Now this application is excluded from Windows but MS Word and other applications still use it to embed data if OLE handler is missing or unknown.
-/// </remarks>
+/**
+ * Allows to access OLE Package properties.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-ole-objects/">
+ * Working with Ole Objects
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * OLE package is a legacy and "undocumented" way to store embedded object if OLE handler is unknown. Early Windows versions such as Windows 3.1, 95 and 98 had Packager.exe application which could be used to embed any type of data into document. Now this application is excluded from Windows but MS Word and other applications still use it to embed data if OLE handler is missing or unknown.
+ * </p>
+ */
 public class OlePackage
 {
-    /// <summary>
-    /// Gets or sets OLE Package file name.
-    /// </summary>
+    /**
+     * Gets OLE Package file name.
+     *
+     * @return OLE Package file name.
+     */
     public String getFileName()
     {
         return mFileName;
     }
+    /**
+     * Sets OLE Package file name.
+     *
+     * @param value OLE Package file name.
+     */
     public void setFileName(String value) throws Exception
     {
         if (value == null)
@@ -47,13 +63,20 @@ public class OlePackage
         }
     }
 
-    /// <summary>
-    /// Gets or sets OLE Package display name.
-    /// </summary>
+    /**
+     * Gets OLE Package display name.
+     *
+     * @return OLE Package display name.
+     */
     public String getDisplayName()
     {
         return mDisplayName;
     }
+    /**
+     * Sets OLE Package display name.
+     *
+     * @param value OLE Package display name.
+     */
     public void setDisplayName(String value) throws Exception
     {
         if (value == null)
@@ -96,7 +119,7 @@ public class OlePackage
 
         switch (header2)
         {
-            // WORDSNET-10087 Ole10NativeStream ends with filename2 if header2 is 0x0001, so there is no content.
+            // FIX 10087 - Ole10NativeStream ends with filename2 if header2 is 0x0001, so there is no content.
             case 0x0001:
             {
                 // read 2 more bytes, which should be 01 00
@@ -131,7 +154,7 @@ public class OlePackage
             }
         }
 
-        // WORDSNET-20288 Try to read Unicode properties.
+        // FIX 20288. Try to read Unicode properties.
         readUnicodeProperties(reader);
     }
 
@@ -184,7 +207,7 @@ public class OlePackage
             writer.writeInt32(Data.length);
             writer.writeBytes(Data);
 
-            // WORDSNET-20288 After 'reverse engineering' of the word files it was found was Word writes these values
+            // FIX 20288 After 'reverse engineering' of the word files it was found was Word writes these values
             // in that order and by length prefixed unicode strings without terminating zero.
             // It's not documented, and may change in future.
             writeLengthPrefixedUnicodeString(writer, TempFileName);
@@ -205,7 +228,7 @@ public class OlePackage
     boolean isLink() { return Data == null; }
 
     /// <summary>
-    /// WORDSNET-15616 Provide ability to set file name and extension when inserting ole object using MemoryStream.
+    /// FIX 15616 Provide ability to set file name and extension when inserting ole object using MemoryStream.
     /// Have to change properties on fly because Document.Сlone() clones only attributes
     /// and OleObject stores as attribute.
     /// </summary>

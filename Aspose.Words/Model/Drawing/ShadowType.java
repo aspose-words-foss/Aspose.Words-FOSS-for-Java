@@ -7,236 +7,240 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the type of a shape shadow.
-/// </summary>
-/// <remarks>
-/// ShadowType is not a simple attribute, but a preset that sets at once several attributes which form the
-/// shadow appearance.
-/// </remarks>
+/**
+ * Specifies the type of a shape shadow.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * ShadowType is not a simple attribute, but a preset that sets at once several attributes which form the shadow appearance.
+ * </p>
+ */
 
 public /*enum*/ final class ShadowType
 {
     private ShadowType(){}
     
-    /// <summary>
-    /// None of predefined shadow presets.
-    /// </summary>
+    /**
+     * None of predefined shadow presets.
+     */
     public static final int SHADOW_MIXED = -2;
 
-    /// <summary>
-    /// First shadow type.
-    /// </summary>
+    /**
+     * First shadow type.
+     */
     public static final int SHADOW_1 = 1;
 
-    /// <summary>
-    /// Tenth shadow type.
-    /// </summary>
+    /**
+     * Tenth shadow type.
+     */
     public static final int SHADOW_10 = 10;
 
-    /// <summary>
-    /// Eleventh shadow type.
-    /// </summary>
+    /**
+     * Eleventh shadow type.
+     */
     public static final int SHADOW_11 = 11;
 
-    /// <summary>
-    /// Twelfth shadow type.
-    /// </summary>
+    /**
+     * Twelfth shadow type.
+     */
     public static final int SHADOW_12 = 12;
 
-    /// <summary>
-    /// Thirteenth shadow type.
-    /// </summary>
+    /**
+     * Thirteenth shadow type.
+     */
     public static final int SHADOW_13 = 13;
 
-    /// <summary>
-    /// Fourteenth shadow type.
-    /// </summary>
+    /**
+     * Fourteenth shadow type.
+     */
     public static final int SHADOW_14 = 14;
 
-    /// <summary>
-    /// Fifteenth shadow type.
-    /// </summary>
+	/**
+	 * Fifteenth shadow type.
+	 */
 	public static final int SHADOW_15 = 15;
 
-    /// <summary>
-	/// Sixteenth shadow type.
-    /// </summary>
+	/**
+	 * Sixteenth shadow type.
+	 */
 	public static final int SHADOW_16 = 16;
 
-    /// <summary>
-	/// Seventeenth shadow type.
-    /// </summary>
+	/**
+	 * Seventeenth shadow type.
+	 */
 	public static final int SHADOW_17 = 17;
 
-    /// <summary>
-	/// Eighteenth shadow type.
-    /// </summary>
+    /**
+     * Eighteenth shadow type.
+     */
     public static final int SHADOW_18 = 18;
 
-    /// <summary>
-    /// Nineteenth shadow type.
-    /// </summary>
+    /**
+     * Nineteenth shadow type.
+     */
     public static final int SHADOW_19 = 19;
 
-    /// <summary>
-    /// Second shadow type.
-    /// </summary>
+    /**
+     * Second shadow type.
+     */
     public static final int SHADOW_2 = 2;
 
-    /// <summary>
-    /// Twentieth shadow type.
-    /// </summary>
+    /**
+     * Twentieth shadow type.
+     */
     public static final int SHADOW_20 = 20;
 
-    /// <summary>
-    /// Twenty first shadow type.
-    /// </summary>
+    /**
+     * Twenty first shadow type.
+     */
     public static final int SHADOW_21 = 21;
 
-    /// <summary>
-    /// Twenty second shadow type.
-    /// </summary>
+    /**
+     * Twenty second shadow type.
+     */
     public static final int SHADOW_22 = 22;
 
-    /// <summary>
-    /// Twenty third shadow type.
-    /// </summary>
+    /**
+     * Twenty third shadow type.
+     */
     public static final int SHADOW_23 = 23;
 
-    /// <summary>
-    /// Twenty forth shadow type.
-    /// </summary>
+    /**
+     * Twenty forth shadow type.
+     */
     public static final int SHADOW_24 = 24;
 
-    /// <summary>
-    /// Twenty fifth shadow type.
-    /// </summary>
+    /**
+     * Twenty fifth shadow type.
+     */
     public static final int SHADOW_25 = 25;
 
-    /// <summary>
-    /// Twenty sixth shadow type.
-    /// </summary>
+    /**
+     * Twenty sixth shadow type.
+     */
     public static final int SHADOW_26 = 26;
 
-    /// <summary>
-	/// Twenty seventh shadow type.
-    /// </summary>
+	/**
+	 * Twenty seventh shadow type.
+	 */
 	public static final int SHADOW_27 = 27;
 
-    /// <summary>
-	/// Twenty eighth shadow type.
-    /// </summary>
+	/**
+	 * Twenty eighth shadow type.
+	 */
 	public static final int SHADOW_28 = 28;
 
-    /// <summary>
-	/// Twenty ninth shadow type.
-    /// </summary>
+	/**
+	 * Twenty ninth shadow type.
+	 */
 	public static final int SHADOW_29 = 29;
 
-    /// <summary>
-	/// Third shadow type.
-    /// </summary>
+	/**
+	 * Third shadow type.
+	 */
 	public static final int SHADOW_3 = 3;
 
-    /// <summary>
-    /// Thirtieth shadow type.
-    /// </summary>
+    /**
+     * Thirtieth shadow type.
+     */
     public static final int SHADOW_30 = 30;
 
-    /// <summary>
-	/// Thirty first shadow type.
-    /// </summary>
+	/**
+	 * Thirty first shadow type.
+	 */
 	public static final int SHADOW_31 = 31;
 
-    /// <summary>
-	/// Thirty second shadow type.
-    /// </summary>
+	/**
+	 * Thirty second shadow type.
+	 */
 	public static final int SHADOW_32 = 32;
 
-    /// <summary>
-    /// Thirty third shadow type.
-    /// </summary>
+    /**
+     * Thirty third shadow type.
+     */
     public static final int SHADOW_33 = 33;
 
-    /// <summary>
-    /// Thirty forth shadow type.
-    /// </summary>
+    /**
+     * Thirty forth shadow type.
+     */
     public static final int SHADOW_34 = 34;
 
-    /// <summary>
-    /// Thirty fifth shadow type.
-    /// </summary>
+    /**
+     * Thirty fifth shadow type.
+     */
     public static final int SHADOW_35 = 35;
 
-    /// <summary>
-    /// Thirty sixth shadow type.
-    /// </summary>
+    /**
+     * Thirty sixth shadow type.
+     */
     public static final int SHADOW_36 = 36;
 
-    /// <summary>
-    /// Thirty seventh shadow type.
-    /// </summary>
+    /**
+     * Thirty seventh shadow type.
+     */
     public static final int SHADOW_37 = 37;
 
-    /// <summary>
-    /// Thirty eighth shadow type.
-    /// </summary>
+    /**
+     * Thirty eighth shadow type.
+     */
     public static final int SHADOW_38 = 38;
 
-    /// <summary>
-    /// Thirty ninth shadow type.
-    /// </summary>
+    /**
+     * Thirty ninth shadow type.
+     */
     public static final int SHADOW_39 = 39;
 
-    /// <summary>
-    /// Fourth shadow type.
-    /// </summary>
+    /**
+     * Fourth shadow type.
+     */
     public static final int SHADOW_4 = 4;
 
-    /// <summary>
-    /// Fortieth shadow type.
-    /// </summary>
+    /**
+     * Fortieth shadow type.
+     */
     public static final int SHADOW_40 = 40;
 
-    /// <summary>
-    /// Forty first shadow type.
-    /// </summary>
+    /**
+     * Forty first shadow type.
+     */
     public static final int SHADOW_41 = 41;
 
-    /// <summary>
-    /// Forty second shadow type.
-    /// </summary>
+    /**
+     * Forty second shadow type.
+     */
     public static final int SHADOW_42 = 42;
 
-    /// <summary>
-    /// Forty third shadow type.
-    /// </summary>
+	/**
+	 * Forty third shadow type.
+	 */
 	public static final int SHADOW_43 = 43;
 
-    /// <summary>
-	/// Fifth shadow type.
-    /// </summary>
+	/**
+	 * Fifth shadow type.
+	 */
 	public static final int SHADOW_5 = 5;
 
-    /// <summary>
-    /// Sixth shadow type.
-    /// </summary>
+    /**
+     * Sixth shadow type.
+     */
     public static final int SHADOW_6 = 6;
 
-    /// <summary>
-	/// Seventh shadow type.
-    /// </summary>
+    /**
+     * Seventh shadow type.
+     */
     public static final int SHADOW_7 = 7;
 
-    /// <summary>
-    /// Eighth shadow type.
-    /// </summary>
+    /**
+     * Eighth shadow type.
+     */
     public static final int SHADOW_8 = 8;
 
-    /// <summary>
-    /// Ninth shadow type.
-    /// </summary>
+    /**
+     * Ninth shadow type.
+     */
     public static final int SHADOW_9 = 9;
     
     /// <summary>

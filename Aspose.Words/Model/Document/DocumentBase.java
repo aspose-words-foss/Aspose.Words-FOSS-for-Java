@@ -9,28 +9,40 @@ import com.aspose.ms.System.ms;
 import com.aspose.Debug;
 import java.awt.Color;
 import com.aspose.ms.System.Drawing.msColor;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
-/// <summary>
-/// Provides the abstract base class for a main document and a glossary document of a Word document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/aspose-words-document-object-model/">Aspose.Words Document Object Model (DOM)</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>Aspose.Words represents a Word document as a tree of nodes. <see cref="DocumentBase"/> is a
-/// root node of the tree that contains all other nodes of the document.</para>
-///
-/// <para><see cref="DocumentBase"/> also stores document-wide information such as <see cref="Styles"/> and
-/// <see cref="Lists"/> that the tree nodes might refer to.</para>
-///
-/// <seealso cref="Aspose.Words.Document"/>
-/// <seealso cref="Aspose.Words.DocumentBase"/>
-/// </remarks>
+/**
+ * Provides the abstract base class for a main document and a glossary document of a Word document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/aspose-words-document-object-model/">
+ * Aspose.Words Document Object Model (DOM)
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Aspose.Words represents a Word document as a tree of nodes. {@link com.aspose.words.DocumentBase} is a root node of the tree that contains all other nodes of the document.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.DocumentBase} also stores document-wide information such as {@link com.aspose.words.DocumentBase#getStyles()} and {@link com.aspose.words.DocumentBase#getLists()} that the tree nodes might refer to.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.Document
+ * @see com.aspose.words.DocumentBase
+ */
 public abstract class DocumentBase<T extends Node> extends CompositeNode<T>
 {
-    /// <summary>
-    /// Ctor.
-    /// </summary>
+    /**
+     * Ctor.
+     */
     protected DocumentBase()
     {
         mNullNode = new NullNode(this);
@@ -41,7 +53,7 @@ public abstract class DocumentBase<T extends Node> extends CompositeNode<T>
 
         // According to "Office Drawing Extensions to Office Open XML Structure" textbox 'id' is unsignedShort type value,
         // that is why we use half of unsignedShort as a start unique id (ushort.MaxValue / 2).
-        // WORDSNET-22298 Exclude 0x7FFF value from the id's range. In the Word 2019 64 bit this value breaks document layout.
+        // FIX 22298. Exclude 0x7FFF value from the id's range. In the Word 2019 64 bit this value breaks document layout.
         mNextDmlTextBoxId = 32768;
 
         mFontInfos = new FontInfoCollection();
@@ -108,9 +120,9 @@ public abstract class DocumentBase<T extends Node> extends CompositeNode<T>
         return lhs;
     }
 
-    /// <summary>
-    /// Resets document state as before loading data from a source.
-    /// </summary>
+    /**
+     * Resets document state as before loading data from a source.
+     */
     protected void resetState()
     {
         mStyles = new StyleCollection(this);
@@ -139,20 +151,38 @@ public abstract class DocumentBase<T extends Node> extends CompositeNode<T>
         }
     }
 
-    /// <overloads>Imports a node from another document to the current document.</overloads>
-    /// <summary>
-    /// <p>Imports a node from another document to the current document.</p>
-    /// </summary>
-    /// <remarks>
-    /// <p>This method uses the <see cref="ImportFormatMode.UseDestinationStyles"/> option to resolve formatting.</p>
-    ///
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Document.ImportNodeCommon"]/*'/>
-    ///
-    /// <seealso cref="NodeImporter"/>
-    /// </remarks>
-    /// <param name="srcNode">The node being imported.</param>
-    /// <param name="isImportChildren"><c>true</c> to import all child nodes recursively; otherwise, <c>false</c>.</param>
-    /// <returns>The cloned node that belongs to the current document.</returns>
+    /**
+     * <overloads>
+     * Imports a node from another document to the current document.
+     * </overloads>
+     * <p>
+     * Imports a node from another document to the current document.
+     * </p>
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method uses the {@link com.aspose.words.ImportFormatMode#USE_DESTINATION_STYLES} option to resolve formatting.
+     * </p>
+     * <p>
+     * Importing a node creates a copy of the source node belonging to the importing document. The returned node has no parent. The source node is not altered or removed from the original document.
+     * </p>
+     * <p>
+     * Before a node from another document can be inserted into this document, it must be imported. During import, document-specific properties such as references to styles and lists are translated from the original to the importing document. After the node was imported, it can be inserted into the appropriate place in the document using {@link com.aspose.words.CompositeNode#insertBefore(com.aspose.words.Node, com.aspose.words.Node)} or {@link com.aspose.words.CompositeNode#insertAfter(com.aspose.words.Node, com.aspose.words.Node)}.
+     * </p>
+     * <p>
+     * If the source node already belongs to the destination document, then simply a deep clone of the source node is created.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.NodeImporter
+     * @param srcNode The node being imported.
+     * @param isImportChildren {@code true} to import all child nodes recursively; otherwise, {@code false}.
+     * @return The cloned node that belongs to the current document.
+     */
     public Node importNode(Node srcNode, boolean isImportChildren)
     {
         return importNode(srcNode, isImportChildren, ImportFormatMode.USE_DESTINATION_STYLES, null);
@@ -177,21 +207,37 @@ public abstract class DocumentBase<T extends Node> extends CompositeNode<T>
         return importNode(srcNode, isImportChildren, ImportFormatMode.USE_DESTINATION_STYLES, cloningListener);
     }
 
-    /// <summary>
-    /// <p>Imports a node from another document to the current document with an option to control formatting.</p>
-    /// </summary>
-    /// <remarks>
-    /// <p>This overload is useful to control how styles and list formatting are imported.</p>
-    ///
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Document.ImportNodeCommon"]/*'/>
-    ///
-    /// <seealso cref="ImportFormatMode"/>
-    /// <seealso cref="NodeImporter"/>
-    /// </remarks>
-    /// <param name="srcNode">The node to imported.</param>
-    /// <param name="isImportChildren"><c>true</c> to import all child nodes recursively; otherwise, <c>false</c>.</param>
-    /// <param name="importFormatMode">Specifies how to merge style formatting that clashes.</param>
-    /// <returns>The cloned, imported node. The node belongs to the destination document, but has no parent.</returns>
+    /**
+     * <p>
+     * Imports a node from another document to the current document with an option to control formatting.
+     * </p>
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This overload is useful to control how styles and list formatting are imported.
+     * </p>
+     * <p>
+     * Importing a node creates a copy of the source node belonging to the importing document. The returned node has no parent. The source node is not altered or removed from the original document.
+     * </p>
+     * <p>
+     * Before a node from another document can be inserted into this document, it must be imported. During import, document-specific properties such as references to styles and lists are translated from the original to the importing document. After the node was imported, it can be inserted into the appropriate place in the document using {@link com.aspose.words.CompositeNode#insertBefore(com.aspose.words.Node, com.aspose.words.Node)} or {@link com.aspose.words.CompositeNode#insertAfter(com.aspose.words.Node, com.aspose.words.Node)}.
+     * </p>
+     * <p>
+     * If the source node already belongs to the destination document, then simply a deep clone of the source node is created.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ImportFormatMode
+     * @see com.aspose.words.NodeImporter
+     * @param srcNode The node to imported.
+     * @param isImportChildren {@code true} to import all child nodes recursively; otherwise, {@code false}.
+     * @param importFormatMode Specifies how to merge style formatting that clashes. The value must be one of {@link com.aspose.words.ImportFormatMode} constants.
+     * @return The cloned, imported node. The node belongs to the destination document, but has no parent.
+     */
     public Node importNode(Node srcNode, boolean isImportChildren, /*ImportFormatMode*/int importFormatMode)
     {
         return importNode(srcNode, isImportChildren, importFormatMode, null);
@@ -342,21 +388,37 @@ public abstract class DocumentBase<T extends Node> extends CompositeNode<T>
     /// </summary>
     abstract boolean isMoveRevisionsTracked();
 
-    /// <summary>
-    /// Gets this instance.
-    /// </summary>
+    /**
+     * Gets this instance.
+     *
+     * @return This instance.
+     */
     public /*override*/ DocumentBase getDocument() { return this; }
 
-    /// <summary>
-    /// Called when a node is inserted or removed in the document.
-    /// </summary>
+    /**
+     * Called when a node is inserted or removed in the document.
+     *
+     * @return The corresponding {@link com.aspose.words.INodeChangingCallback} value.
+     */
     public INodeChangingCallback getNodeChangingCallback() { return mNodeChangingCallbackChain.getUserCallback(); }
+    /**
+     * Called when a node is inserted or removed in the document.
+     *
+     * @param value The corresponding {@link com.aspose.words.INodeChangingCallback} value.
+     */
     public void setNodeChangingCallback(INodeChangingCallback value) { mNodeChangingCallbackChain.setUserCallback(value); }
 
-    /// <summary>
-    /// Allows to control how external resources are loaded.
-    /// </summary>
+    /**
+     * Allows to control how external resources are loaded.
+     *
+     * @return The corresponding {@link com.aspose.words.IResourceLoadingCallback} value.
+     */
     public IResourceLoadingCallback getResourceLoadingCallback() { return mResourceLoadingCallback; }
+    /**
+     * Allows to control how external resources are loaded.
+     *
+     * @param value The corresponding {@link com.aspose.words.IResourceLoadingCallback} value.
+     */
     public void setResourceLoadingCallback(IResourceLoadingCallback value) { mResourceLoadingCallback = value; }
 
     /// <summary>
@@ -365,42 +427,65 @@ public abstract class DocumentBase<T extends Node> extends CompositeNode<T>
     int getTreeChangeCount() { return mTreeChangeCount; }
 
     Node getNullNode() { return mNullNode; }
-    /// <summary>
-    /// Provides access to properties of fonts used in this document.
-    /// </summary>
-    /// <remarks>
-    /// <para>This collection of font definitions is loaded as is from the document.
-    /// Font definitions might be optional, missing or incomplete in some documents.</para>
-    ///
-    /// <para>Do not rely on this collection to ascertain that a particular font is used in the document.
-    /// You should only use this collection to get information about fonts that might be used in the document.</para>
-    ///
-    /// <seealso cref="FontInfoCollection"/>
-    /// <seealso cref="FontInfo"/>
-    /// </remarks>
+    /**
+     * Provides access to properties of fonts used in this document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This collection of font definitions is loaded as is from the document. Font definitions might be optional, missing or incomplete in some documents.
+     * </p>
+     * <p>
+     * Do not rely on this collection to ascertain that a particular font is used in the document. You should only use this collection to get information about fonts that might be used in the document.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.FontInfoCollection
+     * @see com.aspose.words.FontInfo
+     * @return The corresponding {@link com.aspose.words.FontInfoCollection} value.
+     */
     public FontInfoCollection getFontInfos() { return mFontInfos; }
 
-    /// <summary>
-    /// Returns a collection of styles defined in the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>For more information see the description of the <see cref="StyleCollection"/> class.</p>
-    ///
-    /// <seealso cref="StyleCollection"/>
-    /// <seealso cref="Style"/>
-    /// </remarks>
+    /**
+     * Returns a collection of styles defined in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For more information see the description of the {@link com.aspose.words.StyleCollection} class.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.StyleCollection
+     * @see com.aspose.words.Style
+     * @return A collection of styles defined in the document.
+     */
     public StyleCollection getStyles() { return mStyles; }
 
-    /// <summary>
-    /// Provides access to the list formatting used in the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>For more information see the description of the <see cref="ListCollection"/> class.</p>
-    ///
-    /// <seealso cref="ListCollection"/>
-    /// <seealso cref="List"/>
-    /// <seealso cref="ListFormat"/>
-    /// </remarks>
+    /**
+     * Provides access to the list formatting used in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For more information see the description of the {@link com.aspose.words.ListCollection} class.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ListCollection
+     * @see com.aspose.words.List
+     * @see com.aspose.words.ListFormat
+     * @return The corresponding {@link com.aspose.words.ListCollection} value.
+     */
     public ListCollection getLists() { return mLists; }
 
     /// <summary>
@@ -414,13 +499,31 @@ public abstract class DocumentBase<T extends Node> extends CompositeNode<T>
     /// </summary>
     PersonCollectionInternal getPeople() { return mPeople; }
 
-    /// <summary>
-    /// Called during various document processing procedures when an issue is detected that might result
-    /// in data or formatting fidelity loss.
-    /// </summary>
-    /// <remarks>
-    /// </remarks>
+    /**
+     * Called during various document processing procedures when an issue is detected that might result in data or formatting fidelity loss.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * </p>
+     *
+     * @return The corresponding {@link com.aspose.words.IWarningCallback} value.
+     */
     public IWarningCallback getWarningCallback() { return mWarningCallback; }
+    /**
+     * Called during various document processing procedures when an issue is detected that might result in data or formatting fidelity loss.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * </p>
+     *
+     * @param value The corresponding {@link com.aspose.words.IWarningCallback} value.
+     */
     public void setWarningCallback(IWarningCallback value) { mWarningCallback = value; }
 
     /// <summary>
@@ -532,27 +635,64 @@ public abstract class DocumentBase<T extends Node> extends CompositeNode<T>
     /// </summary>
     VariableCollection getVariables() { return mVariables; }
 
-    /// <summary>
-    /// Provides access to the footnote/endnote separators defined in the document.
-    /// </summary>
+    /**
+     * Provides access to the footnote/endnote separators defined in the document.
+     *
+     * @return The corresponding {@link com.aspose.words.FootnoteSeparatorCollection} value.
+     */
     public FootnoteSeparatorCollection getFootnoteSeparators() { return mFootnoteSeparators; }
 
-    /// <summary>
-    /// Gets or sets the background shape of the document. Can be <c>null</c>.
-    /// </summary>
-    /// <remarks>
-    /// <para>Microsoft Word allows only a shape that has its <see cref="ShapeBase.ShapeType"/> property equal
-    /// to <see cref="ShapeType.Rectangle"/> to be used as a background shape for a document.</para>
-    ///
-    /// <para>Microsoft Word supports only the fill properties of a background shape. All other properties
-    /// are ignored.</para>
-    ///
-    /// <para>Setting this property to a non-null value will also set the <see cref="ViewOptions.DisplayBackgroundShape"/> to <c>true</c>.</para>
-    ///
-    /// <seealso cref="ViewOptions.DisplayBackgroundShape"/>
-    /// <seealso cref="PageColor"/>
-    /// </remarks>
+    /**
+     * Gets the background shape of the document. Can be {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Microsoft Word allows only a shape that has its {@link com.aspose.words.ShapeBase#getShapeType()} property equal to {@link com.aspose.words.ShapeType#RECTANGLE} to be used as a background shape for a document.
+     * </p>
+     * <p>
+     * Microsoft Word supports only the fill properties of a background shape. All other properties are ignored.
+     * </p>
+     * <p>
+     * Setting this property to a non-null value will also set the {@link com.aspose.words.ViewOptions#getDisplayBackgroundShape()} / {@link com.aspose.words.ViewOptions#setDisplayBackgroundShape(boolean)} to {@code true}.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ViewOptions#getDisplayBackgroundShape()
+     * @see com.aspose.words.ViewOptions#setDisplayBackgroundShape(boolean)
+     * @see com.aspose.words.DocumentBase#getPageColor()
+     * @see com.aspose.words.DocumentBase#setPageColor(java.awt.Color)
+     * @return The background shape of the document.
+     */
     public Shape getBackgroundShape() { return mBackgroundShape; }
+    /**
+     * Sets the background shape of the document. Can be {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Microsoft Word allows only a shape that has its {@link com.aspose.words.ShapeBase#getShapeType()} property equal to {@link com.aspose.words.ShapeType#RECTANGLE} to be used as a background shape for a document.
+     * </p>
+     * <p>
+     * Microsoft Word supports only the fill properties of a background shape. All other properties are ignored.
+     * </p>
+     * <p>
+     * Setting this property to a non-null value will also set the {@link com.aspose.words.ViewOptions#getDisplayBackgroundShape()} / {@link com.aspose.words.ViewOptions#setDisplayBackgroundShape(boolean)} to {@code true}.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ViewOptions#getDisplayBackgroundShape()
+     * @see com.aspose.words.ViewOptions#setDisplayBackgroundShape(boolean)
+     * @see com.aspose.words.DocumentBase#getPageColor()
+     * @see com.aspose.words.DocumentBase#setPageColor(java.awt.Color)
+     * @param value The background shape of the document.
+     */
     public void setBackgroundShape(Shape value)
     {
         if (value != null)
@@ -617,22 +757,50 @@ public abstract class DocumentBase<T extends Node> extends CompositeNode<T>
         return mTemporaryDoc;
     }
 
-    /// <summary>
-    /// Gets or sets the page color of the document. This property is a simpler version of <see cref="BackgroundShape"/>.
-    /// </summary>
-    /// <remarks>
-    /// <para>This property provides a simple way to specify a solid page color for the document.
-    /// Setting this property creates and sets an appropriate <see cref="BackgroundShape"/>.</para>
-    ///
-    /// <para>If the page color is not set (e.g. there is no background shape in the document) returns
-    /// <ms><see cref="Color.Empty"/></ms><java>a zero color</java><cpp><see cref="Color.Empty"/></cpp>.</para>
-    ///
-    /// <seealso cref="BackgroundShape"/>
-    /// </remarks>
+    /**
+     * Gets the page color of the document. This property is a simpler version of {@link com.aspose.words.DocumentBase#getBackgroundShape()} / {@link com.aspose.words.DocumentBase#setBackgroundShape(com.aspose.words.Shape)}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property provides a simple way to specify a solid page color for the document. Setting this property creates and sets an appropriate {@link com.aspose.words.DocumentBase#getBackgroundShape()} / {@link com.aspose.words.DocumentBase#setBackgroundShape(com.aspose.words.Shape)}.
+     * </p>
+     * <p>
+     * If the page color is not set (e.g. there is no background shape in the document) returns a zero color.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.DocumentBase#getBackgroundShape()
+     * @see com.aspose.words.DocumentBase#setBackgroundShape(com.aspose.words.Shape)
+     * @return The page color of the document.
+     */
     public Color getPageColor() { return (getBackgroundShape() != null) ? getBackgroundShape().getFillColor() : msColor.Empty; }
+    /**
+     * Sets the page color of the document. This property is a simpler version of {@link com.aspose.words.DocumentBase#getBackgroundShape()} / {@link com.aspose.words.DocumentBase#setBackgroundShape(com.aspose.words.Shape)}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property provides a simple way to specify a solid page color for the document. Setting this property creates and sets an appropriate {@link com.aspose.words.DocumentBase#getBackgroundShape()} / {@link com.aspose.words.DocumentBase#setBackgroundShape(com.aspose.words.Shape)}.
+     * </p>
+     * <p>
+     * If the page color is not set (e.g. there is no background shape in the document) returns a zero color.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.DocumentBase#getBackgroundShape()
+     * @see com.aspose.words.DocumentBase#setBackgroundShape(com.aspose.words.Shape)
+     * @param value The page color of the document.
+     */
     public void setPageColor(Color value)
     {
-        // WORDSNET-20068 Color.Empty should remove BackgroundShape.
+        // FIX-20068. Color.Empty should remove BackgroundShape.
         if (msColor.isEmpty(value))
         {
             setBackgroundShape(null);
@@ -681,10 +849,10 @@ public abstract class DocumentBase<T extends Node> extends CompositeNode<T>
     /// A cache for calculated image transparency flag.
     /// The type of a key is <see cref="int"/> (image bytes hash code), the type of a value is <see cref="bool"/>.
     /// </summary>
-    HashMap<Integer, Boolean> getImageTransparencyFlagCache()
+    LinkedHashMap<Integer, Boolean> getImageTransparencyFlagCache()
     {
         if (mImageTransparencyFlagCache == null)
-            mImageTransparencyFlagCache = new HashMap<Integer, Boolean>();
+            mImageTransparencyFlagCache = new LinkedHashMap<Integer, Boolean>();
 
         return mImageTransparencyFlagCache;
     }
@@ -758,7 +926,7 @@ public abstract class DocumentBase<T extends Node> extends CompositeNode<T>
     private IResourceLoadingCallback mResourceLoadingCallback;
     private IWarningCallback mWarningCallback;
     private Document mTemporaryDoc;
-    protected HashMap<Integer, Boolean> mImageTransparencyFlagCache;
+    protected LinkedHashMap<Integer, Boolean> mImageTransparencyFlagCache;
 
 
     private int mSuspendMappedCustomXmlUpdate;

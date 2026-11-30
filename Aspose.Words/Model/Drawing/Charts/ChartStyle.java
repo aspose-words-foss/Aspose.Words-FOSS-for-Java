@@ -6,91 +6,91 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies predefined styles of a chart.
-/// </summary>
+/**
+ * Specifies predefined styles of a chart.
+ */
 public /*enum*/ final class ChartStyle
 {
     private ChartStyle(){}
     
-    /// <summary>
-    /// Represents the default chart style.
-    /// </summary>
+    /**
+     * Represents the default chart style.
+     */
     public static final int NORMAL = 0;
 
-    /// <summary>
-    /// A style with muted colors.
-    /// </summary>
+    /**
+     * A style with muted colors.
+     */
     public static final int MUTED = 1;
 
-    /// <summary>
-    /// A style with more saturated colors.
-    /// </summary>
+    /**
+     * A style with more saturated colors.
+     */
     public static final int SATURATED = 2;
 
-    /// <summary>
-    /// A style with shaded data points.
-    /// </summary>
+    /**
+     * A style with shaded data points.
+     */
     public static final int SHADED = 3;
 
-    /// <summary>
-    /// A style with flat data points without gradient.
-    /// </summary>
+    /**
+     * A style with flat data points without gradient.
+     */
     public static final int FLAT = 4;
 
-    /// <summary>
-    /// A style with data points having a shadow.
-    /// </summary>
+    /**
+     * A style with data points having a shadow.
+     */
     public static final int SHADOWED = 5;
 
-    /// <summary>
-    /// A style with gradient fill of data points.
-    /// </summary>
+    /**
+     * A style with gradient fill of data points.
+     */
     public static final int GRADIENT = 6;
 
-    /// <summary>
-    /// A style with an original appearance of a chart.
-    /// </summary>
+    /**
+     * A style with an original appearance of a chart.
+     */
     public static final int ORIGINAL = 7;
 
-    /// <summary>
-    /// A style with transparent data points.
-    /// </summary>
+    /**
+     * A style with transparent data points.
+     */
     public static final int TRANSPARENT_1 = 8;
 
-    /// <summary>
-    /// A style with transparent data points.
-    /// </summary>
+    /**
+     * A style with transparent data points.
+     */
     public static final int TRANSPARENT_2 = 9;
 
-    /// <summary>
-    /// A style with data points having no fill, but only an outline.
-    /// </summary>
+    /**
+     * A style with data points having no fill, but only an outline.
+     */
     public static final int OUTLINE = 10;
 
-    /// <summary>
-    /// A style with black chart background, in which data points have no fill, but only an outline.
-    /// </summary>
+    /**
+     * A style with black chart background, in which data points have no fill, but only an outline.
+     */
     public static final int OUTLINE_BLACK = 11;
 
-    /// <summary>
-    /// A style with black chart background.
-    /// </summary>
+    /**
+     * A style with black chart background.
+     */
     public static final int BLACK = 12;
 
-    /// <summary>
-    /// A style with gray gradient chart background.
-    /// </summary>
+    /**
+     * A style with gray gradient chart background.
+     */
     public static final int GREY = 13;
 
-    /// <summary>
-    /// A style with blue chart background.
-    /// </summary>
+    /**
+     * A style with blue chart background.
+     */
     public static final int BLUE = 14;
 
-    /// <summary>
-    /// A style, in which the plot area is shaded.
-    /// </summary>
+    /**
+     * A style, in which the plot area is shaded.
+     */
     public static final int SHADED_PLOT = 15;
     
     /// <summary>

@@ -9,14 +9,26 @@ import com.aspose.ms.System.Text.Encoding;
 import com.aspose.FileSystem;
 
 
-/// <summary>
-/// Contains data returned by <see cref="FileFormatUtil"/> document format detection methods.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/detect-file-format-and-check-format-compatibility/">Detect File Format and Check Format Compatibility</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>You do not create instances of this class directly. Objects of this class are returned by
-/// <see cref="FileFormatUtil.DetectFileFormat(System.IO.Stream)"/> methods.</para>
-/// </remarks>
+/**
+ * Contains data returned by {@link com.aspose.words.FileFormatUtil} document format detection methods.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/detect-file-format-and-check-format-compatibility/">
+ * Detect File Format and Check Format Compatibility
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * You do not create instances of this class directly. Objects of this class are returned by {@link com.aspose.words.FileFormatUtil#detectFileFormat(java.io.InputStream)} methods.
+ * </p>
+ * </p>
+ */
 public class FileFormatInfo
 {
     /// <summary>
@@ -26,49 +38,64 @@ public class FileFormatInfo
     {
     }
 
-    /// <summary>
-    /// Gets the detected document format.
-    /// </summary>
-    /// <remarks>
-    /// <para>When an OOXML document is encrypted, it is not possible to ascertain whether it is
-    /// an Excel, Word or PowerPoint document without decrypting it first so for an encrypted OOXML
-    /// document this property will always return <see cref="Aspose.Words.LoadFormat.Docx"/>.</para>
-    ///
-    /// <seealso cref="IsEncrypted"/>
-    /// </remarks>
+    /**
+     * Gets the detected document format.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When an OOXML document is encrypted, it is not possible to ascertain whether it is an Excel, Word or PowerPoint document without decrypting it first so for an encrypted OOXML document this property will always return {@link com.aspose.words.LoadFormat#DOCX}.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.FileFormatInfo#isEncrypted()
+     * @return The detected document format. The returned value is one of {@link com.aspose.words.LoadFormat} constants.
+     */
     public /*LoadFormat*/int getLoadFormat() { return mLoadFormat; }
 
-    /// <summary>
-    /// Returns <c>true</c> if the document is encrypted and requires a password to open.
-    /// </summary>
-    /// <remarks>
-    /// <para>This property exists to help you sort documents that are encrypted from those that are not.
-    /// If you attempt to load an encrypted document using Aspose.Words without supplying a password an
-    /// exception will be thrown. You can use this property to detect whether a document requires a password
-    /// and take some action before loading a document, for example, prompt the user for a password. </para>
-    ///
-    /// <seealso cref="LoadFormat"/>
-    /// </remarks>
+    /**
+     * Returns {@code true} if the document is encrypted and requires a password to open.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property exists to help you sort documents that are encrypted from those that are not. If you attempt to load an encrypted document using Aspose.Words without supplying a password an exception will be thrown. You can use this property to detect whether a document requires a password and take some action before loading a document, for example, prompt the user for a password.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.FileFormatInfo#getLoadFormat()
+     * @return {@code true} if the document is encrypted and requires a password to open.
+     */
     public boolean isEncrypted() { return mIsEncrypted; }
 
-    /// <summary>
-    /// Returns <c>true</c> if this document contains a digital signature.
-    /// This property merely informs that a digital signature is present on a document,
-    /// but it does not  specify whether the signature is valid or not.
-    /// </summary>
-    /// <remarks>
-    /// <para>This property exists to help you sort documents that are digitally signed from those that are not.
-    /// If you use Aspose.Words to modify and save a document that is digitally signed, then the digital signature will
-    /// be lost. This is by design because a digital signature exists to guard the authenticity of a document.
-    /// Using this property you can detect digitally signed documents before processing them in the same way as normal
-    /// documents and take some action to avoid losing the digital signature, for example notify the user.
-    /// </para>
-    /// </remarks>
+    /**
+     * Returns {@code true} if this document contains a digital signature. This property merely informs that a digital signature is present on a document, but it does not specify whether the signature is valid or not.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property exists to help you sort documents that are digitally signed from those that are not. If you use Aspose.Words to modify and save a document that is digitally signed, then the digital signature will be lost. This is by design because a digital signature exists to guard the authenticity of a document. Using this property you can detect digitally signed documents before processing them in the same way as normal documents and take some action to avoid losing the digital signature, for example notify the user.
+     * </p>
+     * </p>
+     *
+     * @return {@code true} if this document contains a digital signature.
+     */
     public boolean hasDigitalSignature() { return mHasDigitalSignature; }
 
-    /// <summary>
-    /// Returns <c>true</c> if this document contains a VBA macros.
-    /// </summary>
+    /**
+     * Returns {@code true} if this document contains a VBA macros.
+     *
+     * @return {@code true} if this document contains a VBA macros.
+     */
     public boolean hasMacros() { return mHasMacros; }; void hasMacros(boolean value) { mHasMacros = value; };
 
     private boolean mHasMacros;
@@ -80,6 +107,11 @@ public class FileFormatInfo
     //JAVA: property accessor is internalized
 	Encoding getEncodingInternal() { return mEncoding; }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets the detected encoding if applicable to the current document format. At the moment detects encoding only for HTML documents.
+	 *
+	 * @return The detected encoding if applicable to the current document format.
+	 */
 	public java.nio.charset.Charset getEncoding() { return Encoding.toJava(getEncodingInternal()); }
 
     /// <summary>

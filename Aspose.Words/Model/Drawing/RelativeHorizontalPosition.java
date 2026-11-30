@@ -7,54 +7,51 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies to what the horizontal position of a shape or text frame is relative.
-/// </summary>
-/// <seealso cref="ShapeBase.RelativeHorizontalPosition"/>
-/// <dev>
-/// Do not renumber. The values are taken from the RTF specification.
-/// </dev>
+/**
+ * Specifies to what the horizontal position of a shape or text frame is relative.
+ *
+ * @see com.aspose.words.ShapeBase#getRelativeHorizontalPosition()
+ * @see com.aspose.words.ShapeBase#setRelativeHorizontalPosition(int)
+ */
 public /*enum*/ final class RelativeHorizontalPosition
 {
     private RelativeHorizontalPosition(){}
     
-    /// <summary>
-    /// Specifies that the horizontal positioning shall be relative to the page margins.
-    /// </summary>
+    /**
+     * Specifies that the horizontal positioning shall be relative to the page margins.
+     */
     public static final int MARGIN = 0;
-    /// <summary>
-    /// The object is positioned relative to the left edge of the page.
-    /// </summary>
+    /**
+     * The object is positioned relative to the left edge of the page.
+     */
     public static final int PAGE = 1;
-    /// <summary>
-    /// The object is positioned relative to the left side of the column.
-    /// </summary>
+    /**
+     * The object is positioned relative to the left side of the column.
+     */
     public static final int COLUMN = 2;
-    /// <summary>
-    /// The object is positioned relative to the left side of the paragraph.
-    /// </summary>
+    /**
+     * The object is positioned relative to the left side of the paragraph.
+     */
     public static final int CHARACTER = 3;
-    /// <summary>
-    /// Specifies that the horizontal positioning shall be relative to the left margin of the page.
-    /// </summary>
+    /**
+     * Specifies that the horizontal positioning shall be relative to the left margin of the page.
+     */
     public static final int LEFT_MARGIN = 4; // The value taken from a test RTF file.
-    /// <summary>
-    /// Specifies that the horizontal positioning shall be relative to the right margin of the page.
-    /// </summary>
+    /**
+     * Specifies that the horizontal positioning shall be relative to the right margin of the page.
+     */
     public static final int RIGHT_MARGIN = 5;    // The value taken from a test RTF file.
-    /// <summary>
-    /// Specifies that the horizontal positioning shall be relative to the inside margin of the 
-    /// current page (the left margin on odd pages, right on even pages).
-    /// </summary>
+    /**
+     * Specifies that the horizontal positioning shall be relative to the inside margin of the current page (the left margin on odd pages, right on even pages).
+     */
     public static final int INSIDE_MARGIN = 6;   // The value taken from a test RTF file.
-    /// <summary>
-    /// Specifies that the horizontal positioning shall be relative to the outside margin of the 
-    /// current page (the right margin on odd pages, left on even pages).
-    /// </summary>
+    /**
+     * Specifies that the horizontal positioning shall be relative to the outside margin of the current page (the right margin on odd pages, left on even pages).
+     */
     public static final int OUTSIDE_MARGIN = 7;  // The value taken from a test RTF file.
-    /// <summary>
-    /// Default value is <see cref="Column"/>.
-    /// </summary>
+    /**
+     * Default value is {@link com.aspose.words.RelativeHorizontalPosition#COLUMN}.
+     */
     public static final int DEFAULT = COLUMN;
     
     /// <summary>

@@ -8,23 +8,33 @@ package com.aspose.words;
 import com.aspose.ConvertUtilCore;
 
 
-/// <summary>
-/// Represents a single text column. <see cref="TextColumn"/> is a member of the <see cref="TextColumnCollection"/> collection.
-/// The <see cref="TextColumn"/> collection includes all the columns in a section of a document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-sections/">Working with Sections</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p><see cref="TextColumn"/> objects are only used to specify columns with custom width and spacing. If you want
-/// the columns in the document to be of equal width, set TextColumns.<see cref="TextColumnCollection.EvenlySpaced"/> to <c>true</c>.</p>
-/// <p>When a new <see cref="TextColumn"/> is created it has its width and spacing set to zero.</p>
-/// <seealso cref="TextColumnCollection"/>
-/// <seealso cref="PageSetup"/>
-/// <seealso cref="Section"/>
-/// </remarks>
-/// <dev>
-/// This is both a presentation and a model class. Represents width and spacing of a single column
-/// in a section. Only used for custom width columns (not for evenly spaced columns).
-/// </dev>
+/**
+ * Represents a single text column. {@link com.aspose.words.TextColumn} is a member of the {@link com.aspose.words.TextColumnCollection} collection. The {@link com.aspose.words.TextColumn} collection includes all the columns in a section of a document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-sections/">
+ * Working with Sections
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * {@link com.aspose.words.TextColumn} objects are only used to specify columns with custom width and spacing. If you want the columns in the document to be of equal width, set TextColumns. {@link com.aspose.words.TextColumnCollection#getEvenlySpaced()} / {@link com.aspose.words.TextColumnCollection#setEvenlySpaced(boolean)} to {@code true}.
+ * </p>
+ * <p>
+ * When a new {@link com.aspose.words.TextColumn} is created it has its width and spacing set to zero.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.TextColumnCollection
+ * @see com.aspose.words.PageSetup
+ * @see com.aspose.words.Section
+ */
 public class TextColumn implements Cloneable
 {
     /// <summary>
@@ -34,10 +44,17 @@ public class TextColumn implements Cloneable
     {
     }
 
-    /// <summary>
-    /// Gets or sets the width of the text column in points.
-    /// </summary>
+    /**
+     * Gets the width of the text column in points.
+     *
+     * @return The width of the text column in points.
+     */
     public double getWidth() { return ConvertUtilCore.twipToPoint(mWidth); }
+    /**
+     * Sets the width of the text column in points.
+     *
+     * @param value The width of the text column in points.
+     */
     public void setWidth(double value)
     {
         if (0 > value)
@@ -47,10 +64,17 @@ public class TextColumn implements Cloneable
         mWidth = twipValue;
     }
 
-    /// <summary>
-    /// Gets or sets the space between this column and the next column in points. Not required for the last column.
-    /// </summary>
+    /**
+     * Gets the space between this column and the next column in points. Not required for the last column.
+     *
+     * @return The space between this column and the next column in points.
+     */
     public double getSpaceAfter() { return ConvertUtilCore.twipToPoint(mSpaceAfter); }
+    /**
+     * Sets the space between this column and the next column in points. Not required for the last column.
+     *
+     * @param value The space between this column and the next column in points.
+     */
     public void setSpaceAfter(double value) 
     {
         if (0 > value)

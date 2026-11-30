@@ -7,15 +7,21 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Allows to specify additional options when loading <see cref="LoadFormat.Rtf"/> document into a <see cref="Document"/> object.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/specify-load-options/">Specify Load Options</a> documentation article.</para>
-/// </summary>
+/**
+ * Allows to specify additional options when loading {@link com.aspose.words.LoadFormat#RTF} document into a {@link com.aspose.words.Document} object.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/specify-load-options/">
+ * Specify Load Options
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class RtfLoadOptions extends LoadOptions
 {
-    /// <summary>
-    /// Initializes a new instance of this class with default values.
-    /// </summary>
+    /**
+     * Initializes a new instance of this class with default values.
+     */
     public RtfLoadOptions()
     {
     }
@@ -34,15 +40,41 @@ public class RtfLoadOptions extends LoadOptions
         return new RtfLoadOptions(this);
     }
 
-    /// <summary>
-    /// <para> When set to <c>true</c>, <dev><see cref="CharsetDetector"/></dev> will try to detect UTF8 characters, 
-    /// they will be preserved during import.
-    /// </para>
-    /// </summary>
-    /// <remarks>
-    /// <para>Default value is <c>false</c>.</para>
-    /// </remarks>
+    /**
+     * <p>
+     *  When set to {@code true}, will try to detect UTF8 characters, they will be preserved during import.
+     * </p>
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getRecognizeUtf8Text() { return mRecognizeUtf8Text; }
+    /**
+     * <p>
+     *  When set to {@code true}, will try to detect UTF8 characters, they will be preserved during import.
+     * </p>
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setRecognizeUtf8Text(boolean value) { mRecognizeUtf8Text = value; }
 
     private boolean mRecognizeUtf8Text;

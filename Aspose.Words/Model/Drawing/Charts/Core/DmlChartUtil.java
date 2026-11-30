@@ -9,6 +9,11 @@ import com.aspose.ms.System.ms;
 import com.aspose.ms.System.DateTime;
 import com.aspose.MathUtil;
 import com.aspose.ms.System.msMath;
+import java.util.LinkedHashMap;
+import com.aspose.SystemPal;
+import com.aspose.ms.System.Collections.msDictionary;
+import com.aspose.ms.System.msString;
+import com.aspose.words.ref.Ref;
 
 
 /*static*/ class DmlChartUtil
@@ -404,9 +409,44 @@ import com.aspose.ms.System.msMath;
     }
 
     /// <summary>
+    /// Returns the title text form specified dictionary based on the current culture.
+    /// </summary>
+    static String getTitle(LinkedHashMap<String, String> titles)
+    {
+        String cultureName = SystemPal.getCurrentCultureName();
+        char[] separator = new char[] { '-', '_' };
+
+        if (cultureName == null)
+            return titles.get(ENGLISH_CULTURE);
+
+        String title = null;
+        Ref<String> referenceToTitle = new Ref<String>(title);
+        boolean outRefCondition0 = msDictionary.tryGetValue(titles, cultureName, /*out*/ referenceToTitle);
+        title = referenceToTitle.get();
+        if (outRefCondition0)
+            return title;
+
+        String langOnly = msString.split(cultureName, separator)[0];
+
+        referenceToTitle.set(title);
+        boolean outRefCondition1 = msDictionary.tryGetValue(titles, langOnly, /*out*/ referenceToTitle);
+        title = referenceToTitle.get();
+        if (outRefCondition1)
+            return title;
+
+        return titles.get(ENGLISH_CULTURE);
+    }
+
+
+    /// <summary>
     /// Gets the minimum date value allowed in MS Excel (01.01.1900).
     /// </summary>
     static /*final*/ DateTime MIN_DATE_VALUE = new DateTime(1900, 1, 1);
+
+    /// <summary>
+    /// The string representation of the English culture.
+    /// </summary>
+    static final String ENGLISH_CULTURE = "en";
 
     /// <summary>
     /// Double representation of one second in MS Word charts.

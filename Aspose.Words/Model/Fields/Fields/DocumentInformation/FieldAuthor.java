@@ -8,14 +8,24 @@ package com.aspose.words;
 import com.aspose.StringUtil;
 
 
-/// <summary>
-/// Implements the AUTHOR field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Retrieves, and optionally sets, the document author's name, as recorded in the <b>Author</b> property of the
-/// built-in document properties.
-/// </remarks>
+/**
+ * Implements the AUTHOR field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Retrieves, and optionally sets, the document author's name, as recorded in the <b>Author</b> property of the built-in document properties.
+ * </p>
+ */
 public class FieldAuthor extends Field
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -58,10 +68,17 @@ public class FieldAuthor extends Field
         return document.getFieldOptions().getDefaultDocumentAuthor();
     }
 
-    /// <summary>
-    /// Gets or sets the document author's name.
-    /// </summary>
+    /**
+     * Gets the document author's name.
+     *
+     * @return The document author's name.
+     */
     public String getAuthorName() { return getFieldCodeCache().getArgumentAsString(AUTHOR_NAME_ARGUMENT_INDEX); }
+    /**
+     * Sets the document author's name.
+     *
+     * @param value The document author's name.
+     */
     public void setAuthorName(String value) throws Exception { getFieldCodeCache().setArgument(AUTHOR_NAME_ARGUMENT_INDEX, value); }
 
     private static final int AUTHOR_NAME_ARGUMENT_INDEX = 0;

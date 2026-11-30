@@ -6,39 +6,40 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Possible values for the view mode in Microsoft Word.
-/// </summary>
-/// <seealso cref="ViewOptions"/>
-/// <seealso cref="ViewOptions.ViewType"/>
+/**
+ * Possible values for the view mode in Microsoft Word.
+ *
+ * @see com.aspose.words.ViewOptions
+ * @see com.aspose.words.ViewOptions#getViewType()
+ * @see com.aspose.words.ViewOptions#setViewType(int)
+ */
 public /*enum*/ final class ViewType
 {
     private ViewType(){}
     
-    /// <summary>
-    /// The document shall be rendered in the default view of the application.
-    /// </summary>
+    /**
+     * The document shall be rendered in the default view of the application.
+     */
     public static final int NONE = 0;
-    /// <summary>
-    /// The document shall be rendered in the default view of the application.
-    /// </summary>
+    /**
+     * The document shall be rendered in the default view of the application.
+     */
     public static final int READING = 0;
-    /// <summary>
-    /// The document shall be opened in a view that displays the document as it will print.
-    /// </summary>
+    /**
+     * The document shall be opened in a view that displays the document as it will print.
+     */
     public static final int PAGE_LAYOUT = 1;
-    /// <summary>
-    /// The document shall be rendered in a view optimized for outlining or creating long documents.
-    /// </summary>
+    /**
+     * The document shall be rendered in a view optimized for outlining or creating long documents.
+     */
     public static final int OUTLINE = 3;
-    /// <summary>
-    /// The document shall be rendered in a view optimized for outlining or creating long documents.
-    /// </summary>
+    /**
+     * The document shall be rendered in a view optimized for outlining or creating long documents.
+     */
     public static final int NORMAL = 4;            
-    /// <summary>
-    /// The document shall be rendered in a view mimicking the way this document would be displayed 
-    /// in a web page.
-    /// </summary>
+    /**
+     * The document shall be rendered in a view mimicking the way this document would be displayed in a web page.
+     */
     public static final int WEB = 5;
     
     /// <summary>

@@ -97,7 +97,7 @@ public class TestSdt
     }
 
     /// <summary>
-    /// WORDSNET-6168 Cannot properly create a Row level StructuredDocumentTag.
+    /// WORDSNET-6168 (Fixed) Cannot properly create a Row level StructuredDocumentTag.
     /// Added extra wrapping of para content into row->cell.
     /// </summary>
     @Test
@@ -970,7 +970,7 @@ public class TestSdt
 
 
     /// <summary>
-    /// WORDSNET-10270 Custom XML to SDT binding issue with date and time format.
+    /// WORDSNET-10270. Custom XML to SDT binding issue with date and time format.
     /// The "tt" custom format specifier represents the entire AM/PM designator for DateTime.ToString(),
     /// but sdt's formatting string has "AM/PM", which is passed to this method.
     /// </summary>
@@ -1063,7 +1063,7 @@ public class TestSdt
 
 
     /// <summary>
-    /// WORDSNET-11759 System.NullReferenceException is thrown while creating instance of StructuredDocumentTag
+    /// WORDSNET-11759. System.NullReferenceException is thrown while creating instance of StructuredDocumentTag
     ///
     /// Check situation when Placeholder contains paragraph but doesn't contain run with content.
     /// </summary>
@@ -1298,7 +1298,7 @@ public class TestSdt
 
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15466
+    /// This test is the part of the WORDSNET-15466.
     /// Checks that SDT without bound data does not update when it is placed into <see cref="GlossaryDocument"/>.
     /// </summary>
     @Test
@@ -1429,7 +1429,7 @@ public class TestSdt
 
 
     /// <summary>
-    /// Relates to WORDSNET-16155
+    /// Relates to WORDSNET-16155.
     /// Document contains nested repeating section SDT with invalid XPath.
     /// </summary>
     @Test
@@ -1471,7 +1471,7 @@ public class TestSdt
 
 
     /// <summary>
-    /// WORDSNET-14601 Provide option to Use a style to format text typed into the SDT control.
+    /// WORDSNET-14601. Provide option to Use a style to format text typed into the SDT control.
     /// Added a public property to get and set the SDT style.
     /// </summary>
     @Test (dataProvider = "testJira14601DataProvider")
@@ -1505,7 +1505,7 @@ public class TestSdt
 	}
 
     /// <summary>
-    /// Relates to WORDSNET-14601
+    /// Relates to WORDSNET-14601.
     /// Tests throwing exception when setting null as an SDT style.
     /// </summary>
     @Test (expectedExceptions = NullPointerException.class)
@@ -1518,7 +1518,7 @@ public class TestSdt
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14601
+    /// Relates to WORDSNET-14601.
     /// Tests throwing exception when setting not character and not linked style.
     /// </summary>
     @Test (expectedExceptions = IllegalStateException.class)
@@ -1531,7 +1531,7 @@ public class TestSdt
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14601
+    /// Relates to WORDSNET-14601.
     /// Tests throwing exception when setting not character and not linked style accesed by StyleName.
     /// </summary>
     @Test (expectedExceptions = IllegalStateException.class)
@@ -1544,7 +1544,7 @@ public class TestSdt
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14601
+    /// Relates to WORDSNET-14601.
     /// Tests getting the default style when no style is set.
     /// </summary>
     @Test
@@ -1557,7 +1557,7 @@ public class TestSdt
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14601
+    /// Relates to WORDSNET-14601.
     /// Setting the default style.
     /// </summary>
     @Test
@@ -1576,7 +1576,7 @@ public class TestSdt
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14601
+    /// Relates to WORDSNET-14601.
     /// Setting linked char style.
     /// </summary>
     @Test
@@ -1725,7 +1725,7 @@ public class TestSdt
     }
 
     /// <summary>
-    /// Related to WORDSNET-18729
+    /// Related to WORDSNET-18729.
     /// Word does not move SDT to the block level when mapped document contains only two paragraphs
     /// and last paragraph is empty.
     /// </summary>
@@ -1831,7 +1831,7 @@ public class TestSdt
 
     /// <summary>
     /// WORDSNET-20257 Aspose.Words does not import StructuredDocumentTag containing section break
-    /// Partially reverted WORDSNET-18729
+    /// Partially reverted WORDSNET-18729.
     /// </summary>
     @Test
     public void test20257() throws Exception
@@ -2035,7 +2035,7 @@ public class TestSdt
     }
 
     /// <summary>
-    /// Relates to WORDSNET-13519 Checks that placeholder references are updated properly.
+    /// Relates to WORDSNET-13519. Checks that placeholder references are updated properly.
     /// </summary>
     @Test
     public void test13519A() throws Exception
@@ -2081,7 +2081,7 @@ public class TestSdt
 
     /// <summary>
     /// WORDSNET-9908 RichText Content Control with Section Break are lost
-    /// Resolved per WORDSNET-15659
+    /// Resolved per WORDSNET-15659.
     /// </summary>
     @Test
     public void test9908() throws Exception
@@ -2100,7 +2100,7 @@ public class TestSdt
 
     /// <summary>
     /// WORDSNET-7150 SDT controls are getting lost during open/save
-    /// Resolved per WORDSNET-15659
+    /// Resolved per WORDSNET-15659.
     /// </summary>
     @Test
     public void test7150() throws Exception
@@ -2166,7 +2166,7 @@ public class TestSdt
 
     /// <summary>
     /// WORDSNET-13601 (fixed partially) - Aspose.Words does not import content controls containing Table
-    /// OOXML import/export resolved per WORDSNET-15659
+    /// OOXML import/export resolved per WORDSNET-15659.
     /// </summary>
     @Test
     public void test13601() throws Exception
@@ -2538,7 +2538,7 @@ public class TestSdt
     }
 
     /// <summary>
-    /// Relates to WORDSNET-21246
+    /// Relates to WORDSNET-21246.
     /// </summary>
     @Test
     public void test21246_LastAppendChildNested() throws Exception
@@ -2629,7 +2629,7 @@ public class TestSdt
     }
 
     /// <summary>
-    /// Relates to WORDSNET-21189
+    /// Relates to WORDSNET-21189.
     /// Tests that ChildNodes and flat GetChildNodes are equal.
     /// </summary>
     @Test
@@ -2651,7 +2651,7 @@ public class TestSdt
     }
 
     /// <summary>
-    /// Relates to WORDSNET-21189
+    /// Relates to WORDSNET-21189.
     /// Tests deep collection behavior.
     /// </summary>
     @Test
@@ -2683,7 +2683,7 @@ public class TestSdt
     }
 
     /// <summary>
-    /// Relates to WORDSNET-21189
+    /// Relates to WORDSNET-21189.
     /// Tests deep collection behavior if NodeType specified.
     /// </summary>
     @Test
@@ -2785,7 +2785,7 @@ public class TestSdt
 
 
     /// <summary>
-    /// WORDSNET-21246
+    /// WORDSNET-21246.
     /// Added public method RemoveSelfOnly to ranged SDT.
     /// </summary>
     @Test
@@ -2805,7 +2805,7 @@ public class TestSdt
     }
 
     /// <summary>
-    /// WORDSNET-21246
+    /// WORDSNET-21246.
     /// Added public method RemoveAllChildren to ranged SDT.
     /// </summary>
     @Test
@@ -2841,7 +2841,7 @@ public class TestSdt
     }
 
     /// <summary>
-    /// WORDSNET-21246
+    /// WORDSNET-21246.
     /// Test how RemoveAllChildren handles nested ranged SDT.
     /// </summary>
     @Test
@@ -2866,7 +2866,7 @@ public class TestSdt
     }
 
     /// <summary>
-    /// WORDSNET-21246
+    /// WORDSNET-21246.
     /// Tests IEnumerable implementing.
     /// </summary>
     @Test (dataProvider = "testSdtRangeEnumerableDataProvider")
@@ -2905,7 +2905,7 @@ public class TestSdt
 	}
 
     /// <summary>
-    /// WORDSNET-21246
+    /// WORDSNET-21246.
     /// Tests public constructors for SDT range start and SDT range end.
     /// </summary>
     @Test
@@ -2975,7 +2975,7 @@ public class TestSdt
     }
 
     /// <summary>
-    /// Related to WORDSNET-21818
+    /// Related to WORDSNET-21818.
     /// Checks thrown exceptions for unsuitable SDT types.
     /// </summary>
     @Test
@@ -3446,7 +3446,7 @@ public class TestSdt
 
 
     /// <summary>
-    /// Relates to WORDSNET-23301
+    /// Relates to WORDSNET-23301.
     /// Tests the structured document tag collection.
     /// </summary>
     @Test

@@ -7,36 +7,53 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies how list labels are exported to HTML, MHTML and EPUB.
-/// </summary>
-/// <seealso cref="HtmlSaveOptions.ExportListLabels"/>
+/**
+ * Specifies how list labels are exported to HTML, MHTML and EPUB.
+ *
+ * @see com.aspose.words.HtmlSaveOptions#getExportListLabels()
+ * @see com.aspose.words.HtmlSaveOptions#setExportListLabels(int)
+ */
 public /*enum*/ final class ExportListLabels
 {
     private ExportListLabels(){}
     
-    /// <summary>
-    /// Outputs list labels in auto mode. Uses HTML native elements when possible.
-    /// </summary>
-    /// <remarks>
-    /// HTML &lt;ul&gt; and &lt;ol&gt; tags are used for list label representation if it doesn't cause formatting loss, otherwise the HTML &lt;p&gt; tag is used.
-    /// </remarks>
+    /**
+     * Outputs list labels in auto mode. Uses HTML native elements when possible.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * HTML <ul> and <ol> tags are used for list label representation if it doesn't cause formatting loss, otherwise the HTML <p> tag is used.
+     * </p>
+     */
     public static final int AUTO = 0;
 
-    /// <summary>
-    /// Outputs all list labels as inline text.
-    /// </summary>
-    /// <remarks>
-    /// HTML &lt;p&gt; tag is used for any list label representation.
-    /// </remarks>
+    /**
+     * Outputs all list labels as inline text.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * HTML <p> tag is used for any list label representation.
+     * </p>
+     */
     public static final int AS_INLINE_TEXT = 1;
 
-    /// <summary>
-    /// Outputs all list labels as HTML native elements.
-    /// </summary>
-    /// <remarks>
-    /// HTML &lt;ul&gt; and &lt;ol&gt; tags are used for list label representation. Some formatting loss is possible.
-    /// </remarks>
+    /**
+     * Outputs all list labels as HTML native elements.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * HTML <ul> and <ol> tags are used for list label representation. Some formatting loss is possible.
+     * </p>
+     */
     public static final int BY_HTML_TAGS = 2;
     
     /// <summary>

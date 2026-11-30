@@ -6,290 +6,286 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the fill pattern to be used to fill a shape.
-/// </summary>
-/// <dev>
-/// HatchStyle is not appropriate for DML, because Patterned() for DML can address all 55 patterns,
-/// and HatchStyle contains several identical values for different constants.
-/// </dev>
+/**
+ * Specifies the fill pattern to be used to fill a shape.
+ */
 public /*enum*/ final class PatternType
 {
     private PatternType(){}
     
-    /// <summary>
-    /// No pattern.
-    /// </summary>
+    /**
+     * No pattern.
+     */
     public static final int NONE = -1;
 
-    /// <summary>
-    /// 10% of the foreground color.
-    /// </summary>
+    /**
+     * 10% of the foreground color.
+     */
     public static final int PERCENT_10 = 1;
 
-    /// <summary>
-    /// 20% of the foreground color.
-    /// </summary>
+    /**
+     * 20% of the foreground color.
+     */
     public static final int PERCENT_20 = 2;
 
-    /// <summary>
-    /// 25% of the foreground color.
-    /// </summary>
+    /**
+     * 25% of the foreground color.
+     */
     public static final int PERCENT_25 = 3;
 
-    /// <summary>
-    /// 30% of the foreground color.
-    /// </summary>
+    /**
+     * 30% of the foreground color.
+     */
     public static final int PERCENT_30 = 4;
 
-    /// <summary>
-    /// 40% of the foreground color
-    /// </summary>
+    /**
+     * 40% of the foreground color
+     */
     public static final int PERCENT_40 = 5;
 
-    /// <summary>
-    /// 50% of the foreground color
-    /// </summary>
+    /**
+     * 50% of the foreground color
+     */
     public static final int PERCENT_50 = 6;
 
-    /// <summary>
-    /// 5% of the foreground color.
-    /// </summary>
+    /**
+     * 5% of the foreground color.
+     */
     public static final int PERCENT_5 = 7;
 
-    /// <summary>
-    /// 60% of the foreground color.
-    /// </summary>
+    /**
+     * 60% of the foreground color.
+     */
     public static final int PERCENT_60 = 8;
 
-    /// <summary>
-    /// 70% of the foreground color.
-    /// </summary>
+    /**
+     * 70% of the foreground color.
+     */
     public static final int PERCENT_70 = 9;
 
-    /// <summary>
-    /// 75% of the foreground color.
-    /// </summary>
+    /**
+     * 75% of the foreground color.
+     */
     public static final int PERCENT_75 = 10;
 
-    /// <summary>
-    /// 80% of the foreground color.
-    /// </summary>
+    /**
+     * 80% of the foreground color.
+     */
     public static final int PERCENT_80 = 11;
 
-    /// <summary>
-    /// 90% of the foreground color.
-    /// </summary>
+    /**
+     * 90% of the foreground color.
+     */
     public static final int PERCENT_90 = 12;
 
-    /// <summary>
-    /// Cross.
-    /// </summary>
+    /**
+     * Cross.
+     */
     public static final int CROSS = 13;
 
-    /// <summary>
-    /// Dark downward diagonal.
-    /// </summary>
+    /**
+     * Dark downward diagonal.
+     */
     public static final int DARK_DOWNWARD_DIAGONAL = 14;
 
-    /// <summary>
-    /// Dark horizontal.
-    /// </summary>
+    /**
+     * Dark horizontal.
+     */
     public static final int DARK_HORIZONTAL = 15;
 
-    /// <summary>
-    /// Dark upward diagonal.
-    /// </summary>
+    /**
+     * Dark upward diagonal.
+     */
     public static final int DARK_UPWARD_DIAGONAL = 16;
 
-    /// <summary>
-    /// Dark vertical.
-    /// </summary>
+    /**
+     * Dark vertical.
+     */
     public static final int DARK_VERTICAL = 17;
 
-    /// <summary>
-    /// Dashed downward diagonal.
-    /// </summary>
+    /**
+     * Dashed downward diagonal.
+     */
     public static final int DASHED_DOWNWARD_DIAGONAL = 18;
 
-    /// <summary>
-    /// Dashed horizontal.
-    /// </summary>
+    /**
+     * Dashed horizontal.
+     */
     public static final int DASHED_HORIZONTAL = 19;
 
-    /// <summary>
-    /// Dashed upward diagonal.
-    /// </summary>
+    /**
+     * Dashed upward diagonal.
+     */
     public static final int DASHED_UPWARD_DIAGONAL = 20;
 
-    /// <summary>
-    /// Dashed vertical.
-    /// </summary>
+    /**
+     * Dashed vertical.
+     */
     public static final int DASHED_VERTICAL = 21;
 
-    /// <summary>
-    /// Diagonal brick.
-    /// </summary>
+    /**
+     * Diagonal brick.
+     */
     public static final int DIAGONAL_BRICK = 22;
 
-    /// <summary>
-    /// Diagonal cross.
-    /// </summary>
+    /**
+     * Diagonal cross.
+     */
     public static final int DIAGONAL_CROSS = 23;
 
-    /// <summary>
-    /// Pattern divot.
-    /// </summary>
+    /**
+     * Pattern divot.
+     */
     public static final int DIVOT = 24;
 
-    /// <summary>
-    /// Dotted diamond.
-    /// </summary>
+    /**
+     * Dotted diamond.
+     */
     public static final int DOTTED_DIAMOND = 25;
 
-    /// <summary>
-    /// Dotted grid.
-    /// </summary>
+    /**
+     * Dotted grid.
+     */
     public static final int DOTTED_GRID = 26;
 
-    /// <summary>
-    /// Downward diagonal.
-    /// </summary>
+    /**
+     * Downward diagonal.
+     */
     public static final int DOWNWARD_DIAGONAL = 27;
 
-    /// <summary>
-    /// Horizontal.
-    /// </summary>
+    /**
+     * Horizontal.
+     */
     public static final int HORIZONTAL = 28;
 
-    /// <summary>
-    /// Horizontal brick.
-    /// </summary>
+    /**
+     * Horizontal brick.
+     */
     public static final int HORIZONTAL_BRICK = 29;
 
-    /// <summary>
-    /// Large checker board.
-    /// </summary>
+    /**
+     * Large checker board.
+     */
     public static final int LARGE_CHECKER_BOARD = 30;
 
-    /// <summary>
-    /// Large confetti.
-    /// </summary>
+    /**
+     * Large confetti.
+     */
     public static final int LARGE_CONFETTI = 31;
 
-    /// <summary>
-    /// Large grid.
-    /// </summary>
+    /**
+     * Large grid.
+     */
     public static final int LARGE_GRID = 32;
 
-    /// <summary>
-    /// Light downward diagonal.
-    /// </summary>
+    /**
+     * Light downward diagonal.
+     */
     public static final int LIGHT_DOWNWARD_DIAGONAL = 33;
 
-    /// <summary>
-    /// Light horizontal.
-    /// </summary>
+    /**
+     * Light horizontal.
+     */
     public static final int LIGHT_HORIZONTAL = 34;
 
-    /// <summary>
-    /// Light upward diagonal.
-    /// </summary>
+    /**
+     * Light upward diagonal.
+     */
     public static final int LIGHT_UPWARD_DIAGONAL = 36;
 
-    /// <summary>
-    /// Light vertical.
-    /// </summary>
+    /**
+     * Light vertical.
+     */
     public static final int LIGHT_VERTICAL = 37;
 
-    /// <summary>
-    /// Narrow horizontal.
-    /// </summary>
+    /**
+     * Narrow horizontal.
+     */
     public static final int NARROW_HORIZONTAL = 38;
 
-    /// <summary>
-    /// Narrow vertical.
-    /// </summary>
+    /**
+     * Narrow vertical.
+     */
     public static final int NARROW_VERTICAL = 39;
 
-    /// <summary>
-    /// Outlined diamond.
-    /// </summary>
+    /**
+     * Outlined diamond.
+     */
     public static final int OUTLINED_DIAMOND = 40;
 
-    /// <summary>
-    /// Plaid.
-    /// </summary>
+    /**
+     * Plaid.
+     */
     public static final int PLAID = 41;
 
-    /// <summary>
-    /// Shingle.
-    /// </summary>
+    /**
+     * Shingle.
+     */
     public static final int SHINGLE = 42;
 
-    /// <summary>
-    /// Small checker board.
-    /// </summary>
+    /**
+     * Small checker board.
+     */
     public static final int SMALL_CHECKER_BOARD = 43;
 
-    /// <summary>
-    /// Small confetti.
-    /// </summary>
+    /**
+     * Small confetti.
+     */
     public static final int SMALL_CONFETTI = 44;
 
-    /// <summary>
-    /// Small grid.
-    /// </summary>
+    /**
+     * Small grid.
+     */
     public static final int SMALL_GRID = 45;
 
-    /// <summary>
-    /// Solid diamond.
-    /// </summary>
+    /**
+     * Solid diamond.
+     */
     public static final int SOLID_DIAMOND = 46;
 
-    /// <summary>
-    /// Sphere.
-    /// </summary>
+    /**
+     * Sphere.
+     */
     public static final int SPHERE = 47;
 
-    /// <summary>
-    /// Trellis.
-    /// </summary>
+    /**
+     * Trellis.
+     */
     public static final int TRELLIS = 48;
 
-    /// <summary>
-    /// Upward diagonal.
-    /// </summary>
+    /**
+     * Upward diagonal.
+     */
     public static final int UPWARD_DIAGONAL = 49;
 
-    /// <summary>
-    /// Vertical.
-    /// </summary>
+    /**
+     * Vertical.
+     */
     public static final int VERTICAL = 50;
 
-    /// <summary>
-    /// Wave.
-    /// </summary>
+    /**
+     * Wave.
+     */
     public static final int WAVE = 51;
 
-    /// <summary>
-    /// Weave.
-    /// </summary>
+    /**
+     * Weave.
+     */
     public static final int WEAVE = 52;
 
-    /// <summary>
-    /// Wide downward diagonal.
-    /// </summary>
+    /**
+     * Wide downward diagonal.
+     */
     public static final int WIDE_DOWNWARD_DIAGONAL = 53;
 
-    /// <summary>
-    /// Wide upward diagonal.
-    /// </summary>
+    /**
+     * Wide upward diagonal.
+     */
     public static final int WIDE_UPWARD_DIAGONAL = 54;
 
-    /// <summary>
-    /// Zig zag.
-    /// </summary>
+    /**
+     * Zig zag.
+     */
     public static final int ZIG_ZAG = 55;
     
     /// <summary>

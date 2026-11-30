@@ -61,7 +61,7 @@ class DocxWriter implements IDocumentWriter
             case SaveFormat.DOTX:
             case SaveFormat.DOTM:
             {
-                // WORDSNET-19478 Use a specific comparator.
+                // FIX 19478 Use a specific comparator.
                 OoxmlSaveOptions saveOptions = (OoxmlSaveOptions)saveInfo.SaveOptions;
                 setPackage(new OpcPackage(
                     new OpcPartsComparer(),
@@ -269,8 +269,8 @@ class DocxWriter implements IDocumentWriter
             if (!msString.equals(cPart.getParentPartName(), parentName))
                 continue;
 
-            // WORDSNET-5682 Adds +1 to custom part name if it already exists, mimics MSWord behavior.
-            // WORDSNET-22604 We need to check for matches only with non-custom parts.
+            // andrnosk: FIX 5682. Adds +1 to custom part name if it already exists, mimics MSWord behavior.
+            // FIX 22604. We need to check for matches only with non-custom parts.
             if (nonCustomPartNames.contains(cPart.getName()))
             {
                 int index = msString.lastIndexOf(cPart.getName(), ".", StringComparison.ORDINAL);
@@ -291,7 +291,7 @@ class DocxWriter implements IDocumentWriter
                 // For nested custom parts apply preserved relation identifiers.
                 addInnerRelationExplicitly(pPart, cPart);
 
-                // WORDSNET-22604 If OpcPackagePart already exists, just do nothing.
+                // FIX 22604 If OpcPackagePart already exists, just do nothing.
                 if (!getPackage().getParts().contains(cPart.getName()))
                 {
                     OpcPackagePart opcPart = getPackage().createChildPart(
@@ -305,7 +305,7 @@ class DocxWriter implements IDocumentWriter
                     // "GetBuffer" throws UnauthorizedAccessException.
                     opcPart.setStream(new MemoryStream(cPart.getData(), 0, cPart.getData().length, true, true));
 
-                    // WORDSNET-10389 Custom parts can has relationships with another parts recursively.
+                    // FIX 10389. Custom parts can has relationships with another parts recursively.
                     writePackageCustomParts(opcPart.getName(), nonCustomPartNames);
                 }
             }

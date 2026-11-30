@@ -60,7 +60,7 @@ import com.aspose.Debug;
         // If first is recognized as a built-in style, we have to recognize others as custom styles.
         if (styles.contains(styleIdentifier))
         {
-            // WORDSNET-22587 Actually, Word takes only last occured built-in style. But for the moment this done
+            // FIX 22587. Actually, Word takes only last occured built-in style. But for the moment this done
             // only for DOCX and WML and all other formats should be checked additionally because of various
             // specifics in different formats. For example, see RK comments in call of this method for ODT.
             if (isReplaceExistingBuiltInStyle)

@@ -14,7 +14,7 @@ import com.aspose.RandomUtil;
 import com.aspose.DrColor;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.FormatterPal;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.EnumUtilPal;
 
 
@@ -70,8 +70,8 @@ class SdtPlaceholderManager
         if (!"".equals(tag.getPlaceholderName()))
             placeholder = getPlaceholderByName(tag);
 
-        // WORDSNET-15953 System.InvalidOperationException throws StructuredDocumentTag.PlaceholderName.
-        // If SdtPlaceholderManager doesn't contain placeholder then try to find it in GlossaryDocument
+        //// FIX 15953 - System.InvalidOperationException throws StructuredDocumentTag.PlaceholderName.
+        //// If SdtPlaceholderManager doesn't contain placeholder then try to find it in GlossaryDocument
         if (placeholder == null)
         {
             for (BuildingBlock buildingBlock : (Iterable<BuildingBlock>) getGlossary().getBuildingBlocks())
@@ -460,7 +460,7 @@ class SdtPlaceholderManager
     /// Stores placeholder name to building block mapping,
     /// used during placeholder lookup.
     /// </summary>
-    private /*final*/ HashMap<String, BuildingBlock> mNameCache = new HashMap<String, BuildingBlock>();
+    private /*final*/ LinkedHashMap<String, BuildingBlock> mNameCache = new LinkedHashMap<String, BuildingBlock>();
 
     private /*final*/ ReferenceCounter mPlaceholderCounter = new ReferenceCounter();
 

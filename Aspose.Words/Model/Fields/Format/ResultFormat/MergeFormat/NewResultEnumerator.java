@@ -142,7 +142,7 @@ class NewResultEnumerator extends ResultEnumerator
 
     private static boolean moveToTable(ResultEnumerator enumerator) throws Exception
     {
-        // WORDSNET-19826 If the enumerator is suspended, there's no point in MoveNext() because it causes infinite loop.
+        // DV FIX 19826 - If the enumerator is suspended, there's no point in MoveNext() because it causes infinite loop.
         if (enumerator.isSuspended())
             return enumerator.isCurrentTokenTable();
 
@@ -225,7 +225,7 @@ class NewResultEnumerator extends ResultEnumerator
             mLastInsertedRun = new Run(mRunToEdit.getDocument(), "", mergeRunPr(runPr, mRunToEdit.getRunPr()));
             mRunToEdit.insertPrevious(mLastInsertedRun);
 
-            // WORDSNET-16372 Apply old formatting to STD container.
+            // WORDSNET-16372: Apply old formatting to STD container.
             if (mRunToEdit.getParentNode().getNodeType() == NodeType.STRUCTURED_DOCUMENT_TAG)
             {
                 StructuredDocumentTag std = (StructuredDocumentTag)mRunToEdit.getParentNode();
@@ -280,7 +280,7 @@ class NewResultEnumerator extends ResultEnumerator
 
         if (trimRevisions)
         {
-            // WORDSNET-18892 Trim result nodes revisions.
+            // WORDSNET-18892: Trim result nodes revisions.
             result.remove(RevisionAttr.DELETE_REVISION);
             result.remove(RevisionAttr.INSERT_REVISION);
             result.acceptFormatRevision();

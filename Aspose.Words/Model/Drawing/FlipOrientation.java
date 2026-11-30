@@ -8,29 +8,31 @@ package com.aspose.words;
 import java.util.Set;
 
 
-/// <summary>
-/// Possible values for the orientation of a shape.
-/// </summary>
-/// <seealso cref="ShapeBase.FlipOrientation"/>
+/**
+ * Possible values for the orientation of a shape.
+ *
+ * @see com.aspose.words.ShapeBase#getFlipOrientation()
+ * @see com.aspose.words.ShapeBase#setFlipOrientation(int)
+ */
 public /*enum*/ final class FlipOrientation
 {
     private FlipOrientation(){}
     
-    /// <summary>
-    /// Coordinates are not flipped.
-    /// </summary>
+    /**
+     * Coordinates are not flipped.
+     */
     public static final int NONE = 0x00;
-    /// <summary>
-    /// Flip along the y-axis, reversing the x-coordinates.
-    /// </summary>
+    /**
+     * Flip along the y-axis, reversing the x-coordinates.
+     */
     public static final int HORIZONTAL = 0x01;
-    /// <summary>
-    /// Flip along the x-axis, reversing the y-coordinates.
-    /// </summary>
+    /**
+     * Flip along the x-axis, reversing the y-coordinates.
+     */
     public static final int VERTICAL = 0x02;
-    /// <summary>
-    /// Flip along both the y- and x-axis.
-    /// </summary>
+    /**
+     * Flip along both the y- and x-axis.
+     */
     public static final int BOTH = 0x03;
     
     /// <summary>

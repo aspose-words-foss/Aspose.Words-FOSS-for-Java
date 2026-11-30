@@ -151,7 +151,7 @@ class MarkdownParagraphWriter
                 case '.':
                 {
                     // See TestListEscaping for more details.
-                    // WORDSNET-25298 Consider 'isNeedEscaping' option.
+                    // FIX 25298. Consider 'isNeedEscaping' option.
                     if (isNeedEscaping &&
                         (getBlockType(getCurrentLine() + ".") == BlockType.ORDERED_LIST_ITEM) && (!mParagraph.isListItem()))
                     {
@@ -273,7 +273,7 @@ class MarkdownParagraphWriter
                 case BlockType.BULLET_LIST_ITEM:
                 case BlockType.ORDERED_LIST_ITEM:
                 {
-                    // WORDSNET-24544 A new save option is introduced, consider it.
+                    // FIX 24544. A new save option is introduced, consider it.
                     if (mWriter.getSaveOptions().getListExportMode() == MarkdownListExportMode.PLAIN_TEXT)
                         break;
 
@@ -312,7 +312,7 @@ class MarkdownParagraphWriter
                 }
                 case BlockType.ATX_HEADING:
                 {
-                    // WORDSNET-25705 Do not override first occurred Heading style with any possible parent Heading style.
+                    // FIX 25705. Do not override first occurred Heading style with any possible parent Heading style.
                     if (mAtxHeading == null)
                         mAtxHeading = style;
                     break;
@@ -339,7 +339,7 @@ class MarkdownParagraphWriter
             style = style.getBaseStyle();
         }
 
-        // WORDSNET-19780 Append BlockQuote defined in HtmlBlock of the paragraph, if any.
+        // FIX 19780. Append BlockQuote defined in HtmlBlock of the paragraph, if any.
         if (mParagraph.getHtmlBlockQuoteLevel() > 0)
         {
             mQuoteLevel = mParagraph.getHtmlBlockQuoteLevel() - 1;
@@ -459,7 +459,7 @@ class MarkdownParagraphWriter
     /// </summary>
     private void updateStylesMarkers() throws Exception
     {
-        // WORDSNET-24544 A new save option is introduced, consider it.
+        // FIX 24544 A new save option is introduced, consider it.
         if (isMarkdownListItem() && (mWriter.getSaveOptions().getListExportMode() == MarkdownListExportMode.MARKDOWN_SYNTAX))
         {
             updateListLabels();
@@ -629,7 +629,7 @@ class MarkdownParagraphWriter
         {
             if (isInCell())
             {
-                // WORDSNET-20407 Headings are not allowed inside cells in markdown.
+                // FIX 20407. Headings are not allowed inside cells in markdown.
                 // Write them as corresponding <h1>-<h6> HTML tags.
                 writeHtmlHeading(true);
             }
@@ -661,12 +661,12 @@ class MarkdownParagraphWriter
         if ((listId == 0) || (mWriter.getSaveOptions().getListExportMode() == MarkdownListExportMode.PLAIN_TEXT))
             return "";
 
-        // WORDSNET-22782 Consider style reference.
+        // FIX 22782. Consider style reference.
         List list = getDocument().getLists().fetchListByListIdResolveStyleReference(listId);
 
         boolean isBulletList = (list.getListDef().getLevels().get(0).getNumberStyle() == NumberStyle.BULLET);
 
-        // WORDSNET-20409 Lists are not allowed inside tables,
+        // FIX 20409. Lists are not allowed inside tables,
         // so take actual list label of the numbered paragraph.
         if (isInCell() && !isBulletList)
         {
@@ -805,14 +805,14 @@ class MarkdownParagraphWriter
     {
         Debug.assertTrue((contentLine != null) && (contentLine.length() > 0));
 
-        // WORDSNET-20408 Also ignore tables as there cannot be any other markdown features.
+        // FIX 20408. Also ignore tables as there cannot be any other markdown features.
         if (isFencedCode() || isHorizontalRule() || isInCell())
             return;
 
         // Avoid possible indentation code.
         StringUtil.trimStart(contentLine);
 
-        // WORDSNET-20394 Skip completely empty lines as there is nothing to escape.
+        // FIX 20394. Skip completely empty lines as there is nothing to escape.
         if (contentLine.length() == 0)
             return;
 
@@ -1018,7 +1018,7 @@ class MarkdownParagraphWriter
         Debug.assertTrue(isMarkdownListItem());
 
         int listId = mParagraph.getParaPr().getListId();
-        // WORDSNET-23981 Get list considering style reference.
+        // FIX 23981. Get list considering style reference.
         List list = getDocument().getLists().fetchListByListIdResolveStyleReference(listId);
 
         return (list.getListDef().getLevels().get(0).getNumberStyle() == NumberStyle.ARABIC);
@@ -1126,7 +1126,7 @@ class MarkdownParagraphWriter
     {
         if (mDirectListLabel == null)
         {
-            // WORDSNET-21727 There can be situation when there are numbered styles, but no one of them is started
+            // FIX 21727. There can be situation when there are numbered styles, but no one of them is started
             // from 'List' and no direct listId is specified at the paragraph. In this case the paragraph is
             // still numbered and we need to set direct list label.
             if (mParagraph.getParaPr().contains(ParaAttr.LIST_ID))
@@ -1150,7 +1150,7 @@ class MarkdownParagraphWriter
                         if (listId == 0)
                             listId = curListId;
 
-                        // WORDSNET-22782 Check also whether style is set explicitly to not a list item.
+                        // FIX 22782. Check also whether style is set explicitly to not a list item.
                         if ((curListId == 0) || msString.startsWith(style.getName(), MarkdownUtil.LIST_STYLE_NAME, StringComparison.ORDINAL))
                         {
                             mDirectListLabel = "";

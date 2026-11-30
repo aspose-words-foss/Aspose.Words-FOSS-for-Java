@@ -7,26 +7,26 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies the unit of measurement for the preferred width of a table or cell.
-/// </summary>
-/// <seealso cref="PreferredWidth"/>
+/**
+ * Specifies the unit of measurement for the preferred width of a table or cell.
+ *
+ * @see com.aspose.words.PreferredWidth
+ */
 public /*enum*/ final class PreferredWidthType
 {
     private PreferredWidthType(){}
     
-    /// <summary>
-    /// The preferred width is not specified. The actual width of the table or cell is either specified using the explicit width or 
-    /// will be determined automatically by the table layout algorithm when the table is displayed, depending on the table auto fit setting.
-    /// </summary>
+    /**
+     * The preferred width is not specified. The actual width of the table or cell is either specified using the explicit width or will be determined automatically by the table layout algorithm when the table is displayed, depending on the table auto fit setting.
+     */
     public static final int AUTO = 1;
-    /// <summary>
-    /// Measure the current item width using a specified percentage.
-    /// </summary>
+    /**
+     * Measure the current item width using a specified percentage.
+     */
     public static final int PERCENT = 2;
-    /// <summary>
-    /// Measure the current item width using a specified number of points (1/72 inch).
-    /// </summary>
+    /**
+     * Measure the current item width using a specified number of points (1/72 inch).
+     */
     public static final int POINTS = 3;
     
     /// <summary>

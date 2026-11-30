@@ -6,30 +6,34 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Allows to specify the direction to flow the text in a document.
-/// </summary>
+/**
+ * Allows to specify the direction to flow the text in a document.
+ */
 public /*enum*/ final class DocumentDirection
 {
     private DocumentDirection(){}
     
-    /// <summary>
-    /// Left to right direction.  
-    /// </summary>
+    /**
+     * Left to right direction.
+     */
     public static final int LEFT_TO_RIGHT = 0;
 
-    /// <summary>
-    /// Right to left direction.
-    /// </summary>
+    /**
+     * Right to left direction.
+     */
     public static final int RIGHT_TO_LEFT = 1;
     
-    /// <summary>
-    /// Auto-detect direction.
-    /// </summary>
-    /// <remarks>
-    /// When this option is selected and text contains characters belonging to RTL scripts,
-    /// the document direction will be set automatically to RTL.
-    /// </remarks>
+    /**
+     * Auto-detect direction.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * When this option is selected and text contains characters belonging to RTL scripts, the document direction will be set automatically to RTL.
+     * </p>
+     */
     public static final int AUTO = 2;
     
     /// <summary>

@@ -7,1151 +7,1146 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies the editing language.
-/// </summary>
-/// <dev>
-/// https://msdn.microsoft.com/en-us/library/windows/desktop/dd318693(v=vs.85).aspx
-/// and also
-/// https://ss64.com/locale.html
-/// </dev>
+/**
+ * Specifies the editing language.
+ */
 public /*enum*/ final class EditingLanguage
 {
     private EditingLanguage(){}
     
-    /// <summary>
-    /// Language: Afrikaans
-    /// </summary>
+    /**
+     * Language: Afrikaans
+     */
     public static final int AFRIKAANS = 0x0436;
 
-    /// <summary>
-    /// Language: Albanian
-    /// </summary>
+    /**
+     * Language: Albanian
+     */
     public static final int ALBANIAN = 0x041C;
 
-    /// <summary>
-    /// Language: Alsatian
-    /// </summary>
+    /**
+     * Language: Alsatian
+     */
     public static final int ALSATIAN = 0x0484;
 
-    /// <summary>
-    /// Language: Amharic
-    /// </summary>
+    /**
+     * Language: Amharic
+     */
     public static final int AMHARIC = 0x045E;
 
-    /// <summary>
-    /// Language: Arabic (Algeria)
-    /// </summary>
+    /**
+     * Language: Arabic (Algeria)
+     */
     public static final int ARABIC_ALGERIA = 0x1401;
 
-    /// <summary>
-    /// Language: Arabic (Bahrain)
-    /// </summary>
+    /**
+     * Language: Arabic (Bahrain)
+     */
     public static final int ARABIC_BAHRAIN = 0x3C01;
 
-    /// <summary>
-    /// Language: Arabic (Egypt)
-    /// </summary>
+    /**
+     * Language: Arabic (Egypt)
+     */
     public static final int ARABIC_EGYPT = 0x0C01;
 
-    /// <summary>
-    /// Language: Arabic (Iraq)
-    /// </summary>
+    /**
+     * Language: Arabic (Iraq)
+     */
     public static final int ARABIC_IRAQ = 0x0801;
 
-    /// <summary>
-    /// Language: Arabic (Jordan)
-    /// </summary>
+    /**
+     * Language: Arabic (Jordan)
+     */
     public static final int ARABIC_JORDAN = 0x2C01;
 
-    /// <summary>
-    /// Language: Arabic (Kuwait)
-    /// </summary>
+    /**
+     * Language: Arabic (Kuwait)
+     */
     public static final int ARABIC_KUWAIT = 0x3401;
 
-    /// <summary>
-    /// Language: Arabic (Lebanon)
-    /// </summary>
+    /**
+     * Language: Arabic (Lebanon)
+     */
     public static final int ARABIC_LEBANON = 0x3001;
 
-    /// <summary>
-    /// Language: Arabic (Libya)
-    /// </summary>
+    /**
+     * Language: Arabic (Libya)
+     */
     public static final int ARABIC_LIBYA = 0x1001;
 
-    /// <summary>
-    /// Language: Arabic (Morocco)
-    /// </summary>
+    /**
+     * Language: Arabic (Morocco)
+     */
     public static final int ARABIC_MOROCCO = 0x1801;
 
-    /// <summary>
-    /// Language: Arabic (Oman)
-    /// </summary>
+    /**
+     * Language: Arabic (Oman)
+     */
     public static final int ARABIC_OMAN = 0x2001;
 
-    /// <summary>
-    /// Language: Arabic (Qatar)
-    /// </summary>
+    /**
+     * Language: Arabic (Qatar)
+     */
     public static final int ARABIC_QATAR = 0x4001;
 
-    /// <summary>
-    /// Language: Arabic (Saudi Arabia)
-    /// </summary>
+    /**
+     * Language: Arabic (Saudi Arabia)
+     */
     public static final int ARABIC_SAUDI_ARABIA = 0x0401;
 
-    /// <summary>
-    /// Language: Arabic (Syria)
-    /// </summary>
+    /**
+     * Language: Arabic (Syria)
+     */
     public static final int ARABIC_SYRIA = 0x2801;
 
-    /// <summary>
-    /// Language: Arabic (Tunisia)
-    /// </summary>
+    /**
+     * Language: Arabic (Tunisia)
+     */
     public static final int ARABIC_TUNISIA = 0x1C01;
 
-    /// <summary>
-    /// Language: Arabic (United Arab Emirates)
-    /// </summary>
+    /**
+     * Language: Arabic (United Arab Emirates)
+     */
     public static final int ARABIC_UAE = 0x3801;
 
-    /// <summary>
-    /// Language: Arabic (Yemen)
-    /// </summary>
+    /**
+     * Language: Arabic (Yemen)
+     */
     public static final int ARABIC_YEMEN = 0x2401;
 
-    /// <summary>
-    /// Language: Armenian
-    /// </summary>
+    /**
+     * Language: Armenian
+     */
     public static final int ARMENIAN = 0x042B;
 
-    /// <summary>
-    /// Language: Assamese
-    /// </summary>
+    /**
+     * Language: Assamese
+     */
     public static final int ASSAMESE = 0x044D;
 
-    /// <summary>
-    /// Language: Azerbaijani (Cyrillic)
-    /// </summary>
+    /**
+     * Language: Azerbaijani (Cyrillic)
+     */
     public static final int AZERBAIJANI_CYRILLIC = 0x082C;
 
-    /// <summary>
-    /// Language: Azerbaijani (Latin)
-    /// </summary>
+    /**
+     * Language: Azerbaijani (Latin)
+     */
     public static final int AZERBAIJANI_LATIN = 0x042C;
 
-    /// <summary>
-    /// Language: Bangla (Bangladesh)
-    /// </summary>
+    /**
+     * Language: Bangla (Bangladesh)
+     */
     public static final int BANGLA_BANGLADESH = 0x0845;
 
-    /// <summary>
-    /// Language: Bangla (India)
-    /// </summary>
+    /**
+     * Language: Bangla (India)
+     */
     public static final int BANGLA_INDIA = 0x0445;
 
-    /// <summary>
-    /// Language: Bashkir
-    /// </summary>
+    /**
+     * Language: Bashkir
+     */
     public static final int BASHKIR = 0x046D;
 
-    /// <summary>
-    /// Language: Basque
-    /// </summary>
+    /**
+     * Language: Basque
+     */
     public static final int BASQUE = 0x042D;
 
-    /// <summary>
-    /// Language: Belarusian
-    /// </summary>
+    /**
+     * Language: Belarusian
+     */
     public static final int BELARUSIAN = 0x0423;
 
-    /// <summary>
-    /// Language: Bosnian (Cyrillic)
-    /// </summary>
+    /**
+     * Language: Bosnian (Cyrillic)
+     */
     public static final int BOSNIAN_CYRILLIC = 0x201A;
 
-    /// <summary>
-    /// Language: Bosnian (Latin)
-    /// </summary>
+    /**
+     * Language: Bosnian (Latin)
+     */
     public static final int BOSNIAN_LATIN = 0x141A;
 
-    /// <summary>
-    /// Language: Breton
-    /// </summary>
+    /**
+     * Language: Breton
+     */
     public static final int BRETON = 0x047E;
 
-    /// <summary>
-    /// Language: Bulgarian
-    /// </summary>
+    /**
+     * Language: Bulgarian
+     */
     public static final int BULGARIAN = 0x0402;
 
-    /// <summary>
-    /// Language: Burmese
-    /// </summary>
+    /**
+     * Language: Burmese
+     */
     public static final int BURMESE = 0x0455;
 
-    /// <summary>
-    /// Language: Catalan
-    /// </summary>
+    /**
+     * Language: Catalan
+     */
     public static final int CATALAN = 0x0403;
 
-    /// <summary>
-    /// Language: Central Kurdish (Iraq)
-    /// </summary>
+    /**
+     * Language: Central Kurdish (Iraq)
+     */
     public static final int CENTRAL_KURDISH_IRAQ = 0x0492;
 
-    /// <summary>
-    /// Language: Cherokee
-    /// </summary>
+    /**
+     * Language: Cherokee
+     */
     public static final int CHEROKEE = 0x045C;
 
-    /// <summary>
-    /// Language: Chinese (Hong Kong)
-    /// </summary>
+    /**
+     * Language: Chinese (Hong Kong)
+     */
     public static final int CHINESE_HONG_KONG = 0x0C04;
 
-    /// <summary>
-    /// Language: Chinese (Macao)
-    /// </summary>
+    /**
+     * Language: Chinese (Macao)
+     */
     public static final int CHINESE_MACAO = 0x1404;
 
-    /// <summary>
-    /// Language: Chinese (PRC)
-    /// </summary>
+    /**
+     * Language: Chinese (PRC)
+     */
     public static final int CHINESE_PRC = 0x0804;
 
-    /// <summary>
-    /// Language: Chinese (Singapore)
-    /// </summary>
+    /**
+     * Language: Chinese (Singapore)
+     */
     public static final int CHINESE_SINGAPORE = 0x1004;
 
-    /// <summary>
-    /// Language: Chinese (Taiwan)
-    /// </summary>
+    /**
+     * Language: Chinese (Taiwan)
+     */
     public static final int CHINESE_TAIWAN = 0x0404;
 
-    /// <summary>
-    /// Language: Corsican
-    /// </summary>
+    /**
+     * Language: Corsican
+     */
     public static final int CORSICAN = 0x483;
 
-    /// <summary>
-    /// Language: Croatian (Bosnia and Herzegovina)
-    /// </summary>
+    /**
+     * Language: Croatian (Bosnia and Herzegovina)
+     */
     public static final int CROATIAN_BOZNIA_AND_HERZEGOVINA = 0x101A;
 
-    /// <summary>
-    /// Language: Croatian
-    /// </summary>
+    /**
+     * Language: Croatian
+     */
     public static final int CROATIAN = 0x041A;
 
-    /// <summary>
-    /// Language: Czech
-    /// </summary>
+    /**
+     * Language: Czech
+     */
     public static final int CZECH = 0x0405;
 
-    /// <summary>
-    /// Language: Danish
-    /// </summary>
+    /**
+     * Language: Danish
+     */
     public static final int DANISH = 0x0406;
 
-    /// <summary>
-    /// Language: Divehi
-    /// </summary>
+    /**
+     * Language: Divehi
+     */
     public static final int DIVEHI = 0x0465;
 
-    /// <summary>
-    /// Language: Dutch (Belgium)
-    /// </summary>
+    /**
+     * Language: Dutch (Belgium)
+     */
     public static final int DUTCH_BELGIUM = 0x0813;
 
-    /// <summary>
-    /// Language: Dutch (Netherlands)
-    /// </summary>
+    /**
+     * Language: Dutch (Netherlands)
+     */
     public static final int DUTCH_NETHERLANDS = 0x0413;
 
-    /// <summary>
-    /// Language: Edo
-    /// </summary>
+    /**
+     * Language: Edo
+     */
     public static final int EDO = 0x0466;
 
-    /// <summary>
-    /// Language: English (Australia)
-    /// </summary>
+    /**
+     * Language: English (Australia)
+     */
     public static final int ENGLISH_AUSTRALIA = 0x0C09;
 
-    /// <summary>
-    /// Language: English (Belize)
-    /// </summary>
+    /**
+     * Language: English (Belize)
+     */
     public static final int ENGLISH_BELIZE = 0x2809;
 
-    /// <summary>
-    /// Language: English (Canada)
-    /// </summary>
+    /**
+     * Language: English (Canada)
+     */
     public static final int ENGLISH_CANADA = 0x1009;
 
-    /// <summary>
-    /// Language: English (Caribbean)
-    /// </summary>
+    /**
+     * Language: English (Caribbean)
+     */
     public static final int ENGLISH_CARIBBEAN = 0x2409;
 
-    /// <summary>
-    /// Language: English (Hong Kong)
-    /// </summary>
+    /**
+     * Language: English (Hong Kong)
+     */
     public static final int ENGLISH_HONG_KONG = 0x3C09;
 
-    /// <summary>
-    /// Language: English (India)
-    /// </summary>
+    /**
+     * Language: English (India)
+     */
     public static final int ENGLISH_INDIA = 0x4009;
 
-    /// <summary>
-    /// Language: English (Indonesia)
-    /// </summary>
+    /**
+     * Language: English (Indonesia)
+     */
     public static final int ENGLISH_INDONESIA = 0x3809;
 
-    /// <summary>
-    /// Language: English (Ireland)
-    /// </summary>
+    /**
+     * Language: English (Ireland)
+     */
     public static final int ENGLISH_IRELAND = 0x1809;
 
-    /// <summary>
-    /// Language: English (Jamaica)
-    /// </summary>
+    /**
+     * Language: English (Jamaica)
+     */
     public static final int ENGLISH_JAMAICA = 0x2009;
 
-    /// <summary>
-    /// Language: English (Malaysia)
-    /// </summary>
+    /**
+     * Language: English (Malaysia)
+     */
     public static final int ENGLISH_MALAYSIA = 0x4409;
 
-    /// <summary>
-    /// Language: English (New Zealand)
-    /// </summary>
+    /**
+     * Language: English (New Zealand)
+     */
     public static final int ENGLISH_NEW_ZEALAND = 0x1409;
 
-    /// <summary>
-    /// Language: English (Philippines)
-    /// </summary>
+    /**
+     * Language: English (Philippines)
+     */
     public static final int ENGLISH_PHILIPPINES = 0x3409;
 
-    /// <summary>
-    /// Language: English (Singapore)
-    /// </summary>
+    /**
+     * Language: English (Singapore)
+     */
     public static final int ENGLISH_SINGAPORE = 0x4809;
 
-    /// <summary>
-    /// Language: English (South Africa)
-    /// </summary>
+    /**
+     * Language: English (South Africa)
+     */
     public static final int ENGLISH_SOUTH_AFRICA = 0x1C09;
 
-    /// <summary>
-    /// Language: English (Trinidad and Tobago)
-    /// </summary>
+    /**
+     * Language: English (Trinidad and Tobago)
+     */
     public static final int ENGLISH_TRINIDAD_AND_TOBAGO = 0x2C09;
 
-    /// <summary>
-    /// Language: English (UK)
-    /// </summary>
+    /**
+     * Language: English (UK)
+     */
     public static final int ENGLISH_UK = 0x0809;
 
-    /// <summary>
-    /// Language: English (US)
-    /// </summary>
+    /**
+     * Language: English (US)
+     */
     public static final int ENGLISH_US = 0x0409;
 
-    /// <summary>
-    /// Language: English (Zimbabwe)
-    /// </summary>
+    /**
+     * Language: English (Zimbabwe)
+     */
     public static final int ENGLISH_ZIMBABWE = 0x3009;
 
-    /// <summary>
-    /// Language: Estonian
-    /// </summary>
+    /**
+     * Language: Estonian
+     */
     public static final int ESTONIAN = 0x0425;
 
-    /// <summary>
-    /// Language: Faeroese
-    /// </summary>
+    /**
+     * Language: Faeroese
+     */
     public static final int FAEROESE = 0x0438;
 
-    /// <summary>
-    /// Language: Filipino
-    /// </summary>
+    /**
+     * Language: Filipino
+     */
     public static final int FILIPINO = 0x0464;
 
-    /// <summary>
-    /// Language: Finnish
-    /// </summary>
+    /**
+     * Language: Finnish
+     */
     public static final int FINNISH = 0x040B;
 
-    /// <summary>
-    /// Language: French (Belgium)
-    /// </summary>
+    /**
+     * Language: French (Belgium)
+     */
     public static final int FRENCH_BELGIUM = 0x080C;
 
-    /// <summary>
-    /// Language: French (Canada)
-    /// </summary>
+    /**
+     * Language: French (Canada)
+     */
     public static final int FRENCH_CANADA = 0x0C0C;
 
-    /// <summary>
-    /// Language: French (France)
-    /// </summary>
+    /**
+     * Language: French (France)
+     */
     public static final int FRENCH_FRANCE = 0x040C;
 
-    /// <summary>
-    /// Language: French (Luxembourg)
-    /// </summary>
+    /**
+     * Language: French (Luxembourg)
+     */
     public static final int FRENCH_LUXEMBOURG = 0x140C;
 
-    /// <summary>
-    /// Language: French (Monaco)
-    /// </summary>
+    /**
+     * Language: French (Monaco)
+     */
     public static final int FRENCH_MONACO = 0x180C;
 
-    /// <summary>
-    /// Language: French (Switzerland)
-    /// </summary>
+    /**
+     * Language: French (Switzerland)
+     */
     public static final int FRENCH_SWITZERLAND = 0x100C;
 
-    /// <summary>
-    /// Language: Frisian
-    /// </summary>
+    /**
+     * Language: Frisian
+     */
     public static final int FRISIAN = 0x0462;
 
-    /// <summary>
-    /// Language: Fulah (Latin, Senegal)
-    /// </summary>
+    /**
+     * Language: Fulah (Latin, Senegal)
+     */
     public static final int FULAH_LATIN_SENEGAL = 0x0867;
 
-    /// <summary>
-    /// Language: Fulah (Nigeria)
-    /// </summary>
+    /**
+     * Language: Fulah (Nigeria)
+     */
     public static final int FULAH_NIGERIA = 0x0467;
 
-    /// <summary>
-    /// Language: Galician
-    /// </summary>
+    /**
+     * Language: Galician
+     */
     public static final int GALICIAN = 0x0456;
 
-    /// <summary>
-    /// Language: Georgian
-    /// </summary>
+    /**
+     * Language: Georgian
+     */
     public static final int GEORGIAN = 0x0437;
 
-    /// <summary>
-    /// Language: German (Austria)
-    /// </summary>
+    /**
+     * Language: German (Austria)
+     */
     public static final int GERMAN_AUSTRIA = 0x0C07;
 
-    /// <summary>
-    /// Language: German (Germany)
-    /// </summary>
+    /**
+     * Language: German (Germany)
+     */
     public static final int GERMAN_GERMANY = 0x0407;
 
-    /// <summary>
-    /// Language: German (Liechtenstein)
-    /// </summary>
+    /**
+     * Language: German (Liechtenstein)
+     */
     public static final int GERMAN_LIECHTENSTEIN = 0x1407;
 
-    /// <summary>
-    /// Language: German (Luxembourg)
-    /// </summary>
+    /**
+     * Language: German (Luxembourg)
+     */
     public static final int GERMAN_LUXEMBOURG = 0x1007;
 
-    /// <summary>
-    /// Language: German (Switzerland)
-    /// </summary>
+    /**
+     * Language: German (Switzerland)
+     */
     public static final int GERMAN_SWITZERLAND = 0x0807;
 
-    /// <summary>
-    /// Language: Greek
-    /// </summary>
+    /**
+     * Language: Greek
+     */
     public static final int GREEK = 0x0408;
 
-    /// <summary>
-    /// Language: Greenlandic
-    /// </summary>
+    /**
+     * Language: Greenlandic
+     */
     public static final int GREENLANDIC = 0x046F;
 
-    /// <summary>
-    /// Language: Guarani
-    /// </summary>
+    /**
+     * Language: Guarani
+     */
     public static final int GUARANI = 0x0474;
 
-    /// <summary>
-    /// Language: Gujarati
-    /// </summary>
+    /**
+     * Language: Gujarati
+     */
     public static final int GUJARATI = 0x0447;
 
-    /// <summary>
-    /// Language: Hausa
-    /// </summary>
+    /**
+     * Language: Hausa
+     */
     public static final int HAUSA = 0x0468;
 
-    /// <summary>
-    /// Language: Hawaiian
-    /// </summary>
+    /**
+     * Language: Hawaiian
+     */
     public static final int HAWAIIAN = 0x0475;
 
-    /// <summary>
-    /// Language: Hebrew
-    /// </summary>
+    /**
+     * Language: Hebrew
+     */
     public static final int HEBREW = 0x040D;
 
-    /// <summary>
-    /// Language: Hindi
-    /// </summary>
+    /**
+     * Language: Hindi
+     */
     public static final int HINDI = 0x0439;
 
-    /// <summary>
-    /// Language: Hungarian
-    /// </summary>
+    /**
+     * Language: Hungarian
+     */
     public static final int HUNGARIAN = 0x040E;
 
-    /// <summary>
-    /// Language: Icelandic
-    /// </summary>
+    /**
+     * Language: Icelandic
+     */
     public static final int ICELANDIC = 0x040F;
 
-    /// <summary>
-    /// Language: Igbo
-    /// </summary>
+    /**
+     * Language: Igbo
+     */
     public static final int IGBO = 0x0470;
 
-    /// <summary>
-    /// Language: Inari Sami (Finland)
-    /// </summary>
+    /**
+     * Language: Inari Sami (Finland)
+     */
     public static final int INARI_SAMI_FINLAND = 0x243B;
 
-    /// <summary>
-    /// Language: Indonesian
-    /// </summary>
+    /**
+     * Language: Indonesian
+     */
     public static final int INDONESIAN = 0x0421;
 
-    /// <summary>
-    /// Language: Inuktitut (Latin)
-    /// </summary>
+    /**
+     * Language: Inuktitut (Latin)
+     */
     public static final int INUKTITUT_LATIN = 0x7C5D;
 
-    /// <summary>
-    /// Language: Inuktitut (Syllabics)
-    /// </summary>
+    /**
+     * Language: Inuktitut (Syllabics)
+     */
     public static final int INUKTITUT_SYLLABICS = 0x785D;
 
-    /// <summary>
-    /// Language: Irish
-    /// </summary>
+    /**
+     * Language: Irish
+     */
     public static final int IRISH = 0x083C;
 
-    /// <summary>
-    /// Language: IsiXhosa
-    /// </summary>
+    /**
+     * Language: IsiXhosa
+     */
     public static final int ISI_XHOSA = 0x0434;
 
-    /// <summary>
-    /// Language: IsiZulu
-    /// </summary>
+    /**
+     * Language: IsiZulu
+     */
     public static final int ISI_ZULU = 0x0435;
 
-    /// <summary>
-    /// Language: Italian (Italy)
-    /// </summary>
+    /**
+     * Language: Italian (Italy)
+     */
     public static final int ITALIAN_ITALY = 0x0410;
 
-    /// <summary>
-    /// Language: Italian (Switzerland)
-    /// </summary>
+    /**
+     * Language: Italian (Switzerland)
+     */
     public static final int ITALIAN_SWITZERLAND = 0x0810;
 
-    /// <summary>
-    /// Language: Japanese
-    /// </summary>
+    /**
+     * Language: Japanese
+     */
     public static final int JAPANESE = 0x0411;
 
-    /// <summary>
-    /// Language: Kannada
-    /// </summary>
+    /**
+     * Language: Kannada
+     */
     public static final int KANNADA = 0x044B;
 
-    /// <summary>
-    /// Language: Kanuri
-    /// </summary>
+    /**
+     * Language: Kanuri
+     */
     public static final int KANURI = 0x0471;
 
-    /// <summary>
-    /// Language: Kashmiri
-    /// </summary>
+    /**
+     * Language: Kashmiri
+     */
     public static final int KASHMIRI = 0x0860;
 
-    /// <summary>
-    /// Language: Kashmiri (Arabic)
-    /// </summary>
+    /**
+     * Language: Kashmiri (Arabic)
+     */
     public static final int KASHMIRI_ARABIC = 0x0460;
 
-    /// <summary>
-    /// Language: Kazakh
-    /// </summary>
+    /**
+     * Language: Kazakh
+     */
     public static final int KAZAKH = 0x043F;
 
-    /// <summary>
-    /// Language: Khmer
-    /// </summary>
+    /**
+     * Language: Khmer
+     */
     public static final int KHMER = 0x0453;
 
-    /// <summary>
-    /// Language: Kiche
-    /// </summary>
+    /**
+     * Language: Kiche
+     */
     public static final int KICHE = 0x7C86;
 
-    /// <summary>
-    /// Language: Kinyarwanda
-    /// </summary>
+    /**
+     * Language: Kinyarwanda
+     */
     public static final int KINYARWANDA = 0x0487;
 
-    /// <summary>
-    /// Language: Kiswahili
-    /// </summary>
+    /**
+     * Language: Kiswahili
+     */
     public static final int KISWAHILI = 0x0441;
 
-    /// <summary>
-    /// Language: Konkani
-    /// </summary>
+    /**
+     * Language: Konkani
+     */
     public static final int KONKANI = 0x0457;
 
-    /// <summary>
-    /// Language: Korean
-    /// </summary>
+    /**
+     * Language: Korean
+     */
     public static final int KOREAN = 0x0412;
 
-    /// <summary>
-    /// Language: Kyrgyz
-    /// </summary>
+    /**
+     * Language: Kyrgyz
+     */
     public static final int KYRGYZ = 0x0440;
 
-    /// <summary>
-    /// Language: Lao
-    /// </summary>
+    /**
+     * Language: Lao
+     */
     public static final int LAO = 0x0454;
 
-    /// <summary>
-    /// Language: Latin
-    /// </summary>
+    /**
+     * Language: Latin
+     */
     public static final int LATIN = 0x0476;
 
-    /// <summary>
-    /// Language: Latvian
-    /// </summary>
+    /**
+     * Language: Latvian
+     */
     public static final int LATVIAN = 0x0426;
 
-    /// <summary>
-    /// Language: Lithuanian
-    /// </summary>
+    /**
+     * Language: Lithuanian
+     */
     public static final int LITHUANIAN = 0x0427;
 
-    /// <summary>
-    /// Language: Lower Sorbian
-    /// </summary>
+    /**
+     * Language: Lower Sorbian
+     */
     public static final int LOWER_SORBIAN = 0x7C2E;
 
-    /// <summary>
-    /// Language: Lule Sami (Norway)
-    /// </summary>
+    /**
+     * Language: Lule Sami (Norway)
+     */
     public static final int LULE_SAMI_NORWAY = 0x103B;
 
-    /// <summary>
-    /// Language: Lule Sami (Sweden)
-    /// </summary>
+    /**
+     * Language: Lule Sami (Sweden)
+     */
     public static final int LULE_SAMI_SWEDEN = 0x143B;
 
-    /// <summary>
-    /// Language: Luxembourgish
-    /// </summary>
+    /**
+     * Language: Luxembourgish
+     */
     public static final int LUXEMBOUGISH = 0x046E;
 
-    /// <summary>
-    /// Language: Macedonian
-    /// </summary>
+    /**
+     * Language: Macedonian
+     */
     public static final int MACEDONIAN = 0x042F;
 
-    /// <summary>
-    /// Language: Malay (Malaysia)
-    /// </summary>
+    /**
+     * Language: Malay (Malaysia)
+     */
     public static final int MALAY_MALAYSIA = 0x043E;
 
-    /// <summary>
-    /// Language: Malay (Brunei Darussalam)
-    /// </summary>
+    /**
+     * Language: Malay (Brunei Darussalam)
+     */
     public static final int MALAY_BRUNEI_DARUSSALAM = 0x083E;
 
-    /// <summary>
-    /// Language: Malayalam
-    /// </summary>
+    /**
+     * Language: Malayalam
+     */
     public static final int MALAYALAM = 0x044C;
 
-    /// <summary>
-    /// Language: Maltese
-    /// </summary>
+    /**
+     * Language: Maltese
+     */
     public static final int MALTESE = 0x043A;
 
-    /// <summary>
-    /// Language: Manipuri
-    /// </summary>
+    /**
+     * Language: Manipuri
+     */
     public static final int MANIPURI = 0x0458;
 
-    /// <summary>
-    /// Language: Maori
-    /// </summary>
+    /**
+     * Language: Maori
+     */
     public static final int MAORI = 0x0481;
 
-    /// <summary>
-    /// Language: Mapudungun (Chile)
-    /// </summary>
+    /**
+     * Language: Mapudungun (Chile)
+     */
     public static final int MAPUDUNGUN_CHILE = 0x047A;
 
-    /// <summary>
-    /// Language: Marathi
-    /// </summary>
+    /**
+     * Language: Marathi
+     */
     public static final int MARATHI = 0x044E;
 
-    /// <summary>
-    /// Language: Mohawk
-    /// </summary>
+    /**
+     * Language: Mohawk
+     */
     public static final int MOHAWK = 0x047C;
 
-    /// <summary>
-    /// Language: Mongolian (Cyrillic)
-    /// </summary>
+    /**
+     * Language: Mongolian (Cyrillic)
+     */
     public static final int MONGOLIAN_CYRILLIC = 0x0450;
 
-    /// <summary>
-    /// Language: Mongolian (Mongolian)
-    /// </summary>
+    /**
+     * Language: Mongolian (Mongolian)
+     */
     public static final int MONGOLIAN_MONGOLIAN = 0x0850;
 
-    /// <summary>
-    /// Language: Nepali
-    /// </summary>
+    /**
+     * Language: Nepali
+     */
     public static final int NEPALI = 0x0461;
 
-    /// <summary>
-    /// Language: Northern Sami (Finland)
-    /// </summary>
+    /**
+     * Language: Northern Sami (Finland)
+     */
     public static final int NORTHERN_SAMI_FINLAND = 0x0C3B;
 
-    /// <summary>
-    /// Language: Northern Sami (Norway)
-    /// </summary>
+    /**
+     * Language: Northern Sami (Norway)
+     */
     public static final int NORTHERN_SAMI_NORWAY = 0x043B;
 
-    /// <summary>
-    /// Language: Northern Sami (Sweden)
-    /// </summary>
+    /**
+     * Language: Northern Sami (Sweden)
+     */
     public static final int NORTHERN_SAMI_SWEDEN = 0x083B;
 
-    /// <summary>
-    /// Language: Norwegian Bokmal
-    /// </summary>
+    /**
+     * Language: Norwegian Bokmal
+     */
     public static final int NORWEGIAN_BOKMAL = 0x0414;
 
-    /// <summary>
-    /// Language: Norwegian Nynorsk
-    /// </summary>
+    /**
+     * Language: Norwegian Nynorsk
+     */
     public static final int NORWEGIAN_NYNORSK = 0x0814;
 
-    /// <summary>
-    /// Language: Oriya
-    /// </summary>
+    /**
+     * Language: Oriya
+     */
     public static final int ORIYA = 0x0448;
 
-    /// <summary>
-    /// Language: Oromo
-    /// </summary>
+    /**
+     * Language: Oromo
+     */
     public static final int OROMO = 0x0472;
 
-    /// <summary>
-    /// Language: Papiamentu
-    /// </summary>
+    /**
+     * Language: Papiamentu
+     */
     public static final int PAPIAMENTU = 0x0479;
 
-    /// <summary>
-    /// Language: Pashto
-    /// </summary>
+    /**
+     * Language: Pashto
+     */
     public static final int PASHTO = 0x0463;
 
-    /// <summary>
-    /// Language: Persian
-    /// </summary>
+    /**
+     * Language: Persian
+     */
     public static final int PERSIAN = 0x0429;
 
-    /// <summary>
-    /// Language: Polish
-    /// </summary>
+    /**
+     * Language: Polish
+     */
     public static final int POLISH = 0x0415;
 
-    /// <summary>
-    /// Language: Portuguese (Brazil)
-    /// </summary>
+    /**
+     * Language: Portuguese (Brazil)
+     */
     public static final int PORTUGUESE_BRAZIL = 0x0416;
 
-    /// <summary>
-    /// Language: Portuguese (Portugal)
-    /// </summary>
+    /**
+     * Language: Portuguese (Portugal)
+     */
     public static final int PORTUGUESE_PORTUGAL = 0x0816;
 
-    /// <summary>
-    /// Language: Punjabi (India)
-    /// </summary>
+    /**
+     * Language: Punjabi (India)
+     */
     public static final int PUNJABI_INDIA = 0x0446;
 
-    /// <summary>
-    /// Language: Punjabi (Pakistan)
-    /// </summary>
+    /**
+     * Language: Punjabi (Pakistan)
+     */
     public static final int PUNJABI_PAKISTAN = 0x0846;
 
-    /// <summary>
-    /// Language: Quechua (Bolivia)
-    /// </summary>
+    /**
+     * Language: Quechua (Bolivia)
+     */
     public static final int QUECHUA_BOLIVIA = 0x046B;
 
-    /// <summary>
-    /// Language: Quechua (Ecuador)
-    /// </summary>
+    /**
+     * Language: Quechua (Ecuador)
+     */
     public static final int QUECHUA_ECUADOR = 0x086B;
 
-    /// <summary>
-    /// Language: Quechua (Peru)
-    /// </summary>
+    /**
+     * Language: Quechua (Peru)
+     */
     public static final int QUECHUA_PERU = 0x0C6B;
 
-    /// <summary>
-    /// Language: Romanian
-    /// </summary>
+    /**
+     * Language: Romanian
+     */
     public static final int ROMANIAN = 0x0418;
 
-    /// <summary>
-    /// Language: Romansh
-    /// </summary>
+    /**
+     * Language: Romansh
+     */
     public static final int ROMANSH = 0x0417;
 
-    /// <summary>
-    /// Language: Russian
-    /// </summary>
+    /**
+     * Language: Russian
+     */
     public static final int RUSSIAN = 0x0419;
 
-    /// <summary>
-    /// Language: Sakha
-    /// </summary>
+    /**
+     * Language: Sakha
+     */
     public static final int SAKHA = 0x0485;
 
-    /// <summary>
-    /// Language: Sanskrit
-    /// </summary>
+    /**
+     * Language: Sanskrit
+     */
     public static final int SANSKRIT = 0x044F;
 
-    /// <summary>
-    /// Language: Scottish Gaelic
-    /// </summary>
+    /**
+     * Language: Scottish Gaelic
+     */
     public static final int SCOTTISH_GAELIC = 0x491;
 
-    /// <summary>
-    /// Language: Serbian (Cyrillic, Bosnia and Herzegovina)
-    /// </summary>
+    /**
+     * Language: Serbian (Cyrillic, Bosnia and Herzegovina)
+     */
     public static final int SERBIAN_CYRILLIC_BOSNIA_AND_HERZEGOVINA = 0x1C1A;
 
-    /// <summary>
-    /// Language: Serbian (Cyrillic, Serbia and Montenegro)
-    /// </summary>
+    /**
+     * Language: Serbian (Cyrillic, Serbia and Montenegro)
+     */
     public static final int SERBIAN_CYRILLIC_SERBIA_AND_MONTENEGRO = 0x0C1A;
 
-    /// <summary>
-    /// Language: Serbian (Latin, Bosnia and Herzegovina)
-    /// </summary>
+    /**
+     * Language: Serbian (Latin, Bosnia and Herzegovina)
+     */
     public static final int SERBIAN_LATIN_BOSNIA_AND_HERZEGOVINA = 0x181A;
 
-    /// <summary>
-    /// Language: Serbian (Latin, Serbia and Montenegro)
-    /// </summary>
+    /**
+     * Language: Serbian (Latin, Serbia and Montenegro)
+     */
     public static final int SERBIAN_LATIN_SERBIA_AND_MONTENEGRO = 0x081A;
 
-    /// <summary>
-    /// Language: Sindhi
-    /// </summary>
+    /**
+     * Language: Sindhi
+     */
     public static final int SINDHI = 0x0859;
 
-    /// <summary>
-    /// Language: Sindhi (Devanagari)
-    /// </summary>
+    /**
+     * Language: Sindhi (Devanagari)
+     */
     public static final int SINDHI_DEVANAGARIC = 0x0459;
 
-    /// <summary>
-    /// Language: Sinhalese
-    /// </summary>
+    /**
+     * Language: Sinhalese
+     */
     public static final int SINHALESE = 0x045B;
 
-    /// <summary>
-    /// Language: Slovak
-    /// </summary>
+    /**
+     * Language: Slovak
+     */
     public static final int SLOVAK = 0x041B;
 
-    /// <summary>
-    /// Language: Slovenian
-    /// </summary>
+    /**
+     * Language: Slovenian
+     */
     public static final int SLOVENIAN = 0x0424;
 
-    /// <summary>
-    /// Language: Somali
-    /// </summary>
+    /**
+     * Language: Somali
+     */
     public static final int SOMALI = 0x0477;
 
-    /// <summary>
-    /// Language: Sorbian
-    /// </summary>
+    /**
+     * Language: Sorbian
+     */
     public static final int SORBIAN = 0x042E;
 
-    /// <summary>
-    /// Language: Spanish (Argentina)
-    /// </summary>
+    /**
+     * Language: Spanish (Argentina)
+     */
     public static final int SPANISH_ARGENTINA = 0x2C0A;
 
-    /// <summary>
-    /// Language: Spanish (Bolivia)
-    /// </summary>
+    /**
+     * Language: Spanish (Bolivia)
+     */
     public static final int SPANISH_BOLIVIA = 0x400A;
 
-    /// <summary>
-    /// Language: Spanish (Chile)
-    /// </summary>
+    /**
+     * Language: Spanish (Chile)
+     */
     public static final int SPANISH_CHILE = 0x340A;
 
-    /// <summary>
-    /// Language: Spanish (Colombia)
-    /// </summary>
+    /**
+     * Language: Spanish (Colombia)
+     */
     public static final int SPANISH_COLOMBIA = 0x240A;
 
-    /// <summary>
-    /// Language: Spanish (Costa Rica)
-    /// </summary>
+    /**
+     * Language: Spanish (Costa Rica)
+     */
     public static final int SPANISH_COSTA_RICA = 0x140A;
 
-    /// <summary>
-    /// Language: Spanish (Dominican Republic)
-    /// </summary>
+    /**
+     * Language: Spanish (Dominican Republic)
+     */
     public static final int SPANISH_DOMINICAN_REPUBLIC = 0x1C0A;
 
-    /// <summary>
-    /// Language: Spanish (Ecuador)
-    /// </summary>
+    /**
+     * Language: Spanish (Ecuador)
+     */
     public static final int SPANISH_ECUADOR = 0x300A;
 
-    /// <summary>
-    /// Language: Spanish (El Salvador)
-    /// </summary>
+    /**
+     * Language: Spanish (El Salvador)
+     */
     public static final int SPANISH_EL_SALVADOR = 0x440A;
 
-    /// <summary>
-    /// Language: Spanish (Guatemala)
-    /// </summary>
+    /**
+     * Language: Spanish (Guatemala)
+     */
     public static final int SPANISH_GUATEMALA = 0x100A;
 
-    /// <summary>
-    /// Language: Spanish (Honduras)
-    /// </summary>
+    /**
+     * Language: Spanish (Honduras)
+     */
     public static final int SPANISH_HONDURAS = 0x480A;
 
-    /// <summary>
-    /// Language: Spanish (Mexico)
-    /// </summary>
+    /**
+     * Language: Spanish (Mexico)
+     */
     public static final int SPANISH_MEXICO = 0x080A;
 
-    /// <summary>
-    /// Language: Spanish (Nicaragua)
-    /// </summary>
+    /**
+     * Language: Spanish (Nicaragua)
+     */
     public static final int SPANISH_NICARAGUA = 0x4C0A;
 
-    /// <summary>
-    /// Language: Spanish (Panama)
-    /// </summary>
+    /**
+     * Language: Spanish (Panama)
+     */
     public static final int SPANISH_PANAMA = 0x180A;
 
-    /// <summary>
-    /// Language: Spanish (Paraguay)
-    /// </summary>
+    /**
+     * Language: Spanish (Paraguay)
+     */
     public static final int SPANISH_PARAGUAY = 0x3C0A;
 
-    /// <summary>
-    /// Language: Spanish (Peru)
-    /// </summary>
+    /**
+     * Language: Spanish (Peru)
+     */
     public static final int SPANISH_PERU = 0x280A;
 
-    /// <summary>
-    /// Language: Spanish (Puerto Rico)
-    /// </summary>
+    /**
+     * Language: Spanish (Puerto Rico)
+     */
     public static final int SPANISH_PUERTO_RICO = 0x500A;
 
-    /// <summary>
-    /// Language: Spanish (Spain, Modern Sort)
-    /// </summary>
+    /**
+     * Language: Spanish (Spain, Modern Sort)
+     */
     public static final int SPANISH_SPAIN_MODERN_SORT = 0x0C0A;
 
-    /// <summary>
-    /// Language: Spanish (Spain, Traditional Sort)
-    /// </summary>
+    /**
+     * Language: Spanish (Spain, Traditional Sort)
+     */
     public static final int SPANISH_SPAIN_TRADITIONAL_SORT = 0x040A;
 
-    /// <summary>
-    /// Language: Spanish (Uruguay)
-    /// </summary>
+    /**
+     * Language: Spanish (Uruguay)
+     */
     public static final int SPANISH_URUGUAY = 0x380A;
 
-    /// <summary>
-    /// Language: Spanish (Venezuela)
-    /// </summary>
+    /**
+     * Language: Spanish (Venezuela)
+     */
     public static final int SPANISH_VENEZUELA = 0x200A;
 
-    /// <summary>
-    /// Language: Sutu
-    /// </summary>
+    /**
+     * Language: Sutu
+     */
     public static final int SUTU = 0x0430;
 
-    /// <summary>
-    /// Language: Swedish (Finland)
-    /// </summary>
+    /**
+     * Language: Swedish (Finland)
+     */
     public static final int SWEDISH_FINLAND = 0x081D;
 
-    /// <summary>
-    /// Language: Swedish (Sweden)
-    /// </summary>
+    /**
+     * Language: Swedish (Sweden)
+     */
     public static final int SWEDISH_SWEDEN = 0x041D;
 
-    /// <summary>
-    /// Language: Syriac
-    /// </summary>
+    /**
+     * Language: Syriac
+     */
     public static final int SYRIAC = 0x045A;
 
-    /// <summary>
-    /// Language: Tajik
-    /// </summary>
+    /**
+     * Language: Tajik
+     */
     public static final int TAJIK = 0x0428;
 
-    /// <summary>
-    /// Language: Tamazight
-    /// </summary>
+    /**
+     * Language: Tamazight
+     */
     public static final int TAMAZIGHT = 0x045F;
 
-    /// <summary>
-    /// Language: Tamazight (Latin)
-    /// </summary>
+    /**
+     * Language: Tamazight (Latin)
+     */
     public static final int TAMAZIGHT_LATIN = 0x085F;
 
-    /// <summary>
-    /// Language: Tamil
-    /// </summary>
+    /**
+     * Language: Tamil
+     */
     public static final int TAMIL = 0x0449;
 
-    /// <summary>
-    /// Language: Tatar
-    /// </summary>
+    /**
+     * Language: Tatar
+     */
     public static final int TATAR = 0x0444;
 
-    /// <summary>
-    /// Language: Telugu
-    /// </summary>
+    /**
+     * Language: Telugu
+     */
     public static final int TELUGU = 0x044A;
 
-    /// <summary>
-    /// Language: Thai
-    /// </summary>
+    /**
+     * Language: Thai
+     */
     public static final int THAI = 0x041E;
 
-    /// <summary>
-    /// Language: Tibetan (Bhutan)
-    /// </summary>
+    /**
+     * Language: Tibetan (Bhutan)
+     */
     public static final int TIBETAN_BUTAN = 0x0851;
 
-    /// <summary>
-    /// Language: Tibetan (China)
-    /// </summary>
+    /**
+     * Language: Tibetan (China)
+     */
     public static final int TIBETAN_CHINA = 0x0451;
 
-    /// <summary>
-    /// Language: Tigrigna (Eritrea)
-    /// </summary>
+    /**
+     * Language: Tigrigna (Eritrea)
+     */
     public static final int TIGRIGNA_ERITREA = 0x0873;
 
-    /// <summary>
-    /// Language: Tigrigna (Ethiopia)
-    /// </summary>
+    /**
+     * Language: Tigrigna (Ethiopia)
+     */
     public static final int TIGRIGNA_ETHIOPIA = 0x0473;
 
-    /// <summary>
-    /// Language: Tsonga
-    /// </summary>
+    /**
+     * Language: Tsonga
+     */
     public static final int TSONGA = 0x0431;
 
-    /// <summary>
-    /// Language: Tswana
-    /// </summary>
+    /**
+     * Language: Tswana
+     */
     public static final int TSWANA = 0x0432;
 
-    /// <summary>
-    /// Language: Turkish
-    /// </summary>
+    /**
+     * Language: Turkish
+     */
     public static final int TURKISH = 0x041F;
 
-    /// <summary>
-    /// Language: Turkmen
-    /// </summary>
+    /**
+     * Language: Turkmen
+     */
     public static final int TURKMEN = 0x0442;
 
-    /// <summary>
-    /// Language: Ukrainian
-    /// </summary>
+    /**
+     * Language: Ukrainian
+     */
     public static final int UKRAINIAN = 0x0422;
 
-    /// <summary>
-    /// Language: Urdu
-    /// </summary>
+    /**
+     * Language: Urdu
+     */
     public static final int URDU = 0x0420;
 
-    /// <summary>
-    /// Language: Uzbek (Cyrillic)
-    /// </summary>
+    /**
+     * Language: Uzbek (Cyrillic)
+     */
     public static final int UZBEK_CYRILLIC = 0x0843;
 
-    /// <summary>
-    /// Language: Uzbek (Latin)
-    /// </summary>
+    /**
+     * Language: Uzbek (Latin)
+     */
     public static final int UZBEK_LATIN = 0x0443;
 
-    /// <summary>
-    /// Language: Venda
-    /// </summary>
+    /**
+     * Language: Venda
+     */
     public static final int VENDA = 0x0433;
 
-    /// <summary>
-    /// Language: Vietnamese
-    /// </summary>
+    /**
+     * Language: Vietnamese
+     */
     public static final int VIETNAMESE = 0x042A;
 
-    /// <summary>
-    /// Language: Welsh
-    /// </summary>
+    /**
+     * Language: Welsh
+     */
     public static final int WELSH = 0x0452;
 
-    /// <summary>
-    /// Language: Yi
-    /// </summary>
+    /**
+     * Language: Yi
+     */
     public static final int YI = 0x0478;
 
-    /// <summary>
-    /// Language: Yiddish
-    /// </summary>
+    /**
+     * Language: Yiddish
+     */
     public static final int YIDDISH = 0x043D;
 
-    /// <summary>
-    /// Language: Yoruba
-    /// </summary>
+    /**
+     * Language: Yoruba
+     */
     public static final int YORUBA = 0x046A;
     
     /// <summary>

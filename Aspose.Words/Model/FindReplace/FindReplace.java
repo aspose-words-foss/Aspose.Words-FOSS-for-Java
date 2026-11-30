@@ -167,13 +167,13 @@ class FindReplace extends DocumentVisitor
 
         int replaceCount = 0;
 
-        // WORDSNET-24783 There can be situation when Indexer text is empty, but PendingList is not. So, the check when
+        // FIX 24783. There can be situation when Indexer text is empty, but PendingList is not. So, the check when
         // nothing to replace is separated for text and pending list to avoid possible exceptions.
         if (mIndexer.getText().getLength() != 0)
         {
-            // WORDSNET-20212 Split text to lines manually when regex option Multiline is enabled to allow
+            // FIX 20212. Split text to lines manually when regex option Multiline is enabled to allow
             // anchors (^ and $) work correctly.
-            // WORDSNET-21588 Split text only when there are any of the anchors (^ or $) specified in pattern.
+            // FIX 21588. Split text only when there are any of the anchors (^ or $) specified in pattern.
             if (isMultiline() && (msString.indexOfAny(mPattern.toString(), G_ANCHORS) != -1))
             {
                 int start = 0;
@@ -225,10 +225,10 @@ class FindReplace extends DocumentVisitor
             /*ReplaceAction*/int action = ReplaceAction.REPLACE;
             String replaceWith = mReplaceWith;
 
-            // WORDSNET-21588 We have to use match offset relative to the whole text instead of the current line.
+            // FIX 21588. We have to use match offset relative to the whole text instead of the current line.
             int curMatchIndex = matches.get(i).getIndex() + lineStart;
 
-            // WORDSNET-23258 Check option before call to ReplacingCallback to avoid calling it for matches
+            // FIX 23258. Check option before call to ReplacingCallback to avoid calling it for matches
             // that are not permit 'WholeWordsOnly' option restriction.
             if (isFindWholeWordsOnly() && !isWordBoundary(matches.get(i), lineStart))
                 action = ReplaceAction.SKIP;
@@ -252,7 +252,7 @@ class FindReplace extends DocumentVisitor
 
             if (action != ReplaceAction.SKIP)
             {
-                // WORDSNET-19913 The new option is introduced to recognize substitutions within replacing string.
+                // FIX 19913. The new option is introduced to recognize substitutions within replacing string.
                 if (isUseSubstitutions())
                     replaceWith = matches.get(i).result(replaceWith);
 
@@ -277,7 +277,7 @@ class FindReplace extends DocumentVisitor
         if ((pos > 0) && (!isWordBoundary(mIndexer.getText().get(pos - 1))))
             return false;
 
-        // WORDSNET-21639 Check the position is less than length of text.
+        // FIX 21639. Check the position is less than length of text.
         pos += match.getLength();
         if ((pos < mIndexer.getText().getLength()) && !isWordBoundary(mIndexer.getText().get(pos)))
             return false;
@@ -298,7 +298,7 @@ class FindReplace extends DocumentVisitor
                (c == FindReplaceIndexer.PARAGRAPH_BREAK_CHAR) ||
                (c == FindReplaceIndexer.SECTION_BREAK_CHAR) ||
                (c == FindReplaceIndexer.CELL_BREAK_CHAR) ||
-               // WORDSNET-25588 Consider column break as word boundary.
+               // FIX 25588. Consider column break as word boundary.
                (c == ControlChar.COLUMN_BREAK_CHAR) ||
                (WORD_BOUNDARY_SYMBOLS.contains(Character.toString(c)));
     }
@@ -598,7 +598,7 @@ class FindReplace extends DocumentVisitor
             return false;
         }
 
-        // WORDSNET-16031 Set "BiDi" attribute forcibly, when text of the run contains only RTL chars or
+        // FIX 16031 - Set "BiDi" attribute forcibly, when text of the run contains only RTL chars or
         // RTL chars with spaces.
         return hasRTLChar;
     }
@@ -705,7 +705,7 @@ class FindReplace extends DocumentVisitor
 
         Section curSect = (Section)node.getAncestor(NodeType.SECTION);
 
-        // WORDSNET-22353 Make Word-like section break insertion.
+        // FIX 22353 Make Word-like section break insertion.
         newSect.setSectPr(AttrCollectionExtension.deepClone(curSect.getSectPr()));
         while (curSect.getHeadersFooters().getCount() > 0)
             newSect.appendChild(curSect.getHeadersFooters().get(0));
@@ -832,7 +832,7 @@ class FindReplace extends DocumentVisitor
         {
             Run run = (Run)mIndexer.getNodeByPosition(start);
 
-            // WORDSNET-24345 Collect affected parent bound StructuredDocumentTags to update them accordingly.
+            // FIX 24345. Collect affected parent bound StructuredDocumentTags to update them accordingly.
             if (mOptions.getIgnoreStructuredDocumentTags())
             {
                 StructuredDocumentTag sdt = (StructuredDocumentTag)run.getAncestor(NodeType.STRUCTURED_DOCUMENT_TAG);
@@ -876,7 +876,7 @@ class FindReplace extends DocumentVisitor
             }
         }
 
-        // WORDSNET-24345 Update bound StructuredDocumentTags by its remained content.
+        // FIX 24345. Update bound StructuredDocumentTags by its remained content.
         for (StructuredDocumentTag boundSdt : boundSdts)
         {
             String content = boundSdt.getText();
@@ -939,7 +939,7 @@ class FindReplace extends DocumentVisitor
             return;
         }
 
-        // WORDSNET-21329 We introduced a new option that allows to move child nodes into the NextPreOrder paragraph.
+        // FIX 21329. We introduced a new option that allows to move child nodes into the NextPreOrder paragraph.
         Paragraph nextParagraph = (mOptions.getSmartParagraphBreakReplacement())
             ? (Paragraph)current.nextPreOrderOfType(current.getDocument(), NodeType.PARAGRAPH)
             : ms.as(node.getNextNonAnnotationSibling(), Paragraph.class);
@@ -1000,7 +1000,7 @@ class FindReplace extends DocumentVisitor
 
         pattern = Regex.escape(pattern);
 
-        // WORDSNET-22269 Consider curly and double quotes as equal characters to mimic MS Word.
+        // FIX 22269. Consider curly and double quotes as equal characters to mimic MS Word.
         pattern = pattern.replace("\"", "[\"“”]");
 
         /*RegexOptions*/int regexOptions = (options.getMatchCase()) ? RegexOptions.NONE : RegexOptions.IGNORE_CASE;

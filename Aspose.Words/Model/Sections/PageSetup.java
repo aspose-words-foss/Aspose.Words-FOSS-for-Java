@@ -13,20 +13,29 @@ import com.aspose.ms.System.Drawing.msSizeF;
 import com.aspose.ms.System.Drawing.msSize;
 import com.aspose.ms.System.Collections.SortedList;
 import com.aspose.ms.System.Collections.msDictionary;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
-/// <summary>
-/// Represents the page setup properties of a section.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-sections/">Working with Sections</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p><see cref="PageSetup"/> object contains all the page setup attributes of a section
-/// (left margin, bottom margin, paper size, and so on) as properties.</p>
-/// </remarks>
-/// <dev>
-/// This is a presentation object only, does not store any model data.
-/// </dev>
+/**
+ * Represents the page setup properties of a section.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-sections/">
+ * Working with Sections
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * {@link com.aspose.words.PageSetup} object contains all the page setup attributes of a section (left margin, bottom margin, paper size, and so on) as properties.
+ * </p>
+ * </p>
+ */
 public class PageSetup implements IBorderAttrSource
 {
     /// <summary>
@@ -64,85 +73,185 @@ public class PageSetup implements IBorderAttrSource
         mFirstSectionAttrSource = (firstSectionAttrSource != null) ? firstSectionAttrSource : parent;
     }
 
-    /// <summary>
-    /// Resets page setup to default paper size, margins and orientation.
-    /// </summary>
+    /**
+     * Resets page setup to default paper size, margins and orientation.
+     */
     public void clearFormatting()
     {
         mParent.clearSectionAttrs();
     }
 
-    /// <summary>
-    /// True if the document has different headers and footers for odd-numbered and even-numbered pages.
-    /// </summary>
-    /// <remarks>
-    /// Note, changing this property affects all sections in the document.
-    /// </remarks>
+    /**
+     * True if the document has different headers and footers for odd-numbered and even-numbered pages.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Note, changing this property affects all sections in the document.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getOddAndEvenPagesHeaderFooter() { return mDocPr.EvenAndOddHeaders; }
+    /**
+     * True if the document has different headers and footers for odd-numbered and even-numbered pages.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Note, changing this property affects all sections in the document.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setOddAndEvenPagesHeaderFooter(boolean value) { mDocPr.EvenAndOddHeaders = value; }
 
-    /// <summary>
-    /// True if a different header or footer is used on the first page.
-    /// </summary>
+    /**
+     * True if a different header or footer is used on the first page.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getDifferentFirstPageHeaderFooter() { return (/*boolean*/Boolean)fetchAttr(SectAttr.DIFFERENT_FIRST_PAGE_HEADER_FOOTER); }
+    /**
+     * True if a different header or footer is used on the first page.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setDifferentFirstPageHeaderFooter(boolean value) { setAttr(SectAttr.DIFFERENT_FIRST_PAGE_HEADER_FOOTER, value); }
 
-    /// <summary>
-    /// For multiple page documents, gets or sets how a document is printed or rendered so that it can be bound as a booklet.
-    /// </summary>
+    /**
+     * For multiple page documents, gets or sets how a document is printed or rendered so that it can be bound as a booklet.
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.MultiplePagesType} constants.
+     */
     public /*MultiplePagesType*/int getMultiplePages() { return mDocPr.MultiplePages; }
+    /**
+     * For multiple page documents, gets or sets how a document is printed or rendered so that it can be bound as a booklet.
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.MultiplePagesType} constants.
+     */
     public void setMultiplePages(/*MultiplePagesType*/int value) { mDocPr.MultiplePages = value; }
 
-    /// <summary>
-    /// Returns or sets the number of pages to be included in each booklet.
-    /// </summary>
+    /**
+     * Gets the number of pages to be included in each booklet.
+     *
+     * @return The number of pages to be included in each booklet.
+     */
     public int getSheetsPerBooklet() { return mDocPr.BookFoldPrintingSheets; }
+    /**
+     * Sets the number of pages to be included in each booklet.
+     *
+     * @param value The number of pages to be included in each booklet.
+     */
     public void setSheetsPerBooklet(int value) { mDocPr.BookFoldPrintingSheets = value; }
 
-    /// <summary>
-    /// Returns or sets the type of section break for the specified object.
-    /// </summary>
+    /**
+     * Gets the type of section break for the specified object.
+     *
+     * @return The type of section break for the specified object. The returned value is one of {@link com.aspose.words.SectionStart} constants.
+     */
     public /*SectionStart*/int getSectionStart() { return (/*SectionStart*/Integer)fetchAttr(SectAttr.SECTION_START); }
+    /**
+     * Sets the type of section break for the specified object.
+     *
+     * @param value The type of section break for the specified object. The value must be one of {@link com.aspose.words.SectionStart} constants.
+     */
     public void setSectionStart(/*SectionStart*/int value) { setAttr(SectAttr.SECTION_START, value); }
 
-    /// <summary>
-    /// True if endnotes are printed at the end of the next section that doesn't suppress endnotes.
-    /// Suppressed endnotes are printed before the endnotes in that section.
-    /// </summary>
+    /**
+     * True if endnotes are printed at the end of the next section that doesn't suppress endnotes. Suppressed endnotes are printed before the endnotes in that section.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getSuppressEndnotes() { return (/*boolean*/Boolean)fetchAttr(SectAttr.SUPPRESS_ENDNOTES); }
+    /**
+     * True if endnotes are printed at the end of the next section that doesn't suppress endnotes. Suppressed endnotes are printed before the endnotes in that section.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setSuppressEndnotes(boolean value) { setAttr(SectAttr.SUPPRESS_ENDNOTES, value); }
 
-    /// <summary>
-    /// Returns or sets the vertical alignment of text on each page in a document or section.
-    /// </summary>
+    /**
+     * Gets the vertical alignment of text on each page in a document or section.
+     *
+     * @return The vertical alignment of text on each page in a document or section. The returned value is one of {@link com.aspose.words.PageVerticalAlignment} constants.
+     */
     public /*PageVerticalAlignment*/int getVerticalAlignment() { return (/*PageVerticalAlignment*/Integer)fetchAttr(SectAttr.VERTICAL_ALIGNMENT); }
+    /**
+     * Sets the vertical alignment of text on each page in a document or section.
+     *
+     * @param value The vertical alignment of text on each page in a document or section. The value must be one of {@link com.aspose.words.PageVerticalAlignment} constants.
+     */
     public void setVerticalAlignment(/*PageVerticalAlignment*/int value) { setAttr(SectAttr.VERTICAL_ALIGNMENT, value); }
 
-    /// <summary>
-    /// Specifies that this section contains bidirectional (complex scripts) text.
-    /// </summary>
-    /// <remarks>
-    /// <p>When <c>true</c>, the columns in this section are laid out from right to left.</p>
-    /// </remarks>
+    /**
+     * Specifies that this section contains bidirectional (complex scripts) text.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@code true}, the columns in this section are laid out from right to left.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getBidi() { return (/*boolean*/Boolean)fetchAttr(SectAttr.BIDI); }
+    /**
+     * Specifies that this section contains bidirectional (complex scripts) text.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@code true}, the columns in this section are laid out from right to left.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setBidi(boolean value) { setAttr(SectAttr.BIDI, value); }
 
-    /// <summary>
-    /// Gets or sets the layout mode of this section.
-    /// </summary>
+    /**
+     * Gets the layout mode of this section.
+     *
+     * @return The layout mode of this section. The returned value is one of {@link com.aspose.words.SectionLayoutMode} constants.
+     */
     public /*SectionLayoutMode*/int getLayoutMode() { return (/*SectionLayoutMode*/Integer)fetchAttr(SectAttr.GRID_TYPE); }
+    /**
+     * Sets the layout mode of this section.
+     *
+     * @param value The layout mode of this section. The value must be one of {@link com.aspose.words.SectionLayoutMode} constants.
+     */
     public void setLayoutMode(/*SectionLayoutMode*/int value) { setAttr(SectAttr.GRID_TYPE, (int)value); }
 
-    /// <summary>
-    /// Gets or sets the number of characters per line in the document grid.
-    /// </summary>
-    /// <remarks>
-    /// <para>Minimum value of the property is 1. Maximum value depends on page width and font size of the Normal
-    /// style. Minimum character pitch is 90 percent of the font size. For example, maximum number of characters
-    /// per line of a Letter page with one-inch margins is 43.</para>
-    /// <para>By default, the property has a value, on which character pitch equals to font size of the Normal
-    /// style.</para>
-    /// </remarks>
+    /**
+     * Gets the number of characters per line in the document grid.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Minimum value of the property is 1. Maximum value depends on page width and font size of the Normal style. Minimum character pitch is 90 percent of the font size. For example, maximum number of characters per line of a Letter page with one-inch margins is 43.
+     * </p>
+     * <p>
+     * By default, the property has a value, on which character pitch equals to font size of the Normal style.
+     * </p>
+     * </p>
+     *
+     * @return The number of characters per line in the document grid.
+     */
     public int getCharactersPerLine()
     {
         Debug.assertTrue(mStyles != null);
@@ -154,6 +263,24 @@ public class PageSetup implements IBorderAttrSource
         // not calculate sum of all column spaces: do the same.
         return (int)msMath.truncate(getTextColumns().getWidth() / pitch);
     }
+    /**
+     * Sets the number of characters per line in the document grid.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Minimum value of the property is 1. Maximum value depends on page width and font size of the Normal style. Minimum character pitch is 90 percent of the font size. For example, maximum number of characters per line of a Letter page with one-inch margins is 43.
+     * </p>
+     * <p>
+     * By default, the property has a value, on which character pitch equals to font size of the Normal style.
+     * </p>
+     * </p>
+     *
+     * @param value The number of characters per line in the document grid.
+     */
     public void setCharactersPerLine(int value)
     {
         if (getCharactersPerLine() != value)
@@ -172,17 +299,43 @@ public class PageSetup implements IBorderAttrSource
         }
     }
 
-    /// <summary>
-    /// Gets or sets the number of lines per page in the document grid.
-    /// </summary>
-    /// <remarks>
-    /// <para>Minimum value of the property is 1. Maximum value depends on page height and font size of the Normal
-    /// style. Minimum line pitch is 136 percent of the font size. For example, maximum number of lines per page of
-    /// a Letter page with one-inch margins is 39.</para>
-    /// <para>By default, the property has a value, on which line pitch is in 1.5 times greater than font size of
-    /// the Normal style.</para>
-    /// </remarks>
+    /**
+     * Gets the number of lines per page in the document grid.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Minimum value of the property is 1. Maximum value depends on page height and font size of the Normal style. Minimum line pitch is 136 percent of the font size. For example, maximum number of lines per page of a Letter page with one-inch margins is 39.
+     * </p>
+     * <p>
+     * By default, the property has a value, on which line pitch is in 1.5 times greater than font size of the Normal style.
+     * </p>
+     * </p>
+     *
+     * @return The number of lines per page in the document grid.
+     */
     public int getLinesPerPage() { return (int)msMath.truncate(getContentHeightInTextDirection() / getLinePitch()); }
+    /**
+     * Sets the number of lines per page in the document grid.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Minimum value of the property is 1. Maximum value depends on page height and font size of the Normal style. Minimum line pitch is 136 percent of the font size. For example, maximum number of lines per page of a Letter page with one-inch margins is 39.
+     * </p>
+     * <p>
+     * By default, the property has a value, on which line pitch is in 1.5 times greater than font size of the Normal style.
+     * </p>
+     * </p>
+     *
+     * @param value The number of lines per page in the document grid.
+     */
     public void setLinesPerPage(int value)
     {
         if (getLinesPerPage() != value)
@@ -200,21 +353,37 @@ public class PageSetup implements IBorderAttrSource
         }
     }
 
-    /// <summary>
-    /// Returns or sets the width of the page in points.
-    /// </summary>
+    /**
+     * Gets the width of the page in points.
+     *
+     * @return The width of the page in points.
+     */
     public double getPageWidth() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchAttr(SectAttr.PAGE_WIDTH)); }
+    /**
+     * Sets the width of the page in points.
+     *
+     * @param value The width of the page in points.
+     */
     public void setPageWidth(double value) { setAttr(SectAttr.PAGE_WIDTH, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Returns or sets the height of the page in points.
-    /// </summary>
+    /**
+     * Gets the height of the page in points.
+     *
+     * @return The height of the page in points.
+     */
     public double getPageHeight() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchAttr(SectAttr.PAGE_HEIGHT)); }
+    /**
+     * Sets the height of the page in points.
+     *
+     * @param value The height of the page in points.
+     */
     public void setPageHeight(double value) { setAttr(SectAttr.PAGE_HEIGHT, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Returns or sets preset <see cref="Aspose.Words.Margins"/> of the page.
-    /// </summary>
+    /**
+     * Gets preset {@link com.aspose.words.Margins} of the page.
+     *
+     * @return Preset {@link com.aspose.words.Margins} of the page. The returned value is one of {@link com.aspose.words.Margins} constants.
+     */
     public /*Margins*/int getMargins()
     {
         /*Margins*/int[] marginTypes = new /*Margins*/int[]
@@ -237,6 +406,11 @@ public class PageSetup implements IBorderAttrSource
         return Margins.CUSTOM;
     }
 
+    /**
+     * Sets preset {@link com.aspose.words.Margins} of the page.
+     *
+     * @param value Preset {@link com.aspose.words.Margins} of the page. The value must be one of {@link com.aspose.words.Margins} constants.
+     */
     public void setMargins(/*Margins*/int value)
     {
         LocaleDefaults.Margins marginValues = getMarginValues(value);
@@ -366,20 +540,43 @@ public class PageSetup implements IBorderAttrSource
     /// </summary>
     double getContentHeightInTextDirection() { return isHorizontalTextLine() ? getContentHeight() : getContentWidth(); }
 
-    /// <summary>
-    /// Returns or sets the paper size.
-    /// </summary>
-    /// <remarks>
-    /// <para>Setting this property updates <see cref="PageWidth"/> and <see cref="PageHeight"/> values.
-    /// Setting this value to <see cref="AsposePaperSize.Custom"/> does not change existing values.</para>
-    /// </remarks>
+    /**
+     * Gets the paper size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Setting this property updates {@link com.aspose.words.PageSetup#getPageWidth()} / {@link com.aspose.words.PageSetup#setPageWidth(double)} and {@link com.aspose.words.PageSetup#getPageHeight()} / {@link com.aspose.words.PageSetup#setPageHeight(double)} values. Setting this value to {@link com.aspose.words.PaperSize#CUSTOM} does not change existing values.
+     * </p>
+     * </p>
+     *
+     * @return The paper size. The returned value is one of {@link com.aspose.words.PaperSize} constants.
+     */
     public /*PaperSize*/int getPaperSize()
     {
         return WordUtil.sizeToPaperSize((/*int*/Integer)fetchAttr(SectAttr.PAGE_WIDTH), (/*int*/Integer)fetchAttr(SectAttr.PAGE_HEIGHT), isLandscape());
     }
+    /**
+     * Sets the paper size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Setting this property updates {@link com.aspose.words.PageSetup#getPageWidth()} / {@link com.aspose.words.PageSetup#setPageWidth(double)} and {@link com.aspose.words.PageSetup#getPageHeight()} / {@link com.aspose.words.PageSetup#setPageHeight(double)} values. Setting this value to {@link com.aspose.words.PaperSize#CUSTOM} does not change existing values.
+     * </p>
+     * </p>
+     *
+     * @param value The paper size. The value must be one of {@link com.aspose.words.PaperSize} constants.
+     */
     public void setPaperSize(/*PaperSize*/int value)
     {
-        // WORDSNET-1474 DV Setting PaperSize to Custom should not change the existing page width and height.
+        // FIX 1474 DV Setting PaperSize to Custom should not change the existing page width and height.
         if (value == PaperSize.CUSTOM)
             return;
 
@@ -399,13 +596,37 @@ public class PageSetup implements IBorderAttrSource
 
     private boolean isLandscape() { return (getOrientation() == Orientation.LANDSCAPE); }
 
-    /// <summary>
-    /// Returns or sets the orientation of the page.
-    /// </summary>
-    /// <remarks>
-    /// <p>Changing <see cref="Orientation"/> swaps <see cref="PageWidth"/> and <see cref="PageHeight"/>.</p>
-    /// </remarks>
+    /**
+     * Gets the orientation of the page.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Changing {@link com.aspose.words.PageSetup#getOrientation()} / {@link com.aspose.words.PageSetup#setOrientation(int)} swaps {@link com.aspose.words.PageSetup#getPageWidth()} / {@link com.aspose.words.PageSetup#setPageWidth(double)} and {@link com.aspose.words.PageSetup#getPageHeight()} / {@link com.aspose.words.PageSetup#setPageHeight(double)}.
+     * </p>
+     * </p>
+     *
+     * @return The orientation of the page. The returned value is one of {@link com.aspose.words.Orientation} constants.
+     */
     public /*Orientation*/int getOrientation() { return (/*Orientation*/Integer)fetchAttr(SectAttr.ORIENTATION); }
+    /**
+     * Sets the orientation of the page.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Changing {@link com.aspose.words.PageSetup#getOrientation()} / {@link com.aspose.words.PageSetup#setOrientation(int)} swaps {@link com.aspose.words.PageSetup#getPageWidth()} / {@link com.aspose.words.PageSetup#setPageWidth(double)} and {@link com.aspose.words.PageSetup#getPageHeight()} / {@link com.aspose.words.PageSetup#setPageHeight(double)}.
+     * </p>
+     * </p>
+     *
+     * @param value The orientation of the page. The value must be one of {@link com.aspose.words.Orientation} constants.
+     */
     public void setOrientation(/*Orientation*/int value)
     {
         if (getOrientation() != value)
@@ -419,138 +640,339 @@ public class PageSetup implements IBorderAttrSource
         }
     }
 
-    /// <summary>
-    /// Returns or sets the distance (in points) between the left edge of the page and the left boundary of the body text.
-    /// </summary>
+    /**
+     * Gets the distance (in points) between the left edge of the page and the left boundary of the body text.
+     *
+     * @return The distance (in points) between the left edge of the page and the left boundary of the body text.
+     */
     public double getLeftMargin() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchAttr(SectAttr.LEFT_MARGIN)); }
+    /**
+     * Sets the distance (in points) between the left edge of the page and the left boundary of the body text.
+     *
+     * @param value The distance (in points) between the left edge of the page and the left boundary of the body text.
+     */
     public void setLeftMargin(double value) { setAttr(SectAttr.LEFT_MARGIN, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Returns or sets the distance (in points) between the right edge of the page and the right boundary of the body text.
-    /// </summary>
+    /**
+     * Gets the distance (in points) between the right edge of the page and the right boundary of the body text.
+     *
+     * @return The distance (in points) between the right edge of the page and the right boundary of the body text.
+     */
     public double getRightMargin() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchAttr(SectAttr.RIGHT_MARGIN)); }
+    /**
+     * Sets the distance (in points) between the right edge of the page and the right boundary of the body text.
+     *
+     * @param value The distance (in points) between the right edge of the page and the right boundary of the body text.
+     */
     public void setRightMargin(double value) { setAttr(SectAttr.RIGHT_MARGIN, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Returns or sets the distance (in points) between the top edge of the page and the top boundary of the body text.
-    /// </summary>
+    /**
+     * Gets the distance (in points) between the top edge of the page and the top boundary of the body text.
+     *
+     * @return The distance (in points) between the top edge of the page and the top boundary of the body text.
+     */
     public double getTopMargin() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchAttr(SectAttr.TOP_MARGIN)); }
+    /**
+     * Sets the distance (in points) between the top edge of the page and the top boundary of the body text.
+     *
+     * @param value The distance (in points) between the top edge of the page and the top boundary of the body text.
+     */
     public void setTopMargin(double value) { setAttr(SectAttr.TOP_MARGIN, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Returns or sets the distance (in points) between the bottom edge of the page and the bottom boundary of the body text.
-    /// </summary>
+    /**
+     * Gets the distance (in points) between the bottom edge of the page and the bottom boundary of the body text.
+     *
+     * @return The distance (in points) between the bottom edge of the page and the bottom boundary of the body text.
+     */
     public double getBottomMargin() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchAttr(SectAttr.BOTTOM_MARGIN)); }
+    /**
+     * Sets the distance (in points) between the bottom edge of the page and the bottom boundary of the body text.
+     *
+     * @param value The distance (in points) between the bottom edge of the page and the bottom boundary of the body text.
+     */
     public void setBottomMargin(double value) { setAttr(SectAttr.BOTTOM_MARGIN, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Returns or sets the distance (in points) between the header and the top of the page.
-    /// </summary>
+    /**
+     * Gets the distance (in points) between the header and the top of the page.
+     *
+     * @return The distance (in points) between the header and the top of the page.
+     */
     public double getHeaderDistance() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchAttr(SectAttr.HEADER_DISTANCE)); }
+    /**
+     * Sets the distance (in points) between the header and the top of the page.
+     *
+     * @param value The distance (in points) between the header and the top of the page.
+     */
     public void setHeaderDistance(double value) { setAttr(SectAttr.HEADER_DISTANCE, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Returns or sets the distance (in points) between the footer and the bottom of the page.
-    /// </summary>
+    /**
+     * Gets the distance (in points) between the footer and the bottom of the page.
+     *
+     * @return The distance (in points) between the footer and the bottom of the page.
+     */
     public double getFooterDistance() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchAttr(SectAttr.FOOTER_DISTANCE)); }
+    /**
+     * Sets the distance (in points) between the footer and the bottom of the page.
+     *
+     * @param value The distance (in points) between the footer and the bottom of the page.
+     */
     public void setFooterDistance(double value) { setAttr(SectAttr.FOOTER_DISTANCE, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Gets or sets the amount of extra space added to the margin for document binding.
-    /// </summary>
+    /**
+     * Gets the amount of extra space added to the margin for document binding.
+     *
+     * @return The amount of extra space added to the margin for document binding.
+     */
     public double getGutter() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchAttr(SectAttr.GUTTER)); }
+    /**
+     * Sets the amount of extra space added to the margin for document binding.
+     *
+     * @param value The amount of extra space added to the margin for document binding.
+     */
     public void setGutter(double value) { setAttr(SectAttr.GUTTER, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Gets or sets the paper tray (bin) to use for the first page of a section.
-    /// The value is implementation (printer) specific.
-    /// </summary>
+    /**
+     * Gets the paper tray (bin) to use for the first page of a section. The value is implementation (printer) specific.
+     *
+     * @return The paper tray (bin) to use for the first page of a section.
+     */
     public int getFirstPageTray() { return (/*int*/Integer)fetchAttr(SectAttr.FIRST_PAGE_TRAY); }
+    /**
+     * Sets the paper tray (bin) to use for the first page of a section. The value is implementation (printer) specific.
+     *
+     * @param value The paper tray (bin) to use for the first page of a section.
+     */
     public void setFirstPageTray(int value) { setAttr(SectAttr.FIRST_PAGE_TRAY, value); }
 
-    /// <summary>
-    /// Gets or sets the paper tray (bin) to be used for all but the first page of a section.
-    /// The value is implementation (printer) specific.
-    /// </summary>
+    /**
+     * Gets the paper tray (bin) to be used for all but the first page of a section. The value is implementation (printer) specific.
+     *
+     * @return The paper tray (bin) to be used for all but the first page of a section.
+     */
     public int getOtherPagesTray() { return (/*int*/Integer)fetchAttr(SectAttr.OTHER_PAGES_TRAY); }
+    /**
+     * Sets the paper tray (bin) to be used for all but the first page of a section. The value is implementation (printer) specific.
+     *
+     * @param value The paper tray (bin) to be used for all but the first page of a section.
+     */
     public void setOtherPagesTray(int value) { setAttr(SectAttr.OTHER_PAGES_TRAY, value); }
 
-    /// <summary>
-    /// Gets or sets the heading level style that is applied to the chapter titles in the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>Can be a number from 0 through 9. 0 means no chapter number if applied to page number.</p>
-    /// <p>Before you can create page numbers that include chapter numbers, the document headings must have a numbered outline format applied.</p>
-    /// </remarks>
+    /**
+     * Gets the heading level style that is applied to the chapter titles in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Can be a number from 0 through 9. 0 means no chapter number if applied to page number.
+     * </p>
+     * <p>
+     * Before you can create page numbers that include chapter numbers, the document headings must have a numbered outline format applied.
+     * </p>
+     * </p>
+     *
+     * @return The heading level style that is applied to the chapter titles in the document.
+     */
     public int getHeadingLevelForChapter() { return (/*int*/Integer)fetchAttr(SectAttr.HEADING_LEVEL_FOR_CHAPTER); }
+    /**
+     * Sets the heading level style that is applied to the chapter titles in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Can be a number from 0 through 9. 0 means no chapter number if applied to page number.
+     * </p>
+     * <p>
+     * Before you can create page numbers that include chapter numbers, the document headings must have a numbered outline format applied.
+     * </p>
+     * </p>
+     *
+     * @param value The heading level style that is applied to the chapter titles in the document.
+     */
     public void setHeadingLevelForChapter(int value) { setAttr(SectAttr.HEADING_LEVEL_FOR_CHAPTER, value); }
 
-    /// <summary>
-    /// Gets or sets the separator character that appears between the chapter number and the page number.
-    /// </summary>
-    /// <remarks>
-    /// <p>Before you can create page numbers that include chapter numbers, the document headings must have a numbered outline format applied.</p>
-    /// </remarks>
+    /**
+     * Gets the separator character that appears between the chapter number and the page number.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Before you can create page numbers that include chapter numbers, the document headings must have a numbered outline format applied.
+     * </p>
+     * </p>
+     *
+     * @return The separator character that appears between the chapter number and the page number. The returned value is one of {@link com.aspose.words.ChapterPageSeparator} constants.
+     */
     public /*ChapterPageSeparator*/int getChapterPageSeparator() { return (/*ChapterPageSeparator*/Integer)fetchAttr(SectAttr.CHAPTER_PAGE_SEPARATOR); }
+    /**
+     * Sets the separator character that appears between the chapter number and the page number.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Before you can create page numbers that include chapter numbers, the document headings must have a numbered outline format applied.
+     * </p>
+     * </p>
+     *
+     * @param value The separator character that appears between the chapter number and the page number. The value must be one of {@link com.aspose.words.ChapterPageSeparator} constants.
+     */
     public void setChapterPageSeparator(/*ChapterPageSeparator*/int value) { setAttr(SectAttr.CHAPTER_PAGE_SEPARATOR, value); }
 
-    /// <summary>
-    /// Gets or sets the page number format.
-    /// </summary>
+    /**
+     * Gets the page number format.
+     *
+     * @return The page number format. The returned value is one of {@link com.aspose.words.NumberStyle} constants.
+     */
     public /*NumberStyle*/int getPageNumberStyle() { return (/*NumberStyle*/Integer)fetchAttr(SectAttr.PAGE_NUMBER_STYLE); }
+    /**
+     * Sets the page number format.
+     *
+     * @param value The page number format. The value must be one of {@link com.aspose.words.NumberStyle} constants.
+     */
     public void setPageNumberStyle(/*NumberStyle*/int value) { setAttr(SectAttr.PAGE_NUMBER_STYLE, value); }
 
-    /// <summary>
-    /// True if page numbering restarts at the beginning of the section.
-    /// </summary>
-    /// <remarks>
-    /// If set to <c>false</c>, the <see cref="RestartPageNumbering"/> property will override the
-    /// <see cref="PageStartingNumber"/> property so that page numbering can continue from the previous section.
-    /// </remarks>
+    /**
+     * True if page numbering restarts at the beginning of the section.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If set to {@code false}, the {@link com.aspose.words.PageSetup#getRestartPageNumbering()} / {@link com.aspose.words.PageSetup#setRestartPageNumbering(boolean)} property will override the {@link com.aspose.words.PageSetup#getPageStartingNumber()} / {@link com.aspose.words.PageSetup#setPageStartingNumber(int)} property so that page numbering can continue from the previous section.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getRestartPageNumbering() { return (/*boolean*/Boolean)fetchAttr(SectAttr.RESTART_PAGE_NUMBERING); }
+    /**
+     * True if page numbering restarts at the beginning of the section.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If set to {@code false}, the {@link com.aspose.words.PageSetup#getRestartPageNumbering()} / {@link com.aspose.words.PageSetup#setRestartPageNumbering(boolean)} property will override the {@link com.aspose.words.PageSetup#getPageStartingNumber()} / {@link com.aspose.words.PageSetup#setPageStartingNumber(int)} property so that page numbering can continue from the previous section.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setRestartPageNumbering(boolean value) { setAttr(SectAttr.RESTART_PAGE_NUMBERING, value); }
 
-    /// <summary>
-    /// Gets or sets the starting page number of the section.
-    /// </summary>
-    /// <remarks>
-    /// The <see cref="RestartPageNumbering"/> property, if set to <c>false</c>, will override the
-    /// <see cref="PageStartingNumber"/> property so that page numbering can continue from the previous section.
-    /// </remarks>
+    /**
+     * Gets the starting page number of the section.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The {@link com.aspose.words.PageSetup#getRestartPageNumbering()} / {@link com.aspose.words.PageSetup#setRestartPageNumbering(boolean)} property, if set to {@code false}, will override the {@link com.aspose.words.PageSetup#getPageStartingNumber()} / {@link com.aspose.words.PageSetup#setPageStartingNumber(int)} property so that page numbering can continue from the previous section.
+     * </p>
+     *
+     * @return The starting page number of the section.
+     */
     public int getPageStartingNumber() { return (/*int*/Integer)fetchAttr(SectAttr.PAGE_STARTING_NUMBER); }
+    /**
+     * Sets the starting page number of the section.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The {@link com.aspose.words.PageSetup#getRestartPageNumbering()} / {@link com.aspose.words.PageSetup#setRestartPageNumbering(boolean)} property, if set to {@code false}, will override the {@link com.aspose.words.PageSetup#getPageStartingNumber()} / {@link com.aspose.words.PageSetup#setPageStartingNumber(int)} property so that page numbering can continue from the previous section.
+     * </p>
+     *
+     * @param value The starting page number of the section.
+     */
     public void setPageStartingNumber(int value) { setAttr(SectAttr.PAGE_STARTING_NUMBER, value); }
 
-    /// <summary>
-    /// Gets or sets the way line numbering runs  that is, whether it starts over at the beginning of a new
-    /// page or section or runs continuously.
-    /// </summary>
+    /**
+     * Gets the way line numbering runs that is, whether it starts over at the beginning of a new page or section or runs continuously.
+     *
+     * @return The way line numbering runs that is, whether it starts over at the beginning of a new page or section or runs continuously. The returned value is one of {@link com.aspose.words.LineNumberRestartMode} constants.
+     */
     public /*LineNumberRestartMode*/int getLineNumberRestartMode() { return (/*LineNumberRestartMode*/Integer)fetchAttr(SectAttr.LINE_NUMBER_RESTART_MODE); }
+    /**
+     * Sets the way line numbering runs that is, whether it starts over at the beginning of a new page or section or runs continuously.
+     *
+     * @param value The way line numbering runs that is, whether it starts over at the beginning of a new page or section or runs continuously. The value must be one of {@link com.aspose.words.LineNumberRestartMode} constants.
+     */
     public void setLineNumberRestartMode(/*LineNumberRestartMode*/int value) { setAttr(SectAttr.LINE_NUMBER_RESTART_MODE, value); }
 
-    /// <summary>
-    /// Returns or sets the numeric increment for line numbers.
-    /// </summary>
+    /**
+     * Gets the numeric increment for line numbers.
+     *
+     * @return The numeric increment for line numbers.
+     */
     public int getLineNumberCountBy() { return (/*int*/Integer)fetchAttr(SectAttr.LINE_NUMBER_COUNT_BY); }
+    /**
+     * Sets the numeric increment for line numbers.
+     *
+     * @param value The numeric increment for line numbers.
+     */
     public void setLineNumberCountBy(int value) { setAttr(SectAttr.LINE_NUMBER_COUNT_BY, value); }
 
-    /// <summary>
-    /// Gets or sets distance between the right edge of line numbers and the left edge of the document.
-    /// </summary>
-    /// <remarks>
-    /// Set this property to zero for automatic distance between the line numbers and text of the document.
-    /// </remarks>
+    /**
+     * Gets distance between the right edge of line numbers and the left edge of the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Set this property to zero for automatic distance between the line numbers and text of the document.
+     * </p>
+     *
+     * @return Distance between the right edge of line numbers and the left edge of the document.
+     */
     public double getLineNumberDistanceFromText() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchAttr(SectAttr.LINE_NUMBER_DISTANCE_FROM_TEXT)); }
+    /**
+     * Sets distance between the right edge of line numbers and the left edge of the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Set this property to zero for automatic distance between the line numbers and text of the document.
+     * </p>
+     *
+     * @param value Distance between the right edge of line numbers and the left edge of the document.
+     */
     public void setLineNumberDistanceFromText(double value) { setAttr(SectAttr.LINE_NUMBER_DISTANCE_FROM_TEXT, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Gets or sets the starting line number.
-    /// </summary>
+    /**
+     * Gets the starting line number.
+     *
+     * @return The starting line number.
+     */
     public int getLineStartingNumber() { return (/*int*/Integer)fetchAttr(SectAttr.LINE_STARTING_NUMBER); }
+    /**
+     * Sets the starting line number.
+     *
+     * @param value The starting line number.
+     */
     public void setLineStartingNumber(int value) { setAttr(SectAttr.LINE_STARTING_NUMBER, value); }
 
-    /// <summary>
-    /// Returns a collection that represents the set of text columns.
-    /// </summary>
+    /**
+     * Returns a collection that represents the set of text columns.
+     *
+     * @return A collection that represents the set of text columns.
+     */
     public TextColumnCollection getTextColumns()
     {
         if (mTextColumnsCache == null)
@@ -558,51 +980,121 @@ public class PageSetup implements IBorderAttrSource
         return mTextColumnsCache;
     }
 
-    /// <summary>
-    /// Gets or sets whether Microsoft Word uses gutters for the section based on a right-to-left language or a left-to-right language.
-    /// </summary>
+    /**
+     * Gets whether Microsoft Word uses gutters for the section based on a right-to-left language or a left-to-right language.
+     *
+     * @return Whether Microsoft Word uses gutters for the section based on a right-to-left language or a left-to-right language.
+     */
     public boolean getRtlGutter() { return (/*boolean*/Boolean)fetchAttr(SectAttr.RTL_GUTTER); }
+    /**
+     * Sets whether Microsoft Word uses gutters for the section based on a right-to-left language or a left-to-right language.
+     *
+     * @param value Whether Microsoft Word uses gutters for the section based on a right-to-left language or a left-to-right language.
+     */
     public void setRtlGutter(boolean value) { setAttr(SectAttr.RTL_GUTTER, value); }
 
-    /// <summary>
-    /// Specifies where the page border is positioned relative to intersecting texts and objects.
-    /// </summary>
+    /**
+     * Specifies where the page border is positioned relative to intersecting texts and objects.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getBorderAlwaysInFront() { return (/*boolean*/Boolean)fetchAttr(SectAttr.BORDER_ALWAYS_IN_FRONT); }
+    /**
+     * Specifies where the page border is positioned relative to intersecting texts and objects.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setBorderAlwaysInFront(boolean value) { setAttr(SectAttr.BORDER_ALWAYS_IN_FRONT, value); }
 
-    /// <summary>
-    /// Gets or sets a value that indicates whether the specified page border is measured from the edge of the page or from the text it surrounds.
-    /// </summary>
+    /**
+     * Gets a value that indicates whether the specified page border is measured from the edge of the page or from the text it surrounds.
+     *
+     * @return A value that indicates whether the specified page border is measured from the edge of the page or from the text it surrounds. The returned value is one of {@link com.aspose.words.PageBorderDistanceFrom} constants.
+     */
     public /*PageBorderDistanceFrom*/int getBorderDistanceFrom() { return (/*PageBorderDistanceFrom*/Integer)fetchAttr(SectAttr.BORDER_DISTANCE_FROM); }
+    /**
+     * Sets a value that indicates whether the specified page border is measured from the edge of the page or from the text it surrounds.
+     *
+     * @param value A value that indicates whether the specified page border is measured from the edge of the page or from the text it surrounds. The value must be one of {@link com.aspose.words.PageBorderDistanceFrom} constants.
+     */
     public void setBorderDistanceFrom(/*PageBorderDistanceFrom*/int value) { setAttr(SectAttr.BORDER_DISTANCE_FROM, value); }
 
-    /// <summary>
-    /// Specifies which pages the page border is printed on.
-    /// </summary>
+    /**
+     * Specifies which pages the page border is printed on.
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.PageBorderAppliesTo} constants.
+     */
     public /*PageBorderAppliesTo*/int getBorderAppliesTo() { return (/*PageBorderAppliesTo*/Integer)fetchAttr(SectAttr.BORDER_APPLIES_TO); }
+    /**
+     * Specifies which pages the page border is printed on.
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.PageBorderAppliesTo} constants.
+     */
     public void setBorderAppliesTo(/*PageBorderAppliesTo*/int value) { setAttr(SectAttr.BORDER_APPLIES_TO, value); }
 
-    /// <summary>
-    /// Specifies whether the page border includes or excludes the header.
-    /// </summary>
-    /// <remarks>
-    /// Note, changing this property affects all sections in the document.
-    /// </remarks>
+    /**
+     * Specifies whether the page border includes or excludes the header.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Note, changing this property affects all sections in the document.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getBorderSurroundsHeader() { return !mDocPr.BordersDoNotSurroundHeader; }
+    /**
+     * Specifies whether the page border includes or excludes the header.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Note, changing this property affects all sections in the document.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setBorderSurroundsHeader(boolean value) { mDocPr.BordersDoNotSurroundHeader = !value; }
 
-    /// <summary>
-    /// Specifies whether the page border includes or excludes the footer.
-    /// </summary>
-    /// <remarks>
-    /// Note, changing this property affects all sections in the document.
-    /// </remarks>
+    /**
+     * Specifies whether the page border includes or excludes the footer.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Note, changing this property affects all sections in the document.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getBorderSurroundsFooter() { return !mDocPr.BordersDoNotSurroundFooter; }
+    /**
+     * Specifies whether the page border includes or excludes the footer.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Note, changing this property affects all sections in the document.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setBorderSurroundsFooter(boolean value) { mDocPr.BordersDoNotSurroundFooter = !value; }
 
-    /// <summary>
-    /// Gets a collection of the page borders.
-    /// </summary>
+    /**
+     * Gets a collection of the page borders.
+     *
+     * @return A collection of the page borders.
+     */
     public BorderCollection getBorders()
     {
         if (mBordersCache == null)
@@ -610,9 +1102,11 @@ public class PageSetup implements IBorderAttrSource
         return mBordersCache;
     }
 
-    /// <summary>
-    /// Provides options that control numbering and positioning of footnotes in this section.
-    /// </summary>
+    /**
+     * Provides options that control numbering and positioning of footnotes in this section.
+     *
+     * @return The corresponding {@link com.aspose.words.FootnoteOptions} value.
+     */
     public FootnoteOptions getFootnoteOptions()
     {
         if (mFootnoteOptionsCache == null)
@@ -620,9 +1114,11 @@ public class PageSetup implements IBorderAttrSource
         return mFootnoteOptionsCache;
     }
 
-    /// <summary>
-    /// Provides options that control numbering and positioning of endnotes in this section.
-    /// </summary>
+    /**
+     * Provides options that control numbering and positioning of endnotes in this section.
+     *
+     * @return The corresponding {@link com.aspose.words.EndnoteOptions} value.
+     */
     public EndnoteOptions getEndnoteOptions()
     {
         if (mEndnoteOptionsCache == null)
@@ -630,12 +1126,33 @@ public class PageSetup implements IBorderAttrSource
         return mEndnoteOptionsCache;
     }
 
-    /// <summary>
-    /// Allows to specify <see cref="TextOrientation"/> for the whole page.
-    /// Default value is <see cref="Aspose.Words.TextOrientation.Horizontal"/>
-    /// </summary>
-    /// <remarks>This property is only supported for MS Word native formats DOCX, WML, RTF and DOC.</remarks>
+    /**
+     * Allows to specify {@link com.aspose.words.PageSetup#getTextOrientation()} / {@link com.aspose.words.PageSetup#setTextOrientation(int)} for the whole page. Default value is {@link com.aspose.words.TextOrientation#HORIZONTAL}
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This property is only supported for MS Word native formats DOCX, WML, RTF and DOC.
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.TextOrientation} constants.
+     */
     public /*TextOrientation*/int getTextOrientation() { return TextFlowOrientationConverter.fromTextFlow(getTextFlow()); }
+    /**
+     * Allows to specify {@link com.aspose.words.PageSetup#getTextOrientation()} / {@link com.aspose.words.PageSetup#setTextOrientation(int)} for the whole page. Default value is {@link com.aspose.words.TextOrientation#HORIZONTAL}
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This property is only supported for MS Word native formats DOCX, WML, RTF and DOC.
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.TextOrientation} constants.
+     */
     public void setTextOrientation(/*TextOrientation*/int value) { setTextFlow(TextFlowOrientationConverter.fromTextOrientation(value)); }
 
     /// <summary>
@@ -727,24 +1244,40 @@ public class PageSetup implements IBorderAttrSource
             (/*Orientation*/Integer)mFirstSectionAttrSource.fetchSectionAttr(SectAttr.ORIENTATION));
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IBorderAttrSource.*/getDirectBorderAttr(int key)
     {
         return mParent.getDirectSectionAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IBorderAttrSource.*/fetchInheritedBorderAttr(int key)
     {
         return mParent.fetchInheritedSectionAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IBorderAttrSource.*/setBorderAttr(int key, Object value)
     {
         mParent.setSectionAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public SortedList<Integer, Integer> /*IBorderAttrSource.*/getPossibleBorderKeys() { return G_PAGE_BORDERS; }
 
@@ -766,7 +1299,7 @@ public class PageSetup implements IBorderAttrSource
     /// <summary>
     /// Map of page margins presets.
     /// </summary>
-    private static /*final*/ HashMap<Integer, LocaleDefaults.Margins> G_PAGE_MARGINS_PRESETS = new HashMap<Integer, LocaleDefaults.Margins>();
+    private static /*final*/ LinkedHashMap<Integer, LocaleDefaults.Margins> G_PAGE_MARGINS_PRESETS = new LinkedHashMap<Integer, LocaleDefaults.Margins>();
 
     /// <summary>
     /// Static ctor.

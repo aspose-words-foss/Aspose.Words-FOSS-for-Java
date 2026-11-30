@@ -11,7 +11,7 @@ import com.aspose.Debug;
 import com.aspose.StringUtil;
 import com.aspose.ms.System.msChar;
 import com.aspose.ConvertUtilCore;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import java.util.Map;
 
@@ -26,10 +26,10 @@ class TxtTableBuilder
     /// </summary>
     TxtTableBuilder(Table table, TxtTableBuilder parentBuilder, TxtSaveOptionsBase saveOptions)
     {
-        // WORDSNET-22293 The character width depends on the font size of the text within the table.
+        // FIX 22293. The character width depends on the font size of the text within the table.
         setCharWidth(getApproximateCharWidth(table));
 
-        // WORDSNET-7125 Outputting a table with negative left indent to txt causes exception.
+        // FIX 7125 Outputting a table with negative left indent to txt causes exception.
         // For negative left indent to work we need to move all txt output to the right,
         // but let's not bother and output the table from zero position instead.
         mTableLeftIndent = pointsToChars(Math.max(table.getLeftIndent(), 0.0));
@@ -86,7 +86,7 @@ class TxtTableBuilder
         // Register the maximal line number to be used by the next row.
         mRowEndLineIndex = Math.max(mRowEndLineIndex, getLines().getCurrentLineIndex());
 
-        // WORDSNET-21385 If this cell contains a nested table, we must consider nested content as well.
+        // FIX 21385. If this cell contains a nested table, we must consider nested content as well.
         if (getNestedLineIndex() > 0)
             handleNestedContent();
     }
@@ -186,7 +186,7 @@ class TxtTableBuilder
         if (getPositionInCurrentLine() < 0)
             msStringBuilder.append(mLines.getCurrentLine(), ' ', -getPositionInCurrentLine());
 
-        // WORDSNET-19050 Apply paragraph alignment to the text.
+        // FIX 19050. Apply paragraph alignment to the text.
         String alignedText = applyAlignment(text, mCurParagraph.getParaPr().getAlignment());
 
         msStringBuilder.append(getLines().getCurrentLine(), alignedText);
@@ -220,7 +220,7 @@ class TxtTableBuilder
     {
         Debug.assertTrue(StringUtil.hasChars(text));
 
-        // WORDSNET-24250 If there is no room for new characters in this line of cell, then go to the next line.
+        // FIX 24250. If there is no room for new characters in this line of cell, then go to the next line.
         // Note, non-empty cell in our design has minimal length equal to one char (see GetCellWidthInChars()).
         while ((getCharsLeftInCurrentCell() < 1))
             getLines().setCurrentLineIndex(getLines().getCurrentLineIndex() + 1)/*Property++*/;
@@ -311,11 +311,11 @@ class TxtTableBuilder
     /// <summary>
     /// Gets the dictionary with total characters per font size of the text within the table.
     /// </summary>
-    private static HashMap<Double, Long> getTotalCharsPerFontSize(Table table)
+    private static LinkedHashMap<Double, Long> getTotalCharsPerFontSize(Table table)
     {
         Debug.assertTrue(table != null);
 
-        HashMap<Double, Long> totalCharsPerFontSize = new HashMap<Double, Long>();
+        LinkedHashMap<Double, Long> totalCharsPerFontSize = new LinkedHashMap<Double, Long>();
 
         for (Run run : (Iterable<Run>) table.getChildNodes(NodeType.RUN, true))
         {
@@ -331,7 +331,7 @@ class TxtTableBuilder
     /// Gets the approximate character width that depends on the specified dictionary with
     /// total characters per font size of the text within the table.
     /// </summary>
-    private static double getApproximateCharWidth(HashMap<Double, Long> totalCharsPerFontSize)
+    private static double getApproximateCharWidth(LinkedHashMap<Double, Long> totalCharsPerFontSize)
     {
         final double WIDTH_DIVIDED_TO_HEIGHT = 0.6;
         final double CALIBRATION_COEFFICIENT = 3.5;

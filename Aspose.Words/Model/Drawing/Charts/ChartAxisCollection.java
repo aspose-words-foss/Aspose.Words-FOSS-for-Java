@@ -9,9 +9,9 @@ import java.util.Iterator;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// Represents a collection of chart axes.
-/// </summary>
+/**
+ * Represents a collection of chart axes.
+ */
 public class ChartAxisCollection implements Iterable<ChartAxis>
 {
     /// <summary>
@@ -22,9 +22,9 @@ public class ChartAxisCollection implements Iterable<ChartAxis>
         mChartSpace = chartSpace;
     }
 
-    /// <summary>
-    /// Returns an enumerator object.
-    /// </summary>
+    /**
+     * Returns an enumerator object.
+     */
     public Iterator<ChartAxis> iterator()
     {
         return getAxes().iterator();
@@ -36,14 +36,18 @@ public class ChartAxisCollection implements Iterable<ChartAxis>
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    /// <summary>
-    /// Gets the axis at the specified index.
-    /// </summary>
+    /**
+     * Gets the axis at the specified index.
+     *
+     * @return The axis at the specified index.
+     */
     public ChartAxis get(int index) { return getAxes().get(index); }
 
-    /// <summary>
-    /// Gets the number of axes in this collection.
-    /// </summary>
+    /**
+     * Gets the number of axes in this collection.
+     *
+     * @return The number of axes in this collection.
+     */
     public int getCount() { return getAxes().size(); }
 
     /// <summary>

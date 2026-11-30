@@ -6,37 +6,37 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Compression level for OOXML files. 
-/// <para>
-/// (DOCX and DOTX files are internally a ZIP-archive, this property controls the compression level of the archive.
-/// </para>
-/// <para>
-/// Note, that FlatOpc file is not a ZIP-archive, therefore, this property does not affect the FlatOpc files.)
-/// </para>
-/// </summary>
+/**
+ * Compression level for OOXML files.
+ * <p>
+ * (DOCX and DOTX files are internally a ZIP-archive, this property controls the compression level of the archive.
+ * </p>
+ * <p>
+ * Note, that FlatOpc file is not a ZIP-archive, therefore, this property does not affect the FlatOpc files.)
+ * </p>
+ */
 public /*enum*/ final class CompressionLevel
 {
     private CompressionLevel(){}
     
-    /// <summary>
-    /// Normal compression level. Default compression level used by Aspose.Words.
-    /// </summary>
+    /**
+     * Normal compression level. Default compression level used by Aspose.Words.
+     */
     public static final int NORMAL = 0;
 
-    /// <summary>
-    /// Maximum compression level.
-    /// </summary>
+    /**
+     * Maximum compression level.
+     */
     public static final int MAXIMUM = 1;
 
-    /// <summary>
-    /// Fast compression level.
-    /// </summary>
+    /**
+     * Fast compression level.
+     */
     public static final int FAST = 2;
 
-    /// <summary>
-    /// Super Fast compression level. Microsoft Word uses this compression level.
-    /// </summary>
+    /**
+     * Super Fast compression level. Microsoft Word uses this compression level.
+     */
     public static final int SUPER_FAST = 3;
     
     /// <summary>

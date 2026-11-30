@@ -21,8 +21,8 @@ public class SortedShortListIntegerFallback implements Cloneable
     private Object[] mValues;
     private int mSize;
 
-    // WORDSNET-21593 Reduce default capacity to optimize memory consumption.
-    // WORDSNET-20975 In most cases AW is about 5% faster and takes 5-30% less memory if
+    // FIX 21593. Reduce default capacity to optimize memory consumption.
+    // WORDSNET-20975. In most cases AW is about 5% faster and takes 5-30% less memory if
     // set defaultCapacity to 2, instead of 16.
     protected /*virtual*/ int getDefaultCapacity() { return 16; }
 

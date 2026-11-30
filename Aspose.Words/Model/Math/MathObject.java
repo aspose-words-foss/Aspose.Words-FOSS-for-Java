@@ -80,16 +80,16 @@ abstract class MathObject extends AttrCollection
             // NodeType.customXmlMoveFromRangeEnd - not supported.
             // NodeType.customXmlMoveToRangeStart - not supported.
             // NodeType.customXmlMoveToRangeEnd - not supported.
-            // WORDSNET-9221 It seems that Shape can be argument.
+            // FIX 9221. It seems that Shape can be argument.
             case NodeType.SHAPE:
-            // WORDSNET-25441 GroupShape can be argument.
+            // FIX 25441. GroupShape can be argument.
             case NodeType.GROUP_SHAPE:
-            // WORDSNET-10346 Footnote can be argument.
+            // FIX 10346. Footnote can be argument.
             case NodeType.SPECIAL_CHAR:
             case NodeType.FOOTNOTE:
                 return true;
 
-            // WORDSNET-20848 An inline-level SDT can be argument.
+            // FIX 20848. An inline-level SDT can be argument.
             case NodeType.STRUCTURED_DOCUMENT_TAG:
                 return (((StructuredDocumentTag)node).getLevel() == MarkupLevel.INLINE);
 

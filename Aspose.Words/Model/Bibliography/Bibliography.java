@@ -6,7 +6,7 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.IO.Stream;
 import com.aspose.ms.System.msString;
 import com.aspose.XslTransform;
@@ -15,9 +15,9 @@ import java.util.Map;
 import com.aspose.words.ref.Ref;
 
 
-/// <summary>
-/// Represents the list of bibliography sources available in the document.
-/// </summary>
+/**
+ * Represents the list of bibliography sources available in the document.
+ */
 public final class Bibliography
 {
     Bibliography(Document document) throws Exception
@@ -118,10 +118,17 @@ public final class Bibliography
             : null;
     }
 
-    /// <summary>
-    /// Gets or sets a string that represents the name of the active style to use for a bibliography.
-    /// </summary>
+    /**
+     * Gets a string that represents the name of the active style to use for a bibliography.
+     *
+     * @return A string that represents the name of the active style to use for a bibliography.
+     */
     public String getBibliographyStyle() { return mBibliographyStyle; }
+    /**
+     * Sets a string that represents the name of the active style to use for a bibliography.
+     *
+     * @param value A string that represents the name of the active style to use for a bibliography.
+     */
     public void setBibliographyStyle(String value)
     {
         if (msString.equals(mBibliographyStyle, value))
@@ -153,9 +160,11 @@ public final class Bibliography
 
     private String mVersion;
 
-    /// <summary>
-    /// Gets a collection that represents all the sources contained in a bibliography.
-    /// </summary>
+    /**
+     * Gets a collection that represents all the sources contained in a bibliography.
+     *
+     * @return A collection that represents all the sources contained in a bibliography.
+     */
     public ArrayList<Source> getSources() { return mSources; };
 
     private ArrayList<Source> mSources;
@@ -221,7 +230,7 @@ public final class Bibliography
 
     static/* Bibliography()*/
     {
-        G_BUILT_IN_STYLES = new HashMap<String, Bibliography.BibliographyStyleInfo>();
+        G_BUILT_IN_STYLES = new LinkedHashMap<String, Bibliography.BibliographyStyleInfo>();
         {
             G_BUILT_IN_STYLES.put( "ieee2006officeonline.xsl", new BibliographyStyleInfo("IEEE", "2006"));
         }

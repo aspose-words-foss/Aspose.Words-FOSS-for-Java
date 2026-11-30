@@ -33,146 +33,190 @@ import com.aspose.UnicodeCharacterDataResolver;
 import com.aspose.StackExtension;
 
 
-/// <summary>
-/// Provides methods to insert text, images and other content, specify font, paragraph and section formatting.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/document-builder-overview/">Document Builder Overview</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p><see cref="DocumentBuilder"/> makes the process of building a <see cref="Aspose.Words.Document"/> easier.
-/// <see cref="Aspose.Words.Document"/> is a composite object consisting of a tree of nodes and while inserting content
-/// nodes directly into the tree is possible, it requires good understanding of the tree structure.
-/// <see cref="DocumentBuilder"/> is a "facade" for the complex structure of <see cref="Aspose.Words.Document"/> and allows
-/// to insert content and formatting quickly and easily.</p>
-///
-/// <p>Create a <see cref="DocumentBuilder"/> and associate it with a <see cref="Aspose.Words.Document"/>.</p>
-///
-/// <p>The <see cref="DocumentBuilder"/> has an internal cursor where the text will be inserted
-/// when you call <see cref="Write"/>, <see cref="Writeln(string)"/>, <see cref="InsertBreak"/>
-/// and other methods. You can navigate the <see cref="DocumentBuilder"/> cursor to a different location
-/// in a document using various MoveToXXX methods.</p>
-///
-/// <p>Use the <see cref="Font"/> property to specify character formatting that will apply to
-/// all text inserted from the current position in the document onwards.</p>
-///
-/// <p>Use the <see cref="ParagraphFormat"/> property to specify paragraph formatting for the current
-/// and all paragraphs that will be inserted.</p>
-///
-/// <p>Use the <see cref="PageSetup"/> property to specify page and section properties for the current
-/// section and all section that will be inserted.</p>
-///
-/// <p>Use the <see cref="CellFormat"/> and <see cref="RowFormat"/> properties to specify
-/// formatting properties for table cells and rows. User the <see cref="InsertCell"/> and
-/// <see cref="EndRow"/> methods to build a table.</p>
-///
-/// <p>Note that <see cref="Font"/>, <see cref="ParagraphFormat"/> and <see cref="PageSetup"/> properties are updated whenever
-/// you navigate to a different place in the document to reflect formatting properties available at the new location.</p>
-///
-/// </remarks>
+/**
+ * Provides methods to insert text, images and other content, specify font, paragraph and section formatting.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/document-builder-overview/">
+ * Document Builder Overview
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * {@link com.aspose.words.DocumentBuilder} makes the process of building a {@link com.aspose.words.Document} easier. {@link com.aspose.words.Document} is a composite object consisting of a tree of nodes and while inserting content nodes directly into the tree is possible, it requires good understanding of the tree structure. {@link com.aspose.words.DocumentBuilder} is a "facade" for the complex structure of {@link com.aspose.words.Document} and allows to insert content and formatting quickly and easily.
+ * </p>
+ * <p>
+ * Create a {@link com.aspose.words.DocumentBuilder} and associate it with a {@link com.aspose.words.Document}.
+ * </p>
+ * <p>
+ * The {@link com.aspose.words.DocumentBuilder} has an internal cursor where the text will be inserted when you call {@link com.aspose.words.DocumentBuilder#write(java.lang.String)}, {@link com.aspose.words.DocumentBuilder#writeln(java.lang.String)}, {@link com.aspose.words.DocumentBuilder#insertBreak(int)} and other methods. You can navigate the {@link com.aspose.words.DocumentBuilder} cursor to a different location in a document using various MoveToXXX methods.
+ * </p>
+ * <p>
+ * Use the {@link com.aspose.words.DocumentBuilder#getFont()} property to specify character formatting that will apply to all text inserted from the current position in the document onwards.
+ * </p>
+ * <p>
+ * Use the {@link com.aspose.words.DocumentBuilder#getParagraphFormat()} property to specify paragraph formatting for the current and all paragraphs that will be inserted.
+ * </p>
+ * <p>
+ * Use the {@link com.aspose.words.DocumentBuilder#getPageSetup()} property to specify page and section properties for the current section and all section that will be inserted.
+ * </p>
+ * <p>
+ * Use the {@link com.aspose.words.DocumentBuilder#getCellFormat()} and {@link com.aspose.words.DocumentBuilder#getRowFormat()} properties to specify formatting properties for table cells and rows. User the {@link com.aspose.words.DocumentBuilder#insertCell()} and {@link com.aspose.words.DocumentBuilder#endRow()} methods to build a table.
+ * </p>
+ * <p>
+ * Note that {@link com.aspose.words.DocumentBuilder#getFont()}, {@link com.aspose.words.DocumentBuilder#getParagraphFormat()} and {@link com.aspose.words.DocumentBuilder#getPageSetup()} properties are updated whenever you navigate to a different place in the document to reflect formatting properties available at the new location.
+ * </p>
+ * </p>
+ */
 public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAttrSource, ICellAttrSource
 {
-    /// <summary>
-    /// Initializes a new instance of this class.
-    /// </summary>
-    /// <remarks>
-    /// Creates a new <see cref="DocumentBuilder"/> object and attaches it to a new <see cref="Aspose.Words.Document"/> object.
-    /// </remarks>
+    /**
+     * Initializes a new instance of this class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Creates a new {@link com.aspose.words.DocumentBuilder} object and attaches it to a new {@link com.aspose.words.Document} object.
+     * </p>
+     */
     public DocumentBuilder() throws Exception
     {
         setDocument(new Document());
         mDocumentBuilderOptions = new DocumentBuilderOptions();
     }
 
-    /// <summary>
-    /// Initializes a new instance of this class.
-    /// </summary>
-    /// <remarks>
-    /// Creates a new <see cref="DocumentBuilder"/> object and attaches it to a new <see cref="Aspose.Words.Document"/> object.
-    /// Additional document building options can be specified.
-    /// </remarks>
+    /**
+     * Initializes a new instance of this class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Creates a new {@link com.aspose.words.DocumentBuilder} object and attaches it to a new {@link com.aspose.words.Document} object. Additional document building options can be specified.
+     * </p>
+     */
     public DocumentBuilder(DocumentBuilderOptions options) throws Exception
     {
         setDocument(new Document());
         mDocumentBuilderOptions = options;
     }
 
-    /// <summary>
-    /// Initializes a new instance of this class.
-    /// </summary>
-    /// <remarks>
-    /// Creates a new <see cref="DocumentBuilder"/> object, attaches to the specified <see cref="Aspose.Words.Document"/> object.
-    /// The cursor is positioned at the beginning of the document.
-    /// </remarks>
-    /// <param name="doc">The <see cref="Aspose.Words.Document"/> object to attach to.</param>
+    /**
+     * Initializes a new instance of this class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Creates a new {@link com.aspose.words.DocumentBuilder} object, attaches to the specified {@link com.aspose.words.Document} object. The cursor is positioned at the beginning of the document.
+     * </p>
+     *
+     * @param doc The {@link com.aspose.words.Document} object to attach to.
+     */
     public DocumentBuilder(Document doc)
     {
         setDocument(doc);
         mDocumentBuilderOptions = new DocumentBuilderOptions();
     }
 
-    /// <summary>
-    /// Initializes a new instance of this class.
-    /// </summary>
-    /// <remarks>
-    /// Creates a new <see cref="DocumentBuilder"/> object, attaches to the specified <see cref="Aspose.Words.Document"/> object.
-    /// The cursor is positioned at the beginning of the document.
-    /// </remarks>
-    /// <param name="doc">The <see cref="Aspose.Words.Document"/> object to attach to.</param>
-    /// <param name="options">Additional options for the document building process.</param>
+    /**
+     * Initializes a new instance of this class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Creates a new {@link com.aspose.words.DocumentBuilder} object, attaches to the specified {@link com.aspose.words.Document} object. The cursor is positioned at the beginning of the document.
+     * </p>
+     *
+     * @param doc The {@link com.aspose.words.Document} object to attach to.
+     * @param options Additional options for the document building process.
+     */
     public DocumentBuilder(Document doc, DocumentBuilderOptions options)
     {
         setDocument(doc);
         mDocumentBuilderOptions = options;
     }
 
-    /// <summary>
-    /// Moves the cursor to the beginning of the document.
-    /// </summary>
+    /**
+     * Moves the cursor to the beginning of the document.
+     */
     public void moveToDocumentStart()
     {
         moveTo(0, StoryType.MAIN_TEXT, 0, 0);
     }
 
-    /// <summary>
-    /// Moves the cursor to the end of the document.
-    /// </summary>
+    /**
+     * Moves the cursor to the end of the document.
+     */
     public void moveToDocumentEnd()
     {
         moveTo(-1, StoryType.MAIN_TEXT, -1, -1);
 
-        // WORDSNET-4487 We should not move inside footnotes.
+        // FIX 4487. We should not move inside footnotes.
         Footnote curFootnote = (Footnote)getCurrentParagraph().getAncestor(NodeType.FOOTNOTE);
         if (curFootnote != null)
             moveTo(curFootnote.getParentParagraph());
     }
 
-    /// <summary>
-    /// Moves the cursor to the beginning of the body in a specified section.
-    /// </summary>
-    /// <remarks>
-    /// <p>When <paramref name="sectionIndex"/> is greater than or equal to 0, it specifies an index from
-    /// the beginning of the document with 0 being the first section. When <paramref name="sectionIndex"/> is less than 0,
-    /// it specified an index from the end of the document with -1 being the last section.</p>
-    /// <p>The cursor is moved to the first paragraph in the <see cref="Body"/> of the specified section.</p>
-    /// </remarks>
-    /// <param name="sectionIndex">The index of the section to move to.</param>
+    /**
+     * Moves the cursor to the beginning of the body in a specified section.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@code sectionIndex} is greater than or equal to 0, it specifies an index from the beginning of the document with 0 being the first section. When {@code sectionIndex} is less than 0, it specified an index from the end of the document with -1 being the last section.
+     * </p>
+     * <p>
+     * The cursor is moved to the first paragraph in the {@link com.aspose.words.Body} of the specified section.
+     * </p>
+     * </p>
+     *
+     * @param sectionIndex The index of the section to move to.
+     */
     public void moveToSection(int sectionIndex)
     {
         moveTo(sectionIndex, StoryType.MAIN_TEXT, 0, 0);
     }
 
-    /// <summary>
-    /// Moves the cursor to the beginning of a header or footer in the current section.
-    /// </summary>
-    /// <remarks>
-    /// <p>After you moved the cursor into a header or footer, you can use the rest of <see cref="DocumentBuilder"/>
-    /// methods to modify the contents of the header or footer.</p>
-    /// <p>If you want to create headers and footers different for the first page, you need
-    /// to set <see cref="Aspose.Words.PageSetup.DifferentFirstPageHeaderFooter"/>.</p>
-    /// <p>If you want to create headers and footers different for even and odd pages, you need
-    /// to set <see cref="Aspose.Words.PageSetup.OddAndEvenPagesHeaderFooter"/>.</p>
-    /// <p>Use <see cref="MoveToSection"/> to move out of the header into the main text.</p>
-    /// </remarks>
-    /// <param name="headerFooterType">Specifies the header or footer to move to.</param>
+    /**
+     * Moves the cursor to the beginning of a header or footer in the current section.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * After you moved the cursor into a header or footer, you can use the rest of {@link com.aspose.words.DocumentBuilder} methods to modify the contents of the header or footer.
+     * </p>
+     * <p>
+     * If you want to create headers and footers different for the first page, you need to set {@link com.aspose.words.PageSetup#getDifferentFirstPageHeaderFooter()} / {@link com.aspose.words.PageSetup#setDifferentFirstPageHeaderFooter(boolean)}.
+     * </p>
+     * <p>
+     * If you want to create headers and footers different for even and odd pages, you need to set {@link com.aspose.words.PageSetup#getOddAndEvenPagesHeaderFooter()} / {@link com.aspose.words.PageSetup#setOddAndEvenPagesHeaderFooter(boolean)}.
+     * </p>
+     * <p>
+     * Use {@link com.aspose.words.DocumentBuilder#moveToSection(int)} to move out of the header into the main text.
+     * </p>
+     * </p>
+     *
+     * @param headerFooterType Specifies the header or footer to move to. The value must be one of {@link com.aspose.words.HeaderFooterType} constants.
+     */
     public void moveToHeaderFooter(/*HeaderFooterType*/int headerFooterType)
     {
         moveTo(getCurrentSection(), WordUtil.headerFooterTypeToStoryType(headerFooterType), 0, 0);
@@ -233,28 +277,38 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         moveToCharIndex(para, charIdx);
     }
 
-    /// <overloads>Moves the cursor to the specified merge field.</overloads>
-    /// <summary>
-    /// Moves the cursor to a position just beyond the specified merge field and removes the merge field.
-    /// </summary>
-    /// <remarks>
-    /// <p>Note that this method deletes the merge field from the document after moving the cursor.</p>
-    /// </remarks>
-    /// <param name="fieldName">The case-insensitive name of the mail merge field.</param>
-    /// <returns><c>true</c> if the merge field was found and the cursor was moved; <c>false</c> otherwise.</returns>
+    /**
+     * <overloads>
+     * Moves the cursor to the specified merge field.
+     * </overloads>
+     * Moves the cursor to a position just beyond the specified merge field and removes the merge field.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Note that this method deletes the merge field from the document after moving the cursor.
+     * </p>
+     * </p>
+     *
+     * @param fieldName The case-insensitive name of the mail merge field.
+     * @return {@code true} if the merge field was found and the cursor was moved; {@code false} otherwise.
+     */
     public boolean moveToMergeField(String fieldName) throws Exception
     {
         return moveToMergeField(fieldName, true, true);
     }
 
-    /// <summary>
-    /// Moves the merge field to the specified merge field.
-    /// </summary>
-    /// <param name="fieldName">The case-insensitive name of the mail merge field.</param>
-    /// <param name="isAfter">When <c>true</c>, moves the cursor to be after the field end.
-    /// When <c>false</c>, moves the cursor to be before the field start. </param>
-    /// <param name="isDeleteField">When <c>true</c>, deletes the merge field.</param>
-    /// <returns><c>true</c> if the merge field was found and the cursor was moved; <c>false</c> otherwise.</returns>
+    /**
+     * Moves the merge field to the specified merge field.
+     *
+     * @param fieldName The case-insensitive name of the mail merge field.
+     * @param isAfter When {@code true}, moves the cursor to be after the field end. When {@code false}, moves the cursor to be before the field start.
+     * @param isDeleteField When {@code true}, deletes the merge field.
+     * @return {@code true} if the merge field was found and the cursor was moved; {@code false} otherwise.
+     */
     public boolean moveToMergeField(String fieldName, boolean isAfter, boolean isDeleteField) throws Exception
     {
         if (fieldName == null)
@@ -272,12 +326,12 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return moveToField(mergeField, isAfter, isDeleteField);
     }
 
-    /// <summary>
-    /// Moves the cursor to a field in the document.
-    /// </summary>
-    /// <param name="field">The field to move the cursor to.</param>
-    /// <param name="isAfter">When <c>true</c>, moves the cursor to be after the field end.
-    /// When <c>false</c>, moves the cursor to be before the field start.</param>
+    /**
+     * Moves the cursor to a field in the document.
+     *
+     * @param field The field to move the cursor to.
+     * @param isAfter When {@code true}, moves the cursor to be after the field end. When {@code false}, moves the cursor to be before the field start.
+     */
     public void moveToField(Field field, boolean isAfter) throws Exception
     {
         moveToField(field, isAfter, false);
@@ -285,7 +339,7 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
 
     private boolean moveToField(Field field, boolean isAfter, boolean isDeleteField) throws Exception
     {
-        // WORDSNET-1489 Merge fields lose formatting.
+        // FIX 1489 - Merge fields lose formatting.
         // Although the above call to MoveTo has already set font formatting, we are better off
         // by setting it to be like at the beginning of the field result.
         IFieldResultFormatProvider formatProvider = field.getFormat().getFieldResultFormatProvider();
@@ -318,43 +372,60 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return true;
     }
 
-    /// <summary>
-    /// Moves the cursor to a bookmark.
-    /// </summary>
-    /// <remarks>
-    /// <p>Moves the cursor to a position just after the start of the bookmark with the
-    /// specified name.</p>
-    /// <p>The comparison is not case-sensitive. If the bookmark was not found, <c>false</c> is
-    /// returned and the cursor is not moved.</p>
-    /// <p>Inserting new text does not replace existing text of the bookmark.</p>
-    /// <p>Note that some bookmarks in the document are assigned to form fields.
-    /// Moving to such a bookmark and inserting text there inserts the text into the
-    /// form field code. Although this will not invalidate the form field, the inserted
-    /// text will not be visible because it becomes part of the field code.</p>
-    /// </remarks>
-    /// <param name="bookmarkName">The name of the bookmark to move the cursor to.</param>
-    /// <returns><c>true</c> if the bookmark was found; <c>false</c> otherwise.</returns>
+    /**
+     * Moves the cursor to a bookmark.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Moves the cursor to a position just after the start of the bookmark with the specified name.
+     * </p>
+     * <p>
+     * The comparison is not case-sensitive. If the bookmark was not found, {@code false} is returned and the cursor is not moved.
+     * </p>
+     * <p>
+     * Inserting new text does not replace existing text of the bookmark.
+     * </p>
+     * <p>
+     * Note that some bookmarks in the document are assigned to form fields. Moving to such a bookmark and inserting text there inserts the text into the form field code. Although this will not invalidate the form field, the inserted text will not be visible because it becomes part of the field code.
+     * </p>
+     * </p>
+     *
+     * @param bookmarkName The name of the bookmark to move the cursor to.
+     * @return {@code true} if the bookmark was found; {@code false} otherwise.
+     */
     public boolean moveToBookmark(String bookmarkName) throws Exception
     {
         return moveToBookmark(bookmarkName, true, true);
     }
 
-    /// <summary>
-    /// Moves the cursor to a bookmark with greater precision.
-    /// </summary>
-    /// <remarks>
-    /// <p>Moves the cursor to a position before or after the bookmark start or end.</p>
-    /// <p>If desired position is not at inline level, moves to the next paragraph.</p>
-    /// <p>The comparison is not case-sensitive. If the bookmark was not found, <c>false</c> is
-    /// returned and the cursor is not moved.</p>
-    /// </remarks>
-    /// <param name="bookmarkName">The name of the bookmark to move the cursor to.</param>
-    /// <param name="isStart">When <c>true</c>, moves the cursor to the beginning of the bookmark.
-    /// When <c>false</c>, moves the cursor to the end of the bookmark.</param>
-    /// <param name="isAfter">When <c>true</c>, moves the cursor to be after the bookmark
-    /// start or end position. When <c>false</c>, moves the cursor to be before the bookmark
-    /// start or end position.</param>
-    /// <returns><c>true</c> if the bookmark was found; <c>false</c> otherwise.</returns>
+    /**
+     * Moves the cursor to a bookmark with greater precision.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Moves the cursor to a position before or after the bookmark start or end.
+     * </p>
+     * <p>
+     * If desired position is not at inline level, moves to the next paragraph.
+     * </p>
+     * <p>
+     * The comparison is not case-sensitive. If the bookmark was not found, {@code false} is returned and the cursor is not moved.
+     * </p>
+     * </p>
+     *
+     * @param bookmarkName The name of the bookmark to move the cursor to.
+     * @param isStart When {@code true}, moves the cursor to the beginning of the bookmark. When {@code false}, moves the cursor to the end of the bookmark.
+     * @param isAfter When {@code true}, moves the cursor to be after the bookmark start or end position. When {@code false}, moves the cursor to be before the bookmark start or end position.
+     * @return {@code true} if the bookmark was found; {@code false} otherwise.
+     */
     public boolean moveToBookmark(String bookmarkName, boolean isStart, boolean isAfter) throws Exception
     {
         if (bookmarkName == null)
@@ -436,44 +507,49 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return true;
     }
 
-    /// <summary>
-    /// Moves the cursor to a paragraph in the current section.
-    /// </summary>
-    /// <remarks>
-    /// <p>The navigation is performed inside the current story of the current section.
-    /// That is, if you moved the cursor to the primary header of the first section,
-    /// then <paramref name="paragraphIndex"/> specified the index of the paragraph inside that header
-    /// of that section.</p>
-    /// <p>When <paramref name="paragraphIndex"/> is greater than or equal to 0, it specifies an index from
-    /// the beginning of the section with 0 being the first paragraph. When <paramref name="paragraphIndex"/> is less than 0,
-    /// it specified an index from the end of the section with -1 being the last paragraph.</p>
-    /// </remarks>
-    /// <param name="paragraphIndex">The index of the paragraph to move to.</param>
-    /// <param name="characterIndex">The index of the character inside the paragraph.
-    /// A negative value allows you to specify a position from the end of the paragraph. Use -1 to move to the end of
-    /// the paragraph.</param>
+    /**
+     * Moves the cursor to a paragraph in the current section.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The navigation is performed inside the current story of the current section. That is, if you moved the cursor to the primary header of the first section, then {@code paragraphIndex} specified the index of the paragraph inside that header of that section.
+     * </p>
+     * <p>
+     * When {@code paragraphIndex} is greater than or equal to 0, it specifies an index from the beginning of the section with 0 being the first paragraph. When {@code paragraphIndex} is less than 0, it specified an index from the end of the section with -1 being the last paragraph.
+     * </p>
+     * </p>
+     *
+     * @param paragraphIndex The index of the paragraph to move to.
+     * @param characterIndex The index of the character inside the paragraph. A negative value allows you to specify a position from the end of the paragraph. Use -1 to move to the end of the paragraph.
+     */
     public void moveToParagraph(int paragraphIndex, int characterIndex)
     {
         moveTo(getCurrentStory(), paragraphIndex, characterIndex);
     }
 
-    /// <summary>
-    /// Moves the cursor to a structured document tag in the current section.
-    /// </summary>
-    /// <remarks>
-    /// <p>The navigation is performed inside the current story of the current section. That is, if you moved the
-    /// cursor to the primary header of the first section, then <paramref name="structuredDocumentTagIndex"/>
-    /// specified the index of the structured document tag inside that header of that section.</p>
-    /// <p>When <paramref name="structuredDocumentTagIndex"/> is greater than or equal to 0, it specifies an index
-    /// from the beginning of the section with 0 being the first structured document tag. When
-    /// <paramref name="structuredDocumentTagIndex"/> is less than 0, it specified an index from the end of the
-    /// section with -1 being the last structured document tag.</p>
-    /// </remarks>
-    /// <param name="structuredDocumentTagIndex">The index of the structured document tag to move to.</param>
-    /// <param name="characterIndex">The index of the character inside the structured document tag.
-    /// A negative value allows you to specify a position from the end of the structured document tag. Use -1 to
-    /// move to the end of the structured document tag. If the structured document tag is at the block level, and
-    /// you want to move the cursor to the end of its last paragraph, specify -2.</param>
+    /**
+     * Moves the cursor to a structured document tag in the current section.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The navigation is performed inside the current story of the current section. That is, if you moved the cursor to the primary header of the first section, then {@code structuredDocumentTagIndex} specified the index of the structured document tag inside that header of that section.
+     * </p>
+     * <p>
+     * When {@code structuredDocumentTagIndex} is greater than or equal to 0, it specifies an index from the beginning of the section with 0 being the first structured document tag. When {@code structuredDocumentTagIndex} is less than 0, it specified an index from the end of the section with -1 being the last structured document tag.
+     * </p>
+     * </p>
+     *
+     * @param structuredDocumentTagIndex The index of the structured document tag to move to.
+     * @param characterIndex The index of the character inside the structured document tag. A negative value allows you to specify a position from the end of the structured document tag. Use -1 to move to the end of the structured document tag. If the structured document tag is at the block level, and you want to move the cursor to the end of its last paragraph, specify -2.
+     */
     public void moveToStructuredDocumentTag(int structuredDocumentTagIndex, int characterIndex)
     {
         StructuredDocumentTag sdt = (StructuredDocumentTag)getCurrentStory().getChild(NodeType.STRUCTURED_DOCUMENT_TAG,
@@ -484,14 +560,12 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         moveToStructuredDocumentTag(sdt, characterIndex);
     }
 
-    /// <summary>
-    /// Moves the cursor to the structured document tag.
-    /// </summary>
-    /// <param name="structuredDocumentTag">The structured document tag to move to.</param>
-    /// <param name="characterIndex">The index of the character inside the structured document tag.
-    /// A negative value allows you to specify a position from the end of the structured document tag. Use -1 to
-    /// move to the end of the structured document tag. If the structured document tag is at the block level, and
-    /// you want to move the cursor to the end of its last paragraph, specify -2.</param>
+    /**
+     * Moves the cursor to the structured document tag.
+     *
+     * @param structuredDocumentTag The structured document tag to move to.
+     * @param characterIndex The index of the character inside the structured document tag. A negative value allows you to specify a position from the end of the structured document tag. Use -1 to move to the end of the structured document tag. If the structured document tag is at the block level, and you want to move the cursor to the end of its last paragraph, specify -2.
+     */
     public void moveToStructuredDocumentTag(StructuredDocumentTag structuredDocumentTag, int characterIndex)
     {
         if (structuredDocumentTag == null)
@@ -514,21 +588,27 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         }
     }
 
-    /// <summary>
-    /// Moves the cursor to a table cell in the current section.
-    /// </summary>
-    /// <remarks>
-    /// <p>The navigation is performed inside the current story of the current section.</p>
-    /// <p>For the index parameters, when index is greater than or equal to 0, it specifies an index from
-    /// the beginning with 0 being the first element. When index is less than 0, it specified an index from
-    /// the end with -1 being the last element.</p>
-    /// </remarks>
-    /// <param name="tableIndex">The index of the table to move to.</param>
-    /// <param name="rowIndex">The index of the row in the table.</param>
-    /// <param name="columnIndex">The index of the column in the table.</param>
-    /// <param name="characterIndex">The index of the character inside the cell.
-    /// A negative value allows you to specify a position from the end of the cell. Use -1 to move to the end of
-    /// the cell.</param>
+    /**
+     * Moves the cursor to a table cell in the current section.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The navigation is performed inside the current story of the current section.
+     * </p>
+     * <p>
+     * For the index parameters, when index is greater than or equal to 0, it specifies an index from the beginning with 0 being the first element. When index is less than 0, it specified an index from the end with -1 being the last element.
+     * </p>
+     * </p>
+     *
+     * @param tableIndex The index of the table to move to.
+     * @param rowIndex The index of the row in the table.
+     * @param columnIndex The index of the column in the table.
+     * @param characterIndex The index of the character inside the cell. A negative value allows you to specify a position from the end of the cell. Use -1 to move to the end of the cell.
+     */
     public void moveToCell(int tableIndex, int rowIndex, int columnIndex, int characterIndex)
     {
         Row row = fetchRow(tableIndex, rowIndex);
@@ -542,18 +622,27 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         moveToCharIndex(cell, characterIndex);
     }
 
-    /// <summary>
-    /// Moves the cursor to an inline node or to the end of a paragraph.
-    /// </summary>
-    /// <remarks>
-    /// <p>When <i>node</i> is an inline-level node, the cursor is moved to this node
-    /// and further content will be inserted before that node.</p>
-    /// <p>When <i>node</i> is a <see cref="Paragraph"/>, the cursor is moved to the end of the paragraph
-    /// and further content will be inserted just before the paragraph break.</p>
-    /// <p>When <i>node</i> is a block-level node but not a <see cref="Paragraph"/>, the cursor is moved to the end of the first paragraph into block-level node
-    /// and further content will be inserted just before the paragraph break.</p>
-    /// </remarks>
-    /// <param name="node">The node must be a paragraph or a direct child of a paragraph.</param>
+    /**
+     * Moves the cursor to an inline node or to the end of a paragraph.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When <i>node</i> is an inline-level node, the cursor is moved to this node and further content will be inserted before that node.
+     * </p>
+     * <p>
+     * When <i>node</i> is a {@link com.aspose.words.Paragraph}, the cursor is moved to the end of the paragraph and further content will be inserted just before the paragraph break.
+     * </p>
+     * <p>
+     * When <i>node</i> is a block-level node but not a {@link com.aspose.words.Paragraph}, the cursor is moved to the end of the first paragraph into block-level node and further content will be inserted just before the paragraph break.
+     * </p>
+     * </p>
+     *
+     * @param node The node must be a paragraph or a direct child of a paragraph.
+     */
     public void moveTo(Node node)
     {
         if (node == null)
@@ -634,7 +723,7 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
             while ((curNode != null) && !(curNode instanceof Inline))
                 curNode = curNode.getPreviousSibling();
 
-            // WORDSNET-23920 Get formatting from a parent SDT like MS Word does.
+            // FIX 23920. Get formatting from a parent SDT like MS Word does.
             if ((curNode == null) && (getCursor().getParentNode().getNodeType() == NodeType.STRUCTURED_DOCUMENT_TAG))
             {
                 setFont(((StructuredDocumentTag)getCursor().getParentNode()).getContentsRunPr(), true);
@@ -668,21 +757,29 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         setFont(getCurrentParagraph().getParagraphBreakRunPr(), true);
     }
 
-    /// <summary>
-    /// Deletes a row from a table.
-    /// </summary>
-    /// <remarks>
-    /// <p>If the cursor is inside the row that is being deleted, the cursor is moved
-    /// out to the next row or to the next paragraph after the table.</p>
-    /// <p>If you delete a row from a table that contains only one row, the whole
-    /// table is deleted.</p>
-    /// <p>For the index parameters, when index is greater than or equal to 0, it specifies an index from
-    /// the beginning with 0 being the first element. When index is less than 0, it specified an index from
-    /// the end with -1 being the last element.</p>
-    /// </remarks>
-    /// <param name="tableIndex">The index of the table.</param>
-    /// <param name="rowIndex">The index of the row in the table.</param>
-    /// <returns>The row node that was just removed.</returns>
+    /**
+     * Deletes a row from a table.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If the cursor is inside the row that is being deleted, the cursor is moved out to the next row or to the next paragraph after the table.
+     * </p>
+     * <p>
+     * If you delete a row from a table that contains only one row, the whole table is deleted.
+     * </p>
+     * <p>
+     * For the index parameters, when index is greater than or equal to 0, it specifies an index from the beginning with 0 being the first element. When index is less than 0, it specified an index from the end with -1 being the last element.
+     * </p>
+     * </p>
+     *
+     * @param tableIndex The index of the table.
+     * @param rowIndex The index of the row in the table.
+     * @return The row node that was just removed.
+     */
     public Row deleteRow(int tableIndex, int rowIndex)
     {
         Row row = fetchRow(tableIndex, rowIndex);
@@ -716,53 +813,84 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return row;
     }
 
-    /// <summary>
-    /// Inserts a string into the document at the current insert position.
-    /// </summary>
-    /// <remarks>
-    /// Current font formatting specified by the <see cref="Font"/> property is used.
-    /// </remarks>
-    /// <param name="text">The string to insert into the document.</param>
+    /**
+     * Inserts a string into the document at the current insert position.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Current font formatting specified by the {@link com.aspose.words.DocumentBuilder#getFont()} property is used.
+     * </p>
+     *
+     * @param text The string to insert into the document.
+     */
     public void write(String text)
     {
         writeCore(text, false);
     }
 
-    /// <summary>
-    /// Inserts a string and a paragraph break into the document.
-    /// </summary>
-    /// <remarks>
-    /// Current font and paragraph formatting specified by the <see cref="Font"/> and <see cref="ParagraphFormat"/> properties are used.
-    /// </remarks>
-    /// <param name="text">The string to insert into the document.</param>
+    /**
+     * Inserts a string and a paragraph break into the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Current font and paragraph formatting specified by the {@link com.aspose.words.DocumentBuilder#getFont()} and {@link com.aspose.words.DocumentBuilder#getParagraphFormat()} properties are used.
+     * </p>
+     *
+     * @param text The string to insert into the document.
+     */
     public void writeln(String text)
     {
         writeCore(text, true);
     }
 
-    /// <summary>
-    /// Inserts a paragraph break into the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>Calls <see cref="InsertParagraph"/>.</p>
-    /// </remarks>
+    /**
+     * Inserts a paragraph break into the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentBuilder#insertParagraph()}.
+     * </p>
+     * </p>
+     */
     public void writeln()
     {
         insertParagraph();
     }
 
-    /// <summary>
-    /// Inserts a paragraph break into the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>Current paragraph formatting specified by the <see cref="ParagraphFormat"/> property is used.</p>
-    /// <p>Breaks the current paragraph in two. After inserting the paragraph, the cursor is placed at the beginning of the new paragraph.</p>
-    /// <p>An exception is thrown if it is not possible to insert a paragraph break at the current cursor position.</p>
-    /// </remarks>
-    /// <returns>The paragraph node that was just inserted. It is the same node as <see cref="CurrentParagraph"/>.</returns>
+    /**
+     * Inserts a paragraph break into the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Current paragraph formatting specified by the {@link com.aspose.words.DocumentBuilder#getParagraphFormat()} property is used.
+     * </p>
+     * <p>
+     * Breaks the current paragraph in two. After inserting the paragraph, the cursor is placed at the beginning of the new paragraph.
+     * </p>
+     * <p>
+     * An exception is thrown if it is not possible to insert a paragraph break at the current cursor position.
+     * </p>
+     * </p>
+     *
+     * @return The paragraph node that was just inserted. It is the same node as {@link com.aspose.words.DocumentBuilder#getCurrentParagraph()}.
+     */
     public Paragraph insertParagraph()
     {
-        // WORDSNET-24033 Disallow inserting if the cursor is inside an inline-level SDT.
+        // FIX 24033. Disallow inserting if the cursor is inside an inline-level SDT.
         if ((getCursor() != null) &&
             (getCursor().getNodeLevel() == NodeLevel.INLINE) &&
             (isAtEndOfStructuredDocumentTag() || (getCursor().getParentNode() instanceof StructuredDocumentTag)))
@@ -840,14 +968,11 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return getCurrentParagraph();
     }
 
-    /// <summary>
-    /// Inserts a <see cref="StructuredDocumentTag" /> into the document.
-    /// </summary>
-    /// <returns>The <see cref="StructuredDocumentTag"/> node that was just inserted.</returns>
-    /// <dev>
-    /// AM. There are lots of tricky cases related to cursor positioning before SDT being inserted and these
-    /// cases going to be breaking changes. I handled few, lets handle others on demand.
-    /// </dev>
+    /**
+     * Inserts a {@link com.aspose.words.StructuredDocumentTag} into the document.
+     *
+     * @return The {@link com.aspose.words.StructuredDocumentTag} node that was just inserted.
+     */
     public StructuredDocumentTag insertStructuredDocumentTag(/*SdtType*/int type)
     {
         switch (type)
@@ -1005,24 +1130,35 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return newPara;
     }
 
-    /// <summary>
-    /// Inserts style separator into the document.
-    /// </summary>
-    /// <remarks>
-    /// This method allows to apply different paragraph styles to two different parts of a text line.
-    /// </remarks>
+    /**
+     * Inserts style separator into the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This method allows to apply different paragraph styles to two different parts of a text line.
+     * </p>
+     */
     public void insertStyleSeparator()
     {
         StyleSeparatorInserter.insertStyleSeparator(this);
     }
 
-    /// <summary>
-    /// Inserts a break of the specified type into the document.
-    /// </summary>
-    /// <remarks>
-    /// Use this method to insert paragraph, page, column, section or line break into the document.
-    /// </remarks>
-    /// <param name="breakType">Specifies the type of the break to insert.</param>
+    /**
+     * Inserts a break of the specified type into the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Use this method to insert paragraph, page, column, section or line break into the document.
+     * </p>
+     *
+     * @param breakType Specifies the type of the break to insert. The value must be one of {@link com.aspose.words.BreakType} constants.
+     */
     public void insertBreak(/*BreakType*/int breakType)
     {
         insertBreakCore(breakType, true);
@@ -1047,7 +1183,7 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
 
                 insertRun(ControlChar.PAGE_BREAK);
 
-                // WORDSNET-22834 Add paragraph after the page break depending from the compatibility options.
+                // FIX 22834. Add paragraph after the page break depending from the compatibility options.
                 CompatibilityOptions compatOptions = getDocument().getCompatibilityOptions();
                 if (inTheParaStart && (!compatOptions.getSplitPgBreakAndParaMark() || compatOptions.isWord2013OrLaterCompatible()))
                     insertBreakCore(BreakType.PARAGRAPH_BREAK, throwOnError);
@@ -1088,32 +1224,39 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         }
     }
 
-    /// <summary>
-    /// Inserts a TOC (table of contents) field into the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>This method inserts a TOC (table of contents) field into the document at
-    /// the current position.</p>
-    /// <p>A table of contents in a Word document can be built in a number of ways
-    /// and formatted using a variety of options. The way the table is built and
-    /// displayed by Microsoft Word is controlled by the field switches.</p>
-    /// <p>The easiest way to specify the switches is to insert and configure a table of
-    /// contents into a Word document using the Insert->Reference->Index and Tables menu,
-    /// then switch display of field codes on to see the switches. You can press Alt+F9 in
-    /// Microsoft Word to toggle display of field codes on or off.</p>
-    /// <p>For example, after creating a table of contents, the following field is inserted
-    /// into the document: <b>{ TOC &#92;o "1-3" &#92;h &#92;z <ms>&#92;u</ms> }</b>.
-    /// You can copy <b>&#92;o "1-3" &#92;h &#92;z <ms>&#92;u</ms></b> and use it as the switches parameter.</p>
-    /// <p>Note that <see cref="InsertTableOfContents"/> will only insert a TOC field, but
-    /// will not actually build the table of contents. The table of contents is built by
-    /// Microsoft Word when the field is updated.</p>
-    /// <p>If you insert a table of contents using this method and then open the file
-    /// in Microsoft Word, you will not see the table of contents because the TOC field
-    /// has not yet been updated.</p>
-    /// <p>In Microsoft Word, fields are not automatically updated when a document is opened,
-    /// but you can update fields in a document at any time by pressing F9.</p>
-    /// </remarks>
-    /// <param name="switches">The TOC field switches.</param>
+    /**
+     * Inserts a TOC (table of contents) field into the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method inserts a TOC (table of contents) field into the document at the current position.
+     * </p>
+     * <p>
+     * A table of contents in a Word document can be built in a number of ways and formatted using a variety of options. The way the table is built and displayed by Microsoft Word is controlled by the field switches.
+     * </p>
+     * <p>
+     * The easiest way to specify the switches is to insert and configure a table of contents into a Word document using the Insert->Reference->Index and Tables menu, then switch display of field codes on to see the switches. You can press Alt+F9 in Microsoft Word to toggle display of field codes on or off.
+     * </p>
+     * <p>
+     * For example, after creating a table of contents, the following field is inserted into the document: <b>{ TOC \o "1-3" \h \z }</b>. You can copy <b>\o "1-3" \h \z </b> and use it as the switches parameter.
+     * </p>
+     * <p>
+     * Note that {@link com.aspose.words.DocumentBuilder#insertTableOfContents(java.lang.String)} will only insert a TOC field, but will not actually build the table of contents. The table of contents is built by Microsoft Word when the field is updated.
+     * </p>
+     * <p>
+     * If you insert a table of contents using this method and then open the file in Microsoft Word, you will not see the table of contents because the TOC field has not yet been updated.
+     * </p>
+     * <p>
+     * In Microsoft Word, fields are not automatically updated when a document is opened, but you can update fields in a document at any time by pressing F9.
+     * </p>
+     * </p>
+     *
+     * @param switches The TOC field switches.
+     */
     public Field insertTableOfContents(String switches)
     {
         // RK I'm using &#92; instead of \ in the above XML comment for autoporting to Java.
@@ -1124,20 +1267,27 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return insertField(msString.format("TOC {0}", switches), "");
     }
 
-    /// <overloads>Inserts a Word field into a document.</overloads>
-    /// <summary>
-    /// Inserts a Word field into a document and optionally updates the field result.
-    /// </summary>
-    /// <remarks>
-    /// <para>This method inserts a field into a document.
-    /// Aspose.Words can update fields of most types, but not all. For more details see the
-    /// <see cref="InsertField(string,string)"/> overload.</para>
-    ///
-    /// <seealso cref="Field"/>
-    /// </remarks>
-    /// <param name="fieldType">The type of the field to append.</param>
-    /// <param name="updateField">Specifies whether to update the field immediately.</param>
-    /// <returns>A <see cref="Field"/> object that represents the inserted field.</returns>
+    /**
+     * <overloads>
+     * Inserts a Word field into a document.
+     * </overloads>
+     * Inserts a Word field into a document and optionally updates the field result.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method inserts a field into a document. Aspose.Words can update fields of most types, but not all. For more details see the {@link com.aspose.words.DocumentBuilder#insertField(java.lang.String, java.lang.String)} overload.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.Field
+     * @param fieldType The type of the field to append. The value must be one of {@link com.aspose.words.FieldType} constants.
+     * @param updateField Specifies whether to update the field immediately.
+     * @return A {@link com.aspose.words.Field} object that represents the inserted field.
+     */
     public Field insertField(/*FieldType*/int fieldType, boolean updateField) throws Exception
     {
         ensureCurrentRunIsSplitByCharOffset();
@@ -1149,18 +1299,23 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
             getReferenceNode() == null);
     }
 
-    /// <summary>
-    /// Inserts a Word field into a document and updates the field result.
-    /// </summary>
-    /// <remarks>
-    /// <para>This method inserts a field into a document and updates the field result immediately.
-    /// Aspose.Words can update fields of most types, but not all. For more details see the
-    /// <see cref="InsertField(string,string)"/> overload.</para>
-    ///
-    /// <seealso cref="Field"/>
-    /// </remarks>
-    /// <param name="fieldCode">The field code to insert (without curly braces).</param>
-    /// <returns>A <see cref="Field"/> object that represents the inserted field.</returns>
+    /**
+     * Inserts a Word field into a document and updates the field result.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method inserts a field into a document and updates the field result immediately. Aspose.Words can update fields of most types, but not all. For more details see the {@link com.aspose.words.DocumentBuilder#insertField(java.lang.String, java.lang.String)} overload.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.Field
+     * @param fieldCode The field code to insert (without curly braces).
+     * @return A {@link com.aspose.words.Field} object that represents the inserted field.
+     */
     public Field insertField(String fieldCode) throws Exception
     {
         ensureCurrentRunIsSplitByCharOffset();
@@ -1172,34 +1327,33 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
             getReferenceNode() == null);
     }
 
-    /// <summary>
-    /// Inserts a Word field into a document without updating the field result.
-    /// </summary>
-    /// <remarks>
-    /// <p>Fields in Microsoft Word documents consist of a field code and a field result.
-    /// The field code is like a formula and the field result is like the value that
-    /// the formula produces. The field code may also contain field switches
-    /// that are like additional instructions to perform a specific action.</p>
-    ///
-    /// <p>You can switch between displaying field codes and results in your document in
-    /// Microsoft Word using the keyboard shortcut Alt+F9. Field codes appear between curly braces ( { } ).</p>
-    ///
-    /// <p>To create a field, you need to specify a field type, field code and a "placeholder" field value.
-    /// If you are not sure about a particular field code syntax, create the field in Microsoft Word first
-    /// and switch to see its field code.</p>
-    ///
-    /// <para>Aspose.Words can calculate field results for most of the field types, but this method
-    /// does not update the field result automatically. Because the field result is not calculated automatically,
-    /// you are expected to pass some string value (or even an empty string) that will be inserted into the field result.
-    /// This value will remain in the field result as a placeholder until the field is updated.
-    /// To update the field result you can call <see cref="Field.Update()"/> on the field object returned
-    /// to you or <see cref="Aspose.Words.Document.UpdateFields"/> to update fields in the whole document.</para>
-    ///
-    /// <seealso cref="Field"/>
-    /// </remarks>
-    /// <param name="fieldCode">The field code to insert (without curly braces).</param>
-    /// <param name="fieldValue">The field value to insert. Pass <c>null</c> for fields that do not have a value.</param>
-    /// <returns>A <see cref="Field"/> object that represents the inserted field.</returns>
+    /**
+     * Inserts a Word field into a document without updating the field result.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Fields in Microsoft Word documents consist of a field code and a field result. The field code is like a formula and the field result is like the value that the formula produces. The field code may also contain field switches that are like additional instructions to perform a specific action.
+     * </p>
+     * <p>
+     * You can switch between displaying field codes and results in your document in Microsoft Word using the keyboard shortcut Alt+F9. Field codes appear between curly braces ( { } ).
+     * </p>
+     * <p>
+     * To create a field, you need to specify a field type, field code and a "placeholder" field value. If you are not sure about a particular field code syntax, create the field in Microsoft Word first and switch to see its field code.
+     * </p>
+     * <p>
+     * Aspose.Words can calculate field results for most of the field types, but this method does not update the field result automatically. Because the field result is not calculated automatically, you are expected to pass some string value (or even an empty string) that will be inserted into the field result. This value will remain in the field result as a placeholder until the field is updated. To update the field result you can call {@link com.aspose.words.Field#update()} on the field object returned to you or {@link com.aspose.words.Document#updateFields()} to update fields in the whole document.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.Field
+     * @param fieldCode The field code to insert (without curly braces).
+     * @param fieldValue The field value to insert. Pass {@code null} for fields that do not have a value.
+     * @return A {@link com.aspose.words.Field} object that represents the inserted field.
+     */
     public Field insertField(String fieldCode, String fieldValue)
     {
         ensureCurrentRunIsSplitByCharOffset();
@@ -1211,21 +1365,27 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
             getReferenceNode() == null);
     }
 
-    /// <summary>
-    /// Inserts a hyperlink into the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>Note that you need to specify font formatting for the hyperlink display text explicitly
-    /// using the <see cref="DocumentBuilder.Font"/> property.</p>
-    /// <p>This methods internally calls <see cref="InsertField(string)"/> to insert an MS Word HYPERLINK field
-    /// into the document.</p>
-    /// </remarks>
-    /// <param name="displayText">Text of the link to be displayed in the document.</param>
-    /// <param name="urlOrBookmark">Link destination. Can be a url or a name of a bookmark inside the document.
-    /// This method always adds apostrophes at the beginning and end of the url.</param>
-    /// <param name="isBookmark"><c>true</c> if the previous parameter is a name of a bookmark inside the document;
-    /// <c>false</c> is the previous parameter is a URL.</param>
-    /// <returns>A <see cref="Field"/> object that represents the inserted field.</returns>
+    /**
+     * Inserts a hyperlink into the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Note that you need to specify font formatting for the hyperlink display text explicitly using the {@link com.aspose.words.DocumentBuilder#getFont()} property.
+     * </p>
+     * <p>
+     * This methods internally calls {@link com.aspose.words.DocumentBuilder#insertField(java.lang.String)} to insert an MS Word HYPERLINK field into the document.
+     * </p>
+     * </p>
+     *
+     * @param displayText Text of the link to be displayed in the document.
+     * @param urlOrBookmark Link destination. Can be a url or a name of a bookmark inside the document. This method always adds apostrophes at the beginning and end of the url.
+     * @param isBookmark {@code true} if the previous parameter is a name of a bookmark inside the document; {@code false} is the previous parameter is a URL.
+     * @return A {@link com.aspose.words.Field} object that represents the inserted field.
+     */
     public Field insertHyperlink(String displayText, String urlOrBookmark, boolean isBookmark)
     {
         ArgumentUtil.checkNotNull(displayText, "displayText");
@@ -1238,18 +1398,26 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return field.getField();
     }
 
-    /// <summary>
-    /// Inserts a text form field at the current position.
-    /// </summary>
-    /// <remarks>
-    /// <p>If you specify a name for the form field, then a bookmark is automatically created with the same name.</p>
-    /// </remarks>
-    /// <param name="name">The name of the form field. Can be an empty string.</param>
-    /// <param name="type">Specifies the type of the text form field.</param>
-    /// <param name="format">Format string used to format the value of the form field.</param>
-    /// <param name="fieldValue">Text that will be shown in the field.</param>
-    /// <param name="maxLength">Maximum length the user can enter into the form field. Set to zero for unlimited length.</param>
-    /// <returns>The form field node that was just inserted.</returns>
+    /**
+     * Inserts a text form field at the current position.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If you specify a name for the form field, then a bookmark is automatically created with the same name.
+     * </p>
+     * </p>
+     *
+     * @param name The name of the form field. Can be an empty string.
+     * @param type Specifies the type of the text form field. The value must be one of {@link com.aspose.words.TextFormFieldType} constants.
+     * @param format Format string used to format the value of the form field.
+     * @param fieldValue Text that will be shown in the field.
+     * @param maxLength Maximum length the user can enter into the form field. Set to zero for unlimited length.
+     * @return The form field node that was just inserted.
+     */
     public FormField insertTextInput(
         String name,
         /*TextFormFieldType*/int type,
@@ -1296,41 +1464,55 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         formField.setResult(fieldValue);
         formField.setMaxLength(maxLength);
 
-        // WORDSNET-5287 Cursor must be right after the inserted FormField nodes.
+        // FIX 5287. Cursor must be right after the inserted FormField nodes.
         moveTo((Paragraph)lastInsertedNode.getFirstNonMarkupParentNode(), lastInsertedNode.getNextSibling());
 
         return formField;
     }
 
-    /// <summary>
-    /// Inserts a checkbox form field at the current position.
-    /// </summary>
-    /// <remarks>
-    /// <p>If you specify a name for the form field, then a bookmark is automatically created with the same name.</p>
-    /// </remarks>
-    /// <param name="name">The name of the form field. Can be an empty string. The value longer than 20 characters will be truncated.</param>
-    /// <param name="checkedValue">Checked status of the checkbox form field.</param>
-    /// <param name="size">Specifies the size of the checkbox in points. Specify 0 for MS Word
-    /// to calculate the size of the checkbox automatically.</param>
-    /// <returns>The form field node that was just inserted.</returns>
+    /**
+     * Inserts a checkbox form field at the current position.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If you specify a name for the form field, then a bookmark is automatically created with the same name.
+     * </p>
+     * </p>
+     *
+     * @param name The name of the form field. Can be an empty string. The value longer than 20 characters will be truncated.
+     * @param checkedValue Checked status of the checkbox form field.
+     * @param size Specifies the size of the checkbox in points. Specify 0 for MS Word to calculate the size of the checkbox automatically.
+     * @return The form field node that was just inserted.
+     */
     public FormField insertCheckBox(String name, boolean checkedValue, int size) throws Exception
     {
         // Default value equals to checked value at this case.
         return insertCheckBox(name, checkedValue, checkedValue, size);
     }
 
-    /// <summary>
-    /// Inserts a checkbox form field at the current position.
-    /// </summary>
-    /// <remarks>
-    /// <p>If you specify a name for the form field, then a bookmark is automatically created with the same name.</p>
-    /// </remarks>
-    /// <param name="name">The name of the form field. Can be an empty string. The value longer than 20 characters will be truncated.</param>
-    /// <param name="defaultValue">Default value of the checkbox form field.</param>
-    /// <param name="checkedValue">Current checked status of the checkbox form field.</param>
-    /// <param name="size">Specifies the size of the checkbox in points. Specify 0 for MS Word
-    /// to calculate the size of the checkbox automatically.</param>
-    /// <returns>The form field node that was just inserted.</returns>
+    /**
+     * Inserts a checkbox form field at the current position.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If you specify a name for the form field, then a bookmark is automatically created with the same name.
+     * </p>
+     * </p>
+     *
+     * @param name The name of the form field. Can be an empty string. The value longer than 20 characters will be truncated.
+     * @param defaultValue Default value of the checkbox form field.
+     * @param checkedValue Current checked status of the checkbox form field.
+     * @param size Specifies the size of the checkbox in points. Specify 0 for MS Word to calculate the size of the checkbox automatically.
+     * @return The form field node that was just inserted.
+     */
     public FormField insertCheckBox(String name, boolean defaultValue, boolean checkedValue, int size) throws Exception
     {
         if (name == null)
@@ -1370,16 +1552,24 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return formField;
     }
 
-    /// <summary>
-    /// Inserts a combobox form field at the current position.
-    /// </summary>
-    /// <remarks>
-    /// <p>If you specify a name for the form field, then a bookmark is automatically created with the same name.</p>
-    /// </remarks>
-    /// <param name="name">The name of the form field. Can be an empty string. The value longer than 20 characters will be truncated.</param>
-    /// <param name="items">The items of the ComboBox. Maximum is 25 items.</param>
-    /// <param name="selectedIndex">The index of the selected item in the ComboBox.</param>
-    /// <returns>The form field node that was just inserted.</returns>
+    /**
+     * Inserts a combobox form field at the current position.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If you specify a name for the form field, then a bookmark is automatically created with the same name.
+     * </p>
+     * </p>
+     *
+     * @param name The name of the form field. Can be an empty string. The value longer than 20 characters will be truncated.
+     * @param items The items of the ComboBox. Maximum is 25 items.
+     * @param selectedIndex The index of the selected item in the ComboBox.
+     * @return The form field node that was just inserted.
+     */
     public FormField insertComboBox(String name, String[] items, int selectedIndex) throws Exception
     {
         if (name == null)
@@ -1414,24 +1604,26 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return formField;
     }
 
-    /// <summary>
-    /// Inserts a footnote or endnote into the document.
-    /// </summary>
-    /// <param name="footnoteType">Specifies whether to insert a footnote or an endnote.</param>
-    /// <param name="footnoteText">Specifies the text of the footnote.</param>
-    /// <returns>Returns a footnote object that was just created.</returns>
+    /**
+     * Inserts a footnote or endnote into the document.
+     *
+     * @param footnoteType Specifies whether to insert a footnote or an endnote. The value must be one of {@link com.aspose.words.FootnoteType} constants.
+     * @param footnoteText Specifies the text of the footnote.
+     * @return Returns a footnote object that was just created.
+     */
     public Footnote insertFootnote(/*FootnoteType*/int footnoteType, String footnoteText)
     {
         return insertFootnote(footnoteType, footnoteText, null);
     }
 
-    /// <summary>
-    /// Inserts a footnote or endnote into the document.
-    /// </summary>
-    /// <param name="footnoteType">Specifies whether to insert a footnote or an endnote.</param>
-    /// <param name="footnoteText">Specifies the text of the footnote.</param>
-    /// <param name="referenceMark">Specifies the custom reference mark of the footnote.</param>
-    /// <returns>Returns a footnote object that was just created.</returns>
+    /**
+     * Inserts a footnote or endnote into the document.
+     *
+     * @param footnoteType Specifies whether to insert a footnote or an endnote. The value must be one of {@link com.aspose.words.FootnoteType} constants.
+     * @param footnoteText Specifies the text of the footnote.
+     * @param referenceMark Specifies the custom reference mark of the footnote.
+     * @return Returns a footnote object that was just created.
+     */
     public Footnote insertFootnote(/*FootnoteType*/int footnoteType, String footnoteText, String referenceMark)
     {
         // Create the footnote.
@@ -1465,35 +1657,56 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return footnote;
     }
 
-    /// <overloads>Inserts an image into the document.</overloads>
-    /// <summary>
-    /// Inserts an image from a <ms>.NET <see cref="Image"/></ms><java><see cref="Image"/></java><cpp><see cref="Image"/></cpp>
-    /// object into the document. The image is inserted inline and at 100% scale.
-    /// </summary>
-    /// <param name="image">The image to insert into the document.</param>
-    /// <returns>The image node that was just inserted.</returns>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// <java>
-    /// <p>Aspose.Words will insert the image in the PNG format and with default settings.If you want to insert a<tt>BufferedImage</tt> in
-    /// another format or with other settings, you need to save the image into a byte array and use <see cref = "InsertImage(byte[])"/>.</p>
-    /// </java >
-    /// </remarks>
+    /**
+     * <overloads>
+     * Inserts an image into the document.
+     * </overloads>
+     * Inserts an image from a {@link java.awt.image.BufferedImage} object into the document. The image is inserted inline and at 100% scale.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * <p>
+     * Aspose.Words will insert the image in the PNG format and with default settings.If you want to insert a
+     * <tt>
+     * BufferedImage
+     * </tt>
+     *  in another format or with other settings, you need to save the image into a byte array and use {@link com.aspose.words.DocumentBuilder#insertImage(byte[])}.
+     * </p>
+     * </p>
+     *
+     * @param image The image to insert into the document.
+     * @return The image node that was just inserted.
+     */
     public Shape insertImage(BufferedImage image) throws Exception
     {
         return insertImage(image, -1, -1);
     }
 
-    /// <summary>
-    /// Inserts an image from a file or URL into the document. The image is inserted inline and at 100% scale.
-    /// </summary>
-    /// <param name="fileName">The file with the image. Can be any valid local or remote URI.</param>
-    /// <returns>The image node that was just inserted.</returns>
-    /// <remarks>
-    /// <p>This overload will automatically download the image before inserting into the document
-    /// if you specify a remote URI.</p>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// </remarks>
+    /**
+     * Inserts an image from a file or URL into the document. The image is inserted inline and at 100% scale.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This overload will automatically download the image before inserting into the document if you specify a remote URI.
+     * </p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * </p>
+     *
+     * @param fileName The file with the image. Can be any valid local or remote URI.
+     * @return The image node that was just inserted.
+     */
     public Shape insertImage(String fileName) throws Exception
     {
         return insertImage(fileName, -1, -1);
@@ -1511,7 +1724,7 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
     /// </remarks>
     /// <javaName>com.aspose.words.Shape insertImage(java.io.InputStream stream)</javaName>
     // JAVA: the first public api change map will be used: Stream -> java.io.InputStream
-    // WORDSJAVA-25686 - Loading from InputStream always load into memory first
+    // WORDSJAVA-25686 Loading from InputStream always load into memory first
     //JAVA: method is internalized
 	Shape insertImageInternal( Stream stream) throws Exception
     {
@@ -1519,37 +1732,73 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Inserts an image from a stream into the document. The image is inserted inline and at 100% scale.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+	 * </p>
+	 * </p>
+	 *
+	 * @param stream The stream that contains the image. The stream will be read from the current position, so one should be careful about stream position.
+	 * @return The image node that was just inserted.
+	 */
 	public Shape insertImage( java.io.InputStream stream) throws Exception
 	{
 		return insertImageInternal(Stream.fromJavaInputStream(stream));
 	}
 
-    /// <summary>
-    /// Inserts an image from a byte array into the document. The image is inserted inline and at 100% scale.
-    /// </summary>
-    /// <param name="imageBytes">The byte array that contains the image.</param>
-    /// <returns>The image node that was just inserted.</returns>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// </remarks>
+    /**
+     * Inserts an image from a byte array into the document. The image is inserted inline and at 100% scale.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * </p>
+     *
+     * @param imageBytes The byte array that contains the image.
+     * @return The image node that was just inserted.
+     */
     public Shape insertImage(byte[] imageBytes) throws Exception
     {
         return insertImage(imageBytes, -1, -1);
     }
 
-    /// <summary>
-    /// Inserts an inline image from a <ms>.NET <see cref="Image"/></ms><java><see cref="Image"/></java><cpp><see cref="Image"/></cpp>
-    /// object into the document and scales it to the specified size.
-    /// </summary>
-    /// <param name="image">The image to insert into the document.</param>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageParams"]/*'/>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// <java>
-    /// <p>Aspose.Words will insert the image in the PNG format and with default settings.If you want to insert a<tt>BufferedImage</tt> in
-    /// another format or with other settings, you need to save the image into a byte array and use <see cref = "InsertImage(byte[])"/>.</p>
-    /// </java >
-    /// </remarks>
+    /**
+     * Inserts an inline image from a {@link java.awt.image.BufferedImage} object into the document and scales it to the specified size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * <p>
+     * Aspose.Words will insert the image in the PNG format and with default settings.If you want to insert a
+     * <tt>
+     * BufferedImage
+     * </tt>
+     *  in another format or with other settings, you need to save the image into a byte array and use {@link com.aspose.words.DocumentBuilder#insertImage(byte[])}.
+     * </p>
+     * </p>
+     *
+     * @param image The image to insert into the document.
+     * @param width The width of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param height The height of the image in points. Can be a negative or zero value to request 100% scale.
+     * @return The image node that was just inserted.
+     */
     public Shape insertImage(BufferedImage image, double width, double height) throws Exception
     {
         return insertImage(image,
@@ -1557,14 +1806,24 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
             width, height, WrapType.INLINE);
     }
 
-    /// <summary>
-    /// Inserts an inline image from a file or URL into the document and scales it to the specified size.
-    /// </summary>
-    /// <param name="fileName">The file that contains the image.</param>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageParams"]/*'/>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// </remarks>
+    /**
+     * Inserts an inline image from a file or URL into the document and scales it to the specified size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * </p>
+     *
+     * @param fileName The file that contains the image.
+     * @param width The width of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param height The height of the image in points. Can be a negative or zero value to request 100% scale.
+     * @return The image node that was just inserted.
+     */
     public Shape insertImage(String fileName, double width, double height) throws Exception
     {
         return insertImage(fileName,
@@ -1582,7 +1841,7 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
     /// </remarks>
     /// <javaName>com.aspose.words.Shape insertImage(java.io.InputStream stream,double width,double height)</javaName>
     // JAVA: the first public api change map will be used: Stream -> java.io.InputStream
-    // WORDSJAVA-25686 - Loading from InputStream always load into memory first
+    // WORDSJAVA-25686 Loading from InputStream always load into memory first
     //JAVA: method is internalized
 	Shape insertImageInternal( Stream stream, double width, double height) throws Exception
     {
@@ -1592,19 +1851,47 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Inserts an inline image from a stream into the document and scales it to the specified size.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+	 * </p>
+	 * </p>
+	 *
+	 * @param stream The stream that contains the image.
+	 * @param width The width of the image in points. Can be a negative or zero value to request 100% scale.
+	 * @param height The height of the image in points. Can be a negative or zero value to request 100% scale.
+	 * @return The image node that was just inserted.
+	 */
 	public Shape insertImage( java.io.InputStream stream, double width, double height) throws Exception
 	{
 		return insertImageInternal(Stream.fromJavaInputStream(stream), width, height);
 	}
 
-    /// <summary>
-    /// Inserts an inline image from a byte array into the document and scales it to the specified size.
-    /// </summary>
-    /// <param name="imageBytes">The byte array that contains the image.</param>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageParams"]/*'/>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// </remarks>
+    /**
+     * Inserts an inline image from a byte array into the document and scales it to the specified size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * </p>
+     *
+     * @param imageBytes The byte array that contains the image.
+     * @param width The width of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param height The height of the image in points. Can be a negative or zero value to request 100% scale.
+     * @return The image node that was just inserted.
+     */
     public Shape insertImage(byte[] imageBytes, double width, double height) throws Exception
     {
         return insertImage(imageBytes,
@@ -1612,19 +1899,36 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
             width, height, WrapType.INLINE);
     }
 
-    /// <summary>
-    /// Inserts an image from a <ms>.NET <see cref="Image"/></ms><java><see cref="Image"/></java><cpp><see cref="Image"/></cpp>
-    /// object at the specified position and size.
-    /// </summary>
-    /// <param name="image">The image to insert into the document.</param>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageParamsEx"]/*'/>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// <java>
-    /// <p>Aspose.Words will insert the image in the PNG format and with default settings.If you want to insert a<tt>BufferedImage</tt> in
-    /// another format or with other settings, you need to save the image into a byte array and use <see cref = "InsertImage(byte[])"/>.</p>
-    /// </java >
-    /// </remarks>
+    /**
+     * Inserts an image from a {@link java.awt.image.BufferedImage} object at the specified position and size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * <p>
+     * Aspose.Words will insert the image in the PNG format and with default settings.If you want to insert a
+     * <tt>
+     * BufferedImage
+     * </tt>
+     *  in another format or with other settings, you need to save the image into a byte array and use {@link com.aspose.words.DocumentBuilder#insertImage(byte[])}.
+     * </p>
+     * </p>
+     *
+     * @param image The image to insert into the document.
+     * @param horzPos Specifies where the distance to the image is measured from. The value must be one of {@link com.aspose.words.RelativeHorizontalPosition} constants.
+     * @param left Distance in points from the origin to the left side of the image.
+     * @param vertPos Specifies where the distance to the image measured from. The value must be one of {@link com.aspose.words.RelativeVerticalPosition} constants.
+     * @param top Distance in points from the origin to the top side of the image.
+     * @param width The width of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param height The height of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param wrapType Specifies how to wrap text around the image. The value must be one of {@link com.aspose.words.WrapType} constants.
+     * @return The image node that was just inserted.
+     */
     public Shape insertImage(
         BufferedImage image,
         /*RelativeHorizontalPosition*/int horzPos,
@@ -1647,14 +1951,29 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         finally { if (stream != null) stream.close(); }
     }
 
-    /// <summary>
-    /// Inserts an image from a file or URL at the specified position and size.
-    /// </summary>
-    /// <param name="fileName">The file that contains the image.</param>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageParamsEx"]/*'/>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// </remarks>
+    /**
+     * Inserts an image from a file or URL at the specified position and size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * </p>
+     *
+     * @param fileName The file that contains the image.
+     * @param horzPos Specifies where the distance to the image is measured from. The value must be one of {@link com.aspose.words.RelativeHorizontalPosition} constants.
+     * @param left Distance in points from the origin to the left side of the image.
+     * @param vertPos Specifies where the distance to the image measured from. The value must be one of {@link com.aspose.words.RelativeVerticalPosition} constants.
+     * @param top Distance in points from the origin to the top side of the image.
+     * @param width The width of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param height The height of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param wrapType Specifies how to wrap text around the image. The value must be one of {@link com.aspose.words.WrapType} constants.
+     * @return The image node that was just inserted.
+     */
     public Shape insertImage(
         String fileName,
         /*RelativeHorizontalPosition*/int horzPos,
@@ -1704,7 +2023,7 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
     /// </remarks>
     /// <javaName>com.aspose.words.Shape insertImage(java.io.InputStream stream,int horzPos,double left,int vertPos,double top,double width,double height,int wrapType)</javaName>
     // JAVA: the first public api change map will be used: Stream -> java.io.InputStream
-    // WORDSJAVA-25686 - Loading from InputStream always load into memory first
+    // WORDSJAVA-25686 Loading from InputStream always load into memory first
     //JAVA: method is internalized
 	Shape insertImageInternal(
          Stream stream,
@@ -1724,6 +2043,43 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Inserts an image from a stream at the specified position and size.
+	 * <javaParam name="horzPos">
+	 * A {@link com.aspose.words.RelativeHorizontalPosition} value. Specifies where the distance to the image is measured from.
+	 * </javaParam>
+	 * <javaParam name="left">
+	 * Distance in points from the origin to the left side of the image.
+	 * </javaParam>
+	 * <javaParam name="vertPos">
+	 * A {@link com.aspose.words.RelativeVerticalPosition} value. Specifies where the distance to the image measured from.
+	 * </javaParam>
+	 * <javaParam name="top">
+	 * Distance in points from the origin to the top side of the image.
+	 * </javaParam>
+	 * <javaParam name="width">
+	 * The width of the image in points. Can be a negative or zero value to request 100% scale.
+	 * </javaParam>
+	 * <javaParam name="height">
+	 * The height of the image in points. Can be a negative or zero value to request 100% scale.
+	 * </javaParam>
+	 * <javaParam name="wrapType">
+	 * A {@link com.aspose.words.WrapType} value. Specifies how to wrap text around the image.
+	 * </javaParam>
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+	 * </p>
+	 * </p>
+	 *
+	 * @param stream The stream that contains the image.
+	 * @return The image node that was just inserted.
+	 */
 	public Shape insertImage(
          java.io.InputStream stream,/*RelativeHorizontalPosition*/int horzPos,
         double left,/*RelativeVerticalPosition*/int vertPos,
@@ -1734,15 +2090,43 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
 		return insertImageInternal(Stream.fromJavaInputStream(stream), horzPos, left, vertPos, top, width, height, wrapType);
 	}
 
-    /// <summary>
-    /// Inserts an image from a byte array at the specified position and size.
-    /// </summary>
-    /// <param name="imageBytes">The byte array that contains the image.</param>
-    /// <ms cpp='true'><include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageParamsEx"]/*'/></ms>
-    /// <java><include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageJavaParamsEx"]/*'/></java>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// </remarks>
+    /**
+     * Inserts an image from a byte array at the specified position and size.
+     * <javaParam name="horzPos">
+     * A {@link com.aspose.words.RelativeHorizontalPosition} value. Specifies where the distance to the image is measured from.
+     * </javaParam>
+     * <javaParam name="left">
+     * Distance in points from the origin to the left side of the image.
+     * </javaParam>
+     * <javaParam name="vertPos">
+     * A {@link com.aspose.words.RelativeVerticalPosition} value. Specifies where the distance to the image measured from.
+     * </javaParam>
+     * <javaParam name="top">
+     * Distance in points from the origin to the top side of the image.
+     * </javaParam>
+     * <javaParam name="width">
+     * The width of the image in points. Can be a negative or zero value to request 100% scale.
+     * </javaParam>
+     * <javaParam name="height">
+     * The height of the image in points. Can be a negative or zero value to request 100% scale.
+     * </javaParam>
+     * <javaParam name="wrapType">
+     * A {@link com.aspose.words.WrapType} value. Specifies how to wrap text around the image.
+     * </javaParam>
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * </p>
+     *
+     * @param imageBytes The byte array that contains the image.
+     * @return The image node that was just inserted.
+     */
     public Shape insertImage(
         byte[] imageBytes,
         /*RelativeHorizontalPosition*/int horzPos,
@@ -1806,7 +2190,7 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
             // Dml shape requires NvDrawingProperties.Id.
             DmlNvPrPicture nvPrPicture = new DmlNvPrPicture();
 
-            // WORDSNET-18867 Use unique value for "cNvPr" identifier which differ from identifier of the shape.
+            // FIX 18867 - Use unique value for "cNvPr" identifier which differ from identifier of the shape.
             nvPrPicture.setNvDrawingProperties(new DmlNvDrawingProperties(mDoc.getNextShapeId(), ""));
             nvPrPicture.setCNvProperties(new DmlCnvPrPicture());
             picture.setNonVisualPr(nvPrPicture);
@@ -1852,7 +2236,7 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         // for the shape size validation below to work properly.
         insertNode(shape);
 
-        // WORDSNET-22466 Update shape orientation according to EXIF data for DML shape.
+        // FIX 22466 - Update shape orientation according to EXIF data for DML shape.
         // Note: Word does not change shape orientation while document import. See, test for issue 20914.
         // Perhaps, when loading progress will be implemented then it will be possible to remove "importMode" flag.
         double rotationAng = 0.0d;
@@ -1898,11 +2282,13 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return shape;
     }
 
-    /// <summary>
-    /// Inserts <see cref="Forms2OleControl"/> object into current position.
-    /// </summary>
-    /// <returns><see cref="Shape"/> object that contains passed <see cref="Forms2OleControl"/></returns>
-    /// <seealso cref="Shape.OleFormat"/><seealso cref="OleFormat.OleControl"/>.
+    /**
+     * Inserts {@link com.aspose.words.Forms2OleControl} object into current position..
+     *
+     * @see com.aspose.words.Shape#getOleFormat()
+     * @see com.aspose.words.OleFormat#getOleControl()
+     * @return {@link com.aspose.words.Shape} object that contains passed {@link com.aspose.words.Forms2OleControl}
+     */
     public Shape insertForms2OleControl(Forms2OleControl forms2OleControl)
     {
         Shape shape = new Shape(mDoc, ShapeMarkupLanguage.VML);
@@ -1927,41 +2313,46 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return shape;
     }
 
-    /// <summary>
-    /// Inserts an HTML string into the document.
-    /// </summary>
-    /// <param name="html">An HTML string to insert into the document.</param>
-    /// <remarks>
-    /// You can use this method to insert an HTML fragment or whole HTML document.
-    /// </remarks>
+    /**
+     * Inserts an HTML string into the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * You can use this method to insert an HTML fragment or whole HTML document.
+     * </p>
+     *
+     * @param html An HTML string to insert into the document.
+     */
     public void insertHtml(String html) throws Exception
     {
         insertHtml(html, HtmlInsertOptions.NONE);
     }
 
-    /// <summary>
-    /// Inserts an HTML string into the document.
-    /// </summary>
-    /// <param name="html">An HTML string to insert into the document.</param>
-    /// <param name="useBuilderFormatting">
-    /// A value indicating whether formatting specified in <see cref="DocumentBuilder"/>
-    /// is used as base formatting for text imported from HTML.
-    /// </param>
-    /// <remarks>
-    /// <para>
-    /// You can use this method to insert an HTML fragment or whole HTML document.
-    /// </para>
-    /// <para>
-    /// When <paramref name="useBuilderFormatting"/> is <c>false</c>,
-    /// <see cref="DocumentBuilder"/> formating is ignored and formatting of inserted text
-    /// is based on default HTML formatting. As a result, the text looks as it is rendered in browsers.
-    /// </para>
-    /// <para>
-    /// When <paramref name="useBuilderFormatting"/> is <c>true</c>,
-    /// formatting of inserted text is based on <see cref="DocumentBuilder"/> formatting,
-    /// and the text looks as if it were inserted with <see cref="Write"/>.
-    /// </para>
-    /// </remarks>
+    /**
+     * Inserts an HTML string into the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can use this method to insert an HTML fragment or whole HTML document.
+     * </p>
+     * <p>
+     * When {@code useBuilderFormatting} is {@code false}, {@link com.aspose.words.DocumentBuilder} formating is ignored and formatting of inserted text is based on default HTML formatting. As a result, the text looks as it is rendered in browsers.
+     * </p>
+     * <p>
+     * When {@code useBuilderFormatting} is {@code true}, formatting of inserted text is based on {@link com.aspose.words.DocumentBuilder} formatting, and the text looks as if it were inserted with {@link com.aspose.words.DocumentBuilder#write(java.lang.String)}.
+     * </p>
+     * </p>
+     *
+     * @param html An HTML string to insert into the document.
+     * @param useBuilderFormatting A value indicating whether formatting specified in {@link com.aspose.words.DocumentBuilder} is used as base formatting for text imported from HTML.
+     */
     public void insertHtml(String html, boolean useBuilderFormatting) throws Exception
     {
         /*HtmlInsertOptions*/int options = useBuilderFormatting
@@ -1970,14 +2361,20 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         insertHtml(html, options);
     }
 
-    /// <summary>
-    /// Inserts an HTML string into the document. Allows to specify additional options.
-    /// </summary>
-    /// <param name="html">An HTML string to insert into the document.</param>
-    /// <param name="options">Options that are used when HTML string is inserted.</param>
-    /// <remarks>
-    /// You can use this method to insert an HTML fragment or whole HTML document.
-    /// </remarks>
+    /**
+     * Inserts an HTML string into the document. Allows to specify additional options.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * You can use this method to insert an HTML fragment or whole HTML document.
+     * </p>
+     *
+     * @param html An HTML string to insert into the document.
+     * @param options Options that are used when HTML string is inserted. The value must be a bitwise combination of {@link com.aspose.words.HtmlInsertOptions} constants.
+     */
     public void insertHtml(String html, /*HtmlInsertOptions*/int options) throws Exception
     {
         insertHtml(html, options, null);
@@ -2005,14 +2402,24 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         }
     }
 
-    /// <summary>
-    /// Groups the shapes passed as a parameter into a new GroupShape node which is inserted into the current position.
-    /// </summary>
-    /// <param name="shapes">The list of shapes to be grouped.</param>
-    /// <remarks>
-    /// <p>The position and dimension of the new GroupShape will be calculated automatically.</p>
-    /// <p>VML and DML shapes cannot be grouped together.</p>
-    /// </remarks>
+    /**
+     * Groups the shapes passed as a parameter into a new GroupShape node which is inserted into the current position.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The position and dimension of the new GroupShape will be calculated automatically.
+     * </p>
+     * <p>
+     * VML and DML shapes cannot be grouped together.
+     * </p>
+     * </p>
+     *
+     * @param shapes The list of shapes to be grouped.
+     */
     public GroupShape insertGroupShape(/*params*/ ShapeBase... shapes) throws Exception
     {
         if (shapes.length == 0 || (shapes[0] == null))
@@ -2052,17 +2459,23 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return insertGroupShape(leftMin, topMin, width + leftMax - leftMin, height + topMax - topMin, shapes);
     }
 
-    /// <summary>
-    /// Groups the shapes passed as a parameter into a new GroupShape node of the specified size which is inserted into the specified position.
-    /// </summary>
-    /// <param name="left">Distance in points from the origin to the left side of the group shape.</param>
-    /// <param name="top">Distance in points from the origin to the top side of the group shape.</param>
-    /// <param name="width">The width of the group shape in points. A negative value is not allowed.</param>
-    /// <param name="height">The height of the group shape in points. A negative value is not allowed.</param>
-    /// <param name="shapes">The list of shapes to be grouped.</param>
-    /// <remarks>
-    /// VML and DML shapes cannot be grouped together.
-    /// </remarks>
+    /**
+     * Groups the shapes passed as a parameter into a new GroupShape node of the specified size which is inserted into the specified position.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * VML and DML shapes cannot be grouped together.
+     * </p>
+     *
+     * @param left Distance in points from the origin to the left side of the group shape.
+     * @param top Distance in points from the origin to the top side of the group shape.
+     * @param width The width of the group shape in points. A negative value is not allowed.
+     * @param height The height of the group shape in points. A negative value is not allowed.
+     * @param shapes The list of shapes to be grouped.
+     */
     public GroupShape insertGroupShape(double left, double top, double width, double height, /*params*/ ShapeBase... shapes) throws Exception
     {
         if (shapes.length == 0 || (shapes[0] == null))
@@ -2133,28 +2546,48 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return group;
     }
 
-    /// <summary>
-    /// Inserts an chart object into the document and scales it to the specified size.
-    /// </summary>
-    /// <param name="chartType">The chart type to insert into the document.</param>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageParams"]/*'/>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// </remarks>
+    /**
+     * Inserts an chart object into the document and scales it to the specified size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * </p>
+     *
+     * @param chartType The chart type to insert into the document. The value must be one of {@link com.aspose.words.ChartType} constants.
+     * @param width The width of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param height The height of the image in points. Can be a negative or zero value to request 100% scale.
+     * @return The image node that was just inserted.
+     */
     public Shape insertChart(/*ChartType*/int chartType, double width, double height) throws Exception
     {
         return insertChart(chartType, width, height, ChartStyle.NORMAL);
     }
 
-    /// <summary>
-    /// Inserts an chart object into the document and scales it to the specified size.
-    /// </summary>
-    /// <param name="chartType">The chart type to insert into the document.</param>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageParams"]/*'/>
-    /// <param name="chartStyle">The style of the inserted chart.</param>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// </remarks>
+    /**
+     * Inserts an chart object into the document and scales it to the specified size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * </p>
+     *
+     * @param chartType The chart type to insert into the document. The value must be one of {@link com.aspose.words.ChartType} constants.
+     * @param width The width of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param height The height of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param chartStyle The style of the inserted chart. The value must be one of {@link com.aspose.words.ChartStyle} constants.
+     * @return The image node that was just inserted.
+     */
     public Shape insertChart(/*ChartType*/int chartType, double width, double height, /*ChartStyle*/int chartStyle) throws Exception
     {
         return insertChart(chartType, RelativeHorizontalPosition.DEFAULT, 0.0, RelativeVerticalPosition.TEXT_FRAME_DEFAULT,
@@ -2162,14 +2595,29 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
     }
 
 
-    /// <summary>
-    /// Inserts an chart object into the document and scales it to the specified size.
-    /// </summary>
-    /// <param name="chartType">The chart type to insert into the document.</param>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageParamsEx"]/*'/>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// </remarks>
+    /**
+     * Inserts an chart object into the document and scales it to the specified size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * </p>
+     *
+     * @param chartType The chart type to insert into the document. The value must be one of {@link com.aspose.words.ChartType} constants.
+     * @param horzPos Specifies where the distance to the image is measured from. The value must be one of {@link com.aspose.words.RelativeHorizontalPosition} constants.
+     * @param left Distance in points from the origin to the left side of the image.
+     * @param vertPos Specifies where the distance to the image measured from. The value must be one of {@link com.aspose.words.RelativeVerticalPosition} constants.
+     * @param top Distance in points from the origin to the top side of the image.
+     * @param width The width of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param height The height of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param wrapType Specifies how to wrap text around the image. The value must be one of {@link com.aspose.words.WrapType} constants.
+     * @return The image node that was just inserted.
+     */
     public Shape insertChart(
         /*ChartType*/int chartType,
         /*RelativeHorizontalPosition*/int horzPos,
@@ -2183,15 +2631,30 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return insertChart(chartType, horzPos, left, vertPos, top, width, height, wrapType, ChartStyle.NORMAL);
     }
 
-    /// <summary>
-    /// Inserts an chart object into the document and scales it to the specified size.
-    /// </summary>
-    /// <param name="chartType">The chart type to insert into the document.</param>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageParamsEx"]/*'/>
-    /// <param name="chartStyle">The style of the inserted chart.</param>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// </remarks>
+    /**
+     * Inserts an chart object into the document and scales it to the specified size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * </p>
+     *
+     * @param chartType The chart type to insert into the document. The value must be one of {@link com.aspose.words.ChartType} constants.
+     * @param horzPos Specifies where the distance to the image is measured from. The value must be one of {@link com.aspose.words.RelativeHorizontalPosition} constants.
+     * @param left Distance in points from the origin to the left side of the image.
+     * @param vertPos Specifies where the distance to the image measured from. The value must be one of {@link com.aspose.words.RelativeVerticalPosition} constants.
+     * @param top Distance in points from the origin to the top side of the image.
+     * @param width The width of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param height The height of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param wrapType Specifies how to wrap text around the image. The value must be one of {@link com.aspose.words.WrapType} constants.
+     * @param chartStyle The style of the inserted chart. The value must be one of {@link com.aspose.words.ChartStyle} constants.
+     * @return The image node that was just inserted.
+     */
     public Shape insertChart(
         /*ChartType*/int chartType,
         /*RelativeHorizontalPosition*/int horzPos,
@@ -2208,50 +2671,87 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
             top, width, height, wrapType, this);
     }
 
-    /// <summary>
-    /// Inserts an online video object into the document and scales it to the specified size.
-    /// </summary>
-    /// <param name="videoUrl">The URL to the video.</param>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageParams"]/*'/>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// <para>Insertion of online video from the following resources is supported:</para>
-    /// <list type="bullet">
-    /// <item>
-    /// <description>https://www.youtube.com/</description>
-    /// </item>
-    /// <item>
-    /// <description>https://vimeo.com/</description>
-    /// </item>
-    /// </list>
-    /// <para>If your online video is not displaying correctly, use <see cref="InsertOnlineVideo(string, string, byte[], double, double)"/>, which accepts custom embedded html code.</para>
-    /// <para>The code for embedding video can vary between providers, consult your corresponding provider of choice for details.</para>
-    /// </remarks>
+    /**
+     * Inserts an online video object into the document and scales it to the specified size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * <p>
+     * Insertion of online video from the following resources is supported:
+     * </p>
+     * <ul>
+     * <li>
+     * https://www.youtube.com/
+     * </li>
+     * <li>
+     * https://vimeo.com/
+     * </li>
+     * </ul>
+     * <p>
+     * If your online video is not displaying correctly, use {@link com.aspose.words.DocumentBuilder#insertOnlineVideo(java.lang.String, java.lang.String, byte[], double, double)}, which accepts custom embedded html code.
+     * </p>
+     * <p>
+     * The code for embedding video can vary between providers, consult your corresponding provider of choice for details.
+     * </p>
+     * </p>
+     *
+     * @param videoUrl The URL to the video.
+     * @param width The width of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param height The height of the image in points. Can be a negative or zero value to request 100% scale.
+     * @return The image node that was just inserted.
+     */
     public Shape insertOnlineVideo(String videoUrl, double width, double height) throws Exception
     {
         return insertOnlineVideo(videoUrl, RelativeHorizontalPosition.DEFAULT, 0.0, RelativeVerticalPosition.TEXT_FRAME_DEFAULT,
              0.0, width, height, WrapType.INLINE);
     }
 
-    /// <summary>
-    /// Inserts an online video object into the document and scales it to the specified size.
-    /// </summary>
-    /// <param name="videoUrl">The URL to the video.</param>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageParamsEx"]/*'/>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// <para>Insertion of online video from the following resources is supported:</para>
-    /// <list type="bullet">
-    /// <item>
-    /// <description>https://www.youtube.com/</description>
-    /// </item>
-    /// <item>
-    /// <description>https://vimeo.com/</description>
-    /// </item>
-    /// </list>
-    /// <para>If your online video is not displaying correctly, use <see cref="InsertOnlineVideo(string, string, byte[], double, double)"/>, which accepts custom embedded html code.</para>
-    /// <para>The code for embedding video can vary between providers, consult your corresponding provider of choice for details.</para>
-    /// </remarks>
+    /**
+     * Inserts an online video object into the document and scales it to the specified size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * <p>
+     * Insertion of online video from the following resources is supported:
+     * </p>
+     * <ul>
+     * <li>
+     * https://www.youtube.com/
+     * </li>
+     * <li>
+     * https://vimeo.com/
+     * </li>
+     * </ul>
+     * <p>
+     * If your online video is not displaying correctly, use {@link com.aspose.words.DocumentBuilder#insertOnlineVideo(java.lang.String, java.lang.String, byte[], double, double)}, which accepts custom embedded html code.
+     * </p>
+     * <p>
+     * The code for embedding video can vary between providers, consult your corresponding provider of choice for details.
+     * </p>
+     * </p>
+     *
+     * @param videoUrl The URL to the video.
+     * @param horzPos Specifies where the distance to the image is measured from. The value must be one of {@link com.aspose.words.RelativeHorizontalPosition} constants.
+     * @param left Distance in points from the origin to the left side of the image.
+     * @param vertPos Specifies where the distance to the image measured from. The value must be one of {@link com.aspose.words.RelativeVerticalPosition} constants.
+     * @param top Distance in points from the origin to the top side of the image.
+     * @param width The width of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param height The height of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param wrapType Specifies how to wrap text around the image. The value must be one of {@link com.aspose.words.WrapType} constants.
+     * @return The image node that was just inserted.
+     */
     public Shape insertOnlineVideo(
        String videoUrl,
        /*RelativeHorizontalPosition*/int horzPos,
@@ -2265,16 +2765,26 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return new VideoInserter(this).insertFromUrl(videoUrl, horzPos, left, vertPos, top, width, height, wrapType);
     }
 
-    /// <summary>
-    /// Inserts an online video object into the document and scales it to the specified size.
-    /// </summary>
-    /// <param name="videoUrl">The URL to the video.</param>
-    /// <param name="videoEmbedCode">The embed code for the video.</param>
-    /// <param name="thumbnailImageBytes">The thumbnail image bytes.</param>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageParams"]/*'/>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// </remarks>
+    /**
+     * Inserts an online video object into the document and scales it to the specified size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * </p>
+     *
+     * @param videoUrl The URL to the video.
+     * @param videoEmbedCode The embed code for the video.
+     * @param thumbnailImageBytes The thumbnail image bytes.
+     * @param width The width of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param height The height of the image in points. Can be a negative or zero value to request 100% scale.
+     * @return The image node that was just inserted.
+     */
     public Shape insertOnlineVideo(
        String videoUrl,
        String videoEmbedCode,
@@ -2286,16 +2796,31 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
             0.0, RelativeVerticalPosition.TEXT_FRAME_DEFAULT, 0.0, width, height, WrapType.INLINE);
     }
 
-    /// <summary>
-    /// Inserts an online video object into the document and scales it to the specified size.
-    /// </summary>
-    /// <param name="videoUrl">The URL to the video.</param>
-    /// <param name="videoEmbedCode">The embed code for the video.</param>
-    /// <param name="thumbnailImageBytes">The thumbnail image bytes.</param>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageParamsEx"]/*'/>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentBuilder.InsertImageCommon"]/*'/>
-    /// </remarks>
+    /**
+     * Inserts an online video object into the document and scales it to the specified size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can change the image size, location, positioning method and other settings using the {@link com.aspose.words.Shape} object returned by this method.
+     * </p>
+     * </p>
+     *
+     * @param videoUrl The URL to the video.
+     * @param videoEmbedCode The embed code for the video.
+     * @param thumbnailImageBytes The thumbnail image bytes.
+     * @param horzPos Specifies where the distance to the image is measured from. The value must be one of {@link com.aspose.words.RelativeHorizontalPosition} constants.
+     * @param left Distance in points from the origin to the left side of the image.
+     * @param vertPos Specifies where the distance to the image measured from. The value must be one of {@link com.aspose.words.RelativeVerticalPosition} constants.
+     * @param top Distance in points from the origin to the top side of the image.
+     * @param width The width of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param height The height of the image in points. Can be a negative or zero value to request 100% scale.
+     * @param wrapType Specifies how to wrap text around the image. The value must be one of {@link com.aspose.words.WrapType} constants.
+     * @return The image node that was just inserted.
+     */
     public Shape insertOnlineVideo(
        String videoUrl,
        String videoEmbedCode,
@@ -2312,10 +2837,11 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
             left, vertPos, top, width, height, wrapType);
     }
 
-    /// <summary>
-    /// Inserts a horizontal rule shape into the document.
-    /// </summary>
-    /// <returns>The shape that is a horizontal rule.</returns>
+    /**
+     * Inserts a horizontal rule shape into the document.
+     *
+     * @return The shape that is a horizontal rule.
+     */
     public Shape insertHorizontalRule() throws Exception
     {
         Shape shape = Shape.createHorizontalRule(mDoc);
@@ -2376,17 +2902,30 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return sb.toString();
     }
 
-    /// <summary>
-    /// Inserts a table cell into the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>To start a table, just call <see cref="InsertCell"/>. After this, any content you add using
-    /// other methods of the <see cref="DocumentBuilder"/> class will be added to the current cell.</p>
-    /// <p>To start a new cell in the same row, call <see cref="InsertCell"/> again.</p>
-    /// <p>To end a table row call <see cref="EndRow"/>.</p>
-    /// <p>Use the <see cref="CellFormat"/> property to specify cell formatting.</p>
-    /// </remarks>
-    /// <returns>The cell node that was just inserted.</returns>
+    /**
+     * Inserts a table cell into the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * To start a table, just call {@link com.aspose.words.DocumentBuilder#insertCell()}. After this, any content you add using other methods of the {@link com.aspose.words.DocumentBuilder} class will be added to the current cell.
+     * </p>
+     * <p>
+     * To start a new cell in the same row, call {@link com.aspose.words.DocumentBuilder#insertCell()} again.
+     * </p>
+     * <p>
+     * To end a table row call {@link com.aspose.words.DocumentBuilder#endRow()}.
+     * </p>
+     * <p>
+     * Use the {@link com.aspose.words.DocumentBuilder#getCellFormat()} property to specify cell formatting.
+     * </p>
+     * </p>
+     *
+     * @return The cell node that was just inserted.
+     */
     public Cell insertCell()
     {
         ensureCurrentRunIsSplitByCharOffset();
@@ -2406,28 +2945,45 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return getCurTableBuilder().startCell();
     }
 
-    /// <summary>
-    /// Starts a table in the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>The next method to call is <see cref="InsertCell"/>.</p>
-    /// <p>This method starts a nested table when called inside a cell.</p>
-    /// </remarks>
-    /// <returns>The table node that was just created.</returns>
+    /**
+     * Starts a table in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The next method to call is {@link com.aspose.words.DocumentBuilder#insertCell()}.
+     * </p>
+     * <p>
+     * This method starts a nested table when called inside a cell.
+     * </p>
+     * </p>
+     *
+     * @return The table node that was just created.
+     */
     public Table startTable()
     {
         mTableBuilders.push(new TableBuilder(this, mDocumentBuilderOptions.getContextTableFormatting()));
         return getCurTableBuilder().startTable();
     }
 
-    /// <summary>
-    /// Ends a table in the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>This method should be called only once after <see cref="EndRow"/> was called. When called,
-    /// <see cref="EndTable"/> moves the cursor out of the current cell to point just after the table.</p>
-    /// </remarks>
-    /// <returns>The table node that was just finished.</returns>
+    /**
+     * Ends a table in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method should be called only once after {@link com.aspose.words.DocumentBuilder#endRow()} was called. When called, {@link com.aspose.words.DocumentBuilder#endTable()} moves the cursor out of the current cell to point just after the table.
+     * </p>
+     * </p>
+     *
+     * @return The table node that was just finished.
+     */
     public Table endTable()
     {
         if (getCurTableBuilder() == null)
@@ -2439,15 +2995,24 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return table;
     }
 
-    /// <summary>
-    /// Ends a table row in the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>Call <see cref="EndRow"/> to end a table row. If you call <see cref="InsertCell"/> immediately
-    /// after that, then the table continues on a new row.</p>
-    /// <p>Use the <see cref="RowFormat"/> property to specify row formatting.</p>
-    /// </remarks>
-    /// <returns>The row node that was just finished.</returns>
+    /**
+     * Ends a table row in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Call {@link com.aspose.words.DocumentBuilder#endRow()} to end a table row. If you call {@link com.aspose.words.DocumentBuilder#insertCell()} immediately after that, then the table continues on a new row.
+     * </p>
+     * <p>
+     * Use the {@link com.aspose.words.DocumentBuilder#getRowFormat()} property to specify row formatting.
+     * </p>
+     * </p>
+     *
+     * @return The row node that was just finished.
+     */
     public Row endRow()
     {
         if (getCurTableBuilder() == null)
@@ -2455,24 +3020,32 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
 
         Row row = getCurTableBuilder().endRow();
 
-        // WORDSNET-13772 Update row hidden attribute to get unified behavior.
+        // FIX 13772. Update row hidden attribute to get unified behavior.
         if ((mFont != null) && mFont.getHidden())
             row.getTablePr().setHidden(true);
 
         return row;
     }
 
-    /// <summary>
-    /// Marks the current position in the document as a bookmark start.
-    /// </summary>
-    /// <remarks>
-    /// <p>Bookmarks in a document can overlap and span any range. To create a valid bookmark you need to
-    /// call both <see cref="StartBookmark"/> and <see cref="EndBookmark"/> with the same <paramref name="bookmarkName"/>
-    /// parameter.</p>
-    /// <p>Badly formed bookmarks or bookmarks with duplicate names will be ignored when the document is saved.</p>
-    /// </remarks>
-    /// <param name="bookmarkName">Name of the bookmark.</param>
-    /// <returns>The bookmark start node that was just created.</returns>
+    /**
+     * Marks the current position in the document as a bookmark start.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Bookmarks in a document can overlap and span any range. To create a valid bookmark you need to call both {@link com.aspose.words.DocumentBuilder#startBookmark(java.lang.String)} and {@link com.aspose.words.DocumentBuilder#endBookmark(java.lang.String)} with the same {@code bookmarkName} parameter.
+     * </p>
+     * <p>
+     * Badly formed bookmarks or bookmarks with duplicate names will be ignored when the document is saved.
+     * </p>
+     * </p>
+     *
+     * @param bookmarkName Name of the bookmark.
+     * @return The bookmark start node that was just created.
+     */
     public BookmarkStart startBookmark(String bookmarkName)
     {
         BookmarkStart bookmarkStart = new BookmarkStart(mDoc, bookmarkName, 0);
@@ -2480,17 +3053,25 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return bookmarkStart;
     }
 
-    /// <summary>
-    /// Marks the current position in the document as a bookmark end.
-    /// </summary>
-    /// <remarks>
-    /// <p>Bookmarks in a document can overlap and span any range. To create a valid bookmark you need to
-    /// call both <see cref="StartBookmark"/> and <see cref="EndBookmark"/> with the same <paramref name="bookmarkName"/>
-    /// parameter.</p>
-    /// <p>Badly formed bookmarks or bookmarks with duplicate names will be ignored when the document is saved.</p>
-    /// </remarks>
-    /// <param name="bookmarkName">Name of the bookmark.</param>
-    /// <returns>The bookmark end node that was just created.</returns>
+    /**
+     * Marks the current position in the document as a bookmark end.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Bookmarks in a document can overlap and span any range. To create a valid bookmark you need to call both {@link com.aspose.words.DocumentBuilder#startBookmark(java.lang.String)} and {@link com.aspose.words.DocumentBuilder#endBookmark(java.lang.String)} with the same {@code bookmarkName} parameter.
+     * </p>
+     * <p>
+     * Badly formed bookmarks or bookmarks with duplicate names will be ignored when the document is saved.
+     * </p>
+     * </p>
+     *
+     * @param bookmarkName Name of the bookmark.
+     * @return The bookmark end node that was just created.
+     */
     public BookmarkEnd endBookmark(String bookmarkName)
     {
         BookmarkEnd bookmarkEnd = new BookmarkEnd(mDoc, bookmarkName);
@@ -2498,19 +3079,28 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return bookmarkEnd;
     }
 
-    /// <summary>
-    /// Marks the current position in the document as a column bookmark start. The position must be in a table cell.
-    /// </summary>
-    /// <remarks>
-    /// <p>A column bookmark covers one or more columns in a range of rows. To create a valid bookmark you
-    /// need to call both <see cref="StartColumnBookmark"/> and <see cref="EndColumnBookmark"/> with the same
-    /// <paramref name="bookmarkName"/> parameter.</p>
-    /// <p>Badly formed bookmarks or bookmarks with duplicate names will be ignored when the document is saved.</p>
-    /// <p>The actual position of the inserted <see cref="BookmarkStart"/> node may differ from the current document
-    /// builder position.</p>
-    /// </remarks>
-    /// <param name="bookmarkName">Name of the bookmark.</param>
-    /// <returns>The bookmark start node that was just created.</returns>
+    /**
+     * Marks the current position in the document as a column bookmark start. The position must be in a table cell.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * A column bookmark covers one or more columns in a range of rows. To create a valid bookmark you need to call both {@link com.aspose.words.DocumentBuilder#startColumnBookmark(java.lang.String)} and {@link com.aspose.words.DocumentBuilder#endColumnBookmark(java.lang.String)} with the same {@code bookmarkName} parameter.
+     * </p>
+     * <p>
+     * Badly formed bookmarks or bookmarks with duplicate names will be ignored when the document is saved.
+     * </p>
+     * <p>
+     * The actual position of the inserted {@link com.aspose.words.BookmarkStart} node may differ from the current document builder position.
+     * </p>
+     * </p>
+     *
+     * @param bookmarkName Name of the bookmark.
+     * @return The bookmark start node that was just created.
+     */
     public BookmarkStart startColumnBookmark(String bookmarkName)
     {
         Cell cell = getCurrentCell();
@@ -2530,19 +3120,28 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return bookmarkStart;
     }
 
-    /// <summary>
-    /// Marks the current position in the document as a column bookmark end. The position must be in a table cell.
-    /// </summary>
-    /// <remarks>
-    /// <p>A column bookmark covers one or more columns in a range of rows. To create a valid bookmark you
-    /// need to call both <see cref="StartColumnBookmark"/> and <see cref="EndColumnBookmark"/> with the same
-    /// <paramref name="bookmarkName"/> parameter.</p>
-    /// <p>Badly formed bookmarks or bookmarks with duplicate names will be ignored when the document is saved.</p>
-    /// <p>The actual position of the inserted <see cref="BookmarkEnd"/> node may differ from the current document
-    /// builder position.</p>
-    /// </remarks>
-    /// <param name="bookmarkName">Name of the bookmark.</param>
-    /// <returns>The bookmark end node that was just created.</returns>
+    /**
+     * Marks the current position in the document as a column bookmark end. The position must be in a table cell.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * A column bookmark covers one or more columns in a range of rows. To create a valid bookmark you need to call both {@link com.aspose.words.DocumentBuilder#startColumnBookmark(java.lang.String)} and {@link com.aspose.words.DocumentBuilder#endColumnBookmark(java.lang.String)} with the same {@code bookmarkName} parameter.
+     * </p>
+     * <p>
+     * Badly formed bookmarks or bookmarks with duplicate names will be ignored when the document is saved.
+     * </p>
+     * <p>
+     * The actual position of the inserted {@link com.aspose.words.BookmarkEnd} node may differ from the current document builder position.
+     * </p>
+     * </p>
+     *
+     * @param bookmarkName Name of the bookmark.
+     * @return The bookmark end node that was just created.
+     */
     public BookmarkEnd endColumnBookmark(String bookmarkName)
     {
         Cell cell = getCurrentCell();
@@ -2569,16 +3168,24 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return bookmarkEnd;
     }
 
-    /// <summary>
-    /// Marks the current position in the document as an editable range start.
-    /// </summary>
-    /// <remarks>
-    /// <p>Editable range in a document can overlap and span any range. To create a valid editable range you need to
-    /// call both <see cref="StartEditableRange"/> and <see cref="EndEditableRange()"/>
-    /// or <see cref="EndEditableRange(EditableRangeStart)"/> methods.</p>
-    /// <p>Badly formed editable range will be ignored when the document is saved.</p>
-    /// </remarks>
-    /// <returns>The editable range start node that was just created.</returns>
+    /**
+     * Marks the current position in the document as an editable range start.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Editable range in a document can overlap and span any range. To create a valid editable range you need to call both {@link com.aspose.words.DocumentBuilder#startEditableRange()} and {@link com.aspose.words.DocumentBuilder#endEditableRange()} or {@link com.aspose.words.DocumentBuilder#endEditableRange(com.aspose.words.EditableRangeStart)} methods.
+     * </p>
+     * <p>
+     * Badly formed editable range will be ignored when the document is saved.
+     * </p>
+     * </p>
+     *
+     * @return The editable range start node that was just created.
+     */
     public EditableRangeStart startEditableRange()
     {
         EditableRangeStart editableRangeStart = new EditableRangeStart(mDoc);
@@ -2587,16 +3194,24 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return editableRangeStart;
     }
 
-    /// <summary>
-    /// Marks the current position in the document as an editable range end.
-    /// </summary>
-    /// <remarks>
-    /// <p>Editable range in a document can overlap and span any range. To create a valid editable range you need to
-    /// call both <see cref="StartEditableRange"/> and <see cref="EndEditableRange()"/>
-    /// or <see cref="EndEditableRange(EditableRangeStart)"/> methods.</p>
-    /// <p>Badly formed editable range will be ignored when the document is saved.</p>
-    /// </remarks>
-    /// <returns>The editable range end node that was just created.</returns>
+    /**
+     * Marks the current position in the document as an editable range end.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Editable range in a document can overlap and span any range. To create a valid editable range you need to call both {@link com.aspose.words.DocumentBuilder#startEditableRange()} and {@link com.aspose.words.DocumentBuilder#endEditableRange()} or {@link com.aspose.words.DocumentBuilder#endEditableRange(com.aspose.words.EditableRangeStart)} methods.
+     * </p>
+     * <p>
+     * Badly formed editable range will be ignored when the document is saved.
+     * </p>
+     * </p>
+     *
+     * @return The editable range end node that was just created.
+     */
     public EditableRangeEnd endEditableRange()
     {
         if (mLastEditableRangeId == UNINITIALIZED)
@@ -2607,52 +3222,70 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return editableRangeEnd;
     }
 
-    /// <summary>
-    /// Marks the current position in the document as an editable range end.
-    /// </summary>
-    /// <remarks>
-    /// <p>Use this overload during creating nested editable ranges.</p>
-    /// <p>Editable range in a document can overlap and span any range. To create a valid editable range you need to
-    /// call both <see cref="StartEditableRange"/> and <see cref="EndEditableRange()"/>
-    /// or <see cref="EndEditableRange(EditableRangeStart)"/> methods.</p>
-    /// <p>Badly formed editable range will be ignored when the document is saved.</p>
-    /// </remarks>
-    /// <param name="start">This editable range start.</param>
-    /// <returns>The editable range end node that was just created.</returns>
+    /**
+     * Marks the current position in the document as an editable range end.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Use this overload during creating nested editable ranges.
+     * </p>
+     * <p>
+     * Editable range in a document can overlap and span any range. To create a valid editable range you need to call both {@link com.aspose.words.DocumentBuilder#startEditableRange()} and {@link com.aspose.words.DocumentBuilder#endEditableRange()} or {@link com.aspose.words.DocumentBuilder#endEditableRange(com.aspose.words.EditableRangeStart)} methods.
+     * </p>
+     * <p>
+     * Badly formed editable range will be ignored when the document is saved.
+     * </p>
+     * </p>
+     *
+     * @param start This editable range start.
+     * @return The editable range end node that was just created.
+     */
     public EditableRangeEnd endEditableRange(EditableRangeStart start)
     {
         EditableRangeEnd editableRangeEnd = new EditableRangeEnd(mDoc, start.getId());
         insertNode(editableRangeEnd);
         return editableRangeEnd;
     }
-    /// <summary>
-    /// Inserts a document at the cursor position.
-    /// </summary>
-    /// <remarks>
-    /// This method mimics the MS Word behavior, as if CTRL+'A' (select all content) was pressed,
-    /// then CTRL+'C' (copy selected into the buffer) inside one document
-    /// and then CTRL+'V' (insert content from the buffer) inside another document.
-    /// </remarks>
-    /// <param name="srcDoc">Source document for inserting.</param>
-    /// <param name="importFormatMode">Specifies how to merge style formatting that clashes.</param>
-    /// <returns>First node of the inserted content.</returns>
+    /**
+     * Inserts a document at the cursor position.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This method mimics the MS Word behavior, as if CTRL+'A' (select all content) was pressed, then CTRL+'C' (copy selected into the buffer) inside one document and then CTRL+'V' (insert content from the buffer) inside another document.
+     * </p>
+     *
+     * @param srcDoc Source document for inserting.
+     * @param importFormatMode Specifies how to merge style formatting that clashes. The value must be one of {@link com.aspose.words.ImportFormatMode} constants.
+     * @return First node of the inserted content.
+     */
     public Node insertDocument(Document srcDoc, /*ImportFormatMode*/int importFormatMode)
     {
         return insertDocument(srcDoc, importFormatMode, new ImportFormatOptions());
     }
 
-    /// <summary>
-    /// Inserts a document at the cursor position.
-    /// </summary>
-    /// <remarks>
-    /// This method mimics the MS Word behavior, as if CTRL+'A' (select all content) was pressed,
-    /// then CTRL+'C' (copy selected into the buffer) inside one document
-    /// and then CTRL+'V' (insert content from the buffer) inside another document.
-    /// </remarks>
-    /// <param name="srcDoc">Source document for inserting.</param>
-    /// <param name="importFormatMode">Specifies how to merge style formatting that clashes.</param>
-    /// <param name="importFormatOptions">Allows to specify options that affect formatting of a result document.</param>
-    /// <returns>First node of the inserted content.</returns>
+    /**
+     * Inserts a document at the cursor position.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This method mimics the MS Word behavior, as if CTRL+'A' (select all content) was pressed, then CTRL+'C' (copy selected into the buffer) inside one document and then CTRL+'V' (insert content from the buffer) inside another document.
+     * </p>
+     *
+     * @param srcDoc Source document for inserting.
+     * @param importFormatMode Specifies how to merge style formatting that clashes. The value must be one of {@link com.aspose.words.ImportFormatMode} constants.
+     * @param importFormatOptions Allows to specify options that affect formatting of a result document.
+     * @return First node of the inserted content.
+     */
     public Node insertDocument(Document srcDoc, /*ImportFormatMode*/int importFormatMode, ImportFormatOptions importFormatOptions)
     {
         ArgumentUtil.checkNotNull(importFormatOptions, "ImportFormatOptions");
@@ -2660,26 +3293,30 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return DocumentInserter.insertDocument(this, srcDoc, importFormatMode, importFormatOptions);
     }
 
-    /// <summary>
-    /// Inserts a document inline at the cursor position.
-    /// </summary>
-    /// <remarks>
-    /// <para>
-    /// This method mimics the MS Word behavior, as if CTRL+'A' (select all content) was pressed,
-    /// then CTRL+'C' (copy selected into the buffer) inside one document
-    /// and then CTRL+'V' (insert content from the buffer) inside another document.
-    /// </para>
-    /// <para>As a difference from <see cref="InsertDocument(Aspose.Words.Document,Aspose.Words.ImportFormatMode,Aspose.Words.ImportFormatOptions)"/>
-    /// this method moves the content of the paragraph of the destination document,
-    /// before which the source document is inserted, into the last
-    /// paragraph of the inserted source document. Actually, this means that
-    /// paragraph break of the last inserted paragraph is removed.</para>
-    /// <para>Note, if the last node of the source document is not a paragraph, then nothing will be done.</para>
-    /// </remarks>
-    /// <param name="srcDoc">Source document for inserting.</param>
-    /// <param name="importFormatMode">Specifies how to merge style formatting that clashes.</param>
-    /// <param name="importFormatOptions">Allows to specify options that affect formatting of a result document.</param>
-    /// <returns>First node of the inserted content.</returns>
+    /**
+     * Inserts a document inline at the cursor position.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method mimics the MS Word behavior, as if CTRL+'A' (select all content) was pressed, then CTRL+'C' (copy selected into the buffer) inside one document and then CTRL+'V' (insert content from the buffer) inside another document.
+     * </p>
+     * <p>
+     * As a difference from {@link com.aspose.words.DocumentBuilder#insertDocument(com.aspose.words.Document, int, com.aspose.words.ImportFormatOptions)} this method moves the content of the paragraph of the destination document, before which the source document is inserted, into the last paragraph of the inserted source document. Actually, this means that paragraph break of the last inserted paragraph is removed.
+     * </p>
+     * <p>
+     * Note, if the last node of the source document is not a paragraph, then nothing will be done.
+     * </p>
+     * </p>
+     *
+     * @param srcDoc Source document for inserting.
+     * @param importFormatMode Specifies how to merge style formatting that clashes. The value must be one of {@link com.aspose.words.ImportFormatMode} constants.
+     * @param importFormatOptions Allows to specify options that affect formatting of a result document.
+     * @return First node of the inserted content.
+     */
     public Node insertDocumentInline(Document srcDoc, /*ImportFormatMode*/int importFormatMode, ImportFormatOptions importFormatOptions)
     {
         ArgumentUtil.checkNotNull(importFormatOptions, "ImportFormatOptions");
@@ -2692,13 +3329,20 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return node;
     }
 
-    /// <summary>
-    /// Gets or sets the <see cref="Document"/> object that this object is attached to.
-    /// </summary>
+    /**
+     * Gets the {@link com.aspose.words.DocumentBuilder#getDocument()} / {@link com.aspose.words.DocumentBuilder#setDocument(com.aspose.words.Document)} object that this object is attached to.
+     *
+     * @return The {@link com.aspose.words.DocumentBuilder#getDocument()} / {@link com.aspose.words.DocumentBuilder#setDocument(com.aspose.words.Document)} object that this object is attached to.
+     */
     public Document getDocument()
     {
         return mDoc;
     }
+    /**
+     * Sets the {@link com.aspose.words.DocumentBuilder#getDocument()} / {@link com.aspose.words.DocumentBuilder#setDocument(com.aspose.words.Document)} object that this object is attached to.
+     *
+     * @param value The {@link com.aspose.words.DocumentBuilder#getDocument()} / {@link com.aspose.words.DocumentBuilder#setDocument(com.aspose.words.Document)} object that this object is attached to.
+     */
     public void setDocument(Document value)
     {
         if (value == null)
@@ -2722,13 +3366,24 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         moveToDocumentStart();
     }
 
-    /// <summary>
-    /// Returns an object that represents current font formatting properties.
-    /// </summary>
-    /// <remarks>
-    /// <p>Use <see cref="Font"/> to access and modify font formatting properties.</p>
-    /// <p>Specify font formatting before inserting text.</p>
-    /// </remarks>
+    /**
+     * Returns an object that represents current font formatting properties.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Use {@link com.aspose.words.DocumentBuilder#getFont()} to access and modify font formatting properties.
+     * </p>
+     * <p>
+     * Specify font formatting before inserting text.
+     * </p>
+     * </p>
+     *
+     * @return An object that represents current font formatting properties.
+     */
     public Font getFont()
     {
         if (mFont == null)
@@ -2736,27 +3391,50 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return mFont;
     }
 
-    /// <summary>
-    /// True if the font is formatted as bold.
-    /// </summary>
+    /**
+     * True if the font is formatted as bold.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getBold() { return getFont().getBold(); }
+    /**
+     * True if the font is formatted as bold.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setBold(boolean value) { getFont().setBold(value); }
 
-    /// <summary>
-    /// True if the font is formatted as italic.
-    /// </summary>
+    /**
+     * True if the font is formatted as italic.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getItalic() { return getFont().getItalic(); }
+    /**
+     * True if the font is formatted as italic.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setItalic(boolean value) { getFont().setItalic(value); }
 
-    /// <summary>
-    /// Gets/sets underline type for the current font.
-    /// </summary>
+    /**
+     * Gets/sets underline type for the current font.
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.Underline} constants.
+     */
     public /*Underline*/int getUnderline() { return getFont().getUnderline(); }
+    /**
+     * Gets/sets underline type for the current font.
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.Underline} constants.
+     */
     public void setUnderline(/*Underline*/int value) { getFont().setUnderline(value); }
 
-    /// <summary>
-    /// Returns an object that represents current paragraph formatting properties.
-    /// </summary>
+    /**
+     * Returns an object that represents current paragraph formatting properties.
+     *
+     * @return An object that represents current paragraph formatting properties.
+     */
     public ParagraphFormat getParagraphFormat()
     {
         if (mParagraphFormat == null)
@@ -2765,19 +3443,25 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return mParagraphFormat;
     }
 
-    /// <summary>
-    /// Returns an object that represents current list formatting properties.
-    /// </summary>
+    /**
+     * Returns an object that represents current list formatting properties.
+     *
+     * @return An object that represents current list formatting properties.
+     */
     public ListFormat getListFormat() { return (getCurrentParagraph() != null) ? getCurrentParagraph().getListFormat() : null; }
 
-    /// <summary>
-    /// Returns an object that represents current page setup and section properties.
-    /// </summary>
+    /**
+     * Returns an object that represents current page setup and section properties.
+     *
+     * @return An object that represents current page setup and section properties.
+     */
     public PageSetup getPageSetup() { return getCurrentSection().getPageSetup(); }
 
-    /// <summary>
-    /// Returns an object that represents current table row formatting properties.
-    /// </summary>
+    /**
+     * Returns an object that represents current table row formatting properties.
+     *
+     * @return An object that represents current table row formatting properties.
+     */
     public RowFormat getRowFormat()
     {
         if (mRowFormat == null)
@@ -2785,9 +3469,11 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return mRowFormat;
     }
 
-    /// <summary>
-    /// Returns an object that represents current table cell formatting properties.
-    /// </summary>
+    /**
+     * Returns an object that represents current table cell formatting properties.
+     *
+     * @return An object that represents current table cell formatting properties.
+     */
     public CellFormat getCellFormat()
     {
         if (mCellFormat == null)
@@ -2800,14 +3486,15 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         getCurrentParagraph().insertPrevious(node);
     }
 
-    /// <summary>
-    /// Saves current character formatting onto the stack.
-    /// </summary>
-    /// <seealso cref="Font"/>
-    /// <seealso cref="PopFont"/>
+    /**
+     * Saves current character formatting onto the stack.
+     *
+     * @see com.aspose.words.DocumentBuilder#getFont()
+     * @see com.aspose.words.DocumentBuilder#popFont()
+     */
     public void pushFont()
     {
-        // WORDSNET-19483 ParagraphBreakRunPr should be considered.
+        // FIX 19483. ParagraphBreakRunPr should be considered.
         RunPr paraBreakRunPr = (getCurrentParagraph() != null)
             ? AttrCollectionExtension.deepClone(getCurrentParagraph().getParagraphBreakRunPr())
             : getRunPrCopy();
@@ -2815,11 +3502,12 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         getFontPrs().push(new FontPr(getRunPrCopy(), paraBreakRunPr));
     }
 
-    /// <summary>
-    /// Retrieves character formatting previously saved on the stack.
-    /// </summary>
-    /// <seealso cref="Font"/>
-    /// <seealso cref="PushFont"/>
+    /**
+     * Retrieves character formatting previously saved on the stack.
+     *
+     * @see com.aspose.words.DocumentBuilder#getFont()
+     * @see com.aspose.words.DocumentBuilder#pushFont()
+     */
     public void popFont()
     {
         if (getFontPrs().getCount() > 0)
@@ -2945,9 +3633,11 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return AttrCollectionExtension.deepClone(getCellPr());
     }
 
-    /// <summary>
-    /// Returns <c>true</c> if the cursor is at the beginning of the current paragraph (no text before the cursor).
-    /// </summary>
+    /**
+     * Returns {@code true} if the cursor is at the beginning of the current paragraph (no text before the cursor).
+     *
+     * @return {@code true} if the cursor is at the beginning of the current paragraph (no text before the cursor).
+     */
     public boolean isAtStartOfParagraph()
     {
         if (getCurrentParagraph() == null)
@@ -2966,14 +3656,18 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return true;
     }
 
-    /// <summary>
-    /// Returns <c>true</c> if the cursor is at the end of the current paragraph.
-    /// </summary>
+    /**
+     * Returns {@code true} if the cursor is at the end of the current paragraph.
+     *
+     * @return {@code true} if the cursor is at the end of the current paragraph.
+     */
     public boolean isAtEndOfParagraph() { return (getCursor().getNodeType() == NodeType.PARAGRAPH); }
 
-    /// <summary>
-    /// Returns <b>true</b> if the cursor is at the end of a structured document tag.
-    /// </summary>
+    /**
+     * Returns <b>true</b> if the cursor is at the end of a structured document tag.
+     *
+     * @return <b>true</b> if the cursor is at the end of a structured document tag.
+     */
     public boolean isAtEndOfStructuredDocumentTag()
     {
         return mIsAtEndOfStructuredDocumentTag && (getCursor().getNodeType() == NodeType.STRUCTURED_DOCUMENT_TAG);
@@ -3049,9 +3743,9 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         }
     }
 
-    /// <summary>
-    /// Inserts a node before the cursor.
-    /// </summary>
+    /**
+     * Inserts a node before the cursor.
+     */
     public void insertNode(Node node)
     {
         ensureCurrentRunIsSplitByCharOffset();
@@ -3558,26 +4252,41 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
     /*ParagraphBreakCharReplacement*/int getParagraphBreakCharReplacement() { return mParagraphBreakCharReplacement; }
     void setParagraphBreakCharReplacement(/*ParagraphBreakCharReplacement*/int value) { mParagraphBreakCharReplacement = value; }
 
-    /// <summary>
-    /// Gets the node that is currently selected in this DocumentBuilder.
-    /// </summary>
-    /// <remarks>
-    /// <p><see cref="CurrentNode"/> is a cursor of <see cref="DocumentBuilder"/> and points to a <see cref="Node"/>
-    /// that is a direct child of a <see cref="Paragraph"/>. Any insert operations you perform using
-    /// <see cref="DocumentBuilder"/> will insert before the <see cref="CurrentNode"/>.</p>
-    /// <p>When the current paragraph is empty or the cursor is positioned just
-    /// before the end of a paragraph or structured document tag, <see cref="CurrentNode"/> returns <c>null</c>.</p>
-    /// <seealso cref="CurrentParagraph"/>
-    /// <seealso cref="CurrentStructuredDocumentTag"/>
-    /// </remarks>
+    /**
+     * Gets the node that is currently selected in this DocumentBuilder.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * {@link com.aspose.words.DocumentBuilder#getCurrentNode()} is a cursor of {@link com.aspose.words.DocumentBuilder} and points to a {@link com.aspose.words.Node} that is a direct child of a {@link com.aspose.words.Paragraph}. Any insert operations you perform using {@link com.aspose.words.DocumentBuilder} will insert before the {@link com.aspose.words.DocumentBuilder#getCurrentNode()}.
+     * </p>
+     * <p>
+     * When the current paragraph is empty or the cursor is positioned just before the end of a paragraph or structured document tag, {@link com.aspose.words.DocumentBuilder#getCurrentNode()} returns {@code null}.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.DocumentBuilder#getCurrentParagraph()
+     * @see com.aspose.words.DocumentBuilder#getCurrentStructuredDocumentTag()
+     * @return The node that is currently selected in this DocumentBuilder.
+     */
     public Node getCurrentNode() { return (isAtEndOfParagraph() || isAtEndOfStructuredDocumentTag()) ? null : getCursor(); }
 
-    /// <summary>
-    /// Gets the paragraph that is currently selected in this <see cref="DocumentBuilder"/>.
-    /// </summary>
-    /// <remarks>
-    /// <see cref="CurrentNode"/>
-    /// </remarks>
+    /**
+     * Gets the paragraph that is currently selected in this {@link com.aspose.words.DocumentBuilder}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * {@link com.aspose.words.DocumentBuilder#getCurrentNode()}
+     * </p>
+     *
+     * @return The paragraph that is currently selected in this {@link com.aspose.words.DocumentBuilder}.
+     */
     public Paragraph getCurrentParagraph()
     {
         if (isAtEndOfParagraph())
@@ -3586,9 +4295,11 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
             return (Paragraph)getCursor().getAncestor(NodeType.PARAGRAPH);
     }
 
-    /// <summary>
-    /// Gets the structured document tag that is currently selected in this <see cref="DocumentBuilder"/>.
-    /// </summary>
+    /**
+     * Gets the structured document tag that is currently selected in this {@link com.aspose.words.DocumentBuilder}.
+     *
+     * @return The structured document tag that is currently selected in this {@link com.aspose.words.DocumentBuilder}.
+     */
     public StructuredDocumentTag getCurrentStructuredDocumentTag()
     {
         if (isAtEndOfStructuredDocumentTag())
@@ -3597,17 +4308,21 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
             return (StructuredDocumentTag)getCursor().getAncestor(NodeType.STRUCTURED_DOCUMENT_TAG);
     }
 
-    /// <summary>
-    /// Gets the story that is currently selected in this <see cref="DocumentBuilder"/>.
-    /// </summary>
+    /**
+     * Gets the story that is currently selected in this {@link com.aspose.words.DocumentBuilder}.
+     *
+     * @return The story that is currently selected in this {@link com.aspose.words.DocumentBuilder}.
+     */
     public Story getCurrentStory()
     {
         return (Story)getCursor().getAncestor(Story.class);
     }
 
-    /// <summary>
-    /// Gets the section that is currently selected in this <see cref="DocumentBuilder"/>.
-    /// </summary>
+    /**
+     * Gets the section that is currently selected in this {@link com.aspose.words.DocumentBuilder}.
+     *
+     * @return The section that is currently selected in this {@link com.aspose.words.DocumentBuilder}.
+     */
     public Section getCurrentSection() { return (Section)getCurrentStory().getParentNode(); }
 
     /// <summary>
@@ -3680,31 +4395,30 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
 
     //>>>>>>>> #region  IRunAttrSource
 
-    /// <summary>
-    /// Implements IRunAttrSource to provide access to the current run attributes in the document builder.
-    ///
-    /// DocumentBuilder has its own copy of run attributes, not connected to the model
-    /// to allow user to set font formatting before inserting text into the model.
-    ///
-    /// The fact that the builder has its own disconnected copy of run attributes
-    /// and provides the Font property requires the builder to perform proper
-    /// run attribute resolution using character and paragraph styles.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int fontAttr)
     {
         return mRunPr.getDirectAttr(fontAttr);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key, /*RevisionsView*/int revisionsView)
     {
         return mRunPr.getDirectAttr(key, revisionsView);
     }
 
-    /// <summary>
-    /// The logic in this method is same as in Run.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/fetchInheritedRunAttr(int fontAttr)
     {
@@ -3717,6 +4431,10 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return getParagraphFormat().getStyle().getFontAttr(fontAttr, true);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/setRunAttr(int fontAttr, Object value)
     {
@@ -3730,12 +4448,20 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
             getCurrentParagraph().getParagraphBreakRunPr().setAttr(fontAttr, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/removeRunAttr(int key)
     {
         mRunPr.remove(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/clearRunAttrs()
     {
@@ -3744,7 +4470,7 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         if (getCurrentParagraph() == null)
             return;
 
-        // WORDSNET-10765 MS Word clears paragraph break when cursor is at the end of paragraph or it is empty.
+        // FIX 10765. MS Word clears paragraph break when cursor is at the end of paragraph or it is empty.
         if (isAtEndOfParagraph() || getCurrentParagraph().isEmptyOrContainsOnlyCrossAnnotation())
             getCurrentParagraph().getParagraphBreakRunPr().clear();
     }
@@ -3753,18 +4479,30 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
 
     //>>>>>>>> #region  IParaAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IParaAttrSource.*/getDirectParaAttr(int key)
     {
         return getParaPr().getDirectAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IParaAttrSource.*/getDirectParaAttr(int key, /*RevisionsView*/int revisionsView)
     {
         return getParaPr().getDirectAttr(key, revisionsView);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IParaAttrSource.*/fetchInheritedParaAttr(int key)
     {
@@ -3773,6 +4511,10 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
             : getDocument().getStyles().getDefaultParaPr().fetchAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IParaAttrSource.*/fetchParaAttr(int key)
     {
@@ -3781,6 +4523,10 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         return (value != null) ? value : paraAttrSource.fetchInheritedParaAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IParaAttrSource.*/setParaAttr(int key, Object value)
     {
@@ -3790,12 +4536,20 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
             getParaPr().setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IParaAttrSource.*/removeParaAttr(int key)
     {
         getParaPr().remove(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IParaAttrSource.*/clearParaAttrs()
     {
@@ -3806,40 +4560,64 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
 
     //>>>>>>>> #region  IRowAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRowAttrSource.*/getDirectRowAttr(int key)
     {
         return getTablePr().getDirectAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRowAttrSource.*/fetchRowAttr(int key)
     {
         return getTablePr().fetchAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRowAttrSource.*/fetchInheritedRowAttr(int key)
     {
         return getTablePr().fetchInheritedAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRowAttrSource.*/setRowAttr(int key, Object value)
     {
         getTablePr().setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRowAttrSource.*/clearRowAttrs()
     {
         ((IRowAttrSource)getTablePr()).clearRowAttrs();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRowAttrSource.*/resetToDefaultAttrs()
     {
-        // WORDSNET-5727 reset to default attributes. Clearing attributes results in ugly rendering.
+        // FIX 5727: reset to default attributes. Clearing attributes results in ugly rendering.
         getTablePr().clear();
         TablePr.createMSWordLooking().expandTo(getTablePr());
 
@@ -3863,24 +4641,40 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
 
     //>>>>>>>> #region  ICellAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*ICellAttrSource.*/getDirectCellAttr(int key)
     {
         return getCellPr().getDirectAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*ICellAttrSource.*/fetchCellAttr(int key)
     {
         return getCellPr().fetchAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*ICellAttrSource.*/fetchInheritedCellAttr(int key)
     {
         return getCellPr().fetchInheritedAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ICellAttrSource.*/setCellAttr(int key, Object value)
     {
@@ -3897,6 +4691,10 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
         getCellPr().setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ICellAttrSource.*/clearCellAttrs()
     {
@@ -3909,7 +4707,7 @@ public class DocumentBuilder implements IRunAttrSource, IParaAttrSource, IRowAtt
     /// Provides safe cursor position. In case of cursor node was removed, tries to get its parent as cursor.
     /// </summary>
     /// <remarks>
-    /// WORDSNET-6144 This workaround tries to recover cursor position
+    /// AM. FIX6144. This workaround tries to recover cursor position
     /// if node at cursor is removed by external procedure.
     /// In this CR node is removed by field merge operation but I think
     /// there are many possible way to do this.

@@ -8,21 +8,25 @@ package com.aspose.words;
 import com.aspose.ms.System.IO.Stream;
 
 
-/// <summary>
-/// Implement this interface to provide bibliography style for
-/// the  <see cref="FieldBibliography"/> and <see cref="FieldCitation"/> fields when they're updated.
-/// </summary>
+/**
+ * Implement this interface to provide bibliography style for the {@link com.aspose.words.FieldBibliography} and {@link com.aspose.words.FieldCitation} fields when they're updated.
+ */
 public interface IBibliographyStylesProvider
 {
-    /// <summary>
-    /// Returns bibliography style.
-    /// </summary>
-    /// <param name="styleFileName">The bibliography style file name.</param>
-    /// <returns>The <see cref="Stream"/> with bibliography style XSLT stylesheet.</returns>
-    /// <remarks>
-    /// The implementation should return <c>null</c> to indicate that
-    /// the MS Word version of specified style should be used.
-    /// </remarks>
+    /**
+     * Returns bibliography style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The implementation should return {@code null} to indicate that the MS Word version of specified style should be used.
+     * </p>
+     *
+     * @param styleFileName The bibliography style file name.
+     * @return The {@link java.io.InputStream} with bibliography style XSLT stylesheet.
+     */
     public java.io.InputStream getStyle(String styleFileName) throws Exception;
 }
 

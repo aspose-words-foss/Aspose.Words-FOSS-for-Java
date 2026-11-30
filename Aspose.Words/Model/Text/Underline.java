@@ -6,66 +6,66 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Indicates type of the underline applied to a font.
-/// </summary>
+/**
+ * Indicates type of the underline applied to a font.
+ */
 public /*enum*/ final class Underline
 {
     private Underline(){}
     
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int NONE = 0;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int SINGLE = 1;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int WORDS = 2;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DOUBLE = 3;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DOTTED = 4;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int THICK = 6;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DASH = 7;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DASH_LONG = 39;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DOT_DASH = 9;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DOT_DOT_DASH = 10;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int WAVY = 11;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DOTTED_HEAVY = 20;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DASH_HEAVY = 23;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DASH_LONG_HEAVY = 55;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DOT_DASH_HEAVY = 25;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DOT_DOT_DASH_HEAVY = 26;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int WAVY_HEAVY = 27;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int WAVY_DOUBLE = 43;
     
     /// <summary>

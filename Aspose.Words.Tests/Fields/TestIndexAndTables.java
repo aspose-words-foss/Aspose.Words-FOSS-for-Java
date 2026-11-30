@@ -659,7 +659,7 @@ public class TestIndexAndTables extends TestFieldsBase
         doc.updateFields();
 
         TestUtil.saveCheckGold(doc, "Fields\\IndexAndTables\\TestJira11387.docx");
-        // Dmatv: a gold with field value run attributes expanded accepted per WORDSNET-19791
+        // Dmatv: a gold with field value run attributes expanded accepted per WORDSNET-19791.
         // See WORDSNET-24486 for the behavior explanation.
     }
 

@@ -16,13 +16,26 @@ import java.util.Iterator;
 import com.aspose.EnumeratorWrapperPalGeneric;
 
 
-/// <summary>
-/// A collection of <see cref="Revision"/> objects that represent revisions in the document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/track-changes-in-a-document/">Track Changes in a Document</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>You do not create instances of this class directly. Use the <see cref="Document.Revisions"/> property to get revisions present in a document.</para>
-/// </remarks>
+/**
+ * A collection of {@link com.aspose.words.Revision} objects that represent revisions in the document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/track-changes-in-a-document/">
+ * Track Changes in a Document
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * You do not create instances of this class directly. Use the {@link com.aspose.words.Document#getRevisions()} property to get revisions present in a document.
+ * </p>
+ * </p>
+ */
 public class RevisionCollection implements Iterable<Revision>
 {
     RevisionCollection(Node node)
@@ -47,46 +60,40 @@ public class RevisionCollection implements Iterable<Revision>
         collectRevisions();
     }
 
-    /// <summary>
-    /// Accepts all revisions in this collection.
-    /// </summary>
+    /**
+     * Accepts all revisions in this collection.
+     */
     public void acceptAll() throws Exception
     {
         accept(DefaultRevisionCriteria.INSTANCE);
     }
 
-    /// <summary>
-    /// Rejects all revisions in this collection.
-    /// </summary>
+    /**
+     * Rejects all revisions in this collection.
+     */
     public void rejectAll() throws Exception
     {
         reject(DefaultRevisionCriteria.INSTANCE);
     }
 
-    /// <summary>
-    /// Accepts revisions that match specified criteria.
-    /// </summary>
-    /// <param name="criteria">
-    /// The <see cref="IRevisionCriteria"/> implementation.
-    /// </param>
-    /// <returns>
-    /// The count of accepted revisions.
-    /// </returns>
+    /**
+     * Accepts revisions that match specified criteria.
+     *
+     * @param criteria The {@link com.aspose.words.IRevisionCriteria} implementation.
+     * @return The count of accepted revisions.
+     */
     public int accept(IRevisionCriteria criteria) throws Exception
     {
         ArgumentUtil.checkNotNull(criteria, "filter");
         return handleRevisions(criteria, true);
     }
 
-    /// <summary>
-    /// Rejects revisions that match specified criteria.
-    /// </summary>
-    /// <param name="criteria">
-    /// The <see cref="IRevisionCriteria"/> implementation.
-    /// </param>
-    /// <returns>
-    /// The count of rejected revisions.
-    /// </returns>
+    /**
+     * Rejects revisions that match specified criteria.
+     *
+     * @param criteria The {@link com.aspose.words.IRevisionCriteria} implementation.
+     * @return The count of rejected revisions.
+     */
     public int reject(IRevisionCriteria criteria) throws Exception
     {
         ArgumentUtil.checkNotNull(criteria, "filter");
@@ -131,9 +138,11 @@ public class RevisionCollection implements Iterable<Revision>
         }
     }
 
-    /// <summary>
-    /// Returns the number of revisions in the collection.
-    /// </summary>
+    /**
+     * Returns the number of revisions in the collection.
+     *
+     * @return The number of revisions in the collection.
+     */
     public int getCount()
     {
         checkInvalidate();
@@ -148,11 +157,31 @@ public class RevisionCollection implements Iterable<Revision>
     /// </summary>
     int getEmptyFormatRevisionsCount() { return mEmptyFormatRevisions.size(); }
 
-    /// <summary>
-    /// Returns a <see cref="Revision"/> at the specified index.
-    /// </summary>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="NodeCollection.IndexerCommon"]/*'/>
-    /// <param name="index">An index into the collection.</param>
+    /**
+     * Returns a {@link com.aspose.words.Revision} at the specified index.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The index is zero-based.
+     * </p>
+     * <p>
+     * Negative indexes are allowed and indicate access from the back of the collection. For example -1 means the last item, -2 means the second before last and so on.
+     * </p>
+     * <p>
+     * If index is greater than or equal to the number of items in the list, this returns a null reference.
+     * </p>
+     * <p>
+     * If index is negative and its absolute value is greater than the number of items in the list, this returns a null reference.
+     * </p>
+     * </p>
+     *
+     * @param index An index into the collection.
+     * @return A {@link com.aspose.words.Revision} at the specified index.
+     */
     public Revision get(int index)
     {
         checkInvalidate();
@@ -263,9 +292,11 @@ public class RevisionCollection implements Iterable<Revision>
 
     private int mChangeCount;
 
-    /// <summary>
-    /// Collection of revision groups.
-    /// </summary>
+    /**
+     * Collection of revision groups.
+     *
+     * @return The corresponding {@link com.aspose.words.RevisionGroupCollection} value.
+     */
     public RevisionGroupCollection getGroups() { return (mRevisionGroups != null ? mRevisionGroups : (mRevisionGroups = new RevisionGroupCollection(mDocument))); }
 
     /// <summary>
@@ -467,9 +498,9 @@ public class RevisionCollection implements Iterable<Revision>
         revisions.add(revision);
     }
 
-    /// <summary>
-    /// Returns an enumerator object.
-    /// </summary>
+    /**
+     * Returns an enumerator object.
+     */
     public Iterator<Revision> iterator()
     {
         return new RevisionIterator(this);

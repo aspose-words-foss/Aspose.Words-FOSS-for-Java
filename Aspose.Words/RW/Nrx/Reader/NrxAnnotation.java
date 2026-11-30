@@ -41,7 +41,7 @@ class NrxAnnotation
                 }
                 case /*"date"*/1:
                 case /*"createdate"*/2:  // WML
-                    // WORDSNET-23812 Word ignores TimeZone in timestamp of revisions.
+                    // FIX 23812. Word ignores TimeZone in timestamp of revisions.
                     mDate = FormatterPal.xmlToDateTimeIgnoreTimeZone(xmlReader.getValue());
                     break;
                 case /*"name"*/3:

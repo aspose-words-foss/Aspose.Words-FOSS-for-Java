@@ -9,14 +9,24 @@ import com.aspose.ms.System.msString;
 import com.aspose.ms.java.collections.StringSwitchMap;
 import com.aspose.StringUtil;
 
-/// <summary>
-/// Implements the STYLEREF field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// The STYLEREF is used to reference a fragment of text within the document that is formatted with
-/// the specified style.
-/// </remarks>
+/**
+ * Implements the STYLEREF field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * The STYLEREF is used to reference a fragment of text within the document that is formatted with the specified style.
+ * </p>
+ */
 public class FieldStyleRef extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ /*FieldUpdateStage*/int getUpdateStage()
@@ -142,6 +152,10 @@ public class FieldStyleRef extends Field implements IFieldCodeTokenInfoProvider
         return result;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {
@@ -160,46 +174,95 @@ public class FieldStyleRef extends Field implements IFieldCodeTokenInfoProvider
         }
     }
 
-    /// <summary>
-    /// Gets or sets the name of the style by which the text to search for is formatted.
-    /// </summary>
+    /**
+     * Gets the name of the style by which the text to search for is formatted.
+     *
+     * @return The name of the style by which the text to search for is formatted.
+     */
     public String getStyleName() { return getFieldCodeCache().getArgumentAsString(STYLE_NAME_ARGUMENT_INDEX); }
+    /**
+     * Sets the name of the style by which the text to search for is formatted.
+     *
+     * @param value The name of the style by which the text to search for is formatted.
+     */
     public void setStyleName(String value) throws Exception { getFieldCodeCache().setArgument(STYLE_NAME_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets whether to search from the bottom of the current page, rather from the top.
-    /// </summary>
+    /**
+     * Gets whether to search from the bottom of the current page, rather from the top.
+     *
+     * @return Whether to search from the bottom of the current page, rather from the top.
+     */
     public boolean getSearchFromBottom() { return getFieldCodeCache().hasSwitch(SEARCH_FROM_BOTTOM_SWITCH); }
+    /**
+     * Sets whether to search from the bottom of the current page, rather from the top.
+     *
+     * @param value Whether to search from the bottom of the current page, rather from the top.
+     */
     public void setSearchFromBottom(boolean value) throws Exception { getFieldCodeCache().setSwitch(SEARCH_FROM_BOTTOM_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert the paragraph number of the referenced paragraph exactly as it appears in the document.
-    /// </summary>
+    /**
+     * Gets whether to insert the paragraph number of the referenced paragraph exactly as it appears in the document.
+     *
+     * @return Whether to insert the paragraph number of the referenced paragraph exactly as it appears in the document.
+     */
     public boolean getInsertParagraphNumber() { return getFieldCodeCache().hasSwitch(INSERT_PARAGRAPH_NUMBER_SWITCH); }
+    /**
+     * Sets whether to insert the paragraph number of the referenced paragraph exactly as it appears in the document.
+     *
+     * @param value Whether to insert the paragraph number of the referenced paragraph exactly as it appears in the document.
+     */
     public void setInsertParagraphNumber(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_PARAGRAPH_NUMBER_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert the relative position of the referenced paragraph.
-    /// </summary>
+    /**
+     * Gets whether to insert the relative position of the referenced paragraph.
+     *
+     * @return Whether to insert the relative position of the referenced paragraph.
+     */
     public boolean getInsertRelativePosition() { return getFieldCodeCache().hasSwitch(INSERT_RELATIVE_POSITION_SWITCH); }
+    /**
+     * Sets whether to insert the relative position of the referenced paragraph.
+     *
+     * @param value Whether to insert the relative position of the referenced paragraph.
+     */
     public void setInsertRelativePosition(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_RELATIVE_POSITION_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert the paragraph number of the referenced paragraph in relative context.
-    /// </summary>
+    /**
+     * Gets whether to insert the paragraph number of the referenced paragraph in relative context.
+     *
+     * @return Whether to insert the paragraph number of the referenced paragraph in relative context.
+     */
     public boolean getInsertParagraphNumberInRelativeContext() { return getFieldCodeCache().hasSwitch(INSERT_PARAGRAPH_NUMBER_IN_RELATIVE_CONTEXT_SWITCH); }
+    /**
+     * Sets whether to insert the paragraph number of the referenced paragraph in relative context.
+     *
+     * @param value Whether to insert the paragraph number of the referenced paragraph in relative context.
+     */
     public void setInsertParagraphNumberInRelativeContext(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_PARAGRAPH_NUMBER_IN_RELATIVE_CONTEXT_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to suppress non-delimiter characters.
-    /// </summary>
+    /**
+     * Gets whether to suppress non-delimiter characters.
+     *
+     * @return Whether to suppress non-delimiter characters.
+     */
     public boolean getSuppressNonDelimiters() { return getFieldCodeCache().hasSwitch(SUPPRESS_NON_DELIMITERS_SWITCH); }
+    /**
+     * Sets whether to suppress non-delimiter characters.
+     *
+     * @param value Whether to suppress non-delimiter characters.
+     */
     public void setSuppressNonDelimiters(boolean value) throws Exception { getFieldCodeCache().setSwitch(SUPPRESS_NON_DELIMITERS_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert the paragraph number of the referenced paragraph in full context.
-    /// </summary>
+    /**
+     * Gets whether to insert the paragraph number of the referenced paragraph in full context.
+     *
+     * @return Whether to insert the paragraph number of the referenced paragraph in full context.
+     */
     public boolean getInsertParagraphNumberInFullContext() { return getFieldCodeCache().hasSwitch(INSERT_PARAGRAPH_NUMBER_IN_FULL_CONTEXT_SWITCH); }
+    /**
+     * Sets whether to insert the paragraph number of the referenced paragraph in full context.
+     *
+     * @param value Whether to insert the paragraph number of the referenced paragraph in full context.
+     */
     public void setInsertParagraphNumberInFullContext(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_PARAGRAPH_NUMBER_IN_FULL_CONTEXT_SWITCH, value); }
 
     /// <summary>

@@ -16,10 +16,16 @@ import com.aspose.ArgumentUtil;
 import com.aspose.IntList;
 
 
-/// <summary>
-/// Represents a collection of <see cref="ChartDataLabel"/>.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents a collection of {@link com.aspose.words.ChartDataLabel}.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ChartDataLabelCollection implements Iterable<ChartDataLabel>, INumberFormatProvider, IChartFormatSource
 {
     // Represents 5.7.2.49 dLbls (Data Labels) element
@@ -63,14 +69,16 @@ public class ChartDataLabelCollection implements Iterable<ChartDataLabel>, INumb
             label.setSeries(series);
     }
 
-    /// <summary>
-    /// Returns <see cref="ChartDataLabel"/> for the specified index.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.ChartDataLabel} for the specified index.
+     *
+     * @return {@link com.aspose.words.ChartDataLabel} for the specified index.
+     */
     public ChartDataLabel get(int index) { return materializeItem(index); }
 
-    /// <summary>
-    /// Returns an enumerator object.
-    /// </summary>
+    /**
+     * Returns an enumerator object.
+     */
     public Iterator<ChartDataLabel> iterator()
     {
         return new Enumerator(this);
@@ -79,9 +87,9 @@ public class ChartDataLabelCollection implements Iterable<ChartDataLabel>, INumb
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    /// <summary>
-    /// Clears format of all <see cref="ChartDataLabel"/> in this collection.
-    /// </summary>
+    /**
+     * Clears format of all {@link com.aspose.words.ChartDataLabel} in this collection.
+     */
     public void clearFormat()
     {
         // Let's keep currently stored label objects.
@@ -434,25 +442,53 @@ public class ChartDataLabelCollection implements Iterable<ChartDataLabel>, INumb
 
     //>>>>>>>> #region  IChartFormatSource implementation
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/materializeSpPr()
     {
         // Do nothing.
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IChartFormatSource.*/isFillSupported() { return true; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlFill /*IChartFormatSource.*/getFill() { return getSpPr().getFill(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setFill(DmlFill value) { getSpPr().setFill(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlOutline /*IChartFormatSource.*/getOutline() { return getSpPr().getOutline(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setOutline(DmlOutline value) { getSpPr().setOutline(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ChartShapeType*/int /*IChartFormatSource.*/getShapeType()
     {
@@ -463,6 +499,10 @@ public class ChartDataLabelCollection implements Iterable<ChartDataLabel>, INumb
             ? ChartShapeTypeUtil.presetGeometryToChartShapeType(shapePr.getGeometry().getPresetName())
             : ChartShapeType.DEFAULT;
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setShapeType(/*ChartShapeType*/int value)
     {
@@ -489,17 +529,27 @@ public class ChartDataLabelCollection implements Iterable<ChartDataLabel>, INumb
         shapePr.getGeometry().setPresetName(ChartShapeTypeUtil.chartShapeTypeToDmlPresetGeom(value));
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public IThemeProvider /*IChartFormatSource.*/getThemeProvider() { return mChart.getDocument().getThemeInternal(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IChartFormatSource.*/isFormatDefined() { return mLabelPr.isPropertySpecified(DmlChartDataLabelAttrs.SP_PR) && !getSpPr().isEmpty(); }
 
     //<<<<<<<< #endregion 
 
-    /// <summary>
-    /// Returns the number of <see cref="ChartDataLabel"/> in this collection.
-    /// </summary>
+    /**
+     * Returns the number of {@link com.aspose.words.ChartDataLabel} in this collection.
+     *
+     * @return The number of {@link com.aspose.words.ChartDataLabel} in this collection.
+     */
     public int getCount()
     {
         ChartSeriesHelper helper = new ChartSeriesHelper(mSeries);
@@ -512,27 +562,62 @@ public class ChartDataLabelCollection implements Iterable<ChartDataLabel>, INumb
             countLabelsFrom(countInfo.getLastUsedIndex() + 1);
     }
 
-    /// <summary>
-    /// Allows to specify whether category name is to be displayed for the data labels of the entire series.
-    /// Default value is <c>false</c>.
-    /// </summary>
-    /// <remarks>
-    /// Value defined for this property can be overridden for an individual data label with using the
-    /// <see cref="ChartDataLabel.ShowCategoryName"/> property.
-    /// </remarks>
+    /**
+     * Allows to specify whether category name is to be displayed for the data labels of the entire series. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getShowCategoryName()} / {@link com.aspose.words.ChartDataLabel#setShowCategoryName(boolean)} property.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getShowCategoryName() { return (/*boolean*/Boolean)mLabelPr.getProperty(DmlChartDataLabelAttrs.SHOW_CAT_NAME); }
+    /**
+     * Allows to specify whether category name is to be displayed for the data labels of the entire series. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getShowCategoryName()} / {@link com.aspose.words.ChartDataLabel#setShowCategoryName(boolean)} property.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setShowCategoryName(boolean value) { setProperty(DmlChartDataLabelAttrs.SHOW_CAT_NAME, value); }
 
-    /// <summary>
-    /// Allows to specify whether bubble size is to be displayed for the data labels of the entire series.
-    /// Applies only to Bubble charts.
-    /// Default value is <c>false</c>.
-    /// </summary>
-    /// <remarks>
-    /// Value defined for this property can be overridden for an individual data label with using the
-    /// <see cref="ChartDataLabel.ShowBubbleSize"/> property.
-    /// </remarks>
+    /**
+     * Allows to specify whether bubble size is to be displayed for the data labels of the entire series. Applies only to Bubble charts. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getShowBubbleSize()} / {@link com.aspose.words.ChartDataLabel#setShowBubbleSize(boolean)} property.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getShowBubbleSize() { return (/*boolean*/Boolean)mLabelPr.getProperty(DmlChartDataLabelAttrs.SHOW_BUBBLE_SIZE); }
+    /**
+     * Allows to specify whether bubble size is to be displayed for the data labels of the entire series. Applies only to Bubble charts. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getShowBubbleSize()} / {@link com.aspose.words.ChartDataLabel#setShowBubbleSize(boolean)} property.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setShowBubbleSize(boolean value)
     {
         if (getChart().isBubbleChart())
@@ -542,108 +627,289 @@ public class ChartDataLabelCollection implements Iterable<ChartDataLabel>, INumb
                 "ShowBubbleSize is not supported by this type of chart, value will not be set.");
     }
 
-    /// <summary>
-    /// Allows to specify whether legend key is to be displayed for the data labels of the entire series.
-    /// Default value is <c>false</c>.
-    /// </summary>
-    /// <remarks>
-    /// Value defined for this property can be overridden for an individual data label with using the
-    /// <see cref="ChartDataLabel.ShowLegendKey"/> property.
-    /// </remarks>
+    /**
+     * Allows to specify whether legend key is to be displayed for the data labels of the entire series. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getShowLegendKey()} / {@link com.aspose.words.ChartDataLabel#setShowLegendKey(boolean)} property.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getShowLegendKey() { return (/*boolean*/Boolean)mLabelPr.getProperty(DmlChartDataLabelAttrs.SHOW_LEGEND_KEY); }
+    /**
+     * Allows to specify whether legend key is to be displayed for the data labels of the entire series. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getShowLegendKey()} / {@link com.aspose.words.ChartDataLabel#setShowLegendKey(boolean)} property.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setShowLegendKey(boolean value) { setProperty(DmlChartDataLabelAttrs.SHOW_LEGEND_KEY, value); }
 
-    /// <summary>
-    /// Allows to specify whether percentage value is to be displayed for the data labels of the entire series.
-    /// Default value is <c>false</c>. Applies only to Pie charts.
-    /// </summary>
-    /// <remarks>
-    /// Value defined for this property can be overridden for an individual data label with using the
-    /// <see cref="ChartDataLabel.ShowPercentage"/> property.
-    /// </remarks>
+    /**
+     * Allows to specify whether percentage value is to be displayed for the data labels of the entire series. Default value is {@code false}. Applies only to Pie charts.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getShowPercentage()} / {@link com.aspose.words.ChartDataLabel#setShowPercentage(boolean)} property.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getShowPercentage() { return (/*boolean*/Boolean)mLabelPr.getProperty(DmlChartDataLabelAttrs.SHOW_PERCENT); }
+    /**
+     * Allows to specify whether percentage value is to be displayed for the data labels of the entire series. Default value is {@code false}. Applies only to Pie charts.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getShowPercentage()} / {@link com.aspose.words.ChartDataLabel#setShowPercentage(boolean)} property.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setShowPercentage(boolean value) { setProperty(DmlChartDataLabelAttrs.SHOW_PERCENT, value); }
 
-    /// <summary>
-    /// Returns or sets a Boolean to indicate the series name display behavior for the data labels of the entire series.
-    /// <c>true</c> to show the series name; <c>false</c> to hide. By default <c>false</c>.
-    /// </summary>
-    /// <remarks>
-    /// Value defined for this property can be overridden for an individual data label with using the
-    /// <see cref="ChartDataLabel.ShowSeriesName"/> property.
-    /// </remarks>
+    /**
+     * Gets a Boolean to indicate the series name display behavior for the data labels of the entire series. {@code true} to show the series name; {@code false} to hide. By default {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getShowSeriesName()} / {@link com.aspose.words.ChartDataLabel#setShowSeriesName(boolean)} property.
+     * </p>
+     *
+     * @return A Boolean to indicate the series name display behavior for the data labels of the entire series.
+     */
     public boolean getShowSeriesName() { return (/*boolean*/Boolean)mLabelPr.getProperty(DmlChartDataLabelAttrs.SHOW_SER_NAME); }
+    /**
+     * Sets a Boolean to indicate the series name display behavior for the data labels of the entire series. {@code true} to show the series name; {@code false} to hide. By default {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getShowSeriesName()} / {@link com.aspose.words.ChartDataLabel#setShowSeriesName(boolean)} property.
+     * </p>
+     *
+     * @param value A Boolean to indicate the series name display behavior for the data labels of the entire series.
+     */
     public void setShowSeriesName(boolean value) { setProperty(DmlChartDataLabelAttrs.SHOW_SER_NAME, value); }
 
-    /// <summary>
-    /// Allows to specify whether values are to be displayed in the data labels of the entire series.
-    /// Default value is <c>false</c>.
-    /// </summary>
-    /// <remarks>
-    /// Value defined for this property can be overridden for an individual data label with using the
-    /// <see cref="ChartDataLabel.ShowValue"/> property.
-    /// </remarks>
+    /**
+     * Allows to specify whether values are to be displayed in the data labels of the entire series. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getShowValue()} / {@link com.aspose.words.ChartDataLabel#setShowValue(boolean)} property.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getShowValue() { return (/*boolean*/Boolean)mLabelPr.getProperty(DmlChartDataLabelAttrs.SHOW_VAL); }
+    /**
+     * Allows to specify whether values are to be displayed in the data labels of the entire series. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getShowValue()} / {@link com.aspose.words.ChartDataLabel#setShowValue(boolean)} property.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setShowValue(boolean value) { setProperty(DmlChartDataLabelAttrs.SHOW_VAL, value); }
 
-    /// <summary>
-    /// Allows to specify whether data label leader lines need be shown for the data labels of the entire series.
-    /// Default value is <c>false</c>.
-    /// </summary>
-    /// <remarks>
-    /// <para>Applies to Pie charts only.
-    /// Leader lines create a visual connection between a data label and its corresponding data point.</para>
-    /// <para>Value defined for this property can be overridden for an individual data label with using the
-    /// <see cref="ChartDataLabel.ShowLeaderLines"/> property.</para>
-    /// </remarks>
+    /**
+     * Allows to specify whether data label leader lines need be shown for the data labels of the entire series. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applies to Pie charts only. Leader lines create a visual connection between a data label and its corresponding data point.
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getShowLeaderLines()} / {@link com.aspose.words.ChartDataLabel#setShowLeaderLines(boolean)} property.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getShowLeaderLines() { return (/*boolean*/Boolean)mLabelPr.getProperty(DmlChartDataLabelAttrs.SHOW_LEADER_LINES); }
+    /**
+     * Allows to specify whether data label leader lines need be shown for the data labels of the entire series. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applies to Pie charts only. Leader lines create a visual connection between a data label and its corresponding data point.
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getShowLeaderLines()} / {@link com.aspose.words.ChartDataLabel#setShowLeaderLines(boolean)} property.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setShowLeaderLines(boolean value) { setProperty(DmlChartDataLabelAttrs.SHOW_LEADER_LINES, value); }
 
-    /// <summary>
-    /// Allows to specify whether values from data labels range to be displayed in the data labels of the entire series.
-    /// Default value is <c>false</c>.
-    /// </summary>
-    /// <remarks>
-    /// Value defined for this property can be overridden for an individual data label with using the
-    /// <see cref="ChartDataLabel.ShowDataLabelsRange"/> property.
-    /// </remarks>
+    /**
+     * Allows to specify whether values from data labels range to be displayed in the data labels of the entire series. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getShowDataLabelsRange()} / {@link com.aspose.words.ChartDataLabel#setShowDataLabelsRange(boolean)} property.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getShowDataLabelsRange() { return (/*boolean*/Boolean)mLabelPr.getProperty(DmlChartDataLabelAttrs.SHOW_DATA_LABELS_RANGE); }
+    /**
+     * Allows to specify whether values from data labels range to be displayed in the data labels of the entire series. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getShowDataLabelsRange()} / {@link com.aspose.words.ChartDataLabel#setShowDataLabelsRange(boolean)} property.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setShowDataLabelsRange(boolean value) { mLabelPr.setExtensionProperty(DmlChartDataLabelAttrs.SHOW_DATA_LABELS_RANGE, value); }
 
-    /// <summary>
-    /// Gets or sets string separator used for the data labels of the entire series.
-    /// The default is a comma, except for pie charts showing only category name and percentage, when a line break
-    /// shall be used instead.
-    /// </summary>
-    /// <remarks>
-    /// Value defined for this property can be overridden for an individual data label with using the
-    /// <see cref="ChartDataLabel.Separator"/> property.
-    /// </remarks>
+    /**
+     * Gets string separator used for the data labels of the entire series. The default is a comma, except for pie charts showing only category name and percentage, when a line break shall be used instead.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getSeparator()} / {@link com.aspose.words.ChartDataLabel#setSeparator(java.lang.String)} property.
+     * </p>
+     *
+     * @return String separator used for the data labels of the entire series.
+     */
     public String getSeparator() { return mLabelPr.getSeparator(getChart().isPieChart()); }
+    /**
+     * Sets string separator used for the data labels of the entire series. The default is a comma, except for pie charts showing only category name and percentage, when a line break shall be used instead.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getSeparator()} / {@link com.aspose.words.ChartDataLabel#setSeparator(java.lang.String)} property.
+     * </p>
+     *
+     * @param value String separator used for the data labels of the entire series.
+     */
     public void setSeparator(String value) { setProperty(DmlChartDataLabelAttrs.SEPARATOR, value); }
 
-    /// <summary>
-    /// Gets or sets the text orientation of the data labels of the entire series.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="ShapeTextOrientation.Horizontal"/>.
-    /// </remarks>
+    /**
+     * Gets the text orientation of the data labels of the entire series.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is {@link com.aspose.words.ShapeTextOrientation#HORIZONTAL}.
+     * </p>
+     *
+     * @return The text orientation of the data labels of the entire series. The returned value is one of {@link com.aspose.words.ShapeTextOrientation} constants.
+     */
     public /*ShapeTextOrientation*/int getOrientation() { return getTxPr().getBodyPr().getTextOrientation(); }
+    /**
+     * Sets the text orientation of the data labels of the entire series.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is {@link com.aspose.words.ShapeTextOrientation#HORIZONTAL}.
+     * </p>
+     *
+     * @param value The text orientation of the data labels of the entire series. The value must be one of {@link com.aspose.words.ShapeTextOrientation} constants.
+     */
     public void setOrientation(/*ShapeTextOrientation*/int value)
     {
         getTxPr().ensureBodyPrExists();
         getTxPr().getBodyPr().setTextOrientation(value);
     }
 
-    /// <summary>
-    /// Gets or sets the rotation of the data labels of the entire series in degrees.
-    /// </summary>
-    /// <remarks>
-    /// <para>The range of acceptable values is from -180 to 180 inclusive. The default value is 0.</para>
-    /// <para>If the <see cref="Orientation"/> value is <see cref="ShapeTextOrientation.Horizontal"/>, label shapes,
-    /// if they exist, are rotated along with the label text. Otherwise, only the label text is rotated.</para>
-    /// </remarks>
+    /**
+     * Gets the rotation of the data labels of the entire series in degrees.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The range of acceptable values is from -180 to 180 inclusive. The default value is 0.
+     * </p>
+     * <p>
+     * If the {@link com.aspose.words.ChartDataLabelCollection#getOrientation()} / {@link com.aspose.words.ChartDataLabelCollection#setOrientation(int)} value is {@link com.aspose.words.ShapeTextOrientation#HORIZONTAL}, label shapes, if they exist, are rotated along with the label text. Otherwise, only the label text is rotated.
+     * </p>
+     * </p>
+     *
+     * @return The rotation of the data labels of the entire series in degrees.
+     */
     public int getRotation() { return (int)msMath.round(getTxPr().getBodyPr().getRotation().getValueInDegrees()); }
+    /**
+     * Sets the rotation of the data labels of the entire series in degrees.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The range of acceptable values is from -180 to 180 inclusive. The default value is 0.
+     * </p>
+     * <p>
+     * If the {@link com.aspose.words.ChartDataLabelCollection#getOrientation()} / {@link com.aspose.words.ChartDataLabelCollection#setOrientation(int)} value is {@link com.aspose.words.ShapeTextOrientation#HORIZONTAL}, label shapes, if they exist, are rotated along with the label text. Otherwise, only the label text is rotated.
+     * </p>
+     * </p>
+     *
+     * @param value The rotation of the data labels of the entire series in degrees.
+     */
     public void setRotation(int value)
     {
         ArgumentUtil.checkRangeInclusive(value, -180, 180, "value");
@@ -651,10 +917,11 @@ public class ChartDataLabelCollection implements Iterable<ChartDataLabel>, INumb
         getTxPr().getBodyPr().setRotation(DmlAngle.fromDegrees(value));
     }
 
-    /// <summary>
-    /// Gets an <see cref="ChartNumberFormat"/> instance allowing to set number format for the data labels of the
-    /// entire series.
-    /// </summary>
+    /**
+     * Gets an {@link com.aspose.words.ChartNumberFormat} instance allowing to set number format for the data labels of the entire series.
+     *
+     * @return An {@link com.aspose.words.ChartNumberFormat} instance allowing to set number format for the data labels of the entire series.
+     */
     public ChartNumberFormat getNumberFormat()
     {
         if (mNumberFormat == null)
@@ -663,13 +930,19 @@ public class ChartDataLabelCollection implements Iterable<ChartDataLabel>, INumb
         return mNumberFormat;
     }
 
-    /// <summary>
-    /// Provides access to the font formatting of the data labels of the entire series.
-    /// </summary>
-    /// <remarks>
-    /// Value defined for this property can be overridden for an individual data label with using the
-    /// <see cref="ChartDataLabel.Font"/> property.
-    /// </remarks>
+    /**
+     * Provides access to the font formatting of the data labels of the entire series.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Value defined for this property can be overridden for an individual data label with using the {@link com.aspose.words.ChartDataLabel#getFont()} property.
+     * </p>
+     *
+     * @return The corresponding {@link com.aspose.words.Font} value.
+     */
     public Font getFont()
     {
         if (mFont == null)
@@ -681,9 +954,11 @@ public class ChartDataLabelCollection implements Iterable<ChartDataLabel>, INumb
         return mFont;
     }
 
-    /// <summary>
-    /// Provides access to fill and line formatting of the data labels.
-    /// </summary>
+    /**
+     * Provides access to fill and line formatting of the data labels.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartFormat} value.
+     */
     public ChartFormat getFormat()
     {
         if (mFormat == null)
@@ -692,34 +967,36 @@ public class ChartDataLabelCollection implements Iterable<ChartDataLabel>, INumb
         return mFormat;
     }
 
-    /// <summary>
-    /// Gets or sets the position of the data labels.
-    /// </summary>
-    /// <remarks>
-    /// <para>The position can be set for data labels of the following chart series types:</para>
-    /// <para>- <see cref="ChartSeriesType.Bar"/>, <see cref="ChartSeriesType.Column"/>,
-    /// <see cref="ChartSeriesType.Histogram"/>, <see cref="ChartSeriesType.Pareto"/>,
-    /// <see cref="ChartSeriesType.Waterfall"/>; allowed values: <see cref="ChartDataLabelPosition.Center"/>,
-    /// <see cref="ChartDataLabelPosition.InsideBase"/>, <see cref="ChartDataLabelPosition.InsideEnd"/> and
-    /// <see cref="ChartDataLabelPosition.OutsideEnd"/>;</para>
-    /// <para>- <see cref="ChartSeriesType.BarStacked"/>, <see cref="ChartSeriesType.BarPercentStacked"/>,
-    /// <see cref="ChartSeriesType.ColumnStacked"/>, <see cref="ChartSeriesType.ColumnPercentStacked"/>; allowed
-    /// values: <see cref="ChartDataLabelPosition.Center"/>, <see cref="ChartDataLabelPosition.InsideBase"/>
-    /// and <see cref="ChartDataLabelPosition.InsideEnd"/>;</para>
-    /// <para>- <see cref="ChartSeriesType.Bubble"/>, <see cref="ChartSeriesType.Bubble3D"/>,
-    /// <see cref="ChartSeriesType.Line"/>, <see cref="ChartSeriesType.LineStacked"/>,
-    /// <see cref="ChartSeriesType.LinePercentStacked"/>, <see cref="ChartSeriesType.Scatter"/>,
-    /// <see cref="ChartSeriesType.Stock"/>; allowed values: <see cref="ChartDataLabelPosition.Center"/>,
-    /// <see cref="ChartDataLabelPosition.Left"/>, <see cref="ChartDataLabelPosition.Right"/>,
-    /// <see cref="ChartDataLabelPosition.Above"/> and <see cref="ChartDataLabelPosition.Below"/>;</para>
-    /// <para>- <see cref="ChartSeriesType.Pie"/>, <see cref="ChartSeriesType.Pie3D"/>,
-    /// <see cref="ChartSeriesType.PieOfBar"/>, <see cref="ChartSeriesType.PieOfPie"/>; allowed values:
-    /// <see cref="ChartDataLabelPosition.Center"/>, <see cref="ChartDataLabelPosition.InsideEnd"/>,
-    /// <see cref="ChartDataLabelPosition.OutsideEnd"/> and <see cref="ChartDataLabelPosition.BestFit"/>;</para>
-    /// <para>- <see cref="ChartSeriesType.BoxAndWhisker"/>; allowed values:
-    /// <see cref="ChartDataLabelPosition.Left"/>, <see cref="ChartDataLabelPosition.Right"/>,
-    /// <see cref="ChartDataLabelPosition.Above"/> and <see cref="ChartDataLabelPosition.Below"/>.</para>
-    /// </remarks>
+    /**
+     * Gets the position of the data labels.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The position can be set for data labels of the following chart series types:
+     * </p>
+     * <p>
+     * - {@link com.aspose.words.ChartSeriesType#BAR}, {@link com.aspose.words.ChartSeriesType#COLUMN}, {@link com.aspose.words.ChartSeriesType#HISTOGRAM}, {@link com.aspose.words.ChartSeriesType#PARETO}, {@link com.aspose.words.ChartSeriesType#WATERFALL}; allowed values: {@link com.aspose.words.ChartDataLabelPosition#CENTER}, {@link com.aspose.words.ChartDataLabelPosition#INSIDE_BASE}, {@link com.aspose.words.ChartDataLabelPosition#INSIDE_END} and {@link com.aspose.words.ChartDataLabelPosition#OUTSIDE_END};
+     * </p>
+     * <p>
+     * - {@link com.aspose.words.ChartSeriesType#BAR_STACKED}, {@link com.aspose.words.ChartSeriesType#BAR_PERCENT_STACKED}, {@link com.aspose.words.ChartSeriesType#COLUMN_STACKED}, {@link com.aspose.words.ChartSeriesType#COLUMN_PERCENT_STACKED}; allowed values: {@link com.aspose.words.ChartDataLabelPosition#CENTER}, {@link com.aspose.words.ChartDataLabelPosition#INSIDE_BASE} and {@link com.aspose.words.ChartDataLabelPosition#INSIDE_END};
+     * </p>
+     * <p>
+     * - {@link com.aspose.words.ChartSeriesType#BUBBLE}, {@link com.aspose.words.ChartSeriesType#BUBBLE_3_D}, {@link com.aspose.words.ChartSeriesType#LINE}, {@link com.aspose.words.ChartSeriesType#LINE_STACKED}, {@link com.aspose.words.ChartSeriesType#LINE_PERCENT_STACKED}, {@link com.aspose.words.ChartSeriesType#SCATTER}, {@link com.aspose.words.ChartSeriesType#STOCK}; allowed values: {@link com.aspose.words.ChartDataLabelPosition#CENTER}, {@link com.aspose.words.ChartDataLabelPosition#LEFT}, {@link com.aspose.words.ChartDataLabelPosition#RIGHT}, {@link com.aspose.words.ChartDataLabelPosition#ABOVE} and {@link com.aspose.words.ChartDataLabelPosition#BELOW};
+     * </p>
+     * <p>
+     * - {@link com.aspose.words.ChartSeriesType#PIE}, {@link com.aspose.words.ChartSeriesType#PIE_3_D}, {@link com.aspose.words.ChartSeriesType#PIE_OF_BAR}, {@link com.aspose.words.ChartSeriesType#PIE_OF_PIE}; allowed values: {@link com.aspose.words.ChartDataLabelPosition#CENTER}, {@link com.aspose.words.ChartDataLabelPosition#INSIDE_END}, {@link com.aspose.words.ChartDataLabelPosition#OUTSIDE_END} and {@link com.aspose.words.ChartDataLabelPosition#BEST_FIT};
+     * </p>
+     * <p>
+     * - {@link com.aspose.words.ChartSeriesType#BOX_AND_WHISKER}; allowed values: {@link com.aspose.words.ChartDataLabelPosition#LEFT}, {@link com.aspose.words.ChartDataLabelPosition#RIGHT}, {@link com.aspose.words.ChartDataLabelPosition#ABOVE} and {@link com.aspose.words.ChartDataLabelPosition#BELOW}.
+     * </p>
+     * </p>
+     *
+     * @return The position of the data labels. The returned value is one of {@link com.aspose.words.ChartDataLabelPosition} constants.
+     */
     public /*ChartDataLabelPosition*/int getPosition()
     {
         /*ChartDataLabelPosition*/int position =
@@ -729,6 +1006,36 @@ public class ChartDataLabelCollection implements Iterable<ChartDataLabel>, INumb
             ? position
             : DmlChartUtil.getDataLabelDefaultPosition(mSeries.getSeriesType());
     }
+    /**
+     * Sets the position of the data labels.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The position can be set for data labels of the following chart series types:
+     * </p>
+     * <p>
+     * - {@link com.aspose.words.ChartSeriesType#BAR}, {@link com.aspose.words.ChartSeriesType#COLUMN}, {@link com.aspose.words.ChartSeriesType#HISTOGRAM}, {@link com.aspose.words.ChartSeriesType#PARETO}, {@link com.aspose.words.ChartSeriesType#WATERFALL}; allowed values: {@link com.aspose.words.ChartDataLabelPosition#CENTER}, {@link com.aspose.words.ChartDataLabelPosition#INSIDE_BASE}, {@link com.aspose.words.ChartDataLabelPosition#INSIDE_END} and {@link com.aspose.words.ChartDataLabelPosition#OUTSIDE_END};
+     * </p>
+     * <p>
+     * - {@link com.aspose.words.ChartSeriesType#BAR_STACKED}, {@link com.aspose.words.ChartSeriesType#BAR_PERCENT_STACKED}, {@link com.aspose.words.ChartSeriesType#COLUMN_STACKED}, {@link com.aspose.words.ChartSeriesType#COLUMN_PERCENT_STACKED}; allowed values: {@link com.aspose.words.ChartDataLabelPosition#CENTER}, {@link com.aspose.words.ChartDataLabelPosition#INSIDE_BASE} and {@link com.aspose.words.ChartDataLabelPosition#INSIDE_END};
+     * </p>
+     * <p>
+     * - {@link com.aspose.words.ChartSeriesType#BUBBLE}, {@link com.aspose.words.ChartSeriesType#BUBBLE_3_D}, {@link com.aspose.words.ChartSeriesType#LINE}, {@link com.aspose.words.ChartSeriesType#LINE_STACKED}, {@link com.aspose.words.ChartSeriesType#LINE_PERCENT_STACKED}, {@link com.aspose.words.ChartSeriesType#SCATTER}, {@link com.aspose.words.ChartSeriesType#STOCK}; allowed values: {@link com.aspose.words.ChartDataLabelPosition#CENTER}, {@link com.aspose.words.ChartDataLabelPosition#LEFT}, {@link com.aspose.words.ChartDataLabelPosition#RIGHT}, {@link com.aspose.words.ChartDataLabelPosition#ABOVE} and {@link com.aspose.words.ChartDataLabelPosition#BELOW};
+     * </p>
+     * <p>
+     * - {@link com.aspose.words.ChartSeriesType#PIE}, {@link com.aspose.words.ChartSeriesType#PIE_3_D}, {@link com.aspose.words.ChartSeriesType#PIE_OF_BAR}, {@link com.aspose.words.ChartSeriesType#PIE_OF_PIE}; allowed values: {@link com.aspose.words.ChartDataLabelPosition#CENTER}, {@link com.aspose.words.ChartDataLabelPosition#INSIDE_END}, {@link com.aspose.words.ChartDataLabelPosition#OUTSIDE_END} and {@link com.aspose.words.ChartDataLabelPosition#BEST_FIT};
+     * </p>
+     * <p>
+     * - {@link com.aspose.words.ChartSeriesType#BOX_AND_WHISKER}; allowed values: {@link com.aspose.words.ChartDataLabelPosition#LEFT}, {@link com.aspose.words.ChartDataLabelPosition#RIGHT}, {@link com.aspose.words.ChartDataLabelPosition#ABOVE} and {@link com.aspose.words.ChartDataLabelPosition#BELOW}.
+     * </p>
+     * </p>
+     *
+     * @param value The position of the data labels. The value must be one of {@link com.aspose.words.ChartDataLabelPosition} constants.
+     */
     public void setPosition(/*ChartDataLabelPosition*/int value)
     {
         if (value == (/*ChartDataLabelPosition*/Integer)mLabelPr.getProperty(DmlChartDataLabelAttrs.D_LBL_POS))
@@ -773,11 +1080,23 @@ public class ChartDataLabelCollection implements Iterable<ChartDataLabel>, INumb
 
     //>>>>>>>> #region  INumberFormatProvider members
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlChartNumFormat /*INumberFormatProvider.*/getNumFmt_INumberFormatProvider() { return getNumFmt(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*INumberFormatProvider.*/setNumFmt_INumberFormatProvider(DmlChartNumFormat value) { setNumFmt(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*INumberFormatProvider.*/isInherited() { return false; }
 

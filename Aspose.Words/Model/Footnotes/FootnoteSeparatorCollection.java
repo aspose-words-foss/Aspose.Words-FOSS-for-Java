@@ -6,27 +6,30 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import com.aspose.DictionaryExtension;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import com.aspose.ms.System.Collections.msDictionary;
 import java.util.Iterator;
 
 
-/// <summary>
-/// Provides typed access to <see cref="FootnoteSeparator"/> nodes of a document.
-/// </summary>
-/// <dev>
-/// Map of special footnote/endnote separators defined in a document.
-/// Key is <see cref="FootnoteSeparatorType"/>, Value is <see cref="FootnoteSeparator"/>.
-/// </dev>
+/**
+ * Provides typed access to {@link com.aspose.words.FootnoteSeparator} nodes of a document.
+ */
 public class FootnoteSeparatorCollection implements Iterable<FootnoteSeparator>, Cloneable
 {
-    /// <summary>
-    /// Retrieves a <see cref="FootnoteSeparator"/> of the specified type.
-    /// </summary>
-    /// <remarks>
-    /// Returns <c>null</c> if the footnote/endnote separator of the specified type is not found.
-    /// </remarks>
+    /**
+     * Retrieves a {@link com.aspose.words.FootnoteSeparator} of the specified type.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Returns {@code null} if the footnote/endnote separator of the specified type is not found.
+     * </p>
+     *
+     * @return The corresponding {@link com.aspose.words.FootnoteSeparator} value.
+     */
     public FootnoteSeparator getByFootnoteSeparatorType(/*FootnoteSeparatorType*/int separatorType) { return DictionaryExtension.getValueOrNull(mItems, separatorType); }
 
     void add(FootnoteSeparator footnoteSeparator)
@@ -41,7 +44,7 @@ public class FootnoteSeparatorCollection implements Iterable<FootnoteSeparator>,
     FootnoteSeparatorCollection deepClone(DocumentBase dstDoc, INodeCloningListener nodeCloningListener)
     {
         FootnoteSeparatorCollection lhs = (FootnoteSeparatorCollection)this.memberwiseClone();
-        lhs.mItems = new HashMap<Integer, FootnoteSeparator>();
+        lhs.mItems = new LinkedHashMap<Integer, FootnoteSeparator>();
         for (Map.Entry<Integer, FootnoteSeparator> pair : mItems.entrySet())
         {
             FootnoteSeparator separator = pair.getValue();
@@ -77,7 +80,7 @@ public class FootnoteSeparatorCollection implements Iterable<FootnoteSeparator>,
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    private HashMap<Integer, FootnoteSeparator> mItems = new HashMap<Integer, FootnoteSeparator>();
+    private LinkedHashMap<Integer, FootnoteSeparator> mItems = new LinkedHashMap<Integer, FootnoteSeparator>();
 
     //JAVA-added .Net MemberwiseClone emulation
     protected Object memberwiseClone()

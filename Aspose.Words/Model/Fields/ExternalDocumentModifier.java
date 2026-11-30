@@ -13,7 +13,7 @@ import com.aspose.IntToIntBidirectionalMap;
 /// </summary>
 class ExternalDocumentModifier implements INodeModifier
 {
-    // WORDSNET-14587 It looks like Word uses UseDestinationStyles mode when updates fields. See for example
+    // FIX 14587. It looks like Word uses UseDestinationStyles mode when updates fields. See for example
     // TestNodeImporter.TestJira14587UpdateField and also some tests in TestLinksAndReferences: TestInclude(), TestIncludeText().
     // So switched to UseDestinationStyles mode by default instead of KeepSourceFormatting.
     ExternalDocumentModifier(DocumentBase sourceDocument, DocumentBase destinationDocument, IntToIntBidirectionalMap importedIstds)

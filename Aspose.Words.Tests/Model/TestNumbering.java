@@ -101,7 +101,7 @@ public class TestNumbering
 
 
     /// <summary>
-    /// WORDSNET-4628 <see cref="NumberStyle.ArabicFullWidth"/> numbering style was not supported.
+    /// Defect Jira 4628 (fixed) - <see cref="NumberStyle.ArabicFullWidth"/> numbering style was not supported.
     /// </summary>
     @Test
     public void testArabicFullWidthNumbering() throws Exception
@@ -126,7 +126,7 @@ public class TestNumbering
     }
 
     /// <summary>
-    /// WORDSNET-4628 <see cref="NumberStyle.Aiueo"/> numbering style was not supported.
+    /// FIX 4628 <see cref="NumberStyle.Aiueo"/> numbering style was not supported.
     /// WORDSNET-26576 <see cref="NumberStyle.AiueoHalfWidth"/> numbering style was not supported.
     /// </summary>
     @Test (dataProvider = "testAiueoNumberingDataProvider")
@@ -158,7 +158,7 @@ public class TestNumbering
 	}
 
     /// <summary>
-    /// WORDSNET-4628 <see cref="NumberStyle.NumberInCircle"/> numbering style was not supported.
+    /// Defect Jira 4628 (fixed) - <see cref="NumberStyle.NumberInCircle"/> numbering style was not supported.
     /// </summary>
     @Test
     public void testNumberInCircleNumbering() throws Exception
@@ -192,7 +192,7 @@ public class TestNumbering
     }
 
     /// <summary>
-    /// WORDSNET-4628 <see cref="NumberStyle.Iroha"/> numbering style was not supported.
+    /// Defect Jira 4628 (fixed) - <see cref="NumberStyle.Iroha"/> numbering style was not supported.
     /// </summary>
     @Test
     public void testIrohaNumbering() throws Exception
@@ -786,7 +786,7 @@ public class TestNumbering
     }
 
     /// <summary>
-    /// WORDSNET-5914 IndexOutOfRangeException was thrown on saving Rtf or call of doc.UpdateListLabels.
+    /// Defect Jira 5914 (fixed) - IndexOutOfRangeException was thrown on saving Rtf or call of doc.UpdateListLabels.
     /// </summary>
     @Test
     public void testJira5914() throws Exception
@@ -1007,7 +1007,7 @@ public class TestNumbering
 
 
     /// <summary>
-    /// Relates to WORDSNET-10153 Tests that label is changed even if paragraph has no revisions.
+    /// Relates to WORDSNET-10153. Tests that label is changed even if paragraph has no revisions.
     /// </summary>
     @Test
     public void testJira10153B() throws Exception
@@ -1025,7 +1025,7 @@ public class TestNumbering
     }
 
     /// <summary>
-    /// Relates to WORDSNET-10153 Tests that ListId is fetched properly.
+    /// Relates to WORDSNET-10153. Tests that ListId is fetched properly.
     /// </summary>
     @Test
     public void testJira10153C() throws Exception
@@ -1041,7 +1041,7 @@ public class TestNumbering
     }
 
     /// <summary>
-    /// Relates to WORDSNET-10153 Tests various list revision cases.
+    /// Relates to WORDSNET-10153. Tests various list revision cases.
     /// </summary>
     @Test
     public void testJira10153D() throws Exception
@@ -1060,7 +1060,7 @@ public class TestNumbering
     }
 
     /// <summary>
-    /// Relates to WORDSNET-10153 Tests that left indent is fetched properly.
+    /// Relates to WORDSNET-10153. Tests that left indent is fetched properly.
     /// </summary>
     @Test
     public void testJira10153E() throws Exception
@@ -1075,7 +1075,7 @@ public class TestNumbering
 
 
     /// <summary>
-    /// Relates to WORDSNET-10153 Tests bulleted list revision.
+    /// Relates to WORDSNET-10153. Tests bulleted list revision.
     /// </summary>
     @Test
     public void testJira9354() throws Exception
@@ -1472,7 +1472,7 @@ public class TestNumbering
 
 
     /// <summary>
-    /// Related with WORDSNET-22207
+    /// Related with WORDSNET-22207.
     /// Checks how starting number changes when next level of text line is less than previous.
     /// </summary>
     @Test
@@ -1491,7 +1491,7 @@ public class TestNumbering
     }
 
     /// <summary>
-    /// Related with WORDSNET-22207
+    /// Related with WORDSNET-22207.
     /// Checks how starting number changes when next level of text line is more than previous for 2 units.
     /// </summary>
     @Test
@@ -1509,7 +1509,7 @@ public class TestNumbering
     }
 
     /// <summary>
-    /// Related with WORDSNET-22207
+    /// Related with WORDSNET-22207.
     /// Checks how starting number changes when next level of text line is less than previous and
     /// then more than previous for 2 units.
     /// </summary>
@@ -1528,7 +1528,7 @@ public class TestNumbering
     }
 
     /// <summary>
-    /// Related with WORDSNET-22207
+    /// Related with WORDSNET-22207.
     /// Checks how starting number changes when next level of text line is equal to previous.
     /// </summary>
     @Test
@@ -1546,7 +1546,7 @@ public class TestNumbering
     }
 
     /// <summary>
-    /// Related with WORDSNET-22207
+    /// Related with WORDSNET-22207.
     /// Checks that starting number for initial list level is changed when next line has less level than initial
     /// for this list.
     /// </summary>

@@ -30,7 +30,7 @@ public class TestWebExtensions
     }
 
     /// <summary>
-    /// Related to WORDSNET-18681
+    /// Related to WORDSNET-18681.
     /// Checks that client can not add empty item to task pane collection.
     /// </summary>
     @Test (expectedExceptions = NullPointerException.class)
@@ -41,7 +41,7 @@ public class TestWebExtensions
     }
 
     /// <summary>
-    /// Related to WORDSNET-18681
+    /// Related to WORDSNET-18681.
     /// Checks that client can not add empty item to bindings collection.
     /// </summary>
     @Test (expectedExceptions = NullPointerException.class)
@@ -52,7 +52,7 @@ public class TestWebExtensions
     }
 
     /// <summary>
-    /// Related to WORDSNET-18681
+    /// Related to WORDSNET-18681.
     /// Checks that client can not add empty item to properties collection.
     /// </summary>
     @Test (expectedExceptions = NullPointerException.class)
@@ -63,7 +63,7 @@ public class TestWebExtensions
     }
 
     /// <summary>
-    /// Related to WORDSNET-18681
+    /// Related to WORDSNET-18681.
     /// Checks that client can not add empty item to references collection.
     /// </summary>
     @Test (expectedExceptions = NullPointerException.class)

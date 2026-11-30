@@ -6,21 +6,21 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies an unit of an image dimension (i.e. the width or the height) used across a mail merge process.
-/// </summary>
+/**
+ * Specifies an unit of an image dimension (i.e. the width or the height) used across a mail merge process.
+ */
 public /*enum*/ final class MergeFieldImageDimensionUnit
 {
     private MergeFieldImageDimensionUnit(){}
     
-    /// <summary>
-    /// The point (i.e. 1/72 inch).
-    /// </summary>
+    /**
+     * The point (i.e. 1/72 inch).
+     */
     public static final int POINT = 0;
 
-    /// <summary>
-    /// The percent of the original image dimension value.
-    /// </summary>
+    /**
+     * The percent of the original image dimension value.
+     */
     public static final int PERCENT = 1;
     
     /// <summary>

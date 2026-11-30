@@ -14,10 +14,16 @@ import java.util.Iterator;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// A collection of <see cref="IStructuredDocumentTag"/> instances that represent the structured document tags in the specified range.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-content-control-sdt/">Structured Document Tags or Content Control</a> documentation article.</para>
-/// </summary>
+/**
+ * A collection of {@link com.aspose.words.IStructuredDocumentTag} instances that represent the structured document tags in the specified range.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-content-control-sdt/">
+ * Structured Document Tags or Content Control
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class StructuredDocumentTagCollection implements Iterable<IStructuredDocumentTag>
 {
     StructuredDocumentTagCollection(Node parent)
@@ -34,13 +40,21 @@ public class StructuredDocumentTagCollection implements Iterable<IStructuredDocu
         mStructuredDocumentTags = new NodeCollection(nodeRange.getDocument(), new StructuredDocumentTagMatcher(nodeRange), true);
     }
 
-    /// <summary>
-    /// Returns the structured document tag by identifier.
-    /// </summary>
-    /// <remarks>
-    /// <p>Returns null if the structured document tag with the specified identifier cannot be found.</p>
-    /// </remarks>
-    /// <param name="id">The structured document tag identifier.</param>
+    /**
+     * Returns the structured document tag by identifier.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Returns null if the structured document tag with the specified identifier cannot be found.
+     * </p>
+     * </p>
+     *
+     * @param id The structured document tag identifier.
+     */
     public IStructuredDocumentTag getById(int id)
     {
         for (Node node : (Iterable<Node>) mStructuredDocumentTags)
@@ -52,13 +66,21 @@ public class StructuredDocumentTagCollection implements Iterable<IStructuredDocu
         return null;
     }
 
-    /// <summary>
-    /// Returns the first structured document tag encountered in the collection with the specified title.
-    /// </summary>
-    /// <remarks>
-    /// <p>Returns null if the structured document tag with the specified title cannot be found.</p>
-    /// </remarks>
-    /// <param name="title">The title of structured document tag.</param>
+    /**
+     * Returns the first structured document tag encountered in the collection with the specified title.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Returns null if the structured document tag with the specified title cannot be found.
+     * </p>
+     * </p>
+     *
+     * @param title The title of structured document tag.
+     */
     public IStructuredDocumentTag getByTitle(String title)
     {
         ArgumentUtil.checkNotNull(title, "title");
@@ -72,13 +94,21 @@ public class StructuredDocumentTagCollection implements Iterable<IStructuredDocu
         return null;
     }
 
-    /// <summary>
-    /// Returns the first structured document tag encountered in the collection with the specified tag.
-    /// </summary>
-    /// <remarks>
-    /// <p>Returns null if the structured document tag with the specified tag cannot be found.</p>
-    /// </remarks>
-    /// <param name="tag">The tag of the structured document tag.</param>
+    /**
+     * Returns the first structured document tag encountered in the collection with the specified tag.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Returns null if the structured document tag with the specified tag cannot be found.
+     * </p>
+     * </p>
+     *
+     * @param tag The tag of the structured document tag.
+     */
     public IStructuredDocumentTag getByTag(String tag)
     {
         ArgumentUtil.checkNotNull(tag, "tag");
@@ -93,10 +123,11 @@ public class StructuredDocumentTagCollection implements Iterable<IStructuredDocu
     }
 
 
-    /// <summary>
-    /// Removes the structured document tag with the specified identifier.
-    /// </summary>
-    /// <param name="id">The structured document tag identifier.</param>
+    /**
+     * Removes the structured document tag with the specified identifier.
+     *
+     * @param id The structured document tag identifier.
+     */
     public void remove(int id)
     {
         IStructuredDocumentTag sdt = this.getById(id);
@@ -106,10 +137,11 @@ public class StructuredDocumentTagCollection implements Iterable<IStructuredDocu
         sdt.getNode().remove();
     }
 
-    /// <summary>
-    /// Removes a structured document tag at the specified index.
-    /// </summary>
-    /// <param name="index">An index into the collection.</param>
+    /**
+     * Removes a structured document tag at the specified index.
+     *
+     * @param index An index into the collection.
+     */
     public void removeAt(int index)
     {
         mStructuredDocumentTags.removeAt(index);
@@ -131,23 +163,27 @@ public class StructuredDocumentTagCollection implements Iterable<IStructuredDocu
         return -1;
     }
 
-    /// <summary>
-    /// Returns the number of structured document tags in the collection.
-    /// </summary>
+    /**
+     * Returns the number of structured document tags in the collection.
+     *
+     * @return The number of structured document tags in the collection.
+     */
     public int getCount() { return mStructuredDocumentTags.getCount(); }
 
-    /// <summary>
-    /// Returns the structured document tag at the specified index.
-    /// </summary>
-    /// <param name="index">An index into the collection.</param>
+    /**
+     * Returns the structured document tag at the specified index.
+     *
+     * @param index An index into the collection.
+     * @return The structured document tag at the specified index.
+     */
     public IStructuredDocumentTag get(int index)
     {
         return (IStructuredDocumentTag)mStructuredDocumentTags.get(index);
     }
 
-    /// <summary>
-    /// Returns an enumerator object.
-    /// </summary>
+    /**
+     * Returns an enumerator object.
+     */
     public Iterator<IStructuredDocumentTag> iterator()
     {
         return new StructuredDocumentTagIterator(mStructuredDocumentTags);

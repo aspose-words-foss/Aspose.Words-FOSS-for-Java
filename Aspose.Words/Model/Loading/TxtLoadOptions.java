@@ -8,15 +8,21 @@ package com.aspose.words;
 import java.awt.Color;
 
 
-/// <summary>
-/// Allows to specify additional options when loading <see cref="LoadFormat.Text"/> document into a <see cref="Document"/> object.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/specify-load-options/">Specify Load Options</a> documentation article.</para>
-/// </summary>
+/**
+ * Allows to specify additional options when loading {@link com.aspose.words.LoadFormat#TEXT} document into a {@link com.aspose.words.Document} object.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/specify-load-options/">
+ * Specify Load Options
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class TxtLoadOptions extends LoadOptions
 {
-    /// <summary>
-    /// Initializes a new instance of this class with default values.
-    /// </summary>
+    /**
+     * Initializes a new instance of this class with default values.
+     */
     public TxtLoadOptions()
     {
     }
@@ -30,56 +36,109 @@ public class TxtLoadOptions extends LoadOptions
 	
     }
 
-    /// <summary>
-    /// Gets or sets a boolean value indicating either automatic numbering detection
-    /// will be performed while loading a document.
-    /// The default value is <c>true</c>.
-    /// </summary>
-    /// <dev>
-    /// IN. This solution should be redesigned some day, but for a moment we could not
-    /// find more clever design for this feature.
-    /// </dev>
+    /**
+     * Gets a boolean value indicating either automatic numbering detection will be performed while loading a document. The default value is {@code true}.
+     *
+     * @return A boolean value indicating either automatic numbering detection will be performed while loading a document.
+     */
     public boolean getAutoNumberingDetection() { return mAutoNumberingDetection; }
+    /**
+     * Sets a boolean value indicating either automatic numbering detection will be performed while loading a document. The default value is {@code true}.
+     *
+     * @param value A boolean value indicating either automatic numbering detection will be performed while loading a document.
+     */
     public void setAutoNumberingDetection(boolean value) { mAutoNumberingDetection = value; }
 
-    /// <summary>
-    /// Allows to specify how numbered list items are recognized when document is imported from plain text format.
-    /// The default value is <c>true</c>.</summary>
-    /// <remarks>
-    /// <para> If this option is set to <c>false</c>, lists recognition algorithm detects list paragraphs, when list numbers ends with
-    /// either dot, right bracket or bullet symbols (such as "•", "*", "-" or "o").</para>
-    /// <para> If this option is set to <c>true</c>, whitespaces are also used as list number delimiters:
-    /// list recognition algorithm for Arabic style numbering (1., 1.1.2.) uses both whitespaces and dot (".") symbols.</para>
-    /// </remarks>
+    /**
+     * Allows to specify how numbered list items are recognized when document is imported from plain text format. The default value is {@code true}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     *  If this option is set to {@code false}, lists recognition algorithm detects list paragraphs, when list numbers ends with either dot, right bracket or bullet symbols (such as "•", "*", "-" or "o").
+     * </p>
+     * <p>
+     *  If this option is set to {@code true}, whitespaces are also used as list number delimiters: list recognition algorithm for Arabic style numbering (1., 1.1.2.) uses both whitespaces and dot (".") symbols.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getDetectNumberingWithWhitespaces() { return mDetectNumberingWithWhitespaces; }
+    /**
+     * Allows to specify how numbered list items are recognized when document is imported from plain text format. The default value is {@code true}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     *  If this option is set to {@code false}, lists recognition algorithm detects list paragraphs, when list numbers ends with either dot, right bracket or bullet symbols (such as "•", "*", "-" or "o").
+     * </p>
+     * <p>
+     *  If this option is set to {@code true}, whitespaces are also used as list number delimiters: list recognition algorithm for Arabic style numbering (1., 1.1.2.) uses both whitespaces and dot (".") symbols.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setDetectNumberingWithWhitespaces(boolean value) { mDetectNumberingWithWhitespaces = value; }
 
-    /// <summary>
-    /// Gets or sets preferred option of a trailing space handling.
-    /// Default value is <see cref="TxtTrailingSpacesOptions.Trim"/>.
-    /// </summary>
+    /**
+     * Gets preferred option of a trailing space handling. Default value is {@link com.aspose.words.TxtTrailingSpacesOptions#TRIM}.
+     *
+     * @return Preferred option of a trailing space handling. The returned value is one of {@link com.aspose.words.TxtTrailingSpacesOptions} constants.
+     */
     public /*TxtTrailingSpacesOptions*/int getTrailingSpacesOptions() { return mTrailingSpacesOptions; }
+    /**
+     * Sets preferred option of a trailing space handling. Default value is {@link com.aspose.words.TxtTrailingSpacesOptions#TRIM}.
+     *
+     * @param value Preferred option of a trailing space handling. The value must be one of {@link com.aspose.words.TxtTrailingSpacesOptions} constants.
+     */
     public void setTrailingSpacesOptions(/*TxtTrailingSpacesOptions*/int value) { mTrailingSpacesOptions = value; }
 
-    /// <summary>
-    /// Gets or sets preferred option of a leading space handling.
-    /// Default value is <see cref="TxtLeadingSpacesOptions.ConvertToIndent"/>.
-    /// </summary>
+    /**
+     * Gets preferred option of a leading space handling. Default value is {@link com.aspose.words.TxtLeadingSpacesOptions#CONVERT_TO_INDENT}.
+     *
+     * @return Preferred option of a leading space handling. The returned value is one of {@link com.aspose.words.TxtLeadingSpacesOptions} constants.
+     */
     public /*TxtLeadingSpacesOptions*/int getLeadingSpacesOptions() { return mLeadingSpacesOptions; }
+    /**
+     * Sets preferred option of a leading space handling. Default value is {@link com.aspose.words.TxtLeadingSpacesOptions#CONVERT_TO_INDENT}.
+     *
+     * @param value Preferred option of a leading space handling. The value must be one of {@link com.aspose.words.TxtLeadingSpacesOptions} constants.
+     */
     public void setLeadingSpacesOptions(/*TxtLeadingSpacesOptions*/int value) { mLeadingSpacesOptions = value; }
 
-    /// <summary>
-    /// Gets or sets a document direction.
-    /// The default value is <see cref="Aspose.Words.Loading.DocumentDirection.LeftToRight"/>.
-    /// </summary>
+    /**
+     * Gets a document direction. The default value is {@link com.aspose.words.DocumentDirection#LEFT_TO_RIGHT}.
+     *
+     * @return A document direction. The returned value is one of {@link com.aspose.words.DocumentDirection} constants.
+     */
     public /*DocumentDirection*/int getDocumentDirection() { return mDocumentDirection; }
+    /**
+     * Sets a document direction. The default value is {@link com.aspose.words.DocumentDirection#LEFT_TO_RIGHT}.
+     *
+     * @param value A document direction. The value must be one of {@link com.aspose.words.DocumentDirection} constants.
+     */
     public void setDocumentDirection(/*DocumentDirection*/int value) { mDocumentDirection = value; }
 
-    /// <summary>
-    /// Specifies either to detect hyperlinks in text.
-    /// The default value is <c>false</c>.
-    /// </summary>
-    public boolean getDetectHyperlinks() { return mDetectHyperlinks; }; public void setDetectHyperlinks(boolean value) { mDetectHyperlinks = value; };
+    /**
+     * Specifies either to detect hyperlinks in text. The default value is {@code false}.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
+    public boolean getDetectHyperlinks() { return mDetectHyperlinks; };
+    /**
+     * Specifies either to detect hyperlinks in text. The default value is {@code false}.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
+    public void setDetectHyperlinks(boolean value) { mDetectHyperlinks = value; };
 
     private boolean mDetectHyperlinks;
 

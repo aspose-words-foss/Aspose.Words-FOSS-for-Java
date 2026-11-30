@@ -30,7 +30,7 @@ abstract class Function implements IExecutionItem
             if ((evaluatedParameter.isError()) && !isDefinedFunction())
                 return evaluatedParameter;
 
-            // WORDSNET-10008 If parameters can not be parsed as double, we should return bookmark error.
+            // FIX 10008 - If parameters can not be parsed as double, we should return bookmark error.
             if ((evaluatedParameter.getConstantType() == ConstantType.STRING) && !(isParameterTypeValid(ConstantType.STRING)))
                 return ErrorConstant.createBookmarkError(evaluatedParameter.getValueString());
 

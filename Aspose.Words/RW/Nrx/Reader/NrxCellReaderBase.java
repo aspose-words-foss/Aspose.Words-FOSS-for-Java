@@ -47,17 +47,17 @@ abstract class NrxCellReaderBase
                     mParaPrReader.read(reader, reader.GlobalParaPr, reader.GlobalParagraphBreakRunPr);
                     break;
                 case /*"tcW"*/2:
-                    // WORDSNET-4327 Resiliency. Normally tcW occurs inside tcPr, but we've got one here
+                    // FIX 4327 Resiliency. Normally tcW occurs inside tcPr, but we've got one here
                     // and MS Word seems to read it okay. So do we now.
                     cell.getCellPr().setPreferredWidthAndWidth(xmlReader.readLength(reader.getComplianceInfo()));
                     break;
                 case /*"hMerge"*/3:
-                    // WORDSNET-15721 "Horizontally merged cell" element occurred in unexpected place. 
+                    // FIX 15721 "Horizontally merged cell" element occurred in unexpected place. 
                     // Implement resiliency and read "hMerge" element from "tc" level. 
                     NrxCellPrReaderBase.readHMerge(xmlReader, cell.getCellPr());
                     break;
                 default:
-                    // WORDSNET-13301 Text of second and later cells in a merged cell range was included in extracted
+                    // FIX 13301. Text of second and later cells in a merged cell range was included in extracted
                     // text, although Fixed Grid Calculator replaces such cells with grid spans. So, do not read 
                     // children of that cells on fixed table layout (when Table.AllowAutoFit is true). 
 

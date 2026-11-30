@@ -236,6 +236,11 @@ public /*static*/ class ConvertUtilCore
         return MathUtil.doubleToInt((pixels / resolution) * TWIPS_PER_INCH);
     }
 
+    public static int pixelToTwip(double pixels)
+    {
+        return pixelToTwip(pixels, ImageConstants.STANDARD_RESOLUTION);
+    }
+
     public static int pixelToLi(double pixels, double resolution)
     {
         return MathUtil.doubleToInt((pixels / resolution) * LIS_PER_INCH);
@@ -378,7 +383,7 @@ public /*static*/ class ConvertUtilCore
         // This function is used to convert points to half points for storing font's size.
         // Previously we used DoubleToInt function here (with rounding to nearest even int) but
         // in order to copy MS Word behavior we should use DoublePal.RoundToIntUp() function instead.
-        // This was requested in WORDSNET-8388 And as no existing tests failed i decided to change
+        // This was requested in WORDSNET-8388. And as no existing tests failed i decided to change
         // this function's behavior and not to create one with similar behavior but with rounding
         // to nearest int as i have done for DoubleToInt.
         return DoublePal.roundToIntUp(points * 2.0);
@@ -862,7 +867,7 @@ public /*static*/ class ConvertUtilCore
     /// WordLi is a measure similar to AW's Li.
     /// </summary>
     /// <remarks>
-    /// Eventually, Lis should be replaced by WordLis to achieve higher fidelity and fix rounding issues, such as WORDSNET-19657
+    /// Eventually, Lis should be replaced by WordLis to achieve higher fidelity and fix rounding issues, such as WORDSNET-19657.
     /// </remarks>
     public static final int WORD_LIS_PER_POINT = 0x1000;
 

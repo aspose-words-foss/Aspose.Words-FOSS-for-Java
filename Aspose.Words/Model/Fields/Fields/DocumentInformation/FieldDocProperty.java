@@ -17,13 +17,24 @@ import com.aspose.ms.System.Text.RegularExpressions.Regex;
 import com.aspose.ms.System.Text.RegularExpressions.RegexOptions;
 
 
-/// <summary>
-/// Implements the DOCPROPERTY field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Retrieves the indicated document information.
-/// </remarks>
+/**
+ * Implements the DOCPROPERTY field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Retrieves the indicated document information.
+ * </p>
+ */
 public class FieldDocProperty extends Field
 {
     /*override*/ FieldUpdateAction updateCore()
@@ -33,7 +44,7 @@ public class FieldDocProperty extends Field
 
         Document doc = fetchDocument();
 
-        // WORDSNET-10809 First try to find the property in custom, then in built in document properties.
+        // FIX 10809 First try to find the property in custom, then in built in document properties.
         DocumentProperty property = doc.getCustomDocumentProperties().get(getPropertyName());
         boolean isCustomProperty = (property != null);
         if (!isCustomProperty)
@@ -66,7 +77,7 @@ public class FieldDocProperty extends Field
     /// <returns>field result without formatting to be applied</returns>
     private String getUnformattedDateTimeResult(DocumentProperty property, boolean isCustomProperty)
     {
-        // WORDSNET-4290 Value of date/time document property is truncated to date during DocumentProperty.ToString call.
+        // Jira 4290 Value of date/time document property is truncated to date during DocumentProperty.ToString call.
         // Also it is not converted to local time value. So we need to handle it separately.
         Debug.assertTrue(property.getType() == PropertyType.DATE_TIME);
 

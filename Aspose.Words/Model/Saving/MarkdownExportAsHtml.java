@@ -8,38 +8,52 @@ package com.aspose.words;
 import java.util.Set;
 
 
-/// <summary>
-/// Allows to specify the elements to be exported to Markdown as raw HTML.
-/// </summary>
+/**
+ * Allows to specify the elements to be exported to Markdown as raw HTML.
+ */
 public /*enum*/ final class MarkdownExportAsHtml
 {
     private MarkdownExportAsHtml(){}
     
-    /// <summary>
-    /// Export all elements using Markdown syntax without any raw HTML.
-    /// </summary>
+    /**
+     * Export all elements using Markdown syntax without any raw HTML.
+     */
     public static final int NONE = 0x0000;
 
-    /// <summary>
-    /// Export tables as raw HTML.
-    /// </summary>
-    /// <remarks>
-    /// <para>When this option is enabled, every table will be exported as raw HTML.
-    /// Aspose.Words will try to preserve all formatting of the tables in this case.</para>
-    /// <para>If this flag is set, then related <see cref="NonCompatibleTables"/> flag will be ignored.</para>
-    /// </remarks>
+    /**
+     * Export tables as raw HTML.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When this option is enabled, every table will be exported as raw HTML. Aspose.Words will try to preserve all formatting of the tables in this case.
+     * </p>
+     * <p>
+     * If this flag is set, then related {@link com.aspose.words.MarkdownExportAsHtml#NON_COMPATIBLE_TABLES} flag will be ignored.
+     * </p>
+     * </p>
+     */
     public static final int TABLES = 0x0001;
 
-    /// <summary>
-    /// Export tables that cannot be correctly represented in pure Markdown as raw HTML.
-    /// </summary>
-    /// <remarks>
-    /// <para> When this option is enabled, Aspose.Words will only export tables that have merged cells
-    /// or nested tables as raw HTML. And all other tables will be exported in Markdown format.
-    /// Also note, this option will not preserve all formatting of the table, but only preserves
-    /// corresponding spans of the cells.</para>
-    /// <para>If related <see cref="Tables"/> flag is set, then this flag will be ignored.</para>
-    /// </remarks>
+    /**
+     * Export tables that cannot be correctly represented in pure Markdown as raw HTML.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     *  When this option is enabled, Aspose.Words will only export tables that have merged cells or nested tables as raw HTML. And all other tables will be exported in Markdown format. Also note, this option will not preserve all formatting of the table, but only preserves corresponding spans of the cells.
+     * </p>
+     * <p>
+     * If related {@link com.aspose.words.MarkdownExportAsHtml#TABLES} flag is set, then this flag will be ignored.
+     * </p>
+     * </p>
+     */
     public static final int NON_COMPATIBLE_TABLES = 0x0002;
     
     /// <summary>

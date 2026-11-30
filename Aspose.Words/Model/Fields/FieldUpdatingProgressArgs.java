@@ -6,9 +6,9 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Provides data for the field updating progress event.
-/// </summary>
+/**
+ * Provides data for the field updating progress event.
+ */
 public final class FieldUpdatingProgressArgs
 {
     FieldUpdatingProgressArgs(int totalFieldsCount, int updatedFieldsCount, boolean updateCompleted)
@@ -18,26 +18,37 @@ public final class FieldUpdatingProgressArgs
         mUpdateCompleted = updateCompleted;
     }
 
-    /// <summary>
-    /// Gets the total fields count to be updated.
-    /// </summary>
-    /// <remarks>
-    /// The value is not constant and may be increased during updating process.
-    /// </remarks>
+    /**
+     * Gets the total fields count to be updated.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The value is not constant and may be increased during updating process.
+     * </p>
+     *
+     * @return The total fields count to be updated.
+     */
     public int getTotalFieldsCount() { return mTotalFieldsCount; };
 
     private  int mTotalFieldsCount;
 
-    /// <summary>
-    /// Gets the number of updated fields.
-    /// </summary>
+    /**
+     * Gets the number of updated fields.
+     *
+     * @return The number of updated fields.
+     */
     public int getUpdatedFieldsCount() { return mUpdatedFieldsCount; };
 
     private  int mUpdatedFieldsCount;
 
-    /// <summary>
-    /// Gets a value indicating whether field updating is completed.
-    /// </summary>
+    /**
+     * Gets a value indicating whether field updating is completed.
+     *
+     * @return A value indicating whether field updating is completed.
+     */
     public boolean getUpdateCompleted() { return mUpdateCompleted; };
 
     private  boolean mUpdateCompleted;

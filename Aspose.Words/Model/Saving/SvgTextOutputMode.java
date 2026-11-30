@@ -6,26 +6,24 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Allows to specify how text inside a document should be rendered
-/// when saving in SVG format.
-/// </summary>
+/**
+ * Allows to specify how text inside a document should be rendered when saving in SVG format.
+ */
 public /*enum*/ final class SvgTextOutputMode
 {
     private SvgTextOutputMode(){}
     
-    /// <summary>
-    /// SVG fonts are used to render text. Note, not all browsers support SVG fonts.
-    /// </summary>
+    /**
+     * SVG fonts are used to render text. Note, not all browsers support SVG fonts.
+     */
     public static final int USE_SVG_FONTS = 0;
-    /// <summary>
-    /// Fonts installed on the target machine are used to render text. 
-    /// Note, if some of fonts used in the document are not available on the target machine, document can look differently.
-    /// </summary>
+    /**
+     * Fonts installed on the target machine are used to render text. Note, if some of fonts used in the document are not available on the target machine, document can look differently.
+     */
     public static final int USE_TARGET_MACHINE_FONTS = 1;
-    /// <summary>
-    /// Text is rendered using curves. Note, text selection will not work if you use this option.
-    /// </summary>
+    /**
+     * Text is rendered using curves. Note, text selection will not work if you use this option.
+     */
     public static final int USE_PLACED_GLYPHS = 2;
     
     /// <summary>

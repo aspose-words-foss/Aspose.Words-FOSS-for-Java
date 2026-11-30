@@ -6,38 +6,38 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the possible positions for tick labels.
-/// </summary>
+/**
+ * Specifies the possible positions for tick labels.
+ */
 public /*enum*/ final class AxisTickLabelPosition
 {
     private AxisTickLabelPosition(){}
     
     // Corresponds ST_TickLblPos simple type (5.7.3.48).
 
-    /// <summary>
-    /// Specifies the axis labels shall be at the high end of the perpendicular axis.
-    /// </summary>
+    /**
+     * Specifies the axis labels shall be at the high end of the perpendicular axis.
+     */
     public static final int HIGH = 0;
 
-    /// <summary>
-    /// Specifies the axis labels shall be at the low end of the perpendicular axis.
-    /// </summary>
+    /**
+     * Specifies the axis labels shall be at the low end of the perpendicular axis.
+     */
     public static final int LOW = 1;
 
-    /// <summary>
-    /// Specifies the axis labels shall be next to the axis.
-    /// </summary>
+    /**
+     * Specifies the axis labels shall be next to the axis.
+     */
     public static final int NEXT_TO_AXIS = 2;
 
-    /// <summary>
-    /// Specifies the axis labels are not drawn.
-    /// </summary>
+    /**
+     * Specifies the axis labels are not drawn.
+     */
     public static final int NONE = 3;
 
-    /// <summary>
-    /// Specifies default value of tick labels position.
-    /// </summary>
+    /**
+     * Specifies default value of tick labels position.
+     */
     public static final int DEFAULT = NEXT_TO_AXIS;
     
     /// <summary>

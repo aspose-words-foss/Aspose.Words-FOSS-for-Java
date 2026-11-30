@@ -6,28 +6,28 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Allows to specify the alignment of the content of the table to be used when exporting into Markdown format.
-/// </summary>
+/**
+ * Allows to specify the alignment of the content of the table to be used when exporting into Markdown format.
+ */
 public /*enum*/ final class TableContentAlignment
 {
     private TableContentAlignment(){}
     
-    /// <summary>
-    /// The alignment will be taken from the first paragraph in corresponding table column.
-    /// </summary>
+    /**
+     * The alignment will be taken from the first paragraph in corresponding table column.
+     */
     public static final int AUTO = 0;
-    /// <summary>
-    /// The content of tables will be aligned to the Left.
-    /// </summary>
+    /**
+     * The content of tables will be aligned to the Left.
+     */
     public static final int LEFT = 1;
-    /// <summary>
-    /// The content of tables will be aligned to the Center.
-    /// </summary>
+    /**
+     * The content of tables will be aligned to the Center.
+     */
     public static final int CENTER = 2;
-    /// <summary>
-    /// The content of tables will be aligned to the Right.
-    /// </summary>
+    /**
+     * The content of tables will be aligned to the Right.
+     */
     public static final int RIGHT = 3;
     
     /// <summary>

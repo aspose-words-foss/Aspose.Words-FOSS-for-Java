@@ -6,86 +6,86 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Enumerates types of Forms 2.0 controls.
-/// </summary>
+/**
+ * Enumerates types of Forms 2.0 controls.
+ */
 public /*enum*/ final class Forms2OleControlType
 {
     private Forms2OleControlType(){}
     
-    /// <summary>
-    /// A radio button control.
-    /// </summary>
+    /**
+     * A radio button control.
+     */
     public static final int OPTION_BUTTON = 0;
 
-    /// <summary>
-    /// A control that displays text.
-    /// </summary>
+    /**
+     * A control that displays text.
+     */
     public static final int LABEL = 1;
 
-    /// <summary>
-    /// A control that allows the user to enter text.
-    /// </summary>
+    /**
+     * A control that allows the user to enter text.
+     */
     public static final int TEXTBOX = 2;
 
-    /// <summary>
-    /// A control that allows the user to select or deselect an option.
-    /// </summary>
+    /**
+     * A control that allows the user to select or deselect an option.
+     */
     public static final int CHECK_BOX = 3;
 
-    /// <summary>
-    /// A control that allows the user to toggle between two states.
-    /// </summary>
+    /**
+     * A control that allows the user to toggle between two states.
+     */
     public static final int TOGGLE_BUTTON = 4;
 
-    /// <summary>
-    /// A control that allows the user to increase or decrease a value.
-    /// </summary>
+    /**
+     * A control that allows the user to increase or decrease a value.
+     */
     public static final int SPIN_BUTTON = 5;
 
-    /// <summary>
-    /// A control that allows the user to select an item from a list.
-    /// </summary>
+    /**
+     * A control that allows the user to select an item from a list.
+     */
     public static final int COMBO_BOX = 6;
 
-    /// <summary>
-    /// A control that groups other controls.
-    /// </summary>
+    /**
+     * A control that groups other controls.
+     */
     public static final int FRAME = 7;
 
-    /// <summary>
-    /// A control that displays multiple pages of content.
-    /// </summary>
+    /**
+     * A control that displays multiple pages of content.
+     */
     public static final int MULTI_PAGE = 8;
 
-    /// <summary>
-    /// A control that allows the user to switch between multiple pages of content.
-    /// </summary>
+    /**
+     * A control that allows the user to switch between multiple pages of content.
+     */
     public static final int TAB_STRIP = 9;
 
-    /// <summary>
-    /// A button that triggers an action when clicked.
-    /// </summary>
+    /**
+     * A button that triggers an action when clicked.
+     */
     public static final int COMMAND_BUTTON = 10;
 
-    /// <summary>
-    /// A control that displays an image.
-    /// </summary>
+    /**
+     * A control that displays an image.
+     */
     public static final int IMAGE = 11;
 
-    /// <summary>
-    /// A control that allows the user to scroll through content.
-    /// </summary>
+    /**
+     * A control that allows the user to scroll through content.
+     */
     public static final int SCROLL_BAR = 12;
 
-    /// <summary>
-    /// A container for other controls.
-    /// </summary>
+    /**
+     * A container for other controls.
+     */
     public static final int FORM = 13;
 
-    /// <summary>
-    /// A control that displays a list of items.
-    /// </summary>
+    /**
+     * A control that displays a list of items.
+     */
     public static final int LIST_BOX = 14;
     
     /// <summary>

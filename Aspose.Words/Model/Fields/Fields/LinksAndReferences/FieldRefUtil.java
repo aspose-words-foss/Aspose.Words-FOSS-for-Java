@@ -41,12 +41,12 @@ import com.aspose.words.ref.RefBoolean;
         if (bookmark == null)
             return FieldUpdateStage.MAIN_LOOP;
 
-        // WORDSNET-8226 If the referenced bookmark is dynamic (i.e. contained within a SET or ASK field result),
+        // FIX 8226. If the referenced bookmark is dynamic (i.e. contained within a SET or ASK field result),
         // then we should update the field right away, because the bookmark's value can be changed in further.
         if (FieldUtil.isDynamicBookmark(bookmark.getBookmarkStart()))
             return FieldUpdateStage.MAIN_LOOP;
 
-        // WORDSNET-6545 Update REF field later if it references a paragraph number.
+        // FIX 6545 Update REF field later if it references a paragraph number.
         if (isParagraphNumber)
             return FieldUpdateStage.DEFERRED_UPDATE_REF;
 
@@ -61,7 +61,7 @@ import com.aspose.words.ref.RefBoolean;
                 containsAnyField = true;
         }
 
-        // WORDSNET-6545 We need to update the field later if it references other fields (which may be updated by that time).
+        // FIX 6545 We need to update the field later if it references other fields (which may be updated by that time).
         return containsAnyField ? FieldUpdateStage.DEFERRED_UPDATE_REF : FieldUpdateStage.MAIN_LOOP;
     }
 
@@ -208,7 +208,7 @@ import com.aspose.words.ref.RefBoolean;
         {
             Node node = enumerator.getCurrentNode();
 
-            // WORDSNET-6503 We need to check whether the range contains no REF field itself.
+            // FIX 6503 We need to check whether the range contains no REF field itself.
             if (node == field.getStart())
                 return "Error! Not a valid bookmark self-reference.";
 

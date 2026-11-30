@@ -60,7 +60,7 @@ class DocxReader
         mDoc = doc;
         mLoadOptions = loadOptions;
 
-        // WORDSNET-17739 Mimic Word and use original document size, when retrieving "Bytes" property from the model.
+        // FIX 17739 - Mimic Word and use original document size, when retrieving "Bytes" property from the model.
         // Max size of file MSW can open 512 Mb.
         mDoc.getBuiltInDocumentProperties().get(PropertyName.BYTES).setDefaultValueInternal((int)stream.getLength());
 

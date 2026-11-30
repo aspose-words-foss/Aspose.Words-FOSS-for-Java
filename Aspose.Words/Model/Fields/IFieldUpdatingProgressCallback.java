@@ -6,14 +6,14 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Implement this interface if you want to track field updating progress.
-/// </summary>
+/**
+ * Implement this interface if you want to track field updating progress.
+ */
 public interface IFieldUpdatingProgressCallback
 {
-    /// <summary>
-    /// A user defined method that is called when updating progress is changed.
-    /// </summary>
+    /**
+     * A user defined method that is called when updating progress is changed.
+     */
     public void notify(FieldUpdatingProgressArgs args);
 }
 

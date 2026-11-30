@@ -9,14 +9,22 @@ import com.aspose.ms.System.ms;
 import com.aspose.ms.System.msObject;
 
 
-/// <summary>
-/// Represents a container for the footnote/endnote separator and continuation content of a document.
-/// </summary>
-/// <remarks>
-/// <p><see cref="FootnoteSeparator"/> can contain <see cref="Paragraph"/> and <see cref="Tables.Table">Table</see> child nodes.</p>
-///
-/// <p>There can only be one <see cref="FootnoteSeparator"/> of each <see cref="FootnoteSeparatorType"/> in a document.</p>
-/// </remarks>
+/**
+ * Represents a container for the footnote/endnote separator and continuation content of a document.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * {@link com.aspose.words.FootnoteSeparator} can contain {@link com.aspose.words.Paragraph} and {@link com.aspose.words.Table} child nodes.
+ * </p>
+ * <p>
+ * There can only be one {@link com.aspose.words.FootnoteSeparator} of each {@link com.aspose.words.FootnoteSeparatorType} in a document.
+ * </p>
+ * </p>
+ */
 public class FootnoteSeparator extends Story
 {
     /// <summary>
@@ -72,7 +80,7 @@ public class FootnoteSeparator extends Story
             return false;
 
         ParaPr paraPr = AttrCollectionExtension.deepClone(para.getParaPr());
-        // WORDSNET-24128 Use final formatting.
+        // FIX 24128. Use final formatting.
         paraPr.acceptFormatRevision();
 
         // Remove inherited attributes.

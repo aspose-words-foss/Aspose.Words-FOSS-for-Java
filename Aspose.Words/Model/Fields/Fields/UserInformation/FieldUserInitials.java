@@ -7,13 +7,24 @@ package com.aspose.words;
 
 import com.aspose.StringUtil;
 
-/// <summary>
-/// Implements the USERINITIALS field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Retrieves the current user's initials.
-/// </remarks>
+/**
+ * Implements the USERINITIALS field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Retrieves the current user's initials.
+ * </p>
+ */
 public class FieldUserInitials extends Field
 {
     /*override*/ FieldUpdateAction updateCore()
@@ -27,10 +38,17 @@ public class FieldUserInitials extends Field
         return new FieldUpdateActionApplyResult(this, result);
     }
 
-    /// <summary>
-    /// Gets or sets the current user's initials.
-    /// </summary>
+    /**
+     * Gets the current user's initials.
+     *
+     * @return The current user's initials.
+     */
     public String getUserInitials() { return getFieldCodeCache().getArgumentAsString(USER_INITIALS_ARGUMENT_INDEX); }
+    /**
+     * Sets the current user's initials.
+     *
+     * @param value The current user's initials.
+     */
     public void setUserInitials(String value) throws Exception { getFieldCodeCache().setArgument(USER_INITIALS_ARGUMENT_INDEX, value); }
 
     private static final int USER_INITIALS_ARGUMENT_INDEX = 0;

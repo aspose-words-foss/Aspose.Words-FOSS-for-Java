@@ -9,10 +9,16 @@ import com.aspose.ms.System.DateTime;
 import com.aspose.ms.System.Guid;
 
 
-/// <summary>
-/// Allows to specify options for document signing.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-digital-signatures/">Work with Digital Signatures</a> documentation article.</para>
-/// </summary>
+/**
+ * Allows to specify options for document signing.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-digital-signatures/">
+ * Work with Digital Signatures
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class SignOptions
 {
     /// <summary>
@@ -28,11 +34,17 @@ public class SignOptions
         signature.setXmlDsigLevel(getXmlDsigLevel());
     }
 
-    /// <summary>
-    /// Specifies comments on the digital signature.
-    /// Default value is <b>empty string</b><ms>(<see cref="string.Empty"/>)</ms>.
-    /// </summary>
+    /**
+     * Specifies comments on the digital signature. Default value is <b>empty string</b>.
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getComments() { return mComments; }
+    /**
+     * Specifies comments on the digital signature. Default value is <b>empty string</b>.
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setComments(String value) { mComments = value; }
 
     /// <summary>
@@ -42,10 +54,20 @@ public class SignOptions
     //JAVA: property accessor is internalized
 	DateTime getSignTimeInternal() { return mSignTime; }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * The date of signing. Default value is <b>current time</b>
+	 *
+	 * @return The corresponding {@link java.util.Date} value.
+	 */
 	public java.util.Date getSignTime() { return DateTime.toJava(getSignTimeInternal()); }
     //JAVA: property accessor is internalized
 	void setSignTimeInternal(DateTime value) { mSignTime = value; }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * The date of signing. Default value is <b>current time</b>
+	 *
+	 * @param value The corresponding {@link java.util.Date} value.
+	 */
 	public void setSignTime(java.util.Date value) { setSignTimeInternal(DateTime.fromJava(value)); }
 
     /// <summary>
@@ -58,31 +80,80 @@ public class SignOptions
     //JAVA: property accessor is internalized
 	Guid getSignatureLineIdInternal() { return mSignatureLineId; }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Signature line identifier. Default value is <b>Empty (all zeroes) Guid</b>.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * When set, it associates {@link com.aspose.words.SignatureLine} with corresponding {@link com.aspose.words.DigitalSignature}.
+	 * </p>
+	 *
+	 * @return The corresponding {@link java.util.UUID} value.
+	 */
 	public java.util.UUID getSignatureLineId() { return Guid.toJava(getSignatureLineIdInternal()); }
     //JAVA: property accessor is internalized
 	void setSignatureLineIdInternal(Guid value) { mSignatureLineId = value; }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Signature line identifier. Default value is <b>Empty (all zeroes) Guid</b>.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * When set, it associates {@link com.aspose.words.SignatureLine} with corresponding {@link com.aspose.words.DigitalSignature}.
+	 * </p>
+	 *
+	 * @param value The corresponding {@link java.util.UUID} value.
+	 */
 	public void setSignatureLineId(java.util.UUID value) { setSignatureLineIdInternal(Guid.fromJava(value)); }
 
-    /// <summary>
-    /// The image that will be shown in associated <see cref="SignatureLine"/>.
-    /// Default value is <c>null</c>.
-    /// </summary>
+    /**
+     * The image that will be shown in associated {@link com.aspose.words.SignatureLine}. Default value is {@code null}.
+     *
+     * @return The corresponding {@link byte[]} value.
+     */
     
     public byte[] getSignatureLineImage() { return mSignatureLineImage; }
     
+    /**
+     * The image that will be shown in associated {@link com.aspose.words.SignatureLine}. Default value is {@code null}.
+     *
+     * @param value The corresponding {@link byte[]} value.
+     */
     public void setSignatureLineImage(byte[] value) { mSignatureLineImage = value; }
 
-    /// <summary>
-    /// The password to decrypt source document.
-    /// Default value is <b>empty string</b><ms> (<see cref="string.Empty"/>)</ms>.
-    /// </summary>
-    /// <remarks>
-    /// If OOXML document is encrypted, you should provide decryption password
-    /// to decrypt source document before it will be signed.
-    /// This is not required for documents in binary DOC format.
-    /// </remarks>
+    /**
+     * The password to decrypt source document. Default value is <b>empty string</b>.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If OOXML document is encrypted, you should provide decryption password to decrypt source document before it will be signed. This is not required for documents in binary DOC format.
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getDecryptionPassword() { return mDecryptionPassword; }
+    /**
+     * The password to decrypt source document. Default value is <b>empty string</b>.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If OOXML document is encrypted, you should provide decryption password to decrypt source document before it will be signed. This is not required for documents in binary DOC format.
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setDecryptionPassword(String value) { mDecryptionPassword = value; }
 
     /// <summary>
@@ -101,20 +172,82 @@ public class SignOptions
     //JAVA: property accessor is internalized
 	Guid getProviderIdInternal() { return mProviderId; }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Specifies the class ID of the signature provider. Default value is <b>Empty (all zeroes) Guid</b>.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * The cryptographic service provider (CSP) is an independent software module that actually performs cryptography algorithms for authentication, encoding, and encryption. MS Office reserves the value of {00000000-0000-0000-0000-000000000000} for its default signature provider.
+	 * </p>
+	 * <p>
+	 * The GUID of the additionally installed provider should be obtained from the documentation shipped with the provider.
+	 * </p>
+	 * <p>
+	 * In addition, all the installed cryptographic providers are enumerated in windows registry. It can be found in the following path: HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider. There is a key name "CP Service UUID" which corresponds to a GUID of signature provider.
+	 * </p>
+	 * </p>
+	 *
+	 * @return The corresponding {@link java.util.UUID} value.
+	 */
 	public java.util.UUID getProviderId() { return Guid.toJava(getProviderIdInternal()); }
     //JAVA: property accessor is internalized
 	void setProviderIdInternal(Guid value) { mProviderId = value; }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Specifies the class ID of the signature provider. Default value is <b>Empty (all zeroes) Guid</b>.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * The cryptographic service provider (CSP) is an independent software module that actually performs cryptography algorithms for authentication, encoding, and encryption. MS Office reserves the value of {00000000-0000-0000-0000-000000000000} for its default signature provider.
+	 * </p>
+	 * <p>
+	 * The GUID of the additionally installed provider should be obtained from the documentation shipped with the provider.
+	 * </p>
+	 * <p>
+	 * In addition, all the installed cryptographic providers are enumerated in windows registry. It can be found in the following path: HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider. There is a key name "CP Service UUID" which corresponds to a GUID of signature provider.
+	 * </p>
+	 * </p>
+	 *
+	 * @param value The corresponding {@link java.util.UUID} value.
+	 */
 	public void setProviderId(java.util.UUID value) { setProviderIdInternal(Guid.fromJava(value)); }
 
-    /// <summary>
-    /// Specifies the level of a digital signature based on XML-DSig standard.
-    /// The default value is <see cref="DigitalSignatures.XmlDsigLevel.XmlDSig"/>.
-    /// </summary>
-    /// <remarks>
-    /// Different levels of XAdES signatures can be created starting from Office 2010.
-    /// </remarks>
-    public /*XmlDsigLevel*/int getXmlDsigLevel() { return mXmlDsigLevel; }; public void setXmlDsigLevel(/*XmlDsigLevel*/int value) { mXmlDsigLevel = value; };
+    /**
+     * Specifies the level of a digital signature based on XML-DSig standard. The default value is {@link com.aspose.words.XmlDsigLevel#XML_D_SIG}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Different levels of XAdES signatures can be created starting from Office 2010.
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.XmlDsigLevel} constants.
+     */
+    public /*XmlDsigLevel*/int getXmlDsigLevel() { return mXmlDsigLevel; };
+    /**
+     * Specifies the level of a digital signature based on XML-DSig standard. The default value is {@link com.aspose.words.XmlDsigLevel#XML_D_SIG}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Different levels of XAdES signatures can be created starting from Office 2010.
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.XmlDsigLevel} constants.
+     */
+    public void setXmlDsigLevel(/*XmlDsigLevel*/int value) { mXmlDsigLevel = value; };
 
     private /*XmlDsigLevel*/int mXmlDsigLevel;
 

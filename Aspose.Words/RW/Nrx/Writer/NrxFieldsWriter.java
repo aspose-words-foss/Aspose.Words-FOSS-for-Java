@@ -29,7 +29,7 @@ abstract class NrxFieldsWriter
     /// </summary>
     void writeFldChar(FieldChar fieldChar) throws Exception
     {
-        // WORDSNET-22185 Skip field chars in a hyperlink field code.
+        // FIX 22185 - Skip field chars in a hyperlink field code.
         if (getSkipThisInline() && (getTopFieldChar() != fieldChar.getField().getStart()))
             return;
 
@@ -246,7 +246,7 @@ abstract class NrxFieldsWriter
         return isInsideFieldCode() &&
             isHyperlink(getTopFieldChar()) &&
             canWriteAsHyperlink(getTopFieldChar()) &&
-            // WORDSNET-21886 Do not skip display text for nested hyperlinks.
+            // FIX 21886 - Do not skip display text for nested hyperlinks.
             getTopFieldChar().getNodeType() == NodeType.FIELD_START;
     }
 

@@ -8,13 +8,24 @@ package com.aspose.words;
 import com.aspose.FormatterPal;
 
 
-/// <summary>
-/// Implements the TIME field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Inserts the current date and time.
-/// </remarks>
+/**
+ * Implements the TIME field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Inserts the current date and time.
+ * </p>
+ */
 public class FieldTime extends Field
 {
     /*override*/ FieldUpdateAction updateCore()

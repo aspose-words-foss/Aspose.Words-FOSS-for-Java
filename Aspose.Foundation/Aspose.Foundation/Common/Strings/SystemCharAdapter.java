@@ -7,7 +7,7 @@ package com.aspose;
 
 import com.aspose.ms.System.Collections.msDictionary;
 import java.util.Map;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.words.ref.Ref;
 
 
@@ -66,7 +66,7 @@ public class SystemCharAdapter implements IChar
 
     private  char mValue;
 
-    private static /*final*/ Map<Character, SystemCharAdapter> G_CACHE = new HashMap<Character, SystemCharAdapter>();
+    private static /*final*/ Map<Character, SystemCharAdapter> G_CACHE = new LinkedHashMap<Character, SystemCharAdapter>();
     private static /*final*/ Object G_LOCK = new Object();
 }
 

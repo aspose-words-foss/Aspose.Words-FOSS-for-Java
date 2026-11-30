@@ -6,19 +6,19 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Implement this interface if you want to have your own custom methods called during a field update.
-/// </summary>
+/**
+ * Implement this interface if you want to have your own custom methods called during a field update.
+ */
 public interface IFieldUpdatingCallback
 {
-    /// <summary>
-    /// A user defined method that is called just before a field is updated.
-    /// </summary>
+    /**
+     * A user defined method that is called just before a field is updated.
+     */
     public void fieldUpdating(Field field);
 
-    /// <summary>
-    /// A user defined method that is called just after a field is updated.
-    /// </summary>
+    /**
+     * A user defined method that is called just after a field is updated.
+     */
     public void fieldUpdated(Field field);
 }
 

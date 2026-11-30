@@ -10,19 +10,25 @@ import java.util.ArrayList;
 import com.aspose.ms.System.msString;
 
 
-/// <summary>
-/// Provides access to <see cref="SdtListItem"/> elements of a structured document tag.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-content-control-sdt/">Structured Document Tags or Content Control</a> documentation article.</para>
-/// </summary>
+/**
+ * Provides access to {@link com.aspose.words.SdtListItem} elements of a structured document tag.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-content-control-sdt/">
+ * Structured Document Tags or Content Control
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class SdtListItemCollection implements Iterable<SdtListItem>, Cloneable
 {
     SdtListItemCollection()
     {
     }
 
-    /// <summary>
-    /// Returns an <ms>enumerator</ms><java>iterator</java><cpp>enumerator</cpp> object that can be used to iterate over all items in the collection.
-    /// </summary>
+    /**
+     * Returns an iterator object that can be used to iterate over all items in the collection.
+     */
     public Iterator<SdtListItem> iterator()
     {
         return mChildren.iterator();
@@ -31,18 +37,19 @@ public class SdtListItemCollection implements Iterable<SdtListItem>, Cloneable
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    /// <summary>
-    /// Adds an item to this collection.
-    /// </summary>
+    /**
+     * Adds an item to this collection.
+     */
     public void add(SdtListItem item)
     {
         msArrayList.add(mChildren, item);
     }
 
-    /// <summary>
-    /// Removes a list item at the specified index.
-    /// </summary>
-    /// <param name="index">The zero-based index of the item to remove.</param>
+    /**
+     * Removes a list item at the specified index.
+     *
+     * @param index The zero-based index of the item to remove.
+     */
     public void removeAt(int index)
     {
         SdtListItem selectedValue = (getSelectedIndex() == index) ? null: getSelectedValue();
@@ -54,9 +61,9 @@ public class SdtListItemCollection implements Iterable<SdtListItem>, Cloneable
         updateParentContent();
     }
 
-    /// <summary>
-    /// Clears all items from this collection.
-    /// </summary>
+    /**
+     * Clears all items from this collection.
+     */
     public void clear()
     {
         mChildren.clear();
@@ -117,10 +124,11 @@ public class SdtListItemCollection implements Iterable<SdtListItem>, Cloneable
         }
     }
 
-    /// <summary>
-    /// Specifies currently selected value in this list.
-    /// Null value allowed, meaning that no currently selected entry is associated with this list item collection.
-    /// </summary>
+    /**
+     * Specifies currently selected value in this list. Null value allowed, meaning that no currently selected entry is associated with this list item collection.
+     *
+     * @return The corresponding {@link com.aspose.words.SdtListItem} value.
+     */
     public SdtListItem getSelectedValue()
     {
         if (mLastValueIdx != -1)
@@ -128,6 +136,11 @@ public class SdtListItemCollection implements Iterable<SdtListItem>, Cloneable
 
         return null;
     }
+    /**
+     * Specifies currently selected value in this list. Null value allowed, meaning that no currently selected entry is associated with this list item collection.
+     *
+     * @param value The corresponding {@link com.aspose.words.SdtListItem} value.
+     */
     public void setSelectedValue(SdtListItem value)
     {
         setSelectedValueInternal(value);
@@ -150,14 +163,18 @@ public class SdtListItemCollection implements Iterable<SdtListItem>, Cloneable
         updateParentContent();
     }
 
-    /// <summary>
-    /// Returns a <see cref="SdtListItem"/> object given its zero-based index in the collection.
-    /// </summary>
+    /**
+     * Returns a {@link com.aspose.words.SdtListItem} object given its zero-based index in the collection.
+     *
+     * @return A {@link com.aspose.words.SdtListItem} object given its zero-based index in the collection.
+     */
     public SdtListItem get(int index) { return mChildren.get(index); }
 
-    /// <summary>
-    /// Gets number of items in the collection.
-    /// </summary>
+    /**
+     * Gets number of items in the collection.
+     *
+     * @return Number of items in the collection.
+     */
     public int getCount() { return mChildren.size(); }
 
     /// <summary>

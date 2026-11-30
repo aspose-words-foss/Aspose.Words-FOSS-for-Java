@@ -6,7 +6,7 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import com.aspose.Debug;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.msString;
 import com.aspose.ms.System.StringComparison;
 import com.aspose.StringUtil;
@@ -21,8 +21,8 @@ class HtmlVmlShapeReader
 
         mBuilder = builder;
         mResourceLoader = resourceLoader;
-        mNamespaces = new HashMap<String, String>();
-        mShapeTemplates = new HashMap<String, ShapePr>();
+        mNamespaces = new LinkedHashMap<String, String>();
+        mShapeTemplates = new LinkedHashMap<String, ShapePr>();
     }
 
     /// <summary>
@@ -68,7 +68,7 @@ class HtmlVmlShapeReader
         }
         catch(Exception e)
         {
-            // WORDSNET-14901, WORDSNET-13555 Ignore invalid VML.
+            //WORDSNET-14901, WORDSNET-13555 Ignore invalid VML.
             if (mBuilder.getDocument().getWarningCallback() != null)
             {
                 mBuilder.getDocument().getWarningCallback().warning(new WarningInfo(WarningType.DATA_LOSS, WarningSource.HTML,
@@ -85,7 +85,7 @@ class HtmlVmlShapeReader
 
     private /*final*/ DocumentBuilder mBuilder;
     private /*final*/ HtmlResourceLoader mResourceLoader;
-    private /*final*/ HashMap<String, String> mNamespaces;
-    private /*final*/ HashMap<String, ShapePr> mShapeTemplates;
+    private /*final*/ LinkedHashMap<String, String> mNamespaces;
+    private /*final*/ LinkedHashMap<String, ShapePr> mShapeTemplates;
 }
 

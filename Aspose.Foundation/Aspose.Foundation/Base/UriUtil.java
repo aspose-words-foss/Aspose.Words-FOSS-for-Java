@@ -182,7 +182,7 @@ public /*static*/ class UriUtil
     /// </summary>
     public static boolean isHrefWithScheme(String href)
     {
-        // WORDSNET-17141 Path starting with "\\?\C:\" is a DOS device path.
+        // FIX 17141 - Path starting with "\\?\C:\" is a DOS device path.
         if (msString.startsWith(href, "\\\\?\\", StringComparison.ORDINAL))
             return false;
 
@@ -546,7 +546,7 @@ public /*static*/ class UriUtil
     /// </summary>
     public static String getAbsoluteFileName(String masterFileName, String fileName) throws Exception
     {
-        // WORDSNET-10529 Loading document from the stream results to passing here null value, when reading subDoc.
+        // FIX 10529. Loading document from the stream results to passing here null value, when reading subDoc.
         if ((masterFileName != null) && (msString.equals(Path.getFileName(fileName), fileName)))
             return Path.combine(Path.getDirectoryName(masterFileName), Path.getFileName(fileName));
 

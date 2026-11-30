@@ -7,17 +7,16 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Implement this interface if you want to have your own custom method called during a find and replace operation.
-/// </summary>
+/**
+ * Implement this interface if you want to have your own custom method called during a find and replace operation.
+ */
 public interface IReplacingCallback
 {
-    /// <summary>
-    /// A user defined method that is called during a replace operation for each match found just before a replace is made.
-    /// </summary>
-    /// <returns>
-    /// A <see cref="ReplaceAction"/> value that specifies the action to be taken for the current match.
-    /// </returns>
+    /**
+     * A user defined method that is called during a replace operation for each match found just before a replace is made.
+     *
+     * @return A {@link com.aspose.words.ReplaceAction} value that specifies the action to be taken for the current match. The returned value is one of {@link com.aspose.words.ReplaceAction} constants.
+     */
     public /*ReplaceAction*/int replacing(ReplacingArgs args) throws Exception;
 }
 

@@ -73,7 +73,7 @@ import com.aspose.CustomTextReader;
                 return Encoding.getEncoding("windows-1252");
             case /*"iso-8859-9"*/2:
                 return Encoding.getEncoding("windows-1254");
-            // WORDSJAVA-2606 - Java does not support circled characters (①, ②, etc.) in iso-2022-jp encoding.
+            // WORDSJAVA-2606 Java does not support circled characters (①, ②, etc.) in iso-2022-jp encoding.
             case /*"iso-2022-jp"*/3:
                 return tryToReplaceEncoding(encoding, "x-windows-iso2022jp");
             default:

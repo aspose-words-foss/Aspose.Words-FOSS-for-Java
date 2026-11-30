@@ -24,7 +24,7 @@ class SectPr extends WordAttrCollection implements ISectionAttrSource
         // Resiliency for a document where custom columns are specified, but not correctly defined.
         if (!getColumnsEvenlySpaced())
         {
-            // WORDSNET-5054 Document contains definition (both incomplete) for two columns but column count is set to 1.
+            // FIX J5054. Document contains definition (both incomplete) for two columns but column count is set to 1.
             // First step is to remove extra columns.
             while ((getColumnsCount() > getColumns().getCount()) && (getColumns().getCount() > 0))
             {
@@ -33,7 +33,7 @@ class SectPr extends WordAttrCollection implements ISectionAttrSource
                 warnUnexpected(warningCallback, WarningStrings.EXTRA_COLUMN_DEFINITIONS);
             }
 
-            // WORDSNET-5054 Width for first column is missed.
+            // FIX J5054. Width for first column is missed.
             // AM. Word renders this file OK and shows that column width is 17.09cm (approx 9690 as RawWidth). I tried to understand how this value can be calculated but couldn't get it.
             // I could skip writing width for such columns while saving binary DOC but in this case layout engine is failed to produce good output so I decided to write this value explicitly.
             // We have three defects J5054, J2885 and J5964 with the same problem and all of them is good after this fix is applied.
@@ -50,7 +50,7 @@ class SectPr extends WordAttrCollection implements ISectionAttrSource
             if (customColumnsDefinedCount == 0)
                 setColumnsEvenlySpaced(true);
 
-            // WORDSNET-23855 It appears the number of defined columns should never be less than the number of columns specified,
+            // FIX 23855 It appears the number of defined columns should never be less than the number of columns specified,
             // but the other way around seems to occur from time to time in MS Word.
             if (getColumnsCount() > customColumnsDefinedCount)
                 setColumnsCount(customColumnsDefinedCount);

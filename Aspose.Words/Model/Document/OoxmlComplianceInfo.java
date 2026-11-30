@@ -193,7 +193,7 @@ class OoxmlComplianceInfo implements Cloneable
     /// </summary>
     /// <dev>
     /// This property is separated from IsIsoStrict to prevent conflict with DOCX format.
-    /// It was a fix for WORDSNET-9652, WORDSNET-9832
+    /// It was a fix for WORDSNET-9652, WORDSNET-9832.
     /// </dev>
     boolean isOdtFormerTextWrapping() { return mIsOdtFormerTextWrapping; }
     void isOdtFormerTextWrapping(boolean value) { mIsOdtFormerTextWrapping = value; }

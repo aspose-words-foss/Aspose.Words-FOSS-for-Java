@@ -171,7 +171,7 @@ public /*static*/ class StreamUtil
         	if (srcStream == null)
             	throw new NullPointerException("Value cannot be null.\r\nParameter name: " + "srcStream");
 
-        	// WORDSJAVA-2279 Proved that Java's System.arraycopy is faster on small arrays copying.
+        	// WORDSJAVA-2279. Proved that Java's System.arraycopy is faster on small arrays copying.
         	// But we haven't tested it on .NET so we have to make this solution Java-only at the moment.
         	if (srcStream instanceof MemoryStream && srcStream.getLength() < 2e+6)
             	return ((MemoryStream)srcStream).toArray();

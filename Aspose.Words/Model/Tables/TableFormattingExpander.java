@@ -32,7 +32,7 @@ class TableFormattingExpander extends DocumentVisitor
             switch (n.getNodeType())
             {
                 case NodeType.ROW:
-                    // WORDSNET-20118 Added Clone() here and below to get unique objects after the first expand/restore.
+                    // FIX-20118. Added Clone() here and below to get unique objects after the first expand/restore.
                     Row row = (Row)n;
                     TablePr savedRowAttributes = (TablePr)AttrCollectionExtension.deepClone(((Row)n).getTablePr().getSysDirectAttrs());
                     // Dmatv: as a side effect of restoring the attributes saved before validator,
@@ -319,7 +319,7 @@ class TableFormattingExpander extends DocumentVisitor
         // Save direct attrs. Don't add this para to ExpandedNodes array because it was added in ExpandParaPr.
         para.getParagraphBreakRunPr().setSysDirectAttrs(AttrCollectionExtension.deepClone(para.getParagraphBreakRunPr()));
 
-        // WORDSNET-24396 When there is no revision in direct properties, it still can be found in
+        // FIX 24396. When there is no revision in direct properties, it still can be found in
         // inherited ones. This means we should use Revised flag, otherwise we will get wrong
         // attributes from the original properties.
         /*RunPrExpandFlags*/int expFlag = RunPrExpandFlags.NO_TABLE_STYLE;
@@ -330,8 +330,8 @@ class TableFormattingExpander extends DocumentVisitor
         // Table style is already expanded so use appropriate flag.
         para.expandParagraphBreakRunPr(newRunPr, expFlag);
 
-        // WORDSNET-24396 Apply formatting revision just as we do it already
-        // in the related WORDSNET-23975 and WORDSNET-24237 in ExpandRunPr().
+        // FIX 24396. Apply formatting revision just as we do it already
+        // in the related FIX 23975 and FIX 24237 in ExpandRunPr().
         if (newRunPr.hasFormatRevision())
         {
             RunPr revRunPr = (RunPr)newRunPr.getFormatRevision().getRevPr();
@@ -363,11 +363,11 @@ class TableFormattingExpander extends DocumentVisitor
         // Paragraph and character styles and direct formatting.
         // Table style is already expanded so use appropriate flag.
         /*RunPrExpandFlags*/int expFlag = RunPrExpandFlags.NO_TABLE_STYLE;
-        // WORDSNET-16276 Word ignores the "Hyperlink" style when the run locates inside TOC field.
+        // FIX 16276 - Word ignores the "Hyperlink" style when the run locates inside TOC field.
         if (mIsInTocField)
             expFlag |= RunPrExpandFlags.IGNORE_HYPERLINK_CHAR_STYLE;
 
-        // WORDSNET-24396 When there is no revision in direct properties, it still can be found in
+        // FIX 24396. When there is no revision in direct properties, it still can be found in
         // inherited ones. This means we should use Revised flag, otherwise we will get wrong
         // attributes from the original properties.
         if (!run.getRunPr().hasFormatRevision())
@@ -375,13 +375,13 @@ class TableFormattingExpander extends DocumentVisitor
 
         run.expandRunPr(newRunPr, expFlag);
 
-        // WORDSNET-23975 Apply formatting revision.
+        // FIX 23975. Apply formatting revision.
         if (newRunPr.hasFormatRevision())
         {
             RunPr revRunPr = (RunPr)newRunPr.getFormatRevision().getRevPr();
             run.expandRunPr(revRunPr, expFlag | RunPrExpandFlags.REVISED);
 
-            // WORDSNET-24237 Need to collapse revised properties here.
+            // FIX 24237. Need to collapse revised properties here.
             revRunPr.collapse(run.getRunPr());
             revRunPr.removeIgnorableOnCollapseValues();
         }
@@ -401,7 +401,7 @@ class TableFormattingExpander extends DocumentVisitor
         mIsApplyRowBand = ((options & TableStyleOptions.ROW_BANDS) != 0) && (mRowBandSize > 0);
         mIsApplyColBand = ((options & TableStyleOptions.COLUMN_BANDS) != 0) && (mColBandSize > 0);
 
-        // WORDSNET-27004 Despite of table can have StyleLook with FirstRow, LastRow, etc turned on
+        // FIX 27004. Despite of table can have StyleLook with FirstRow, LastRow, etc turned on
         // table style itself can have no formatting defined for these conditions.
         // Word treats it as formatting is off for the condition.
         // Note we should apply corner cells as recently i.e relay on TableStyleLook.
@@ -412,7 +412,7 @@ class TableFormattingExpander extends DocumentVisitor
         mIsApplySW = mIsApplyLastRow && mIsApplyFirstCol;
         mIsApplySE = mIsApplyLastRow && mIsApplyLastCol;
 
-        // WORDSNET-21775 If 'Use Word 2002 Table Style Rules' option is on,
+        // FIX 21775. If 'Use Word 2002 Table Style Rules' option is on,
         // table style for the nwCell should not be applied,
         // despite the firstRow and the firstColumn is enabled in the tblLook.
         if (mTable.getDocument().fetchDocumentOrGlossaryMain().getCompatibilityOptions().getUseWord2002TableStyleRules())

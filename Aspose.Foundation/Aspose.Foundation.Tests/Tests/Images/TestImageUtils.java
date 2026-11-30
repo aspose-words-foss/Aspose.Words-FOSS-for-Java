@@ -67,7 +67,7 @@ public class TestImageUtils
     }
 
     /// <summary>
-    /// WORDSNET-1463, fixed - InsertImage scales image size to 60%.
+    /// Defect 1463, fixed - InsertImage scales image size to 60%.
     /// </summary>
     @Test
     public void testDefect1463() throws Exception
@@ -106,7 +106,7 @@ public class TestImageUtils
     }
 
     /// <summary>
-    /// WORDSNET-4239 Cannot insert PNG image, error Unable to read beyond the end of the stream.
+    /// Defect 4239 (fixed) - Cannot insert PNG image, error Unable to read beyond the end of the stream.
     /// </summary>
     @Test
     public void testDefect4239() throws Exception
@@ -162,7 +162,7 @@ public class TestImageUtils
     }
 
     /// <summary>
-    /// WORDSNET-11932 "DivideByZeroException" exception occurs, when try to insert image into a document.
+    /// Defect 11932 (fixed) - "DivideByZeroException" exception occurs, when try to insert image into a document.
     /// The problem occurred because denominator in the image is zero, so DivideByZeroException exception occurs.
     /// Fixed by adding a condition to avoid dividing by zero.
     /// </summary>
@@ -308,7 +308,7 @@ public class TestImageUtils
 
 
 
-    // WORDSNET-24845 Some images detected as PixelFormat.PixelFormat32bppCMYK in GDI and caused an issue in SkiaSharp.
+    // WORDSNET-24845: Some images detected as PixelFormat.PixelFormat32bppCMYK in GDI and caused an issue in SkiaSharp.
     public void testIsCmyk(String imageFileName, boolean expectedValue) throws Exception
     {
         String testImageFileName = TestFxUtil.buildTestFileName(imageFileName);

@@ -8,7 +8,7 @@ package com.aspose.words;
 import com.aspose.Language;
 import com.aspose.StringUtil;
 import com.aspose.DictionaryExtension;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.OpcPackagePart;
 import java.util.Map;
 import com.aspose.ms.System.Collections.msDictionary;
@@ -23,33 +23,37 @@ import com.aspose.LanguageOnly;
 import com.aspose.ms.System.IO.Stream;
 
 
-/// <summary>
-/// Represents document Theme, and provides access to main theme parts including <see cref="MajorFonts"/>, <see cref="MinorFonts"/> and <see cref="Colors"/>
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-styles-and-themes/">Working with Styles and Themes</a> documentation article.</para>
-/// </summary>
-/// <dev>
-/// At the moment this is just a crude hack to preserve themes during DOCX to DOCX roundtrip,
-/// but later should be worked into a more appropriate object.
-///
-/// WORDSNET-10513 Limited support for theme handling was implemented.
-/// If customer changes one of theme part then theme is rewritten with new values.
-/// If theme is unchanged during roundtrip then it is written raw as before.
-/// </dev>
+/**
+ * Represents document Theme, and provides access to main theme parts including {@link com.aspose.words.Theme#getMajorFonts()}, {@link com.aspose.words.Theme#getMinorFonts()} and {@link com.aspose.words.Theme#getColors()}
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-styles-and-themes/">
+ * Working with Styles and Themes
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class Theme implements IThemeProvider, IDmlExtensionListSource, Cloneable
 {
-    /// <summary>
-    /// Allows to specify the set of major fonts for different languages.
-    /// </summary>
+    /**
+     * Allows to specify the set of major fonts for different languages.
+     *
+     * @return The corresponding {@link com.aspose.words.ThemeFonts} value.
+     */
     public ThemeFonts getMajorFonts() { return mMajorFonts; }
 
-    /// <summary>
-    /// Allows to specify the set of minor fonts for different languages.
-    /// </summary>
+    /**
+     * Allows to specify the set of minor fonts for different languages.
+     *
+     * @return The corresponding {@link com.aspose.words.ThemeFonts} value.
+     */
     public ThemeFonts getMinorFonts() { return mMinorFonts; }
 
-    /// <summary>
-    /// Allows to specify the set of theme colors for the document.
-    /// </summary>
+    /**
+     * Allows to specify the set of theme colors for the document.
+     *
+     * @return The corresponding {@link com.aspose.words.ThemeColors} value.
+     */
     public ThemeColors getColors() { return mColorScheme; }
 
     /// <summary>
@@ -74,10 +78,10 @@ public class Theme implements IThemeProvider, IDmlExtensionListSource, Cloneable
 
     //>>>>>>>> #region  IThemeProvider
 
-    /// <summary>
-    /// Safely gets a font name according to the algorithm described in 17.15.1.88 themeFontLang (Theme Font Languages).
-    /// The returned value can be null or empty string.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public String /*IThemeProvider.*/getFontName(/*ThemeFontCore*/int themeFont)
     {
@@ -123,6 +127,10 @@ public class Theme implements IThemeProvider, IDmlExtensionListSource, Cloneable
         return (defaultFont != null) ? defaultFont.getName() : null;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlColor /*IThemeProvider.*/getThemeColor(/*ThemeColor*/int color)
     {
@@ -131,6 +139,10 @@ public class Theme implements IThemeProvider, IDmlExtensionListSource, Cloneable
         return (dmlColor == null) ? null : dmlColor.deepClone();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlFill /*IThemeProvider.*/getBackgroundFillStyle(int index)
     {
@@ -138,6 +150,10 @@ public class Theme implements IThemeProvider, IDmlExtensionListSource, Cloneable
         return getFormatScheme().getBackgroundFillStyle(index).deepClone();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlFill /*IThemeProvider.*/getFillStyle(int index)
     {
@@ -145,6 +161,10 @@ public class Theme implements IThemeProvider, IDmlExtensionListSource, Cloneable
         return getFormatScheme().getFillStyle(index).deepClone();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlOutline /*IThemeProvider.*/getLineStyle(int index)
     {
@@ -152,6 +172,10 @@ public class Theme implements IThemeProvider, IDmlExtensionListSource, Cloneable
         return getFormatScheme().getLineStyle(index).deepClone();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public EffectStyle /*IThemeProvider.*/getEffectStyle(int index)
     {
@@ -159,6 +183,10 @@ public class Theme implements IThemeProvider, IDmlExtensionListSource, Cloneable
         return getFormatScheme().getEffectStyle(index).deepClone();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IThemeProvider.*/onChange()
     {
@@ -208,7 +236,7 @@ public class Theme implements IThemeProvider, IDmlExtensionListSource, Cloneable
 
         if (mRelatedParts != null)
         {
-            lhs.mRelatedParts = new HashMap<String, OpcPackagePart>();
+            lhs.mRelatedParts = new LinkedHashMap<String, OpcPackagePart>();
             for (Map.Entry<String, OpcPackagePart> entry : mRelatedParts.entrySet())
                 msDictionary.add(lhs.mRelatedParts, entry.getKey(), entry.getValue().deepClone());
         }
@@ -374,8 +402,8 @@ public class Theme implements IThemeProvider, IDmlExtensionListSource, Cloneable
     ///
     /// The value is an <see cref="OpcPackagePart"/> object taken from the original DOCX.
     /// </summary>
-    HashMap<String, OpcPackagePart> getRelatedParts() { return mRelatedParts; }
-    void setRelatedParts(HashMap<String, OpcPackagePart> value) { mRelatedParts = value; }
+    LinkedHashMap<String, OpcPackagePart> getRelatedParts() { return mRelatedParts; }
+    void setRelatedParts(LinkedHashMap<String, OpcPackagePart> value) { mRelatedParts = value; }
 
     /// <summary>
     /// Theme name. Can be null.
@@ -433,18 +461,16 @@ public class Theme implements IThemeProvider, IDmlExtensionListSource, Cloneable
     ThemeObjectDefaults getObjectDefaults() { return mObjectDefaults; }
     void setObjectDefaults(ThemeObjectDefaults value) { mObjectDefaults = value; }
 
-    /// <summary>
-    /// Corresponds to 20.1.2.2.15 extLst (Extension List, CT_OfficeArtExtensionList),
-    /// see also 2.2.8 Themes [MS-ODRAWXML].
-    /// An extension can only contain the element 2.4.1.1 themeFamily [MS-ODRAWXML].
-    /// </summary>
-    /// <remarks>
-    /// The returned array list contains items of the <see cref="DmlExtension"/> type.
-    /// Each item stores extension's XML as is.
-    /// The <c>null</c> value may be returned.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public StringToObjDictionary<DmlExtension> /*IDmlExtensionListSource.*/getExtensions() { return mExtensions; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IDmlExtensionListSource.*/setExtensions(StringToObjDictionary<DmlExtension> value) { mExtensions = value; }
 
@@ -532,7 +558,7 @@ public class Theme implements IThemeProvider, IDmlExtensionListSource, Cloneable
                 return "Mong";
             case LanguageOnly.VIETNAMESE:
                 return "Viet";
-            // WORDSNET-17652 Determine script for "Hindi" language to get correct theme font name.
+            // FIX 17652 - Determine script for "Hindi" language to get correct theme font name.
             case LanguageOnly.HINDI:
                 return "Deva";
             default:
@@ -586,7 +612,7 @@ public class Theme implements IThemeProvider, IDmlExtensionListSource, Cloneable
     private ThemeFonts mMajorFonts;
     private ThemeFonts mMinorFonts;
     private String mName;
-    private HashMap<String, OpcPackagePart> mRelatedParts = new HashMap<String, OpcPackagePart>();
+    private LinkedHashMap<String, OpcPackagePart> mRelatedParts = new LinkedHashMap<String, OpcPackagePart>();
     private ThemeObjectDefaults mObjectDefaults;
     private StringToObjDictionary<DmlExtension> mExtensions;
 

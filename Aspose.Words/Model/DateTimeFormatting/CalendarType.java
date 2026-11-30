@@ -6,36 +6,36 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the type of a calendar.
-/// </summary>
+/**
+ * Specifies the type of a calendar.
+ */
 public /*enum*/ final class CalendarType
 {
     private CalendarType(){}
     
-    /// <summary>
-    /// The Gregorian calendar.
-    /// </summary>
+    /**
+     * The Gregorian calendar.
+     */
     public static final int GREGORIAN = 0;
 
-    /// <summary>
-    /// The Hijri Lunar calendar.
-    /// </summary>
+    /**
+     * The Hijri Lunar calendar.
+     */
     public static final int HIJRI = 1;
 
-    /// <summary>
-    /// The Hebrew Lunar calendar.
-    /// </summary>
+    /**
+     * The Hebrew Lunar calendar.
+     */
     public static final int HEBREW = 2;
 
-    /// <summary>
-    /// The Saka Era calendar.
-    /// </summary>
+    /**
+     * The Saka Era calendar.
+     */
     public static final int SAKA_ERA = 3;
 
-    /// <summary>
-    /// The Um-al-Qura calendar.
-    /// </summary>
+    /**
+     * The Um-al-Qura calendar.
+     */
     public static final int UM_AL_QURA = 4;
     
     /// <summary>

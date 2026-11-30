@@ -51,7 +51,7 @@ class FieldTokenDecoderNodeModifier extends FieldTokenDecoder implements INodeMo
             }
             case DecodeRunTextResult.NOT_RUN:
             {
-                // WORDSNET-20760 Previously modifyChildren only affected field char calculation and didn't actually modify child nodes.
+                // FIX 20760 Previously modifyChildren only affected field char calculation and didn't actually modify child nodes.
                 if (nodeToModify.isComposite() && modifyChildren)
                     modifyChildNodes(nodeToModify, false);
 

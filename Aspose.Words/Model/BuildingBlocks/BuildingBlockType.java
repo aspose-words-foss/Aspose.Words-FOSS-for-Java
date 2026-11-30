@@ -6,57 +6,62 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies a building block type. The type might affect the visibility and behavior of the building block
-/// in Microsoft Word.
-/// </summary>
-/// <remarks>
-/// 
-/// <para>Corresponds to the <b>ST_DocPartType</b> type in OOXML.</para>
-/// 
-/// <seealso cref="BuildingBlock.Type"/>
-/// </remarks>
+/**
+ * Specifies a building block type. The type might affect the visibility and behavior of the building block in Microsoft Word.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Corresponds to the <b>ST_DocPartType</b> type in OOXML.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.BuildingBlock#getType()
+ * @see com.aspose.words.BuildingBlock#setType(int)
+ */
 public /*enum*/ final class BuildingBlockType
 {
     private BuildingBlockType(){}
     
-    /// <summary>
-    /// No type information is specified for the building block.
-    /// </summary>
+    /**
+     * No type information is specified for the building block.
+     */
     public static final int NONE = 0;
-    /// <summary>
-    /// Allows the building block to be automatically inserted into the document whenever 
-    /// its name is entered into an application.
-    /// </summary>
+    /**
+     * Allows the building block to be automatically inserted into the document whenever its name is entered into an application.
+     */
     public static final int AUTOMATICALLY_REPLACE_NAME_WITH_CONTENT = 1;
-    /// <summary>
-    /// The building block is a structured document tag placeholder text.
-    /// </summary>
+    /**
+     * The building block is a structured document tag placeholder text.
+     */
     public static final int STRUCTURED_DOCUMENT_TAG_PLACEHOLDER_TEXT = 2;
-    /// <summary>
-    /// The building block is a form field help text.
-    /// </summary>
+    /**
+     * The building block is a form field help text.
+     */
     public static final int FORM_FIELD_HELP_TEXT = 3;
-    /// <summary>
-    /// The building block is a normal (i.e. regular) glossary document entry.
-    /// </summary>
+    /**
+     * The building block is a normal (i.e. regular) glossary document entry.
+     */
     public static final int NORMAL = 4;
-    /// <summary>
-    /// The building block is associated with the spelling and grammar tools.
-    /// </summary>
+    /**
+     * The building block is associated with the spelling and grammar tools.
+     */
     public static final int AUTO_CORRECT = 5;
-    /// <summary>
-    /// The building block is an AutoText entry.
-    /// </summary>
+    /**
+     * The building block is an AutoText entry.
+     */
     public static final int AUTO_TEXT = 6;
-    /// <summary>
-    /// The building block is associated with all types.
-    /// </summary>
+    /**
+     * The building block is associated with all types.
+     */
     public static final int ALL = 7;
 
-    /// <summary>
-    /// Save as <see cref="None"/>.
-    /// </summary>
+    /**
+     * Save as {@link com.aspose.words.BuildingBlockType#NONE}.
+     */
     public static final int DEFAULT = NONE;
     
     /// <summary>

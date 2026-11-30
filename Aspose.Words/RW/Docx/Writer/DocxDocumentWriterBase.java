@@ -33,7 +33,7 @@ import com.aspose.DrColor;
 import com.aspose.IntToObjDictionary;
 import com.aspose.ms.System.StringComparison;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.OpcRelationship;
 import com.aspose.ms.System.IO.Path;
 import com.aspose.ms.System.Guid;
@@ -77,7 +77,7 @@ abstract class DocxDocumentWriterBase extends
         while (true)
         {
             int paraId = RandomUtil.newGuid().hashCode();
-            // WORDSNET-16092 ID should be a positive number, otherwise MS Word cannot find such paragraph.
+            // FIX 16092. ID should be a positive number, otherwise MS Word cannot find such paragraph.
             paraId &= 0x7fffffff;
 
             if (paraId == 0)
@@ -410,7 +410,7 @@ abstract class DocxDocumentWriterBase extends
     @ReservedForInternalUse @Deprecated
     public /*override*/ /*VisitorAction*/int visitSpecialChar(SpecialChar specialChar) throws Exception
     {
-        // WORDSNET-18081 Preserve presentation of “DateShortChar” special character in the document.
+        // FIX 18081 - Preserve presentation of “DateShortChar” special character in the document.
         if (getSaveOptions().getKeepLegacyControlChars() && (msString.equals(specialChar.getText(), ControlChar.NON_BREAKING_HYPHEN)))
         {
             writeDateShortCharAsField(specialChar);
@@ -481,7 +481,7 @@ abstract class DocxDocumentWriterBase extends
         mBuilder.startElement("w:bookmarkStart");
 
         mBuilder.writeAttribute("w:id", id);
-        // TestBookmarkEmptyName - Name should be written even if it is an empty string.
+        // FIX TestBookmarkEmptyName - Name should be written even if it is an empty string.
         mBuilder.writeAttributeString("w:name", bookmarkStart.getName());
 
         if (bookmarkStart.isColumn())
@@ -656,7 +656,7 @@ abstract class DocxDocumentWriterBase extends
 
     private static boolean canBeWritten(Comment comment)
     {
-        // WORDSNET-13825 Although comment as direct child of cell is supported in RTF, it cannot be written to docx.
+        // FIX 13825. Although comment as direct child of cell is supported in RTF, it cannot be written to docx.
         if (comment.getParentNode().getNodeType() == NodeType.CELL)
             return false;
 
@@ -721,7 +721,7 @@ abstract class DocxDocumentWriterBase extends
 
         int id = writer.writeFootnoteEnd();
 
-        // WORDSNET-4993 writing customMarkFollows attribute if required along with element id.
+        // FIX 4993: writing customMarkFollows attribute if required along with element id.
         mBuilder.startElement(elemName);
         mBuilder.writeAttributeIfTrue("w:customMarkFollows", !footnote.isAuto());
         mBuilder.writeAttribute("w:id", id);
@@ -735,7 +735,7 @@ abstract class DocxDocumentWriterBase extends
     }
 
     /// <summary>
-    /// WORDSNET-4993, 5323, 5324, 12842
+    /// FIX 4993, 5323, 5324, 12842
     /// Writing reference mark
     /// </summary>
     static void writeReferenceMark(NrxXmlBuilder builder, Footnote footnote)
@@ -774,7 +774,7 @@ abstract class DocxDocumentWriterBase extends
             else if (footnote.isInsertRevision())
                 elementName = "w:instrText";
 
-            // WORDSNET-5858 We should specify xml:space="preserve", to preserve space char in footnote's referenceMark.
+            // FIX 5858. We should specify xml:space="preserve", to preserve space char in footnote's referenceMark.
             builder.writeElementWithAttributesStart(elementName, "xml:space", "preserve");
             builder.writeString(footnote.getReferenceMark());
             builder.endElement();
@@ -821,9 +821,9 @@ abstract class DocxDocumentWriterBase extends
             return visitDrawingMLStart(dmlShape);
         }
 
-        // WORDSNET-19075 Write as DML only top level images
+        // FIX 19075 - Write as DML only top level images
         boolean isNeedConvertToDml = mDoc.getDocPr().CompatibilityOptions.isNeedConvertToNewerVersion();
-        // WORDSNET-11815 Do not convert shapes to DML when used Ecma376.
+        // FIX 11815. Do not convert shapes to DML when used Ecma376.
         isNeedConvertToDml &= getCompliance() != OoxmlComplianceCore.ECMA_376;
 
         // FOSS
@@ -1170,10 +1170,10 @@ abstract class DocxDocumentWriterBase extends
         fs.save(binPart.getStream());
         binPart.getStream().setPosition(0);
 
-        // WORDSNET-11823 If name of shape was explicitly set, we should use it as the name for this OLE control.
+        // FIX 11823. If name of shape was explicitly set, we should use it as the name for this OLE control.
         String name = (StringUtil.hasChars(shape.getName())) ? shape.getName(): embeddedObject.getName();
 
-        // WORDSNET-18020 Generate default name of the OLE control if it is not specified.
+        // FIX 18020. Generate default name of the OLE control if it is not specified.
         return (StringUtil.hasChars(name)) ? name : msString.format("OleControl {0}", shape.getId());
     }
 
@@ -1314,7 +1314,7 @@ abstract class DocxDocumentWriterBase extends
         {
             /*FileFormat*/int imageType = ImageUtil.getImageType(imageBytes);
 
-            // WORDSNET-13400 Try DIB image.
+            // FIX 13400. Try DIB image.
             if ((imageType == FileFormat.UNKNOWN) && ImageUtil.isDib(imageBytes))
             {
                 BinaryReader reader = new BinaryReader(new MemoryStream(imageBytes));
@@ -1363,23 +1363,23 @@ abstract class DocxDocumentWriterBase extends
             // WORDSNET-21107 Implement WebP image format rendering
             case FileFormat.WEB_P:
 
-            // WORDSNET-19122 Added support for Ico format.
+            // FIX 19122 Added support for Ico format.
             case FileFormat.ICO:
 
-            // WORDSNET-21677 The problem occurred because we did not handle tiff images.
+            // FIX 21677 - The problem occurred because we did not handle tiff images.
             // Fixed by adding a case for Tiff format.
             case FileFormat.TIFF:
 
-            // WORDSNET-16164 Added support for svgBlip drawing extension.
+            // FIX 16164. Added support for svgBlip drawing extension.
             case FileFormat.SVG:
 
             // andrnosk: WORDSNET-5024 (part 1) There is PDF in media in the DOCX document. To preserve it upon
             // roundtrip process it as an media data. Since we do not know what formats can also appear in media,
             // currently process only PDFs, otherwise throw an exception.
-            // WORDSNET-8002 Added QuickTime MOV to be processed as media data too.
+            // AM. FIX 8002. Added QuickTime MOV to be processed as media data too.
             case FileFormat.PDF:
             case FileFormat.MOV:
-            // WORDSNET-15267 Allow image with unknown format to be written.
+            // FIX 15267. Allow image with unknown format to be written.
             case FileFormat.UNKNOWN:
                 break;
 
@@ -1450,7 +1450,7 @@ abstract class DocxDocumentWriterBase extends
                 String name = shape.getName();
                 if (msString.startsWith(name, "_s", StringComparison.ORDINAL))
                 {
-                    // WORDSNET-7710 The problem occurred because there are two shapes with the same name.
+                    // FIX 7710 - The problem occurred because there are two shapes with the same name.
                     // Fixed by checking if name of the shape is already added to DiagramReferences.
                     // The same code is used in WmlContext class. Consider refactoring.
                     mDiagramReferences.set(VmlUtil.calculateDiagramHash(name), name);
@@ -1751,7 +1751,7 @@ abstract class DocxDocumentWriterBase extends
         mBuilderStack.push(mBuilder);
         mBuilder = builder;
 
-        // WORDSNET-21997, 21998. Remember current count of field beginnings and start new counting.
+        // FIX 21997, 21998. Remember current count of field beginnings and start new counting.
         if (getNeedResetFieldStartContext())
             mFieldsWriter.pushFieldStartCounter();
     }
@@ -1782,7 +1782,7 @@ abstract class DocxDocumentWriterBase extends
     /// <param name="writer"></param>
     static void writeUnparsedRels(
         OpcPackagePart oldPart,
-        HashMap<String, OpcPackagePart> oldRelatedParts,
+        LinkedHashMap<String, OpcPackagePart> oldRelatedParts,
         OpcPackagePart newPart,
         DocxDocumentWriterBase writer) throws Exception
     {
@@ -2050,8 +2050,8 @@ abstract class DocxDocumentWriterBase extends
     /// It is used to mimic Word behavior: adding PDF BiDi control character
     /// for each opened 'w:dir' and 'w:bdo' element to the end of paragraph.
     /// </summary>
-    private /*final*/ HashMap<Paragraph, msStack<String>> mParaToBidiControlChars =
-        new HashMap<Paragraph, msStack<String>>();
+    private /*final*/ LinkedHashMap<Paragraph, msStack<String>> mParaToBidiControlChars =
+        new LinkedHashMap<Paragraph, msStack<String>>();
 
     private /*final*/ IntToObjDictionary<StructuredDocumentTagRangeStart> mSdtRangeStartMap =
         new IntToObjDictionary<StructuredDocumentTagRangeStart>();

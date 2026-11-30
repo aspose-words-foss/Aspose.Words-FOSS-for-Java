@@ -23,7 +23,7 @@ class Ole1EmbeddedObject extends Ole1Object
         mClassName = objectHeader.getClassName();
 
         /*uint*/int nativeDataSize = reader.readUInt32();
-        // WORDSNET-18063 Resilience against invalid size.
+        // FIX 18063. Resilience against invalid size.
         nativeDataSize = msMath.minUint(nativeDataSize, (/*uint*/int)(reader.getBaseStream().getLength() - reader.getBaseStream().getPosition()));
 
         mNativeData = reader.readBytes((int)(nativeDataSize & 0xFFFFFFFFL));

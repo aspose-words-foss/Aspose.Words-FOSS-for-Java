@@ -7,25 +7,27 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Line join style.
-/// </summary>
-/// <seealso cref="Stroke.JoinStyle"/>
+/**
+ * Line join style.
+ *
+ * @see com.aspose.words.Stroke#getJoinStyle()
+ * @see com.aspose.words.Stroke#setJoinStyle(int)
+ */
 public /*enum*/ final class JoinStyle
 {
     private JoinStyle(){}
     
-    /// <summary>
-    /// Join edges by a straight line.
-    /// </summary>
+    /**
+     * Join edges by a straight line.
+     */
     public static final int BEVEL = 0;     
-    /// <summary>
-    /// Extend edges until they join.
-    /// </summary>
+    /**
+     * Extend edges until they join.
+     */
     public static final int MITER = 1;     
-    /// <summary>
-    /// Draw an arc between the two edges.
-    /// </summary>
+    /**
+     * Draw an arc between the two edges.
+     */
     public static final int ROUND = 2;
     
     /// <summary>

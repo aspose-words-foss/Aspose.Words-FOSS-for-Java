@@ -6,75 +6,73 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies a general format that is applied to a numeric, text, or any field result.
-/// A field may have a combination of general formats.
-/// </summary>
+/**
+ * Specifies a general format that is applied to a numeric, text, or any field result. A field may have a combination of general formats.
+ */
 public /*enum*/ final class GeneralFormat
 {
     private GeneralFormat(){}
     
-    /// <summary>
-    /// Used to specify a missing general format.
-    /// </summary>
+    /**
+     * Used to specify a missing general format.
+     */
     public static final int NONE = 0;
 
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using hiragana characters in the traditional a-i-u-e-o order.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using hiragana characters in the traditional a-i-u-e-o order.
+     */
     public static final int AIUEO = 1;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result as one or more occurrences of an uppercase alphabetic Latin character.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result as one or more occurrences of an uppercase alphabetic Latin character.
+     */
     public static final int UPPERCASE_ALPHABETIC = 2;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result as one or more occurrences of an lowercase alphabetic Latin character.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result as one or more occurrences of an lowercase alphabetic Latin character.
+     */
     public static final int LOWERCASE_ALPHABETIC = 3;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using Arabic cardinal numerals.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using Arabic cardinal numerals.
+     */
     public static final int ARABIC = 4;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using ascending Abjad numerals.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using ascending Abjad numerals.
+     */
     public static final int ARABIC_ABJAD = 5;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using characters in the Arabic alphabet.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using characters in the Arabic alphabet.
+     */
     public static final int ARABIC_ALPHA = 6;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using Arabic cardinal numerals, with a prefix of "- " and a suffix of " -".
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using Arabic cardinal numerals, with a prefix of "- " and a suffix of " -".
+     */
     public static final int ARABIC_DASH = 7;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result in the Thai counting system.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result in the Thai counting system.
+     */
     public static final int BAHT_TEXT = 8;
-    /// <summary>
-    /// Numeric formatting. Cardinal text (One, Two, Three, ...).
-    /// </summary>
+    /**
+     * Numeric formatting. Cardinal text (One, Two, Three, ...).
+     */
     public static final int CARD_TEXT = 9;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using ascending numbers from the appropriate counting system.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using ascending numbers from the appropriate counting system.
+     */
     public static final int CHINESE_NUM_1 = 10;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using sequential numbers from the appropriate legal format.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using sequential numbers from the appropriate legal format.
+     */
     public static final int CHINESE_NUM_2 = 11;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using sequential numbers from the appropriate counting thousand system.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using sequential numbers from the appropriate counting thousand system.
+     */
     public static final int CHINESE_NUM_3 = 12;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using sequential numbers from the Korean Chosung format.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using sequential numbers from the Korean Chosung format.
+     */
     public static final int CHOSUNG = 13;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using decimal numbering enclosed in a circle, using the
-    /// enclosed alphanumeric glyph character for numbers in the range 1–20.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using decimal numbering enclosed in a circle, using the enclosed alphanumeric glyph character for numbers in the range 1–20.
+     */
     public static final int CIRCLE_NUM = 14;
     /// <summary>
     /// Numeric formatting. Formats a numeric result using double-byte Arabic numbering.
@@ -96,155 +94,151 @@ public /*enum*/ final class GeneralFormat
     /// Numeric formatting. Formats a numeric result using sequential numbers from the appropriate digital counting system.
     /// </summary>
     public static final int DB_NUM_4 = 19;
-    /// <summary>
-    /// Numeric formatting. Dollar text (One, Two, Three, ... + AND 55/100).
-    /// </summary>
+    /**
+     * Numeric formatting. Dollar text (One, Two, Three, ... + AND 55/100).
+     */
     public static final int DOLLAR_TEXT = 20;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using sequential numbers from the Korean Ganada format.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using sequential numbers from the Korean Ganada format.
+     */
     public static final int GANADA = 21;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using decimal numbering followed by a period, using
-    /// the enclosed alphanumeric glyph character.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using decimal numbering followed by a period, using the enclosed alphanumeric glyph character.
+     */
     public static final int GB_1 = 22;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using decimal numbering enclosed in parenthesis,
-    /// using the enclosed alphanumeric glyph character.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using decimal numbering enclosed in parenthesis, using the enclosed alphanumeric glyph character.
+     */
     public static final int GB_2 = 23;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using decimal numbering enclosed in a circle, using the
-    /// enclosed alphanumeric glyph character.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using decimal numbering enclosed in a circle, using the enclosed alphanumeric glyph character.
+     */
     public static final int GB_3 = 24;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using decimal numbering enclosed in a circle, using the
-    /// enclosed alphanumeric glyph character.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using decimal numbering enclosed in a circle, using the enclosed alphanumeric glyph character.
+     */
     public static final int GB_4 = 25;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using Hebrew numerals.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using Hebrew numerals.
+     */
     public static final int HEBREW_1 = 26;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using the Hebrew alphabet.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using the Hebrew alphabet.
+     */
     public static final int HEBREW_2 = 27;
-    /// <summary>
-    /// Numeric formatting. Formats the numeric result using uppercase hexadecimal digits.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats the numeric result using uppercase hexadecimal digits.
+     */
     public static final int HEX = 28;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using Hindi numbers.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using Hindi numbers.
+     */
     public static final int HINDI_ARABIC = 29;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using sequential numbers from the Hindi counting system.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using sequential numbers from the Hindi counting system.
+     */
     public static final int HINDI_CARD_TEXT = 30;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using Hindi vowels.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using Hindi vowels.
+     */
     public static final int HINDI_LETTER_1 = 31;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using Hindi consonants.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using Hindi consonants.
+     */
     public static final int HINDI_LETTER_2 = 32;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using the Japanese iroha.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using the Japanese iroha.
+     */
     public static final int IROHA = 33;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using a Japanese style using the appropriate counting system.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using a Japanese style using the appropriate counting system.
+     */
     public static final int KANJI_NUM_1 = 34;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using the appropriate counting system.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using the appropriate counting system.
+     */
     public static final int KANJI_NUM_2 = 35;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using the appropriate counting system.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using the appropriate counting system.
+     */
     public static final int KANJI_NUM_3 = 36;
-    /// <summary>
-    /// Numeric formatting. Ordinal (1st, 2nd, 3rd, ...).
-    /// </summary>
+    /**
+     * Numeric formatting. Ordinal (1st, 2nd, 3rd, ...).
+     */
     public static final int ORDINAL = 37;
-    /// <summary>
-    /// Numeric formatting. Ordinal text (First, Second, Third, ...).
-    /// </summary>
+    /**
+     * Numeric formatting. Ordinal text (First, Second, Third, ...).
+     */
     public static final int ORD_TEXT = 38;
-    /// <summary>
-    /// Numeric formatting. Uppercase Roman (I, II, III, ...).
-    /// </summary>
+    /**
+     * Numeric formatting. Uppercase Roman (I, II, III, ...).
+     */
     public static final int UPPERCASE_ROMAN = 39;
-    /// <summary>
-    /// Numeric formatting. Lowercase Roman (i, ii, iii, ...).
-    /// </summary>
+    /**
+     * Numeric formatting. Lowercase Roman (i, ii, iii, ...).
+     */
     public static final int LOWERCASE_ROMAN = 40;
     /// <summary>
     /// Numeric formatting. Formats a numeric result using single-byte Arabic numbering.
     /// </summary>
     public static final int SB_CHAR = 41;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using Thai numbers.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using Thai numbers.
+     */
     public static final int THAI_ARABIC = 42;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using sequential numbers from the Thai counting system.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using sequential numbers from the Thai counting system.
+     */
     public static final int THAI_CARD_TEXT = 43;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using Thai letters.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using Thai letters.
+     */
     public static final int THAI_LETTER = 44;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using Vietnamese numerals.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using Vietnamese numerals.
+     */
     public static final int VIET_CARD_TEXT = 45;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using sequential numerical traditional ideographs.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using sequential numerical traditional ideographs.
+     */
     public static final int ZODIAC_1 = 46;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using sequential zodiac ideographs.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using sequential zodiac ideographs.
+     */
     public static final int ZODIAC_2 = 47;
-    /// <summary>
-    /// Numeric formatting. Formats a numeric result using sequential traditional zodiac ideographs.
-    /// </summary>
+    /**
+     * Numeric formatting. Formats a numeric result using sequential traditional zodiac ideographs.
+     */
     public static final int ZODIAC_3 = 48;
 
-    /// <summary>
-    /// Text formatting. Capitalizes the first letter of each word.
-    /// </summary>
+    /**
+     * Text formatting. Capitalizes the first letter of each word.
+     */
     public static final int CAPS = 49;
-    /// <summary>
-    /// Text formatting. Capitalizes the first letter of the first word.
-    /// </summary>
+    /**
+     * Text formatting. Capitalizes the first letter of the first word.
+     */
     public static final int FIRST_CAP = 50;
-    /// <summary>
-    /// Text formatting. All letters are lowercase.
-    /// </summary>
+    /**
+     * Text formatting. All letters are lowercase.
+     */
     public static final int LOWER = 51;
-    /// <summary>
-    /// Text formatting. All letters are uppercase.
-    /// </summary>
+    /**
+     * Text formatting. All letters are uppercase.
+     */
     public static final int UPPER = 52;
 
-    /// <summary>
-    /// Field result formatting. The CHARFORMAT instruction.
-    /// </summary>
+    /**
+     * Field result formatting. The CHARFORMAT instruction.
+     */
     public static final int CHAR_FORMAT = 53;
-    /// <summary>
-    /// Field result formatting. The MERGEFORMAT instruction.
-    /// </summary>
+    /**
+     * Field result formatting. The MERGEFORMAT instruction.
+     */
     public static final int MERGE_FORMAT = 54;
-    /// <summary>
-    /// Field result formatting. The MERGEFORMATINET instruction.
-    /// </summary>
+    /**
+     * Field result formatting. The MERGEFORMATINET instruction.
+     */
     public static final int MERGE_FORMAT_INET = 55;
     
     /// <summary>

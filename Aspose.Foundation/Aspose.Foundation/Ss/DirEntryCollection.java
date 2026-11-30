@@ -69,7 +69,7 @@ class DirEntryCollection
     /// <summary>
     /// Gets a dir entry if index is not a NoStream value and if index is within the range.
     /// Otherwise returns null.
-    /// WORDSNET-15829 added checking that item's child is not item itself, so preventing endless looping.
+    /// FIX 15829 - added checking that item's child is not item itself, so preventing endless looping.
     /// </summary>
     DirEntry getSafe(DirEntry parentEntry, /*uint*/int childIndex)
     {

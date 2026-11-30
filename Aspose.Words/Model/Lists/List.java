@@ -11,28 +11,42 @@ import com.aspose.ms.System.msObject;
 import com.aspose.ms.System.msInt;
 
 
-/// <summary>
-/// Represents formatting of a list.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-lists/">Working with Lists</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>A list in a Microsoft Word document is a set of list formatting properties.
-/// Each list can have up to 9 levels and formatting properties, such as number style, start value,
-/// indent, tab position etc are defined separately for each level.</p>
-///
-/// <p>A <see cref="List"/> object always belongs to the <see cref="ListCollection"/> collection.</p>
-///
-/// <p>To create a new list, use the Add methods of the <see cref="ListCollection"/> collection.</p>
-///
-/// <p>To modify formatting of a list, use <see cref="ListLevel"/> objects found in
-/// the <see cref="ListLevels"/> collection.</p>
-///
-/// <p>To apply or remove list formatting from a paragraph, use <see cref="ListFormat"/>.</p>
-///
-/// <seealso cref="ListCollection"/>
-/// <seealso cref="ListLevel"/>
-/// <seealso cref="ListFormat"/>
-/// </remarks>
+/**
+ * Represents formatting of a list.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-lists/">
+ * Working with Lists
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * A list in a Microsoft Word document is a set of list formatting properties. Each list can have up to 9 levels and formatting properties, such as number style, start value, indent, tab position etc are defined separately for each level.
+ * </p>
+ * <p>
+ * A {@link com.aspose.words.List} object always belongs to the {@link com.aspose.words.ListCollection} collection.
+ * </p>
+ * <p>
+ * To create a new list, use the Add methods of the {@link com.aspose.words.ListCollection} collection.
+ * </p>
+ * <p>
+ * To modify formatting of a list, use {@link com.aspose.words.ListLevel} objects found in the {@link com.aspose.words.List#getListLevels()} collection.
+ * </p>
+ * <p>
+ * To apply or remove list formatting from a paragraph, use {@link com.aspose.words.ListFormat}.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.ListCollection
+ * @see com.aspose.words.ListLevel
+ * @see com.aspose.words.ListFormat
+ */
 // TODO: When overriding Equals, you must also override GetHashCode to guarantee correct behavior with hashtables.
 public class List implements Comparable<List>, Cloneable
 {
@@ -77,17 +91,17 @@ public class List implements Comparable<List>, Cloneable
         return lhs;
     }
 
-    /// <summary>
-    /// Compares with the specified list.
-    /// </summary>
+    /**
+     * Compares with the specified list.
+     */
     public boolean equals(List list)
     {
         return equalsCore(list, new HashSetGeneric<Pair>());
     }
 
-    /// <summary>
-    /// Determines whether the specified object is equal in value to the current object.
-    /// </summary>
+    /**
+     * Determines whether the specified object is equal in value to the current object.
+     */
     public /*override*/ boolean equals(Object obj)
     {
         if (msObject.referenceEquals(null, obj))
@@ -100,15 +114,9 @@ public class List implements Comparable<List>, Cloneable
         return equals((List)obj);
     }
 
-    /// <summary>
-    /// Calculates hash code for this list object.
-    /// </summary>
-    /// <dev>
-    /// To be compatible with the <see cref="Equals(object)"/> method, only properties that affect visual
-    /// representation of the list should be included into the calculation. List ID and similar properties
-    /// are ignored.
-    /// </dev>
-    /// <javaName>int hashCode()</javaName>
+    /**
+     * Calculates hash code for this list object.
+     */
     public /*override*/ int hashCode()
     {
         int hashCode = getListDef().hashCode();
@@ -145,49 +153,75 @@ public class List implements Comparable<List>, Cloneable
 
     ListLevelOverrideCollection getOverrides() { return mOverrides; }
 
-    /// <summary>
-    /// Gets the unique identifier of the list.
-    /// </summary>
-    /// <remarks>
-    /// <p>You do not normally need to use this property. But if you use it, you normally do so
-    /// in conjunction with the <see cref="ListCollection.GetListByListId"/> method to find a
-    /// list by its identifier.</p>
-    /// </remarks>
+    /**
+     * Gets the unique identifier of the list.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You do not normally need to use this property. But if you use it, you normally do so in conjunction with the {@link com.aspose.words.ListCollection#getListByListId(int)} method to find a list by its identifier.
+     * </p>
+     * </p>
+     *
+     * @return The unique identifier of the list.
+     */
     public int getListId() { return mListId; }
 
-    /// <summary>
-    /// Gets the owner document.
-    /// </summary>
-    /// <remarks>
-    /// <p>A list always has a parent document and is valid only in the context of that document.</p>
-    /// </remarks>
+    /**
+     * Gets the owner document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * A list always has a parent document and is valid only in the context of that document.
+     * </p>
+     * </p>
+     *
+     * @return The owner document.
+     */
     public DocumentBase getDocument() { return mDocument; }
 
-    /// <summary>
-    /// Returns <c>true</c> when the list contains 9 levels; <c>false</c> when 1 level.
-    /// </summary>
-    /// <remarks>
-    /// <p>The lists that you create with Aspose.Words are always multi-level lists and contain 9 levels.</p>
-    ///
-    /// <p>Microsoft Word 2003 and later always create multi-level lists with 9 levels.
-    /// But in some documents, created with earlier versions of Microsoft Word you might encounter
-    /// lists that have 1 level only.</p>
-    /// </remarks>
+    /**
+     * Returns {@code true} when the list contains 9 levels; {@code false} when 1 level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The lists that you create with Aspose.Words are always multi-level lists and contain 9 levels.
+     * </p>
+     * <p>
+     * Microsoft Word 2003 and later always create multi-level lists with 9 levels. But in some documents, created with earlier versions of Microsoft Word you might encounter lists that have 1 level only.
+     * </p>
+     * </p>
+     *
+     * @return {@code true} when the list contains 9 levels; {@code false} when 1 level.
+     */
     public boolean isMultiLevel() { return (getListDef().getListType() != ListType.SINGLE_LEVEL); }
 
-    /// <summary>
-    /// Gets the collection of list levels for this list.
-    /// </summary>
-    /// <remarks>
-    /// <p>Use this property to access and modify formatting individual to each level of the list.</p>
-    /// </remarks>
-    /// <dev>
-    /// RK This might be a bit nasty because it provides access to the terminal list level definitions,
-    /// e.g. it could return the list level definitions from the list style that is referenced by this list.
-    /// So if the user modifies the formatting of a list level he could actually be modifying the list style.
-    /// But let's leave this for now because this property is mostly accessed to actually get the terminal
-    /// formatting of list levels.
-    /// </dev>
+    /**
+     * Gets the collection of list levels for this list.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Use this property to access and modify formatting individual to each level of the list.
+     * </p>
+     * </p>
+     *
+     * @return The collection of list levels for this list.
+     */
     public ListLevelCollection getListLevels() { return getListDef().getTerminalListDef().getLevels(); }
 
     /// <summary>
@@ -210,15 +244,43 @@ public class List implements Comparable<List>, Cloneable
         mListDefCache = null;
     }
 
-    /// <summary>
-    /// Specifies whether list should be restarted at each section.
-    /// Default value is <c>false</c>.
-    /// </summary>
-    /// <remarks>
-    /// <p>This option is supported only in RTF, DOC and DOCX document formats.</p>
-    /// <p>This option will be written to DOCX only if <see cref="OoxmlCompliance"/> is higher then <see cref="OoxmlCompliance.Ecma376_2006"/>.</p>
-    /// </remarks>
+    /**
+     * Specifies whether list should be restarted at each section. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This option is supported only in RTF, DOC and DOCX document formats.
+     * </p>
+     * <p>
+     * This option will be written to DOCX only if {@link com.aspose.words.OoxmlCompliance} is higher then {@link com.aspose.words.OoxmlCompliance#ECMA_376_2006}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isRestartAtEachSection() { return getListDef().isRestartAtEachSection(); }
+    /**
+     * Specifies whether list should be restarted at each section. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This option is supported only in RTF, DOC and DOCX document formats.
+     * </p>
+     * <p>
+     * This option will be written to DOCX only if {@link com.aspose.words.OoxmlCompliance} is higher then {@link com.aspose.words.OoxmlCompliance#ECMA_376_2006}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void isRestartAtEachSection(boolean value)
     {
         getListDef().isRestartAtEachSection(value);
@@ -226,48 +288,71 @@ public class List implements Comparable<List>, Cloneable
             OoxmlComplianceInfo.markAsHasDocxExtensionsOf(getDocument().fetchDocument(), MsWordVersionCore.WORD_2013);
     }
 
-    /// <summary>
-    /// Returns <c>true</c> if this list is a definition of a list style.
-    /// </summary>
-    /// <remarks>
-    /// <p>When this property is <c>true</c>, the <see cref="Style"/> property returns the list style that
-    /// this list defines.</p>
-    ///
-    /// <p>By modifying properties of a list that defines a list style, you modify the properties
-    /// of the list style.</p>
-    ///
-    /// <p>A list that is a definition of a list style cannot be applied directly to paragraphs
-    /// to make them numbered.</p>
-    ///
-    /// <seealso cref="List.Style"/>
-    /// <seealso cref="IsListStyleReference"/>
-    /// </remarks>
+    /**
+     * Returns {@code true} if this list is a definition of a list style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When this property is {@code true}, the {@link com.aspose.words.List#getStyle()} property returns the list style that this list defines.
+     * </p>
+     * <p>
+     * By modifying properties of a list that defines a list style, you modify the properties of the list style.
+     * </p>
+     * <p>
+     * A list that is a definition of a list style cannot be applied directly to paragraphs to make them numbered.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.List#getStyle()
+     * @see com.aspose.words.List#isListStyleReference()
+     * @return {@code true} if this list is a definition of a list style.
+     */
     public boolean isListStyleDefinition() { return getListDef().isListStyleDefinition(); }
 
-    /// <summary>
-    /// Returns <c>true</c> if this list is a reference to a list style.
-    /// </summary>
-    /// <remarks>
-    /// <p>Note, modifying properties of a list that is a reference to list style has no effect.
-    /// The list formatting specified in the list style itself always takes precedence.</p>
-    ///
-    /// <seealso cref="Style"/>
-    /// <seealso cref="IsListStyleDefinition"/>
-    /// </remarks>
+    /**
+     * Returns {@code true} if this list is a reference to a list style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Note, modifying properties of a list that is a reference to list style has no effect. The list formatting specified in the list style itself always takes precedence.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.List#getStyle()
+     * @see com.aspose.words.List#isListStyleDefinition()
+     * @return {@code true} if this list is a reference to a list style.
+     */
     public boolean isListStyleReference() { return getListDef().isListStyleReference(); }
 
-    /// <summary>
-    /// Gets the list style that this list references or defines.
-    /// </summary>
-    /// <remarks>
-    /// <p>If this list is not associated with a list style, the property will return <c>null</c>.</p>
-    ///
-    /// <p>A list could be a reference to a list style, in this case <see cref="IsListStyleReference"/>
-    /// will be <c>true</c>.</p>
-    ///
-    /// <p>A list could be a definition of a list style, in this case <see cref="IsListStyleDefinition"/>
-    /// will be <c>true</c>. Such a list cannot be applied to paragraphs in the document directly.</p>
-    /// </remarks>
+    /**
+     * Gets the list style that this list references or defines.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If this list is not associated with a list style, the property will return {@code null}.
+     * </p>
+     * <p>
+     * A list could be a reference to a list style, in this case {@link com.aspose.words.List#isListStyleReference()} will be {@code true}.
+     * </p>
+     * <p>
+     * A list could be a definition of a list style, in this case {@link com.aspose.words.List#isListStyleDefinition()} will be {@code true}. Such a list cannot be applied to paragraphs in the document directly.
+     * </p>
+     * </p>
+     *
+     * @return The list style that this list references or defines.
+     */
     public Style getStyle()
     {
         // In the model, ListDef does not refer to the Nil style, it can refer to the NoList style.
@@ -330,7 +415,7 @@ public class List implements Comparable<List>, Cloneable
     /// </summary>
     ListLevelOverride getFormattingOverride(int level)
     {
-        // WORDSNET-17717 When ListDef.ListType is singleLevel, get 0-th levelOverride.ListLevel, regardless the requested level.
+        // FIX 17717. When ListDef.ListType is singleLevel, get 0-th levelOverride.ListLevel, regardless the requested level.
         int overrideLvlNumber = isMultiLevel() ? level : 0;
 
         for (ListLevelOverride levelOverride : getOverrides())
@@ -355,12 +440,12 @@ public class List implements Comparable<List>, Cloneable
         if (over != null)
             return over.getStartAtReal();
 
-        // WORDSNET-15226, 17658. We must rely on TerminalListDef Levels in a common situation.
+        // FIX 15226, 17658. We must rely on TerminalListDef Levels in a common situation.
         // But in the case, when StyleReference ListDef has its own ListLevels, we must rely on
         // the own ListLevels.
         ListLevelCollection listLevels = getListDef().getListLevels();
 
-        // WORDSNET-21255 Rely on TerminalListDef levels when we have no list levels.
+        // FIX 21255. Rely on TerminalListDef levels when we have no list levels.
         if (listLevels.getCount() == 0)
             listLevels = getListDef().getTerminalListDef().getLevels();
 
@@ -397,17 +482,17 @@ public class List implements Comparable<List>, Cloneable
         return equalStyle;
     }
 
-    /// <summary>
-    /// Compares the specified list to the current list.
-    /// </summary>
+    /**
+     * Compares the specified list to the current list.
+     */
     public int compareTo(List other)
     {
         return msInt.compareTo(getListId(), other.getListId());
     }
 
-    /// <summary>
-    /// Returns true if the current list and the given list are created from the same template.
-    /// </summary>
+    /**
+     * Returns true if the current list and the given list are created from the same template.
+     */
     public boolean hasSameTemplate(List other)
     {
         return (getListDefId() == other.getListDefId());

@@ -119,7 +119,7 @@ class VmlExtrusionReader extends VmlShapeReaderBase
                     setBoolAttribute(shape, ShapeAttr.TD_KEY_HARSH, value);
                     break;
                 case /*"lightharsh2"*/32:
-                    // WORDSNET-19213 Added handling of invalid values.
+                    // FIX 19213. Added handling of invalid values.
                     setBoolAttributeForce(shape, ShapeAttr.TD_FILL_HARSH, value);
                     break;
                 default:

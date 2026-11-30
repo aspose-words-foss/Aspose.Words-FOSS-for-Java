@@ -1,6 +1,6 @@
 # Publishing Aspose.Words FOSS for Java to Maven Central
 
-Coordinates: `org.aspose:aspose-words-foss:26.3.0` (the version is stamped only in `pom.xml`).
+Coordinates: `org.aspose:aspose-words-foss:26.4.0` (the version is stamped only in `pom.xml`).
 
 ## Build
 
@@ -16,12 +16,20 @@ objects. The pom fails the build at `generate-resources` when a bundled jar is L
 
 ## What is inside the jar
 
-The jar contains this repository's compiled classes **plus two prebuilt libraries unpacked into it, unrenamed**:
+The jar contains this repository's compiled classes **plus two prebuilt libraries unpacked into it**:
 - `ms/lib/woodstox-core-6.5.2-aspose.jar`
 - `ms/lib/bc-fips.jar`
 
+Since 26.4, `maven-shade-plugin` renames their packages in the jar: `com.ctc.wstx` becomes
+`com.aspose.words.internal.wstx` and `org.bouncycastle` becomes `com.aspose.words.internal.bouncycastle`. Every
+reference to them is rewritten too: in our classes, in their own classes, in string constants and in
+`META-INF/services`. An application can therefore have its own Woodstox or Bouncy Castle on the class path. No public
+type of the API (`com.aspose.words`) comes from either library. The ten ordinary dependencies are not shaded. The
+26.3.0 jar has the two libraries under their original package names.
+
 Dependency scanners cannot see classes bundled inside a jar, so the manifest lists them in `Bundled-Dependencies`:
-`org.bouncycastle:bc-fips:2.0.0;bcutil-fips:2.0.3;bcpkix-fips:2.0.7, com.fasterxml.woodstox:woodstox-core:6.5.2-aspose`.
+`org.bouncycastle:bc-fips:2.0.0;bcutil-fips:2.0.3;bcpkix-fips:2.0.7 (as com.aspose.words.internal.bouncycastle),
+com.fasterxml.woodstox:woodstox-core:6.5.2-aspose (as com.aspose.words.internal.wstx)`.
 
 The bundled Bouncy Castle FIPS jar is **not the certified FIPS 140 module**. `BuildVersionInfo.getVersion()` reports the
 engine's own version, which is the same as the package version.
@@ -30,6 +38,13 @@ The manifest entry `Upstream-Source-Commit` is the commit the jar was built from
 The entry timestamps of the jars are that commit's date, so the build is reproducible: the same commit gives the same
 bytes. The build takes both from `git`. Outside a git checkout the commit is `unknown` and the timestamps are the
 current time. Nothing in `pom.xml` needs updating for them.
+
+Since 26.4 the javadoc jar documents the public API only, the packages the commercial product documents:
+`com.aspose.words`, `com.aspose.words.ref` and `com.aspose.words.net.*`. Its descriptions come from the .NET
+documentation (the 26.3.0 javadoc jar has signatures only). Members that are public in Java only because the porter
+needed them are marked "Deprecated. Reserved for internal use."; the JDK 8 javadoc cannot leave them out. While it
+builds, javadoc reports thousands of internal types it cannot resolve: the javadoc plugin is given only the public
+source roots on purpose, so these messages are expected.
 
 The jar also carries this project's `LICENSE` and `THIRD-PARTY-NOTICES.md` under `META-INF/aspose-words-foss/`. The Apache-2.0
 `META-INF/LICENSE` at the root of the jar is the bundled Woodstox's own licence text.

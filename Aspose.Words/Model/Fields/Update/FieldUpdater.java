@@ -603,7 +603,7 @@ final class FieldUpdater extends FieldUpdateContextContainer
             return true;
         }
 
-        // WORDSNET-5457 Do not update fields that MS Word does not update.
+        // FIX 5457 Do not update fields that MS Word does not update.
         return (isUpdateInitiatedByLayout() && !isUpdatedWithLayoutInHeaderFooter(context));
     }
 
@@ -677,7 +677,7 @@ final class FieldUpdater extends FieldUpdateContextContainer
         if (ignoreFieldLocale(field))
             return null;
 
-        // WORDSNET-4241 Use the culture specified in the first character of the field code.
+        // FIX 4241 - Use the culture specified in the first character of the field code.
         int languageId = field.getLocaleId();
         if (languageId == RunPr.PROCESS_OR_USER_DEFAULT_LANGUAGE_ID)
             return null;
@@ -1013,7 +1013,7 @@ final class FieldUpdater extends FieldUpdateContextContainer
     {
         Debug.assertTrue(displayContext != null);
 
-        // WORDSNET-18421 This handles situation when a FWR field contains a FCL field.
+        // WORDSNET-18421: This handles situation when a FWR field contains a FCL field.
         /*FieldUpdateResults*/int updateResults = updateField(field, displayContext, isTopmostField);
 
         return getFieldDisplayResultCore(field, updateResults);
@@ -1025,7 +1025,7 @@ final class FieldUpdater extends FieldUpdateContextContainer
         if (fakeResult != null)
             return new FieldDisplayResult(fakeResult, FieldDisplayRangeType.FAKE_RESULT);
 
-        // WORDSNET-6779 Ignore field without separator that somehow reached this point.
+        // FIX 6779 Ignore field without separator that somehow reached this point.
         if (!field.hasSeparator())
             return null;
 

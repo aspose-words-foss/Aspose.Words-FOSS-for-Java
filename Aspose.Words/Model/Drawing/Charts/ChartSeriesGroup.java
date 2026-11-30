@@ -11,16 +11,29 @@ import com.aspose.ArgumentUtil;
 import com.aspose.MathUtil;
 
 
-/// <summary>
-/// Represents properties of a chart series group, that is, the properties of chart series of the same type
-/// associated with the same axes.
-/// </summary>
-/// <remarks>
-/// <para>Combo charts contains multiple chart series groups, with a separate group for each series type.</para>
-/// <para>Also, you can create a chart series group to assign secondary axes to one or more chart series.</para>
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">
-/// Working with Charts</a> documentation article.</para>
-/// </remarks>
+/**
+ * Represents properties of a chart series group, that is, the properties of chart series of the same type associated with the same axes.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Combo charts contains multiple chart series groups, with a separate group for each series type.
+ * </p>
+ * <p>
+ * Also, you can create a chart series group to assign secondary axes to one or more chart series.
+ * </p>
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ * </p>
+ */
 public class ChartSeriesGroup
 {
     /// <summary>
@@ -107,20 +120,29 @@ public class ChartSeriesGroup
         return count;
     }
 
-    /// <summary>
-    /// Gets the type of chart series included in this group.
-    /// </summary>
+    /**
+     * Gets the type of chart series included in this group.
+     *
+     * @return The type of chart series included in this group. The returned value is one of {@link com.aspose.words.ChartSeriesType} constants.
+     */
     public /*ChartSeriesType*/int getSeriesType() { return mDmlChart.getSeriesType(); }
 
-    /// <summary>
-    /// Gets or sets the axis group to which this series group belongs.
-    /// </summary>
+    /**
+     * Gets the axis group to which this series group belongs.
+     *
+     * @return The axis group to which this series group belongs. The returned value is one of {@link com.aspose.words.AxisGroup} constants.
+     */
     public /*AxisGroup*/int getAxisGroup()
     {
         return (!mDmlChart.hasAxis() || (getAxisX() == getPlotArea().getPrimaryXAxis()) || (getAxisY() == getPlotArea().getPrimaryYAxis()))
             ? AxisGroup.PRIMARY
             : AxisGroup.SECONDARY;
     }
+    /**
+     * Sets the axis group to which this series group belongs.
+     *
+     * @param value The axis group to which this series group belongs. The value must be one of {@link com.aspose.words.AxisGroup} constants.
+     */
     public void setAxisGroup(/*AxisGroup*/int value)
     {
         if (getAxisGroup() == value)
@@ -158,19 +180,25 @@ public class ChartSeriesGroup
         }
     }
 
-    /// <summary>
-    /// Provides access to properties of the X axis of this series group.
-    /// </summary>
+    /**
+     * Provides access to properties of the X axis of this series group.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartAxis} value.
+     */
     public ChartAxis getAxisX() { return mDmlChart.getAxisX(); }
 
-    /// <summary>
-    /// Provides access to properties of the Y axis of this series group.
-    /// </summary>
+    /**
+     * Provides access to properties of the Y axis of this series group.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartAxis} value.
+     */
     public ChartAxis getAxisY() { return mDmlChart.getAxisY(); }
 
-    /// <summary>
-    /// Gets a collection of series that belong to this series group.
-    /// </summary>
+    /**
+     * Gets a collection of series that belong to this series group.
+     *
+     * @return A collection of series that belong to this series group.
+     */
     public ChartSeriesCollection getSeries()
     {
         if (mSeriesCollection == null)
@@ -179,20 +207,47 @@ public class ChartSeriesGroup
         return mSeriesCollection;
     }
 
-    /// <summary>
-    /// Gets or sets the percentage of how much the series bars or columns overlap.
-    /// </summary>
-    /// <remarks>
-    /// <para>Applies to series groups of all bar and column types.</para>
-    /// <para>The range of acceptable values is from -100 to 100 inclusive. A value of 0 indicates that there is no
-    /// space between bars/columns. If the value is -100, the distance between bars/columns is equal to their width.
-    /// A value of 100 means that the bars/columns overlap completely.</para>
-    /// </remarks>
+    /**
+     * Gets the percentage of how much the series bars or columns overlap.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applies to series groups of all bar and column types.
+     * </p>
+     * <p>
+     * The range of acceptable values is from -100 to 100 inclusive. A value of 0 indicates that there is no space between bars/columns. If the value is -100, the distance between bars/columns is equal to their width. A value of 100 means that the bars/columns overlap completely.
+     * </p>
+     * </p>
+     *
+     * @return The percentage of how much the series bars or columns overlap.
+     */
     public int getOverlap()
     {
         DmlBarChart barChart = ms.as(mDmlChart, DmlBarChart.class);
         return (barChart != null) ? barChart.getOverlap() : 0;
     }
+    /**
+     * Sets the percentage of how much the series bars or columns overlap.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applies to series groups of all bar and column types.
+     * </p>
+     * <p>
+     * The range of acceptable values is from -100 to 100 inclusive. A value of 0 indicates that there is no space between bars/columns. If the value is -100, the distance between bars/columns is equal to their width. A value of 100 means that the bars/columns overlap completely.
+     * </p>
+     * </p>
+     *
+     * @param value The percentage of how much the series bars or columns overlap.
+     */
     public void setOverlap(int value)
     {
         DmlBarChart barChart = ms.as(mDmlChart, DmlBarChart.class);
@@ -204,16 +259,24 @@ public class ChartSeriesGroup
         barChart.setOverlap(value);
     }
 
-    /// <summary>
-    /// Gets or sets the percentage of gap width between chart elements.
-    /// </summary>
-    /// <remarks>
-    /// <para>Applies only to series groups of the bar, column, pie-of-bar, pie-of-pie, histogram, box&amp;whisker,
-    /// waterfall and funnel types.</para>
-    /// <para>The range of acceptable values is from 0 to 500 inclusive. For bar/column-based series groups, the
-    /// property represents the space between bar clusters as a percentage of their width. For pie-of-pie and
-    /// bar-of-pie charts, this is the space between the primary and secondary sections of the chart.</para>
-    /// </remarks>
+    /**
+     * Gets the percentage of gap width between chart elements.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applies only to series groups of the bar, column, pie-of-bar, pie-of-pie, histogram, box&whisker, waterfall and funnel types.
+     * </p>
+     * <p>
+     * The range of acceptable values is from 0 to 500 inclusive. For bar/column-based series groups, the property represents the space between bar clusters as a percentage of their width. For pie-of-pie and bar-of-pie charts, this is the space between the primary and secondary sections of the chart.
+     * </p>
+     * </p>
+     *
+     * @return The percentage of gap width between chart elements.
+     */
     public int getGapWidth()
     {
         if (!isGapWidthSupported())
@@ -233,6 +296,24 @@ public class ChartSeriesGroup
             ? MathUtil.doubleToInt(axisScaling.getGapWidth().getValue() * 100.0) // Convert to percents.
             : CHART_EX_AUTO_GAP_WIDTH;
     }
+    /**
+     * Sets the percentage of gap width between chart elements.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applies only to series groups of the bar, column, pie-of-bar, pie-of-pie, histogram, box&whisker, waterfall and funnel types.
+     * </p>
+     * <p>
+     * The range of acceptable values is from 0 to 500 inclusive. For bar/column-based series groups, the property represents the space between bar clusters as a percentage of their width. For pie-of-pie and bar-of-pie charts, this is the space between the primary and secondary sections of the chart.
+     * </p>
+     * </p>
+     *
+     * @param value The percentage of gap width between chart elements.
+     */
     public void setGapWidth(int value)
     {
         if (!isGapWidthSupported())
@@ -258,19 +339,47 @@ public class ChartSeriesGroup
         mDmlChart.getAxisX().getScaling().setGapWidth(DoubleOrAutomatic.fromDouble(value / 100d)); // Convert from percents.
     }
 
-    /// <summary>
-    /// Gets or sets the size of the bubbles as a percentage of their default size.
-    /// </summary>
-    /// <remarks>
-    /// <para>Applies only to series groups of the <see cref="ChartSeriesType.Bubble"/> and
-    /// <see cref="ChartSeriesType.Bubble3D"/> types.</para>
-    /// <para>The range of acceptable values is from 0 to 300 inclusive. The default value is 100.</para>
-    /// </remarks>
+    /**
+     * Gets the size of the bubbles as a percentage of their default size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applies only to series groups of the {@link com.aspose.words.ChartSeriesType#BUBBLE} and {@link com.aspose.words.ChartSeriesType#BUBBLE_3_D} types.
+     * </p>
+     * <p>
+     * The range of acceptable values is from 0 to 300 inclusive. The default value is 100.
+     * </p>
+     * </p>
+     *
+     * @return The size of the bubbles as a percentage of their default size.
+     */
     public int getBubbleScale()
     {
         DmlBubbleChart bubbleChart = ms.as(mDmlChart, DmlBubbleChart.class);
         return (bubbleChart != null) ? bubbleChart.getBubbleScale() : 0;
     }
+    /**
+     * Sets the size of the bubbles as a percentage of their default size.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applies only to series groups of the {@link com.aspose.words.ChartSeriesType#BUBBLE} and {@link com.aspose.words.ChartSeriesType#BUBBLE_3_D} types.
+     * </p>
+     * <p>
+     * The range of acceptable values is from 0 to 300 inclusive. The default value is 100.
+     * </p>
+     * </p>
+     *
+     * @param value The size of the bubbles as a percentage of their default size.
+     */
     public void setBubbleScale(int value)
     {
         DmlBubbleChart bubbleChart = ms.as(mDmlChart, DmlBubbleChart.class);
@@ -282,14 +391,24 @@ public class ChartSeriesGroup
         bubbleChart.setBubbleScale(value);
     }
 
-    /// <summary>
-    /// Gets or sets the angle, in degrees, of the first slice of the parent pie chart.
-    /// </summary>
-    /// <remarks>
-    /// <para>Applies to series groups of the <see cref="ChartSeriesType.Pie"/>, <see cref="ChartSeriesType.Pie3D"/>
-    /// and <see cref="ChartSeriesType.Doughnut"/> types.</para>
-    /// <para>The range of acceptable values is from 0 to 360 inclusive. The default value is 0.</para>
-    /// </remarks>
+    /**
+     * Gets the angle, in degrees, of the first slice of the parent pie chart.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applies to series groups of the {@link com.aspose.words.ChartSeriesType#PIE}, {@link com.aspose.words.ChartSeriesType#PIE_3_D} and {@link com.aspose.words.ChartSeriesType#DOUGHNUT} types.
+     * </p>
+     * <p>
+     * The range of acceptable values is from 0 to 360 inclusive. The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @return The angle, in degrees, of the first slice of the parent pie chart.
+     */
     public int getFirstSliceAngle()
     {
         DmlPieChart pieChart = ms.as(mDmlChart, DmlPieChart.class);
@@ -308,6 +427,24 @@ public class ChartSeriesGroup
                 return 0;
         }
     }
+    /**
+     * Sets the angle, in degrees, of the first slice of the parent pie chart.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applies to series groups of the {@link com.aspose.words.ChartSeriesType#PIE}, {@link com.aspose.words.ChartSeriesType#PIE_3_D} and {@link com.aspose.words.ChartSeriesType#DOUGHNUT} types.
+     * </p>
+     * <p>
+     * The range of acceptable values is from 0 to 360 inclusive. The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @param value The angle, in degrees, of the first slice of the parent pie chart.
+     */
     public void setFirstSliceAngle(int value)
     {
         DmlPieChart pieChart = ms.as(mDmlChart, DmlPieChart.class);
@@ -331,18 +468,47 @@ public class ChartSeriesGroup
         }
     }
 
-    /// <summary>
-    /// Gets or sets the hole size of the parent doughnut chart as a percentage.
-    /// </summary>
-    /// <remarks>
-    /// <para>Applies only to series groups of the <see cref="ChartSeriesType.Doughnut"/> type.</para>
-    /// <para>The range of acceptable values is from 0 to 90 inclusive. The default value is 75.</para>
-    /// </remarks>
+    /**
+     * Gets the hole size of the parent doughnut chart as a percentage.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applies only to series groups of the {@link com.aspose.words.ChartSeriesType#DOUGHNUT} type.
+     * </p>
+     * <p>
+     * The range of acceptable values is from 0 to 90 inclusive. The default value is 75.
+     * </p>
+     * </p>
+     *
+     * @return The hole size of the parent doughnut chart as a percentage.
+     */
     public int getDoughnutHoleSize()
     {
         DmlDoughnutChart doughnutChart = ms.as(mDmlChart, DmlDoughnutChart.class);
         return (doughnutChart != null) ? doughnutChart.getHoleSize() : 0;
     }
+    /**
+     * Sets the hole size of the parent doughnut chart as a percentage.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applies only to series groups of the {@link com.aspose.words.ChartSeriesType#DOUGHNUT} type.
+     * </p>
+     * <p>
+     * The range of acceptable values is from 0 to 90 inclusive. The default value is 75.
+     * </p>
+     * </p>
+     *
+     * @param value The hole size of the parent doughnut chart as a percentage.
+     */
     public void setDoughnutHoleSize(int value)
     {
         DmlDoughnutChart doughnutChart = ms.as(mDmlChart, DmlDoughnutChart.class);
@@ -354,19 +520,47 @@ public class ChartSeriesGroup
         doughnutChart.setHoleSize(value);
     }
 
-    /// <summary>
-    /// Gets or sets the size of the pie chart secondary section as a percentage.
-    /// </summary>
-    /// <remarks>
-    /// <para>Applies to series groups of the <see cref="ChartSeriesType.PieOfPie"/> and
-    /// <see cref="ChartSeriesType.PieOfBar"/> types.</para>
-    /// <para>The range of acceptable values is from 5 to 200 inclusive. The default value is 75.</para>
-    /// </remarks>
+    /**
+     * Gets the size of the pie chart secondary section as a percentage.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applies to series groups of the {@link com.aspose.words.ChartSeriesType#PIE_OF_PIE} and {@link com.aspose.words.ChartSeriesType#PIE_OF_BAR} types.
+     * </p>
+     * <p>
+     * The range of acceptable values is from 5 to 200 inclusive. The default value is 75.
+     * </p>
+     * </p>
+     *
+     * @return The size of the pie chart secondary section as a percentage.
+     */
     public int getSecondSectionSize()
     {
         DmlOfPieChart pieChart = ms.as(mDmlChart, DmlOfPieChart.class);
         return (pieChart != null) ? pieChart.getSecondPieSize() : 0;
     }
+    /**
+     * Sets the size of the pie chart secondary section as a percentage.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applies to series groups of the {@link com.aspose.words.ChartSeriesType#PIE_OF_PIE} and {@link com.aspose.words.ChartSeriesType#PIE_OF_BAR} types.
+     * </p>
+     * <p>
+     * The range of acceptable values is from 5 to 200 inclusive. The default value is 75.
+     * </p>
+     * </p>
+     *
+     * @param value The size of the pie chart secondary section as a percentage.
+     */
     public void setSecondSectionSize(int value)
     {
         DmlOfPieChart pieChart = ms.as(mDmlChart, DmlOfPieChart.class);

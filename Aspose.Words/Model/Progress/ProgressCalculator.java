@@ -5,7 +5,7 @@ package com.aspose.words;
 
 // ********* THIS FILE IS AUTO PORTED *********
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 
@@ -19,7 +19,7 @@ class ProgressCalculator
     /// </summary>
     protected ProgressCalculator()
     {
-        StagePercentageMap = new HashMap<Integer, Double>();
+        StagePercentageMap = new LinkedHashMap<Integer, Double>();
     }
 
     /// <summary>

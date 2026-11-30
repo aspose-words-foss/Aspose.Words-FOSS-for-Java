@@ -48,7 +48,7 @@ class NrxFldSimpleReader
         IInline lastInline = ms.as(reader.getCurContainer().getLastChild(), IInline.class);
         RunPr fieldEndRunPr;
 
-        // WORDSNET-5397 andrnosk: Do not take formatting from lastInline if there is delete revision.
+        //WORDSNET-5397 andrnosk: Do not take formatting from lastInline if there is delete revision.
         if (lastInline != null && !lastInline.getRunPr_IInline().hasDeleteRevision())
             fieldEndRunPr = AttrCollectionExtension.deepClone(lastInline.getRunPr_IInline());
         else

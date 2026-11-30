@@ -10,15 +10,21 @@ import com.aspose.ms.System.Collections.msArrayList;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// Represents collection of <see cref="Forms2OleControl"/> objects.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-ole-objects/">Working with Ole Objects</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents collection of {@link com.aspose.words.Forms2OleControl} objects.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-ole-objects/">
+ * Working with Ole Objects
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class Forms2OleControlCollection implements Iterable<Forms2OleControl>
 {
-    /// <summary>
-    /// Gets enumerator.
-    /// </summary>
+    /**
+     * Gets enumerator.
+     */
     public Iterator<Forms2OleControl> iterator()
     {
         return mItems.iterator();
@@ -39,14 +45,18 @@ public class Forms2OleControlCollection implements Iterable<Forms2OleControl>
         return control;
     }
 
-    /// <summary>
-    /// Gets <see cref="Forms2OleControl" /> object at a specified index.
-    /// </summary>
+    /**
+     * Gets {@link com.aspose.words.Forms2OleControl} object at a specified index.
+     *
+     * @return {@link com.aspose.words.Forms2OleControl} object at a specified index.
+     */
     public Forms2OleControl get(int index) { return mItems.get(index); }
 
-    /// <summary>
-    /// Gets count of objects in the collection.
-    /// </summary>
+    /**
+     * Gets count of objects in the collection.
+     *
+     * @return Count of objects in the collection.
+     */
     public int getCount() { return mItems.size(); }
 
     /// <summary>

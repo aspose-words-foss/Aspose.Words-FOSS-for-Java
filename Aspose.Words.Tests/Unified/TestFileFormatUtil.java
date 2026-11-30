@@ -67,7 +67,7 @@ public class TestFileFormatUtil
 
 
     /// <summary>
-    /// WORDSNET-5527 Behavior changed! Now this file is considered as not Html. There are too few Html specific features.
+    /// Defect Jira 5527 (fixed) - Behavior changed! Now this file is considered as not Html. There are too few Html specific features.
     /// </summary>
     @Test
     public void testJira5527B() throws Exception
@@ -83,7 +83,7 @@ public class TestFileFormatUtil
 
 
     /// <summary>
-    /// WORDSNET-7954 Content from Text file is not read during loading into DOM. The issue was in incorrect work of MhtmlDetector
+    /// Defect Jira 7954 - Content from Text file is not read during loading into DOM. The issue was in incorrect work of MhtmlDetector
     /// </summary>
     @Test
     public void testJira7954() throws Exception
@@ -94,7 +94,7 @@ public class TestFileFormatUtil
     }
 
     /// <summary>
-    /// WORDSNET-5987 Add utility methods FileFormatUtil.ContentTypeToLoadFormat(string contentType),
+    /// Defect Jira 5987 (fixed) - Add utility methods FileFormatUtil.ContentTypeToLoadFormat(string contentType),
     /// FileFormatUtil.ContentTypeToSaveFormat(string contentType).
     /// </summary>
     @Test
@@ -199,7 +199,7 @@ public class TestFileFormatUtil
 
 
     /// <summary>
-    /// Relates to WORDSNET-25454
+    /// Relates to WORDSNET-25454.
     /// Checks file format detection in addition to main test <see cref="TestOther.Test25454"/>.
     /// </summary>
     @Test
@@ -209,7 +209,7 @@ public class TestFileFormatUtil
     }
 
     /// <summary>
-    /// Relates to WORDSNET-25454
+    /// Relates to WORDSNET-25454.
     /// Checks file format detection in addition to main test <see cref="TestOther.Test25454A"/>.
     /// </summary>
     @Test

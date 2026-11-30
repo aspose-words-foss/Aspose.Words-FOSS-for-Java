@@ -70,7 +70,7 @@ class ListLabelUpdater extends ListItemProcessor
     {
         mCurrentParagraphs.push(new ParagraphProcessingState(para));
 
-        // WORDSNET-18475 Restart from a specific list level.
+        // FIX 18475 Restart from a specific list level.
         if (para.isListItem())
         {
             int listId = para.getListFormat().getListId();
@@ -156,7 +156,7 @@ class ListLabelUpdater extends ListItemProcessor
         if (isCurrentParagraphProcessed())
             return;
 
-        // WORDSNET-18309 When in field, update list labels for the topmost fields only.
+        // FIX 18309. When in field, update list labels for the topmost fields only.
         if (isInField() && !isInTopmostFieldResult())
             return;
 
@@ -203,7 +203,7 @@ class ListLabelUpdater extends ListItemProcessor
     private boolean isInTopmostFieldResult()
     {
         // We are in field result if FieldSeparator is at top of stack.
-        // WORDSNET-18309 mFieldChars.Count == 2 - means we are in the topmost field result.
+        // FIX 18309. mFieldChars.Count == 2 - means we are in the topmost field result.
         return (mFieldChars.getCount() == 2) && (getCurrentFieldChar().getNodeType() == NodeType.FIELD_SEPARATOR);
     }
 

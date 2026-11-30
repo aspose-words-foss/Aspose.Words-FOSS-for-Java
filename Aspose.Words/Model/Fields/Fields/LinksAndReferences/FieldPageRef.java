@@ -10,13 +10,24 @@ import com.aspose.ms.System.msString;
 import com.aspose.StringUtil;
 
 
-/// <summary>
-/// Implements the PAGEREF field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Inserts the number of the page containing the specified bookmark for a cross-reference.
-/// </remarks>
+/**
+ * Implements the PAGEREF field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Inserts the number of the page containing the specified bookmark for a cross-reference.
+ * </p>
+ */
 public class FieldPageRef extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -103,24 +114,49 @@ public class FieldPageRef extends Field implements IFieldCodeTokenInfoProvider
     }
     void setBookmarkNode(Node value) { mBookmarkNode = value; }
 
-    /// <summary>
-    /// Gets or sets the name of the bookmark.
-    /// </summary>
+    /**
+     * Gets the name of the bookmark.
+     *
+     * @return The name of the bookmark.
+     */
     public String getBookmarkName() { return getFieldCodeCache().getArgumentAsString(BOOKMARK_NAME_ARGUMENT_INDEX); }
+    /**
+     * Sets the name of the bookmark.
+     *
+     * @param value The name of the bookmark.
+     */
     public void setBookmarkName(String value) throws Exception { getFieldCodeCache().setArgument(BOOKMARK_NAME_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert a hyperlink to the bookmarked paragraph.
-    /// </summary>
+    /**
+     * Gets whether to insert a hyperlink to the bookmarked paragraph.
+     *
+     * @return Whether to insert a hyperlink to the bookmarked paragraph.
+     */
     public boolean getInsertHyperlink() { return getFieldCodeCache().hasSwitch(INSERT_HYPERLINK_SWITCH); }
+    /**
+     * Sets whether to insert a hyperlink to the bookmarked paragraph.
+     *
+     * @param value Whether to insert a hyperlink to the bookmarked paragraph.
+     */
     public void setInsertHyperlink(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_HYPERLINK_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert a relative position of the bookmarked paragraph.
-    /// </summary>
+    /**
+     * Gets whether to insert a relative position of the bookmarked paragraph.
+     *
+     * @return Whether to insert a relative position of the bookmarked paragraph.
+     */
     public boolean getInsertRelativePosition() { return getFieldCodeCache().hasSwitch(INSERT_RELATIVE_POSITION_SWITCH); }
+    /**
+     * Sets whether to insert a relative position of the bookmarked paragraph.
+     *
+     * @param value Whether to insert a relative position of the bookmarked paragraph.
+     */
     public void setInsertRelativePosition(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_RELATIVE_POSITION_SWITCH, value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

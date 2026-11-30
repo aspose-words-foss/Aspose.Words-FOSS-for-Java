@@ -10,13 +10,24 @@ import com.aspose.StringUtil;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// Implements the NOTEREF field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Inserts the mark of the footnote or endnote that is marked by the specified bookmark.
-/// </remarks>
+/**
+ * Implements the NOTEREF field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Inserts the mark of the footnote or endnote that is marked by the specified bookmark.
+ * </p>
+ */
 public class FieldNoteRef extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -41,31 +52,62 @@ public class FieldNoteRef extends Field implements IFieldCodeTokenInfoProvider
         return new FieldUpdateActionApplyResult(this, new NodeRangeFieldResult(nodeRange));
     }
 
-    /// <summary>
-    /// Gets or sets the name of the bookmark.
-    /// </summary>
+    /**
+     * Gets the name of the bookmark.
+     *
+     * @return The name of the bookmark.
+     */
     public String getBookmarkName() { return getFieldCodeCache().getArgumentAsString(BOOKMARK_NAME_ARGUMENT_INDEX); }
+    /**
+     * Sets the name of the bookmark.
+     *
+     * @param value The name of the bookmark.
+     */
     public void setBookmarkName(String value) throws Exception { getFieldCodeCache().setArgument(BOOKMARK_NAME_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Inserts the reference mark with the same character formatting as the Footnote Reference
-    /// or Endnote Reference style.
-    /// </summary>
+    /**
+     * Inserts the reference mark with the same character formatting as the Footnote Reference or Endnote Reference style.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getInsertReferenceMark() { return getFieldCodeCache().hasSwitch(INSERT_REFERENCE_MARK_SWITCH); }
+    /**
+     * Inserts the reference mark with the same character formatting as the Footnote Reference or Endnote Reference style.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setInsertReferenceMark(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_REFERENCE_MARK_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert a hyperlink to the bookmarked paragraph.
-    /// </summary>
+    /**
+     * Gets whether to insert a hyperlink to the bookmarked paragraph.
+     *
+     * @return Whether to insert a hyperlink to the bookmarked paragraph.
+     */
     public boolean getInsertHyperlink() { return getFieldCodeCache().hasSwitch(INSERT_HYPERLINK_SWITCH); }
+    /**
+     * Sets whether to insert a hyperlink to the bookmarked paragraph.
+     *
+     * @param value Whether to insert a hyperlink to the bookmarked paragraph.
+     */
     public void setInsertHyperlink(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_HYPERLINK_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert a relative position of the bookmarked paragraph.
-    /// </summary>
+    /**
+     * Gets whether to insert a relative position of the bookmarked paragraph.
+     *
+     * @return Whether to insert a relative position of the bookmarked paragraph.
+     */
     public boolean getInsertRelativePosition() { return getFieldCodeCache().hasSwitch(INSERT_RELATIVE_POSITION_SWITCH); }
+    /**
+     * Sets whether to insert a relative position of the bookmarked paragraph.
+     *
+     * @param value Whether to insert a relative position of the bookmarked paragraph.
+     */
     public void setInsertRelativePosition(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_RELATIVE_POSITION_SWITCH, value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

@@ -12,7 +12,7 @@ import com.aspose.ms.System.msString;
 import com.aspose.ms.System.StringSplitOptions;
 import com.aspose.ms.System.StringComparison;
 import com.aspose.ms.System.Collections.msDictionary;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.words.ref.RefBoolean;
 
 
@@ -230,7 +230,7 @@ class StyleFinder extends FieldParagraphFinder
 
     private boolean compareStyle(AttrCollection attrs, boolean isParaPr)
     {
-        // WORDSNET-7376 Look for style by name or by index.
+        // FIX 7376: Look for style by name or by index.
         int key = isParaPr ? ParaAttr.ISTD : FontAttr.ISTD;
         int istd = (/*int*/Integer)attrs.fetchAttr(key);
         if (mIstd != Integer.MIN_VALUE)
@@ -246,11 +246,11 @@ class StyleFinder extends FieldParagraphFinder
         if (compareWithStyleName(style.getName()))
             return true;
 
-        // WORDSNET-9885 Search for style by name that includes the alias.
+        // FIX 9885: Search for style by name that includes the alias.
         if (compareWithStyleName(style.getNameWithAliases()))
             return true;
 
-        // WORDSNET-9953 Search for style by styles aliases.
+        // FIX 9953: Search for style by styles aliases.
         for (String alias : style.getAliasesInternal())
         {
             if (compareWithStyleName(alias))
@@ -370,7 +370,7 @@ class StyleFinder extends FieldParagraphFinder
     private /*final*/ String[] mStyleNameParts;
     private /*final*/ String[] mInvariantStyleNameParts;
     private /*final*/ int mIstd;
-    private /*final*/ HashMap<String, Boolean> mCaseSensitiveCache = new HashMap<String, Boolean>();
+    private /*final*/ LinkedHashMap<String, Boolean> mCaseSensitiveCache = new LinkedHashMap<String, Boolean>();
 
     private boolean mIsForwardDirection;
     private StyleSearchResult mResult;

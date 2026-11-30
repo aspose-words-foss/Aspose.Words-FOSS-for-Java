@@ -5,7 +5,7 @@ package com.aspose.words;
 
 // ********* THIS FILE IS AUTO PORTED *********
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.Debug;
 import com.aspose.StringUtil;
@@ -113,8 +113,8 @@ abstract class CssSelector
     /// <summary>
     /// The list of the attributes whose values should be compared by selectors in a case-insensitive way.
     /// </summary>
-    private static /*final*/ HashMap<String, Boolean> G_NAMES_OF_ATTRIBUTES_WITH_CASE_INSENSITIVE_VALUES =
-        new HashMap<String, Boolean>();
+    private static /*final*/ LinkedHashMap<String, Boolean> G_NAMES_OF_ATTRIBUTES_WITH_CASE_INSENSITIVE_VALUES =
+        new LinkedHashMap<String, Boolean>();
     static/* CssSelector()*/
     {
         //>>>>>>>> #region  Names of attributes whose values are case-insensitive
@@ -174,7 +174,7 @@ abstract class CssSelector
         //<<<<<<<< #endregion 
 
         // Attribute names are placed into a hash table for performance reasons.
-        G_NAMES_OF_ATTRIBUTES_WITH_CASE_INSENSITIVE_VALUES = new HashMap<String, Boolean>();
+        G_NAMES_OF_ATTRIBUTES_WITH_CASE_INSENSITIVE_VALUES = new LinkedHashMap<String, Boolean>();
         for (String name : names)
         {
             msDictionary.add(G_NAMES_OF_ATTRIBUTES_WITH_CASE_INSENSITIVE_VALUES, name, false);

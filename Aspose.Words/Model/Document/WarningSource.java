@@ -6,156 +6,156 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the module that produces a warning during document loading or saving.
-/// </summary>
+/**
+ * Specifies the module that produces a warning during document loading or saving.
+ */
 public /*enum*/ final class WarningSource
 {
     private WarningSource(){}
     
-    /// <summary>
-    /// The warning source is not specified.
-    /// </summary>
+    /**
+     * The warning source is not specified.
+     */
     public static final int UNKNOWN = 0;
 
-    /// <summary>
-    /// Module that builds a document layout.
-    /// </summary>
+    /**
+     * Module that builds a document layout.
+     */
     public static final int LAYOUT = 1;
 
-    /// <summary>
-    /// Module that renders DrawingML shapes.
-    /// </summary>
+    /**
+     * Module that renders DrawingML shapes.
+     */
     public static final int DRAWING_ML = 2;
 
-    /// <summary>
-    /// Module that renders OfficeMath.
-    /// </summary>
+    /**
+     * Module that renders OfficeMath.
+     */
     public static final int OFFICE_MATH = 3;
 
-    /// <summary>
-    /// Module that renders ordinary shapes.
-    /// </summary>
+    /**
+     * Module that renders ordinary shapes.
+     */
     public static final int SHAPES = 4;
 
-    /// <summary>
-    /// Module that renders metafiles.
-    /// </summary>
+    /**
+     * Module that renders metafiles.
+     */
     public static final int METAFILE = 5;
 
-    /// <summary>
-    /// Module that renders XPS.
-    /// </summary>
+    /**
+     * Module that renders XPS.
+     */
     public static final int XPS = 6;
 
-    /// <summary>
-    /// Module that renders PDF.
-    /// </summary>
+    /**
+     * Module that renders PDF.
+     */
     public static final int PDF = 7;
 
-    /// <summary>
-    /// Module that renders images.
-    /// </summary>
+    /**
+     * Module that renders images.
+     */
     public static final int IMAGE = 8;
 
-    /// <summary>
-    /// Module that reads/writes DOCX files.
-    /// </summary>
+    /**
+     * Module that reads/writes DOCX files.
+     */
     public static final int DOCX = 9;
 
-    /// <summary>
-    /// Module that reads/writes binary DOC files.
-    /// </summary>
+    /**
+     * Module that reads/writes binary DOC files.
+     */
     public static final int DOC = 10;
 
-    /// <summary>
-    /// Module that reads/writes plaintext files.
-    /// </summary>
+    /**
+     * Module that reads/writes plaintext files.
+     */
     public static final int TEXT = 11;
 
-    /// <summary>
-    /// Module that reads/writes RTF files.
-    /// </summary>
+    /**
+     * Module that reads/writes RTF files.
+     */
     public static final int RTF = 12;
 
-    /// <summary>
-    /// Module that reads/writes WML files.
-    /// </summary>
+    /**
+     * Module that reads/writes WML files.
+     */
     public static final int WORD_ML = 13;
 
-    /// <summary>
-    /// Common modules that are shared between DOCX/WML reader/writer modules.
-    /// </summary>
+    /**
+     * Common modules that are shared between DOCX/WML reader/writer modules.
+     */
     public static final int NRX = 14;
 
-    /// <summary>
-    /// Module that reads/writes ODT files.
-    /// </summary>
+    /**
+     * Module that reads/writes ODT files.
+     */
     public static final int ODT = 15;
 
-    /// <summary>
-    /// Module that reads/writes HTML/MHTML files.
-    /// </summary>
+    /**
+     * Module that reads/writes HTML/MHTML files.
+     */
     public static final int HTML = 16;
 
-    /// <summary>
-    /// Module that verifies model consistency and validity.
-    /// </summary>
+    /**
+     * Module that verifies model consistency and validity.
+     */
     public static final int VALIDATOR = 17;
 
-    /// <summary>
-    /// Module that reads/writes Xaml files.
-    /// </summary>
+    /**
+     * Module that reads/writes Xaml files.
+     */
     public static final int XAML = 18;
 
-    /// <summary>
-    /// Module that reads Svm files.
-    /// </summary>
+    /**
+     * Module that reads Svm files.
+     */
     public static final int SVM = 19;
 
-    /// <summary>
-    /// Module that reads W3C MathML files.
-    /// </summary>
+    /**
+     * Module that reads W3C MathML files.
+     */
     public static final int MATH_ML = 20;
 
-    /// <summary>
-    /// Module that reads font files.
-    /// </summary>
+    /**
+     * Module that reads font files.
+     */
     public static final int FONT = 21;
 
-    /// <summary>
-    /// Module that reads SVG files.
-    /// </summary>
+    /**
+     * Module that reads SVG files.
+     */
     public static final int SVG = 22;
 
-    /// <summary>
-    /// Module that reads/writes Markdown files.
-    /// </summary>
+    /**
+     * Module that reads/writes Markdown files.
+     */
     public static final int MARKDOWN = 23;
 
-    /// <summary>
-    /// Module that reads CHM files.
-    /// </summary>
+    /**
+     * Module that reads CHM files.
+     */
     public static final int CHM = 24;
 
-    /// <summary>
-    /// Module that reads/writes EPUB files.
-    /// </summary>
+    /**
+     * Module that reads/writes EPUB files.
+     */
     public static final int EPUB = 25;
 
-    /// <summary>
-    /// Module that reads XML files.
-    /// </summary>
+    /**
+     * Module that reads XML files.
+     */
     public static final int XML = 26;
 
-    /// <summary>
-    /// Module that writes XLSX files.
-    /// </summary>
+    /**
+     * Module that writes XLSX files.
+     */
     public static final int XLSX = 27;
 
-    /// <summary>
-    /// Module that writes Docling JSON files.
-    /// </summary>
+    /**
+     * Module that writes Docling JSON files.
+     */
     public static final int DOCLING = 28;
     
     /// <summary>

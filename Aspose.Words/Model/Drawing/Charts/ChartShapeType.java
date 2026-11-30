@@ -6,765 +6,767 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the shape type of chart elements.
-/// </summary>
-/// <seealso cref="ChartFormat.ShapeType"/>
+/**
+ * Specifies the shape type of chart elements.
+ *
+ * @see com.aspose.words.ChartFormat#getShapeType()
+ * @see com.aspose.words.ChartFormat#setShapeType(int)
+ */
 public /*enum*/ final class ChartShapeType
 {
     private ChartShapeType(){}
     
-    /// <summary>
-    /// Indicates that a shape is not defined for the chart element.
-    /// </summary>
+    /**
+     * Indicates that a shape is not defined for the chart element.
+     */
     public static final int DEFAULT = 0;
-    /// <summary>
-    /// Rectangle.
-    /// </summary>
+    /**
+     * Rectangle.
+     */
     public static final int RECTANGLE = 1;
-    /// <summary>
-    /// Rounded rectangle.
-    /// </summary>
+    /**
+     * Rounded rectangle.
+     */
     public static final int ROUND_RECTANGLE = 2;
-    /// <summary>
-    /// Ellipse.
-    /// </summary>
+    /**
+     * Ellipse.
+     */
     public static final int ELLIPSE = 3;
-    /// <summary>
-    /// Diamond.
-    /// </summary>
+    /**
+     * Diamond.
+     */
     public static final int DIAMOND = 4;
-    /// <summary>
-    /// Triangle.
-    /// </summary>
+    /**
+     * Triangle.
+     */
     public static final int TRIANGLE = 5;
-    /// <summary>
-    /// Right triangle.
-    /// </summary>
+    /**
+     * Right triangle.
+     */
     public static final int RIGHT_TRIANGLE = 6;
-    /// <summary>
-    /// Parallelogram.
-    /// </summary>
+    /**
+     * Parallelogram.
+     */
     public static final int PARALLELOGRAM = 7;
-    /// <summary>
-    /// Trapezoid.
-    /// </summary>
+    /**
+     * Trapezoid.
+     */
     public static final int TRAPEZOID = 8;
-    /// <summary>
-    /// Hexagon.
-    /// </summary>
+    /**
+     * Hexagon.
+     */
     public static final int HEXAGON = 9;
-    /// <summary>
-    /// Octagon.
-    /// </summary>
+    /**
+     * Octagon.
+     */
     public static final int OCTAGON = 10;
-    /// <summary>
-    /// Plus.
-    /// </summary>
+    /**
+     * Plus.
+     */
     public static final int PLUS = 11;
-    /// <summary>
-    /// Star.
-    /// </summary>
+    /**
+     * Star.
+     */
     public static final int STAR = 12;
-    /// <summary>
-    /// Arrow.
-    /// </summary>
+    /**
+     * Arrow.
+     */
     public static final int ARROW = 13;
-    /// <summary>
-    /// Home plate.
-    /// </summary>
+    /**
+     * Home plate.
+     */
     public static final int HOME_PLATE = 14;
-    /// <summary>
-    /// Cube.
-    /// </summary>
+    /**
+     * Cube.
+     */
     public static final int CUBE = 15;
-    /// <summary>
-    /// Arc.
-    /// </summary>
+    /**
+     * Arc.
+     */
     public static final int ARC = 16;
-    /// <summary>
-    /// Line.
-    /// </summary>
+    /**
+     * Line.
+     */
     public static final int LINE = 17;
-    /// <summary>
-    /// Plaque.
-    /// </summary>
+    /**
+     * Plaque.
+     */
     public static final int PLAQUE = 18;
-    /// <summary>
-    /// Can.
-    /// </summary>
+    /**
+     * Can.
+     */
     public static final int CAN = 19;
-    /// <summary>
-    /// Donut.
-    /// </summary>
+    /**
+     * Donut.
+     */
     public static final int DONUT = 20;
-    /// <summary>
-    /// Straight connector 1.
-    /// </summary>
+    /**
+     * Straight connector 1.
+     */
     public static final int STRAIGHT_CONNECTOR_1 = 21;
-    /// <summary>
-    /// Bent connector 2.
-    /// </summary>
+    /**
+     * Bent connector 2.
+     */
     public static final int BENT_CONNECTOR_2 = 22;
-    /// <summary>
-    /// Bent connector 3.
-    /// </summary>
+    /**
+     * Bent connector 3.
+     */
     public static final int BENT_CONNECTOR_3 = 23;
-    /// <summary>
-    /// Bent connector 4.
-    /// </summary>
+    /**
+     * Bent connector 4.
+     */
     public static final int BENT_CONNECTOR_4 = 24;
-    /// <summary>
-    /// Bent connector 5.
-    /// </summary>
+    /**
+     * Bent connector 5.
+     */
     public static final int BENT_CONNECTOR_5 = 25;
-    /// <summary>
-    /// Curved connector 2.
-    /// </summary>
+    /**
+     * Curved connector 2.
+     */
     public static final int CURVED_CONNECTOR_2 = 26;
-    /// <summary>
-    /// Curved connector 3.
-    /// </summary>
+    /**
+     * Curved connector 3.
+     */
     public static final int CURVED_CONNECTOR_3 = 27;
-    /// <summary>
-    /// Curved connector 4.
-    /// </summary>
+    /**
+     * Curved connector 4.
+     */
     public static final int CURVED_CONNECTOR_4 = 28;
-    /// <summary>
-    /// Curved connector 5.
-    /// </summary>
+    /**
+     * Curved connector 5.
+     */
     public static final int CURVED_CONNECTOR_5 = 29;
-    /// <summary>
-    /// Callout 1.
-    /// </summary>
+    /**
+     * Callout 1.
+     */
     public static final int CALLOUT_1 = 30;
-    /// <summary>
-    /// Callout 2.
-    /// </summary>
+    /**
+     * Callout 2.
+     */
     public static final int CALLOUT_2 = 31;
-    /// <summary>
-    /// Callout 3.
-    /// </summary>
+    /**
+     * Callout 3.
+     */
     public static final int CALLOUT_3 = 32;
-    /// <summary>
-    /// Accent callout 1.
-    /// </summary>
+    /**
+     * Accent callout 1.
+     */
     public static final int ACCENT_CALLOUT_1 = 33;
-    /// <summary>
-    /// Accent callout 2.
-    /// </summary>
+    /**
+     * Accent callout 2.
+     */
     public static final int ACCENT_CALLOUT_2 = 34;
-    /// <summary>
-    /// Accent callout 3.
-    /// </summary>
+    /**
+     * Accent callout 3.
+     */
     public static final int ACCENT_CALLOUT_3 = 35;
-    /// <summary>
-    /// Callout with border 1.
-    /// </summary>
+    /**
+     * Callout with border 1.
+     */
     public static final int BORDER_CALLOUT_1 = 36;
-    /// <summary>
-    /// Callout with border 2.
-    /// </summary>
+    /**
+     * Callout with border 2.
+     */
     public static final int BORDER_CALLOUT_2 = 37;
-    /// <summary>
-    /// Callout with border 3.
-    /// </summary>
+    /**
+     * Callout with border 3.
+     */
     public static final int BORDER_CALLOUT_3 = 38;
-    /// <summary>
-    /// Accent callout with border 1.
-    /// </summary>
+    /**
+     * Accent callout with border 1.
+     */
     public static final int ACCENT_BORDER_CALLOUT_1 = 39;
-    /// <summary>
-    /// Accent callout with border 2.
-    /// </summary>
+    /**
+     * Accent callout with border 2.
+     */
     public static final int ACCENT_BORDER_CALLOUT_2 = 40;
-    /// <summary>
-    /// Accent callout with border 3.
-    /// </summary>
+    /**
+     * Accent callout with border 3.
+     */
     public static final int ACCENT_BORDER_CALLOUT_3 = 41;
-    /// <summary>
-    /// Ribbon.
-    /// </summary>
+    /**
+     * Ribbon.
+     */
     public static final int RIBBON = 42;
-    /// <summary>
-    /// Ribbon 2.
-    /// </summary>
+    /**
+     * Ribbon 2.
+     */
     public static final int RIBBON_2 = 43;
-    /// <summary>
-    /// Chevron.
-    /// </summary>
+    /**
+     * Chevron.
+     */
     public static final int CHEVRON = 44;
-    /// <summary>
-    /// Pentagon.
-    /// </summary>
+    /**
+     * Pentagon.
+     */
     public static final int PENTAGON = 45;
-    /// <summary>
-    /// No smoking.
-    /// </summary>
+    /**
+     * No smoking.
+     */
     public static final int NO_SMOKING = 46;
-    /// <summary>
-    /// Four pointed star.
-    /// </summary>
+    /**
+     * Four pointed star.
+     */
     public static final int SEAL_4 = 47;
-    /// <summary>
-    /// Six pointed star.
-    /// </summary>
+    /**
+     * Six pointed star.
+     */
     public static final int SEAL_6 = 48;
-    /// <summary>
-    /// Seven pointed star.
-    /// </summary>
+    /**
+     * Seven pointed star.
+     */
     public static final int SEAL_7 = 49;
-    /// <summary>
-    /// Eight pointed star.
-    /// </summary>
+    /**
+     * Eight pointed star.
+     */
     public static final int SEAL_8 = 50;
-    /// <summary>
-    /// Ten pointed star.
-    /// </summary>
+    /**
+     * Ten pointed star.
+     */
     public static final int SEAL_10 = 51;
-    /// <summary>
-    /// Twelve pointed star.
-    /// </summary>
+    /**
+     * Twelve pointed star.
+     */
     public static final int SEAL_12 = 52;
-    /// <summary>
-    /// Sixteen pointed star.
-    /// </summary>
+    /**
+     * Sixteen pointed star.
+     */
     public static final int SEAL_16 = 53;
-    /// <summary>
-    /// Twenty-four pointed star.
-    /// </summary>
+    /**
+     * Twenty-four pointed star.
+     */
     public static final int SEAL_24 = 54;
-    /// <summary>
-    /// Thirty-two pointed star.
-    /// </summary>
+    /**
+     * Thirty-two pointed star.
+     */
     public static final int SEAL_32 = 55;
-    /// <summary>
-    /// Callout wedge rectangle.
-    /// </summary>
+    /**
+     * Callout wedge rectangle.
+     */
     public static final int WEDGE_RECT_CALLOUT = 56;
-    /// <summary>
-    /// Callout wedge round rectangle.
-    /// </summary>
+    /**
+     * Callout wedge round rectangle.
+     */
     public static final int WEDGE_R_RECT_CALLOUT = 57;
-    /// <summary>
-    /// Callout wedge ellipse.
-    /// </summary>
+    /**
+     * Callout wedge ellipse.
+     */
     public static final int WEDGE_ELLIPSE_CALLOUT = 58;
-    /// <summary>
-    /// Wave.
-    /// </summary>
+    /**
+     * Wave.
+     */
     public static final int WAVE = 59;
-    /// <summary>
-    /// Folded corner.
-    /// </summary>
+    /**
+     * Folded corner.
+     */
     public static final int FOLDED_CORNER = 60;
-    /// <summary>
-    /// Left arrow.
-    /// </summary>
+    /**
+     * Left arrow.
+     */
     public static final int LEFT_ARROW = 61;
-    /// <summary>
-    /// Down arrow.
-    /// </summary>
+    /**
+     * Down arrow.
+     */
     public static final int DOWN_ARROW = 62;
-    /// <summary>
-    /// Up  arrow.
-    /// </summary>
+    /**
+     * Up arrow.
+     */
     public static final int UP_ARROW = 63;
-    /// <summary>
-    /// Left and right arrow.
-    /// </summary>
+    /**
+     * Left and right arrow.
+     */
     public static final int LEFT_RIGHT_ARROW = 64;
-    /// <summary>
-    /// Up and down arrow.
-    /// </summary>
+    /**
+     * Up and down arrow.
+     */
     public static final int UP_DOWN_ARROW = 65;
-    /// <summary>
-    /// Irregular seal 1.
-    /// </summary>
+    /**
+     * Irregular seal 1.
+     */
     public static final int IRREGULAR_SEAL_1 = 66;
-    /// <summary>
-    /// Irregular seal 2.
-    /// </summary>
+    /**
+     * Irregular seal 2.
+     */
     public static final int IRREGULAR_SEAL_2 = 67;
-    /// <summary>
-    /// Lightning bolt.
-    /// </summary>
+    /**
+     * Lightning bolt.
+     */
     public static final int LIGHTNING_BOLT = 68;
-    /// <summary>
-    /// Heart.
-    /// </summary>
+    /**
+     * Heart.
+     */
     public static final int HEART = 69;
-    /// <summary>
-    /// Quad arrow.
-    /// </summary>
+    /**
+     * Quad arrow.
+     */
     public static final int QUAD_ARROW = 70;
-    /// <summary>
-    /// Callout left arrow.
-    /// </summary>
+    /**
+     * Callout left arrow.
+     */
     public static final int LEFT_ARROW_CALLOUT = 71;
-    /// <summary>
-    /// Callout right arrow.
-    /// </summary>
+    /**
+     * Callout right arrow.
+     */
     public static final int RIGHT_ARROW_CALLOUT = 72;
-    /// <summary>
-    /// Callout up arrow.
-    /// </summary>
+    /**
+     * Callout up arrow.
+     */
     public static final int UP_ARROW_CALLOUT = 73;
-    /// <summary>
-    /// Callout down arrow.
-    /// </summary>
+    /**
+     * Callout down arrow.
+     */
     public static final int DOWN_ARROW_CALLOUT = 74;
-    /// <summary>
-    /// Callout left and right arrow.
-    /// </summary>
+    /**
+     * Callout left and right arrow.
+     */
     public static final int LEFT_RIGHT_ARROW_CALLOUT = 75;
-    /// <summary>
-    /// Callout up and down arrow.
-    /// </summary>
+    /**
+     * Callout up and down arrow.
+     */
     public static final int UP_DOWN_ARROW_CALLOUT = 76;
-    /// <summary>
-    /// Callout quad arrow.
-    /// </summary>
+    /**
+     * Callout quad arrow.
+     */
     public static final int QUAD_ARROW_CALLOUT = 77;
-    /// <summary>
-    /// Bevel.
-    /// </summary>
+    /**
+     * Bevel.
+     */
     public static final int BEVEL = 78;
-    /// <summary>
-    /// Left bracket.
-    /// </summary>
+    /**
+     * Left bracket.
+     */
     public static final int LEFT_BRACKET = 79;
-    /// <summary>
-    /// Right bracket.
-    /// </summary>
+    /**
+     * Right bracket.
+     */
     public static final int RIGHT_BRACKET = 80;
-    /// <summary>
-    /// Left brace.
-    /// </summary>
+    /**
+     * Left brace.
+     */
     public static final int LEFT_BRACE = 81;
-    /// <summary>
-    /// Right brace.
-    /// </summary>
+    /**
+     * Right brace.
+     */
     public static final int RIGHT_BRACE = 82;
-    /// <summary>
-    /// Left up arrow.
-    /// </summary>
+    /**
+     * Left up arrow.
+     */
     public static final int LEFT_UP_ARROW = 83;
-    /// <summary>
-    /// Bent up arrow.
-    /// </summary>
+    /**
+     * Bent up arrow.
+     */
     public static final int BENT_UP_ARROW = 84;
-    /// <summary>
-    /// Bent arrow.
-    /// </summary>
+    /**
+     * Bent arrow.
+     */
     public static final int BENT_ARROW = 85;
-    /// <summary>
-    /// Striped right arrow.
-    /// </summary>
+    /**
+     * Striped right arrow.
+     */
     public static final int STRIPED_RIGHT_ARROW = 86;
-    /// <summary>
-    /// Notched right arrow.
-    /// </summary>
+    /**
+     * Notched right arrow.
+     */
     public static final int NOTCHED_RIGHT_ARROW = 87;
-    /// <summary>
-    /// Block arc.
-    /// </summary>
+    /**
+     * Block arc.
+     */
     public static final int BLOCK_ARC = 88;
-    /// <summary>
-    /// Smiley face.
-    /// </summary>
+    /**
+     * Smiley face.
+     */
     public static final int SMILEY_FACE = 89;
-    /// <summary>
-    /// Vertical scroll.
-    /// </summary>
+    /**
+     * Vertical scroll.
+     */
     public static final int VERTICAL_SCROLL = 90;
-    /// <summary>
-    /// Horizontal scroll.
-    /// </summary>
+    /**
+     * Horizontal scroll.
+     */
     public static final int HORIZONTAL_SCROLL = 91;
-    /// <summary>
-    /// Circular arrow.
-    /// </summary>
+    /**
+     * Circular arrow.
+     */
     public static final int CIRCULAR_ARROW = 92;
-    /// <summary>
-    /// U-turn arrow.
-    /// </summary>
+    /**
+     * U-turn arrow.
+     */
     public static final int UTURN_ARROW = 93;
-    /// <summary>
-    /// Curved right arrow.
-    /// </summary>
+    /**
+     * Curved right arrow.
+     */
     public static final int CURVED_RIGHT_ARROW = 94;
-    /// <summary>
-    /// Curved left arrow.
-    /// </summary>
+    /**
+     * Curved left arrow.
+     */
     public static final int CURVED_LEFT_ARROW = 95;
-    /// <summary>
-    /// Curved up arrow.
-    /// </summary>
+    /**
+     * Curved up arrow.
+     */
     public static final int CURVED_UP_ARROW = 96;
-    /// <summary>
-    /// Curved down arrow.
-    /// </summary>
+    /**
+     * Curved down arrow.
+     */
     public static final int CURVED_DOWN_ARROW = 97;
-    /// <summary>
-    /// Callout cloud.
-    /// </summary>
+    /**
+     * Callout cloud.
+     */
     public static final int CLOUD_CALLOUT = 98;
-    /// <summary>
-    /// Ellipse ribbon.
-    /// </summary>
+    /**
+     * Ellipse ribbon.
+     */
     public static final int ELLIPSE_RIBBON = 99;
-    /// <summary>
-    /// Ellipse ribbon 2.
-    /// </summary>
+    /**
+     * Ellipse ribbon 2.
+     */
     public static final int ELLIPSE_RIBBON_2 = 100;
-    /// <summary>
-    /// Process flow.
-    /// </summary>
+    /**
+     * Process flow.
+     */
     public static final int FLOW_CHART_PROCESS = 101;
-    /// <summary>
-    /// Decision flow.
-    /// </summary>
+    /**
+     * Decision flow.
+     */
     public static final int FLOW_CHART_DECISION = 102;
-    /// <summary>
-    /// Input output flow.
-    /// </summary>
+    /**
+     * Input output flow.
+     */
     public static final int FLOW_CHART_INPUT_OUTPUT = 103;
-    /// <summary>
-    /// Predefined process flow.
-    /// </summary>
+    /**
+     * Predefined process flow.
+     */
     public static final int FLOW_CHART_PREDEFINED_PROCESS = 104;
-    /// <summary>
-    /// Internal storage flow.
-    /// </summary>
+    /**
+     * Internal storage flow.
+     */
     public static final int FLOW_CHART_INTERNAL_STORAGE = 105;
-    /// <summary>
-    /// Document flow.
-    /// </summary>
+    /**
+     * Document flow.
+     */
     public static final int FLOW_CHART_DOCUMENT = 106;
-    /// <summary>
-    /// Multi-document flow.
-    /// </summary>
+    /**
+     * Multi-document flow.
+     */
     public static final int FLOW_CHART_MULTIDOCUMENT = 107;
-    /// <summary>
-    /// Terminator flow.
-    /// </summary>
+    /**
+     * Terminator flow.
+     */
     public static final int FLOW_CHART_TERMINATOR = 108;
-    /// <summary>
-    /// Preparation flow.
-    /// </summary>
+    /**
+     * Preparation flow.
+     */
     public static final int FLOW_CHART_PREPARATION = 109;
-    /// <summary>
-    /// Manual input flow.
-    /// </summary>
+    /**
+     * Manual input flow.
+     */
     public static final int FLOW_CHART_MANUAL_INPUT = 110;
-    /// <summary>
-    /// Manual operation flow.
-    /// </summary>
+    /**
+     * Manual operation flow.
+     */
     public static final int FLOW_CHART_MANUAL_OPERATION = 111;
-    /// <summary>
-    /// Connector flow.
-    /// </summary>
+    /**
+     * Connector flow.
+     */
     public static final int FLOW_CHART_CONNECTOR = 112;
-    /// <summary>
-    /// Punched card flow.
-    /// </summary>
+    /**
+     * Punched card flow.
+     */
     public static final int FLOW_CHART_PUNCHED_CARD = 113;
-    /// <summary>
-    /// Punched tape flow.
-    /// </summary>
+    /**
+     * Punched tape flow.
+     */
     public static final int FLOW_CHART_PUNCHED_TAPE = 114;
-    /// <summary>
-    /// Summing junction flow.
-    /// </summary>
+    /**
+     * Summing junction flow.
+     */
     public static final int FLOW_CHART_SUMMING_JUNCTION = 115;
-    /// <summary>
-    /// Or flow.
-    /// </summary>
+    /**
+     * Or flow.
+     */
     public static final int FLOW_CHART_OR = 116;
-    /// <summary>
-    /// Collate flow.
-    /// </summary>
+    /**
+     * Collate flow.
+     */
     public static final int FLOW_CHART_COLLATE = 117;
-    /// <summary>
-    /// Sort flow.
-    /// </summary>
+    /**
+     * Sort flow.
+     */
     public static final int FLOW_CHART_SORT = 118;
-    /// <summary>
-    /// Extract flow.
-    /// </summary>
+    /**
+     * Extract flow.
+     */
     public static final int FLOW_CHART_EXTRACT = 119;
-    /// <summary>
-    /// Merge flow.
-    /// </summary>
+    /**
+     * Merge flow.
+     */
     public static final int FLOW_CHART_MERGE = 120;
-    /// <summary>
-    /// Offline storage flow.
-    /// </summary>
+    /**
+     * Offline storage flow.
+     */
     public static final int FLOW_CHART_OFFLINE_STORAGE = 121;
-    /// <summary>
-    /// Online storage flow.
-    /// </summary>
+    /**
+     * Online storage flow.
+     */
     public static final int FLOW_CHART_ONLINE_STORAGE = 122;
-    /// <summary>
-    /// Magnetic tape flow.
-    /// </summary>
+    /**
+     * Magnetic tape flow.
+     */
     public static final int FLOW_CHART_MAGNETIC_TAPE = 123;
-    /// <summary>
-    /// Magnetic disk flow.
-    /// </summary>
+    /**
+     * Magnetic disk flow.
+     */
     public static final int FLOW_CHART_MAGNETIC_DISK = 124;
-    /// <summary>
-    /// Magnetic drum flow.
-    /// </summary>
+    /**
+     * Magnetic drum flow.
+     */
     public static final int FLOW_CHART_MAGNETIC_DRUM = 125;
-    /// <summary>
-    /// Display flow.
-    /// </summary>
+    /**
+     * Display flow.
+     */
     public static final int FLOW_CHART_DISPLAY = 126;
-    /// <summary>
-    /// Delay flow.
-    /// </summary>
+    /**
+     * Delay flow.
+     */
     public static final int FLOW_CHART_DELAY = 127;
-    /// <summary>
-    /// Alternate process flow.
-    /// </summary>
+    /**
+     * Alternate process flow.
+     */
     public static final int FLOW_CHART_ALTERNATE_PROCESS = 128;
-    /// <summary>
-    /// Off-page connector flow.
-    /// </summary>
+    /**
+     * Off-page connector flow.
+     */
     public static final int FLOW_CHART_OFFPAGE_CONNECTOR = 129;
-    /// <summary>
-    /// Left right up arrow.
-    /// </summary>
+    /**
+     * Left right up arrow.
+     */
     public static final int LEFT_RIGHT_UP_ARROW = 130;
-    /// <summary>
-    /// Sun.
-    /// </summary>
+    /**
+     * Sun.
+     */
     public static final int SUN = 131;
-    /// <summary>
-    /// Moon.
-    /// </summary>
+    /**
+     * Moon.
+     */
     public static final int MOON = 132;
-    /// <summary>
-    /// Bracket pair.
-    /// </summary>
+    /**
+     * Bracket pair.
+     */
     public static final int BRACKET_PAIR = 133;
-    /// <summary>
-    /// Brace pair.
-    /// </summary>
+    /**
+     * Brace pair.
+     */
     public static final int BRACE_PAIR = 134;
-    /// <summary>
-    /// Double wave.
-    /// </summary>
+    /**
+     * Double wave.
+     */
     public static final int DOUBLE_WAVE = 135;
-    /// <summary>
-    /// Blank button.
-    /// </summary>
+    /**
+     * Blank button.
+     */
     public static final int ACTION_BUTTON_BLANK = 136;
-    /// <summary>
-    /// Home button.
-    /// </summary>
+    /**
+     * Home button.
+     */
     public static final int ACTION_BUTTON_HOME = 137;
-    /// <summary>
-    /// Help button.
-    /// </summary>
+    /**
+     * Help button.
+     */
     public static final int ACTION_BUTTON_HELP = 138;
-    /// <summary>
-    /// Information button.
-    /// </summary>
+    /**
+     * Information button.
+     */
     public static final int ACTION_BUTTON_INFORMATION = 139;
-    /// <summary>
-    /// Forward or next button.
-    /// </summary>
+    /**
+     * Forward or next button.
+     */
     public static final int ACTION_BUTTON_FORWARD_NEXT = 140;
-    /// <summary>
-    /// Back or previous button.
-    /// </summary>
+    /**
+     * Back or previous button.
+     */
     public static final int ACTION_BUTTON_BACK_PREVIOUS = 141;
-    /// <summary>
-    /// End button.
-    /// </summary>
+    /**
+     * End button.
+     */
     public static final int ACTION_BUTTON_END = 142;
-    /// <summary>
-    /// Beginning button.
-    /// </summary>
+    /**
+     * Beginning button.
+     */
     public static final int ACTION_BUTTON_BEGINNING = 143;
-    /// <summary>
-    /// Return button.
-    /// </summary>
+    /**
+     * Return button.
+     */
     public static final int ACTION_BUTTON_RETURN = 144;
-    /// <summary>
-    /// Document button.
-    /// </summary>
+    /**
+     * Document button.
+     */
     public static final int ACTION_BUTTON_DOCUMENT = 145;
-    /// <summary>
-    /// Sound button.
-    /// </summary>
+    /**
+     * Sound button.
+     */
     public static final int ACTION_BUTTON_SOUND = 146;
-    /// <summary>
-    /// Movie button.
-    /// </summary>
+    /**
+     * Movie button.
+     */
     public static final int ACTION_BUTTON_MOVIE = 147;
-    /// <summary>
-    /// Snip single corner rectangle object.
-    /// </summary>
+    /**
+     * Snip single corner rectangle object.
+     */
     public static final int SINGLE_CORNER_SNIPPED = 148;
-    /// <summary>
-    /// Snip same side corner rectangle.
-    /// </summary>
+    /**
+     * Snip same side corner rectangle.
+     */
     public static final int TOP_CORNERS_SNIPPED = 149;
-    /// <summary>
-    /// Snip diagonal corner rectangle.
-    /// </summary>
+    /**
+     * Snip diagonal corner rectangle.
+     */
     public static final int DIAGONAL_CORNERS_SNIPPED = 150;
-    /// <summary>
-    /// Snip and round single corner rectangle.
-    /// </summary>
+    /**
+     * Snip and round single corner rectangle.
+     */
     public static final int TOP_CORNERS_ONE_ROUNDED_ONE_SNIPPED = 151;
-    /// <summary>
-    /// Rounded single corner rectangle.
-    /// </summary>
+    /**
+     * Rounded single corner rectangle.
+     */
     public static final int SINGLE_CORNER_ROUNDED = 152;
-    /// <summary>
-    /// Rounded same side corner rectangle.
-    /// </summary>
+    /**
+     * Rounded same side corner rectangle.
+     */
     public static final int TOP_CORNERS_ROUNDED = 153;
-    /// <summary>
-    /// Rounded diagonal corner rectangle.
-    /// </summary>
+    /**
+     * Rounded diagonal corner rectangle.
+     */
     public static final int DIAGONAL_CORNERS_ROUNDED = 154;
-    /// <summary>
-    /// Heptagon.
-    /// </summary>
+    /**
+     * Heptagon.
+     */
     public static final int HEPTAGON = 155;
-    /// <summary>
-    /// Cloud.
-    /// </summary>
+    /**
+     * Cloud.
+     */
     public static final int CLOUD = 156;
-    /// <summary>
-    /// Swoosh arrow.
-    /// </summary>
+    /**
+     * Swoosh arrow.
+     */
     public static final int SWOOSH_ARROW = 157;
-    /// <summary>
-    /// Teardrop.
-    /// </summary>
+    /**
+     * Teardrop.
+     */
     public static final int TEARDROP = 158;
-    /// <summary>
-    /// Square tabs.
-    /// </summary>
+    /**
+     * Square tabs.
+     */
     public static final int SQUARE_TABS = 159;
-    /// <summary>
-    /// Plaque tabs.
-    /// </summary>
+    /**
+     * Plaque tabs.
+     */
     public static final int PLAQUE_TABS = 160;
-    /// <summary>
-    /// Pie.
-    /// </summary>
+    /**
+     * Pie.
+     */
     public static final int PIE = 161;
-    /// <summary>
-    /// Wedge pie.
-    /// </summary>
+    /**
+     * Wedge pie.
+     */
     public static final int WEDGE_PIE = 162;
-    /// <summary>
-    /// Inverse line.
-    /// </summary>
+    /**
+     * Inverse line.
+     */
     public static final int INVERSE_LINE = 163;
-    /// <summary>
-    /// Math plus.
-    /// </summary>
+    /**
+     * Math plus.
+     */
     public static final int MATH_PLUS = 164;
-    /// <summary>
-    /// Math minus.
-    /// </summary>
+    /**
+     * Math minus.
+     */
     public static final int MATH_MINUS = 165;
-    /// <summary>
-    /// Math multiply.
-    /// </summary>
+    /**
+     * Math multiply.
+     */
     public static final int MATH_MULTIPLY = 166;
-    /// <summary>
-    /// Math divide.
-    /// </summary>
+    /**
+     * Math divide.
+     */
     public static final int MATH_DIVIDE = 167;
-    /// <summary>
-    /// Math equal.
-    /// </summary>
+    /**
+     * Math equal.
+     */
     public static final int MATH_EQUAL = 168;
-    /// <summary>
-    /// Math not equal.
-    /// </summary>
+    /**
+     * Math not equal.
+     */
     public static final int MATH_NOT_EQUAL = 169;
-    /// <summary>
-    /// Non-isosceles trapezoid.
-    /// </summary>
+    /**
+     * Non-isosceles trapezoid.
+     */
     public static final int NON_ISOSCELES_TRAPEZOID = 170;
-    /// <summary>
-    /// Left-right circular arrow.
-    /// </summary>
+    /**
+     * Left-right circular arrow.
+     */
     public static final int LEFT_RIGHT_CIRCULAR_ARROW = 171;
-    /// <summary>
-    /// Left-right ribbon.
-    /// </summary>
+    /**
+     * Left-right ribbon.
+     */
     public static final int LEFT_RIGHT_RIBBON = 172;
-    /// <summary>
-    /// Left circular arrow.
-    /// </summary>
+    /**
+     * Left circular arrow.
+     */
     public static final int LEFT_CIRCULAR_ARROW = 173;
-    /// <summary>
-    /// Frame.
-    /// </summary>
+    /**
+     * Frame.
+     */
     public static final int FRAME = 174;
-    /// <summary>
-    /// Half frame.
-    /// </summary>
+    /**
+     * Half frame.
+     */
     public static final int HALF_FRAME = 175;
-    /// <summary>
-    /// Funnel.
-    /// </summary>
+    /**
+     * Funnel.
+     */
     public static final int FUNNEL = 176;
-    /// <summary>
-    /// Six-tooth gear.
-    /// </summary>
+    /**
+     * Six-tooth gear.
+     */
     public static final int GEAR_6 = 177;
-    /// <summary>
-    /// Nine-tooth gear.
-    /// </summary>
+    /**
+     * Nine-tooth gear.
+     */
     public static final int GEAR_9 = 178;
-    /// <summary>
-    /// Decagon.
-    /// </summary>
+    /**
+     * Decagon.
+     */
     public static final int DECAGON = 179;
-    /// <summary>
-    /// Dodecagon.
-    /// </summary>
+    /**
+     * Dodecagon.
+     */
     public static final int DODECAGON = 180;
-    /// <summary>
-    /// Diagonal stripe.
-    /// </summary>
+    /**
+     * Diagonal stripe.
+     */
     public static final int DIAGONAL_STRIPE = 181;
-    /// <summary>
-    /// Corner.
-    /// </summary>
+    /**
+     * Corner.
+     */
     public static final int CORNER = 182;
-    /// <summary>
-    /// Corner tabs.
-    /// </summary>
+    /**
+     * Corner tabs.
+     */
     public static final int CORNER_TABS = 183;
-    /// <summary>
-    /// Chord.
-    /// </summary>
+    /**
+     * Chord.
+     */
     public static final int CHORD = 184;
-    /// <summary>
-    /// Chart plus.
-    /// </summary>
+    /**
+     * Chart plus.
+     */
     public static final int CHART_PLUS = 185;
-    /// <summary>
-    /// Chart star.
-    /// </summary>
+    /**
+     * Chart star.
+     */
     public static final int CHART_STAR = 186;
-    /// <summary>
-    /// Chart X.
-    /// </summary>
+    /**
+     * Chart X.
+     */
     public static final int CHART_X = 187;
     
     /// <summary>

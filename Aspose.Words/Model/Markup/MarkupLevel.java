@@ -6,36 +6,36 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the level in the document tree where a particular <see cref="StructuredDocumentTag"/> can occur.
-/// </summary>
+/**
+ * Specifies the level in the document tree where a particular {@link com.aspose.words.StructuredDocumentTag} can occur.
+ */
 public /*enum*/ final class MarkupLevel
 {
     private MarkupLevel(){}
     
-    /// <summary>
-    /// Specifies the unknown or invalid value.
-    /// </summary>
+    /**
+     * Specifies the unknown or invalid value.
+     */
     public static final int UNKNOWN = 0;
 
-    /// <summary>
-    /// The element occurs at the inline level (e.g. among as runs of text).
-    /// </summary>
+    /**
+     * The element occurs at the inline level (e.g. among as runs of text).
+     */
     public static final int INLINE = 1;
 
-    /// <summary>
-    /// The element occurs at the block level (e.g. among tables and paragraphs).
-    /// </summary>
+    /**
+     * The element occurs at the block level (e.g. among tables and paragraphs).
+     */
     public static final int BLOCK = 2;
 
-    /// <summary>
-    /// The element occurs among rows in a table.
-    /// </summary>
+    /**
+     * The element occurs among rows in a table.
+     */
     public static final int ROW = 3;
 
-    /// <summary>
-    /// The element occurs among cells in a row.
-    /// </summary>
+    /**
+     * The element occurs among cells in a row.
+     */
     public static final int CELL = 4;
     
     /// <summary>

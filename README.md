@@ -99,14 +99,14 @@ The package is on Maven Central:
 <dependency>
   <groupId>org.aspose</groupId>
   <artifactId>aspose-words-foss</artifactId>
-  <version>26.3.0</version>
+  <version>26.4.0</version>
 </dependency>
 ```
 
 or, with Gradle:
 
 ```groovy
-implementation 'org.aspose:aspose-words-foss:26.3.0'
+implementation 'org.aspose:aspose-words-foss:26.4.0'
 ```
 
 Maven and Gradle also fetch the ten ordinary libraries listed under [Dependencies](#dependencies); the two modified libraries are already inside this jar. The jar, its sources and javadoc jars, their signatures and a `SHA256SUMS` file are also attached to each [Release](../../releases).
@@ -129,7 +129,7 @@ The "Source code (zip)" and "Source code (tar.gz)" archives that GitHub offers o
 
 ### Required Package Dependencies
 
-The Maven Central jar contains two libraries, modified by Aspose, unpacked into it under their original package names; with the Ant build they stay separate jars in [`ms/lib`](ms/lib). What was changed and how to rebuild them is in [`third-party/`](third-party/README.md). Dependency scanners cannot see classes bundled inside a jar, so the jar's manifest lists them in `Bundled-Dependencies`. `woodstox-core-6.5.2-aspose.jar` is Woodstox 6.5.1 (a StAX XML parser) with an option to keep white space in attribute values, as .NET does. `bc-fips.jar` is the Bouncy Castle FIPS Java API (`bc-fips` 2.0.0, `bcutil-fips` 2.0.3 and `bcpkix-fips` 2.0.7) merged into one jar, and is used for document encryption and signature verification. **It is not the certified FIPS 140 module.**
+The Maven Central jar contains two libraries, modified by Aspose. Since 26.4 their packages are renamed inside it (`com.ctc.wstx` to `com.aspose.words.internal.wstx`, `org.bouncycastle` to `com.aspose.words.internal.bouncycastle`), so an application can have its own Woodstox or Bouncy Castle on the class path; in 26.3.0 they keep their original package names. With the Ant build they stay separate jars in [`ms/lib`](ms/lib), under their own names. What was changed and how to rebuild them is in [`third-party/`](third-party/README.md). Dependency scanners cannot see classes bundled inside a jar, so the jar's manifest lists them in `Bundled-Dependencies`. `woodstox-core-6.5.2-aspose.jar` is Woodstox 6.5.1 (a StAX XML parser) with an option to keep white space in attribute values, as .NET does. `bc-fips.jar` is the Bouncy Castle FIPS Java API (`bc-fips` 2.0.0, `bcutil-fips` 2.0.3 and `bcpkix-fips` 2.0.7) merged into one jar, and is used for document encryption and signature verification. **It is not the certified FIPS 140 module.**
 
 Ten ordinary libraries come from Maven Central (the Ant build downloads them into `libs/`):
 
@@ -1195,7 +1195,7 @@ libs-internal-tools/ant/bin/ant -f words-java.foss.build.xml fetch-test-data
 libs-internal-tools/ant/bin/ant -f words-java.foss.build.xml -Djdk.home=/path/to/jdk8 -Dms.flavour=debug compile compile.tests test
 ```
 
-`-Dms.flavour=debug` compiles in the test-mode behaviour the gold files expect (a predictable random generator, for example). If you already have a clone of the .NET repository at the matching release, pass `-Dnet.dir=<path>` instead of fetching. TestNG writes its report to `test-output/`; gold files that differ in Java are in `TestGoldJava/`. The suite is maintained on Windows, and two tests depend on the folder layout of Aspose's own machines. A third, `TestBidiAlgorithmConformance`, fails on the 26.3 test data: the code expects its Unicode data file at a new path, which comes with the next .NET release.
+`-Dms.flavour=debug` compiles in the test-mode behaviour the gold files expect (a predictable random generator, for example). If you already have a clone of the .NET repository at the matching release, pass `-Dnet.dir=<path>` instead of fetching. TestNG writes its report to `test-output/`; gold files that differ in Java are in `TestGoldJava/`. The suite is maintained on Windows, and two tests depend on the folder layout of Aspose's own machines.
 
 The repository is also an IntelliJ IDEA project: open the folder, set a JDK 8 as the project SDK, and use the run configurations `all`, `words`, `foundation` and `ms`. They read the test data from `test-data/`; run the Ant target `test` once first, because it also creates the output folders some Foundation tests write into. Releases are published to Maven Central by [`maven-central-release.yml`](.github/workflows/maven-central-release.yml); [`PUBLISHING.md`](PUBLISHING.md) describes the process. See [`AGENTS.md`](AGENTS.md) for the project layout and how the code is produced.
 

@@ -65,7 +65,7 @@ class MarkdownFieldWriter
     {
         isFieldResult(true);
 
-        // WORDSNET-23165 By default, lets ignore text in FieldCode part.
+        // FIX 23165 By default, lets ignore text in FieldCode part.
         mFieldResult.clear();
     }
 

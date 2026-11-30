@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import com.aspose.DictionaryExtension;
 import com.aspose.StackExtension;
 import com.aspose.ms.System.Collections.msStack;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -164,7 +164,7 @@ class MarkupResolver
             }
             else
             {
-                // WORDSNET-22616 Update markup end if needed.
+                // FIX 22616. Update markup end if needed.
                 lastNode = getActualRangeEndNode(lastNode);
 
                 // Try to insert structured document tag as ranged SDT.
@@ -511,8 +511,8 @@ class MarkupResolver
     /// Stores nodes where IMarkupNode of block level is started. Keys are IMarkupNode nodes and values are Node where
     /// markups were started.
     /// </summary>
-    private /*final*/ HashMap<IMarkupNode, Node> mMarkupStartsTable = new HashMap<IMarkupNode, Node>();
-    private /*final*/ HashMap<IMarkupNode, Node> mMarkupEndsTable = new HashMap<IMarkupNode, Node>();
+    private /*final*/ LinkedHashMap<IMarkupNode, Node> mMarkupStartsTable = new LinkedHashMap<IMarkupNode, Node>();
+    private /*final*/ LinkedHashMap<IMarkupNode, Node> mMarkupEndsTable = new LinkedHashMap<IMarkupNode, Node>();
     private /*final*/ ArrayList<IMarkupNode> mPendingStarts = new ArrayList<IMarkupNode>();
 
     /// <summary>

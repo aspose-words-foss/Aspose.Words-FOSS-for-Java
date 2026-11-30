@@ -38,7 +38,7 @@ class DocxRunPrReader extends NrxRunPrReaderBase
 
         if (reader.getLoadOptions().getSkipFormatting())
         {
-            // WORDSNET-13301 Text that appears directly in an rPr element was not extracted.
+            // FIX 13301. Text that appears directly in an rPr element was not extracted.
             readTextElementsOnly(reader, runPr);
             return;
         }
@@ -187,7 +187,7 @@ class DocxRunPrReader extends NrxRunPrReaderBase
                 runPr.setAttr(FontAttr.OUTLINE, xmlReader.readBoolExVal());
                 break;
             case /*"shadow"*/1:
-                // WORDSNET-5431 Ignore w14 markup for shadow.
+                // FIX 5431. Ignore w14 markup for shadow.
                 if (!msString.equals(xmlReader.getNamespaceURI(), DocxNamespaces.getNamespace(
                         DocxNamespace.W1_4_MARKUP,
                         complianceInfo.getCompliance() == OoxmlComplianceCore.ISO_STRICT)))
@@ -219,7 +219,7 @@ class DocxRunPrReader extends NrxRunPrReaderBase
                 break;
             case /*"w"*/32:
             {
-                // WORDSNET-18712 Empty tag should be ignored, not thrown upon.
+                // FIX-18712. Empty tag should be ignored, not thrown upon.
                 String value = xmlReader.readVal();
                 if (StringUtil.hasChars(value))
                     runPr.setAttr(FontAttr.SCALING, NrxXmlReader.xmlToPercent(value, complianceInfo));
@@ -466,7 +466,7 @@ class DocxRunPrReader extends NrxRunPrReaderBase
 
     private static void readRunPrColor(NrxXmlReader xmlReader, RunPr runPr)
     {
-        // WORDSNET-23566 Remove color-related attributes that may have already been read before to mimic Word.
+        // FIX 23566. Remove color-related attributes that may have already been read before to mimic Word.
         runPr.remove(FontAttr.COLOR);
         runPr.remove(FontAttr.THEME_COLOR);
         runPr.remove(FontAttr.THEME_SHADE);

@@ -17,18 +17,29 @@ import com.aspose.FontUtil;
 import com.aspose.FontUnicodeRanges;
 
 
-/// <summary>
-/// Specifies information about a font used in the document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fonts/">Working with Fonts</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>You do not create instances of this class directly.
-/// Use the <see cref="DocumentBase.FontInfos"/> property to access the collection of fonts
-/// defined in a document.</para>
-///
-/// <seealso cref="FontInfoCollection"/>
-/// <seealso cref="DocumentBase.FontInfos"/>
-/// </remarks>
+/**
+ * Specifies information about a font used in the document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fonts/">
+ * Working with Fonts
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * You do not create instances of this class directly. Use the {@link com.aspose.words.DocumentBase#getFontInfos()} property to access the collection of fonts defined in a document.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.FontInfoCollection
+ * @see com.aspose.words.DocumentBase#getFontInfos()
+ */
 public class FontInfo implements Cloneable
 {
     /// <summary>
@@ -120,12 +131,13 @@ public class FontInfo implements Cloneable
         return (mEmbeddedFonts == null) ? null : mEmbeddedFonts.getFonts(format);
     }
 
-    /// <summary>
-    /// Gets a specific embedded font file.
-    /// </summary>
-    /// <param name="format">Specifies the font format to retrieve.</param>
-    /// <param name="style">Specifies the font style to retrieve.</param>
-    /// <returns>Returns <c>null</c> if the specified font is not embedded.</returns>
+    /**
+     * Gets a specific embedded font file.
+     *
+     * @param format Specifies the font format to retrieve. The value must be one of {@link com.aspose.words.EmbeddedFontFormat} constants.
+     * @param style Specifies the font style to retrieve. The value must be a bitwise combination of {@link com.aspose.words.EmbeddedFontStyle} constants.
+     * @return Returns {@code null} if the specified font is not embedded.
+     */
     public byte[] getEmbeddedFont(/*EmbeddedFontFormat*/int format, /*EmbeddedFontStyle*/int style)
     {
         if (mEmbeddedFonts == null)
@@ -136,11 +148,12 @@ public class FontInfo implements Cloneable
         return (embeddedFont == null) ? null : embeddedFont.getData();
     }
 
-    /// <summary>
-    /// Gets an embedded font file in OpenType format. Fonts in Embedded OpenType format are converted to OpenType.
-    /// </summary>
-    /// <param name="style">Specifies the font style to retrieve.</param>
-    /// <returns>Returns <c>null</c> if the specified font is not embedded.</returns>
+    /**
+     * Gets an embedded font file in OpenType format. Fonts in Embedded OpenType format are converted to OpenType.
+     *
+     * @param style Specifies the font style to retrieve. The value must be a bitwise combination of {@link com.aspose.words.EmbeddedFontStyle} constants.
+     * @return Returns {@code null} if the specified font is not embedded.
+     */
     public byte[] getEmbeddedFontAsOpenType(/*EmbeddedFontStyle*/int style)
     {
         if (mEmbeddedFonts == null)
@@ -374,23 +387,43 @@ public class FontInfo implements Cloneable
         mSig = signature.getData();
     }
 
-    /// <summary>
-    /// The pitch indicates if the font is fixed pitch, proportionally spaced, or relies on a default setting.
-    /// </summary>
+    /**
+     * The pitch indicates if the font is fixed pitch, proportionally spaced, or relies on a default setting.
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.FontPitch} constants.
+     */
     public /*FontPitch*/int getPitch() { return mPitch; }
+    /**
+     * The pitch indicates if the font is fixed pitch, proportionally spaced, or relies on a default setting.
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.FontPitch} constants.
+     */
     public void setPitch(/*FontPitch*/int value) { mPitch = value; }
 
-    /// <summary>
-    /// Indicates that this font is a TrueType or OpenType font as opposed to a raster or vector font.
-    /// Default is <c>true</c>.
-    /// </summary>
+    /**
+     * Indicates that this font is a TrueType or OpenType font as opposed to a raster or vector font. Default is {@code true}.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isTrueType() { return mIsTrueType; }
+    /**
+     * Indicates that this font is a TrueType or OpenType font as opposed to a raster or vector font. Default is {@code true}.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void isTrueType(boolean value) { mIsTrueType = value; }
 
-    /// <summary>
-    /// Gets or sets the font family this font belongs to.
-    /// </summary>
+    /**
+     * Gets the font family this font belongs to.
+     *
+     * @return The font family this font belongs to. The returned value is one of {@link com.aspose.words.FontFamily} constants.
+     */
     public /*FontFamily*/int getFamily() { return mFamily; }
+    /**
+     * Sets the font family this font belongs to.
+     *
+     * @param value The font family this font belongs to. The value must be one of {@link com.aspose.words.FontFamily} constants.
+     */
     public void setFamily(/*FontFamily*/int value) { mFamily = value; }
 
     /// <summary>
@@ -399,15 +432,11 @@ public class FontInfo implements Cloneable
     int getWeight() { return mWeight; }
     void setWeight(int value) { mWeight = value; }
 
-    /// <summary>
-    /// Gets or sets the character set for the font.
-    /// </summary>
-    /// <dev>
-    /// Such charset code is replaced by IANA name of character set in ISO/IEC 29500.
-    /// We may not know charset codes for some IANA charset names. Also there may be unknown charset codes.
-    /// For example AW test documents contain the undocumented 0x4E and 0x50 codes.
-    /// So, now we store the both: charset codes and charset IANA names to be able to write charset as it was read.
-    /// </dev>
+    /**
+     * Gets the character set for the font.
+     *
+     * @return The character set for the font.
+     */
     public int getCharset()
     {
         if (isCharsetDefined())
@@ -416,6 +445,11 @@ public class FontInfo implements Cloneable
         int charset = FontUtil.resolveCharset(mIanaCharset, mName);
         return (charset != FontUtil.UNDEFINED_CHARSET) ? charset : FontUtil.ANSI_CHARSET;
     }
+    /**
+     * Sets the character set for the font.
+     *
+     * @param value The character set for the font.
+     */
     public void setCharset(int value)
     {
         mCharset = value;
@@ -449,19 +483,45 @@ public class FontInfo implements Cloneable
             mCharset = FontUtil.UNDEFINED_CHARSET;
     }
 
-    /// <summary>
-    /// Gets or sets the PANOSE typeface classification number.
-    /// </summary>
-    /// <remarks>
-    /// <para>PANOSE is a compact 10-byte description of a fonts critical visual characteristics,
-    /// such as contrast, weight, and serif style. The digits represent Family Kind, Serif Style,
-    /// Weight, Proportion, Contrast, Stroke Variation, Arm Style, Letterform, Midline, and X-Height.</para>
-    ///
-    /// <para>Can be <c>null</c>.</para>
-    /// </remarks>
+    /**
+     * Gets the PANOSE typeface classification number.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * PANOSE is a compact 10-byte description of a fonts critical visual characteristics, such as contrast, weight, and serif style. The digits represent Family Kind, Serif Style, Weight, Proportion, Contrast, Stroke Variation, Arm Style, Letterform, Midline, and X-Height.
+     * </p>
+     * <p>
+     * Can be {@code null}.
+     * </p>
+     * </p>
+     *
+     * @return The PANOSE typeface classification number.
+     */
     
     public byte[] getPanose() { return mPanose; }
     
+    /**
+     * Sets the PANOSE typeface classification number.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * PANOSE is a compact 10-byte description of a fonts critical visual characteristics, such as contrast, weight, and serif style. The digits represent Family Kind, Serif Style, Weight, Proportion, Contrast, Stroke Variation, Arm Style, Letterform, Midline, and X-Height.
+     * </p>
+     * <p>
+     * Can be {@code null}.
+     * </p>
+     * </p>
+     *
+     * @param value The PANOSE typeface classification number.
+     */
     public void setPanose(byte[] value)
     {
         if ((value != null) && (value.length != PANOSE_LENGTH))
@@ -485,21 +545,54 @@ public class FontInfo implements Cloneable
         mSig = value;
     }
 
-    /// <summary>
-    /// Gets the name of the font.
-    /// </summary>
-    /// <remarks>
-    /// <para>Cannot be <c>null</c>. Can be an empty string.</para>
-    /// </remarks>
+    /**
+     * Gets the name of the font.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}. Can be an empty string.
+     * </p>
+     * </p>
+     *
+     * @return The name of the font.
+     */
     public String getName() { return mName; }
 
-    /// <summary>
-    /// Gets or sets the alternate name for the font.
-    /// </summary>
-    /// <remarks>
-    /// <para>Cannot be <c>null</c>. Can be an empty string.</para>
-    /// </remarks>
+    /**
+     * Gets the alternate name for the font.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}. Can be an empty string.
+     * </p>
+     * </p>
+     *
+     * @return The alternate name for the font.
+     */
     public String getAltName() { return mAltName; }
+    /**
+     * Sets the alternate name for the font.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}. Can be an empty string.
+     * </p>
+     * </p>
+     *
+     * @param value The alternate name for the font.
+     */
     public void setAltName(String value)
     {
         if (value == null)
@@ -508,12 +601,21 @@ public class FontInfo implements Cloneable
         mAltName = value;
     }
 
-    /// <summary>
-    /// Gets the embedded font licensing rights.
-    /// </summary>
-    /// <remarks>
-    /// <para>The value may be null if font is not embedded.</para>
-    /// </remarks>
+    /**
+     * Gets the embedded font licensing rights.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The value may be null if font is not embedded.
+     * </p>
+     * </p>
+     *
+     * @return The embedded font licensing rights.
+     */
     public FontEmbeddingLicensingRights getEmbeddingLicensingRights()
     {
         // Note: In theory there may be different fsType values on different embedded fonts.

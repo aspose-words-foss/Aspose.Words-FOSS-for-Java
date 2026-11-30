@@ -12,14 +12,22 @@ import com.aspose.Debug;
 import com.aspose.ms.System.msObject;
 
 
-/// <summary>
-/// Represents an X value for a chart series.
-/// </summary>
-/// <remarks>
-/// <p>This class contains a number of static methods for creating an X value of a particular type. The
-/// <see cref="ValueType"/> property allows you to determine the type of an existing X value.</p>
-/// <p>All non-null X values of a chart series must be of the same <see cref="ChartXValueType"/> type.</p>
-/// </remarks>
+/**
+ * Represents an X value for a chart series.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * This class contains a number of static methods for creating an X value of a particular type. The {@link com.aspose.words.ChartXValue#getValueType()} property allows you to determine the type of an existing X value.
+ * </p>
+ * <p>
+ * All non-null X values of a chart series must be of the same {@link com.aspose.words.ChartXValueType} type.
+ * </p>
+ * </p>
+ */
 public class ChartXValue
 {
     /// <summary>
@@ -29,9 +37,9 @@ public class ChartXValue
     {
     }
 
-    /// <summary>
-    /// Creates a <see cref="ChartXValue"/> instance of the <see cref="ChartXValueType.String"/> type.
-    /// </summary>
+    /**
+     * Creates a {@link com.aspose.words.ChartXValue} instance of the {@link com.aspose.words.ChartXValueType#STRING} type.
+     */
     public static ChartXValue fromString(String value)
     {
         ChartXValue xValue = new ChartXValue();
@@ -40,9 +48,9 @@ public class ChartXValue
         return xValue;
     }
 
-    /// <summary>
-    /// Creates a <see cref="ChartXValue"/> instance of the <see cref="ChartXValueType.Double"/> type.
-    /// </summary>
+    /**
+     * Creates a {@link com.aspose.words.ChartXValue} instance of the {@link com.aspose.words.ChartXValueType#DOUBLE} type.
+     */
     public static ChartXValue fromDouble(double value)
     {
         ChartXValue xValue = new ChartXValue();
@@ -64,6 +72,9 @@ public class ChartXValue
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Creates a {@link com.aspose.words.ChartXValue} instance of the {@link com.aspose.words.ChartXValueType#DATE_TIME} type.
+	 */
 	public static ChartXValue fromDateTime(java.util.Date value)
 	{
 		return fromDateTimeInternal(DateTime.fromJava(value));
@@ -82,14 +93,17 @@ public class ChartXValue
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Creates a {@link com.aspose.words.ChartXValue} instance of the {@link com.aspose.words.ChartXValueType#TIME} type.
+	 */
 	public static ChartXValue fromTimeSpan(long value)
 	{
 		return fromTimeSpanInternal(TimeSpan.fromJava(value));
 	}
 
-    /// <summary>
-    /// Creates a <see cref="ChartXValue"/> instance of the <see cref="ChartXValueType.Multilevel"/> type.
-    /// </summary>
+    /**
+     * Creates a {@link com.aspose.words.ChartXValue} instance of the {@link com.aspose.words.ChartXValueType#MULTILEVEL} type.
+     */
     public static ChartXValue fromMultilevelValue(ChartMultilevelValue value)
     {
         if (value == null)
@@ -128,9 +142,9 @@ public class ChartXValue
         }
     }
 
-    /// <summary>
-    /// Gets a flag indicating whether the specified object is equal to the current X value object.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether the specified object is equal to the current X value object.
+     */
     public /*override*/ boolean equals(Object obj)
     {
         if (msObject.referenceEquals(null, obj))
@@ -163,25 +177,25 @@ public class ChartXValue
         }
     }
 
-    /// <summary>
-    /// Gets the type of the X value stored in the object.
-    /// </summary>
+    /**
+     * Gets the type of the X value stored in the object.
+     *
+     * @return The type of the X value stored in the object. The returned value is one of {@link com.aspose.words.ChartXValueType} constants.
+     */
     public /*ChartXValueType*/int getValueType() { return mValueType; }
 
-    /// <summary>
-    /// Gets the stored string value.
-    /// </summary>
-    /// <dev>
-    /// Returns <b>null</b> if the instance is not of the <see cref="ChartXValueType.String"/> type.
-    /// </dev>
+    /**
+     * Gets the stored string value.
+     *
+     * @return The stored string value.
+     */
     public String getStringValue() { return mStringValue; }
 
-    /// <summary>
-    /// Gets the stored numeric value.
-    /// </summary>
-    /// <dev>
-    /// Returns <see cref="double.NaN"/> if the instance is not of the <see cref="ChartXValueType.Double"/> type.
-    /// </dev>
+    /**
+     * Gets the stored numeric value.
+     *
+     * @return The stored numeric value.
+     */
     public double getDoubleValue() { return mDoubleValue; }
 
     /// <summary>
@@ -194,6 +208,11 @@ public class ChartXValue
     //JAVA: property accessor is internalized
 	DateTime getDateTimeValueInternal() { return mDateTimeValue; }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets the stored datetime value.
+	 *
+	 * @return The stored datetime value.
+	 */
 	public java.util.Date getDateTimeValue() { return DateTime.toJava(getDateTimeValueInternal()); }
 
     /// <summary>
@@ -205,14 +224,18 @@ public class ChartXValue
     //JAVA: property accessor is internalized
 	TimeSpan getTimeValueInternal() { return mTimeValue; }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets the stored time value.
+	 *
+	 * @return The stored time value.
+	 */
 	public long getTimeValue() { return TimeSpan.toJava(getTimeValueInternal()); }
 
-    /// <summary>
-    /// Gets the stored multilevel value.
-    /// </summary>
-    /// <dev>
-    /// Returns <b>null</b> if the instance is not of the <see cref="ChartXValueType.Multilevel"/> type.
-    /// </dev>
+    /**
+     * Gets the stored multilevel value.
+     *
+     * @return The stored multilevel value.
+     */
     public ChartMultilevelValue getMultilevelValue() { return mMultilevelValue; }
 
     private /*ChartXValueType*/int mValueType;

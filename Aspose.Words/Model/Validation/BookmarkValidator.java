@@ -13,7 +13,7 @@ import com.aspose.ms.System.msObject;
 import com.aspose.HashSetGeneric;
 import com.aspose.StringToObjDictionary;
 import java.util.Map;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msStack;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -232,7 +232,7 @@ class BookmarkValidator
         if (validatorItem.getBookmarkStoryType() != bookmarkEndStoryType)
             return false;
 
-        // WORDSNET-19516 Special case for Comment type. Both start and end bookmark nodes must be inside one Comment node.
+        // FIX 19516. Special case for Comment type. Both start and end bookmark nodes must be inside one Comment node.
         if (bookmarkEndStoryType == StoryType.COMMENTS)
         {
             Comment endComment = (Comment)bookmarkEnd.getAncestor(NodeType.COMMENT);
@@ -271,7 +271,7 @@ class BookmarkValidator
     /// <summary>
     /// Collects bookmarks nodes which are contained in DML nodes preserving order of appearance.
     /// </summary>
-    private /*final*/ Map<ShapeBase, BookmarkValidator.DmlBookmarks> mDmlBookmarks = new HashMap<ShapeBase, BookmarkValidator.DmlBookmarks>();
+    private /*final*/ Map<ShapeBase, BookmarkValidator.DmlBookmarks> mDmlBookmarks = new LinkedHashMap<ShapeBase, BookmarkValidator.DmlBookmarks>();
 
     private /*final*/ msStack<ShapeBase> mDmlStack = new msStack<ShapeBase>();
 

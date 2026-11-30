@@ -39,7 +39,7 @@ public class TestDocxEncryption
     }
 
     /// <summary>
-    /// WORDSNET-8935 “FileCorruptedException” exception occurs when try to open encrypted DOCX file.
+    /// Defect 8935 (fixed) - “FileCorruptedException” exception occurs when try to open encrypted DOCX file.
     /// Fixed to throw a proper exception.
     /// </summary>
     @Test (expectedExceptions = IncorrectPasswordException.class)

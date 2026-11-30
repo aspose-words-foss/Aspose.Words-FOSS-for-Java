@@ -519,6 +519,11 @@ abstract class DmlChart implements IChartSeriesSource, Cloneable
     }
 
     /// <summary>
+    /// Indicates whether the chart is a Doughnut chart.
+    /// </summary>
+    boolean isDoughnutChart() { return getChartType() == DmlChartType.DOUGHNUT_CHART; }
+
+    /// <summary>
     /// Indicates whether the chart is <see cref=" DmlChartType.ScatterChart"/>
     /// or <see cref=" DmlChartType.BubbleChart"/>.
     /// </summary>

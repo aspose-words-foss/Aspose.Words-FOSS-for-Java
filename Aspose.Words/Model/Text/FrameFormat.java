@@ -7,14 +7,22 @@ package com.aspose.words;
 import com.aspose.ConvertUtilCore;
 
 
-/// <summary>
-/// Represents frame related formatting for a paragraph.
-/// </summary>
-/// <remarks>
-/// <p>This object is always created. If a paragraph is a frame, then all properties will contain respective values, otherwise
-/// all properties are set to their defaults.</p>
-/// <p>Use <see cref="IsFrame" /> to check whether paragraph is a frame.</p>
-/// </remarks>
+/**
+ * Represents frame related formatting for a paragraph.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * This object is always created. If a paragraph is a frame, then all properties will contain respective values, otherwise all properties are set to their defaults.
+ * </p>
+ * <p>
+ * Use {@link com.aspose.words.FrameFormat#isFrame()} to check whether paragraph is a frame.
+ * </p>
+ * </p>
+ */
 public class FrameFormat
 {
     FrameFormat(IParaAttrSource parent)
@@ -22,72 +30,96 @@ public class FrameFormat
         mParent = parent;
     }
 
-    /// <summary>
-    /// Gets the rule for determining the height of the specified frame.
-    /// </summary>
+    /**
+     * Gets the rule for determining the height of the specified frame.
+     *
+     * @return The rule for determining the height of the specified frame. The returned value is one of {@link com.aspose.words.HeightRule} constants.
+     */
     public /*HeightRule*/int getHeightRule()
     {
         Height height = (Height)mParent.fetchParaAttr(ParaAttr.FRAME_HEIGHT);
         return height.getRule();
     }
 
-    /// <summary>
-    /// Gets the height of the specified frame.
-    /// </summary>
+    /**
+     * Gets the height of the specified frame.
+     *
+     * @return The height of the specified frame.
+     */
     public double getHeight()
     {
         Height height = (Height)mParent.fetchParaAttr(ParaAttr.FRAME_HEIGHT);
         return ConvertUtilCore.twipToPoint(height.getValue());
     }
 
-    /// <summary>
-    /// Gets horizontal distance between a frame and the surrounding text, in points.
-    /// </summary>
+    /**
+     * Gets horizontal distance between a frame and the surrounding text, in points.
+     *
+     * @return Horizontal distance between a frame and the surrounding text, in points.
+     */
     public double getHorizontalDistanceFromText() { return ConvertUtilCore.twipToPoint((/*int*/Integer)mParent.fetchParaAttr(ParaAttr.FRAME_HORIZONTAL_DISTANCE_FROM_TEXT)); }
 
-    /// <summary>
-    /// Gets horizontal distance between the edge of the frame and the item specified by the <see cref="RelativeHorizontalPosition" /> property.
-    /// </summary>
+    /**
+     * Gets horizontal distance between the edge of the frame and the item specified by the {@link com.aspose.words.FrameFormat#getRelativeHorizontalPosition()} property.
+     *
+     * @return Horizontal distance between the edge of the frame and the item specified by the {@link com.aspose.words.FrameFormat#getRelativeHorizontalPosition()} property.
+     */
     public double getHorizontalPosition() { return ConvertUtilCore.twipToPoint((/*int*/Integer)mParent.fetchParaAttr(ParaAttr.FRAME_LEFT)); }
 
-    /// <summary>
-    /// Gets the relative horizontal position of a frame.
-    /// </summary>
+    /**
+     * Gets the relative horizontal position of a frame.
+     *
+     * @return The relative horizontal position of a frame. The returned value is one of {@link com.aspose.words.RelativeHorizontalPosition} constants.
+     */
     public /*RelativeHorizontalPosition*/int getRelativeHorizontalPosition() { return (/*RelativeHorizontalPosition*/Integer)mParent.fetchParaAttr(ParaAttr.FRAME_RELATIVE_HORIZONTAL_POSITION); }
 
-    /// <summary>
-    /// Gets the relative vertical position of a frame.
-    /// </summary>
+    /**
+     * Gets the relative vertical position of a frame.
+     *
+     * @return The relative vertical position of a frame. The returned value is one of {@link com.aspose.words.RelativeVerticalPosition} constants.
+     */
     public /*RelativeVerticalPosition*/int getRelativeVerticalPosition() { return (/*RelativeVerticalPosition*/Integer)mParent.fetchParaAttr(ParaAttr.FRAME_RELATIVE_VERTICAL_POSITION); }
 
-    /// <summary>
-    /// Specifies vertical distance (in points) between a frame and the surrounding text.
-    /// </summary>
+    /**
+     * Specifies vertical distance (in points) between a frame and the surrounding text.
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getVerticalDistanceFromText() { return ConvertUtilCore.twipToPoint((/*int*/Integer)mParent.fetchParaAttr(ParaAttr.FRAME_VERTICAL_DISTANCE_FROM_TEXT)); }
 
-    /// <summary>
-    /// Gets vertical distance between the edge of the frame and the item specified by the <see cref="RelativeVerticalPosition" /> property.
-    /// </summary>
+    /**
+     * Gets vertical distance between the edge of the frame and the item specified by the {@link com.aspose.words.FrameFormat#getRelativeVerticalPosition()} property.
+     *
+     * @return Vertical distance between the edge of the frame and the item specified by the {@link com.aspose.words.FrameFormat#getRelativeVerticalPosition()} property.
+     */
     public double getVerticalPosition() { return ConvertUtilCore.twipToPoint((/*int*/Integer)mParent.fetchParaAttr(ParaAttr.FRAME_TOP)); }
 
-    /// <summary>
-    /// Gets the width of the specified frame, in points.
-    /// </summary>
+    /**
+     * Gets the width of the specified frame, in points.
+     *
+     * @return The width of the specified frame, in points.
+     */
     public double getWidth() { return ConvertUtilCore.twipToPoint((/*int*/Integer)mParent.fetchParaAttr(ParaAttr.FRAME_WIDTH)); }
 
-    /// <summary>
-    /// Gets vertical alignment of the specified frame.
-    /// </summary>
+    /**
+     * Gets vertical alignment of the specified frame.
+     *
+     * @return Vertical alignment of the specified frame. The returned value is one of {@link com.aspose.words.VerticalAlignment} constants.
+     */
     public /*VerticalAlignment*/int getVerticalAlignment() { return (/*VerticalAlignment*/Integer)mParent.fetchParaAttr(ParaAttr.FRAME_VERTICAL_ALIGNMENT); }
 
-    /// <summary>
-    /// Gets horizontal alignment of the specified frame.
-    /// </summary>
+    /**
+     * Gets horizontal alignment of the specified frame.
+     *
+     * @return Horizontal alignment of the specified frame. The returned value is one of {@link com.aspose.words.HorizontalAlignment} constants.
+     */
     public /*HorizontalAlignment*/int getHorizontalAlignment() { return (/*HorizontalAlignment*/Integer)mParent.fetchParaAttr(ParaAttr.FRAME_HORIZONTAL_ALIGNMENT); }
 
-    /// <summary>
-    /// Returns <c>true</c> if the paragraph is a frame.
-    /// </summary>
+    /**
+     * Returns {@code true} if the paragraph is a frame.
+     *
+     * @return {@code true} if the paragraph is a frame.
+     */
     public boolean isFrame() { return isFloatingCore(mParent); }
 
     static boolean isFloatingCore(IParaAttrSource attrs)
@@ -104,7 +136,7 @@ public class FrameFormat
             return true;
 
         // Also it seems that FrameWrapType other than Inline makes floater as well.
-        // WORDSNET-6396 Always treat drop capitals as frames.
+        // DM FIX 6396: Always treat drop capitals as frames.
         /*WrapType*/int wrapType = (/*WrapType*/Integer)attrs.fetchParaAttr(ParaAttr.FRAME_WRAP_TYPE);
         /*DropCapPosition*/int dropCapPosition = (/*DropCapPosition*/Integer)attrs.fetchParaAttr(ParaAttr.DROP_CAP_POSITION);
 

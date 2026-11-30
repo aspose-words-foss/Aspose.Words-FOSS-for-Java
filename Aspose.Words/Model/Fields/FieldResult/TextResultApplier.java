@@ -54,7 +54,7 @@ class TextResultApplier extends FieldResultApplier
         DocumentBuilder builder = new DocumentBuilder(document);
         builder.setParagraphBreakCharReplacement(mParagraphBreakCharReplacement);
 
-        // WORDSNET-4921 Set font attributes from the previous node.
+        // FIX 4921. Set font attributes from the previous node.
         // WORDSNET-13345 Set font attributes from field code node.
         moveAndSetFontAttributesFromPreviousNode(builder, getField().getEnd(), getField().getStart());
 

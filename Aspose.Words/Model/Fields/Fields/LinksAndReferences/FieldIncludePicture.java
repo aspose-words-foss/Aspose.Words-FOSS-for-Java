@@ -9,13 +9,24 @@ import com.aspose.ms.System.ms;
 import com.aspose.ms.java.collections.StringSwitchMap;
 
 
-/// <summary>
-/// Implements the INCLUDEPICTURE field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Retrieves a picture and displays it as the field result.
-/// </remarks>
+/**
+ * Implements the INCLUDEPICTURE field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Retrieves a picture and displays it as the field result.
+ * </p>
+ */
 public class FieldIncludePicture extends Field implements IFieldCodeTokenInfoProvider, IFieldIncludePictureCode
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -34,6 +45,10 @@ public class FieldIncludePicture extends Field implements IFieldCodeTokenInfoPro
         }
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {
@@ -50,34 +65,69 @@ public class FieldIncludePicture extends Field implements IFieldCodeTokenInfoPro
         }
     }
 
-    /// <summary>
-    /// Gets or sets the location of the picture using an IRI.
-    /// </summary>
+    /**
+     * Gets the location of the picture using an IRI.
+     *
+     * @return The location of the picture using an IRI.
+     */
     public String getSourceFullName() { return getFieldCodeCache().getArgumentAsString(SOURCE_FULL_NAME_ARGUMENT_INDEX); }
+    /**
+     * Sets the location of the picture using an IRI.
+     *
+     * @param value The location of the picture using an IRI.
+     */
     public void setSourceFullName(String value) throws Exception { getFieldCodeCache().setArgument(SOURCE_FULL_NAME_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets the name of the filter for the format of the graphic that is to be inserted.
-    /// </summary>
+    /**
+     * Gets the name of the filter for the format of the graphic that is to be inserted.
+     *
+     * @return The name of the filter for the format of the graphic that is to be inserted.
+     */
     public String getGraphicFilter() { return getFieldCodeCache().getSwitchArgumentAsString(GRAPHIC_FILTER_SWITCH); }
+    /**
+     * Sets the name of the filter for the format of the graphic that is to be inserted.
+     *
+     * @param value The name of the filter for the format of the graphic that is to be inserted.
+     */
     public void setGraphicFilter(String value) throws Exception { getFieldCodeCache().setSwitch(GRAPHIC_FILTER_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to reduce the file size by not storing graphics data with the document.
-    /// </summary>
+    /**
+     * Gets whether to reduce the file size by not storing graphics data with the document.
+     *
+     * @return Whether to reduce the file size by not storing graphics data with the document.
+     */
     public boolean isLinked() { return getFieldCodeCache().hasSwitch(IS_LINKED_SWITCH); }
+    /**
+     * Sets whether to reduce the file size by not storing graphics data with the document.
+     *
+     * @param value Whether to reduce the file size by not storing graphics data with the document.
+     */
     public void isLinked(boolean value) throws Exception { getFieldCodeCache().setSwitch(IS_LINKED_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to resize the picture horizontally from the source.
-    /// </summary>
+    /**
+     * Gets whether to resize the picture horizontally from the source.
+     *
+     * @return Whether to resize the picture horizontally from the source.
+     */
     public boolean getResizeHorizontally() { return getFieldCodeCache().hasSwitch(RESIZE_HORIZONTALLY_SWITCH); }
+    /**
+     * Sets whether to resize the picture horizontally from the source.
+     *
+     * @param value Whether to resize the picture horizontally from the source.
+     */
     public void setResizeHorizontally(boolean value) throws Exception { getFieldCodeCache().setSwitch(RESIZE_HORIZONTALLY_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to resize the picture vertically from the source.
-    /// </summary>
+    /**
+     * Gets whether to resize the picture vertically from the source.
+     *
+     * @return Whether to resize the picture vertically from the source.
+     */
     public boolean getResizeVertically() { return getFieldCodeCache().hasSwitch(RESIZE_VERTICALLY_SWITCH); }
+    /**
+     * Sets whether to resize the picture vertically from the source.
+     *
+     * @param value Whether to resize the picture vertically from the source.
+     */
     public void setResizeVertically(boolean value) throws Exception { getFieldCodeCache().setSwitch(RESIZE_VERTICALLY_SWITCH, value); }
 
     //JAVA-deleted Namesake Explicit Interface Implementation property:

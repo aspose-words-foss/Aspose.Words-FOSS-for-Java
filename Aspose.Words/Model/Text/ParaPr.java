@@ -16,11 +16,11 @@ class ParaPr extends WordAttrCollection implements IParaAttrSource
     {
         if (hasListRevision())
         {
-            // WORDSNET-14997 It seems that Word removes left indent when accepts list revision.
+            // FIX 14997. It seems that Word removes left indent when accepts list revision.
             // I believe that actually Word removes all list related attributes
             // (LeftIndent, FirstLineIndent and TabStop) but lets limit solution for a while.
             remove(ParaAttr.LEFT_INDENT);
-            // WORDSNET-19608 Word removes "hanging" attribute when numbering changed within revision.
+            // FIX 19608. Word removes "hanging" attribute when numbering changed within revision.
             remove(ParaAttr.FIRST_LINE_INDENT);
         }
 
@@ -69,7 +69,7 @@ class ParaPr extends WordAttrCollection implements IParaAttrSource
     int getListLevel() { return (/*int*/Integer)fetchAttr(ParaAttr.LIST_LEVEL); }
     void setListLevel(int value)
     {
-        // WORDSNET-807 list level 10 is specified.
+        // FIX 807 list level 10 is specified.
         // Ideally, all setting value in the model should go through one place to make validation in one place only.
         value = com.aspose.words.ListLevel.makeLevelNumberValid(value);
 
@@ -584,7 +584,7 @@ class ParaPr extends WordAttrCollection implements IParaAttrSource
     
     protected /*override*/ int getDefaultCapacity()
     {
-        // WORDSNET-21593 Reduce default capacity to optimize memory consumption.
+        // FIX 21593. Reduce default capacity to optimize memory consumption.
         return 2;
     }
 

@@ -158,7 +158,7 @@ public class TestNode
         Paragraph par = (Paragraph)doc.getChild(NodeType.PARAGRAPH, 1, true);
 
         // The second child is Run:
-        // WORDSNET-10749 There is now CustomXml in document now. Hence, FirstChild is Run itself.
+        // FIX 10749. There is now CustomXml in document now. Hence, FirstChild is Run itself.
         Node firstChild = par.getFirstChild();
         msAssert.areEqual(NodeType.RUN, firstChild.getNodeType());
 
@@ -262,7 +262,7 @@ public class TestNode
     }
 
     /// <summary>
-    /// Relates to WORDSNET-17082 Checks links for inserted node without tracking revisions and with it.
+    /// Relates to WORDSNET-17082. Checks links for inserted node without tracking revisions and with it.
     /// </summary>
     @Test
     public void testJira17082() throws Exception

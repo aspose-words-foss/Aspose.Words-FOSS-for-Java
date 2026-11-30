@@ -76,7 +76,7 @@ public class TestOpcDocumentFragmentWriter
 	}
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks simple cases for SDT on different levels.
     /// </summary>
     @Test (dataProvider = "test22409LevelsDataProvider")
@@ -108,7 +108,7 @@ public class TestOpcDocumentFragmentWriter
 
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks the case when SDT row level SDT contains two rows.
     /// </summary>
     @Test
@@ -134,7 +134,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks the case when SDT spreads to multiple sections.
     /// </summary>
     @Test
@@ -160,7 +160,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks the case when SDT placed in the header and footer.
     /// </summary>
     @Test (dataProvider = "test22409HeaderFooterDataProvider")
@@ -188,7 +188,7 @@ public class TestOpcDocumentFragmentWriter
 	}
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Check behavior when SDT has non-updated content.
     /// Looks like it is not possible to set mapping only for a row or cell.
     /// So, skip cases for row/cell level SD's.
@@ -217,7 +217,7 @@ public class TestOpcDocumentFragmentWriter
 	}
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks the case when SDT has not a content. AW writes empty document at this case.
     /// SDT node at this case still has reference to the document even node was not added.
     /// So, SDT may be exported when it is not in the document tree.
@@ -246,7 +246,7 @@ public class TestOpcDocumentFragmentWriter
 	}
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks the case when SDT range has not a content. AW writes empty document at this case.
     /// </summary>
     @Test
@@ -260,7 +260,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks the case when range start or end is not in the document tree.
     /// </summary>
     @Test (expectedExceptions = IllegalStateException.class, expectedExceptionsMessageRegExp = "Structured document tag range (?s).*", dataProvider = "test22409SdtRangeNotInTreeDataProvider")
@@ -287,7 +287,7 @@ public class TestOpcDocumentFragmentWriter
 	}
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks the case when SDT placed in the glossary document.
     /// AW does not write content for such SDT for a while.
     /// </summary>
@@ -305,7 +305,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks that SDT export does not produce warnings notifications.
     /// </summary>
     @Test
@@ -342,7 +342,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks the case when SDT spreads to three sections.
     /// </summary>
     @Test
@@ -372,7 +372,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks the case when there is a content before the SDT range and this content should
     /// not be copied to the destination.
     /// </summary>
@@ -390,7 +390,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks the case when there is a content after the SDT range and this content should
     /// not be copied to the destination.
     /// </summary>
@@ -408,7 +408,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// The case when nested SDT has mapped content.
     /// </summary>
     @Test
@@ -430,7 +430,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks the case when a cell has two SDT ancestors with cell level.
     /// </summary>
     @Test
@@ -449,7 +449,7 @@ public class TestOpcDocumentFragmentWriter
 
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks export of the "checkbox" SDT.
     /// </summary>
     @Test
@@ -468,7 +468,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks export of the "combobox" SDT.
     /// </summary>
     @Test
@@ -487,7 +487,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks export of the "date" SDT.
     /// </summary>
     @Test
@@ -506,7 +506,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks export of the "dropdown" SDT.
     /// </summary>
     @Test
@@ -525,7 +525,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks export of the "picture" SDT.
     /// Actually the Word produces empty document in this case.
     /// </summary>
@@ -545,7 +545,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks export of the "repeating section" SDT.
     /// Actually the Word throws the exception in this case.
     /// </summary>
@@ -561,7 +561,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks export of the "group" SDT.
     /// </summary>
     @Test
@@ -582,7 +582,7 @@ public class TestOpcDocumentFragmentWriter
 
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks export of the "docPartObj" SDT.
     /// Actually the Word produces empty document in this case.
     /// </summary>
@@ -599,7 +599,7 @@ public class TestOpcDocumentFragmentWriter
 
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks the case when SDT placed in a shape.
     /// </summary>
     @Test
@@ -614,7 +614,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-22409
+    /// Related with WORDSNET-22409.
     /// Checks the case when SDT has unknown level.
     /// </summary>
     @Test
@@ -682,7 +682,7 @@ public class TestOpcDocumentFragmentWriter
 	}
 
     /// <summary>
-    /// Related with WORDSNET-23887
+    /// Related with WORDSNET-23887.
     /// Checks the case when problematic document contains two bookmarks.
     /// </summary>
     @Test
@@ -709,7 +709,7 @@ public class TestOpcDocumentFragmentWriter
     }
 
     /// <summary>
-    /// Related with WORDSNET-23887
+    /// Related with WORDSNET-23887.
     /// Checks the case when bookmark "start" does not exist at all.
     /// </summary>
     @Test

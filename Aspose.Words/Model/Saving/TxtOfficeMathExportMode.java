@@ -6,26 +6,21 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how Aspose.Words exports OfficeMath to <see cref="SaveFormat.Text"/>.
-/// </summary>
-///
-/// <dev>
-/// The enumeration values are preserved to be similar to <see cref="MarkdownOfficeMathExportMode"/>.
-/// But just only two enumerations for a while.
-/// </dev>
+/**
+ * Specifies how Aspose.Words exports OfficeMath to {@link com.aspose.words.SaveFormat#TEXT}.
+ */
 public /*enum*/ final class TxtOfficeMathExportMode
 {
     private TxtOfficeMathExportMode(){}
     
-    /// <summary>
-    /// Export OfficeMath as plain text.
-    /// </summary>
+    /**
+     * Export OfficeMath as plain text.
+     */
     public static final int TEXT = 0;
 
-    /// <summary>
-    /// Export OfficeMath as LaTeX.
-    /// </summary>
+    /**
+     * Export OfficeMath as LaTeX.
+     */
     public static final int LATEX = 3;
     
     /// <summary>

@@ -6,231 +6,231 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies a type of a chart series.
-/// </summary>
+/**
+ * Specifies a type of a chart series.
+ */
 public /*enum*/ final class ChartSeriesType
 {
     private ChartSeriesType(){}
     
-    /// <summary>
-    /// Represents an Area chart series.
-    /// </summary>
+    /**
+     * Represents an Area chart series.
+     */
     public static final int AREA = 0;
 
-    /// <summary>
-    /// Represents a Stacked Area chart series.
-    /// </summary>
+    /**
+     * Represents a Stacked Area chart series.
+     */
     public static final int AREA_STACKED = 1;
 
-    /// <summary>
-    /// Represents a 100% Stacked Area chart series.
-    /// </summary>
+    /**
+     * Represents a 100% Stacked Area chart series.
+     */
     public static final int AREA_PERCENT_STACKED = 2;
 
-    /// <summary>
-    /// Represents a 3D Area chart series.
-    /// </summary>
+    /**
+     * Represents a 3D Area chart series.
+     */
     public static final int AREA_3_D = 3;
 
-    /// <summary>
-    /// Represents a 3D Stacked Area chart series.
-    /// </summary>
+    /**
+     * Represents a 3D Stacked Area chart series.
+     */
     public static final int AREA_3_D_STACKED = 4;
 
-    /// <summary>
-    /// Represents a 3D 100% Stacked Area chart series.
-    /// </summary>
+    /**
+     * Represents a 3D 100% Stacked Area chart series.
+     */
     public static final int AREA_3_D_PERCENT_STACKED = 5;
 
-    /// <summary>
-    /// Represents a Bar chart series.
-    /// </summary>
+    /**
+     * Represents a Bar chart series.
+     */
     public static final int BAR = 6;
 
-    /// <summary>
-    /// Represents a Stacked Bar chart series.
-    /// </summary>
+    /**
+     * Represents a Stacked Bar chart series.
+     */
     public static final int BAR_STACKED = 7;
 
-    /// <summary>
-    /// Represents a 100% Stacked Bar chart series.
-    /// </summary>
+    /**
+     * Represents a 100% Stacked Bar chart series.
+     */
     public static final int BAR_PERCENT_STACKED = 8;
 
-    /// <summary>
-    /// Represents a 3D Bar chart series.
-    /// </summary>
+    /**
+     * Represents a 3D Bar chart series.
+     */
     public static final int BAR_3_D = 9;
 
-    /// <summary>
-    /// Represents a 3D Stacked Bar chart series.
-    /// </summary>
+    /**
+     * Represents a 3D Stacked Bar chart series.
+     */
     public static final int BAR_3_D_STACKED = 10;
 
-    /// <summary>
-    /// Represents a 3D 100% Stacked Bar chart series.
-    /// </summary>
+    /**
+     * Represents a 3D 100% Stacked Bar chart series.
+     */
     public static final int BAR_3_D_PERCENT_STACKED = 11;
 
-    /// <summary>
-    /// Represents a Bubble chart series.
-    /// </summary>
+    /**
+     * Represents a Bubble chart series.
+     */
     public static final int BUBBLE = 12;
 
-    /// <summary>
-    /// Represents a 3D Bubble chart series.
-    /// </summary>
+    /**
+     * Represents a 3D Bubble chart series.
+     */
     public static final int BUBBLE_3_D = 13;
 
-    /// <summary>
-    /// Represents a Column chart series.
-    /// </summary>
+    /**
+     * Represents a Column chart series.
+     */
     public static final int COLUMN = 14;
 
-    /// <summary>
-    /// Represents a Stacked Column chart series.
-    /// </summary>
+    /**
+     * Represents a Stacked Column chart series.
+     */
     public static final int COLUMN_STACKED = 15;
 
-    /// <summary>
-    /// Represents a 100% Stacked Column chart series.
-    /// </summary>
+    /**
+     * Represents a 100% Stacked Column chart series.
+     */
     public static final int COLUMN_PERCENT_STACKED = 16;
 
-    /// <summary>
-    /// Represents a 3D Column chart series.
-    /// </summary>
+    /**
+     * Represents a 3D Column chart series.
+     */
     public static final int COLUMN_3_D = 17;
 
-    /// <summary>
-    /// Represents a 3D Stacked Column chart series.
-    /// </summary>
+    /**
+     * Represents a 3D Stacked Column chart series.
+     */
     public static final int COLUMN_3_D_STACKED = 18;
 
-    /// <summary>
-    /// Represents a 3D 100% Stacked Column chart series.
-    /// </summary>
+    /**
+     * Represents a 3D 100% Stacked Column chart series.
+     */
     public static final int COLUMN_3_D_PERCENT_STACKED = 19;
 
-    /// <summary>
-    /// Represents a 3D Clustered Column chart series.
-    /// </summary>
+    /**
+     * Represents a 3D Clustered Column chart series.
+     */
     public static final int COLUMN_3_D_CLUSTERED = 20;
 
-    /// <summary>
-    /// Represents a Doughnut chart series.
-    /// </summary>
+    /**
+     * Represents a Doughnut chart series.
+     */
     public static final int DOUGHNUT = 21;
 
-    /// <summary>
-    /// Represents a Line chart series.
-    /// </summary>
+    /**
+     * Represents a Line chart series.
+     */
     public static final int LINE = 22;
 
-    /// <summary>
-    /// Represents a Stacked Line chart series.
-    /// </summary>
+    /**
+     * Represents a Stacked Line chart series.
+     */
     public static final int LINE_STACKED = 23;
 
-    /// <summary>
-    /// Represents a 100% Stacked Line chart series.
-    /// </summary>
+    /**
+     * Represents a 100% Stacked Line chart series.
+     */
     public static final int LINE_PERCENT_STACKED = 24;
 
-    /// <summary>
-    /// Represents a 3D Line chart series.
-    /// </summary>
+    /**
+     * Represents a 3D Line chart series.
+     */
     public static final int LINE_3_D = 25;
 
-    /// <summary>
-    /// Represents a Pie chart series.
-    /// </summary>
+    /**
+     * Represents a Pie chart series.
+     */
     public static final int PIE = 26;
 
-    /// <summary>
-    /// Represents a 3D Pie chart series.
-    /// </summary>
+    /**
+     * Represents a 3D Pie chart series.
+     */
     public static final int PIE_3_D = 27;
 
-    /// <summary>
-    /// Represents a Pie of Bar chart series.
-    /// </summary>
+    /**
+     * Represents a Pie of Bar chart series.
+     */
     public static final int PIE_OF_BAR = 28;
 
-    /// <summary>
-    /// Represents a Pie of Pie chart series.
-    /// </summary>
+    /**
+     * Represents a Pie of Pie chart series.
+     */
     public static final int PIE_OF_PIE = 29;
 
-    /// <summary>
-    /// Represents a Radar chart series.
-    /// </summary>
+    /**
+     * Represents a Radar chart series.
+     */
     public static final int RADAR = 30;
 
-    /// <summary>
-    /// Represents a Scatter chart series.
-    /// </summary>
+    /**
+     * Represents a Scatter chart series.
+     */
     public static final int SCATTER = 31;
 
-    /// <summary>
-    /// Represents a Stock chart series.
-    /// </summary>
+    /**
+     * Represents a Stock chart series.
+     */
     public static final int STOCK = 32;
 
-    /// <summary>
-    /// Represents a Surface chart series.
-    /// </summary>
+    /**
+     * Represents a Surface chart series.
+     */
     public static final int SURFACE = 33;
 
-    /// <summary>
-    /// Represents a 3D Surface chart series.
-    /// </summary>
+    /**
+     * Represents a 3D Surface chart series.
+     */
     public static final int SURFACE_3_D = 34;
 
-    /// <summary>
-    /// Represents a Treemap chart series.
-    /// </summary>
+    /**
+     * Represents a Treemap chart series.
+     */
     public static final int TREEMAP = 35;
 
-    /// <summary>
-    /// Represents a Sunburst chart series.
-    /// </summary>
+    /**
+     * Represents a Sunburst chart series.
+     */
     public static final int SUNBURST = 36;
 
-    /// <summary>
-    /// Represents a Histogram chart series.
-    /// </summary>
+    /**
+     * Represents a Histogram chart series.
+     */
     public static final int HISTOGRAM = 37;
 
-    /// <summary>
-    /// Represents a Pareto chart series.
-    /// </summary>
+    /**
+     * Represents a Pareto chart series.
+     */
     public static final int PARETO = 38;
 
-    /// <summary>
-    /// Represents a Pareto Line chart series.
-    /// </summary>
+    /**
+     * Represents a Pareto Line chart series.
+     */
     public static final int PARETO_LINE = 39;
 
-    /// <summary>
-    /// Represents a Box and Whisker chart series.
-    /// </summary>
+    /**
+     * Represents a Box and Whisker chart series.
+     */
     public static final int BOX_AND_WHISKER = 40;
 
-    /// <summary>
-    /// Represents a Waterfall chart series.
-    /// </summary>
+    /**
+     * Represents a Waterfall chart series.
+     */
     public static final int WATERFALL = 41;
 
-    /// <summary>
-    /// Represents a Funnel chart series.
-    /// </summary>
+    /**
+     * Represents a Funnel chart series.
+     */
     public static final int FUNNEL = 42;
 
-    /// <summary>
-    /// Represents a Region Map chart series.
-    /// </summary>
+    /**
+     * Represents a Region Map chart series.
+     */
     public static final int REGION_MAP = 43;
     
     /// <summary>

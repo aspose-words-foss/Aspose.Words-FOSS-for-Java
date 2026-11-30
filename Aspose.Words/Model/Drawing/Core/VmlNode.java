@@ -12,7 +12,7 @@ import java.awt.Color;
 import com.aspose.DrColor;
 import com.aspose.ms.System.msMath;
 import com.aspose.ArgumentUtil;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.words.ref.Ref;
 
 
@@ -127,7 +127,7 @@ class VmlNode extends Graphic
 
     public /*override*/ boolean isWordArt()
     {
-        // WORDSNET-5500 It appears that not any shape can be treated as a WordArt object,
+        // FIX Jira5500. It appears that not any shape can be treated as a WordArt object,
         // but only which have a special ShapeType, because of a WordArt requirements to the paths.
         return VmlUtil.isWordArt(getShapeType(), (/*boolean*/Boolean)mShape.fetchShapeAttrInternal(ShapeAttr.GEO_TEXT_ON));
     }
@@ -436,11 +436,11 @@ class VmlNode extends Graphic
     /// <summary>
     /// Returns VML attribute default values for the corresponding shadow types.
     /// </summary>
-    private static HashMap<Integer, Object[]> getShapeTypeVmlDefaults()
+    private static LinkedHashMap<Integer, Object[]> getShapeTypeVmlDefaults()
     {
         if (gShapeTypeVmlPresets == null)
         {
-            gShapeTypeVmlPresets = new HashMap<Integer, Object[]>();
+            gShapeTypeVmlPresets = new LinkedHashMap<Integer, Object[]>();
 
             msDictionary.add(gShapeTypeVmlPresets, ShadowType.SHADOW_1, new Object[]
                 { null, null, null, 32768, -76200, -76200, null, null, null, null, null, null, null, null });
@@ -521,7 +521,7 @@ class VmlNode extends Graphic
     /// <summary>
     /// Default values for VML attributes for the respective shadow types.
     /// </summary>
-    private static HashMap<Integer, Object[]> gShapeTypeVmlPresets;
+    private static LinkedHashMap<Integer, Object[]> gShapeTypeVmlPresets;
 
     private OleFormat mOleFormatCache;
     private HorizontalRule mHorizontalRuleCache;

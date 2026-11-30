@@ -6,45 +6,49 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies preset margins.
-/// </summary>
+/**
+ * Specifies preset margins.
+ */
 public /*enum*/ final class Margins
 {
     private Margins(){}
     
-    /// <summary>
-    /// Normal margins.
-    /// </summary>
+    /**
+     * Normal margins.
+     */
     public static final int NORMAL = 0;
 
-    /// <summary>
-    /// Narrow margins.
-    /// </summary>
+    /**
+     * Narrow margins.
+     */
     public static final int NARROW = 1;
 
-    /// <summary>
-    /// Moderate margins.
-    /// </summary>
+    /**
+     * Moderate margins.
+     */
     public static final int MODERATE = 2;
 
-    /// <summary>
-    /// Wide margins.
-    /// </summary>
+    /**
+     * Wide margins.
+     */
     public static final int WIDE = 3;
 
-    /// <summary>
-    /// Mirrored margins.
-    /// </summary>
-    /// <remarks>
-    /// Setting margins to Mirrored will set the appropriate value for <see cref="Aspose.Words.PageSetup.MultiplePages"/> property.
-    /// This will affect the whole document, not just the current section.
-    /// </remarks>
+    /**
+     * Mirrored margins.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Setting margins to Mirrored will set the appropriate value for {@link com.aspose.words.PageSetup#getMultiplePages()} / {@link com.aspose.words.PageSetup#setMultiplePages(int)} property. This will affect the whole document, not just the current section.
+     * </p>
+     */
     public static final int MIRRORED = 4;
 
-    /// <summary>
-    /// Custom margins.
-    /// </summary>
+    /**
+     * Custom margins.
+     */
     public static final int CUSTOM = 5;
     
     /// <summary>

@@ -7,24 +7,24 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies vertical justification of text inside a table cell.
-/// </summary>
+/**
+ * Specifies vertical justification of text inside a table cell.
+ */
 public /*enum*/ final class CellVerticalAlignment
 {
     private CellVerticalAlignment(){}
     
-    /// <summary>
-    /// Text is aligned at the top of a cell.
-    /// </summary>
+    /**
+     * Text is aligned at the top of a cell.
+     */
     public static final int TOP = 0;
-    /// <summary>
-    /// Text is aligned in the middle of a cell.
-    /// </summary>
+    /**
+     * Text is aligned in the middle of a cell.
+     */
     public static final int CENTER = 1;
-    /// <summary>
-    /// Text is aligned at the bottom of the cell.
-    /// </summary>
+    /**
+     * Text is aligned at the bottom of the cell.
+     */
     public static final int BOTTOM = 2;
     
     /// <summary>

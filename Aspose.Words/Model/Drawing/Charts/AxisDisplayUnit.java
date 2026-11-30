@@ -10,24 +10,45 @@ import com.aspose.StringToObjDictionary;
 import com.aspose.FormatterPal;
 
 
-/// <summary>
-/// Provides access to the scaling options of the display units for the value axis.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a> documentation article.</para>
-/// </summary>
-/// <dev>
-/// Corresponds to the dispUnits element (5.7.2.45, 21.2.2.45).
-/// </dev>
+/**
+ * Provides access to the scaling options of the display units for the value axis.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class AxisDisplayUnit implements IDmlChartTitleHolder, IDmlExtensionListSource, Cloneable
 {
-    /// <summary>
-    /// Gets or sets the scaling value of the display units as one of the predefined values.
-    /// </summary>
-    /// <remarks>
-    /// Default value is <see cref="AxisBuiltInUnit.None"/>. The <see cref="AxisBuiltInUnit.Custom"/> and
-    /// <see cref="AxisBuiltInUnit.Percentage"/> values are not available in some chart types; see
-    /// <see cref="AxisBuiltInUnit"/> for more information.
-    /// </remarks>
+    /**
+     * Gets the scaling value of the display units as one of the predefined values.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Default value is {@link com.aspose.words.AxisBuiltInUnit#NONE}. The {@link com.aspose.words.AxisBuiltInUnit#CUSTOM} and {@link com.aspose.words.AxisBuiltInUnit#PERCENTAGE} values are not available in some chart types; see {@link com.aspose.words.AxisBuiltInUnit} for more information.
+     * </p>
+     *
+     * @return The scaling value of the display units as one of the predefined values. The returned value is one of {@link com.aspose.words.AxisBuiltInUnit} constants.
+     */
     public /*AxisBuiltInUnit*/int getUnit() { return mUnit; }
+    /**
+     * Sets the scaling value of the display units as one of the predefined values.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Default value is {@link com.aspose.words.AxisBuiltInUnit#NONE}. The {@link com.aspose.words.AxisBuiltInUnit#CUSTOM} and {@link com.aspose.words.AxisBuiltInUnit#PERCENTAGE} values are not available in some chart types; see {@link com.aspose.words.AxisBuiltInUnit} for more information.
+     * </p>
+     *
+     * @param value The scaling value of the display units as one of the predefined values. The value must be one of {@link com.aspose.words.AxisBuiltInUnit} constants.
+     */
     public void setUnit(/*AxisBuiltInUnit*/int value)
     {
         if (mAxis != null && mAxis.getChart() != null)
@@ -43,15 +64,43 @@ public class AxisDisplayUnit implements IDmlChartTitleHolder, IDmlExtensionListS
         mUnit = value;
     }
 
-    /// <summary>
-    /// Gets or sets a user-defined divisor to scale display units on the value axis.
-    /// </summary>
-    /// <remarks>
-    /// <para>The property is not supported by MS Office 2016 new charts. Default value is 1.</para>
-    /// <para>Setting this property sets the <see cref="Unit"/> property to
-    /// <see cref="AxisBuiltInUnit.Custom"/>.</para>
-    /// </remarks>
+    /**
+     * Gets a user-defined divisor to scale display units on the value axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The property is not supported by MS Office 2016 new charts. Default value is 1.
+     * </p>
+     * <p>
+     * Setting this property sets the {@link com.aspose.words.AxisDisplayUnit#getUnit()} / {@link com.aspose.words.AxisDisplayUnit#setUnit(int)} property to {@link com.aspose.words.AxisBuiltInUnit#CUSTOM}.
+     * </p>
+     * </p>
+     *
+     * @return A user-defined divisor to scale display units on the value axis.
+     */
     public double getCustomUnit() { return mCustomUnit; }
+    /**
+     * Sets a user-defined divisor to scale display units on the value axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The property is not supported by MS Office 2016 new charts. Default value is 1.
+     * </p>
+     * <p>
+     * Setting this property sets the {@link com.aspose.words.AxisDisplayUnit#getUnit()} / {@link com.aspose.words.AxisDisplayUnit#setUnit(int)} property to {@link com.aspose.words.AxisBuiltInUnit#CUSTOM}.
+     * </p>
+     * </p>
+     *
+     * @param value A user-defined divisor to scale display units on the value axis.
+     */
     public void setCustomUnit(double value)
     {
         mUnit = AxisBuiltInUnit.CUSTOM;
@@ -75,15 +124,16 @@ public class AxisDisplayUnit implements IDmlChartTitleHolder, IDmlExtensionListS
             ((mExtensions != null) && (mExtensions.getCount() > 0));
     }
 
-    /// <summary>
-    /// Represents extLst: a CT_OfficeArtExtensionList ([ISO/IEC29500-1:2012] section A.4.1) element that specifies
-    /// the extension list in which all future extensions of element type ext is defined.
-    ///  </summary>
-    /// <remarks>
-    /// Explicit implementation hides this from public.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public StringToObjDictionary<DmlExtension> /*IDmlExtensionListSource.*/getExtensions() { return mExtensions; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IDmlExtensionListSource.*/setExtensions(StringToObjDictionary<DmlExtension> value) { mExtensions = value; }
 
@@ -105,14 +155,26 @@ public class AxisDisplayUnit implements IDmlChartTitleHolder, IDmlExtensionListS
 
     //>>>>>>>> #region  IDmlChartTitleHolder members
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public int /*IDmlChartTitleHolder.*/getRelativeFontSize(int chartFontSize)
     {
         return chartFontSize; // An axis display unit uses font size defined on the chart without changes.
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlChartTitle /*IDmlChartTitleHolder.*/getDCTitle() { return getLabel(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IDmlChartTitleHolder.*/setDCTitle(DmlChartTitle value)
     {
@@ -120,6 +182,10 @@ public class AxisDisplayUnit implements IDmlChartTitleHolder, IDmlExtensionListS
         // DmlChartDisplayUnitsLabel is rendered instead of title.
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*TitlePosition*/int /*IDmlChartTitleHolder.*/getTitlePosition()
     {
@@ -146,7 +212,7 @@ public class AxisDisplayUnit implements IDmlChartTitleHolder, IDmlExtensionListS
     /// Indicates whether the title of display unit extends beyond the chart space.
     /// </summary>
     /// <remarks>
-    /// WORDSNET-24266 MS Words in some cases renders display unit title outside the chart space.
+    /// FIX WORRDSNET-24266 - MS Words in some cases renders display unit title outside the chart space.
     /// </remarks>
     boolean getDoesGoBeyondChart()
     {
@@ -174,13 +240,23 @@ public class AxisDisplayUnit implements IDmlChartTitleHolder, IDmlExtensionListS
         return ((IDmlChartTitleHolder)this).getTitlePosition() != basedOnAxisPosition;
     }
 
-    /// <summary>
-    /// Returns the document containing the parent chart.
-    /// </summary>
+    /**
+     * Returns the document containing the parent chart.
+     *
+     * @return The document containing the parent chart.
+     */
     public DocumentBase getDocument() { return mAxis.getDocument(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IDmlChartTitleHolder.*/getTitleDeleted() { return false;}
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IDmlChartTitleHolder.*/setTitleDeleted(boolean value)
     {
@@ -188,36 +264,45 @@ public class AxisDisplayUnit implements IDmlChartTitleHolder, IDmlExtensionListS
         // DmlChartDisplayUnitsLabel is rendered instead of title.
     }
 
-    /// <summary>
-    /// Indicates whether the display unit is visible.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IDmlChartTitleHolder.*/isVisible() { return (getLabel() != null); }
 
-    /// <summary>
-    /// Gets the default title text.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public String /*IDmlChartTitleHolder.*/getDefaultTitleText() { return null; }
 
-    /// <summary>
-    /// Gets the default font size in points.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IDmlChartTitleHolder.*/getDefaultFontSize() { return mAxis.getChart().getChartSpace().isChartEx() ? 9 : 10; }
 
-    /// <summary>
-    /// Gets the title font size in points that MS Word sets for created charts.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IDmlChartTitleHolder.*/getDefaultDisplayedFontSize() { return ((IDmlChartTitleHolder)this).getDefaultFontSize(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*DmlChartStyleItem*/int /*IDmlChartTitleHolder.*/getStyleItem() { return DmlChartStyleItem.VALUE_AXIS; }
 
-    /// <summary>
-    /// Gets the parent chart space.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlChartSpace /*IDmlChartTitleHolder.*/getChartSpace() { return mAxis.getChart().getChartSpace(); }
 

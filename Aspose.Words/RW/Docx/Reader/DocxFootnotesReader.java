@@ -8,7 +8,7 @@ import com.aspose.ms.java.collections.StringSwitchMap;
 import java.util.ArrayList;
 import com.aspose.DictionaryExtension;
 import com.aspose.ms.System.msString;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.StringUtil;
 import com.aspose.FormatterPal;
 import com.aspose.ms.System.Collections.msArrayList;
@@ -84,7 +84,7 @@ class DocxFootnotesReader
     {
         String relType;
         String elementName;
-        HashMap<Integer, ArrayList<Footnote>> dictionary;
+        LinkedHashMap<Integer, ArrayList<Footnote>> dictionary;
         boolean isEndnote;
 
         // Select appropriate values to read either footnotes or endnotes.
@@ -187,13 +187,13 @@ class DocxFootnotesReader
     /// All endnotes are read here before the main document is read.
     /// Key is endnote id, value is a Footnote object (with type Endnote).
     /// </summary>
-    private /*final*/ HashMap<Integer, ArrayList<Footnote>> mEndnoteByIdTable = new HashMap<Integer, ArrayList<Footnote>>();
+    private /*final*/ LinkedHashMap<Integer, ArrayList<Footnote>> mEndnoteByIdTable = new LinkedHashMap<Integer, ArrayList<Footnote>>();
     /// <summary>
     /// All footnotes are read here before the main document is read.
     /// Key is footnote id, value is a Footnote object.
     /// </summary>
-    private /*final*/ HashMap<Integer, ArrayList<Footnote>> mFootnoteByIdTable =
-        new HashMap<Integer, ArrayList<Footnote>>();
+    private /*final*/ LinkedHashMap<Integer, ArrayList<Footnote>> mFootnoteByIdTable =
+        new LinkedHashMap<Integer, ArrayList<Footnote>>();
 
 	//JAVA-added for string switch emulation
 	private static final StringSwitchMap gStringSwitchMap = new StringSwitchMap

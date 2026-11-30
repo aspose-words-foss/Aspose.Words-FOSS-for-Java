@@ -17,17 +17,27 @@ class CssDominantBaseLinePropertyDef extends CssIndividualSimplePropertyDef
             "dominant-baseline",
             true,
             CssValue.Auto,
-            // auto | text-bottom | alphabetic | ideographic | middle | central | mathematical | hanging | text-top
+            // auto | baseline | text-bottom | alphabetic | ideographic | middle | central | center |
+            // mathematical | hanging | text-top | top | bottom |
+            // text-before-edge | text-after-edge | before-edge | after-edge
             CssValueFilter.values(
                 CssValue.Auto,
+                CssValue.Baseline,
                 CssValue.TextBottom,
                 CssValue.Alphabetic,
                 CssValue.Ideographic,
                 CssValue.Middle,
                 CssValue.Central,
+                CssValue.Center,
                 CssValue.Mathematical,
                 CssValue.Hanging,
-                CssValue.TextTop));
+                CssValue.TextTop,
+                CssValue.Top,
+                CssValue.Bottom,
+                CssValue.TextBeforeEdge,
+                CssValue.TextAfterEdge,
+                CssValue.BeforeEdge,
+                CssValue.AfterEdge));
 	
         // Empty constructor.
     }

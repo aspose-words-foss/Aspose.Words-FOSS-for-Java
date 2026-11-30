@@ -53,7 +53,7 @@ package com.aspose.words;
 
         builder.writeAttribute("w15:providerId", DocxEnum.contactIdentityProviderToDocx(person.getIdentityProvider()));
 
-        // WORDSNET-16147 Always write userId, even it is empty. It is required in scheme
+        // FIX 16147. Always write userId, even it is empty. It is required in scheme
         // https://msdn.microsoft.com/en-us/library/documentformat.openxml.office2013.word.presenceinfo.aspx
         builder.writeAttributeString("w15:userId", person.getUserId());
 

@@ -119,7 +119,7 @@ import com.aspose.DrColor;
     static void writeBlipImage(DmlBlip blip, IDmlShapeWriterContext writer) throws Exception
     {
         NrxXmlBuilder builder = writer.getBuilder();
-        // WORDSNET-17960 If the length of the embedded image is zero, then there is nothing to write.
+        // FIX 17960 If the length of the embedded image is zero, then there is nothing to write.
         if (blip.hasEmbedImage())
         {
             String imageId = writer.writeImageBinData(blip.getEmbedImage());
@@ -235,10 +235,10 @@ import com.aspose.DrColor;
         String tagName = msString.format("{0}:solidFill", prefix);
 
         DmlColor color;
-        // WORDSNET-12980 If color was not initialized yet, we should initialize it.
+        // FIX 12980. If color was not initialized yet, we should initialize it.
         // Otherwise we will write empty string for the color and
         // this causes MS Word to crash.
-        // WORDSNET-13497 Except placeholder color.
+        // FIX 13497. Except placeholder color.
         if (solidFill.isColorEmpty() && (solidFill.getColor().getColorType() != DmlColorType.PLACEHOLDER_COLOR))
         {
             color = DmlColor.createFromDrColor(DrColor.EMPTY);

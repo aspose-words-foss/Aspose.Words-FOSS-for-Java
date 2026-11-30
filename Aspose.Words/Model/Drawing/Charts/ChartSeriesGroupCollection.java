@@ -13,19 +13,21 @@ import com.aspose.ms.System.Collections.msArrayList;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// Represents a collection of <see cref="ChartSeriesGroup"/> objects.
-/// </summary>
-/// <remarks>
-/// To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a>
-/// documentation article.
-/// </remarks>
-/// <dev>
-/// Only Pareto charts can have a <see cref="ChartSeriesGroup"/> instance that contains series of different types:
-/// <see cref="ChartSeriesType.Pareto"/> and <see cref="ChartSeriesType.ParetoLine"/>. When a Pareto series is added
-/// to a <see cref="ChartSeriesCollection"/>, a Pareto Line series is automatically added as well.
-/// Pareto line series have their own secondary Y axis.
-/// </dev>
+/**
+ * Represents a collection of {@link com.aspose.words.ChartSeriesGroup} objects.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ * documentation article.
+ * </p>
+ */
 public class ChartSeriesGroupCollection implements Iterable<ChartSeriesGroup>
 {
     /// <summary>
@@ -37,9 +39,9 @@ public class ChartSeriesGroupCollection implements Iterable<ChartSeriesGroup>
         fillSeriesGroups();
     }
 
-    /// <summary>
-    /// Returns an enumerator object.
-    /// </summary>
+    /**
+     * Returns an enumerator object.
+     */
     public Iterator<ChartSeriesGroup> iterator()
     {
         return mSeriesGroups.iterator();
@@ -51,9 +53,9 @@ public class ChartSeriesGroupCollection implements Iterable<ChartSeriesGroup>
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    /// <summary>
-    /// Removes a series group at the specified index. All child series will be removed from the chart.
-    /// </summary>
+    /**
+     * Removes a series group at the specified index. All child series will be removed from the chart.
+     */
     public void removeAt(int index)
     {
         ArgumentUtil.checkRangeInclusive(index, 0, getCount() - 1, "index");
@@ -69,13 +71,17 @@ public class ChartSeriesGroupCollection implements Iterable<ChartSeriesGroup>
         mSeriesGroups.remove(index);
     }
 
-    /// <summary>
-    /// Adds a new series group of the specified series type to this collection.
-    /// </summary>
-    /// <remarks>
-    /// Combo charts can contain series groups only of the following types: area, bar, column, line, pie, scatter,
-    /// radar and stock types (except the corresponding 3D series types).
-    /// </remarks>
+    /**
+     * Adds a new series group of the specified series type to this collection.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Combo charts can contain series groups only of the following types: area, bar, column, line, pie, scatter, radar and stock types (except the corresponding 3D series types).
+     * </p>
+     */
     public ChartSeriesGroup add(/*ChartSeriesType*/int seriesType) throws Exception
     {
         // It is expected that a chart contains at least one series group.
@@ -248,14 +254,18 @@ public class ChartSeriesGroupCollection implements Iterable<ChartSeriesGroup>
         }
     }
 
-    /// <summary>
-    /// Returns a <see cref="ChartSeriesGroup"/> at the specified index.
-    /// </summary>
+    /**
+     * Returns a {@link com.aspose.words.ChartSeriesGroup} at the specified index.
+     *
+     * @return A {@link com.aspose.words.ChartSeriesGroup} at the specified index.
+     */
     public ChartSeriesGroup get(int index) { return mSeriesGroups.get(index); }
 
-    /// <summary>
-    /// Returns the number of series groups in this collection.
-    /// </summary>
+    /**
+     * Returns the number of series groups in this collection.
+     *
+     * @return The number of series groups in this collection.
+     */
     public int getCount() { return mSeriesGroups.size(); }
 
     private /*final*/ DmlChartSpace mChartSpace;

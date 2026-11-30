@@ -6,28 +6,30 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Indicates the version of HTML is used when saving the document to <see cref="SaveFormat.Html"/> and 
-/// <see cref="SaveFormat.Mhtml"/> formats.
-/// </summary>
+/**
+ * Indicates the version of HTML is used when saving the document to {@link com.aspose.words.SaveFormat#HTML} and {@link com.aspose.words.SaveFormat#MHTML} formats.
+ */
 public /*enum*/ final class HtmlVersion
 {
     private HtmlVersion(){}
     
-    /// <summary>
-    /// Saves the document in compliance with the XHTML 1.0 Transitional standard. 
-    /// </summary>
-    /// <remarks>
-    /// <p>Aspose.Words aims to output XHTML according to the XHTML 1.0 Transitional standard, 
-    /// but the output will not always validate against the DTD. Some structures inside a Microsoft Word 
-    /// document are hard or impossible to map to a document that will validate against the XHTML schema. 
-    /// For example, XHTML does not allow nested lists (UL cannot be nested inside another UL element), 
-    /// but in Microsoft Word document multilevel lists occur quite often.</p>
-    /// </remarks>
+    /**
+     * Saves the document in compliance with the XHTML 1.0 Transitional standard.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words aims to output XHTML according to the XHTML 1.0 Transitional standard, but the output will not always validate against the DTD. Some structures inside a Microsoft Word document are hard or impossible to map to a document that will validate against the XHTML schema. For example, XHTML does not allow nested lists (UL cannot be nested inside another UL element), but in Microsoft Word document multilevel lists occur quite often.
+     * </p>
+     * </p>
+     */
     public static final int XHTML = 0;
-    /// <summary>
-    /// Saves the document in compliance with the HTML 5 standard. 
-    /// </summary>
+    /**
+     * Saves the document in compliance with the HTML 5 standard.
+     */
     public static final int HTML_5 = 1;
     
     /// <summary>

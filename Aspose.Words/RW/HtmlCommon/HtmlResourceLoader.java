@@ -17,7 +17,7 @@ import com.aspose.ms.System.msString;
 import com.aspose.ms.System.IO.Stream;
 import com.aspose.SystemPal;
 import com.aspose.StreamUtil;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.words.ref.Ref;
 
 
@@ -182,7 +182,7 @@ class HtmlResourceLoader
         }
 
         ImageSizeCore size = ImageUtil.getImageSize(result.getResourceBytes());
-        // WORDSNET-22219 The ImageSizeCore.Width/Height are in pixels, but in shape they should be in points.
+        // FIX 22219. The ImageSizeCore.Width/Height are in pixels, but in shape they should be in points.
         double widthInPoints = ConvertUtil.pixelToPoint(size.getWidth(), size.getHorizontalResolution());
         double heightInPoints = ConvertUtil.pixelToPoint(size.getHeight(), size.getVerticalResolution());
         shape.setSizeSafe(widthInPoints, heightInPoints);
@@ -443,13 +443,13 @@ class HtmlResourceLoader
     /// Value is a byte array.</para>
     /// <para>Value is <c>null</c> or standard 'no image' picture for resources which cannot be downloaded.</para>
     /// </summary>
-    private /*final*/ HashMap<String, byte[]> mExternalResourceCache = new HashMap<String, byte[]>();
+    private /*final*/ LinkedHashMap<String, byte[]> mExternalResourceCache = new LinkedHashMap<String, byte[]>();
 
     /// <summary>
     /// <para>Contains data for all resources embedded to MHTML. Key is the original URI of the resource (a string,
     /// as specified in the source document). Value is a byte array.</para>
     /// </summary>
-    private /*final*/ HashMap<String, byte[]> mEmbeddedResourceCache = new HashMap<String, byte[]>();
+    private /*final*/ LinkedHashMap<String, byte[]> mEmbeddedResourceCache = new LinkedHashMap<String, byte[]>();
 
     private int mWebRequestTimeout = 100000;
 }

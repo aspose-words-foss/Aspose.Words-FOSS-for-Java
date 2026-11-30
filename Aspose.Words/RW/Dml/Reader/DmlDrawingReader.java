@@ -557,7 +557,7 @@ class DmlDrawingReader
     /// </summary>
     private void readWrap(/*WrapType*/int wrapType)
     {
-        // WORDSNET-19671 If 'drawing' has got an 'anchor' element, then any of the 'wrap' sub-elements is possible.
+        // FIX 19671 If 'drawing' has got an 'anchor' element, then any of the 'wrap' sub-elements is possible.
         // But if there is an 'inline' element in 'drawing', then any of the 'wrap' sub-elements indicates
         // incorrect markup. MS Word ignores such 'wrap' sub-elements. We must do the same.
         //

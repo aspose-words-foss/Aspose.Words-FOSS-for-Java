@@ -198,13 +198,13 @@ class FieldIndexAndTablesUtil
         Section section = builder.getCurrentSection();
         int columnsCount = section.getSectPr().getColumnsCount();
 
-        // WORDSNET-8152 Use ContentWidth instead of PageWidth - (LeftMargin + RightMargin)
+        // FIX 8152: Use ContentWidth instead of PageWidth - (LeftMargin + RightMargin)
         // because it takes into account a Gutter.
         double contentWidth = section.getPageSetup().getContentWidth();
         double tabStopPosition = contentWidth;
         if (columnsCount > 1)
         {
-            // WORDSNET-8457 If the parent section has multiple columns, we need to consider spaces between them and
+            // FIX 8457. If the parent section has multiple columns, we need to consider spaces between them and
             // distribute available content width between the columns equally.
             double columnsSpacing = ConvertUtilCore.twipToPoint(section.getSectPr().getColumnsSpacing());
             tabStopPosition = (contentWidth - columnsSpacing*(columnsCount - 1))/columnsCount;

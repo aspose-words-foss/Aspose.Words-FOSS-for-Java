@@ -6,33 +6,41 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Determines how Aspose.Words resizes the table when you invoke the <see cref="Table.AutoFit"/> method.
-/// </summary>
+/**
+ * Determines how Aspose.Words resizes the table when you invoke the {@link com.aspose.words.Table#autoFit(int)} method.
+ */
 public /*enum*/ final class AutoFitBehavior
 {
     private AutoFitBehavior(){}
     
-    /// <summary>
-    /// <para>Aspose.Words enables the AutoFit option, removes the preferred width from the table and all cells and then updates the table layout.</para>
-    /// 
-    /// <para>In the resulting table, cell widths are updated to fit the table contents. Most likely, the table will shrink.</para>
-    /// </summary>
+    /**
+     * <p>
+     * Aspose.Words enables the AutoFit option, removes the preferred width from the table and all cells and then updates the table layout.
+     * </p>
+     * <p>
+     * In the resulting table, cell widths are updated to fit the table contents. Most likely, the table will shrink.
+     * </p>
+     */
     public static final int AUTO_FIT_TO_CONTENTS = 0;
 
-    /// <summary>
-    /// <para>When you use this value, Aspose.Words enables the AutoFit option, sets the preferred width for the table to 100%, 
-    /// removes preferred widths from all cells and then updates the table layout.</para>
-    /// 
-    /// <para>As a result, the table occupies all available width and the cell widths are updated to fit table contents.</para>
-    /// </summary>
+    /**
+     * <p>
+     * When you use this value, Aspose.Words enables the AutoFit option, sets the preferred width for the table to 100%, removes preferred widths from all cells and then updates the table layout.
+     * </p>
+     * <p>
+     * As a result, the table occupies all available width and the cell widths are updated to fit table contents.
+     * </p>
+     */
     public static final int AUTO_FIT_TO_WINDOW = 1;
 
-    /// <summary>
-    /// <para>Aspose.Words disables the AutoFit option and removes the preferred with from the table.</para>
-    /// 
-    /// <para>The widths of the cells remain as they are specified by their <see cref="CellFormat.Width"/> properties.</para>
-    /// </summary>
+    /**
+     * <p>
+     * Aspose.Words disables the AutoFit option and removes the preferred with from the table.
+     * </p>
+     * <p>
+     * The widths of the cells remain as they are specified by their {@link com.aspose.words.CellFormat#getWidth()} / {@link com.aspose.words.CellFormat#setWidth(double)} properties.
+     * </p>
+     */
     public static final int FIXED_COLUMN_WIDTHS = 2;
     
     /// <summary>

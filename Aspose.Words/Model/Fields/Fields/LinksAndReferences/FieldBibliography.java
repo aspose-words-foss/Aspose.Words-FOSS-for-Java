@@ -17,11 +17,24 @@ import com.aspose.NullableExtension;
 import com.aspose.ms.System.msArray;
 
 
-/// <summary>
-/// Implements the BIBLIOGRAPHY field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>Inserts the contents of the document's Bibliography part in a bibliographic style.</remarks>
+/**
+ * Implements the BIBLIOGRAPHY field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Inserts the contents of the document's Bibliography part in a bibliographic style.
+ * </p>
+ */
 public class FieldBibliography extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -183,25 +196,49 @@ public class FieldBibliography extends Field implements IFieldCodeTokenInfoProvi
         return msArray.iterableArray(top10SourceTags);
     }
 
-    /// <summary>
-    /// Gets or sets the language ID that is used to format the bibliographic sources in the document.
-    /// </summary>
+    /**
+     * Gets the language ID that is used to format the bibliographic sources in the document.
+     *
+     * @return The language ID that is used to format the bibliographic sources in the document.
+     */
     public String getFormatLanguageId() { return getFieldCodeCache().getSwitchArgumentAsString(FORMAT_LANGUAGE_ID_SWITCH); }
+    /**
+     * Sets the language ID that is used to format the bibliographic sources in the document.
+     *
+     * @param value The language ID that is used to format the bibliographic sources in the document.
+     */
     public void setFormatLanguageId(String value) throws Exception { getFieldCodeCache().setSwitch(FORMAT_LANGUAGE_ID_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the language ID that is used to filter the bibliographic data to only the sources in the document that
-    /// use that language.
-    /// </summary>
+    /**
+     * Gets the language ID that is used to filter the bibliographic data to only the sources in the document that use that language.
+     *
+     * @return The language ID that is used to filter the bibliographic data to only the sources in the document that use that language.
+     */
     public String getFilterLanguageId() { return getFieldCodeCache().getSwitchArgumentAsString(FILTER_LANGUAGE_ID_SWITCH); }
+    /**
+     * Sets the language ID that is used to filter the bibliographic data to only the sources in the document that use that language.
+     *
+     * @param value The language ID that is used to filter the bibliographic data to only the sources in the document that use that language.
+     */
     public void setFilterLanguageId(String value) throws Exception { getFieldCodeCache().setSwitch(FILTER_LANGUAGE_ID_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a value so that only the sources with matching Tag element value are displayed in the bibliography.
-    /// </summary>
+    /**
+     * Gets a value so that only the sources with matching Tag element value are displayed in the bibliography.
+     *
+     * @return A value so that only the sources with matching Tag element value are displayed in the bibliography.
+     */
     public String getSourceTag() { return getFieldCodeCache().getSwitchArgumentAsString(SOURCE_TAG_SWITCH); }
+    /**
+     * Sets a value so that only the sources with matching Tag element value are displayed in the bibliography.
+     *
+     * @param value A value so that only the sources with matching Tag element value are displayed in the bibliography.
+     */
     public void setSourceTag(String value) throws Exception { getFieldCodeCache().setSwitch(SOURCE_TAG_SWITCH, value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

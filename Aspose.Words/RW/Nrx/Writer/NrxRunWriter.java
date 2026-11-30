@@ -26,7 +26,7 @@ abstract class NrxRunWriter
 
         builder.startElement("w:rubyPr");
 
-        // WORDSNET-18692 Preserve element writing order as described in the ECMA-376 spec.
+        // FIX 18692 - Preserve element writing order as described in the ECMA-376 spec.
         builder.writeVal("w:rubyAlign", NrxRunEnum.rubyAlignmentToXml(ruby.Alignment));
         builder.writeVal("w:hps", ruby.TopSize);
         builder.writeVal("w:hpsRaise", ruby.Distance);

@@ -6,10 +6,16 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// The comparison expression.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
+/**
+ * The comparison expression.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public final class ComparisonExpression
 {
     ComparisonExpression(String leftExpression, String comparisonOperator, String rightExpression)
@@ -19,23 +25,29 @@ public final class ComparisonExpression
         mRightExpression = rightExpression;
     }
 
-    /// <summary>
-    /// Gets the left expression.
-    /// </summary>
+    /**
+     * Gets the left expression.
+     *
+     * @return The left expression.
+     */
     public String getLeftExpression() { return mLeftExpression; };
 
     private  String mLeftExpression;
 
-    /// <summary>
-    /// Gets the comparison operator.
-    /// </summary>
+    /**
+     * Gets the comparison operator.
+     *
+     * @return The comparison operator.
+     */
     public String getComparisonOperator() { return mComparisonOperator; };
 
     private  String mComparisonOperator;
 
-    /// <summary>
-    /// Gets the right expression.
-    /// </summary>
+    /**
+     * Gets the right expression.
+     *
+     * @return The right expression.
+     */
     public String getRightExpression() { return mRightExpression; };
 
     private  String mRightExpression;

@@ -11,13 +11,24 @@ import com.aspose.NumberFormattingOptions;
 import com.aspose.ms.System.msString;
 
 
-/// <summary>
-/// Implements the FORMTEXT field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Inserts a text box style form field.
-/// </remarks>
+/**
+ * Implements the FORMTEXT field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Inserts a text box style form field.
+ * </p>
+ */
 public class FieldFormText extends Field
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -51,7 +62,7 @@ public class FieldFormText extends Field
                 String stringResult = getFieldCodeCache().getArgumentAsString(INNER_FIELD_ARGUMENT_INDEX, true, true);
                 double doubleResult = Double.NaN;
 
-                // WORDSNET-12301 we should accept FORMULA field result directly as double.
+                // WORDSNET-12301: we should accept FORMULA field result directly as double.
                 if (fieldFormula != null)
                 {
                     Constant formulaResult = fieldFormula.evaluate();

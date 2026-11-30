@@ -13,13 +13,24 @@ import com.aspose.StringUtil;
 import com.aspose.URI;
 
 
-/// <summary>
-/// Implements the HYPERLINK field
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// When selected, causes control to jump to the location such as a bookmark or a URL.
-/// </remarks>
+/**
+ * Implements the HYPERLINK field
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * When selected, causes control to jump to the location such as a bookmark or a URL.
+ * </p>
+ */
 public class FieldHyperlink extends Field implements IFieldCodeTokenInfoProvider, IFieldResultFormatProvider
 {
     /*override*/ FieldUpdateAction updateCore()
@@ -90,40 +101,82 @@ public class FieldHyperlink extends Field implements IFieldCodeTokenInfoProvider
         return msString.remove(address, 0, scheme.length() + 1);
     }
 
-    /// <summary>
-    /// Gets or sets the target to which the link should be redirected.
-    /// </summary>
+    /**
+     * Gets the target to which the link should be redirected.
+     *
+     * @return The target to which the link should be redirected.
+     */
     public String getTarget() { return getFieldCodeCache().getSwitchArgumentAsString(TARGET_SWITCH); }
+    /**
+     * Sets the target to which the link should be redirected.
+     *
+     * @param value The target to which the link should be redirected.
+     */
     public void setTarget(String value) throws Exception { getFieldCodeCache().setSwitch(TARGET_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a location where this hyperlink jumps.
-    /// </summary>
+    /**
+     * Gets a location where this hyperlink jumps.
+     *
+     * @return A location where this hyperlink jumps.
+     */
     public String getAddress() { return getFieldCodeCache().getArgumentAsString(ADDRESS_ARGUMENT_INDEX); }
+    /**
+     * Sets a location where this hyperlink jumps.
+     *
+     * @param value A location where this hyperlink jumps.
+     */
     public void setAddress(String value) throws Exception { getFieldCodeCache().setArgument(ADDRESS_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets a location in the file, such as a bookmark, where this hyperlink jumps.
-    /// </summary>
+    /**
+     * Gets a location in the file, such as a bookmark, where this hyperlink jumps.
+     *
+     * @return A location in the file, such as a bookmark, where this hyperlink jumps.
+     */
     public String getSubAddress() { return getFieldCodeCache().getSwitchArgumentAsString(SUB_ADDRESS_SWITCH); }
+    /**
+     * Sets a location in the file, such as a bookmark, where this hyperlink jumps.
+     *
+     * @param value A location in the file, such as a bookmark, where this hyperlink jumps.
+     */
     public void setSubAddress(String value) throws Exception { getFieldCodeCache().setSwitch(SUB_ADDRESS_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to append coordinates to the hyperlink for a server-side image map.
-    /// </summary>
+    /**
+     * Gets whether to append coordinates to the hyperlink for a server-side image map.
+     *
+     * @return Whether to append coordinates to the hyperlink for a server-side image map.
+     */
     public boolean isImageMap() { return getFieldCodeCache().hasSwitch(IS_IMAGE_MAP_SWITCH); }
+    /**
+     * Sets whether to append coordinates to the hyperlink for a server-side image map.
+     *
+     * @param value Whether to append coordinates to the hyperlink for a server-side image map.
+     */
     public void isImageMap(boolean value) throws Exception { getFieldCodeCache().setSwitch(IS_IMAGE_MAP_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to open the destination site in a new web browser window.
-    /// </summary>
+    /**
+     * Gets whether to open the destination site in a new web browser window.
+     *
+     * @return Whether to open the destination site in a new web browser window.
+     */
     public boolean getOpenInNewWindow() { return getFieldCodeCache().hasSwitch(OPEN_IN_NEW_WINDOW_SWITCH); }
+    /**
+     * Sets whether to open the destination site in a new web browser window.
+     *
+     * @param value Whether to open the destination site in a new web browser window.
+     */
     public void setOpenInNewWindow(boolean value) throws Exception { getFieldCodeCache().setSwitch(OPEN_IN_NEW_WINDOW_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the ScreenTip text for the hyperlink.
-    /// </summary>
+    /**
+     * Gets the ScreenTip text for the hyperlink.
+     *
+     * @return The ScreenTip text for the hyperlink.
+     */
     public String getScreenTip() { return getFieldCodeCache().getSwitchArgumentAsString(SCREEN_TIP_SWITCH); }
+    /**
+     * Sets the ScreenTip text for the hyperlink.
+     *
+     * @param value The ScreenTip text for the hyperlink.
+     */
     public void setScreenTip(String value) throws Exception { getFieldCodeCache().setSwitch(SCREEN_TIP_SWITCH, value); }
 
     /// <summary>
@@ -144,6 +197,10 @@ public class FieldHyperlink extends Field implements IFieldCodeTokenInfoProvider
     String getDocLocation() { return getFieldCodeCache().getSwitchArgumentAsString(DOC_LOCATION_SWITCH); }
     void setDocLocation(String value) throws Exception { getFieldCodeCache().setSwitch(DOC_LOCATION_SWITCH, value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {
@@ -163,12 +220,20 @@ public class FieldHyperlink extends Field implements IFieldCodeTokenInfoProvider
         }
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Inline /*IFieldResultFormatProvider.*/getSourceNode()
     {
         return null;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public IFieldResultFormatApplier /*IFieldResultFormatProvider.*/getFormatApplier()
     {

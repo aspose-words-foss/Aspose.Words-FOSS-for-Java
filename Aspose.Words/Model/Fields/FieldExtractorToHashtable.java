@@ -7,7 +7,7 @@ package com.aspose.words;
 
 import com.aspose.Debug;
 import java.util.Map;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 
@@ -63,6 +63,6 @@ class FieldExtractorToHashtable extends FieldExtractor
     }
 
     private /*final*/ /*NodeType*/int mType;
-    private /*final*/ HashMap<Node, Field> mFields = new HashMap<Node, Field>();
+    private /*final*/ LinkedHashMap<Node, Field> mFields = new LinkedHashMap<Node, Field>();
 }
 

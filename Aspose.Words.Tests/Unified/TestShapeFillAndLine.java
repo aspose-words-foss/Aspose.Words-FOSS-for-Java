@@ -148,7 +148,7 @@ public class TestShapeFillAndLine extends UnifiedTestsBase
     {
         Document doc = TestUtil.openSaveOpen("Model\\Shape\\Fill\\TestFillPattern", lf, sf);
 
-        // WORDSNET-1118 Pattern or texture fills are not saved to DOC.
+        // Defect 1118 (fixed) - Pattern or texture fills are not saved to DOC.
         Shape shape = (Shape)doc.getChild(NodeType.SHAPE, 0, true);
         msAssert.isNotNull(shape.getFill().getImageBytes());
         // This is PresetTexture.Newspint, but we only store this attribute in DOC and RTF.
@@ -272,7 +272,7 @@ public class TestShapeFillAndLine extends UnifiedTestsBase
     {
         Document doc = TestUtil.openSaveOpen("Model\\Shape\\Stroke\\TestLinePattern", lf, sf);
 
-        // WORDSNET-1118 Pattern or texture fills are not saved to DOC.
+        // Defect 1118 (fixed) - Pattern or texture fills are not saved to DOC.
         Shape shape = (Shape)doc.getChild(NodeType.SHAPE, 0, true);
         msAssert.isNotNull(shape.getStroke().getImageBytes());
         // This is PresetTexture.HorizontalBrick, but we only store this attribute in DOC and RTF.

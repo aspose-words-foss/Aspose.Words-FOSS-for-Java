@@ -6,52 +6,46 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies orientation of text in shapes.
-/// </summary>
-/// <dev>
-/// Type of vertical text (20.1.10.82 ST_TextVerticalType (Vertical Text Types)).
-/// Enum elements have the same names as their corresponding <see cref="TextOrientation"/> elements.
-/// </dev>
+/**
+ * Specifies orientation of text in shapes.
+ */
 public /*enum*/ final class ShapeTextOrientation
 {
     private ShapeTextOrientation(){}
     
-    /// <summary>
-    /// Text is arranged horizontally (lr-tb).
-    /// </summary>
+    /**
+     * Text is arranged horizontally (lr-tb).
+     */
     public static final int HORIZONTAL = 0;
 
-    /// <summary>
-    /// Text is rotated 90 degrees to the right to appear from top to bottom (tb-rl).
-    /// </summary>
+    /**
+     * Text is rotated 90 degrees to the right to appear from top to bottom (tb-rl).
+     */
     public static final int DOWNWARD = 1;
 
-    /// <summary>
-    /// Text is rotated 90 degrees to the left to appear from bottom to top (bt-lr).
-    /// </summary>
+    /**
+     * Text is rotated 90 degrees to the left to appear from bottom to top (bt-lr).
+     */
     public static final int UPWARD = 2;
 
-    /// <summary>
-    /// Far East characters appear vertical, other text is rotated 90 degrees
-    /// to the right to appear from top to bottom (tb-rl-v).
-    /// </summary>
+    /**
+     * Far East characters appear vertical, other text is rotated 90 degrees to the right to appear from top to bottom (tb-rl-v).
+     */
     public static final int VERTICAL_FAR_EAST = 3;
 
-    /// <summary>
-    /// Far East characters appear vertical, other text is rotated 90 degrees
-    /// to the right to appear from top to bottom vertically, then left to right horizontally  (tb-lr-v).
-    /// </summary>
+    /**
+     * Far East characters appear vertical, other text is rotated 90 degrees to the right to appear from top to bottom vertically, then left to right horizontally (tb-lr-v).
+     */
     public static final int VERTICAL_ROTATED_FAR_EAST = 4;
 
-    /// <summary>
-    /// Text is vertical, with one letter on top of the other.
-    /// </summary>
+    /**
+     * Text is vertical, with one letter on top of the other.
+     */
     public static final int WORD_ART_VERTICAL = 5;
 
-    /// <summary>
-    /// Text is vertical, with one letter on top of the other, then right to left horizontally.
-    /// </summary>
+    /**
+     * Text is vertical, with one letter on top of the other, then right to left horizontally.
+     */
     public static final int WORD_ART_VERTICAL_RIGHT_TO_LEFT = 6;
     
     /// <summary>

@@ -7,40 +7,40 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies the alignment/type of a tab stop.
-/// </summary>
+/**
+ * Specifies the alignment/type of a tab stop.
+ */
 public /*enum*/ final class TabAlignment
 {
     private TabAlignment(){}
     
-    /// <summary>
-    /// Left-aligns the text after the tab stop.
-    /// </summary>
+    /**
+     * Left-aligns the text after the tab stop.
+     */
     public static final int LEFT = 0;
-    /// <summary>
-    /// Centers the text around the tab stop.
-    /// </summary>
+    /**
+     * Centers the text around the tab stop.
+     */
     public static final int CENTER = 1;
-    /// <summary>
-    /// Right-aligns the text at the tab stop.
-    /// </summary>
+    /**
+     * Right-aligns the text at the tab stop.
+     */
     public static final int RIGHT = 2;
-    /// <summary>
-    /// Aligns the text at the decimal dot.
-    /// </summary>
+    /**
+     * Aligns the text at the decimal dot.
+     */
     public static final int DECIMAL = 3;
-    /// <summary>
-    /// Draws a vertical bar at the tab stop position.
-    /// </summary>
+    /**
+     * Draws a vertical bar at the tab stop position.
+     */
     public static final int BAR = 4;
-    /// <summary>
-    /// The tab is a delimiter between the number/bullet and text in a list item.
-    /// </summary>
+    /**
+     * The tab is a delimiter between the number/bullet and text in a list item.
+     */
     public static final int LIST = 6;
-    /// <summary>
-    /// Clears any tab stop in this position.
-    /// </summary>
+    /**
+     * Clears any tab stop in this position.
+     */
     public static final int CLEAR = 7;
     
     /// <summary>

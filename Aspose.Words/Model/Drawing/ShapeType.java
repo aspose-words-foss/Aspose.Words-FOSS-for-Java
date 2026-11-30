@@ -7,1161 +7,1380 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies the type of shape in a Microsoft Word document.
-/// </summary>
-/// <seealso cref="ShapeBase.ShapeType"/>
+/**
+ * Specifies the type of shape in a Microsoft Word document.
+ *
+ * @see com.aspose.words.ShapeBase#getShapeType()
+ */
 public /*enum*/ final class ShapeType
 {
     private ShapeType(){}
     
-    /// <summary>
-    /// The shape is an image. 
-    /// </summary>
+    /**
+     * The shape is an image.
+     */
     public static final int IMAGE = 75;
-    /// <summary>
-    /// The shape is a textbox. Note that shapes of many other types can also have text inside them too.
-    /// A shape does not have to have this type to contain text.
-    /// </summary>
+    /**
+     * The shape is a textbox. Note that shapes of many other types can also have text inside them too. A shape does not have to have this type to contain text.
+     */
     public static final int TEXT_BOX = 202;
-    /// <summary>
-    /// <p>The shape is a group shape.</p>
-    /// </summary>
-    /// <dev>In DOC file, shape group has shape type NonPrimitive, we don't want this in the model,
-    /// so in the model it is our own constant.</dev>
+    /**
+     * <p>
+     * The shape is a group shape.
+     * </p>
+     */
     public static final int GROUP = -1;
-    /// <summary>
-    /// The shape is an OLE object.
-    /// <p>You cannot create shapes of this type in the document.</p>
-    /// </summary>
-    /// <dev>
-    /// In Microsoft Word, shapes that represent OLE objects have shape type picture,
-    /// but in our model, they are distinguished into their own shape type.
-    /// </dev>
+    /**
+     * The shape is an OLE object.
+     * <p>
+     * You cannot create shapes of this type in the document.
+     * </p>
+     */
     public static final int OLE_OBJECT = -2;
-    /// <summary>
-    /// The shape is an ActiveX control.
-    /// <p>You cannot create shapes of this type in the document.</p>
-    /// </summary>
-    /// <dev>
-    /// In DOC and RTF, shapes that represent ActiveX controls have shape type picture.
-    /// In WordML, ActiveX controls have their own shape type and so is in the model.
-    /// </dev>
+    /**
+     * The shape is an ActiveX control.
+     * <p>
+     * You cannot create shapes of this type in the document.
+     * </p>
+     */
     public static final int OLE_CONTROL = 201;
-    /// <summary>
-    /// A shape drawn by user and consisting of multiple segments and/or vertices (curve, freeform or scribble).
-    /// <p>You cannot create shapes of this type in the document.</p>
-    /// </summary>
+    /**
+     * A shape drawn by user and consisting of multiple segments and/or vertices (curve, freeform or scribble).
+     * <p>
+     * You cannot create shapes of this type in the document.
+     * </p>
+     */
     public static final int NON_PRIMITIVE = 0;
-    /// <summary>
-    /// Rectangle.
-    /// </summary>
+    /**
+     * Rectangle.
+     */
     public static final int RECTANGLE = 1;
-    /// <summary>
-    /// Round rectangle.
-    /// </summary>
+    /**
+     * Round rectangle.
+     */
     public static final int ROUND_RECTANGLE = 2;
-    /// <summary>
-    /// Ellipse.
-    /// </summary>
+    /**
+     * Ellipse.
+     */
     public static final int ELLIPSE = 3;
-    /// <summary>
-    /// Diamond.
-    /// </summary>
+    /**
+     * Diamond.
+     */
     public static final int DIAMOND = 4;
-    /// <summary>
-    /// Triangle.
-    /// </summary>
+    /**
+     * Triangle.
+     */
     public static final int TRIANGLE = 5;
-    /// <summary>
-    /// Right triangle.
-    /// </summary>
+    /**
+     * Right triangle.
+     */
     public static final int RIGHT_TRIANGLE = 6;
-    /// <summary>
-    /// Parallelogram.
-    /// </summary>
+    /**
+     * Parallelogram.
+     */
     public static final int PARALLELOGRAM = 7;
-    /// <summary>
-    /// Trapezoid.
-    /// </summary>
+    /**
+     * Trapezoid.
+     */
     public static final int TRAPEZOID = 8;
-    /// <summary>
-    /// Hexagon.
-    /// </summary>
+    /**
+     * Hexagon.
+     */
     public static final int HEXAGON = 9;
-    /// <summary>
-    /// Octagon.
-    /// </summary>
+    /**
+     * Octagon.
+     */
     public static final int OCTAGON = 10;
-    /// <summary>
-    /// Plus.
-    /// </summary>
+    /**
+     * Plus.
+     */
     public static final int PLUS = 11;
-    /// <summary>
-    /// Star.
-    /// </summary>
+    /**
+     * Star.
+     */
     public static final int STAR = 12;
-    /// <summary>
-    /// Arrow.
-    /// </summary>
+    /**
+     * Arrow.
+     */
     public static final int ARROW = 13;
-    /// <summary>
-    /// Thick arrow.
-    /// </summary>
+    /**
+     * Thick arrow.
+     */
     public static final int THICK_ARROW = 14;
-    /// <summary>
-    /// Home plate.
-    /// </summary>
+    /**
+     * Home plate.
+     */
     public static final int HOME_PLATE = 15;
-    /// <summary>
-    /// Cube.
-    /// </summary>
+    /**
+     * Cube.
+     */
     public static final int CUBE = 16;
-    /// <summary>
-    /// Balloon.
-    /// </summary>
+    /**
+     * Balloon.
+     */
     public static final int BALLOON = 17;
-    /// <summary>
-    /// Seal.
-    /// </summary>
+    /**
+     * Seal.
+     */
     public static final int SEAL = 18;
-    /// <summary>
-    /// Arc.
-    /// </summary>
+    /**
+     * Arc.
+     */
     public static final int ARC = 19;
-    /// <summary>
-    /// Line.
-    /// </summary>
+    /**
+     * Line.
+     */
     public static final int LINE = 20;
-    /// <summary>
-    /// Plaque.
-    /// </summary>
+    /**
+     * Plaque.
+     */
     public static final int PLAQUE = 21;
-    /// <summary>
-    /// Can.
-    /// </summary>
+    /**
+     * Can.
+     */
     public static final int CAN = 22;
-    /// <summary>
-    /// Donut.
-    /// </summary>
+    /**
+     * Donut.
+     */
     public static final int DONUT = 23;
-    /// <summary>
-    /// Text simple.
-    /// </summary>
+    /**
+     * Text simple.
+     */
     public static final int TEXT_SIMPLE = 24;
-    /// <summary>
-    /// Text octagon.
-    /// </summary>
+    /**
+     * Text octagon.
+     */
     public static final int TEXT_OCTAGON = 25;
-    /// <summary>
-    /// Text hexagon.
-    /// </summary>
+    /**
+     * Text hexagon.
+     */
     public static final int TEXT_HEXAGON = 26;
-    /// <summary>
-    /// Text curve.
-    /// </summary>
+    /**
+     * Text curve.
+     */
     public static final int TEXT_CURVE = 27;
-    /// <summary>
-    /// Text wave.
-    /// </summary>
+    /**
+     * Text wave.
+     */
     public static final int TEXT_WAVE = 28;
-    /// <summary>
-    /// Text ring.
-    /// </summary>
+    /**
+     * Text ring.
+     */
     public static final int TEXT_RING = 29;
-    /// <summary>
-    /// Text on curve.
-    /// </summary>
+    /**
+     * Text on curve.
+     */
     public static final int TEXT_ON_CURVE = 30;
-    /// <summary>
-    /// Text on ring.
-    /// </summary>
+    /**
+     * Text on ring.
+     */
     public static final int TEXT_ON_RING = 31;
-    /// <summary>
-    /// A straight connector shape.
-    /// </summary>
+    /**
+     * A straight connector shape.
+     */
     public static final int STRAIGHT_CONNECTOR_1 = 32;
-    /// <summary>
-    /// A bent connector shape with two segments.
-    /// </summary>
+    /**
+     * A bent connector shape with two segments.
+     */
     public static final int BENT_CONNECTOR_2 = 33;
-    /// <summary>
-    /// A bent connector shape with three segments.
-    /// </summary>
+    /**
+     * A bent connector shape with three segments.
+     */
     public static final int BENT_CONNECTOR_3 = 34;
-    /// <summary>
-    /// A bent connector shape with four segments.
-    /// </summary>
+    /**
+     * A bent connector shape with four segments.
+     */
     public static final int BENT_CONNECTOR_4 = 35;
-    /// <summary>
-    /// A bent connector shape with five segments.
-    /// </summary>
+    /**
+     * A bent connector shape with five segments.
+     */
     public static final int BENT_CONNECTOR_5 = 36;
-    /// <summary>
-    /// A curved connector shape with two segments.
-    /// </summary>
+    /**
+     * A curved connector shape with two segments.
+     */
     public static final int CURVED_CONNECTOR_2 = 37;
-    /// <summary>
-    /// A curved connector shape with three segments.
-    /// </summary>
+    /**
+     * A curved connector shape with three segments.
+     */
     public static final int CURVED_CONNECTOR_3 = 38;
-    /// <summary>
-    /// A curved connector shape with four segments.
-    /// </summary>
+    /**
+     * A curved connector shape with four segments.
+     */
     public static final int CURVED_CONNECTOR_4 = 39;
-    /// <summary>
-    /// A curved connector shape with five segments.
-    /// </summary>
+    /**
+     * A curved connector shape with five segments.
+     */
     public static final int CURVED_CONNECTOR_5 = 40;
-    /// <summary>
-    /// A callout shape with one arrow.
-    /// </summary>
+    /**
+     * A callout shape with one arrow.
+     */
     public static final int CALLOUT_1 = 41;
-    /// <summary>
-    /// A callout shape with two arrows.
-    /// </summary>
+    /**
+     * A callout shape with two arrows.
+     */
     public static final int CALLOUT_2 = 42;
-    /// <summary>
-    /// A callout shape with three arrows.
-    /// </summary>
+    /**
+     * A callout shape with three arrows.
+     */
     public static final int CALLOUT_3 = 43;
-    /// <summary>
-    /// An accent callout shape with one arrow.
-    /// </summary>
+    /**
+     * An accent callout shape with one arrow.
+     */
     public static final int ACCENT_CALLOUT_1 = 44;
-    /// <summary>
-    /// An accent callout shape with two arrows.
-    /// </summary>
+    /**
+     * An accent callout shape with two arrows.
+     */
     public static final int ACCENT_CALLOUT_2 = 45;
-    /// <summary>
-    /// An accent callout shape with three arrows.
-    /// </summary>
+    /**
+     * An accent callout shape with three arrows.
+     */
     public static final int ACCENT_CALLOUT_3 = 46;
-    /// <summary>
-    /// Border callout 1.
-    /// </summary>
+    /**
+     * Border callout 1.
+     */
     public static final int BORDER_CALLOUT_1 = 47;
-    /// <summary>
-    /// Border callout 2.
-    /// </summary>
+    /**
+     * Border callout 2.
+     */
     public static final int BORDER_CALLOUT_2 = 48;
-    /// <summary>
-    /// Border callout 3.
-    /// </summary>
+    /**
+     * Border callout 3.
+     */
     public static final int BORDER_CALLOUT_3 = 49;
-    /// <summary>
-    /// Accent border callout 1.
-    /// </summary>
+    /**
+     * Accent border callout 1.
+     */
     public static final int ACCENT_BORDER_CALLOUT_1 = 50;
-    /// <summary>
-    /// Accent border callout 2.
-    /// </summary>
+    /**
+     * Accent border callout 2.
+     */
     public static final int ACCENT_BORDER_CALLOUT_2 = 51;
-    /// <summary>
-    /// Accent border callout 3.
-    /// </summary>
+    /**
+     * Accent border callout 3.
+     */
     public static final int ACCENT_BORDER_CALLOUT_3 = 52;
-    /// <summary>
-    /// Ribbon.
-    /// </summary>
+    /**
+     * Ribbon.
+     */
     public static final int RIBBON = 53;
-    /// <summary>
-    /// Ribbon 2.
-    /// </summary>
+    /**
+     * Ribbon 2.
+     */
     public static final int RIBBON_2 = 54;
-    /// <summary>
-    /// Chevron.
-    /// </summary>
+    /**
+     * Chevron.
+     */
     public static final int CHEVRON = 55;
-    /// <summary>
-    /// Pentagon.
-    /// </summary>
+    /**
+     * Pentagon.
+     */
     public static final int PENTAGON = 56;
-    /// <summary>
-    /// NoSmoking.
-    /// </summary>
+    /**
+     * NoSmoking.
+     */
     public static final int NO_SMOKING = 57;
-    /// <summary>
-    /// Eight-pointed star.
-    /// </summary>
+    /**
+     * Eight-pointed star.
+     */
     public static final int SEAL_8 = 58;
-    /// <summary>
-    /// 16-pointed star.
-    /// </summary>
+    /**
+     * 16-pointed star.
+     */
     public static final int SEAL_16 = 59;
-    /// <summary>
-    /// 32-pointed star.
-    /// </summary>
+    /**
+     * 32-pointed star.
+     */
     public static final int SEAL_32 = 60;
-    /// <summary>
-    /// Wedge rect callout.
-    /// </summary>
+    /**
+     * Wedge rect callout.
+     */
     public static final int WEDGE_RECT_CALLOUT = 61;
-    /// <summary>
-    /// Wedge R rect callout.
-    /// </summary>
+    /**
+     * Wedge R rect callout.
+     */
     public static final int WEDGE_R_RECT_CALLOUT = 62;
-    /// <summary>
-    /// Wedge ellipse callout.
-    /// </summary>
+    /**
+     * Wedge ellipse callout.
+     */
     public static final int WEDGE_ELLIPSE_CALLOUT = 63;
-    /// <summary>
-    /// Wave.
-    /// </summary>
+    /**
+     * Wave.
+     */
     public static final int WAVE = 64;
-    /// <summary>
-    /// Folded corner.
-    /// </summary>
+    /**
+     * Folded corner.
+     */
     public static final int FOLDED_CORNER = 65;
-    /// <summary>
-    /// Left arrow.
-    /// </summary>
+    /**
+     * Left arrow.
+     */
     public static final int LEFT_ARROW = 66;
-    /// <summary>
-    /// Down arrow.
-    /// </summary>
+    /**
+     * Down arrow.
+     */
     public static final int DOWN_ARROW = 67;
-    /// <summary>
-    /// Up arrow.
-    /// </summary>
+    /**
+     * Up arrow.
+     */
     public static final int UP_ARROW = 68;
-    /// <summary>
-    /// Left right arrow.
-    /// </summary>
+    /**
+     * Left right arrow.
+     */
     public static final int LEFT_RIGHT_ARROW = 69;
-    /// <summary>
-    /// Up down arrow.
-    /// </summary>
+    /**
+     * Up down arrow.
+     */
     public static final int UP_DOWN_ARROW = 70;
-    /// <summary>
-    /// Irregular seal 1.
-    /// </summary>
+    /**
+     * Irregular seal 1.
+     */
     public static final int IRREGULAR_SEAL_1 = 71;
-    /// <summary>
-    /// Irregular seal 2.
-    /// </summary>
+    /**
+     * Irregular seal 2.
+     */
     public static final int IRREGULAR_SEAL_2 = 72;
-    /// <summary>
-    /// Lightning bolt.
-    /// </summary>
+    /**
+     * Lightning bolt.
+     */
     public static final int LIGHTNING_BOLT = 73;
-    /// <summary>
-    /// Heart.
-    /// </summary>
+    /**
+     * Heart.
+     */
     public static final int HEART = 74;
-    /// <summary>
-    /// Quad arrow.
-    /// </summary>
+    /**
+     * Quad arrow.
+     */
     public static final int QUAD_ARROW = 76;
-    /// <summary>
-    /// Left arrow callout.
-    /// </summary>
+    /**
+     * Left arrow callout.
+     */
     public static final int LEFT_ARROW_CALLOUT = 77;
-    /// <summary>
-    /// Right arrow callout
-    /// </summary>
+    /**
+     * Right arrow callout
+     */
     public static final int RIGHT_ARROW_CALLOUT = 78;
-    /// <summary>
-    /// Up arrow callout.
-    /// </summary>
+    /**
+     * Up arrow callout.
+     */
     public static final int UP_ARROW_CALLOUT = 79;
-    /// <summary>
-    /// Down arrow callout.
-    /// </summary>
+    /**
+     * Down arrow callout.
+     */
     public static final int DOWN_ARROW_CALLOUT = 80;
-    /// <summary>
-    /// Left right arrow callout.
-    /// </summary>
+    /**
+     * Left right arrow callout.
+     */
     public static final int LEFT_RIGHT_ARROW_CALLOUT = 81;
-    /// <summary>
-    /// Up down arrow callout.
-    /// </summary>
+    /**
+     * Up down arrow callout.
+     */
     public static final int UP_DOWN_ARROW_CALLOUT = 82;
-    /// <summary>
-    /// Quad arrow callout.
-    /// </summary>
+    /**
+     * Quad arrow callout.
+     */
     public static final int QUAD_ARROW_CALLOUT = 83;
-    /// <summary>
-    /// Bevel.
-    /// </summary>
+    /**
+     * Bevel.
+     */
     public static final int BEVEL = 84;
-    /// <summary>
-    /// Left bracket.
-    /// </summary>
+    /**
+     * Left bracket.
+     */
     public static final int LEFT_BRACKET = 85;
-    /// <summary>
-    /// Right bracket.
-    /// </summary>
+    /**
+     * Right bracket.
+     */
     public static final int RIGHT_BRACKET = 86;
-    /// <summary>
-    /// Left brace.
-    /// </summary>
+    /**
+     * Left brace.
+     */
     public static final int LEFT_BRACE = 87;
-    /// <summary>
-    /// Right brace.
-    /// </summary>
+    /**
+     * Right brace.
+     */
     public static final int RIGHT_BRACE = 88;
-    /// <summary>
-    /// Left up arrow.
-    /// </summary>
+    /**
+     * Left up arrow.
+     */
     public static final int LEFT_UP_ARROW = 89;
-    /// <summary>
-    /// Bent up arrow.
-    /// </summary>
+    /**
+     * Bent up arrow.
+     */
     public static final int BENT_UP_ARROW = 90;
-    /// <summary>
-    /// Bent arrow.
-    /// </summary>
+    /**
+     * Bent arrow.
+     */
     public static final int BENT_ARROW = 91;
-    /// <summary>
-    /// 24-pointed star.
-    /// </summary>
+    /**
+     * 24-pointed star.
+     */
     public static final int SEAL_24 = 92;
-    /// <summary>
-    /// Striped right arrow.
-    /// </summary>
+    /**
+     * Striped right arrow.
+     */
     public static final int STRIPED_RIGHT_ARROW = 93;
-    /// <summary>
-    /// Notched right arrow.
-    /// </summary>
+    /**
+     * Notched right arrow.
+     */
     public static final int NOTCHED_RIGHT_ARROW = 94;
-    /// <summary>
-    /// Block arc.
-    /// </summary>
+    /**
+     * Block arc.
+     */
     public static final int BLOCK_ARC = 95;
-    /// <summary>
-    /// Smiley face.
-    /// </summary>
+    /**
+     * Smiley face.
+     */
     public static final int SMILEY_FACE = 96;
-    /// <summary>
-    /// Vertical scroll.
-    /// </summary>
+    /**
+     * Vertical scroll.
+     */
     public static final int VERTICAL_SCROLL = 97;
-    /// <summary>
-    /// Horizontal scroll.
-    /// </summary>
+    /**
+     * Horizontal scroll.
+     */
     public static final int HORIZONTAL_SCROLL = 98;
-    /// <summary>
-    /// Circular arrow.
-    /// </summary>
+    /**
+     * Circular arrow.
+     */
     public static final int CIRCULAR_ARROW = 99;
-    /// <summary>
-    /// This shape type seems to be set for shapes that are not part of the standard set of the
-    /// auto shapes in Microsoft Word. For example, if you insert a new auto shape from ClipArt.
-    /// <p>You cannot create shapes of this type in the document.</p>
-    /// </summary>
+    /**
+     * This shape type seems to be set for shapes that are not part of the standard set of the auto shapes in Microsoft Word. For example, if you insert a new auto shape from ClipArt.
+     * <p>
+     * You cannot create shapes of this type in the document.
+     * </p>
+     */
     public static final int CUSTOM_SHAPE = 100;
-    /// <summary>
-    /// Uturn arrow.
-    /// </summary>
+    /**
+     * Uturn arrow.
+     */
     public static final int UTURN_ARROW = 101;
-    /// <summary>
-    /// Curved right arrow.
-    /// </summary>
+    /**
+     * Curved right arrow.
+     */
     public static final int CURVED_RIGHT_ARROW = 102;
-    /// <summary>
-    /// Curved left arrow.
-    /// </summary>
+    /**
+     * Curved left arrow.
+     */
     public static final int CURVED_LEFT_ARROW = 103;
-    /// <summary>
-    /// Curved up arrow
-    /// </summary>
+    /**
+     * Curved up arrow
+     */
     public static final int CURVED_UP_ARROW = 104;
-    /// <summary>
-    /// Curved down arrow.
-    /// </summary>
+    /**
+     * Curved down arrow.
+     */
     public static final int CURVED_DOWN_ARROW = 105;
-    /// <summary>
-    /// Cloud callout.
-    /// </summary>
+    /**
+     * Cloud callout.
+     */
     public static final int CLOUD_CALLOUT = 106;
-    /// <summary>
-    /// Ellipse ribbon.
-    /// </summary>
+    /**
+     * Ellipse ribbon.
+     */
     public static final int ELLIPSE_RIBBON = 107;
-    /// <summary>
-    /// Ellipse ribbon 2.
-    /// </summary>
+    /**
+     * Ellipse ribbon 2.
+     */
     public static final int ELLIPSE_RIBBON_2 = 108;
-    /// <summary>
-    /// Flow chart process.
-    /// </summary>
+    /**
+     * Flow chart process.
+     */
     public static final int FLOW_CHART_PROCESS = 109;
-    /// <summary>
-    /// Flow chart decision.
-    /// </summary>
+    /**
+     * Flow chart decision.
+     */
     public static final int FLOW_CHART_DECISION = 110;
-    /// <summary>
-    /// Flow chart input output.
-    /// </summary>
+    /**
+     * Flow chart input output.
+     */
     public static final int FLOW_CHART_INPUT_OUTPUT = 111;
-    /// <summary>
-    /// Flow chart predefined process
-    /// </summary>
+    /**
+     * Flow chart predefined process
+     */
     public static final int FLOW_CHART_PREDEFINED_PROCESS = 112;
-    /// <summary>
-    /// Flow chart internal storage.
-    /// </summary>
+    /**
+     * Flow chart internal storage.
+     */
     public static final int FLOW_CHART_INTERNAL_STORAGE = 113;
-    /// <summary>
-    /// Flow chart document.
-    /// </summary>
+    /**
+     * Flow chart document.
+     */
     public static final int FLOW_CHART_DOCUMENT = 114;
-    /// <summary>
-    /// Flow chart multi document.
-    /// </summary>
+    /**
+     * Flow chart multi document.
+     */
     public static final int FLOW_CHART_MULTIDOCUMENT = 115;
-    /// <summary>
-    /// Flow chart terminator.
-    /// </summary>
+    /**
+     * Flow chart terminator.
+     */
     public static final int FLOW_CHART_TERMINATOR = 116;
-    /// <summary>
-    /// Flow chart preparation.
-    /// </summary>
+    /**
+     * Flow chart preparation.
+     */
     public static final int FLOW_CHART_PREPARATION = 117;
-    /// <summary>
-    /// Flow chart manual input.
-    /// </summary>
+    /**
+     * Flow chart manual input.
+     */
     public static final int FLOW_CHART_MANUAL_INPUT = 118;
-    /// <summary>
-    /// Flow chart manual operation.
-    /// </summary>
+    /**
+     * Flow chart manual operation.
+     */
     public static final int FLOW_CHART_MANUAL_OPERATION = 119;
-    /// <summary>
-    /// Flow chart connector.
-    /// </summary>
+    /**
+     * Flow chart connector.
+     */
     public static final int FLOW_CHART_CONNECTOR = 120;
-    /// <summary>
-    /// Flow chart punched card.
-    /// </summary>
+    /**
+     * Flow chart punched card.
+     */
     public static final int FLOW_CHART_PUNCHED_CARD = 121;
-    /// <summary>
-    /// Flow chart punched tape.
-    /// </summary>
+    /**
+     * Flow chart punched tape.
+     */
     public static final int FLOW_CHART_PUNCHED_TAPE = 122;
-    /// <summary>
-    /// Flow chart summing junction.
-    /// </summary>
+    /**
+     * Flow chart summing junction.
+     */
     public static final int FLOW_CHART_SUMMING_JUNCTION = 123;
-    /// <summary>
-    /// Flow chart or.
-    /// </summary>
+    /**
+     * Flow chart or.
+     */
     public static final int FLOW_CHART_OR = 124;
-    /// <summary>
-    /// Flow chart collate.
-    /// </summary>
+    /**
+     * Flow chart collate.
+     */
     public static final int FLOW_CHART_COLLATE = 125;
-    /// <summary>
-    /// Flow chart sort.
-    /// </summary>
+    /**
+     * Flow chart sort.
+     */
     public static final int FLOW_CHART_SORT = 126;
-    /// <summary>
-    /// Flow chart extract.
-    /// </summary>
+    /**
+     * Flow chart extract.
+     */
     public static final int FLOW_CHART_EXTRACT = 127;
-    /// <summary>
-    /// Flow chart merge.
-    /// </summary>
+    /**
+     * Flow chart merge.
+     */
     public static final int FLOW_CHART_MERGE = 128;
-    /// <summary>
-    /// Flow chart off-line storage.
-    /// </summary>
+    /**
+     * Flow chart off-line storage.
+     */
     public static final int FLOW_CHART_OFFLINE_STORAGE = 129;
-    /// <summary>
-    /// Flow chart on-line storage.
-    /// </summary>
+    /**
+     * Flow chart on-line storage.
+     */
     public static final int FLOW_CHART_ONLINE_STORAGE = 130;
-    /// <summary>
-    /// Flow char magnetic tape.
-    /// </summary>
+    /**
+     * Flow char magnetic tape.
+     */
     public static final int FLOW_CHART_MAGNETIC_TAPE = 131;
-    /// <summary>
-    /// Flow chart magnetic disk.
-    /// </summary>
+    /**
+     * Flow chart magnetic disk.
+     */
     public static final int FLOW_CHART_MAGNETIC_DISK = 132;
-    /// <summary>
-    /// Flow chart magnetic drum.
-    /// </summary>
+    /**
+     * Flow chart magnetic drum.
+     */
     public static final int FLOW_CHART_MAGNETIC_DRUM = 133;
-    /// <summary>
-    /// Flow chart display.
-    /// </summary>
+    /**
+     * Flow chart display.
+     */
     public static final int FLOW_CHART_DISPLAY = 134;
-    /// <summary>
-    /// Flow chart delay.
-    /// </summary>
+    /**
+     * Flow chart delay.
+     */
     public static final int FLOW_CHART_DELAY = 135;
-    /// <summary>
-    /// Plain-text, WordArt object.
-    /// </summary>
+    /**
+     * Plain-text, WordArt object.
+     */
     public static final int TEXT_PLAIN_TEXT = 136;
-    /// <summary>
-    /// Stop, WordArt object.
-    /// </summary>
+    /**
+     * Stop, WordArt object.
+     */
     public static final int TEXT_STOP = 137;
-    /// <summary>
-    /// Triangle, WordArt object.
-    /// </summary>
+    /**
+     * Triangle, WordArt object.
+     */
     public static final int TEXT_TRIANGLE = 138;
-    /// <summary>
-    /// Triangle inverted, WordArt object.
-    /// </summary>
+    /**
+     * Triangle inverted, WordArt object.
+     */
     public static final int TEXT_TRIANGLE_INVERTED = 139;
-    /// <summary>
-    /// Chevron, WordArt object.
-    /// </summary>
+    /**
+     * Chevron, WordArt object.
+     */
     public static final int TEXT_CHEVRON = 140;
-    /// <summary>
-    /// Chevron inverted, WordArt object.
-    /// </summary>
+    /**
+     * Chevron inverted, WordArt object.
+     */
     public static final int TEXT_CHEVRON_INVERTED = 141;
-    /// <summary>
-    /// Ring inside, WordArt object.
-    /// </summary>
+    /**
+     * Ring inside, WordArt object.
+     */
     public static final int TEXT_RING_INSIDE = 142;
-    /// <summary>
-    /// Ring outside, WordArt object.
-    /// </summary>
+    /**
+     * Ring outside, WordArt object.
+     */
     public static final int TEXT_RING_OUTSIDE = 143;
-    /// <summary>
-    /// Arch up curve, WordArt object.
-    /// </summary>
+    /**
+     * Arch up curve, WordArt object.
+     */
     public static final int TEXT_ARCH_UP_CURVE = 144;
-    /// <summary>
-    /// Arch down curve, WordArt object.
-    /// </summary>
+    /**
+     * Arch down curve, WordArt object.
+     */
     public static final int TEXT_ARCH_DOWN_CURVE = 145;
-    /// <summary>
-    /// Circle curve, WordArt object.
-    /// </summary>
+    /**
+     * Circle curve, WordArt object.
+     */
     public static final int TEXT_CIRCLE_CURVE = 146;
-    /// <summary>
-    /// Button curve, WordArt object.
-    /// </summary>
+    /**
+     * Button curve, WordArt object.
+     */
     public static final int TEXT_BUTTON_CURVE = 147;
-    /// <summary>
-    /// Arch up pour, WordArt object.
-    /// </summary>
+    /**
+     * Arch up pour, WordArt object.
+     */
     public static final int TEXT_ARCH_UP_POUR = 148;
-    /// <summary>
-    /// Arch down pour, WordArt object.
-    /// </summary>
+    /**
+     * Arch down pour, WordArt object.
+     */
     public static final int TEXT_ARCH_DOWN_POUR = 149;
-    /// <summary>
-    /// Circle pour, WordArt object.
-    /// </summary>
+    /**
+     * Circle pour, WordArt object.
+     */
     public static final int TEXT_CIRCLE_POUR = 150;
-    /// <summary>
-    /// Button pour, WordArt object.
-    /// </summary>
+    /**
+     * Button pour, WordArt object.
+     */
     public static final int TEXT_BUTTON_POUR = 151;
-    /// <summary>
-    /// Curve up, WordArt object.
-    /// </summary>
+    /**
+     * Curve up, WordArt object.
+     */
     public static final int TEXT_CURVE_UP = 152;
-    /// <summary>
-    /// Curve down, WordArt object.
-    /// </summary>
+    /**
+     * Curve down, WordArt object.
+     */
     public static final int TEXT_CURVE_DOWN = 153;
-    /// <summary>
-    /// Cascade up, WordArt object.
-    /// </summary>
+    /**
+     * Cascade up, WordArt object.
+     */
     public static final int TEXT_CASCADE_UP = 154;
-    /// <summary>
-    /// Cascade down, WordArt object.
-    /// </summary>
+    /**
+     * Cascade down, WordArt object.
+     */
     public static final int TEXT_CASCADE_DOWN = 155;
-    /// <summary>
-    /// Wave 1, WordArt object.
-    /// </summary>
+    /**
+     * Wave 1, WordArt object.
+     */
     public static final int TEXT_WAVE_1 = 156;
-    /// <summary>
-    /// Wave 2, WordArt object.
-    /// </summary>
+    /**
+     * Wave 2, WordArt object.
+     */
     public static final int TEXT_WAVE_2 = 157;
-    /// <summary>
-    /// Wave 3, WordArt object.
-    /// </summary>
+    /**
+     * Wave 3, WordArt object.
+     */
     public static final int TEXT_WAVE_3 = 158;
-    /// <summary>
-    /// Wave 4, WordArt object.
-    /// </summary>
+    /**
+     * Wave 4, WordArt object.
+     */
     public static final int TEXT_WAVE_4 = 159;
-    /// <summary>
-    /// Inflate, WordArt object.
-    /// </summary>
+    /**
+     * Inflate, WordArt object.
+     */
     public static final int TEXT_INFLATE = 160;
-    /// <summary>
-    /// Deflate, WordArt object.
-    /// </summary>
+    /**
+     * Deflate, WordArt object.
+     */
     public static final int TEXT_DEFLATE = 161;
-    /// <summary>
-    /// Inflate bottom, WordArt object.
-    /// </summary>
+    /**
+     * Inflate bottom, WordArt object.
+     */
     public static final int TEXT_INFLATE_BOTTOM = 162;
-    /// <summary>
-    /// Deflate bottom, WordArt object.
-    /// </summary>
+    /**
+     * Deflate bottom, WordArt object.
+     */
     public static final int TEXT_DEFLATE_BOTTOM = 163;
-    /// <summary>
-    /// Inflate top, WordArt object.
-    /// </summary>
+    /**
+     * Inflate top, WordArt object.
+     */
     public static final int TEXT_INFLATE_TOP = 164;
-    /// <summary>
-    /// Deflate top, WordArt object.
-    /// </summary>
+    /**
+     * Deflate top, WordArt object.
+     */
     public static final int TEXT_DEFLATE_TOP = 165;
-    /// <summary>
-    /// Deflate inflate, WordArt object.
-    /// </summary>
+    /**
+     * Deflate inflate, WordArt object.
+     */
     public static final int TEXT_DEFLATE_INFLATE = 166;
-    /// <summary>
-    /// Deflate inflate deflate, WordArt object.
-    /// </summary>
+    /**
+     * Deflate inflate deflate, WordArt object.
+     */
     public static final int TEXT_DEFLATE_INFLATE_DEFLATE = 167;
-    /// <summary>
-    /// Fade right, WordArt object.
-    /// </summary>
+    /**
+     * Fade right, WordArt object.
+     */
     public static final int TEXT_FADE_RIGHT = 168;
-    /// <summary>
-    /// Fade left, WordArt object.
-    /// </summary>
+    /**
+     * Fade left, WordArt object.
+     */
     public static final int TEXT_FADE_LEFT = 169;
-    /// <summary>
-    /// Fade up, WordArt object.
-    /// </summary>
+    /**
+     * Fade up, WordArt object.
+     */
     public static final int TEXT_FADE_UP = 170;
-    /// <summary>
-    /// Fade down, WordArt object.
-    /// </summary>
+    /**
+     * Fade down, WordArt object.
+     */
     public static final int TEXT_FADE_DOWN = 171;
-    /// <summary>
-    /// Slant up, WordArt object.
-    /// </summary>
+    /**
+     * Slant up, WordArt object.
+     */
     public static final int TEXT_SLANT_UP = 172;
-    /// <summary>
-    /// Slant down, WordArt object.
-    /// </summary>
+    /**
+     * Slant down, WordArt object.
+     */
     public static final int TEXT_SLANT_DOWN = 173;
-    /// <summary>
-    /// Can up, WordArt object.
-    /// </summary>
+    /**
+     * Can up, WordArt object.
+     */
     public static final int TEXT_CAN_UP = 174;
-    /// <summary>
-    /// Can down, WordArt object.
-    /// </summary>
+    /**
+     * Can down, WordArt object.
+     */
     public static final int TEXT_CAN_DOWN = 175;
-    /// <summary>
-    /// Flow chart alternate process.
-    /// </summary>
+    /**
+     * Flow chart alternate process.
+     */
     public static final int FLOW_CHART_ALTERNATE_PROCESS = 176;
-    /// <summary>
-    /// Flow chart off page connector.
-    /// </summary>
+    /**
+     * Flow chart off page connector.
+     */
     public static final int FLOW_CHART_OFFPAGE_CONNECTOR = 177;
-    /// <summary>
-    /// Callout 90.
-    /// </summary>
+    /**
+     * Callout 90.
+     */
     public static final int CALLOUT_90 = 178;
-    /// <summary>
-    /// Accent callout 90.
-    /// </summary>
+    /**
+     * Accent callout 90.
+     */
     public static final int ACCENT_CALLOUT_90 = 179;
-    /// <summary>
-    /// Border callout 90.
-    /// </summary>
+    /**
+     * Border callout 90.
+     */
     public static final int BORDER_CALLOUT_90 = 180;
-    /// <summary>
-    /// Accent border callout 90.
-    /// </summary>
+    /**
+     * Accent border callout 90.
+     */
     public static final int ACCENT_BORDER_CALLOUT_90 = 181;
-    /// <summary>
-    /// Left right up arrow.
-    /// </summary>
+    /**
+     * Left right up arrow.
+     */
     public static final int LEFT_RIGHT_UP_ARROW = 182;
-    /// <summary>
-    /// Sun.
-    /// </summary>
+    /**
+     * Sun.
+     */
     public static final int SUN = 183;
-    /// <summary>
-    /// Moon.
-    /// </summary>
+    /**
+     * Moon.
+     */
     public static final int MOON = 184;
-    /// <summary>
-    /// Bracket pair.
-    /// </summary>
+    /**
+     * Bracket pair.
+     */
     public static final int BRACKET_PAIR = 185;
-    /// <summary>
-    /// Brace pair
-    /// </summary>
+    /**
+     * Brace pair
+     */
     public static final int BRACE_PAIR = 186;
-    /// <summary>
-    /// Four-pointed star.
-    /// </summary>
+    /**
+     * Four-pointed star.
+     */
     public static final int SEAL_4 = 187;
-    /// <summary>
-    /// Double wave.
-    /// </summary>
+    /**
+     * Double wave.
+     */
     public static final int DOUBLE_WAVE = 188;
-    /// <summary>
-    /// Action button blank.
-    /// </summary>
+    /**
+     * Action button blank.
+     */
     public static final int ACTION_BUTTON_BLANK = 189;
-    /// <summary>
-    /// Action button home.
-    /// </summary>
+    /**
+     * Action button home.
+     */
     public static final int ACTION_BUTTON_HOME = 190;
-    /// <summary>
-    /// Action button help.
-    /// </summary>
+    /**
+     * Action button help.
+     */
     public static final int ACTION_BUTTON_HELP = 191;
-    /// <summary>
-    /// Action button information.
-    /// </summary>
+    /**
+     * Action button information.
+     */
     public static final int ACTION_BUTTON_INFORMATION = 192;
-    /// <summary>
-    /// Action button forward next.
-    /// </summary>
+    /**
+     * Action button forward next.
+     */
     public static final int ACTION_BUTTON_FORWARD_NEXT = 193;
-    /// <summary>
-    /// Action button back previous.
-    /// </summary>
+    /**
+     * Action button back previous.
+     */
     public static final int ACTION_BUTTON_BACK_PREVIOUS = 194;
-    /// <summary>
-    /// Action button end.
-    /// </summary>
+    /**
+     * Action button end.
+     */
     public static final int ACTION_BUTTON_END = 195;
-    /// <summary>
-    /// Action button beginning.
-    /// </summary>
+    /**
+     * Action button beginning.
+     */
     public static final int ACTION_BUTTON_BEGINNING = 196;
-    /// <summary>
-    /// Action button return.
-    /// </summary>
+    /**
+     * Action button return.
+     */
     public static final int ACTION_BUTTON_RETURN = 197;
-    /// <summary>
-    /// Action button document.
-    /// </summary>
+    /**
+     * Action button document.
+     */
     public static final int ACTION_BUTTON_DOCUMENT = 198;
-    /// <summary>
-    /// Action button sound.
-    /// </summary>
+    /**
+     * Action button sound.
+     */
     public static final int ACTION_BUTTON_SOUND = 199;
-    /// <summary>
-    /// Action button movie.
-    /// </summary>
+    /**
+     * Action button movie.
+     */
     public static final int ACTION_BUTTON_MOVIE = 200;
-    /// <summary>
-    /// Snip single corner rectangle object.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Snip single corner rectangle object.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int SINGLE_CORNER_SNIPPED = 203;
-    /// <summary>
-    /// Snip same side corner rectangle.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Snip same side corner rectangle.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int TOP_CORNERS_SNIPPED = 204;
-    /// <summary>
-    /// Snip diagonal corner rectangle.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Snip diagonal corner rectangle.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int DIAGONAL_CORNERS_SNIPPED = 205;
-    /// <summary>
-    /// Snip and round single corner rectangle.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Snip and round single corner rectangle.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int TOP_CORNERS_ONE_ROUNDED_ONE_SNIPPED = 206;
-    /// <summary>
-    /// Round single corner rectangle.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Round single corner rectangle.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int SINGLE_CORNER_ROUNDED = 207;
-    /// <summary>
-    /// Round same side corner rectangle.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Round same side corner rectangle.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int TOP_CORNERS_ROUNDED = 208;
-    /// <summary>
-    /// Round diagonal corner rectangle.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Round diagonal corner rectangle.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int DIAGONAL_CORNERS_ROUNDED = 209;
-    /// <summary>
-    /// Heptagon.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Heptagon.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int HEPTAGON = 210;
-    /// <summary>
-    /// Cloud.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Cloud.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int CLOUD = 211;
-    /// <summary>
-    /// Six-pointed star.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Six-pointed star.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int SEAL_6 = 212;
-    /// <summary>
-    /// Seven-pointed star.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Seven-pointed star.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int SEAL_7 = 213;
-    /// <summary>
-    /// Ten-pointed star.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Ten-pointed star.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int SEAL_10 = 214;
-    /// <summary>
-    /// Twelve-pointed star.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Twelve-pointed star.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int SEAL_12 = 215;
-    /// <summary>
-    /// Swoosh arrow.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Swoosh arrow.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int SWOOSH_ARROW = 216;
-    /// <summary>
-    /// Teardrop.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Teardrop.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int TEARDROP = 217;
-    /// <summary>
-    /// Square tabs.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Square tabs.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int SQUARE_TABS = 218;
-    /// <summary>
-    /// Plaque tabs.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Plaque tabs.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int PLAQUE_TABS = 219;
-    /// <summary>
-    /// Pie.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Pie.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int PIE = 220;
-    /// <summary>
-    /// Wedge pie.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Wedge pie.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int WEDGE_PIE = 221;
-    /// <summary>
-    /// Inverse line.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Inverse line.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int INVERSE_LINE = 222;
-    /// <summary>
-    /// Math plus.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Math plus.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int MATH_PLUS = 223;
-    /// <summary>
-    /// Math minus.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Math minus.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int MATH_MINUS = 224;
-    /// <summary>
-    /// Math multiply.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Math multiply.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int MATH_MULTIPLY = 225;
-    /// <summary>
-    /// Math divide.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Math divide.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int MATH_DIVIDE = 226;
-    /// <summary>
-    /// Math equal.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Math equal.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int MATH_EQUAL = 227;
-    /// <summary>
-    /// Math not equal.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Math not equal.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int MATH_NOT_EQUAL = 228;
-    /// <summary>
-    /// Non-isosceles trapezoid.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Non-isosceles trapezoid.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int NON_ISOSCELES_TRAPEZOID = 229;
-    /// <summary>
-    /// Left-right circular arrow.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Left-right circular arrow.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int LEFT_RIGHT_CIRCULAR_ARROW = 230;
-    /// <summary>
-    /// Left-right ribbon.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Left-right ribbon.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int LEFT_RIGHT_RIBBON = 231;
-    /// <summary>
-    /// Left circular arrow.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Left circular arrow.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int LEFT_CIRCULAR_ARROW = 232;
-    /// <summary>
-    /// Frame.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Frame.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int FRAME = 233;
-    /// <summary>
-    /// Half frame.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Half frame.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int HALF_FRAME = 234;
-    /// <summary>
-    /// Funnel.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Funnel.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int FUNNEL = 235;
-    /// <summary>
-    /// Six-tooth gear.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Six-tooth gear.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int GEAR_6 = 236;
-    /// <summary>
-    /// Nine-tooth gear.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Nine-tooth gear.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int GEAR_9 = 237;
-    /// <summary>
-    /// Decagon.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Decagon.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int DECAGON = 238;
-    /// <summary>
-    /// Dodecagon.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Dodecagon.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int DODECAGON = 239;
-    /// <summary>
-    /// Diagonal stripe.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Diagonal stripe.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int DIAGONAL_STRIPE = 240;
-    /// <summary>
-    /// Corner.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Corner.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int CORNER = 241;
-    /// <summary>
-    /// Corner tabs.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Corner tabs.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int CORNER_TABS = 242;
-    /// <summary>
-    /// Chord.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Chord.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int CHORD = 243;
-    /// <summary>
-    /// Chart plus.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Chart plus.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int CHART_PLUS = 244;
-    /// <summary>
-    /// Chart star.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Chart star.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int CHART_STAR = 245;
-    /// <summary>
-    /// Chart X.
-    /// </summary>
-    /// <remarks>
-    /// Applicable only for DML shapes.
-    /// </remarks>
+    /**
+     * Chart X.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Applicable only for DML shapes.
+     * </p>
+     */
     public static final int CHART_X = 246;
-    /// <summary>
-    /// Reserved for the system use.
-    /// </summary>
+    /**
+     * Reserved for the system use.
+     */
     public static final int MIN_VALUE = OLE_OBJECT;
     
     /// <summary>

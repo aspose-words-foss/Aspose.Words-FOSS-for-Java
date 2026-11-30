@@ -10,7 +10,7 @@ import com.aspose.ms.System.Text.RegularExpressions.RegexOptions;
 import com.aspose.ms.System.msArray;
 import com.aspose.ms.System.msString;
 import com.aspose.Debug;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Text.msStringBuilder;
 
 
@@ -101,8 +101,8 @@ class RomanTxtNumberingStyleBase extends TxtNumberingStyle
 
     private static int convertRomanToArabic(String roman)
     {
-        HashMap<Character, Integer> RomanDictionary
-            = new HashMap<Character, Integer>();{
+        LinkedHashMap<Character, Integer> RomanDictionary
+            = new LinkedHashMap<Character, Integer>();{
                                              RomanDictionary.put('I', 1);
                                              RomanDictionary.put('V', 5);
                                              RomanDictionary.put('X', 10);

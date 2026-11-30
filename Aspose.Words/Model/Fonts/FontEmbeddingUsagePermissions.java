@@ -6,40 +6,44 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Represents the font embedding usage permissions.
-/// </summary>
+/**
+ * Represents the font embedding usage permissions.
+ */
 public /*enum*/ final class FontEmbeddingUsagePermissions
 {
     private FontEmbeddingUsagePermissions(){}
     
-    /// <summary>
-    /// The font may be embedded, and may be permanently installed for use on a remote systems, or for use by
-    /// other users.
-    /// </summary>
+    /**
+     * The font may be embedded, and may be permanently installed for use on a remote systems, or for use by other users.
+     */
     public static final int INSTALLABLE = 0;
-    /// <summary>
-    /// The font must not be modified, embedded or exchanged in any manner without first obtaining explicit
-    /// permission of the legal owner.
-    /// </summary>
+    /**
+     * The font must not be modified, embedded or exchanged in any manner without first obtaining explicit permission of the legal owner.
+     */
     public static final int RESTRICTED_LICENSE = 1;
-    /// <summary>
-    /// The font may be embedded, and may be temporarily loaded on other systems for purposes of viewing or
-    /// printing the document.
-    /// </summary>
-    /// <remarks>
-    /// Documents containing Preview &amp; Print fonts must be opened “read-only”; no edits may
-    /// be applied to the document.
-    /// </remarks>
+    /**
+     * The font may be embedded, and may be temporarily loaded on other systems for purposes of viewing or printing the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Documents containing Preview & Print fonts must be opened “read-only”; no edits may be applied to the document.
+     * </p>
+     */
     public static final int PRINT_AND_PREVIEW = 2;
-    /// <summary>
-    /// The font may be embedded, and may be temporarily loaded on other systems.
-    /// </summary>
-    /// <remarks>
-    /// As with Preview &amp; Print embedding, documents containing Editable fonts may be opened for reading.
-    /// In addition, editing is permitted, including ability to format new text using the embedded font, and
-    /// changes may be saved.
-    /// </remarks>
+    /**
+     * The font may be embedded, and may be temporarily loaded on other systems.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * As with Preview & Print embedding, documents containing Editable fonts may be opened for reading. In addition, editing is permitted, including ability to format new text using the embedded font, and changes may be saved.
+     * </p>
+     */
     public static final int EDITABLE = 3;
     
     /// <summary>

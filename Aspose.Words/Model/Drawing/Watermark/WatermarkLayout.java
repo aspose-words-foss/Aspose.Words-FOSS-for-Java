@@ -6,21 +6,21 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Defines layout of the watermark relative to the watermark center.
-/// </summary>
+/**
+ * Defines layout of the watermark relative to the watermark center.
+ */
 public /*enum*/ final class WatermarkLayout
 {
     private WatermarkLayout(){}
     
-    /// <summary>
-    /// Horizontal watermark layout. Corresponds to 0 degrees of rotation.
-    /// </summary>
+    /**
+     * Horizontal watermark layout. Corresponds to 0 degrees of rotation.
+     */
     public static final int HORIZONTAL = 0;
 
-    /// <summary>
-    /// Diagonal watermark layout. Corresponds to 315 degrees of rotation.
-    /// </summary>
+    /**
+     * Diagonal watermark layout. Corresponds to 315 degrees of rotation.
+     */
     public static final int DIAGONAL = 315;
     
     /// <summary>

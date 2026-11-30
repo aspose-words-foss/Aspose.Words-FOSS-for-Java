@@ -86,7 +86,7 @@ import com.aspose.ms.System.msString;
 
         if (StringUtil.hasChars(rule.ShapeAIdRaw) && StringUtil.hasChars(rule.ShapeBIdRaw))
         {
-            // WORDSNET-11580 Ignore duplicated connector rules.
+            // FIX 11580. Ignore duplicated connector rules.
             if (!connectors.containsKey(id))
                 msDictionary.add(connectors, id, rule);
         }

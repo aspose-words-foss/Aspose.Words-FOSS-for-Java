@@ -77,7 +77,7 @@ class DmlChartShapesReader extends DmlReaderBase
 
         if (shape != null)
         {
-            // WORDSNET-14006 Mimic MS Word behavior - remove empty group shape.
+            // FIX 14006. Mimic MS Word behavior - remove empty group shape.
             if (shape.isGroup() && !shape.hasChildNodes())
             {
                 shape.remove();

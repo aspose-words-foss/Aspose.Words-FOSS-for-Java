@@ -6,34 +6,33 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the possible crossing points for an axis.
-/// </summary>
+/**
+ * Specifies the possible crossing points for an axis.
+ */
 public /*enum*/ final class AxisCrosses
 {
     private AxisCrosses(){}
     
     // Corresponds ST_Crosses simple type (5.7.3.8).
     
-    /// <summary>
-    /// The category axis crosses at the zero point of the value axis (if possible), or at the minimum value
-    /// if the minimum is greater than zero, or at the maximum if the maximum is less than zero.
-    /// </summary>
+    /**
+     * The category axis crosses at the zero point of the value axis (if possible), or at the minimum value if the minimum is greater than zero, or at the maximum if the maximum is less than zero.
+     */
     public static final int AUTOMATIC = 0;
 
-    /// <summary>
-    /// A perpendicular axis crosses at the maximum value of the axis.
-    /// </summary>
+    /**
+     * A perpendicular axis crosses at the maximum value of the axis.
+     */
     public static final int MAXIMUM = 1;
     
-    /// <summary>
-    /// A perpendicular axis crosses at the minimum value of the axis.
-    /// </summary>
+    /**
+     * A perpendicular axis crosses at the minimum value of the axis.
+     */
     public static final int MINIMUM = 2;
 
-    /// <summary>
-    /// A perpendicular axis crosses at the specified value of the axis.
-    /// </summary>
+    /**
+     * A perpendicular axis crosses at the specified value of the axis.
+     */
     public static final int CUSTOM = 3;
     
     /// <summary>

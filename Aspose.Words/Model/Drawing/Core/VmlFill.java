@@ -279,7 +279,7 @@ class VmlFill implements IFill
         setAttr(ShapeAttr.FILL_IMAGE_BYTES, imageBytes);
         setAttr(ShapeAttr.FILLED, true);
 
-        // WORDSNET-16357 Remove possible existing texture.
+        // FIX 16357. Remove possible existing texture.
         removeAttr(ShapeAttr.FILL_PRESET_TEXTURE);
     }
 

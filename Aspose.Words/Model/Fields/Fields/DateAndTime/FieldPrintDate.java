@@ -9,13 +9,24 @@ import com.aspose.ms.java.collections.StringSwitchMap;
 import com.aspose.DateTimeUtil;
 
 
-/// <summary>
-/// Implements the PRINTDATE field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Retrieves the date and time on which the document was last printed. By default, the Gregorian calendar is used.
-/// </remarks>
+/**
+ * Implements the PRINTDATE field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Retrieves the date and time on which the document was last printed. By default, the Gregorian calendar is used.
+ * </p>
+ */
 public class FieldPrintDate extends Field implements IFieldCodeTokenInfoProvider, IFieldWithCalendar
 {
     /*override*/ FieldUpdateAction updateCore()
@@ -34,24 +45,49 @@ public class FieldPrintDate extends Field implements IFieldCodeTokenInfoProvider
             calendarType);
     }
 
-    /// <summary>
-    /// Gets or sets whether to use the Hijri Lunar or Hebrew Lunar calendar.
-    /// </summary>
+    /**
+     * Gets whether to use the Hijri Lunar or Hebrew Lunar calendar.
+     *
+     * @return Whether to use the Hijri Lunar or Hebrew Lunar calendar.
+     */
     public boolean getUseLunarCalendar() { return getFieldCodeCache().hasSwitch(USE_LUNAR_CALENDAR_SWITCH); }
+    /**
+     * Sets whether to use the Hijri Lunar or Hebrew Lunar calendar.
+     *
+     * @param value Whether to use the Hijri Lunar or Hebrew Lunar calendar.
+     */
     public void setUseLunarCalendar(boolean value) throws Exception { getFieldCodeCache().setSwitch(USE_LUNAR_CALENDAR_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to use the Saka Era calendar.
-    /// </summary>
+    /**
+     * Gets whether to use the Saka Era calendar.
+     *
+     * @return Whether to use the Saka Era calendar.
+     */
     public boolean getUseSakaEraCalendar() { return getFieldCodeCache().hasSwitch(USE_SAKA_ERA_CALENDAR_SWITCH); }
+    /**
+     * Sets whether to use the Saka Era calendar.
+     *
+     * @param value Whether to use the Saka Era calendar.
+     */
     public void setUseSakaEraCalendar(boolean value) throws Exception { getFieldCodeCache().setSwitch(USE_SAKA_ERA_CALENDAR_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to use the Um-al-Qura calendar.
-    /// </summary>
+    /**
+     * Gets whether to use the Um-al-Qura calendar.
+     *
+     * @return Whether to use the Um-al-Qura calendar.
+     */
     public boolean getUseUmAlQuraCalendar() { return getFieldCodeCache().hasSwitch(USE_UM_AL_QURA_CALENDAR_SWITCH); }
+    /**
+     * Sets whether to use the Um-al-Qura calendar.
+     *
+     * @param value Whether to use the Um-al-Qura calendar.
+     */
     public void setUseUmAlQuraCalendar(boolean value) throws Exception { getFieldCodeCache().setSwitch(USE_UM_AL_QURA_CALENDAR_SWITCH, value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

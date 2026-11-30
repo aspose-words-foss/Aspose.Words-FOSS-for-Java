@@ -6,43 +6,46 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the type of an arrow at a line end.
-/// </summary>
-/// <seealso cref="Stroke.StartArrowType"/>
-/// <seealso cref="Stroke.EndArrowType"/>
+/**
+ * Specifies the type of an arrow at a line end.
+ *
+ * @see com.aspose.words.Stroke#getStartArrowType()
+ * @see com.aspose.words.Stroke#setStartArrowType(int)
+ * @see com.aspose.words.Stroke#getEndArrowType()
+ * @see com.aspose.words.Stroke#setEndArrowType(int)
+ */
 public /*enum*/ final class ArrowType
 {
     private ArrowType(){}
     
-    /// <summary>
-    /// The line does not have an arrow at the end.
-    /// </summary>
+    /**
+     * The line does not have an arrow at the end.
+     */
     public static final int NONE = 0;
-    /// <summary>
-    /// The arrow is a solid triangle.
-    /// </summary>
+    /**
+     * The arrow is a solid triangle.
+     */
     public static final int ARROW = 1;
-    /// <summary>
-    /// The arrow is a "stealth" arrow.
-    /// </summary>
+    /**
+     * The arrow is a "stealth" arrow.
+     */
     public static final int STEALTH = 2;
-    /// <summary>
-    /// The line end is a solid diamond.
-    /// </summary>
+    /**
+     * The line end is a solid diamond.
+     */
     public static final int DIAMOND = 3;
-    /// <summary>
-    /// The line end is a solid oval.
-    /// </summary>
+    /**
+     * The line end is a solid oval.
+     */
     public static final int OVAL = 4;
-    /// <summary>
-    /// The arrow is an open arrow.
-    /// </summary>
+    /**
+     * The arrow is an open arrow.
+     */
     public static final int OPEN = 5;
 
-    /// <summary>
-    /// Same as <see cref="None"/>.
-    /// </summary>
+    /**
+     * Same as {@link com.aspose.words.ArrowType#NONE}.
+     */
     public static final int DEFAULT = NONE;
     
     /// <summary>

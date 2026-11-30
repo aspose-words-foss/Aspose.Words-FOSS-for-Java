@@ -2688,7 +2688,7 @@ public class TestParagraphs extends UnifiedTestsBase
 
 
     /// <summary>
-    /// Relates to WORDSNET-7898 Going to collect here various attribute collections
+    /// Relates to WORDSNET-7898. Going to collect here various attribute collections
     /// to quickly test that ParaPr.IsFloating works correctly.
     /// </summary>
     @Test
@@ -2845,7 +2845,7 @@ public class TestParagraphs extends UnifiedTestsBase
 
 
     /// <summary>
-    /// Relates to WORDSNET-10090
+    /// Relates to WORDSNET-10090.
     /// Tests how ParaPr.IsFloating works on various combination of frame attributes.
     /// </summary>
     @Test
@@ -2904,7 +2904,7 @@ public class TestParagraphs extends UnifiedTestsBase
 
 
     /// <summary>
-    /// Relates to WORDSNET-10090
+    /// Relates to WORDSNET-10090.
     /// </summary>
     @Test
     public void testJira8883() throws Exception
@@ -2973,7 +2973,7 @@ public class TestParagraphs extends UnifiedTestsBase
 
 
     /// <summary>
-    /// Relates to WORDSNET-12849 Checks that units conversion is correct for all paragraphs.
+    /// Relates to WORDSNET-12849. Checks that units conversion is correct for all paragraphs.
     /// </summary>
     @Test
     public void testJira12849A() throws Exception
@@ -3048,7 +3048,7 @@ public class TestParagraphs extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14123 Tests that textId and paraId is preserved for rows.
+    /// Relates to WORDSNET-14123. Tests that textId and paraId is preserved for rows.
     /// </summary>
     @Test
     public void testJira14123B() throws Exception
@@ -3167,7 +3167,7 @@ public class TestParagraphs extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-19752
+    /// Relates to WORDSNET-19752.
     /// Tests customer documents.
     /// </summary>
     @Test

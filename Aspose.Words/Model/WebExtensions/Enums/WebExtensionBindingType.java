@@ -6,32 +6,31 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Enumerates available types of binding between a web extension and the data in the document.
-/// </summary>
-/// <dev>https://docs.microsoft.com/en-us/javascript/api/office/office.bindingtype?view=office-js</dev>
+/**
+ * Enumerates available types of binding between a web extension and the data in the document.
+ */
 public /*enum*/ final class WebExtensionBindingType
 {
     private WebExtensionBindingType(){}
     
-    /// <summary>
-    /// Tabular data without a header row.
-    /// </summary>
+    /**
+     * Tabular data without a header row.
+     */
     public static final int MATRIX = 0;
 
-    /// <summary>
-    /// Tabular data with a header row.
-    /// </summary>
+    /**
+     * Tabular data with a header row.
+     */
     public static final int TABLE = 1;
 
-    /// <summary>
-    /// Plain text.
-    /// </summary>
+    /**
+     * Plain text.
+     */
     public static final int TEXT = 2;
 
-    /// <summary>
-    /// Matrix used by default.
-    /// </summary>
+    /**
+     * Matrix used by default.
+     */
     public static final int DEFAULT = MATRIX; // Default for a while.
 
     

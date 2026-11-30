@@ -11,10 +11,16 @@ import java.util.Iterator;
 import com.aspose.EnumeratorWrapperPalGeneric;
 
 
-/// <summary>
-/// Represents a typed collection of general formats.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents a typed collection of general formats.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class GeneralFormatCollection implements Iterable<Integer>
 {
     /// <summary>
@@ -26,19 +32,21 @@ public class GeneralFormatCollection implements Iterable<Integer>
         mFieldCode = fieldCode;
     }
 
-    /// <summary>
-    /// Adds a general format to the collection.
-    /// </summary>
-    /// <param name="item">A general format.</param>
+    /**
+     * Adds a general format to the collection.
+     *
+     * @param item A general format. The value must be one of {@link com.aspose.words.GeneralFormat} constants.
+     */
     public void add(/*GeneralFormat*/int item) throws Exception
     {
         mFieldCode.setSwitch(FieldFormat.GENERAL_FORMAT_SWITCH, GeneralFormatUtil.generalFormatToString(item), getCount());
     }
 
-    /// <summary>
-    /// Removes all occurrences of the specified general format from the collection.
-    /// </summary>
-    /// <param name="item">A general format.</param>
+    /**
+     * Removes all occurrences of the specified general format from the collection.
+     *
+     * @param item A general format. The value must be one of {@link com.aspose.words.GeneralFormat} constants.
+     */
     public void remove(/*GeneralFormat*/int item) throws Exception
     {
         IntList indices = new IntList();
@@ -53,18 +61,21 @@ public class GeneralFormatCollection implements Iterable<Integer>
             removeAt(indices.get(i));
     }
 
-    /// <summary>
-    /// Removes a general format occurrence at the specified index.
-    /// </summary>
-    /// <param name="index"></param>
+    /**
+     * Removes a general format occurrence at the specified index.
+     *
+     * @param index
+     */
     public void removeAt(int index) throws Exception
     {
         mFieldCode.setSwitch(FieldFormat.GENERAL_FORMAT_SWITCH, null, index);
     }
 
-    /// <summary>
-    /// Gets the total number of the items in the collection.
-    /// </summary>
+    /**
+     * Gets the total number of the items in the collection.
+     *
+     * @return The total number of the items in the collection.
+     */
     public int getCount()
     {
         int count = 0;
@@ -75,11 +86,12 @@ public class GeneralFormatCollection implements Iterable<Integer>
         return count;
     }
 
-    /// <summary>
-    /// Gets a general format at the specified index.
-    /// </summary>
-    /// <param name="index">The index of a general format.</param>
-    /// <returns>A general format.</returns>
+    /**
+     * Gets a general format at the specified index.
+     *
+     * @param index The index of a general format.
+     * @return A general format. The returned value is one of {@link com.aspose.words.GeneralFormat} constants.
+     */
     public /*GeneralFormat*/int get(int index)
     {
         int switchIndex = 0;
@@ -119,9 +131,9 @@ public class GeneralFormatCollection implements Iterable<Integer>
             remove(format);
     }
 
-    /// <summary>
-    /// Returns an enumerator object.
-    /// </summary>
+    /**
+     * Returns an enumerator object.
+     */
     public Iterator<Integer> iterator()
     {
         return new GeneralFormatEnumerator(mFieldCode.getSwitches().iterator());

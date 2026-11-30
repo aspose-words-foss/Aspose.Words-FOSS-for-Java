@@ -11,7 +11,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.Assert;
 import com.aspose.ms.NUnit.Framework.msAssert;
 import java.util.Map;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.ms.System.msString;
 import com.aspose.ms.System.IO.MemoryStream;
@@ -142,7 +142,7 @@ public class TestUnifiedWarnings
             formatAsString = DocumentValidator.ECMA_376_FORMAT_TITLE;
         }
 
-        Map<Integer, WarningInfo> toCheck = new HashMap<Integer, WarningInfo>();
+        Map<Integer, WarningInfo> toCheck = new LinkedHashMap<Integer, WarningInfo>();
         msDictionary.add(toCheck, 0, new WarningInfo(WarningType.DATA_LOSS, WarningSource.VALIDATOR,
             msString.format(WarningStrings.NOT_SUPPORTED_TABLE_TITLE, formatAsString)));
         msDictionary.add(toCheck, 1, new WarningInfo(WarningType.DATA_LOSS, WarningSource.VALIDATOR,

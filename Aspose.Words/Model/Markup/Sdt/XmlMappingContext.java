@@ -13,7 +13,7 @@ import com.aspose.ms.System.StringComparison;
 import com.aspose.ms.System.Collections.msArrayList;
 import java.util.TimeZone;
 import com.aspose.ms.System.Threading.CurrentThread;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -48,7 +48,7 @@ class XmlMappingContext
     /// </remarks>
     String getStoreItemChecksum(XmlMapping xmlMapping) throws Exception
     {
-        // WORDSNET-23673 Missing CustomXmlPart.
+        // FIX 23673. Missing CustomXmlPart.
         if (xmlMapping.getCustomXmlPart() == null)
             return null;
 
@@ -114,9 +114,9 @@ class XmlMappingContext
     ArrayList<StructuredDocumentTag> getInnerTags() { return mInnerTags; }
 
     TimeZone CustomTimeZone = CurrentThread.getTimeZone();
-    private /*final*/ HashMap<String, org.w3c.dom.Document> mXmlCache = new HashMap<String, org.w3c.dom.Document>();
-    private /*final*/ HashMap<String, String> mStoreItemChecksumCache = new HashMap<String, String>();
-    private /*final*/ HashMap<String, ArrayList<org.w3c.dom.Node>> mXPathCache = new HashMap<String, ArrayList<org.w3c.dom.Node>>();
+    private /*final*/ LinkedHashMap<String, org.w3c.dom.Document> mXmlCache = new LinkedHashMap<String, org.w3c.dom.Document>();
+    private /*final*/ LinkedHashMap<String, String> mStoreItemChecksumCache = new LinkedHashMap<String, String>();
+    private /*final*/ LinkedHashMap<String, ArrayList<org.w3c.dom.Node>> mXPathCache = new LinkedHashMap<String, ArrayList<org.w3c.dom.Node>>();
     private /*final*/ ArrayList<StructuredDocumentTag> mInnerTags = new ArrayList<StructuredDocumentTag>();
 }
 

@@ -26,11 +26,16 @@ import com.aspose.OpcCorePropertiesWriter;
 import com.aspose.StringToStringDictionary;
 
 
-/// <summary>
-/// Specifies the information that is used to establish a mapping between the parent
-/// structured document tag and an XML element stored within a custom XML data part in the document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-content-control-sdt/">Structured Document Tags or Content Control</a> documentation article.</para>
-/// </summary>
+/**
+ * Specifies the information that is used to establish a mapping between the parent structured document tag and an XML element stored within a custom XML data part in the document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-content-control-sdt/">
+ * Structured Document Tags or Content Control
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class XmlMapping implements Cloneable
 {
     /// <summary>
@@ -41,14 +46,14 @@ public class XmlMapping implements Cloneable
         mSdt = sdt;
     }
 
-    /// <summary>
-    /// Sets a mapping between the parent structured document tag and an XML node of a custom XML data part.
-    /// </summary>
-    /// <param name="customXmlPart">A custom XML data part to map to.</param>
-    /// <param name="xPath">An XPath expression to find the XML node.</param>
-    /// <param name="prefixMapping">XML namespace prefix mappings to evaluate the XPath.</param>
-    /// <returns>A flag indicating whether the parent structured document tag is successfully mapped to
-    /// the XML node.</returns>
+    /**
+     * Sets a mapping between the parent structured document tag and an XML node of a custom XML data part.
+     *
+     * @param customXmlPart A custom XML data part to map to.
+     * @param xPath An XPath expression to find the XML node.
+     * @param prefixMapping XML namespace prefix mappings to evaluate the XPath.
+     * @return A flag indicating whether the parent structured document tag is successfully mapped to the XML node.
+     */
     public boolean setMapping(CustomXmlPart customXmlPart, String xPath, String prefixMapping) throws Exception
     {
         ArgumentUtil.checkHasChars(xPath, "xPath");
@@ -66,9 +71,9 @@ public class XmlMapping implements Cloneable
         return isMapped();
     }
 
-    /// <summary>
-    /// Deletes mapping of the parent structured document to XML data.
-    /// </summary>
+    /**
+     * Deletes mapping of the parent structured document to XML data.
+     */
     public void delete()
     {
         mPrefixMappings = "";
@@ -267,7 +272,7 @@ public class XmlMapping implements Cloneable
         if (!sdt.getXmlMapping().isValid())
             return false;
 
-        // WORDSNET-16888 Break cyclic reference for nested SDT.
+        // FIX 16888 - Break cyclic reference for nested SDT.
         if (sdt.getParentNode().getNodeType() == NodeType.STRUCTURED_DOCUMENT_TAG)
         {
             StructuredDocumentTag parentSdt = (StructuredDocumentTag)sdt.getParentNode();
@@ -298,7 +303,7 @@ public class XmlMapping implements Cloneable
                 {
                     case SdtType.PLAIN_TEXT:
                     {
-                        // WORDSNET-20331 Seems that Word does not update PlainText content
+                        // FIX 20331. Seems that Word does not update PlainText content
                         // if bound XmlNode has child XmlNode.
                         if (hasChildElementNode(xmlNodes.get(0)))
                             return false;
@@ -345,7 +350,7 @@ public class XmlMapping implements Cloneable
                         if (!msString.equals(sdt.getVisibleText(), sdtDateDisplayValue))
                             SdtContentHelper.setDisplayText(sdt, sdtDateDisplayValue);
 
-                        // WORDSNET-24530 Method should return false only in a case of issues while updating.
+                        // FIX 24530. Method should return false only in a case of issues while updating.
                         return true;
                     }
                     case SdtType.PICTURE:
@@ -360,7 +365,7 @@ public class XmlMapping implements Cloneable
             }
             else
             {
-                // WORDSNET-21979 Update SDT with the default content when mapped value is empty.
+                // FIX 21979 Update SDT with the default content when mapped value is empty.
                 if (!sdt.isShowingPlaceholderText())
                     SdtContentHelper.insertDefaultContent(sdt, true);
 
@@ -388,13 +393,13 @@ public class XmlMapping implements Cloneable
     /// </summary>
     private static boolean areSameVisibleContent(StructuredDocumentTag sdt, String newContent)
     {
-        // WORDSNET-21506 We shall not update sdtContent in case the displayed text for XMLMapping
+        // FIX 21506. We shall not update sdtContent in case the displayed text for XMLMapping
         // is identical to that for sdtContent.
         //
-        // WORDSNET-23777 Do not update not empty plain SDT neither with mapped content nor with placeholder
+        // FIX 23777. Do not update not empty plain SDT neither with mapped content nor with placeholder
         // when visible content equal to mapped content even if mapped content is empty.
         //
-        // WORDSNET-24529 Check for RichText as well.
+        // FIX 24529 Check for RichText as well.
         // WORDSNET-28344 Do not update SDT content if mapped content is the same as current SDT content for Dropdown control.
         if ((sdt.getSdtType() != SdtType.PLAIN_TEXT) && (sdt.getSdtType() != SdtType.RICH_TEXT) && sdt.getSdtType() != SdtType.DROP_DOWN_LIST)
             return false;
@@ -432,12 +437,12 @@ public class XmlMapping implements Cloneable
 
         if (StringUtil.containsOnlyWhitespaces(newContent))
         {
-            // WORDSNET-20690 If innerText is empty or whitespace only we will treat it as text.
+            // FIX 20690. If innerText is empty or whitespace only we will treat it as text.
             lf = LoadFormat.TEXT;
         }
         else if (!newContent.contains("<pkg:package"))
         {
-            // WORDSNET-20828 Seems that there can be FlatOpc document only, do fast check (code taken from our FileFormatDetector).
+            // FIX 20828. Seems that there can be FlatOpc document only, do fast check (code taken from our FileFormatDetector).
             lf = LoadFormat.TEXT;
         }
         else
@@ -455,13 +460,13 @@ public class XmlMapping implements Cloneable
         // See TestJira7286 for case with "Unknown" load format and plain text SDT.
         if ((lf == LoadFormat.TEXT) || ((lf == LoadFormat.UNKNOWN) && (sdt.getSdtType() == SdtType.PLAIN_TEXT)))
         {
-            // WORDSNET-15134 Mimic MSW and remove CrLf for plain text SDT.
+            // FIX 15134 Mimic MSW and remove CrLf for plain text SDT.
             // WORDSNET-26419 Word ignores \r as well.
             newContent = (sdt.getSdtType() == SdtType.RICH_TEXT) || sdt.getMultiline()
                 ? newContent
                 : newContent.replace(ControlChar.CR_LF, "").replace(ControlChar.PARAGRAPH_BREAK, "");
 
-            // WORDSNET-9830 MSW ignores these symbols.
+            // FIX 9830. MSW ignores these symbols.
             newContent = newContent.replace("_x000d_", "").replace("_x000D_", "");
 
             SdtContentHelper.setDisplayText(sdt, newContent);
@@ -475,7 +480,7 @@ public class XmlMapping implements Cloneable
                 return true;
             }
 
-            // WORDSNET-17759 Recognize the content of FlatOpc document, which mapped to the "PlainText" SDT.
+            // FIX 17759 Recognize the content of FlatOpc document, which mapped to the "PlainText" SDT.
             mappedDoc = new Document(stream, null, false);
 
             // AM. Seems that MS Word applies paragraph style of first paragraph to placeholder.
@@ -541,7 +546,7 @@ public class XmlMapping implements Cloneable
             return SdtContentHelper.insertContent(sdt, doc, true) != null;
         }
 
-        // WORDSNET-23284 Moved removing last paragraph to here from the place before the call to this method
+        // FIX 23284. Moved removing last paragraph to here from the place before the call to this method
         // to allow SdtContentHelper.InsertDocument() to check properties of last paragraph properly.
         Paragraph lastPara = doc.getLastSection().getBody().getLastParagraph();
         if (SdtContentHelper.canRemove(lastPara))
@@ -566,7 +571,7 @@ public class XmlMapping implements Cloneable
         Node first = body.getFirstNonAnnotationChild();
         Node last = body.getLastNonAnnotationChild();
 
-        // WORDSNET-23284 Actual removing of last empty paragraph is not performed at this point yet,
+        // FIX 23284. Actual removing of last empty paragraph is not performed at this point yet,
         // so we need this additional check here.
         if (SdtContentHelper.canRemove(ms.as(last, Paragraph.class)))
             last = last.getPreviousNonAnnotationSibling();
@@ -592,8 +597,8 @@ public class XmlMapping implements Cloneable
     /// <returns>True if update was successful, false otherwise.</returns>
     private static boolean updatePicture(StructuredDocumentTag sdt, String imageBytes) throws Exception
     {
-        // WORDSNET-10935 Ensure the string is Base64 encoded and decoded image bytes represents a valid image.
-        // WORDSNET-18887 If Base64 is corrupted, return an empty byte array.
+        // FIX 10935. Ensure the string is Base64 encoded and decoded image bytes represents a valid image.
+        // FIX 18887. If Base64 is corrupted, return an empty byte array.
         byte[] imageData = StringUtil.convertFromBase64Safe(imageBytes);
 
         if (ImageUtil.getImageType(imageData) == FileFormat.UNKNOWN)
@@ -607,7 +612,7 @@ public class XmlMapping implements Cloneable
             return false;
 
         contentShape.getImageData().setImage(stream);
-        // WORDSNET-16472 Update size of the SDT with given image according to original size ratio and actual aspect ratio.
+        // FIX 16472 - Update size of the SDT with given image according to original size ratio and actual aspect ratio.
         updatePictureSize(contentShape);
 
         return true;
@@ -653,7 +658,7 @@ public class XmlMapping implements Cloneable
     {
         boolean newChecked = ("1".equals(value)) || ("true".equals(value));
 
-        // WORDSNET-24036 Word updates checkbox content only when value is changed.
+        // FIX 24036 Word updates checkbox content only when value is changed.
         if (sdt.getChecked() != newChecked)
             sdt.setChecked(newChecked);
 
@@ -673,7 +678,7 @@ public class XmlMapping implements Cloneable
         {
             byte[] corePropsXml = createCorePropertiesXml(doc.getBuiltInDocumentProperties());
 
-            // WORDSNET-25289 Use default prefix mapping for core properties.
+            // FIX 25289. Use default prefix mapping for core properties.
             String prefixMapping = StringUtil.hasChars(getPrefixMappings())
                 ? getPrefixMappings()
                 : DEFAULT_CORE_PROPS_PREFIX_MAPPING;
@@ -695,7 +700,7 @@ public class XmlMapping implements Cloneable
 
                 // WARN. Unable to find custom XML part with given ID.
 
-                // WORDSNET-21591 Seems that Word does not update content of inner SDT in case of missing custom XML part.
+                // FIX 21591. Seems that Word does not update content of inner SDT in case of missing custom XML part.
                 boolean updateMissing = (ctx == null) || !ctx.getInnerTags().contains(mSdt);
 
                 if (updateMissing)
@@ -857,24 +862,33 @@ public class XmlMapping implements Cloneable
         return stream.toArray();
     }
 
-    /// <summary>
-    /// Returns XML namespace prefix mappings to evaluate the <see cref="XPath"/>.
-    /// </summary>
-    /// <remarks>
-    /// Specifies the set of prefix mappings, which shall be used to interpret the XPath expression
-    /// when the XPath expression is evaluated against the custom XML data parts in the document.
-    /// </remarks>
+    /**
+     * Returns XML namespace prefix mappings to evaluate the {@link com.aspose.words.XmlMapping#getXPath()}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Specifies the set of prefix mappings, which shall be used to interpret the XPath expression when the XPath expression is evaluated against the custom XML data parts in the document.
+     * </p>
+     *
+     * @return XML namespace prefix mappings to evaluate the {@link com.aspose.words.XmlMapping#getXPath()}.
+     */
     public String getPrefixMappings() { return mPrefixMappings; }
 
-    /// <summary>
-    /// Returns the XPath expression, which is evaluated to find the custom XML node
-    /// that is mapped to the parent structured document tag.
-    /// </summary>
+    /**
+     * Returns the XPath expression, which is evaluated to find the custom XML node that is mapped to the parent structured document tag.
+     *
+     * @return The XPath expression, which is evaluated to find the custom XML node that is mapped to the parent structured document tag.
+     */
     public String getXPath() { return mXPath; }
 
-    /// <summary>
-    /// Returns the custom XML data part to which the parent structured document tag is mapped.
-    /// </summary>
+    /**
+     * Returns the custom XML data part to which the parent structured document tag is mapped.
+     *
+     * @return The custom XML data part to which the parent structured document tag is mapped.
+     */
     public CustomXmlPart getCustomXmlPart() throws Exception
     {
         if (isCoreProperties() && (mCustomXmlPart == null))
@@ -902,9 +916,11 @@ public class XmlMapping implements Cloneable
         return mCustomXmlPart;
     }
 
-    /// <summary>
-    /// Returns <c>true</c> if the parent structured document tag is successfully mapped to XML data.
-    /// </summary>
+    /**
+     * Returns {@code true} if the parent structured document tag is successfully mapped to XML data.
+     *
+     * @return {@code true} if the parent structured document tag is successfully mapped to XML data.
+     */
     public boolean isMapped() throws Exception
     {
         if (!isValid())
@@ -913,10 +929,11 @@ public class XmlMapping implements Cloneable
         return getMappedNodesCount() > 0;
     }
 
-    /// <summary>
-    /// Specifies the custom XML data identifier for the custom XML data part which
-    /// shall be used to evaluate the <see cref="XPath"/> expression.
-    /// </summary>
+    /**
+     * Specifies the custom XML data identifier for the custom XML data part which shall be used to evaluate the {@link com.aspose.words.XmlMapping#getXPath()} expression.
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getStoreItemId()
     {
         if (mCustomXmlPart != null)
@@ -977,7 +994,7 @@ public class XmlMapping implements Cloneable
         if (!StringUtil.hasChars(getStoreItemChecksum()))
             return true;
 
-        // WORDSNET-22189 Do not update SDT content when XML part checksum equal to saved in the SDT.
+        // FIX 22189. Do not update SDT content when XML part checksum equal to saved in the SDT.
         String actualChecksum = context.getStoreItemChecksum(this);
 
         return !msString.equals(actualChecksum, getStoreItemChecksum());

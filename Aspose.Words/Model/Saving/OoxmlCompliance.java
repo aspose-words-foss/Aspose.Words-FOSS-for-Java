@@ -6,26 +6,26 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Allows to specify which OOXML specification will be used when saving in the DOCX format.
-/// </summary>
+/**
+ * Allows to specify which OOXML specification will be used when saving in the DOCX format.
+ */
 public /*enum*/ final class OoxmlCompliance
 {
     private OoxmlCompliance(){}
     
-    /// <summary>
-    /// ECMA-376 1st Edition, 2006.
-    /// </summary>
+    /**
+     * ECMA-376 1st Edition, 2006.
+     */
     public static final int ECMA_376_2006 = 0;
     
-    /// <summary>
-    /// ISO/IEC 29500:2008 Transitional compliance level.
-    /// </summary>
+    /**
+     * ISO/IEC 29500:2008 Transitional compliance level.
+     */
     public static final int ISO_29500_2008_TRANSITIONAL = 1;
     
-    /// <summary>
-    /// ISO/IEC 29500:2008 Strict compliance level.
-    /// </summary>
+    /**
+     * ISO/IEC 29500:2008 Strict compliance level.
+     */
     public static final int ISO_29500_2008_STRICT = 2;
     
     /// <summary>

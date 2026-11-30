@@ -9,10 +9,16 @@ import com.aspose.ms.System.Collections.msArrayList;
 import java.util.Iterator;
 
 
-/// <summary>
-/// A collection of list formatting for each level in a list.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-lists/">Working with Lists</a> documentation article.</para>
-/// </summary>
+/**
+ * A collection of list formatting for each level in a list.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-lists/">
+ * Working with Lists
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ListLevelCollection implements Iterable<ListLevel>, Cloneable
 {
     /// <summary>
@@ -47,7 +53,7 @@ public class ListLevelCollection implements Iterable<ListLevel>, Cloneable
     }
     
     /// <summary>
-    /// WORDSNET-14420 Corrects (adds or removes) the number of levels in this collection to match the specified list type.
+    /// FIX 14420 Corrects (adds or removes) the number of levels in this collection to match the specified list type.
     /// </summary>
     void fixUpLevelCount(/*ListType*/int listType, DocumentBase doc)
     {
@@ -79,9 +85,9 @@ public class ListLevelCollection implements Iterable<ListLevel>, Cloneable
         }
     }
 
-    /// <summary>
-    /// Gets the enumerator object that will enumerate levels in this list.
-    /// </summary>
+    /**
+     * Gets the enumerator object that will enumerate levels in this list.
+     */
     public Iterator<ListLevel> iterator()
     {
         return mItems.iterator();
@@ -96,7 +102,7 @@ public class ListLevelCollection implements Iterable<ListLevel>, Cloneable
     /// </summary>
     ListLevel fetchListLevel(int level)
     {
-        // WORDSNET-23784 Should check the collection is not empty for resilience. 
+        // FIX 23784. Should check the collection is not empty for resilience. 
         return (getCount() == 0) ? null : this.get(correctLevel(level));
     }
 
@@ -124,18 +130,34 @@ public class ListLevelCollection implements Iterable<ListLevel>, Cloneable
         return lhs;
     }
 
-    /// <summary>
-    /// Gets a list level by index.
-    /// </summary>
+    /**
+     * Gets a list level by index.
+     *
+     * @return A list level by index.
+     */
     public ListLevel get(int index) { return mItems.get(index); }
+    /**
+     * Gets a list level by index.
+     *
+     * @param value A list level by index.
+     */
     public void set(int index, ListLevel value) { mItems.set(index, value); }
 
-    /// <summary>
-    /// Gets the number of levels in this list.
-    /// </summary>
-    /// <remarks>
-    /// <p>There could be 1 or 9 levels in a list.</p>
-    /// </remarks>
+    /**
+     * Gets the number of levels in this list.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * There could be 1 or 9 levels in a list.
+     * </p>
+     * </p>
+     *
+     * @return The number of levels in this list.
+     */
     public int getCount() { return mItems.size(); }
 
     /// <summary>

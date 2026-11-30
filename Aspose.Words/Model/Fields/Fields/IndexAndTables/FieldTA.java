@@ -7,56 +7,112 @@ package com.aspose.words;
 
 import com.aspose.ms.java.collections.StringSwitchMap;
 
-/// <summary>
-/// Implements the TA field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Defines the text and page number for a table of authorities entry, which is used by a TOA field.
-/// </remarks>
+/**
+ * Implements the TA field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Defines the text and page number for a table of authorities entry, which is used by a TOA field.
+ * </p>
+ */
 public class FieldTA extends Field implements IFieldCodeTokenInfoProvider
 {
-    /// <summary>
-    /// Gets or sets whether to apply bold formatting to the page number for the entry.
-    /// </summary>
+    /**
+     * Gets whether to apply bold formatting to the page number for the entry.
+     *
+     * @return Whether to apply bold formatting to the page number for the entry.
+     */
     public boolean isBold() { return getFieldCodeCache().hasSwitch(IS_BOLD_SWITCH); }
+    /**
+     * Sets whether to apply bold formatting to the page number for the entry.
+     *
+     * @param value Whether to apply bold formatting to the page number for the entry.
+     */
     public void isBold(boolean value) throws Exception { getFieldCodeCache().setSwitch(IS_BOLD_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the integral entry category, which is a number that corresponds to the order of
-    /// categories.
-    /// </summary>
+    /**
+     * Gets the integral entry category, which is a number that corresponds to the order of categories.
+     *
+     * @return The integral entry category, which is a number that corresponds to the order of categories.
+     */
     public String getEntryCategory() { return getFieldCodeCache().getSwitchArgumentAsString(ENTRY_CATEGORY_SWITCH); }
+    /**
+     * Sets the integral entry category, which is a number that corresponds to the order of categories.
+     *
+     * @param value The integral entry category, which is a number that corresponds to the order of categories.
+     */
     public void setEntryCategory(String value) throws Exception { getFieldCodeCache().setSwitchAsInt32(ENTRY_CATEGORY_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to apply italic formatting to the page number for the entry.
-    /// </summary>
+    /**
+     * Gets whether to apply italic formatting to the page number for the entry.
+     *
+     * @return Whether to apply italic formatting to the page number for the entry.
+     */
     public boolean isItalic() { return getFieldCodeCache().hasSwitch(IS_ITALIC_SWITCH); }
+    /**
+     * Sets whether to apply italic formatting to the page number for the entry.
+     *
+     * @param value Whether to apply italic formatting to the page number for the entry.
+     */
     public void isItalic(boolean value) throws Exception { getFieldCodeCache().setSwitch(IS_ITALIC_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the long citation for the entry.
-    /// </summary>
+    /**
+     * Gets the long citation for the entry.
+     *
+     * @return The long citation for the entry.
+     */
     public String getLongCitation() { return getFieldCodeCache().getSwitchArgumentAsString(LONG_CITATION_SWITCH); }
+    /**
+     * Sets the long citation for the entry.
+     *
+     * @param value The long citation for the entry.
+     */
     public void setLongCitation(String value) throws Exception { getFieldCodeCache().setSwitch(LONG_CITATION_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the name of the bookmark that marks a range of pages that is inserted as the entry's page number.
-    /// </summary>
+    /**
+     * Gets the name of the bookmark that marks a range of pages that is inserted as the entry's page number.
+     *
+     * @return The name of the bookmark that marks a range of pages that is inserted as the entry's page number.
+     */
     public String getPageRangeBookmarkName() { return getFieldCodeCache().getSwitchArgumentAsString(PAGE_RANGE_BOOKMARK_NAME_SWITCH); }
+    /**
+     * Sets the name of the bookmark that marks a range of pages that is inserted as the entry's page number.
+     *
+     * @param value The name of the bookmark that marks a range of pages that is inserted as the entry's page number.
+     */
     public void setPageRangeBookmarkName(String value) throws Exception { getFieldCodeCache().setSwitch(PAGE_RANGE_BOOKMARK_NAME_SWITCH, value); }
 
     boolean hasPageRangeBookmarkNameSwitch() { return getFieldCodeCache().hasSwitch(PAGE_RANGE_BOOKMARK_NAME_SWITCH); }
 
-    /// <summary>
-    /// Gets or sets the short citation for the entry.
-    /// </summary>
+    /**
+     * Gets the short citation for the entry.
+     *
+     * @return The short citation for the entry.
+     */
     public String getShortCitation() { return getFieldCodeCache().getSwitchArgumentAsString(SHORT_CITATION_SWITCH); }
+    /**
+     * Sets the short citation for the entry.
+     *
+     * @param value The short citation for the entry.
+     */
     public void setShortCitation(String value) throws Exception { getFieldCodeCache().setSwitch(SHORT_CITATION_SWITCH, value); }
 
     NodeRange getLongCitationRange() { return getFieldCodeCache().getSwitchArgumentRange(LONG_CITATION_SWITCH); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

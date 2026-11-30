@@ -7,109 +7,93 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies line style of a <see cref="Border"/>.
-/// </summary>
+/**
+ * Specifies line style of a {@link com.aspose.words.Border}.
+ */
 public /*enum*/ final class LineStyle
 {
     private LineStyle(){}
     
-    /// <summary>
-    /// </summary>
-    /// <dev>
-    /// In MS Word binary format LineStyle.None means no border for all objects, except table cells.
-    ///
-    /// For table cells LineStyle.None means inherit from the default table border.
-    ///
-    /// Apparently this looks like a very bad hack made by someone at MS and I work around it
-    /// by making LineStyle.None to mean "no border" for any object in the model including table cells.
-    /// The translation is performed in the binary cell reader/writer.
-    ///
-    /// I also use a single approach to indicate that a border is inherited. At first the border attribute
-    /// is simply missing, but if a use requests it, a Border object is instantiated in "inherited" mode.
-    /// 
-    /// DS 12.10.2010. Right now the enum contains the continuous range of values and it is used in 
-    /// Border.HasValidLineStyle to define if a line style belongs to the enum or not. If new values
-    /// are added to the enum then Border.HasValidLineStyle should be reworked correspondingly.
-    /// </dev>
+    /**
+     */
     public static final int NONE = 0;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int SINGLE = 1;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int THICK = 2;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DOUBLE = 3;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int HAIRLINE = 5;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DOT = 6;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DASH_LARGE_GAP = 7;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DOT_DASH = 8;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DOT_DOT_DASH = 9;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TRIPLE = 10;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int THIN_THICK_SMALL_GAP = 11;         // | ||
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int THICK_THIN_SMALL_GAP = 12;         // || |
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int THIN_THICK_THIN_SMALL_GAP = 13;     // | || |
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int THIN_THICK_MEDIUM_GAP = 14;        // |  ||
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int THICK_THIN_MEDIUM_GAP = 15;        // ||  |
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int THIN_THICK_THIN_MEDIUM_GAP = 16;    // |  ||  |
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int THIN_THICK_LARGE_GAP = 17;         // |   ||
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int THICK_THIN_LARGE_GAP = 18;         // ||   |
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int THIN_THICK_THIN_LARGE_GAP = 19;     // |   ||   |
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int WAVE = 20;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DOUBLE_WAVE = 21;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DASH_SMALL_GAP = 22;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DASH_DOT_STROKER = 23;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int EMBOSS_3_D = 24;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int ENGRAVE_3_D = 25;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int OUTSET = 26;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int INSET = 27;
 
     // Codes 64 - 230 represent border art types and are used only for page borders.

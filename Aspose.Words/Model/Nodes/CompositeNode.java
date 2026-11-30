@@ -11,46 +11,55 @@ import java.util.Iterator;
 import com.aspose.Debug;
 
 
-/// <summary>
-/// Base class for nodes that can contain other nodes.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/aspose-words-document-object-model/">Aspose.Words Document Object Model (DOM)</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>A document is represented as a tree of nodes, similar to DOM or XmlDocument.</p>
-/// <p>For more info see the Composite design pattern.</p>
-/// <p>The <see cref="CompositeNode"/> class:</p>
-/// <list type="bullet">
-/// <item>Provides access to the child nodes.</item>
-/// <item>Implements Composite operations such as insert and remove children.</item>
-/// <item>Provides methods for XPath navigation.</item>
-/// </list>
-/// </remarks>
-/// <dev>
-/// Maintains a pointer to the list of children.
-///
-/// Provides helper methods to insert or remove a whole range of nodes.
-///
-/// Inserting and removing children are the most important features here.
-///
-/// Public API methods for insert and remove verify the arguments well and raise the insert/delete
-/// node events to the owner document.
-///
-/// The child nodes are stored in a doubly linked list and the composite node knows its first and last children.
-/// This approach was taken from XmlElement (with addition of doubly linking). Inserting or removing a node just
-/// means updating the PrevSibling, NextSibling and ParentNode of the appropriate nodes.
-/// </dev>
+/**
+ * Base class for nodes that can contain other nodes.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/aspose-words-document-object-model/">
+ * Aspose.Words Document Object Model (DOM)
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * A document is represented as a tree of nodes, similar to DOM or XmlDocument.
+ * </p>
+ * <p>
+ * For more info see the Composite design pattern.
+ * </p>
+ * <p>
+ * The {@link com.aspose.words.CompositeNode} class:
+ * </p>
+ * <ul>
+ * <li>
+ * Provides access to the child nodes.
+ * </li>
+ * <li>
+ * Implements Composite operations such as insert and remove children.
+ * </li>
+ * <li>
+ * Provides methods for XPath navigation.
+ * </li>
+ * </ul>
+ * </p>
+ */
 public abstract class CompositeNode<V extends Node> extends Node implements Iterable<V>, INodeCollection
 {
-    /// <summary>
-    /// Ctor for creating special nodes that never need to know the document.
-    /// </summary>
+    /**
+     * Ctor for creating special nodes that never need to know the document.
+     */
     protected CompositeNode()
     {
     }
 
-    /// <summary>
-    /// Ctor to use.
-    /// </summary>
+    /**
+     * Ctor to use.
+     */
     protected CompositeNode(DocumentBase doc)
     {
     	super(doc);
@@ -58,14 +67,17 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
     }
 
             
-    /// <summary>
-    /// Removes this node from the parent document, but keeps the children inside the tree,
-    /// by attaching them to direct parent of this node into the place previously occupied by this node.
-    /// </summary>
-    /// <remarks>
-    /// This node largely makes sense for <see cref="NodeType.StructuredDocumentTag"/> and <see cref="NodeType.SmartTag"/>,
-    /// because they contain children of the same level as they are <see cref="MarkupLevel"/>.
-    /// </remarks>
+    /**
+     * Removes this node from the parent document, but keeps the children inside the tree, by attaching them to direct parent of this node into the place previously occupied by this node.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This node largely makes sense for {@link com.aspose.words.NodeType#STRUCTURED_DOCUMENT_TAG} and {@link com.aspose.words.NodeType#SMART_TAG}, because they contain children of the same level as they are {@link com.aspose.words.MarkupLevel}.
+     * </p>
+     */
     protected void coreRemoveSelfOnly()
     {
         if (getParentNode() == null)
@@ -86,14 +98,18 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
         finally { if (suspendMappedCustomXmlUpdateDocumentResource != null) suspendMappedCustomXmlUpdateDocumentResource.dispose(); }
     }
 
-    /// <summary>
-    /// Returns <c>true</c> as this node can have child nodes.
-    /// </summary>
+    /**
+     * Returns {@code true} as this node can have child nodes.
+     *
+     * @return {@code true} as this node can have child nodes.
+     */
     public /*override*/ boolean isComposite() { return true; }
 
-    /// <summary>
-    /// Returns <c>true</c> if this node has any child nodes.
-    /// </summary>
+    /**
+     * Returns {@code true} if this node has any child nodes.
+     *
+     * @return {@code true} if this node has any child nodes.
+     */
     public boolean hasChildNodes() { return (getLastChild() != null); }
 
     /// <summary>
@@ -127,20 +143,34 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
         return false;
     }
 
-    /// <summary>
-    /// Gets the first child of the node.
-    /// </summary>
-    /// <remarks>
-    /// If there is no first child node, a <c>null</c> is returned.
-    /// </remarks>
+    /**
+     * Gets the first child of the node.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If there is no first child node, a {@code null} is returned.
+     * </p>
+     *
+     * @return The first child of the node.
+     */
     public Node getFirstChild() { return mFirstChild; }
 
-    /// <summary>
-    /// Gets the last child of the node.
-    /// </summary>
-    /// <remarks>
-    /// If there is no last child node, a <c>null</c> is returned.
-    /// </remarks>
+    /**
+     * Gets the last child of the node.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If there is no last child node, a {@code null} is returned.
+     * </p>
+     *
+     * @return The last child of the node.
+     */
     public Node getLastChild() { return mLastChild; }
 
     /// <summary>
@@ -187,9 +217,11 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
         return result;
     }
 
-    /// <summary>
-    /// Gets the number of immediate children of this node.
-    /// </summary>
+    /**
+     * Gets the number of immediate children of this node.
+     *
+     * @return The number of immediate children of this node.
+     */
     public int getCount()
     {
         int count = 0;
@@ -214,12 +246,19 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
         return lhs;
     }
 
-    /// <summary>
-    /// Gets the text of this node and of all its children.
-    /// </summary>
-    ///<remarks>
-    ///<p>The returned string includes all control and special characters as described in <see cref="ControlChar"/>.</p>
-    ///</remarks>
+    /**
+     * Gets the text of this node and of all its children.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The returned string includes all control and special characters as described in {@link com.aspose.words.ControlChar}.
+     * </p>
+     * </p>
+     */
     public /*override*/ String getText()
     {
         StringBuilder builder = new StringBuilder();
@@ -236,18 +275,31 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
         msStringBuilder.append(builder, getEndText());
     }
 
-    /// <overloads>Returns a collection of child nodes that match the specified type.</overloads>
-    /// <summary>
-    /// Returns a live collection of child nodes that match the specified type.
-    /// </summary>
-    /// <remarks>
-    /// <p>The collection of nodes returned by this method is always live.</p>
-    /// </remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="CompositeNode.GetChildNodesLive"]/*'/>
-    /// <param name="nodeType">Specifies the type of nodes to select.</param>
-    /// <param name="isDeep"><c>true</c> to select from all child nodes recursively;
-    /// <c>false</c> to select only among immediate children. </param>
-    /// <returns>A live collection of child nodes of the specified type.</returns>
+    /**
+     * <overloads>
+     * Returns a collection of child nodes that match the specified type.
+     * </overloads>
+     * Returns a live collection of child nodes that match the specified type.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The collection of nodes returned by this method is always live.
+     * </p>
+     * </p>
+     * <p>
+     * <p>
+     * A live collection is always in sync with the document. For example, if you selected all sections in a document and enumerate through the collection deleting the sections, the section is removed from the collection immediately when it is removed from the document.
+     * </p>
+     * </p>
+     *
+     * @param nodeType Specifies the type of nodes to select. The value must be one of {@link com.aspose.words.NodeType} constants.
+     * @param isDeep {@code true} to select from all child nodes recursively; {@code false} to select only among immediate children.
+     * @return A live collection of child nodes of the specified type.
+     */
     public NodeCollection getChildNodes(/*NodeType*/int nodeType, boolean isDeep)
     {
         return new NodeCollection(this, nodeType, isDeep);
@@ -261,22 +313,27 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
         return new NodeCollection(this, nodeTypes, isDeep);
     }
 
-    /// <summary>
-    /// Returns an Nth child node that matches the specified type.
-    /// </summary>
-    /// <remarks>
-    /// <p>If index is out of range, a <c>null</c> is returned.</p>
-    /// </remarks>
-    /// <param name="nodeType">Specifies the type of the child node.</param>
-    /// <param name="index">Zero based index of the child node to select.
-    /// Negative indexes are also allowed and indicate access from the end,
-    /// that is -1 means the last node.</param>
-    /// <param name="isDeep"><c>true</c> to select from all child nodes recursively;
-    /// <c>false</c> to select only among immediate children. See remarks for more info.</param>
-    /// <returns>The child node that matches the criteria or <c>null</c> if no matching node is found.</returns>
-    /// <remarks>Note that markup nodes (<see cref="NodeType.StructuredDocumentTag"/> and <see cref="NodeType.SmartTag "/>)
-    /// are traversed even when <paramref name="isDeep"/> = <c>false</c> and <see cref="GetChild"/> is invoked for non-markup node type. For example if the first run in a para
-    /// is wrapped in a <see cref="StructuredDocumentTag"/>, it will still be returned by <see cref="GetChild"/>(<see cref="NodeType.Run"/>, 0, <c>false</c>).</remarks>
+    /**
+     * Returns an Nth child node that matches the specified type.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If index is out of range, a {@code null} is returned.
+     * </p>
+     * </p>
+     * <p>
+     * Note that markup nodes ( {@link com.aspose.words.NodeType#STRUCTURED_DOCUMENT_TAG} and {@link com.aspose.words.NodeType#SMART_TAG}) are traversed even when {@code isDeep} = {@code false} and {@link com.aspose.words.CompositeNode#getChild(int, int, boolean)} is invoked for non-markup node type. For example if the first run in a para is wrapped in a {@link com.aspose.words.StructuredDocumentTag}, it will still be returned by {@link com.aspose.words.CompositeNode#getChild(int, int, boolean)}( {@link com.aspose.words.NodeType#RUN}, 0, {@code false}).
+     * </p>
+     *
+     * @param nodeType Specifies the type of the child node. The value must be one of {@link com.aspose.words.NodeType} constants.
+     * @param index Zero based index of the child node to select. Negative indexes are also allowed and indicate access from the end, that is -1 means the last node.
+     * @param isDeep {@code true} to select from all child nodes recursively; {@code false} to select only among immediate children. See remarks for more info.
+     * @return The child node that matches the criteria or {@code null} if no matching node is found.
+     */
     public Node getChild(/*NodeType*/int nodeType, int index, boolean isDeep)
     {
         if ((index >= 0) && !isDeep)
@@ -311,37 +368,51 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
         return null;
     }
 
-    /// <summary>
-    /// Selects a list of nodes matching the XPath expression.
-    /// </summary>
-    /// <remarks>
-    /// <p>Only expressions with element names are supported at the moment. Expressions
-    /// that use attribute names are not supported.</p>
-    /// </remarks>
-    /// <param name="xpath">The XPath expression.</param>
-    /// <returns>A list of nodes matching the XPath query.</returns>
+    /**
+     * Selects a list of nodes matching the XPath expression.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Only expressions with element names are supported at the moment. Expressions that use attribute names are not supported.
+     * </p>
+     * </p>
+     *
+     * @param xpath The XPath expression.
+     * @return A list of nodes matching the XPath query.
+     */
     public NodeList selectNodes(String xpath)
     {
         return DocumentXPathNavigator.selectNodes(this, xpath);
     }
 
-    /// <summary>
-    /// Selects the first <see cref="Node"/> that matches the XPath expression.
-    /// </summary>
-    /// <remarks>
-    /// <p>Only expressions with element names are supported at the moment. Expressions
-    /// that use attribute names are not supported.</p>
-    /// </remarks>
-    /// <param name="xpath">The XPath expression.</param>
-    /// <returns>The first <see cref="Node"/> that matches the XPath query or <c>null</c> if no matching node is found.</returns>
+    /**
+     * Selects the first {@link com.aspose.words.Node} that matches the XPath expression.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Only expressions with element names are supported at the moment. Expressions that use attribute names are not supported.
+     * </p>
+     * </p>
+     *
+     * @param xpath The XPath expression.
+     * @return The first {@link com.aspose.words.Node} that matches the XPath query or {@code null} if no matching node is found.
+     */
     public Node selectSingleNode(String xpath)
     {
         return DocumentXPathNavigator.selectSingleNode(this, xpath);
     }
 
-    /// <summary>
-    /// Provides support for the for each style iteration over the child nodes of this node.
-    /// </summary>
+    /**
+     * Provides support for the for each style iteration over the child nodes of this node.
+     */
     public Iterator<V> iterator()
     {
         return new NodeCollectionEnumerator<V>(this);
@@ -351,71 +422,130 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
     //Iterator iterator()
 
 
-    /// <summary>
-    /// Adds the specified node to the end of the list of child nodes for this node.
-    /// </summary>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="CompositeNode.InsertCommon"]/*'/>
-    /// <param name="newChild">The node to add.</param>
-    /// <returns>The node added.</returns>
-    /// <javaName>appendChild(com.aspose.words.Node)</javaName>
+    /**
+     * Adds the specified node to the end of the list of child nodes for this node.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If the {@code newChild} is already in the tree, it is first removed.
+     * </p>
+     * <p>
+     * If the node being inserted was created from another document, you should use {@link com.aspose.words.DocumentBase#importNode(com.aspose.words.Node, boolean, int)} to import the node to the current document. The imported node can then be inserted into the current document.
+     * </p>
+     * </p>
+     *
+     * @param newChild The node to add.
+     * @return The node added.
+     */
     public <T extends Node> T appendChild(T newChild)
     {
         return insertAfter(newChild, getLastChild());
     }
 
-    /// <summary>
-    /// Adds the specified node to the beginning of the list of child nodes for this node.
-    /// </summary>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="CompositeNode.InsertCommon"]/*'/>
-    /// <param name="newChild">The node to add.</param>
-    /// <returns>The node added.</returns>
-    /// <javaName>prependChild(com.aspose.words.Node)</javaName>
+    /**
+     * Adds the specified node to the beginning of the list of child nodes for this node.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If the {@code newChild} is already in the tree, it is first removed.
+     * </p>
+     * <p>
+     * If the node being inserted was created from another document, you should use {@link com.aspose.words.DocumentBase#importNode(com.aspose.words.Node, boolean, int)} to import the node to the current document. The imported node can then be inserted into the current document.
+     * </p>
+     * </p>
+     *
+     * @param newChild The node to add.
+     * @return The node added.
+     */
     public <T extends Node> T prependChild(T newChild)
     {
         return insertBefore(newChild, getFirstChild());
     }
 
-    /// <summary>
-    /// Inserts the specified node immediately after the specified reference node.
-    /// </summary>
-    /// <remarks>
-    /// <p>If <paramref name="refChild"/> is <c>null</c>, inserts <paramref name="newChild"/> at the beginning of the list of child nodes.</p>
-    /// </remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="CompositeNode.InsertCommon"]/*'/>
-    /// <param name="newChild">The <see cref="Node"/> to insert.</param>
-    /// <param name="refChild">The <see cref="Node"/> that is the reference node. The <paramref name="newChild"/> is placed after the <paramref name="refChild"/>.</param>
-    /// <returns>The inserted node.</returns>
-    /// <javaName>insertAfter(com.aspose.words.Node, com.aspose.words.Node)</javaName>
+    /**
+     * Inserts the specified node immediately after the specified reference node.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If {@code refChild} is {@code null}, inserts {@code newChild} at the beginning of the list of child nodes.
+     * </p>
+     * </p>
+     * <p>
+     * <p>
+     * If the {@code newChild} is already in the tree, it is first removed.
+     * </p>
+     * <p>
+     * If the node being inserted was created from another document, you should use {@link com.aspose.words.DocumentBase#importNode(com.aspose.words.Node, boolean, int)} to import the node to the current document. The imported node can then be inserted into the current document.
+     * </p>
+     * </p>
+     *
+     * @param newChild The {@link com.aspose.words.Node} to insert.
+     * @param refChild The {@link com.aspose.words.Node} that is the reference node. The {@code newChild} is placed after the {@code refChild}.
+     * @return The inserted node.
+     */
     public <T extends Node> T insertAfter(T newChild, Node refChild)
     {
         return insert(newChild, refChild, true);
     }
 
-    /// <summary>
-    /// Inserts the specified node immediately before the specified reference node.
-    /// </summary>
-    /// <remarks>
-    /// <p>If <paramref name="refChild"/> is <c>null</c>, inserts <paramref name="newChild"/> at the end of the list of child nodes.</p>
-    /// </remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="CompositeNode.InsertCommon"]/*'/>
-    /// <param name="newChild">The <see cref="Node"/> to insert.</param>
-    /// <param name="refChild">The <see cref="Node"/> that is the reference node. The <paramref name="newChild"/> is placed before this node.</param>
-    /// <returns>The inserted node.</returns>
-    /// <javaName>insertBefore(com.aspose.words.Node, com.aspose.words.Node)</javaName>
+    /**
+     * Inserts the specified node immediately before the specified reference node.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If {@code refChild} is {@code null}, inserts {@code newChild} at the end of the list of child nodes.
+     * </p>
+     * </p>
+     * <p>
+     * <p>
+     * If the {@code newChild} is already in the tree, it is first removed.
+     * </p>
+     * <p>
+     * If the node being inserted was created from another document, you should use {@link com.aspose.words.DocumentBase#importNode(com.aspose.words.Node, boolean, int)} to import the node to the current document. The imported node can then be inserted into the current document.
+     * </p>
+     * </p>
+     *
+     * @param newChild The {@link com.aspose.words.Node} to insert.
+     * @param refChild The {@link com.aspose.words.Node} that is the reference node. The {@code newChild} is placed before this node.
+     * @return The inserted node.
+     */
     public <T extends Node> T insertBefore(T newChild, Node refChild)
     {
         return insert(newChild, refChild, false);
     }
 
-    /// <summary>
-    /// Removes the specified child node.
-    /// </summary>
-    /// <remarks>
-    /// <p>The parent of <paramref name="oldChild"/> is set to <c>null</c> after the node is removed.</p>
-    /// </remarks>
-    /// <param name="oldChild">The node to remove.</param>
-    /// <returns>The removed node.</returns>
-    /// <javaName>removeChild(com.aspose.words.Node)</javaName>
+    /**
+     * Removes the specified child node.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The parent of {@code oldChild} is set to {@code null} after the node is removed.
+     * </p>
+     * </p>
+     *
+     * @param oldChild The node to remove.
+     * @return The removed node.
+     */
     public <T extends Node> T removeChild(T oldChild)
     {
         return removeChildCore(oldChild, false);
@@ -454,18 +584,25 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
         return removedNode;
     }
 
-    /// <summary>
-    /// Removes all the child nodes of the current node.
-    /// </summary>
+    /**
+     * Removes all the child nodes of the current node.
+     */
     public void removeAllChildren()
     {
         NodeRemover.removeSameParent(getFirstChild(), null);
     }
 
-    /// <summary>
-    /// Removes all <see cref="SmartTag"/> descendant nodes of the current node.
-    /// </summary>
-    /// <remarks>This method does not remove the content of the smart tags.</remarks>
+    /**
+     * Removes all {@link com.aspose.words.SmartTag} descendant nodes of the current node.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This method does not remove the content of the smart tags.
+     * </p>
+     */
     public void removeSmartTags()
     {
         for (SmartTag smartTag : (Iterable<SmartTag>) getChildNodes(NodeType.SMART_TAG, true))
@@ -483,7 +620,7 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
     Node appendChildForLoad(Node newChild)
     {
         Debug.assertTrue(newChild.getParentNode() == null, "The node is already a child of another node.");
-        // WORDSNET-4319 RTF importer creates two Body or two HeaderFooter of the same type for
+        // Defect 4319 - RTF importer creates two Body or two HeaderFooter of the same type for
         // some documents. It is not too bad because it actually deletes the dummy HeaderFooter
         // after processing and extra Body is created for an invalid document.
         // RK But I can't improve RTF importer right now so I have to comment out this check.
@@ -568,12 +705,17 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
         }
     }
 
-    /// <summary>
-    /// Returns the index of the specified child node in the child node array.
-    /// </summary>
-    /// <remarks>
-    /// Returns -1 if the node is not found in the child nodes.
-    /// </remarks>
+    /**
+     * Returns the index of the specified child node in the child node array.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Returns -1 if the node is not found in the child nodes.
+     * </p>
+     */
     public int indexOf(Node child)
     {
         int index = 0;
@@ -689,11 +831,12 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
             child.getTextToBuilder(builder);
     }
 
-    /// <summary>
-    /// Calls AcceptStart, then AcceptChildren, then AcceptEnd.
-    /// </summary>
-    /// <param name="visitor"></param>
-    /// <returns></returns>
+    /**
+     * Calls AcceptStart, then AcceptChildren, then AcceptEnd.
+     *
+     * @param visitor
+     * @return
+     */
     protected boolean acceptCore(DocumentVisitor visitor) throws Exception
     {
         switch (acceptStart(visitor))
@@ -714,19 +857,19 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
         return visitorActionToBool(acceptEnd(visitor));
     }
 
-    /// <summary>
-    /// When implemented in a derived class, calls the VisitXXXStart method of the specified document visitor.
-    /// </summary>
+    /**
+     * When implemented in a derived class, calls the VisitXXXStart method of the specified document visitor.
+     */
     public abstract /*VisitorAction*/int acceptStart(DocumentVisitor visitor) throws Exception;
 
-    /// <summary>
-    /// When implemented in a derived class, calls the VisitXXXEnd method of the specified document visitor.
-    /// </summary>
+    /**
+     * When implemented in a derived class, calls the VisitXXXEnd method of the specified document visitor.
+     */
     public abstract /*VisitorAction*/int acceptEnd(DocumentVisitor visitor) throws Exception;
 
-    /// <summary>
-    /// Invokes Accept(visitor) for every child node. Returns <c>true</c> to continue enumeration.
-    /// </summary>
+    /**
+     * Invokes Accept(visitor) for every child node. Returns {@code true} to continue enumeration.
+     */
     protected boolean acceptChildren(DocumentVisitor visitor) throws Exception
     {
         // Use while "loop" instead of the usual "for" to allow the child to remove itself during visiting.
@@ -930,10 +1073,10 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
 
     //>>>>>>>> #region  INodeCollection
 
-    /// <summary>
-    /// <para>Represents this composite node as node collection for <see cref="NodeCollectionEnumerator{T}"/>.</para>
-    /// <para>Gets the next matching node in the collection forward from the specified node.</para>
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     
     public Node /*INodeCollection.*/getNextMatchingNode(Node curNode)
@@ -943,6 +1086,10 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
         return prevNode;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     
     public Node /*INodeCollection.*/getCurrentNode()
@@ -950,10 +1097,10 @@ public abstract class CompositeNode<V extends Node> extends Node implements Iter
         return mCurrent;
     }
 
-    /// <summary>
-    /// <para>Represents this composite node as node collection for <see cref="NodeCollectionEnumerator{T}"/>.</para>
-    /// <para>Returns <c>this</c>.</para>
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     
 public 

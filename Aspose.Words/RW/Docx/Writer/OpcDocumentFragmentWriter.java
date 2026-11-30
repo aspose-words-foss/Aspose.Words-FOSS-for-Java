@@ -77,7 +77,7 @@ class OpcDocumentFragmentWriter implements IDocumentFragmentWriter
 
         dstDoc.setWarningCallback(null);
         dstDoc.getBuiltInDocumentProperties().clear();
-        // WORDSNET-23347 At this point all SDTs are updated
+        // FIX 23347. At this point all SDTs are updated
         // and we can remove corresponding CustomXmlParts to mimic Word.
         dstDoc.getCustomXmlParts().clear();
 
@@ -141,7 +141,7 @@ class OpcDocumentFragmentWriter implements IDocumentFragmentWriter
                 break;
         }
 
-        // WORDSNET-23887 The Word inserts start of bookmarks to the result when bookmarks in the destination are inconsistent.
+        // FIX 23887. The Word inserts start of bookmarks to the result when bookmarks in the destination are inconsistent.
         fixMissingBookmarksStarts(node, dstDoc, importer);
     }
 
@@ -382,7 +382,7 @@ class OpcDocumentFragmentWriter implements IDocumentFragmentWriter
         {
             // Actually between cell and imported SDT may be other SDT's. And we should to import
             // these SDT's, change SDT's levels and remove cell. Skip this logic for a while.
-            // WORDSNET-23220 Iterate through nodes in reverse order.
+            // FIX 23220. Iterate through nodes in reverse order.
             for (Node cellChild = firstCell.getLastChild(); cellChild != null; cellChild = firstCell.getLastChild())
                 builder.getCurrentStory().prependChild(cellChild);
 

@@ -7,57 +7,56 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies to what the vertical position of a shape or text frame is relative.
-/// </summary>
-/// <seealso cref="ShapeBase.RelativeVerticalPosition"/>
-/// <dev>
-/// Do not renumber. The values are taken from the RTF specification.
-/// </dev>
+/**
+ * Specifies to what the vertical position of a shape or text frame is relative.
+ *
+ * @see com.aspose.words.ShapeBase#getRelativeVerticalPosition()
+ * @see com.aspose.words.ShapeBase#setRelativeVerticalPosition(int)
+ */
 public /*enum*/ final class RelativeVerticalPosition
 {
     private RelativeVerticalPosition(){}
     
-    /// <summary>
-    /// Specifies that the vertical positioning shall be relative to the page margins.
-    /// </summary>
+    /**
+     * Specifies that the vertical positioning shall be relative to the page margins.
+     */
     public static final int MARGIN = 0;
-    /// <summary>
-    /// The object is positioned relative to the top edge of the page.
-    /// </summary>
+    /**
+     * The object is positioned relative to the top edge of the page.
+     */
     public static final int PAGE = 1;
-    /// <summary>
-    /// The object is positioned relative to the top of the paragraph that contains the anchor.
-    /// </summary>
+    /**
+     * The object is positioned relative to the top of the paragraph that contains the anchor.
+     */
     public static final int PARAGRAPH = 2;
-    /// <summary>
-    /// Undocumented.
-    /// </summary>
+    /**
+     * Undocumented.
+     */
     public static final int LINE = 3;
-    /// <summary>
-    /// Specifies that the vertical positioning shall be relative to the top margin of the current page.
-    /// </summary>
+    /**
+     * Specifies that the vertical positioning shall be relative to the top margin of the current page.
+     */
     public static final int TOP_MARGIN = 4;  // The value taken from a test RTF file.
-    /// <summary>
-    /// Specifies that the vertical positioning shall be relative to the bottom margin of the current page.
-    /// </summary>
+    /**
+     * Specifies that the vertical positioning shall be relative to the bottom margin of the current page.
+     */
     public static final int BOTTOM_MARGIN = 5;   // The value taken from a test RTF file.
-    /// <summary>
-    /// Specifies that the vertical positioning shall be relative to the inside margin of the current page.
-    /// </summary>
+    /**
+     * Specifies that the vertical positioning shall be relative to the inside margin of the current page.
+     */
     public static final int INSIDE_MARGIN = 6;   // The value taken from a test RTF file.
-    /// <summary>
-    /// Specifies that the vertical positioning shall be relative to the outside margin of the current page.
-    /// </summary>
+    /**
+     * Specifies that the vertical positioning shall be relative to the outside margin of the current page.
+     */
     public static final int OUTSIDE_MARGIN = 7;  // The value taken from a test RTF file.
-    /// <summary>
-    /// Default value is <see cref="Margin"/>. 
-    /// </summary>
+    /**
+     * Default value is {@link com.aspose.words.RelativeVerticalPosition#MARGIN}.
+     */
     public static final int TABLE_DEFAULT = MARGIN;          // AM. Better naming for this value should be Default and it's applied to both table and paragraph.
                                     // We decided to don't change this for a while because it's public and we're not 100% sure yet.
-    /// <summary>
-    /// Default value is <see cref="Paragraph"/>. 
-    /// </summary>
+    /**
+     * Default value is {@link com.aspose.words.RelativeVerticalPosition#PARAGRAPH}.
+     */
     public static final int TEXT_FRAME_DEFAULT = PARAGRAPH;    // AM. Better naming for this value should be ShapeDefault and it is drawing objects default.
                                     // We decided to don't change this for a while because it's public and we're not 100% sure yet.
 

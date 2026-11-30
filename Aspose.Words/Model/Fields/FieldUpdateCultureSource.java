@@ -6,25 +6,32 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Indicates what culture to use during field update.
-/// </summary>
+/**
+ * Indicates what culture to use during field update.
+ */
 public /*enum*/ final class FieldUpdateCultureSource
 {
     private FieldUpdateCultureSource(){}
     
-    /// <summary>
-    /// The culture of the current execution thread is used to update fields.
-    /// </summary>
+    /**
+     * The culture of the current execution thread is used to update fields.
+     */
     public static final int CURRENT_THREAD = 0;
 
-    /// <summary>
-    /// The culture specified in the field formatting properties via language setting is used.
-    /// </summary>
-    /// <remarks>
-    /// To be exact, Aspose.Words mimics MS Word by using the language set for the first character of the field code.
-    /// </remarks>
-    /// <seealso cref="Field.LocaleId"/>
+    /**
+     * The culture specified in the field formatting properties via language setting is used.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * To be exact, Aspose.Words mimics MS Word by using the language set for the first character of the field code.
+     * </p>
+     *
+     * @see com.aspose.words.Field#getLocaleId()
+     * @see com.aspose.words.Field#setLocaleId(int)
+     */
     public static final int FIELD_CODE = 1;
     
     /// <summary>

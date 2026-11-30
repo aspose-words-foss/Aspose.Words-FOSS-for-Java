@@ -127,7 +127,7 @@ class VmlQuantity
             case /*"mm"*/4:
                 return ConvertUtilCore.mmToPoint(mNumber);
             case /*"cm"*/5:
-                // WORDSNET-11683 The problem occurred because size of shape in the document is specified in cm units.
+                // FIX 11683 - The problem occurred because size of shape in the document is specified in cm units.
                 return ConvertUtilCore.cmToPoint(mNumber);
             default:
                 // If the unit is not known then just return numeric part.
@@ -153,7 +153,7 @@ class VmlQuantity
     {
         Debug.assertTrue(isDegrees(), msString.format("'{0}' is not a valid degrees value.", mSource));
 
-        // WORDSNET-19749 Support the postfix "f".
+        // FIX 19749. Support the postfix "f".
         switch (gStringSwitchMap.of(mUnits))
         {
             case /*"fd"*/6:

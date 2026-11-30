@@ -6,39 +6,75 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Represents the reference to a web extension. The reference is used to identify the provider location and version of the
-/// extension.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/work-with-office-add-ins/">Work with Office Add-ins</a> documentation article.</para>
-/// </summary>
-/// <dev>2.2.5 CT_OsfWebExtensionReference. This essence has public constructor to provide ability to populate alternate references.</dev>
+/**
+ * Represents the reference to a web extension. The reference is used to identify the provider location and version of the extension.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/work-with-office-add-ins/">
+ * Work with Office Add-ins
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class WebExtensionReference
 {
-    /// <summary>
-    /// Identifier associated with the web extension within a catalog provider.
-    /// </summary>
-    public String getId() { return mId; }; public void setId(String value) { mId = value; };
+    /**
+     * Identifier associated with the web extension within a catalog provider.
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
+    public String getId() { return mId; };
+    /**
+     * Identifier associated with the web extension within a catalog provider.
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
+    public void setId(String value) { mId = value; };
 
     private String mId;
 
-    /// <summary>
-    /// Specifies the version of the web extension.
-    /// </summary>
-    public String getVersion() { return mVersion; }; public void setVersion(String value) { mVersion = value; };
+    /**
+     * Specifies the version of the web extension.
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
+    public String getVersion() { return mVersion; };
+    /**
+     * Specifies the version of the web extension.
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
+    public void setVersion(String value) { mVersion = value; };
 
     private String mVersion;
 
-    /// <summary>
-    ///  Specifies the instance of the marketplace where the web extension is stored.
-    /// </summary>
-    public String getStore() { return mStore; }; public void setStore(String value) { mStore = value; };
+    /**
+     * Specifies the instance of the marketplace where the web extension is stored.
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
+    public String getStore() { return mStore; };
+    /**
+     * Specifies the instance of the marketplace where the web extension is stored.
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
+    public void setStore(String value) { mStore = value; };
 
     private String mStore;
 
-    /// <summary>
-    /// Specifies the type of marketplace.
-    /// </summary>
-    public /*WebExtensionStoreType*/int getStoreType() { return mStoreType; }; public void setStoreType(/*WebExtensionStoreType*/int value) { mStoreType = value; };
+    /**
+     * Specifies the type of marketplace.
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.WebExtensionStoreType} constants.
+     */
+    public /*WebExtensionStoreType*/int getStoreType() { return mStoreType; };
+    /**
+     * Specifies the type of marketplace.
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.WebExtensionStoreType} constants.
+     */
+    public void setStoreType(/*WebExtensionStoreType*/int value) { mStoreType = value; };
 
     private /*WebExtensionStoreType*/int mStoreType;
 }

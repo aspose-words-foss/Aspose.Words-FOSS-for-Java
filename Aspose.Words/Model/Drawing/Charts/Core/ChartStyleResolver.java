@@ -7,7 +7,7 @@ package com.aspose.words;
 
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.Debug;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import com.aspose.words.ref.RefInt;
 
@@ -57,12 +57,12 @@ import com.aspose.words.ref.RefInt;
     /// <summary>
     /// Creates and fills a map of a chart type and chart style to a style ID.
     /// </summary>
-    private static HashMap<Integer, Integer> getStyleIdMap()
+    private static LinkedHashMap<Integer, Integer> getStyleIdMap()
     {
         // MS Word 2019 allows specifying the following styles in UI.
         // The commented lines relate to styles that are currently not supported in Aspose.Words.
 
-        HashMap<Integer, Integer> map = new HashMap<Integer, Integer>();
+        LinkedHashMap<Integer, Integer> map = new LinkedHashMap<Integer, Integer>();
 
         msDictionary.add(map, getKey(ChartType.AREA, ChartStyle.NORMAL), 276); // Style 1
         //map.Add(GetKey(ChartType.Area, ChartStyle.), 277); // Style 2
@@ -416,10 +416,10 @@ import com.aspose.words.ref.RefInt;
     /// <summary>
     /// Creates and fills a map of a chart style to its default style ID.
     /// </summary>
-    private static HashMap<Integer, Integer> getDefaultStyleIdMap()
+    private static LinkedHashMap<Integer, Integer> getDefaultStyleIdMap()
     {
         // These style IDs are used when there is no direct mapping from chart type and chart style to style ID.
-        HashMap<Integer, Integer> map = new HashMap<Integer, Integer>();
+        LinkedHashMap<Integer, Integer> map = new LinkedHashMap<Integer, Integer>();
         msDictionary.add(map, ChartStyle.NORMAL, 216); // Bar
         msDictionary.add(map, ChartStyle.MUTED, 206); // Column
         msDictionary.add(map, ChartStyle.SATURATED, 220); // Bar
@@ -442,10 +442,10 @@ import com.aspose.words.ref.RefInt;
     /// <summary>
     /// Creates and fills a map of a style ID to a chart style.
     /// </summary>
-    private static HashMap<Integer, Integer> getChartStyleMap(
-        HashMap<Integer, Integer> styleIdMap, HashMap<Integer, Integer> chartStyleMap)
+    private static LinkedHashMap<Integer, Integer> getChartStyleMap(
+        LinkedHashMap<Integer, Integer> styleIdMap, LinkedHashMap<Integer, Integer> chartStyleMap)
     {
-        HashMap<Integer, Integer> map = new HashMap<Integer, Integer>();
+        LinkedHashMap<Integer, Integer> map = new LinkedHashMap<Integer, Integer>();
 
         for (Map.Entry<Integer, Integer> pair : styleIdMap.entrySet())
         {
@@ -467,9 +467,9 @@ import com.aspose.words.ref.RefInt;
         return map;
     }
 
-    private static /*final*/ HashMap<Integer, Integer> G_CHART_TYPE_AND_STYLE_TO_STYLE_ID_MAP;
-    private static /*final*/ HashMap<Integer, Integer> G_CHART_STYLE_TO_DEFAULT_STYLE_ID_MAP;
-    private static /*final*/ HashMap<Integer, Integer> G_STYLE_ID_TO_CHART_STYLE_MAP;
+    private static /*final*/ LinkedHashMap<Integer, Integer> G_CHART_TYPE_AND_STYLE_TO_STYLE_ID_MAP;
+    private static /*final*/ LinkedHashMap<Integer, Integer> G_CHART_STYLE_TO_DEFAULT_STYLE_ID_MAP;
+    private static /*final*/ LinkedHashMap<Integer, Integer> G_STYLE_ID_TO_CHART_STYLE_MAP;
 
     private static final /*ChartType*/int COMBO_CHART = (/*ChartType*/int)(-1);
 

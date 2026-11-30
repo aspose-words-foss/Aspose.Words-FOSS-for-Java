@@ -6,34 +6,36 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Defines the separator character that appears between the chapter and page number.
-/// </summary>
-/// <seealso cref="PageSetup"/>
-/// <seealso cref="PageSetup.ChapterPageSeparator"/>
+/**
+ * Defines the separator character that appears between the chapter and page number.
+ *
+ * @see com.aspose.words.PageSetup
+ * @see com.aspose.words.PageSetup#getChapterPageSeparator()
+ * @see com.aspose.words.PageSetup#setChapterPageSeparator(int)
+ */
 public /*enum*/ final class ChapterPageSeparator
 {
     private ChapterPageSeparator(){}
     
-    /// <summary>
-    /// A colon.
-    /// </summary>
+    /**
+     * A colon.
+     */
     public static final int HYPHEN = 0;
-    /// <summary>
-    /// A period.
-    /// </summary>
+    /**
+     * A period.
+     */
     public static final int PERIOD = 1;
-    /// <summary>
-    /// A colon.
-    /// </summary>
+    /**
+     * A colon.
+     */
     public static final int COLON = 2;
-    /// <summary>
-    /// An emphasized dash.
-    /// </summary>
+    /**
+     * An emphasized dash.
+     */
     public static final int EM_DASH = 3;
-    /// <summary>
-    /// A standard dash.
-    /// </summary>
+    /**
+     * A standard dash.
+     */
     public static final int EN_DASH = 4;
     
     /// <summary>

@@ -6,24 +6,21 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how the values ​​that specify the location of a data label - the <see cref="ChartDataLabel.Left"/> and
-/// <see cref="ChartDataLabel.Top"/> properties - are interpreted.
-/// </summary>
+/**
+ * Specifies how the values ​​that specify the location of a data label - the {@link com.aspose.words.ChartDataLabel#getLeft()} / {@link com.aspose.words.ChartDataLabel#setLeft(double)} and {@link com.aspose.words.ChartDataLabel#getTop()} / {@link com.aspose.words.ChartDataLabel#setTop(double)} properties - are interpreted.
+ */
 public /*enum*/ final class ChartDataLabelLocationMode
 {
     private ChartDataLabelLocationMode(){}
     
-    /// <summary>
-    /// The location of a data label is specified by an offset from the position defined by its
-    /// <see cref="ChartDataLabel.Position"/> property.
-    /// </summary>
+    /**
+     * The location of a data label is specified by an offset from the position defined by its {@link com.aspose.words.ChartDataLabel#getPosition()} / {@link com.aspose.words.ChartDataLabel#setPosition(int)} property.
+     */
     public static final int OFFSET = 0;
 
-    /// <summary>
-    /// The location of a data label is specified using absolute coordinates, staring from the upper left corner
-    /// of a chart.
-    /// </summary>
+    /**
+     * The location of a data label is specified using absolute coordinates, staring from the upper left corner of a chart.
+     */
     public static final int ABSOLUTE = 1;
     
     /// <summary>

@@ -370,7 +370,7 @@ import com.aspose.Debug;
         {
             // RK Shape has name. In this case it is written is VML shape id
             // and the shape id from the model is written as VML shape spid.
-            // WORDSNET-11823 If shape is OLE control, despite this shape has name
+            // FIX 11823. If shape is OLE control, despite this shape has name
             // MS Word writes shape id to correctly link shape with OLE control.
             if (shape.isOleControl())
                 vmlBuilder.writeVmlAttribute("id", NrxXmlUtil.getShapeId(shape));
@@ -391,11 +391,11 @@ import com.aspose.Debug;
             vmlBuilder.writeVmlAttribute("type", shapeTypeId);
         }
 
-        // WORDSNET-19028 We need write 'editas' if it present, the same as word.
+        // FIX-19028. We need write 'editas' if it present, the same as word.
         if (StringUtil.hasChars(diagramWriter.getEditAs()))
             vmlBuilder.writeVmlAttribute("editas", diagramWriter.getEditAs());
 
-        // WORDSNET-16036 Write coordsize if only one dimension (width or height) is defined.
+        // FIX 16036. Write coordsize if only one dimension (width or height) is defined.
         if ((props.get(ShapeAttr.COORD_SIZE_WIDTH) == null) && (props.get(ShapeAttr.COORD_SIZE_HEIGHT) != null))
             props.set(ShapeAttr.COORD_SIZE_WIDTH, shape.getCoordSizeWidth());
         else if ((props.get(ShapeAttr.COORD_SIZE_WIDTH) != null) && (props.get(ShapeAttr.COORD_SIZE_HEIGHT) == null))

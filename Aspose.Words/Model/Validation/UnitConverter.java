@@ -92,7 +92,7 @@ class UnitConverter extends DocumentVisitor
         boolean leftUpdated = updateTwipsFromUnits(para, ParaAttr.LEFT_INDENT_UNITS);
         boolean firstLineUpdated = updateTwipsFromUnits(para, ParaAttr.FIRST_LINE_INDENT_UNITS);
 
-        // WORDSNET-19909 Update left indent using hanging even if "FirstLineIndentUnits" is not specified.
+        // FIX 19909 - Update left indent using hanging even if "FirstLineIndentUnits" is not specified.
         if (firstLineUpdated || leftUpdated)
             applyHangingToLeftIndent(para.getParaPr(), (/*int*/Integer)((IParaAttrSource)para).fetchParaAttr(ParaAttr.FIRST_LINE_INDENT));
 

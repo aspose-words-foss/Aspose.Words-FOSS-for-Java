@@ -15,13 +15,24 @@ import com.aspose.ms.System.Text.msStringBuilder;
 import com.aspose.NullableInt32;
 
 
-/// <summary>
-/// Implements the INDEX field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Builds an index using the index entries specified by XE fields, and inserts that index at this place in the document.
-/// </remarks>
+/**
+ * Implements the INDEX field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Builds an index using the index entries specified by XE fields, and inserts that index at this place in the document.
+ * </p>
+ */
 public class FieldIndex extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -761,6 +772,10 @@ public class FieldIndex extends Field implements IFieldCodeTokenInfoProvider
         return validateResult.isError();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {
@@ -787,102 +802,204 @@ public class FieldIndex extends Field implements IFieldCodeTokenInfoProvider
         }
     }
 
-    /// <summary>
-    /// Gets or sets the name of the bookmark that marks the portion of the document used to build the index.
-    /// </summary>
+    /**
+     * Gets the name of the bookmark that marks the portion of the document used to build the index.
+     *
+     * @return The name of the bookmark that marks the portion of the document used to build the index.
+     */
     public String getBookmarkName() { return getFieldCodeCache().getSwitchArgumentAsString(BOOKMARK_NAME_SWITCH); }
+    /**
+     * Sets the name of the bookmark that marks the portion of the document used to build the index.
+     *
+     * @param value The name of the bookmark that marks the portion of the document used to build the index.
+     */
     public void setBookmarkName(String value) throws Exception { getFieldCodeCache().setSwitch(BOOKMARK_NAME_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the number of columns per page used when building the index.
-    /// </summary>
+    /**
+     * Gets the number of columns per page used when building the index.
+     *
+     * @return The number of columns per page used when building the index.
+     */
     public String getNumberOfColumns() { return getFieldCodeCache().getSwitchArgumentAsString(NUMBER_OF_COLUMNS_SWITCH); }
+    /**
+     * Sets the number of columns per page used when building the index.
+     *
+     * @param value The number of columns per page used when building the index.
+     */
     public void setNumberOfColumns(String value) throws Exception { getFieldCodeCache().setSwitchAsInt32(NUMBER_OF_COLUMNS_SWITCH, value); }
 
     boolean hasNumberOfColumnsSwitch() { return getFieldCodeCache().hasSwitch(NUMBER_OF_COLUMNS_SWITCH); }
 
     NullableInt32 getNumberOfColumnsAsInt32() { return getFieldCodeCache().getSwitchArgumentAsInt32(NUMBER_OF_COLUMNS_SWITCH); }
 
-    /// <summary>
-    /// Gets or sets the character sequence that is used to separate sequence numbers and page numbers.
-    /// </summary>
+    /**
+     * Gets the character sequence that is used to separate sequence numbers and page numbers.
+     *
+     * @return The character sequence that is used to separate sequence numbers and page numbers.
+     */
     public String getSequenceSeparator() { return getFieldCodeCache().getSwitchArgumentAsString(SEQUENCE_SEPARATOR_SWITCH); }
+    /**
+     * Sets the character sequence that is used to separate sequence numbers and page numbers.
+     *
+     * @param value The character sequence that is used to separate sequence numbers and page numbers.
+     */
     public void setSequenceSeparator(String value) throws Exception { getFieldCodeCache().setSwitch(SEQUENCE_SEPARATOR_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the character sequence that is used to separate an index entry and its page number.
-    /// </summary>
+    /**
+     * Gets the character sequence that is used to separate an index entry and its page number.
+     *
+     * @return The character sequence that is used to separate an index entry and its page number.
+     */
     public String getPageNumberSeparator() { return getFieldCodeCache().getSwitchArgumentAsString(PAGE_NUMBER_SEPARATOR_SWITCH); }
+    /**
+     * Sets the character sequence that is used to separate an index entry and its page number.
+     *
+     * @param value The character sequence that is used to separate an index entry and its page number.
+     */
     public void setPageNumberSeparator(String value) throws Exception { getFieldCodeCache().setSwitch(PAGE_NUMBER_SEPARATOR_SWITCH, value); }
 
-    /// <summary>
-    /// Gets a value indicating whether a page number separator is overridden through the field's code.
-    /// </summary>
+    /**
+     * Gets a value indicating whether a page number separator is overridden through the field's code.
+     *
+     * @return A value indicating whether a page number separator is overridden through the field's code.
+     */
     public boolean hasPageNumberSeparator() { return getFieldCodeCache().hasSwitch(PAGE_NUMBER_SEPARATOR_SWITCH); }
 
-    /// <summary>
-    /// Gets or sets an index entry type used to build the index.
-    /// </summary>
+    /**
+     * Gets an index entry type used to build the index.
+     *
+     * @return An index entry type used to build the index.
+     */
     public String getEntryType() { return getFieldCodeCache().getSwitchArgumentAsString(ENTRY_TYPE_SWITCH); }
+    /**
+     * Sets an index entry type used to build the index.
+     *
+     * @param value An index entry type used to build the index.
+     */
     public void setEntryType(String value) throws Exception { getFieldCodeCache().setSwitch(ENTRY_TYPE_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the character sequence that is used to separate the start and end of a page range.
-    /// </summary>
+    /**
+     * Gets the character sequence that is used to separate the start and end of a page range.
+     *
+     * @return The character sequence that is used to separate the start and end of a page range.
+     */
     public String getPageRangeSeparator() { return getFieldCodeCache().getSwitchArgumentAsString(PAGE_RANGE_SEPARATOR_SWITCH); }
+    /**
+     * Sets the character sequence that is used to separate the start and end of a page range.
+     *
+     * @param value The character sequence that is used to separate the start and end of a page range.
+     */
     public void setPageRangeSeparator(String value) throws Exception { getFieldCodeCache().setSwitch(PAGE_RANGE_SEPARATOR_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a heading that appears at the start of each set of entries for any given letter.
-    /// </summary>
+    /**
+     * Gets a heading that appears at the start of each set of entries for any given letter.
+     *
+     * @return A heading that appears at the start of each set of entries for any given letter.
+     */
     public String getHeading() { return getFieldCodeCache().getSwitchArgumentAsString(HEADING_SWITCH); }
+    /**
+     * Sets a heading that appears at the start of each set of entries for any given letter.
+     *
+     * @param value A heading that appears at the start of each set of entries for any given letter.
+     */
     public void setHeading(String value) throws Exception { getFieldCodeCache().setSwitch(HEADING_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the character sequence that is used to separate cross references and other entries.
-    /// </summary>
+    /**
+     * Gets the character sequence that is used to separate cross references and other entries.
+     *
+     * @return The character sequence that is used to separate cross references and other entries.
+     */
     public String getCrossReferenceSeparator() { return getFieldCodeCache().getSwitchArgumentAsString(CROSS_REFERENCE_SEPARATOR_SWITCH); }
+    /**
+     * Sets the character sequence that is used to separate cross references and other entries.
+     *
+     * @param value The character sequence that is used to separate cross references and other entries.
+     */
     public void setCrossReferenceSeparator(String value) throws Exception { getFieldCodeCache().setSwitch(CROSS_REFERENCE_SEPARATOR_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the character sequence that is used to separate two page numbers in a page number list.
-    /// </summary>
+    /**
+     * Gets the character sequence that is used to separate two page numbers in a page number list.
+     *
+     * @return The character sequence that is used to separate two page numbers in a page number list.
+     */
     public String getPageNumberListSeparator() { return getFieldCodeCache().getSwitchArgumentAsString(PAGE_NUMBER_LIST_SEPARATOR_SWITCH); }
+    /**
+     * Sets the character sequence that is used to separate two page numbers in a page number list.
+     *
+     * @param value The character sequence that is used to separate two page numbers in a page number list.
+     */
     public void setPageNumberListSeparator(String value) throws Exception { getFieldCodeCache().setSwitch(PAGE_NUMBER_LIST_SEPARATOR_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a range of letters to which limit the index.
-    /// </summary>
+    /**
+     * Gets a range of letters to which limit the index.
+     *
+     * @return A range of letters to which limit the index.
+     */
     public String getLetterRange() { return getFieldCodeCache().getSwitchArgumentAsString(LETTER_RANGE_SWITCH); }
+    /**
+     * Sets a range of letters to which limit the index.
+     *
+     * @param value A range of letters to which limit the index.
+     */
     public void setLetterRange(String value) throws Exception { getFieldCodeCache().setSwitch(LETTER_RANGE_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether run subentries into the same line as the main entry.
-    /// </summary>
+    /**
+     * Gets whether run subentries into the same line as the main entry.
+     *
+     * @return Whether run subentries into the same line as the main entry.
+     */
     public boolean getRunSubentriesOnSameLine() { return getFieldCodeCache().hasSwitch(RUN_SUBENTRIES_ON_SAME_LINE_SWITCH); }
+    /**
+     * Sets whether run subentries into the same line as the main entry.
+     *
+     * @param value Whether run subentries into the same line as the main entry.
+     */
     public void setRunSubentriesOnSameLine(boolean value) throws Exception { getFieldCodeCache().setSwitch(RUN_SUBENTRIES_ON_SAME_LINE_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the name of a sequence whose number is included with the page number.
-    /// </summary>
+    /**
+     * Gets the name of a sequence whose number is included with the page number.
+     *
+     * @return The name of a sequence whose number is included with the page number.
+     */
     public String getSequenceName() { return getFieldCodeCache().getSwitchArgumentAsString(SEQUENCE_NAME_SWITCH); }
+    /**
+     * Sets the name of a sequence whose number is included with the page number.
+     *
+     * @param value The name of a sequence whose number is included with the page number.
+     */
     public void setSequenceName(String value) throws Exception { getFieldCodeCache().setSwitch(SEQUENCE_NAME_SWITCH, value); }
 
-    /// <summary>
-    /// Gets a value indicating whether a sequence should be used while the field's result building.
-    /// </summary>
+    /**
+     * Gets a value indicating whether a sequence should be used while the field's result building.
+     *
+     * @return A value indicating whether a sequence should be used while the field's result building.
+     */
     public boolean hasSequenceName() { return getFieldCodeCache().hasSwitch(SEQUENCE_NAME_SWITCH); }
 
-    /// <summary>
-    /// Gets or sets whether to enable the use of yomi text for index entries.
-    /// </summary>
+    /**
+     * Gets whether to enable the use of yomi text for index entries.
+     *
+     * @return Whether to enable the use of yomi text for index entries.
+     */
     public boolean getUseYomi() { return getFieldCodeCache().hasSwitch(USE_YOMI_SWITCH); }
+    /**
+     * Sets whether to enable the use of yomi text for index entries.
+     *
+     * @param value Whether to enable the use of yomi text for index entries.
+     */
     public void setUseYomi(boolean value) throws Exception { getFieldCodeCache().setSwitch(USE_YOMI_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the language ID used to generate the index.
-    /// </summary>
+    /**
+     * Gets the language ID used to generate the index.
+     *
+     * @return The language ID used to generate the index.
+     */
     public String getLanguageId() { return getFieldCodeCache().getSwitchArgumentAsString(LANGUAGE_ID_SWITCH); }
+    /**
+     * Sets the language ID used to generate the index.
+     *
+     * @param value The language ID used to generate the index.
+     */
     public void setLanguageId(String value) throws Exception { getFieldCodeCache().setSwitch(LANGUAGE_ID_SWITCH, value); }
 
     private FieldIndexWriteContext mWriteContext;

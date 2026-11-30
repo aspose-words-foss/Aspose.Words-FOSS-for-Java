@@ -6,73 +6,70 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the type of the external data source to be connected to as part of the ODSO connection information.
-/// </summary>
-/// <remarks>
-/// <para>The OOXML specification is very vague for this enum. I guess it might correspond to the WdMergeSubType
-/// enumeration http://msdn.microsoft.com/en-us/library/bb237801.aspx.</para>
-/// 
-/// <seealso cref="Odso.DataSourceType"/>
-/// </remarks>
-/// <dev>Do not renumber these.</dev>
+/**
+ * Specifies the type of the external data source to be connected to as part of the ODSO connection information.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * The OOXML specification is very vague for this enum. I guess it might correspond to the WdMergeSubType enumeration http://msdn.microsoft.com/en-us/library/bb237801.aspx.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.Odso#getDataSourceType()
+ * @see com.aspose.words.Odso#setDataSourceType(int)
+ */
 public /*enum*/ final class OdsoDataSourceType
 {
     private OdsoDataSourceType(){}
     
-    /// <summary>
-    /// Specifies that a given document has been connected to a text file.
-    /// Possibly wdMergeSubTypeOther.
-    /// </summary>
+    /**
+     * Specifies that a given document has been connected to a text file. Possibly wdMergeSubTypeOther.
+     */
     public static final int TEXT = 0;
-    /// <summary>
-    /// Specifies that a given document has been connected to a database.
-    /// Possibly wdMergeSubTypeAccess.
-    /// </summary>
+    /**
+     * Specifies that a given document has been connected to a database. Possibly wdMergeSubTypeAccess.
+     */
     public static final int DATABASE = 1;
-    /// <summary>
-    /// Specifies that a given document has been connected to an address book of contacts.
-    /// Possibly wdMergeSubTypeOAL.
-    /// </summary>
+    /**
+     * Specifies that a given document has been connected to an address book of contacts. Possibly wdMergeSubTypeOAL.
+     */
     public static final int ADDRESS_BOOK = 2;
-    /// <summary>
-    /// Specifies that a given document has been connected to another document format supported by the producing application.
-    /// Possibly wdMergeSubTypeOLEDBWord.
-    /// </summary>
+    /**
+     * Specifies that a given document has been connected to another document format supported by the producing application. Possibly wdMergeSubTypeOLEDBWord.
+     */
     public static final int DOCUMENT_1 = 3;
-    /// <summary>
-    /// Specifies that a given document has been connected to another document format supported by the producing application.
-    /// Possibly wdMergeSubTypeWorks.
-    /// </summary>
+    /**
+     * Specifies that a given document has been connected to another document format supported by the producing application. Possibly wdMergeSubTypeWorks.
+     */
     public static final int DOCUMENT_2 = 4;
-    /// <summary>
-    /// Specifies that a given document has been connected to another document format native to the producing application.
-    /// Possibly wdMergeSubTypeOLEDBText
-    /// </summary>
+    /**
+     * Specifies that a given document has been connected to another document format native to the producing application. Possibly wdMergeSubTypeOLEDBText
+     */
     public static final int NATIVE = 5;
-    /// <summary>
-    /// Specifies that a given document has been connected to an e-mail application.
-    /// Possibly wdMergeSubTypeOutlook.
-    /// </summary>
+    /**
+     * Specifies that a given document has been connected to an e-mail application. Possibly wdMergeSubTypeOutlook.
+     */
     public static final int EMAIL = 6;
-    /// <summary>
-    /// The type of the external data source is not specified.
-    /// Possibly wdMergeSubTypeWord.
-    /// </summary>
+    /**
+     * The type of the external data source is not specified. Possibly wdMergeSubTypeWord.
+     */
     public static final int NONE = 7;
-    /// <summary>
-    /// Specifies that a given document has been connected to a legacy document format supported by the producing application 
-    /// Possibly wdMergeSubTypeWord2000.
-    /// </summary>
+    /**
+     * Specifies that a given document has been connected to a legacy document format supported by the producing application Possibly wdMergeSubTypeWord2000.
+     */
     public static final int LEGACY = 8;
-    /// <summary>
-    /// Specifies that a given document has been connected to a data source which aggregates other data sources.
-    /// </summary>
+    /**
+     * Specifies that a given document has been connected to a data source which aggregates other data sources.
+     */
     public static final int MASTER = 9;
 
-    /// <summary>
-    /// Equals to <see cref="OdsoDataSourceType.None"/>.
-    /// </summary>
+    /**
+     * Equals to {@link com.aspose.words.OdsoDataSourceType#NONE}.
+     */
     public static final int DEFAULT = NONE;
     
     /// <summary>

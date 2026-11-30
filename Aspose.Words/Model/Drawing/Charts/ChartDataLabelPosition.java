@@ -6,54 +6,56 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the position for a chart data label.
-/// </summary>
-/// <remarks>
-/// Not all series types allow you to specify label positions. And those that do, do not support all values.
-/// </remarks>
-/// <dev>
-/// Corresponds ST_DLblPos simple type (21.2.3.11 of ISO/IEC 29500).
-/// </dev>
+/**
+ * Specifies the position for a chart data label.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Not all series types allow you to specify label positions. And those that do, do not support all values.
+ * </p>
+ */
 public /*enum*/ final class ChartDataLabelPosition
 {
     private ChartDataLabelPosition(){}
     
-    /// <summary>
-    /// Specifies that a data label should be displayed centered on a data marker.
-    /// </summary>
+    /**
+     * Specifies that a data label should be displayed centered on a data marker.
+     */
     public static final int CENTER = 0;
-    /// <summary>
-    /// Specifies that a data label should be displayed to the left of a data marker.
-    /// </summary>
+    /**
+     * Specifies that a data label should be displayed to the left of a data marker.
+     */
     public static final int LEFT = 1;
-    /// <summary>
-    /// Specifies that a data label should be displayed to the right of a data marker.
-    /// </summary>
+    /**
+     * Specifies that a data label should be displayed to the right of a data marker.
+     */
     public static final int RIGHT = 2;
-    /// <summary>
-    /// Specifies that a data label should be displayed above a data marker.
-    /// </summary>
+    /**
+     * Specifies that a data label should be displayed above a data marker.
+     */
     public static final int ABOVE = 3;
-    /// <summary>
-    /// Specifies that a data label should be displayed below a data marker.
-    /// </summary>
+    /**
+     * Specifies that a data label should be displayed below a data marker.
+     */
     public static final int BELOW = 4;
-    /// <summary>
-    /// Specifies that a data label should be displayed inside the base of a data marker.
-    /// </summary>
+    /**
+     * Specifies that a data label should be displayed inside the base of a data marker.
+     */
     public static final int INSIDE_BASE = 5;
-    /// <summary>
-    /// Specifies that a data label should be displayed inside the end of a data marker.
-    /// </summary>
+    /**
+     * Specifies that a data label should be displayed inside the end of a data marker.
+     */
     public static final int INSIDE_END = 6;
-    /// <summary>
-    /// Specifies that a data label should be displayed outside the end of a data marker.
-    /// </summary>
+    /**
+     * Specifies that a data label should be displayed outside the end of a data marker.
+     */
     public static final int OUTSIDE_END = 7;
-    /// <summary>
-    /// Specifies that a data label should be displayed in the most appropriate position.
-    /// </summary>
+    /**
+     * Specifies that a data label should be displayed in the most appropriate position.
+     */
     public static final int BEST_FIT = 8;
     
     /// <summary>

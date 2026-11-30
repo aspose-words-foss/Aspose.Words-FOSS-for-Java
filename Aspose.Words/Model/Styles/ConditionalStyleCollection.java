@@ -15,20 +15,24 @@ import com.aspose.IntToObjDictionary;
 import com.aspose.EnumUtilPal;
 
 
-/// <summary>
-/// Represents a collection of <see cref="ConditionalStyle"/> objects.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-tables/">Working with Tables</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// It is not possible to add or remove items from this collection. It contains permanent set of items: one item for
-/// each value of the <see cref="ConditionalStyleType"/> enumeration type.
-/// </remarks>
-/// <dev>
-/// With using public properties of the class, it is possible to get only conditional styles that correspond to items
-/// of the <see cref="ConditionalStyleType"/> enumeration type. But a collection may contain also styles related
-/// to <see cref="TableStyleOverrideType.None"/> and <see cref="TableStyleOverrideType.WholeTable"/> values, use the
-/// this[TableStyleOverrideType] or <see cref="DefinedStyles"/> properties to get them.
-/// </dev>
+/**
+ * Represents a collection of {@link com.aspose.words.ConditionalStyle} objects.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-tables/">
+ * Working with Tables
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * It is not possible to add or remove items from this collection. It contains permanent set of items: one item for each value of the {@link com.aspose.words.ConditionalStyleType} enumeration type.
+ * </p>
+ */
 public final class ConditionalStyleCollection implements Iterable<ConditionalStyle>
 {
     ConditionalStyleCollection(TableStyle parentStyle)
@@ -36,9 +40,9 @@ public final class ConditionalStyleCollection implements Iterable<ConditionalSty
         mParentStyle = parentStyle;
     }
 
-    /// <summary>
-    /// Clears all conditional styles of the table style.
-    /// </summary>
+    /**
+     * Clears all conditional styles of the table style.
+     */
     public void clearFormatting()
     {
         // Let's clear only formatting included in public API, i.e. not clear formatting of whole table and for
@@ -55,13 +59,9 @@ public final class ConditionalStyleCollection implements Iterable<ConditionalSty
             mItems.add((int)TableStyleOverrideType.WHOLE_TABLE, tableStyle);
     }
 
-    /// <summary>
-    /// Returns an enumerator object that can be used to iterate over all conditional styles in the collection.
-    /// </summary>
-    /// <dev>
-    /// Conditional styles related to <see cref="TableStyleOverrideType.None"/> and
-    /// <see cref="TableStyleOverrideType.WholeTable"/> values are not included into the enumeration.
-    /// </dev>
+    /**
+     * Returns an enumerator object that can be used to iterate over all conditional styles in the collection.
+     */
     public Iterator<ConditionalStyle> iterator()
     {
         return new ConditionalStylesEnumerator(this);
@@ -149,12 +149,14 @@ public final class ConditionalStyleCollection implements Iterable<ConditionalSty
         }
     }
 
-    /// <overloads>
-    /// Retrieves a <see cref="ConditionalStyle"/> object.
-    /// </overloads>
-    /// <summary>
-    /// Retrieves a <see cref="ConditionalStyle"/> object by conditional style type.
-    /// </summary>
+    /**
+     * <overloads>
+     * Retrieves a {@link com.aspose.words.ConditionalStyle} object.
+     * </overloads>
+     * Retrieves a {@link com.aspose.words.ConditionalStyle} object by conditional style type.
+     *
+     * @return The corresponding {@link com.aspose.words.ConditionalStyle} value.
+     */
     public ConditionalStyle getByConditionalStyleType(/*ConditionalStyleType*/int conditionalStyleType)
     {
         /*TableStyleOverrideType*/int type = conditionalStyleTypeToOverrideType(conditionalStyleType);
@@ -182,19 +184,23 @@ public final class ConditionalStyleCollection implements Iterable<ConditionalSty
         return result;
     }
 
-    /// <summary>
-    /// Retrieves a <see cref="ConditionalStyle"/> object by index.
-    /// </summary>
-    /// <param name="index">Zero-based index of the conditional style to retrieve.</param>
+    /**
+     * Retrieves a {@link com.aspose.words.ConditionalStyle} object by index.
+     *
+     * @param index Zero-based index of the conditional style to retrieve.
+     * @return The corresponding {@link com.aspose.words.ConditionalStyle} value.
+     */
     public ConditionalStyle get(int index)
     {
         /*ConditionalStyleType*/int[] types = (/*ConditionalStyleType*/int[])ConditionalStyleType.getValues();
         return this.getByConditionalStyleType(types[index]);
     }
 
-    /// <summary>
-    /// Gets the number of conditional styles in the collection.
-    /// </summary>
+    /**
+     * Gets the number of conditional styles in the collection.
+     *
+     * @return The number of conditional styles in the collection.
+     */
     public int getCount() { return G_COUNT; }
 
     /// <summary>
@@ -205,64 +211,88 @@ public final class ConditionalStyleCollection implements Iterable<ConditionalSty
         return msArrayList.ctor(mItems.getValues());
     }
 
-    /// <summary>
-    /// Gets the first row style.
-    /// </summary>
+    /**
+     * Gets the first row style.
+     *
+     * @return The first row style.
+     */
     public ConditionalStyle getFirstRow() { return this.getByConditionalStyleType(ConditionalStyleType.FIRST_ROW); }
 
-    /// <summary>
-    /// Gets the first column style.
-    /// </summary>
+    /**
+     * Gets the first column style.
+     *
+     * @return The first column style.
+     */
     public ConditionalStyle getFirstColumn() { return this.getByConditionalStyleType(ConditionalStyleType.FIRST_COLUMN); }
 
-    /// <summary>
-    /// Gets the last row style.
-    /// </summary>
+    /**
+     * Gets the last row style.
+     *
+     * @return The last row style.
+     */
     public ConditionalStyle getLastRow() { return this.getByConditionalStyleType(ConditionalStyleType.LAST_ROW); }
 
-    /// <summary>
-    /// Gets the last column style.
-    /// </summary>
+    /**
+     * Gets the last column style.
+     *
+     * @return The last column style.
+     */
     public ConditionalStyle getLastColumn() { return this.getByConditionalStyleType(ConditionalStyleType.LAST_COLUMN); }
 
-    /// <summary>
-    /// Gets the odd row banding style.
-    /// </summary>
+    /**
+     * Gets the odd row banding style.
+     *
+     * @return The odd row banding style.
+     */
     public ConditionalStyle getOddRowBanding() { return this.getByConditionalStyleType(ConditionalStyleType.ODD_ROW_BANDING); }
 
-    /// <summary>
-    /// Gets the odd column banding style.
-    /// </summary>
+    /**
+     * Gets the odd column banding style.
+     *
+     * @return The odd column banding style.
+     */
     public ConditionalStyle getOddColumnBanding() { return this.getByConditionalStyleType(ConditionalStyleType.ODD_COLUMN_BANDING); }
 
-    /// <summary>
-    /// Gets the even row banding style.
-    /// </summary>
+    /**
+     * Gets the even row banding style.
+     *
+     * @return The even row banding style.
+     */
     public ConditionalStyle getEvenRowBanding() { return this.getByConditionalStyleType(ConditionalStyleType.EVEN_ROW_BANDING); }
 
-    /// <summary>
-    /// Gets the even column banding style.
-    /// </summary>
+    /**
+     * Gets the even column banding style.
+     *
+     * @return The even column banding style.
+     */
     public ConditionalStyle getEvenColumnBanding() { return this.getByConditionalStyleType(ConditionalStyleType.EVEN_COLUMN_BANDING); }
 
-    /// <summary>
-    /// Gets the top left cell style.
-    /// </summary>
+    /**
+     * Gets the top left cell style.
+     *
+     * @return The top left cell style.
+     */
     public ConditionalStyle getTopLeftCell() { return this.getByConditionalStyleType(ConditionalStyleType.TOP_LEFT_CELL); }
 
-    /// <summary>
-    /// Gets the top right cell style.
-    /// </summary>
+    /**
+     * Gets the top right cell style.
+     *
+     * @return The top right cell style.
+     */
     public ConditionalStyle getTopRightCell() { return this.getByConditionalStyleType(ConditionalStyleType.TOP_RIGHT_CELL); }
 
-    /// <summary>
-    /// Gets the bottom left cell style.
-    /// </summary>
+    /**
+     * Gets the bottom left cell style.
+     *
+     * @return The bottom left cell style.
+     */
     public ConditionalStyle getBottomLeftCell() { return this.getByConditionalStyleType(ConditionalStyleType.BOTTOM_LEFT_CELL); }
 
-    /// <summary>
-    /// Gets the bottom right cell style.
-    /// </summary>
+    /**
+     * Gets the bottom right cell style.
+     *
+     * @return The bottom right cell style.
+     */
     public ConditionalStyle getBottomRightCell() { return this.getByConditionalStyleType(ConditionalStyleType.BOTTOM_RIGHT_CELL); }
 
 

@@ -6,21 +6,21 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Represents a type of a chart axis group.
-/// </summary>
+/**
+ * Represents a type of a chart axis group.
+ */
 public /*enum*/ final class AxisGroup
 {
     private AxisGroup(){}
     
-    /// <summary>
-    /// Specifies the primary axis group.
-    /// </summary>
+    /**
+     * Specifies the primary axis group.
+     */
     public static final int PRIMARY = 0;
 
-    /// <summary>
-    /// Specifies the secondary axis group.
-    /// </summary>
+    /**
+     * Specifies the secondary axis group.
+     */
     public static final int SECONDARY = 1;
     
     /// <summary>

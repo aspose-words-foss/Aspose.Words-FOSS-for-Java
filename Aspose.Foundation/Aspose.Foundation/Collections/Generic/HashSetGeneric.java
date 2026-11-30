@@ -5,7 +5,7 @@ package com.aspose;
 
 // ********* THIS FILE IS AUTO PORTED *********
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import java.util.Iterator;
 
@@ -24,7 +24,7 @@ public class HashSetGeneric<T> implements ISetGeneric<T>
     /// </summary>
     public HashSetGeneric()
     {
-        mDictionary = new HashMap<T, Boolean>();
+        mDictionary = new LinkedHashMap<T, Boolean>();
     }
 
     /// <summary>
@@ -32,12 +32,12 @@ public class HashSetGeneric<T> implements ISetGeneric<T>
     /// </summary>
     public HashSetGeneric(int capacity)
     {
-        mDictionary = new HashMap<T, Boolean>(capacity);
+        mDictionary = new LinkedHashMap<T, Boolean>(capacity);
     }
 
     public HashSetGeneric(Iterable<T> items)
     {
-        mDictionary = new HashMap<T, Boolean>();
+        mDictionary = new LinkedHashMap<T, Boolean>();
         for (T item : items)
             add(item);
     }
@@ -103,6 +103,6 @@ public class HashSetGeneric<T> implements ISetGeneric<T>
     /// <summary>
     /// Underlying container.
     /// </summary>
-    private /*final*/ HashMap<T, Boolean> mDictionary;
+    private /*final*/ LinkedHashMap<T, Boolean> mDictionary;
 }
 

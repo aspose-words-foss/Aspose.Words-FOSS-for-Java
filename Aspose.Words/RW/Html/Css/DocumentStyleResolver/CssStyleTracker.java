@@ -18,7 +18,7 @@ import com.aspose.FormatterPal;
 import com.aspose.ms.System.Collections.msArrayList;
 import com.aspose.MathUtil;
 import com.aspose.BidiLevel;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import java.util.Map;
 import com.aspose.IntToObjDictionary;
@@ -226,7 +226,7 @@ class CssStyleTracker
             return;
         }
 
-        // WORDSNET-8856 We insert implicit (anonymous) span elements for text inside HTML blocks.
+        // WORDSNET-8856. We insert implicit (anonymous) span elements for text inside HTML blocks.
         // Code like <p style="...">Text</p> is processed as <p style="..."><span>Text</span></p>
         if ((!getCurrentElement().isImplicit()) && (!isMappedToRunElement()))
         {
@@ -1179,8 +1179,8 @@ class CssStyleTracker
     private void fillSelectorToComputedDeclarationsMap()
     {
         // Collect declarations by selectors.
-        HashMap<String, CssDeclarationCollectionBuilder> declarationBuilderBySelector =
-            new HashMap<String, CssDeclarationCollectionBuilder>();
+        LinkedHashMap<String, CssDeclarationCollectionBuilder> declarationBuilderBySelector =
+            new LinkedHashMap<String, CssDeclarationCollectionBuilder>();
         for (CssStyleRule rule : mStyleRules)
         {
             for (CssSelector ruleSelector : rule.getSelectors())
@@ -1330,8 +1330,8 @@ class CssStyleTracker
     /// <remarks>
     /// Key is CSS selector value. Value - collection of computed CSS declarations.
     /// </remarks>
-    private /*final*/ HashMap<String, CssDeclarationCollection> mDeclarationsBySelector =
-        new HashMap<String, CssDeclarationCollection>();
+    private /*final*/ LinkedHashMap<String, CssDeclarationCollection> mDeclarationsBySelector =
+        new LinkedHashMap<String, CssDeclarationCollection>();
 
     /// <summary>
     /// Indicates whether to mimic MS Word's behavior and use <see cref="HtmlBlock"/> nodes to preserve borders and margins

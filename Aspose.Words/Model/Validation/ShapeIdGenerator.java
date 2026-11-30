@@ -11,7 +11,7 @@ import com.aspose.Debug;
 import com.aspose.HashSetGeneric;
 import com.aspose.DictionaryExtension;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -53,7 +53,7 @@ class ShapeIdGenerator
         for (ShapeBase shape : mHeaderShapes)
             updateShapeIds(shape, shapeId++);
 
-        // WORDSNET-5295 Update footnote separator's shape id.
+        // FIX 5295. Update footnote separator's shape id.
         // AM. I believe this collection should be small so it won't be expensive task.
         for (FootnoteSeparator separator : mSaveInfo.Document.getFootnoteSeparators())
         {
@@ -191,7 +191,7 @@ class ShapeIdGenerator
         // AM. I read TextboxTxId for unit testing. Remove it before saving.
         shape.removeShapeAttrInternal(ShapeAttr.TEXTBOX_TXID);
 
-        // WORDSNET-10647 Shapes both belongs to headers but NextShapeId equal to 1025.
+        // FIX 10647. Shapes both belongs to headers but NextShapeId equal to 1025.
         // Such value belongs to body shape in general and Word ignores such link.
         if (!DocumentBase.haveSameIdMap(shape.getId(), shape.getTextboxNextShapeId()))
             shape.removeShapeAttrInternal(ShapeAttr.TEXTBOX_NEXT_SHAPE_ID);
@@ -199,7 +199,7 @@ class ShapeIdGenerator
         // Before renumbering shapes we can encounter shapes with duplicate id. This can happen for example during
         // shape cloning. In this case only the first shape will be stored so only the first shape will be linked.
         // Further shapes with duplicate ids will simply be assigned new ids and will not be linked.
-        // WORDSNET-14369 We can ignore picture bullet shapes.
+        // FIX 14369 We can ignore picture bullet shapes.
         if ((!mPreviousShapeIds.containsKey(shape.getId()) ||
                 // WORDSNET-27492 Prefer textboxes to be able to resolve TextboxNextShapeId.
                 (!mPreviousShapeIds.get(shape.getId()).isTextBox() && shape.isTextBox())) &&
@@ -249,7 +249,7 @@ class ShapeIdGenerator
     /// <summary>
     /// Keeps old shape ids to be able to update id of linked shapes.
     /// </summary>
-    private /*final*/ HashMap<Integer, ShapeBase> mPreviousShapeIds = new HashMap<Integer, ShapeBase>();
+    private /*final*/ LinkedHashMap<Integer, ShapeBase> mPreviousShapeIds = new LinkedHashMap<Integer, ShapeBase>();
     /// <summary>
     /// All shapes of the document. In comparison with <see cref="mPreviousShapeIds"/>, this list contains all
     /// shapes including ones that have duplicate IDs.

@@ -763,7 +763,7 @@ public class TestStyleManagement
 
     /// <summary>
     /// WORDSNET-14655 Incorrect formatting of 'Normal (Web)' after import from another document.
-    /// This is duplicate for WORDSNET-14588
+    /// This is duplicate for WORDSNET-14588.
     /// </summary>
     @Test
     public void testJira14655() throws Exception
@@ -796,7 +796,7 @@ public class TestStyleManagement
 
 
     /// <summary>
-    /// Related to WORDSNET-16783
+    /// Related to WORDSNET-16783.
     /// Tests how style formatting is copied.
     /// </summary>
     @Test
@@ -821,7 +821,7 @@ public class TestStyleManagement
     }
 
     /// <summary>
-    /// Related to WORDSNET-16783
+    /// Related to WORDSNET-16783.
     /// Tests how style formatting is copied.
     /// </summary>
     @Test
@@ -845,7 +845,7 @@ public class TestStyleManagement
     }
 
     /// <summary>
-    /// Related to WORDSNET-16783
+    /// Related to WORDSNET-16783.
     /// Tests that CopyAll method successfully passes circular dependency.
     /// </summary>
     @Test
@@ -877,7 +877,7 @@ public class TestStyleManagement
 
 
     /// <summary>
-    /// Relates to WORDSNET-17618
+    /// Relates to WORDSNET-17618.
     /// Tests warning is issued when style that is being copied
     /// matches to a destination style of a different type.
     /// </summary>
@@ -933,7 +933,7 @@ public class TestStyleManagement
 
 
     /// <summary>
-    /// Related to WORDSNET-20094 Tests comparision of table styles.
+    /// Related to WORDSNET-20094. Tests comparision of table styles.
     /// </summary>
     @Test
     public void testComparingTableStyles() throws Exception

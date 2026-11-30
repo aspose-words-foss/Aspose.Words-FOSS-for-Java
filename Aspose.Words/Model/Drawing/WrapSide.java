@@ -6,33 +6,35 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies what side(s) of the shape or picture the text wraps around.
-/// </summary>
-/// <seealso cref="ShapeBase.WrapSide"/>
+/**
+ * Specifies what side(s) of the shape or picture the text wraps around.
+ *
+ * @see com.aspose.words.ShapeBase#getWrapSide()
+ * @see com.aspose.words.ShapeBase#setWrapSide(int)
+ */
 public /*enum*/ final class WrapSide
 {
     private WrapSide(){}
     
-    /// <summary>
-    /// The document text wraps on both sides of the shape.
-    /// </summary>
+    /**
+     * The document text wraps on both sides of the shape.
+     */
     public static final int BOTH = 0;
-    /// <summary>
-    /// The document text wraps on the left side of the shape only. There is a text free area on the right of the shape.
-    /// </summary>
+    /**
+     * The document text wraps on the left side of the shape only. There is a text free area on the right of the shape.
+     */
     public static final int LEFT = 1;
-    /// <summary>
-    /// The document text wraps on the right side of the shape only. There is a text free area on the left side of the shape.
-    /// </summary>
+    /**
+     * The document text wraps on the right side of the shape only. There is a text free area on the left side of the shape.
+     */
     public static final int RIGHT = 2;
-    /// <summary>
-    /// The document text wraps on the side of the shape that is farthest from the page margin, leaving text free area on the other side of the shape.
-    /// </summary>
+    /**
+     * The document text wraps on the side of the shape that is farthest from the page margin, leaving text free area on the other side of the shape.
+     */
     public static final int LARGEST = 3;
-    /// <summary>
-    /// Default value is <see cref="Both"/>.
-    /// </summary>
+    /**
+     * Default value is {@link com.aspose.words.WrapSide#BOTH}.
+     */
     public static final int DEFAULT = BOTH;
     
     /// <summary>

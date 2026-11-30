@@ -67,7 +67,7 @@ class MarkdownImageWriter
         if (!MarkupLanguageShapeWriter.isShapeRenderable(shape))
             return false;
 
-        // WORDSNET-22787 We don't want to get NoImage as an output, just leave inaccessible SourceFullName unchanged.
+        // FIX 22787. We don't want to get NoImage as an output, just leave inaccessible SourceFullName unchanged.
         if ((shape.getDocument().getResourceLoadingCallback() == null) && !isImageAccessible(shape))
         {
             mShape = shape;

@@ -75,7 +75,7 @@ class TxtParagraph
         String text = mStringBuilder.toString();
 
         int i = 0;
-        // WORDSNET-25529 Check hyperlink text to store it in model as HyperlinkField.
+        // FIX 25529. Check hyperlink text to store it in model as HyperlinkField.
         if (options.getDetectHyperlinks())
         {
             String uri = null;

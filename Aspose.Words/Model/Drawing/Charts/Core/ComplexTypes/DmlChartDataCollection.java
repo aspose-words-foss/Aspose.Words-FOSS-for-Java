@@ -5,7 +5,7 @@ package com.aspose.words;
 
 // ********* THIS FILE IS AUTO PORTED *********
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Iterator;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.DictionaryExtension;
@@ -25,7 +25,7 @@ class DmlChartDataCollection extends DmlExtensionListSource implements Iterable<
     {
         DmlChartDataCollection lhs = (DmlChartDataCollection)memberwiseClone();
 
-        lhs.mData = new HashMap<Integer, DmlChartData>();
+        lhs.mData = new LinkedHashMap<Integer, DmlChartData>();
         for (DmlChartData item : (Iterable<DmlChartData>) mData.values())
             lhs.add(item.deepClone());
 
@@ -119,7 +119,7 @@ class DmlChartDataCollection extends DmlExtensionListSource implements Iterable<
     /// </summary>
     DmlChartData get(int dataId) { return DictionaryExtension.getValueOrNull(mData, dataId); }
 
-    private HashMap<Integer, DmlChartData> mData = new HashMap<Integer, DmlChartData>();
+    private LinkedHashMap<Integer, DmlChartData> mData = new LinkedHashMap<Integer, DmlChartData>();
     private int mLastDataId = -1;
 
     //JAVA-added .Net MemberwiseClone emulation

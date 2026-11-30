@@ -82,13 +82,13 @@ final class TTFontFamily
         if (font != null)
             return font;
 
-        // WORDSNET-24634 In case when regular style is not available MW seems to prefer Italic over Bold or BoldItalic.
+        // FIX 24634: In case when regular style is not available MW seems to prefer Italic over Bold or BoldItalic.
         tryStyle = FontStyle.ITALIC;
         font = mFonts.get((int)tryStyle);
         if (font != null)
             return font;
 
-        // WORDSNET-25845 In this case there is only bold styles in family. We should use BoldItalic for Italic instead of Bold.
+        // FIX 25845: In this case there is only bold styles in family. We should use BoldItalic for Italic instead of Bold.
         tryStyle = style | FontStyle.BOLD;
         font = mFonts.get((int)tryStyle);
         if (font != null)

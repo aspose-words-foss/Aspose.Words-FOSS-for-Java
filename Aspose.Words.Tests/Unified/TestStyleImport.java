@@ -269,7 +269,7 @@ public class TestStyleImport extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// WORDSNET-3658 "Cannot add a style because a style with the same name already exists”
+    /// Defect 3658 (fixed) - "Cannot add a style because a style with the same name already exists”
     /// exception occurs during inserting one document into another.
     /// RK The problem occurs when destination document contains a user defined style with a name
     /// of a built in style.
@@ -295,7 +295,7 @@ public class TestStyleImport extends UnifiedTestsBase
         Paragraph para = (Paragraph)dstDoc.getChild(NodeType.PARAGRAPH, 0, true);
         msAssert.areEqual("Balloon Text\f", para.getText());
         // A new user defined style is created, because the destination document already contains a style with this name.
-        // WORDSNET-14587 All properties are expanded into direct paragraph formatting
+        // FIX 14587. All properties are expanded into direct paragraph formatting
         // and style of paragraph is changed to Normal.
         msAssert.areEqual("Normal", para.getParagraphFormat().getStyleName());
         msAssert.areEqual(StyleIdentifier.NORMAL, para.getParagraphFormat().getStyleIdentifier());
@@ -369,7 +369,7 @@ public class TestStyleImport extends UnifiedTestsBase
 
         // This run has no attributes. So "Book Antiqua (Body)" font should applied to this run.
         // Because themes are different this difference should be applied to imported paragraph style as normal font name.
-        // WORDSNET-14587 Actually, Word expands all properties into direct paragraph/run formatting and removes style from them.
+        // FIX 14587. Actually, Word expands all properties into direct paragraph/run formatting and removes style from them.
         Run run = para.getRuns().get(0);
         Style style = dst.getStyles().getByIstd(para.getParaPr().getIstd(), false);
         msAssert.areEqual("Normal", style.getName());
@@ -413,7 +413,7 @@ public class TestStyleImport extends UnifiedTestsBase
         Document src = TestUtil.open("Model\\Style\\TestJira8863.docx");
         dst.appendDocument(src, ImportFormatMode.KEEP_SOURCE_FORMATTING);
 
-        // WORDSNET-14587 Style properties had to be expanded into direct run properties.
+        // FIX 14587. Style properties had to be expanded into direct run properties.
         Paragraph para = dst.getSections().get(1).getBody().getLastParagraph();
         // The problematic run with the text "Intense".
         // The customer complains about the font is changed from 'Calibri' to 'Georgia'.
@@ -450,7 +450,7 @@ public class TestStyleImport extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// WORDSNET-10697 Test that special base styles are handled differently during style import.
+    /// WORDSNET-10697. Test that special base styles are handled differently during style import.
     /// e.g. DefaultParagraphFont.
     /// </summary>
     @Test
@@ -481,7 +481,7 @@ public class TestStyleImport extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// WORDSNET-10697 Test that styles with same original names from multiple document get reused.
+    /// WORDSNET-10697. Test that styles with same original names from multiple document get reused.
     /// </summary>
     @Test
     public void testJira11294_2() throws Exception
@@ -517,7 +517,7 @@ public class TestStyleImport extends UnifiedTestsBase
 
     /// <summary>
     /// WORDSNET-21218 Left Indent lost after Appending Document.
-    /// This issue duplicates a part of WORDSNET-20704
+    /// This issue duplicates a part of WORDSNET-20704.
     /// </summary>
     @Test
     public void test21218() throws Exception

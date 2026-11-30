@@ -6,43 +6,43 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the possible positions for a chart legend.
-/// </summary>
+/**
+ * Specifies the possible positions for a chart legend.
+ */
 public /*enum*/ final class LegendPosition
 {
     private LegendPosition(){}
     
     // Corresponds ST_LegendPos simple type (5.7.3.24).
 
-    /// <summary>
-    /// No legend will be shown for the chart.
-    /// </summary>
+    /**
+     * No legend will be shown for the chart.
+     */
     public static final int NONE = 0;
 
-    /// <summary>
-    /// Specifies that the legend shall be drawn at the bottom of the chart.
-    /// </summary>
+    /**
+     * Specifies that the legend shall be drawn at the bottom of the chart.
+     */
     public static final int BOTTOM = 1;
 
-    /// <summary>
-    /// Specifies that the legend shall be drawn at the left of the chart.
-    /// </summary>
+    /**
+     * Specifies that the legend shall be drawn at the left of the chart.
+     */
     public static final int LEFT = 2;
 
-    /// <summary>
-    /// Specifies that the legend shall be drawn at the right of the chart.
-    /// </summary>
+    /**
+     * Specifies that the legend shall be drawn at the right of the chart.
+     */
     public static final int RIGHT = 3;
 
-    /// <summary>
-    /// Specifies that the legend shall be drawn at the top of the chart.
-    /// </summary>
+    /**
+     * Specifies that the legend shall be drawn at the top of the chart.
+     */
     public static final int TOP = 4;
 
-    /// <summary>
-    /// Specifies that the legend shall be drawn at the top right of the chart.
-    /// </summary>
+    /**
+     * Specifies that the legend shall be drawn at the top right of the chart.
+     */
     public static final int TOP_RIGHT = 5;
     
     /// <summary>

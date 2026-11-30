@@ -7,15 +7,14 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Implement this interface if you want to control how Aspose.Words loads external resource when 
-/// importing a document and inserting images using <see cref="DocumentBuilder"/>.
-/// </summary>
+/**
+ * Implement this interface if you want to control how Aspose.Words loads external resource when importing a document and inserting images using {@link com.aspose.words.DocumentBuilder}.
+ */
 public interface IResourceLoadingCallback
 {
-    /// <summary>
-    /// Called when Aspose.Words loads any external resource.
-    /// </summary>
+    /**
+     * Called when Aspose.Words loads any external resource.
+     */
     public /*ResourceLoadingAction*/int resourceLoading(ResourceLoadingArgs args) throws Exception;
 }
 

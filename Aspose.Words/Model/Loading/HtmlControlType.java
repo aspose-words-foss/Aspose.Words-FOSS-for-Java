@@ -6,21 +6,25 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Type of document nodes that represent &lt;input&gt; and &lt;select&gt; elements imported from HTML.
-/// </summary>
+/**
+ * Type of document nodes that represent <input> and <select> elements imported from HTML.
+ */
 public /*enum*/ final class HtmlControlType
 {
     private HtmlControlType(){}
     
-    /// <summary>
-    /// <para>A form field.</para>
-    /// </summary>
+    /**
+     * <p>
+     * A form field.
+     * </p>
+     */
     public static final int FORM_FIELD = 0;
 
-    /// <summary>
-    /// <para>A structured document tag</para>
-    /// </summary>
+    /**
+     * <p>
+     * A structured document tag
+     * </p>
+     */
     public static final int STRUCTURED_DOCUMENT_TAG = 1;
     
     /// <summary>

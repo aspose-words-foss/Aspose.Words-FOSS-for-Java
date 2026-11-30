@@ -93,7 +93,7 @@ public abstract class CharsetMultiByteRecognizer extends CharsetRecognizer
                 //   ASCII or ISO file?  It's probably not our encoding,
                 //   but is not incompatible with our encoding, so don't give it a zero.
 
-                // WORDSNET-16775 Give commonCharCount a chance on short strings.
+                // FIX 16775. Give commonCharCount a chance on short strings.
                 confidence = 10 + commonCharCount;
             }
 
@@ -219,7 +219,7 @@ class CharsetRecog_sjis extends CharsetMultiByteRecognizer
         if (firstByte < 0)
             return false;
 
-        // WORDSNET-23607 Check allowed characters in accordance with
+        // FIX 23607. Check allowed characters in accordance with
         // https://en.wikipedia.org/wiki/Shift_JIS#With_vendor_or_JIS_X_0213_extensions
         // ASCII
         if (firstByte <= 0x80)

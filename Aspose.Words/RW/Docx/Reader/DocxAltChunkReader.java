@@ -48,7 +48,7 @@ class DocxAltChunkReader
             switch (gStringSwitchMap.of(xmlReader.getLocalName()))
             {
                 case /*"altChunk"*/1:
-                    // WORDSNET-11573 Nested altChunk element.
+                    // FIX 11573. Nested altChunk element.
                     read(reader);
                     return;
                 case /*"altChunkPr"*/2:
@@ -170,12 +170,12 @@ class DocxAltChunkReader
         }
 
         reader.addAndPushContainer(referenceContainer);
-        // WORDSNET-16659 Flush SDT to the "altchunk" reference node to preserve SDT content.
+        // FIX 16659 - Flush SDT to the "altchunk" reference node to preserve SDT content.
         // Note: Reference node will be removed after markup will be resolved.
         if (referenceContainer.getNodeType() == NodeType.PARAGRAPH)
         {
             reader.flushPendingMarkup(referenceContainer);
-            // WORDSNET-17050 Update node, which represents end of the SDT markup.
+            // FIX 17050 - Update node, which represents end of the SDT markup.
             reader.getXmlReader().setPossibleSdtEnd((Paragraph)referenceContainer);
         }
 
@@ -221,11 +221,11 @@ class DocxAltChunkReader
         {
             Document altChunkDocument = new Document(DocumentCtorMode.EMPTY_DOCUMENT_NODE);
 
-            // WORDSNET-23604 Update initial value of the list definition identifier to preserve numbering from the altChunk.
+            // FIX 23604. Update initial value of the list definition identifier to preserve numbering from the altChunk.
             ArrayList<DocxAltChunk> altChunks = docxReader.getAltChunks();
             if (altChunks.size() > 0)
             {
-                // WORDSNET-23844 Try to find a previous non-empty list definitions collection from altChunks.
+                // FIX 23844. Try to find a previous non-empty list definitions collection from altChunks.
                 ArrayList<ListDef> listDefs = null;
                 for (int i = altChunks.size() - 1; i >= 0; --i)
                 {

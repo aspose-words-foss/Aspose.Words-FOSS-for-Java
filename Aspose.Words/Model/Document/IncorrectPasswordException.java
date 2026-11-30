@@ -7,10 +7,16 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Thrown if a document is encrypted with a password and the password specified when opening the document is incorrect or missing.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/programming-with-documents/">Programming with Documents</a> documentation article.</para>
-/// </summary>
+/**
+ * Thrown if a document is encrypted with a password and the password specified when opening the document is incorrect or missing.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/programming-with-documents/">
+ * Programming with Documents
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class IncorrectPasswordException extends Exception
 {
     /// <summary>

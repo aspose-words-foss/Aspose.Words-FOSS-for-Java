@@ -13,7 +13,7 @@ import com.aspose.ms.NUnit.Framework.msAssert;
 import com.aspose.ms.System.DateTime;
 import com.aspose.ms.System.IO.MemoryStream;
 import com.aspose.DateTimeUtil;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.FileSystem;
 import com.aspose.ms.System.IO.Stream;
@@ -107,7 +107,7 @@ public class TestDocProperties extends UnifiedTestsBase
     /// <summary>
     /// A customer complained that Comments property does not work.
     ///
-    /// WORDSNET-3503 WordML import cannot deal with custom property names that contain Russian or Unicode characters.
+    /// FIX 3503 WordML import cannot deal with custom property names that contain Russian or Unicode characters.
     /// </summary>
     //JAVA: method is internalized
 	/*@Test*/
@@ -341,7 +341,7 @@ public class TestDocProperties extends UnifiedTestsBase
 	}
 
     /// <summary>
-    /// WORDSNET-395 Custom document properties are not saved.
+    /// Defect 395 (fixed) - Custom document properties are not saved.
     /// </summary>
     //JAVA: method is internalized
 	/*@Test*/
@@ -519,7 +519,7 @@ public class TestDocProperties extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// WORDSNET-6815 White spaces at the beginning and at the end are missed from DocumentProperty value.
+    /// Issue #6815 (fixed) - White spaces at the beginning and at the end are missed from DocumentProperty value.
     /// Avoided trimming of UserDefined properties.
     /// All other properties will be trimmed. this is needed to make all gold ExportImport tests work.
     /// </summary>
@@ -563,7 +563,7 @@ public class TestDocProperties extends UnifiedTestsBase
 
 
     /// <summary>
-    /// Test Jira 3721  Standard behavior of .NET collection is to throw exception on Add operation
+    /// Test Jira 3721 (Fixed) - Standard behavior of .NET collection is to throw exception on Add operation
     /// if value being added already exists.
     /// </summary>
     @Test (expectedExceptions = IllegalArgumentException.class)
@@ -746,7 +746,7 @@ public class TestDocProperties extends UnifiedTestsBase
 
     private static void assertLinkedDocumentProperties(Document doc, /*SaveFormat*/int sf)
     {
-        HashMap<String, String> nameToLinkTargetMap = new HashMap<String, String>();
+        LinkedHashMap<String, String> nameToLinkTargetMap = new LinkedHashMap<String, String>();
         msDictionary.add(nameToLinkTargetMap, "Document number", "Number");
         msDictionary.add(nameToLinkTargetMap, "RevisionInfo", "Version");
         msDictionary.add(nameToLinkTargetMap, "lifeCycleState", "State");

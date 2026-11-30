@@ -8,9 +8,9 @@ package com.aspose.words;
 import com.aspose.ms.System.IO.Stream;
 
 
-/// <summary>
-/// Defines an interface for external merger plugin that can merge Pdf documents.
-/// </summary>
+/**
+ * Defines an interface for external merger plugin that can merge Pdf documents.
+ */
 public interface IDocumentMergerPlugin
 {
     /// <summary>

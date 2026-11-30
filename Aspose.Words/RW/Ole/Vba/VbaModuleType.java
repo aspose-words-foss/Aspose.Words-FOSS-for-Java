@@ -6,33 +6,31 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the type of a model in a VBA project.
-/// </summary>
+/**
+ * Specifies the type of a model in a VBA project.
+ */
 public /*enum*/ final class VbaModuleType
 {
     private VbaModuleType(){}
     
-    /// <summary>
-    /// A type of VBA project item that specifies a module for embedded macros and programmatic access operations 
-    /// that are associated with a document.
-    /// </summary>
+    /**
+     * A type of VBA project item that specifies a module for embedded macros and programmatic access operations that are associated with a document.
+     */
     public static final int DOCUMENT_MODULE = 0;
 
-    /// <summary>
-    /// A collection of subroutines and functions.
-    /// </summary>
+    /**
+     * A collection of subroutines and functions.
+     */
     public static final int PROCEDURAL_MODULE = 1;
 
-    /// <summary>
-    /// A module that contains the definition for a new object. Each instance of a class creates a new object,
-    /// and procedures that are defined in the module become properties and methods of the object.
-    /// </summary>
+    /**
+     * A module that contains the definition for a new object. Each instance of a class creates a new object, and procedures that are defined in the module become properties and methods of the object.
+     */
     public static final int CLASS_MODULE = 2;
 
-    /// <summary>
-    /// A VBA module that extends the methods and properties of an ActiveX control that has been registered with the project.
-    /// </summary>
+    /**
+     * A VBA module that extends the methods and properties of an ActiveX control that has been registered with the project.
+     */
     public static final int DESIGNER_MODULE = 3;
     
     /// <summary>

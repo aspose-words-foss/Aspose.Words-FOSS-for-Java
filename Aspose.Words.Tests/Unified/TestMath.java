@@ -1161,7 +1161,7 @@ public class TestMath extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Part of WORDSNET-14602
+    /// Part of WORDSNET-14602.
     /// All child Office Math have Inline DisplayType and Inline Justification.
     /// </summary>
     @Test
@@ -1178,7 +1178,7 @@ public class TestMath extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Part of WORDSNET-14602
+    /// Part of WORDSNET-14602.
     /// Tests get/set oMath Justification.
     /// </summary>
     @Test
@@ -1212,7 +1212,7 @@ public class TestMath extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Part of WORDSNET-14602
+    /// Part of WORDSNET-14602.
     /// </summary>
     @Test (expectedExceptions = IllegalArgumentException.class, expectedExceptionsMessageRegExp = "\\QDisplayType cannot be changed for the nested Office Math. Please, check the parent node type to make sure it is top level Office Math.\\E")
     public void testSetDisplayTypeForNestedOMath() throws Exception
@@ -1235,7 +1235,7 @@ public class TestMath extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Part of WORDSNET-14602
+    /// Part of WORDSNET-14602.
     /// Test how the OMath siblings were proceed upon changing the <see cref="OfficeMath.DisplayType"/> to Inline.
     /// </summary>
     @Test
@@ -1260,7 +1260,7 @@ public class TestMath extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Part of WORDSNET-14602
+    /// Part of WORDSNET-14602.
     /// Test how the OMath siblings were proceed upon changing the <see cref="OfficeMath.DisplayType"/> to Display.
     /// </summary>
     @Test
@@ -1284,7 +1284,7 @@ public class TestMath extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Part of WORDSNET-14602
+    /// Part of WORDSNET-14602.
     /// </summary>
     @Test (expectedExceptions = IllegalArgumentException.class, expectedExceptionsMessageRegExp = "\\QJustification cannot be set to the Office Math displayed inline with text. Please, use OfficeMath.DisplayType property to change OfficeMathDisplayType.\\E")
     public void testOMathJustificationA() throws Exception
@@ -1304,7 +1304,7 @@ public class TestMath extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Part of WORDSNET-14602
+    /// Part of WORDSNET-14602.
     /// </summary>
     @Test (expectedExceptions = IllegalArgumentException.class, expectedExceptionsMessageRegExp = "\\QInline justification cannot be set to the Office Math displayed on its own line. Please, use OfficeMath.DisplayType property to change OfficeMathDisplayType.\\E")
     public void testOMathJustificationB() throws Exception

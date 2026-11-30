@@ -749,7 +749,7 @@ public class TestShapeOther extends UnifiedTestsBase
 
 
     /// <summary>
-    /// WORDSNET-52 romeok - Duplicating floating images and shapes during mail merge problems.
+    /// Defect 52 (fixed) romeok - Duplicating floating images and shapes during mail merge problems.
     /// Shape ids were not recalculated and copying floating shapes created a mess of course.
     /// </summary>
     //JAVA: method is internalized
@@ -803,7 +803,7 @@ public class TestShapeOther extends UnifiedTestsBase
 
 
     /// <summary>
-    /// WORDSNET-584 Inserted images make resulting document much larger.
+    /// Defect 584 (fixed) - Inserted images make resulting document much larger.
     /// This was because all raster images
     /// were written as png. Now changed so it looks for the original image format. If the original
     /// image format is jpeg, writes as jpeg, otherwise writes as png.
@@ -861,7 +861,7 @@ public class TestShapeOther extends UnifiedTestsBase
 
 
     /// <summary>
-    /// WORDSNET-1508 Over 1024 shapes results in invalid DOC file.
+    /// Defect 1508 (fixed) - Over 1024 shapes results in invalid DOC file.
     /// </summary>
     /// <param name="lf"></param>
     //JAVA: method is internalized
@@ -967,7 +967,7 @@ public class TestShapeOther extends UnifiedTestsBase
 
 
     /// <summary>
-    /// WORDSNET 7021 Doc to PDF conversion issue with image rendering.
+    /// WORDSNET-7021 Doc to PDF conversion issue with image rendering.
     /// The problem occurred because there is negative angle (-90).
     /// Fixed by processing this angle.
     /// </summary>

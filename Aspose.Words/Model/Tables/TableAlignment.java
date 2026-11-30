@@ -7,24 +7,24 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies alignment for an inline table.
-/// </summary>
+/**
+ * Specifies alignment for an inline table.
+ */
 public /*enum*/ final class TableAlignment
 {
     private TableAlignment(){}
     
-    /// <summary>
-    /// The table is aligned to the left.
-    /// </summary>
+    /**
+     * The table is aligned to the left.
+     */
     public static final int LEFT = 0;
-    /// <summary>
-    /// The table is centered.
-    /// </summary>
+    /**
+     * The table is centered.
+     */
     public static final int CENTER = 1;
-    /// <summary>
-    /// The table is aligned to the right.
-    /// </summary>
+    /**
+     * The table is aligned to the right.
+     */
     public static final int RIGHT = 2;
     
     /// <summary>

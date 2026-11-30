@@ -62,7 +62,7 @@ import com.aspose.ms.System.IO.MemoryStream;
 
         Shape shape = (Shape)context.getShapeById(shapeId);
 
-        // WORDSNET-11823 If there is no shape with the specified in OLE control 'id', MS Word creates new one from the scratch.
+        // FIX 11823. If there is no shape with the specified in OLE control 'id', MS Word creates new one from the scratch.
         if (shape == null)
         {
             shape = new Shape(context.getDocument());
@@ -282,7 +282,7 @@ import com.aspose.ms.System.IO.MemoryStream;
                     shapeId = reader.getValue();
                     break;
                 case /*"DrawAspect"*/17:
-                    // WORDSNET-7946 DrawAspect is changed from Icon to Content. In fact the value is "icon" in the file,
+                    // FIX 7946 DrawAspect is changed from Icon to Content. In fact the value is "icon" in the file,
                     // this is incorrect according to the OOXML schema, but let's read it as MS Word does.
                     isOleIcon = (StringUtil.equalsIgnoreCase(reader.getValue(), "Icon"));
                     break;
@@ -341,7 +341,7 @@ import com.aspose.ms.System.IO.MemoryStream;
             NrxDocumentReaderBase ooxmlContext = ms.as(context, NrxDocumentReaderBase.class);
             String effectiveId = StringUtil.hasChars(relId) ? relId : objectId;
 
-            // WORDSNET-24477 Ignore embedded OLE objects according to settings.
+            // FIX 24477. Ignore embedded OLE objects according to settings.
             if ((ooxmlContext == null) || !ooxmlContext.getLoadOptions().getIgnoreOleData())
             {
                 IEmbeddedObject embeddedObject = context.getEmbeddedObject(effectiveId);

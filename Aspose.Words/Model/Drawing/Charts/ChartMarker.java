@@ -14,13 +14,16 @@ import com.aspose.ConvertUtilCore;
 import com.aspose.MathUtil;
 
 
-/// <summary>
-/// Represents a chart data marker.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a> documentation article.</para>
-/// </summary>
-/// <dev>
-/// Represents 5.7.2.106 marker (Marker) element.
-/// </dev>
+/**
+ * Represents a chart data marker.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ChartMarker implements IChartFormatSource, Cloneable
 {
     ChartMarker(DmlChart chart)
@@ -53,6 +56,10 @@ public class ChartMarker implements IChartFormatSource, Cloneable
 
     //>>>>>>>> #region  IChartFormatSource implementation
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/materializeSpPr()
     {
@@ -67,24 +74,52 @@ public class ChartMarker implements IChartFormatSource, Cloneable
         mMarkerPr.setProperty(DmlChartMarkerAttr.SP_PR, spPr);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IChartFormatSource.*/isFillSupported() { return true; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlFill /*IChartFormatSource.*/getFill() { return getSpPr().getFill(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setFill(DmlFill value) { getSpPr().setFill(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlOutline /*IChartFormatSource.*/getOutline() { return getSpPr().getOutline(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setOutline(DmlOutline value) { getSpPr().setOutline(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ChartShapeType*/int /*IChartFormatSource.*/getShapeType()
     {
         return ChartShapeType.DEFAULT;
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setShapeType(/*ChartShapeType*/int value)
     {
@@ -92,18 +127,33 @@ public class ChartMarker implements IChartFormatSource, Cloneable
             throw new IllegalStateException("Cannot change the shape type of this chart element.");
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public IThemeProvider /*IChartFormatSource.*/getThemeProvider() { return mThemeProvider; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IChartFormatSource.*/isFormatDefined() { return mMarkerPr.isPropertySpecified(DmlChartMarkerAttr.SP_PR) && !getSpPr().isEmpty(); }
 
     //<<<<<<<< #endregion 
 
-    /// <summary>
-    /// Gets or sets chart marker symbol.
-    /// </summary>
+    /**
+     * Gets chart marker symbol.
+     *
+     * @return Chart marker symbol. The returned value is one of {@link com.aspose.words.MarkerSymbol} constants.
+     */
     public /*MarkerSymbol*/int getSymbol() { return (/*MarkerSymbol*/Integer)mMarkerPr.getProperty(DmlChartMarkerAttr.SYMBOL); }
+    /**
+     * Sets chart marker symbol.
+     *
+     * @param value Chart marker symbol. The value must be one of {@link com.aspose.words.MarkerSymbol} constants.
+     */
     public void setSymbol(/*MarkerSymbol*/int value)
     {
         boolean needApplyStyle = (getSymbol() == MarkerSymbol.NONE) && (value != MarkerSymbol.NONE);
@@ -128,11 +178,17 @@ public class ChartMarker implements IChartFormatSource, Cloneable
         }
     }
 
-    /// <summary>
-    /// Gets or sets chart marker size.
-    /// Default value is 7.
-    /// </summary>
+    /**
+     * Gets chart marker size. Default value is 7.
+     *
+     * @return Chart marker size.
+     */
     public int getSize() { return (/*int*/Integer)mMarkerPr.getProperty(DmlChartMarkerAttr.SIZE); }
+    /**
+     * Sets chart marker size. Default value is 7.
+     *
+     * @param value Chart marker size.
+     */
     public void setSize(int value)
     {
         // Value cannot be less than 2 and more than 72
@@ -142,9 +198,11 @@ public class ChartMarker implements IChartFormatSource, Cloneable
             throw new IllegalArgumentException("Marker size has to be in range from 2 to 72.");
     }
 
-    /// <summary>
-    /// Provides access to fill and line formatting of this marker.
-    /// </summary>
+    /**
+     * Provides access to fill and line formatting of this marker.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartFormat} value.
+     */
     public ChartFormat getFormat()
     {
         if (mFormat == null)

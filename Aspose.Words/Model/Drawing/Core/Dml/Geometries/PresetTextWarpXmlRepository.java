@@ -6,7 +6,7 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import com.aspose.DictionaryExtension;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.IO.StreamReader;
 import com.aspose.ms.System.msString;
 import com.aspose.ms.System.StringComparison;
@@ -28,7 +28,7 @@ class PresetTextWarpXmlRepository implements IPresetTextWarpXmlRepository
     	}
     }
 
-    private static HashMap<String, String> loadPresetTextWarpXml() throws Exception
+    private static LinkedHashMap<String, String> loadPresetTextWarpXml() throws Exception
     {
         final String RESOURCE_NAME = "Aspose.Words.Resources.PresetTextWarpDefinitions.xml";
 
@@ -36,7 +36,7 @@ class PresetTextWarpXmlRepository implements IPresetTextWarpXmlRepository
         try /*JAVA: was using*/
         {
             // There are about 188 standard preset shapes.
-            HashMap<String, String> result = new HashMap<String, String>(190);
+            LinkedHashMap<String, String> result = new LinkedHashMap<String, String>(190);
 
             skipHeader(sr);
 
@@ -76,7 +76,7 @@ class PresetTextWarpXmlRepository implements IPresetTextWarpXmlRepository
     /// Provides access to the XML definitions of preset geometries.
     /// Initialized and loaded on first access.
     /// </summary>
-    private static HashMap<String, String> getPresetXmls() throws Exception
+    private static LinkedHashMap<String, String> getPresetXmls() throws Exception
     {
         // double-checked locking pattern.
         if (gXmlCache == null)
@@ -93,6 +93,6 @@ class PresetTextWarpXmlRepository implements IPresetTextWarpXmlRepository
 
     private static /*final*/ Object G_XML_CACHE_SYNC_ROOT = new Object();
     //JAVA: volatile modifier is added to static field with purpose to double-check pattern work in java.
-    private static volatile HashMap<String, String> gXmlCache;
+    private static volatile LinkedHashMap<String, String> gXmlCache;
 }
 

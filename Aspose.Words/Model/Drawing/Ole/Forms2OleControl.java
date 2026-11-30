@@ -18,10 +18,16 @@ import com.aspose.ConvertUtilCore;
 import com.aspose.ms.System.Guid;
 
 
-/// <summary>
-/// Represents Microsoft Forms 2.0 OLE control.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-ole-objects/">Working with Ole Objects</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents Microsoft Forms 2.0 OLE control.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-ole-objects/">
+ * Working with Ole Objects
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public abstract class Forms2OleControl extends OleControl
 {
     /// <summary>
@@ -89,7 +95,7 @@ public abstract class Forms2OleControl extends OleControl
     /*override*/ void read(MemoryStorage storage) throws Exception
     {
         MemoryStream contentsStream = storage.getStreamZeroPositioned("contents");
-        // WORDSNET-18787 Check ActiveX control has content stream.
+        // FIX 18787. Check ActiveX control has content stream.
         if (contentsStream != null)
             read(new BinaryReader(contentsStream));
     }
@@ -168,24 +174,32 @@ public abstract class Forms2OleControl extends OleControl
             setVariousPropertiesBits(getVariousPropertiesBits() & (~bits));
     }
 
-    /// <summary>
-    /// Gets or sets a Caption property of the control.
-    /// Default value is an empty string.
-    /// </summary>
+    /**
+     * Gets a Caption property of the control. Default value is an empty string.
+     *
+     * @return A Caption property of the control.
+     */
     public String getCaption() { return (String)Pr.fetchAttr(Forms2Attr.CAPTION); }
+    /**
+     * Sets a Caption property of the control. Default value is an empty string.
+     *
+     * @param value A Caption property of the control.
+     */
     public void setCaption(String value) { Pr.setAttr(Forms2Attr.CAPTION, value); }
 
-    /// <summary>
-    /// Gets underlying Value property which often represents control state.
-    /// For example checked option button has '1' value while unchecked has '0'.
-    /// Default value is an empty string.
-    /// </summary>
+    /**
+     * Gets underlying Value property which often represents control state. For example checked option button has '1' value while unchecked has '0'. Default value is an empty string.
+     *
+     * @return Underlying Value property which often represents control state.
+     */
     public String getValue() { return (String)Pr.fetchAttr(Forms2Attr.VALUE); }
     void setValue(String value) { Pr.setAttr(Forms2Attr.VALUE, value); }
 
-    /// <summary>
-    /// Returns <c>true</c> if control is in enabled state.
-    /// </summary>
+    /**
+     * Returns {@code true} if control is in enabled state.
+     *
+     * @return {@code true} if control is in enabled state.
+     */
     public boolean getEnabled() { return getVariablePropertiesBitsField(VariousPropertiesBits.ENABLED); }
     void setEnabled(boolean value) { setVariablePropertiesBitsField(VariousPropertiesBits.ENABLED, value); }
 
@@ -201,23 +215,40 @@ public abstract class Forms2OleControl extends OleControl
     boolean getSelectionMargin() { return getVariablePropertiesBitsField(VariousPropertiesBits.SELECTION_MARGIN); }
     void setSelectionMargin(boolean value) { setVariablePropertiesBitsField(VariousPropertiesBits.SELECTION_MARGIN, value); }
 
-    /// <summary>
-    /// Gets collection of immediate child controls.
-    /// </summary>
-    /// <remarks>Returns <c>null</c> if this control can not have children.</remarks>
+    /**
+     * Gets collection of immediate child controls.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Returns {@code null} if this control can not have children.
+     * </p>
+     *
+     * @return Collection of immediate child controls.
+     */
     public /*virtual*/ Forms2OleControlCollection getChildNodes() { return null; }
 
-    /// <summary>
-    /// Gets type of Forms 2.0 control.
-    /// </summary>
+    /**
+     * Gets type of Forms 2.0 control.
+     *
+     * @return Type of Forms 2.0 control. The returned value is one of {@link com.aspose.words.Forms2OleControlType} constants.
+     */
     
     public abstract /*Forms2OleControlType*/int getType();
 
-    /// <summary>
-    /// Gets or sets a string that specifies a group of mutually exclusive controls.
-    /// The default value is an empty string.
-    /// </summary>
+    /**
+     * Gets a string that specifies a group of mutually exclusive controls. The default value is an empty string.
+     *
+     * @return A string that specifies a group of mutually exclusive controls.
+     */
     public String getGroupName() { return (String)Pr.fetchAttr(Forms2Attr.GROUP_NAME); }
+    /**
+     * Sets a string that specifies a group of mutually exclusive controls. The default value is an empty string.
+     *
+     * @param value A string that specifies a group of mutually exclusive controls.
+     */
     public void setGroupName(String value)
     {
         ArgumentUtil.checkNotNull(value, "GroupName");
@@ -292,18 +323,30 @@ public abstract class Forms2OleControl extends OleControl
     boolean getAutoSize() { return (/*boolean*/Boolean)Pr.fetchAttr(Forms2Attr.AUTO_SIZE); }
     void setAutoSize(boolean value) {Pr.setAttr(Forms2Attr.AUTO_SIZE, value);}
 
-    /// <summary>
-    /// Gets or sets a foreground color of the control.
-    /// The default value depends on a type of the control.
-    /// </summary>
+    /**
+     * Gets a foreground color of the control. The default value depends on a type of the control.
+     *
+     * @return A foreground color of the control.
+     */
     public Color getForeColor() { return getForeColorInternal().getColor(); }
+    /**
+     * Sets a foreground color of the control. The default value depends on a type of the control.
+     *
+     * @param value A foreground color of the control.
+     */
     public void setForeColor(Color value) { setForeColorInternal(OleColor.fromColor(value)); }
 
-    /// <summary>
-    /// Gets or sets a background color of the control.
-    /// The default value depends on a type of the control.
-    /// </summary>
+    /**
+     * Gets a background color of the control. The default value depends on a type of the control.
+     *
+     * @return A background color of the control.
+     */
     public Color getBackColor() { return getBackColorInternal().getColor(); }
+    /**
+     * Sets a background color of the control. The default value depends on a type of the control.
+     *
+     * @param value A background color of the control.
+     */
     public void setBackColor(Color value) { setBackColorInternal(OleColor.fromColor(value)); }
 
     /// <summary>
@@ -352,26 +395,30 @@ public abstract class Forms2OleControl extends OleControl
     void setSitePosition(OlePosition value) { Pr.setAttr(Forms2Attr.SITE_POSITION, value); }
 
 
-    /// <summary>
-    /// Gets or sets a width of the control in points.
-    /// </summary>
-    /// <dev>
-    /// Actually, Forms2OleControl keeps this value as integer, measured in HIMETRIC internally.
-    /// See <see cref="OleSize"/> and <seealso cref="OlePosition"/> for details. So, the value of this property is
-    /// converted from Points to HIMETRICs in setter and vise versa in getter. Note, such conversion can lead to mismatch
-    /// in values of setter and getter due to rounding errors. Cannot completely understand rounding algorithm of
-    /// Word in GUI and also cannot find it in VBA. So, for a moment, just round up it with 2 digits precision.
-    /// </dev>
+    /**
+     * Gets a width of the control in points.
+     *
+     * @return A width of the control in points.
+     */
     public double getWidth() { return msMath.round(ConvertUtilCore.himetricToPoint(getSize().getWidth()), 2); }
+    /**
+     * Sets a width of the control in points.
+     *
+     * @param value A width of the control in points.
+     */
     public void setWidth(double value) { setSize(new OleSize(ConvertUtilCore.pointToHimetricInt(value), getSize().getHeight())); }
 
-    /// <summary>
-    /// Gets or sets a height of the control in points.
-    /// </summary>
-    /// <dev>
-    /// See additional explanation in <see cref="Width"/> property.
-    /// </dev>
+    /**
+     * Gets a height of the control in points.
+     *
+     * @return A height of the control in points.
+     */
     public double getHeight() { return msMath.round(ConvertUtilCore.himetricToPoint(getSize().getHeight()), 2); }
+    /**
+     * Sets a height of the control in points.
+     *
+     * @param value A height of the control in points.
+     */
     public void setHeight(double value) { setSize(new OleSize(getSize().getWidth(), ConvertUtilCore.pointToHimetricInt(value))); }
 
     /// <summary>
@@ -431,14 +478,18 @@ public abstract class Forms2OleControl extends OleControl
     boolean getTakeFocusOnClick() { return (/*boolean*/Boolean)Pr.fetchAttr(Forms2Attr.TAKE_FOCUS_ON_CLICK); }
     void setTakeFocusOnClick(boolean value) { Pr.setAttr(Forms2Attr.TAKE_FOCUS_ON_CLICK, value); }
 
-    /// <summary>
-    /// Gets a UserType of the control.
-    /// </summary>
+    /**
+     * Gets a UserType of the control.
+     *
+     * @return A UserType of the control.
+     */
     protected /*override*/ String getUserType() { return msString.format("Microsoft Forms 2.0 {0}", OleUtil.toString(getType())); }
 
-    /// <summary>
-    /// Gets a ProgId of the control.
-    /// </summary>
+    /**
+     * Gets a ProgId of the control.
+     *
+     * @return A ProgId of the control.
+     */
     protected /*override*/ String getProgId() { return getProgId(getType()); }
 
     /// <summary>

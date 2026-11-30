@@ -11,10 +11,16 @@ import com.aspose.ms.System.Globalization.msCultureInfo;
 import com.aspose.ArgumentUtil;
 
 
-/// <summary>
-/// Represents options to control field handling in a document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents options to control field handling in a document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public final class FieldOptions
 {
     /// <summary>
@@ -26,109 +32,330 @@ public final class FieldOptions
         mDocument = document;
     }
 
-    /// <summary>
-    /// Specifies what culture to use to format the field result.
-    /// </summary>
-    /// <remarks>
-    /// <para>By default, the culture of the current thread is used.</para>
-    /// <para>The setting affects only date/time fields with \\@ format switch.</para>
-    /// </remarks>
-    public /*FieldUpdateCultureSource*/int getFieldUpdateCultureSource() { return mFieldUpdateCultureSource; }; public void setFieldUpdateCultureSource(/*FieldUpdateCultureSource*/int value) { mFieldUpdateCultureSource = value; };
+    /**
+     * Specifies what culture to use to format the field result.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * By default, the culture of the current thread is used.
+     * </p>
+     * <p>
+     * The setting affects only date/time fields with \\@ format switch.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.FieldUpdateCultureSource} constants.
+     */
+    public /*FieldUpdateCultureSource*/int getFieldUpdateCultureSource() { return mFieldUpdateCultureSource; };
+    /**
+     * Specifies what culture to use to format the field result.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * By default, the culture of the current thread is used.
+     * </p>
+     * <p>
+     * The setting affects only date/time fields with \\@ format switch.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.FieldUpdateCultureSource} constants.
+     */
+    public void setFieldUpdateCultureSource(/*FieldUpdateCultureSource*/int value) { mFieldUpdateCultureSource = value; };
 
     private /*FieldUpdateCultureSource*/int mFieldUpdateCultureSource;
 
-    /// <summary>
-    /// Gets or sets a provider that returns a culture object specific for each particular field.
-    /// </summary>
-    /// <remarks>
-    /// <para>The provider is requested when the value of <see cref="FieldUpdateCultureSource"/> is <see cref="FieldUpdateCultureSource.FieldCode"/>.</para>
-    /// <para>If the provider is present, then the culture object it returns is used for the field update. Otherwise, a system culture is used.</para>
-    /// </remarks>
-    public IFieldUpdateCultureProvider getFieldUpdateCultureProvider() { return mFieldUpdateCultureProvider; }; public void setFieldUpdateCultureProvider(IFieldUpdateCultureProvider value) { mFieldUpdateCultureProvider = value; };
+    /**
+     * Gets a provider that returns a culture object specific for each particular field.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The provider is requested when the value of {@link com.aspose.words.FieldOptions#getFieldUpdateCultureSource()} / {@link com.aspose.words.FieldOptions#setFieldUpdateCultureSource(int)} is {@link com.aspose.words.FieldUpdateCultureSource#FIELD_CODE}.
+     * </p>
+     * <p>
+     * If the provider is present, then the culture object it returns is used for the field update. Otherwise, a system culture is used.
+     * </p>
+     * </p>
+     *
+     * @return A provider that returns a culture object specific for each particular field.
+     */
+    public IFieldUpdateCultureProvider getFieldUpdateCultureProvider() { return mFieldUpdateCultureProvider; };
+    /**
+     * Sets a provider that returns a culture object specific for each particular field.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The provider is requested when the value of {@link com.aspose.words.FieldOptions#getFieldUpdateCultureSource()} / {@link com.aspose.words.FieldOptions#setFieldUpdateCultureSource(int)} is {@link com.aspose.words.FieldUpdateCultureSource#FIELD_CODE}.
+     * </p>
+     * <p>
+     * If the provider is present, then the culture object it returns is used for the field update. Otherwise, a system culture is used.
+     * </p>
+     * </p>
+     *
+     * @param value A provider that returns a culture object specific for each particular field.
+     */
+    public void setFieldUpdateCultureProvider(IFieldUpdateCultureProvider value) { mFieldUpdateCultureProvider = value; };
 
     private IFieldUpdateCultureProvider mFieldUpdateCultureProvider;
 
-    /// <summary>
-    /// Gets or sets the value indicating whether bidirectional text is fully supported during field update or not.
-    /// </summary>
-    /// <remarks>
-    /// <para>When this property is set to <c>true</c>, additional steps are performed to produce Right-To-Left language
-    /// (i.e. Arabic or Hebrew) compatible field result during its update.</para>
-    /// <para>When this property is set to <c>false</c> and Right-To-Left language is used, correctness of field result
-    /// after its update is not guaranteed.</para>
-    /// <para>The default value is <c>false</c>.</para>
-    /// </remarks>
-    public boolean isBidiTextSupportedOnUpdate() { return mIsBidiTextSupportedOnUpdate; }; public void isBidiTextSupportedOnUpdate(boolean value) { mIsBidiTextSupportedOnUpdate = value; };
+    /**
+     * Gets the value indicating whether bidirectional text is fully supported during field update or not.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When this property is set to {@code true}, additional steps are performed to produce Right-To-Left language (i.e. Arabic or Hebrew) compatible field result during its update.
+     * </p>
+     * <p>
+     * When this property is set to {@code false} and Right-To-Left language is used, correctness of field result after its update is not guaranteed.
+     * </p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @return The value indicating whether bidirectional text is fully supported during field update or not.
+     */
+    public boolean isBidiTextSupportedOnUpdate() { return mIsBidiTextSupportedOnUpdate; };
+    /**
+     * Sets the value indicating whether bidirectional text is fully supported during field update or not.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When this property is set to {@code true}, additional steps are performed to produce Right-To-Left language (i.e. Arabic or Hebrew) compatible field result during its update.
+     * </p>
+     * <p>
+     * When this property is set to {@code false} and Right-To-Left language is used, correctness of field result after its update is not guaranteed.
+     * </p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @param value The value indicating whether bidirectional text is fully supported during field update or not.
+     */
+    public void isBidiTextSupportedOnUpdate(boolean value) { mIsBidiTextSupportedOnUpdate = value; };
 
     private boolean mIsBidiTextSupportedOnUpdate;
 
-    /// <summary>
-    /// Gets or sets the respondent to user prompts during field update.
-    /// </summary>
-    /// <remarks>
-    /// <para>If the value of this property is set to <c>null</c>, the fields that require user response on prompting
-    /// (such as <see cref="FieldAsk"/> or <see cref="FieldFillIn"/>) are not updated.</para>
-    /// <para>The default value is <c>null</c>.</para>
-    /// </remarks>
-    public IFieldUserPromptRespondent getUserPromptRespondent() { return mUserPromptRespondent; }; public void setUserPromptRespondent(IFieldUserPromptRespondent value) { mUserPromptRespondent = value; };
+    /**
+     * Gets the respondent to user prompts during field update.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If the value of this property is set to {@code null}, the fields that require user response on prompting (such as {@link com.aspose.words.FieldAsk} or {@link com.aspose.words.FieldFillIn}) are not updated.
+     * </p>
+     * <p>
+     * The default value is {@code null}.
+     * </p>
+     * </p>
+     *
+     * @return The respondent to user prompts during field update.
+     */
+    public IFieldUserPromptRespondent getUserPromptRespondent() { return mUserPromptRespondent; };
+    /**
+     * Sets the respondent to user prompts during field update.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If the value of this property is set to {@code null}, the fields that require user response on prompting (such as {@link com.aspose.words.FieldAsk} or {@link com.aspose.words.FieldFillIn}) are not updated.
+     * </p>
+     * <p>
+     * The default value is {@code null}.
+     * </p>
+     * </p>
+     *
+     * @param value The respondent to user prompts during field update.
+     */
+    public void setUserPromptRespondent(IFieldUserPromptRespondent value) { mUserPromptRespondent = value; };
 
     private IFieldUserPromptRespondent mUserPromptRespondent;
 
-    /// <summary>
-    /// Gets or sets the field comparison expressions evaluator.
-    /// </summary>
-    /// <seealso cref="IComparisonExpressionEvaluator"/>
-    public IComparisonExpressionEvaluator getComparisonExpressionEvaluator() { return mComparisonExpressionEvaluator; }; public void setComparisonExpressionEvaluator(IComparisonExpressionEvaluator value) { mComparisonExpressionEvaluator = value; };
+    /**
+     * Gets the field comparison expressions evaluator.
+     *
+     * @see com.aspose.words.IComparisonExpressionEvaluator
+     * @return The field comparison expressions evaluator.
+     */
+    public IComparisonExpressionEvaluator getComparisonExpressionEvaluator() { return mComparisonExpressionEvaluator; };
+    /**
+     * Sets the field comparison expressions evaluator.
+     *
+     * @see com.aspose.words.IComparisonExpressionEvaluator
+     * @param value The field comparison expressions evaluator.
+     */
+    public void setComparisonExpressionEvaluator(IComparisonExpressionEvaluator value) { mComparisonExpressionEvaluator = value; };
 
     private IComparisonExpressionEvaluator mComparisonExpressionEvaluator;
 
-    /// <summary>
-    /// Gets or sets default document author's name. If author's name is already specified in built-in document properties,
-    /// this option is not considered.
-    /// </summary>
-    public String getDefaultDocumentAuthor() { return mDefaultDocumentAuthor; }; public void setDefaultDocumentAuthor(String value) { mDefaultDocumentAuthor = value; };
+    /**
+     * Gets default document author's name. If author's name is already specified in built-in document properties, this option is not considered.
+     *
+     * @return Default document author's name.
+     */
+    public String getDefaultDocumentAuthor() { return mDefaultDocumentAuthor; };
+    /**
+     * Sets default document author's name. If author's name is already specified in built-in document properties, this option is not considered.
+     *
+     * @param value Default document author's name.
+     */
+    public void setDefaultDocumentAuthor(String value) { mDefaultDocumentAuthor = value; };
 
     private String mDefaultDocumentAuthor;
 
-    /// <summary>
-    /// Gets or sets custom style separator for the \t switch in <see cref="FieldToc"/> field.
-    /// </summary>
-    /// <remarks>
-    /// By default, custom styles defined by the \t switch in the <see cref="FieldToc"/> field are separated by a delimiter taken from the current culture.
-    /// This property overrides that behaviour by specifying a user defined delimiter.
-    /// </remarks>
-    public String getCustomTocStyleSeparator() { return mCustomTocStyleSeparator; }; public void setCustomTocStyleSeparator(String value) { mCustomTocStyleSeparator = value; };
+    /**
+     * Gets custom style separator for the \t switch in {@link com.aspose.words.FieldToc} field.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * By default, custom styles defined by the \t switch in the {@link com.aspose.words.FieldToc} field are separated by a delimiter taken from the current culture. This property overrides that behaviour by specifying a user defined delimiter.
+     * </p>
+     *
+     * @return Custom style separator for the \t switch in {@link com.aspose.words.FieldToc} field.
+     */
+    public String getCustomTocStyleSeparator() { return mCustomTocStyleSeparator; };
+    /**
+     * Sets custom style separator for the \t switch in {@link com.aspose.words.FieldToc} field.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * By default, custom styles defined by the \t switch in the {@link com.aspose.words.FieldToc} field are separated by a delimiter taken from the current culture. This property overrides that behaviour by specifying a user defined delimiter.
+     * </p>
+     *
+     * @param value Custom style separator for the \t switch in {@link com.aspose.words.FieldToc} field.
+     */
+    public void setCustomTocStyleSeparator(String value) { mCustomTocStyleSeparator = value; };
 
     private String mCustomTocStyleSeparator;
 
-    /// <summary>
-    /// Gets or sets the value indicating whether legacy (early than AW 13.10) number format for fields is enabled or not.
-    /// </summary>
-    /// <remarks>
-    /// <para>When this property is set to <c>true</c>, template symbol "#" worked as in .net:
-    /// Replaces the pound sign with the corresponding digit if one is present; otherwise, no symbols appears in the result string.</para>
-    /// <para>When this property is set to <c>false</c>, template symbol "#" works as MS Word:
-    /// This format item specifies the requisite numeric places to display in the result.
-    /// If the result does not include a digit in that place, MS Word displays a space. For example, { = 9 + 6 \# $### } displays $ 15.</para>
-    /// <para>The default value is <c>false</c>.</para>
-    /// </remarks>
-    public boolean getLegacyNumberFormat() { return mLegacyNumberFormat; }; public void setLegacyNumberFormat(boolean value) { mLegacyNumberFormat = value; };
+    /**
+     * Gets the value indicating whether legacy (early than AW 13.10) number format for fields is enabled or not.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When this property is set to {@code true}, template symbol "#" worked as in .net: Replaces the pound sign with the corresponding digit if one is present; otherwise, no symbols appears in the result string.
+     * </p>
+     * <p>
+     * When this property is set to {@code false}, template symbol "#" works as MS Word: This format item specifies the requisite numeric places to display in the result. If the result does not include a digit in that place, MS Word displays a space. For example, { = 9 + 6 \# $### } displays $ 15.
+     * </p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @return The value indicating whether legacy (early than AW 13.10) number format for fields is enabled or not.
+     */
+    public boolean getLegacyNumberFormat() { return mLegacyNumberFormat; };
+    /**
+     * Sets the value indicating whether legacy (early than AW 13.10) number format for fields is enabled or not.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When this property is set to {@code true}, template symbol "#" worked as in .net: Replaces the pound sign with the corresponding digit if one is present; otherwise, no symbols appears in the result string.
+     * </p>
+     * <p>
+     * When this property is set to {@code false}, template symbol "#" works as MS Word: This format item specifies the requisite numeric places to display in the result. If the result does not include a digit in that place, MS Word displays a space. For example, { = 9 + 6 \# $### } displays $ 15.
+     * </p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @param value The value indicating whether legacy (early than AW 13.10) number format for fields is enabled or not.
+     */
+    public void setLegacyNumberFormat(boolean value) { mLegacyNumberFormat = value; };
 
     private boolean mLegacyNumberFormat;
 
-    /// <summary>
-    ///  Gets or sets the value indicating that number format is parsed using invariant culture or not
-    /// </summary>
-    /// <remarks>
-    /// <para>
-    /// When this property is set to <c>true</c>, number format is taken from an invariant culture.
-    /// </para>
-    /// <para>
-    /// When this property is set to <c>false</c>, number format is taken from the current thread's culture.
-    /// </para>
-    /// <para>The default value is <c>false</c>.</para>
-    /// </remarks>
-    public boolean getUseInvariantCultureNumberFormat() { return mUseInvariantCultureNumberFormat; }; public void setUseInvariantCultureNumberFormat(boolean value) { mUseInvariantCultureNumberFormat = value; };
+    /**
+     * Gets the value indicating that number format is parsed using invariant culture or not
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When this property is set to {@code true}, number format is taken from an invariant culture.
+     * </p>
+     * <p>
+     * When this property is set to {@code false}, number format is taken from the current thread's culture.
+     * </p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @return The value indicating that number format is parsed using invariant culture or not
+     */
+    public boolean getUseInvariantCultureNumberFormat() { return mUseInvariantCultureNumberFormat; };
+    /**
+     * Sets the value indicating that number format is parsed using invariant culture or not
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When this property is set to {@code true}, number format is taken from an invariant culture.
+     * </p>
+     * <p>
+     * When this property is set to {@code false}, number format is taken from the current thread's culture.
+     * </p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @param value The value indicating that number format is parsed using invariant culture or not
+     */
+    public void setUseInvariantCultureNumberFormat(boolean value) { mUseInvariantCultureNumberFormat = value; };
 
     private boolean mUseInvariantCultureNumberFormat;
 
@@ -140,28 +367,64 @@ public final class FieldOptions
         return options;
     }
 
-    /// <summary>
-    /// Gets or set custom barcode generator.
-    /// </summary>
-    /// <remarks>
-    /// Custom barcode generator should implement public interface <see cref="IBarcodeGenerator"/>.
-    /// </remarks>
-    public IBarcodeGenerator getBarcodeGenerator() { return mBarcodeGenerator; }; public void setBarcodeGenerator(IBarcodeGenerator value) { mBarcodeGenerator = value; };
+    /**
+     * Gets or set custom barcode generator.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Custom barcode generator should implement public interface {@link com.aspose.words.IBarcodeGenerator}.
+     * </p>
+     *
+     * @return Or set custom barcode generator.
+     */
+    public IBarcodeGenerator getBarcodeGenerator() { return mBarcodeGenerator; };
+    /**
+     * Gets or set custom barcode generator.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Custom barcode generator should implement public interface {@link com.aspose.words.IBarcodeGenerator}.
+     * </p>
+     *
+     * @param value Or set custom barcode generator.
+     */
+    public void setBarcodeGenerator(IBarcodeGenerator value) { mBarcodeGenerator = value; };
 
     private IBarcodeGenerator mBarcodeGenerator;
 
-    /// <summary>
-    /// Gets or sets a provider that returns a query result for the <see cref="FieldDatabase"/> field.
-    /// </summary>
-    public IFieldDatabaseProvider getFieldDatabaseProvider() { return mFieldDatabaseProvider; }; public void setFieldDatabaseProvider(IFieldDatabaseProvider value) { mFieldDatabaseProvider = value; };
+    /**
+     * Gets a provider that returns a query result for the {@link com.aspose.words.FieldDatabase} field.
+     *
+     * @return A provider that returns a query result for the {@link com.aspose.words.FieldDatabase} field.
+     */
+    public IFieldDatabaseProvider getFieldDatabaseProvider() { return mFieldDatabaseProvider; };
+    /**
+     * Sets a provider that returns a query result for the {@link com.aspose.words.FieldDatabase} field.
+     *
+     * @param value A provider that returns a query result for the {@link com.aspose.words.FieldDatabase} field.
+     */
+    public void setFieldDatabaseProvider(IFieldDatabaseProvider value) { mFieldDatabaseProvider = value; };
 
     private IFieldDatabaseProvider mFieldDatabaseProvider;
 
-    /// <summary>
-    /// Gets or sets a provider that returns a bibliography style for
-    /// the <see cref="FieldBibliography"/> and <see cref="FieldCitation"/> fields.
-    /// </summary>
-    public IBibliographyStylesProvider getBibliographyStylesProvider() { return mBibliographyStylesProvider; }; public void setBibliographyStylesProvider(IBibliographyStylesProvider value) { mBibliographyStylesProvider = value; };
+    /**
+     * Gets a provider that returns a bibliography style for the {@link com.aspose.words.FieldBibliography} and {@link com.aspose.words.FieldCitation} fields.
+     *
+     * @return A provider that returns a bibliography style for the {@link com.aspose.words.FieldBibliography} and {@link com.aspose.words.FieldCitation} fields.
+     */
+    public IBibliographyStylesProvider getBibliographyStylesProvider() { return mBibliographyStylesProvider; };
+    /**
+     * Sets a provider that returns a bibliography style for the {@link com.aspose.words.FieldBibliography} and {@link com.aspose.words.FieldCitation} fields.
+     *
+     * @param value A provider that returns a bibliography style for the {@link com.aspose.words.FieldBibliography} and {@link com.aspose.words.FieldCitation} fields.
+     */
+    public void setBibliographyStylesProvider(IBibliographyStylesProvider value) { mBibliographyStylesProvider = value; };
 
     private IBibliographyStylesProvider mBibliographyStylesProvider;
 
@@ -176,94 +439,259 @@ public final class FieldOptions
     //JAVA: property accessor is internalized
 	msCultureInfo getPreProcessCultureInternal() { return mPreProcessCulture; };
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets the culture to preprocess field values.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * Currently this property only affects value of the {@link com.aspose.words.FieldDocProperty} field.
+	 * </p>
+	 * <p>
+	 * The default value is {@code null}. When this property is set to {@code null}, the {@link com.aspose.words.FieldDocProperty} field's value is preprocessed with the culture controlled by the {@link com.aspose.words.FieldOptions#getFieldUpdateCultureSource()} / {@link com.aspose.words.FieldOptions#setFieldUpdateCultureSource(int)} property.
+	 * </p>
+	 * </p>
+	 *
+	 * @return The culture to preprocess field values.
+	 */
 	public com.aspose.words.net.System.Globalization.CultureInfo getPreProcessCulture() { return msCultureInfo.toJava(getPreProcessCultureInternal()); } //JAVA: property accessor is internalized
 	void setPreProcessCultureInternal(msCultureInfo value) { mPreProcessCulture = value; };
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Sets the culture to preprocess field values.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * Currently this property only affects value of the {@link com.aspose.words.FieldDocProperty} field.
+	 * </p>
+	 * <p>
+	 * The default value is {@code null}. When this property is set to {@code null}, the {@link com.aspose.words.FieldDocProperty} field's value is preprocessed with the culture controlled by the {@link com.aspose.words.FieldOptions#getFieldUpdateCultureSource()} / {@link com.aspose.words.FieldOptions#setFieldUpdateCultureSource(int)} property.
+	 * </p>
+	 * </p>
+	 *
+	 * @param value The culture to preprocess field values.
+	 */
 	public void setPreProcessCulture(com.aspose.words.net.System.Globalization.CultureInfo value) { setPreProcessCultureInternal(msCultureInfo.fromJava(value)); }
 
     private msCultureInfo mPreProcessCulture;
 
-    /// <summary>
-    /// Gets or sets the current user information.
-    /// </summary>
-    public UserInformation getCurrentUser() { return mCurrentUser; }; public void setCurrentUser(UserInformation value) { mCurrentUser = value; };
+    /**
+     * Gets the current user information.
+     *
+     * @return The current user information.
+     */
+    public UserInformation getCurrentUser() { return mCurrentUser; };
+    /**
+     * Sets the current user information.
+     *
+     * @param value The current user information.
+     */
+    public void setCurrentUser(UserInformation value) { mCurrentUser = value; };
 
     private UserInformation mCurrentUser;
 
     UserInformation getEffectiveUser() { return getCurrentUser() != null ? getCurrentUser() : UserInformation.getDefaultUser(); }
 
-    /// <summary>
-    /// Gets or sets the table of authorities categories.
-    /// </summary>
-    public ToaCategories getToaCategories() { return mToaCategories; }; public void setToaCategories(ToaCategories value) { mToaCategories = value; };
+    /**
+     * Gets the table of authorities categories.
+     *
+     * @return The table of authorities categories.
+     */
+    public ToaCategories getToaCategories() { return mToaCategories; };
+    /**
+     * Sets the table of authorities categories.
+     *
+     * @param value The table of authorities categories.
+     */
+    public void setToaCategories(ToaCategories value) { mToaCategories = value; };
 
     private ToaCategories mToaCategories;
 
-    /// <summary>
-    /// Gets or sets a <see cref="FieldIndexFormat"/> that represents
-    /// the formatting for the <see cref="FieldIndex"/> fields in the document.
-    /// </summary>
+    /**
+     * Gets a {@link com.aspose.words.FieldOptions#getFieldIndexFormat()} / {@link com.aspose.words.FieldOptions#setFieldIndexFormat(int)} that represents the formatting for the {@link com.aspose.words.FieldIndex} fields in the document.
+     *
+     * @return A {@link com.aspose.words.FieldOptions#getFieldIndexFormat()} / {@link com.aspose.words.FieldOptions#setFieldIndexFormat(int)} that represents the formatting for the {@link com.aspose.words.FieldIndex} fields in the document. The returned value is one of {@link com.aspose.words.FieldIndexFormat} constants.
+     */
     public /*FieldIndexFormat*/int getFieldIndexFormat() { return FieldIndexFormatApplier.identify(mDocument); }
+    /**
+     * Sets a {@link com.aspose.words.FieldOptions#getFieldIndexFormat()} / {@link com.aspose.words.FieldOptions#setFieldIndexFormat(int)} that represents the formatting for the {@link com.aspose.words.FieldIndex} fields in the document.
+     *
+     * @param value A {@link com.aspose.words.FieldOptions#getFieldIndexFormat()} / {@link com.aspose.words.FieldOptions#setFieldIndexFormat(int)} that represents the formatting for the {@link com.aspose.words.FieldIndex} fields in the document. The value must be one of {@link com.aspose.words.FieldIndexFormat} constants.
+     */
     public void setFieldIndexFormat(/*FieldIndexFormat*/int value) { FieldIndexFormatApplier.apply(mDocument, value); }
 
     ToaCategories getEffectiveToaCategories() { return getToaCategories() != null ? getToaCategories() : ToaCategories.getDefaultCategories(); }
 
-    /// <summary>
-    /// Gets or sets the file name of the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>This property is used by the <see cref="FieldFileName"/> field with higher priority than the <see cref="Document.OriginalFileName"/> property.</p>
-    /// </remarks>
-    public String getFileName() { return mFileName; }; public void setFileName(String value) { mFileName = value; };
+    /**
+     * Gets the file name of the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property is used by the {@link com.aspose.words.FieldFileName} field with higher priority than the {@link com.aspose.words.Document#getOriginalFileName()} property.
+     * </p>
+     * </p>
+     *
+     * @return The file name of the document.
+     */
+    public String getFileName() { return mFileName; };
+    /**
+     * Sets the file name of the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property is used by the {@link com.aspose.words.FieldFileName} field with higher priority than the {@link com.aspose.words.Document#getOriginalFileName()} property.
+     * </p>
+     * </p>
+     *
+     * @param value The file name of the document.
+     */
+    public void setFileName(String value) { mFileName = value; };
 
     private String mFileName;
 
-    /// <summary>
-    /// Gets or sets the file name of the template used by the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>This property is used by the <see cref="FieldTemplate"/> field if the <see cref="Document.AttachedTemplate"/> property is empty.</p>
-    /// <p>If this property is empty, the default template file name <c>Normal.dotm</c> is used.</p>
-    /// </remarks>
-    public String getTemplateName() { return mTemplateName; }; public void setTemplateName(String value) { mTemplateName = value; };
+    /**
+     * Gets the file name of the template used by the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property is used by the {@link com.aspose.words.FieldTemplate} field if the {@link com.aspose.words.Document#getAttachedTemplate()} / {@link com.aspose.words.Document#setAttachedTemplate(java.lang.String)} property is empty.
+     * </p>
+     * <p>
+     * If this property is empty, the default template file name {@code Normal.dotm} is used.
+     * </p>
+     * </p>
+     *
+     * @return The file name of the template used by the document.
+     */
+    public String getTemplateName() { return mTemplateName; };
+    /**
+     * Sets the file name of the template used by the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property is used by the {@link com.aspose.words.FieldTemplate} field if the {@link com.aspose.words.Document#getAttachedTemplate()} / {@link com.aspose.words.Document#setAttachedTemplate(java.lang.String)} property is empty.
+     * </p>
+     * <p>
+     * If this property is empty, the default template file name {@code Normal.dotm} is used.
+     * </p>
+     * </p>
+     *
+     * @param value The file name of the template used by the document.
+     */
+    public void setTemplateName(String value) { mTemplateName = value; };
 
     private String mTemplateName;
 
-    /// <summary>
-    /// Allows to control how the field result is formatted.
-    /// </summary>
-    public IFieldResultFormatter getResultFormatter() { return mResultFormatter; }; public void setResultFormatter(IFieldResultFormatter value) { mResultFormatter = value; };
+    /**
+     * Allows to control how the field result is formatted.
+     *
+     * @return The corresponding {@link com.aspose.words.IFieldResultFormatter} value.
+     */
+    public IFieldResultFormatter getResultFormatter() { return mResultFormatter; };
+    /**
+     * Allows to control how the field result is formatted.
+     *
+     * @param value The corresponding {@link com.aspose.words.IFieldResultFormatter} value.
+     */
+    public void setResultFormatter(IFieldResultFormatter value) { mResultFormatter = value; };
 
     private IFieldResultFormatter mResultFormatter;
 
-    /// <summary>
-    /// Gets or sets paths of MS Word built-in templates.
-    /// </summary>
-    /// <remarks>
-    /// <p>This property is used by the <see cref="FieldAutoText"/> and <see cref="FieldGlossary"/> fields, if referenced auto text entry is not found in the <see cref="Document.AttachedTemplate"/> template.</p>
-    /// <p>By default MS Word stores built-in templates in c:\Users\&lt;username&gt;\AppData\Roaming\Microsoft\Document Building Blocks\1033\16\Built-In Building Blocks.dotx and
-    /// C:\Users\&lt;username&gt;\AppData\Roaming\Microsoft\Templates\Normal.dotm files.</p>
-    /// </remarks>
+    /**
+     * Gets paths of MS Word built-in templates.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property is used by the {@link com.aspose.words.FieldAutoText} and {@link com.aspose.words.FieldGlossary} fields, if referenced auto text entry is not found in the {@link com.aspose.words.Document#getAttachedTemplate()} / {@link com.aspose.words.Document#setAttachedTemplate(java.lang.String)} template.
+     * </p>
+     * <p>
+     * By default MS Word stores built-in templates in c:\Users\<username>\AppData\Roaming\Microsoft\Document Building Blocks\1033\16\Built-In Building Blocks.dotx and C:\Users\<username>\AppData\Roaming\Microsoft\Templates\Normal.dotm files.
+     * </p>
+     * </p>
+     *
+     * @return Paths of MS Word built-in templates.
+     */
     
     public String[] getBuiltInTemplatesPaths() { return mBuiltInTemplatesPaths; }
     
+    /**
+     * Sets paths of MS Word built-in templates.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property is used by the {@link com.aspose.words.FieldAutoText} and {@link com.aspose.words.FieldGlossary} fields, if referenced auto text entry is not found in the {@link com.aspose.words.Document#getAttachedTemplate()} / {@link com.aspose.words.Document#setAttachedTemplate(java.lang.String)} template.
+     * </p>
+     * <p>
+     * By default MS Word stores built-in templates in c:\Users\<username>\AppData\Roaming\Microsoft\Document Building Blocks\1033\16\Built-In Building Blocks.dotx and C:\Users\<username>\AppData\Roaming\Microsoft\Templates\Normal.dotm files.
+     * </p>
+     * </p>
+     *
+     * @param value Paths of MS Word built-in templates.
+     */
     public void setBuiltInTemplatesPaths(String[] value)
     {
         ArgumentUtil.checkNotNull(value, "value");
         mBuiltInTemplatesPaths = value;
     }
 
-    /// <summary>
-    /// Gets or sets <see cref="IFieldUpdatingCallback"/> implementation
-    /// </summary>
-    public IFieldUpdatingCallback getFieldUpdatingCallback() { return mFieldUpdatingCallback; }; public void setFieldUpdatingCallback(IFieldUpdatingCallback value) { mFieldUpdatingCallback = value; };
+    /**
+     * Gets {@link com.aspose.words.IFieldUpdatingCallback} implementation
+     *
+     * @return {@link com.aspose.words.IFieldUpdatingCallback} implementation
+     */
+    public IFieldUpdatingCallback getFieldUpdatingCallback() { return mFieldUpdatingCallback; };
+    /**
+     * Sets {@link com.aspose.words.IFieldUpdatingCallback} implementation
+     *
+     * @param value {@link com.aspose.words.IFieldUpdatingCallback} implementation
+     */
+    public void setFieldUpdatingCallback(IFieldUpdatingCallback value) { mFieldUpdatingCallback = value; };
 
     private IFieldUpdatingCallback mFieldUpdatingCallback;
 
-    /// <summary>
-    /// Gets or sets <see cref="IFieldUpdatingProgressCallback"/> implementation.
-    /// </summary>
-    public IFieldUpdatingProgressCallback getFieldUpdatingProgressCallback() { return mFieldUpdatingProgressCallback; }; public void setFieldUpdatingProgressCallback(IFieldUpdatingProgressCallback value) { mFieldUpdatingProgressCallback = value; };
+    /**
+     * Gets {@link com.aspose.words.IFieldUpdatingProgressCallback} implementation.
+     *
+     * @return {@link com.aspose.words.IFieldUpdatingProgressCallback} implementation.
+     */
+    public IFieldUpdatingProgressCallback getFieldUpdatingProgressCallback() { return mFieldUpdatingProgressCallback; };
+    /**
+     * Sets {@link com.aspose.words.IFieldUpdatingProgressCallback} implementation.
+     *
+     * @param value {@link com.aspose.words.IFieldUpdatingProgressCallback} implementation.
+     */
+    public void setFieldUpdatingProgressCallback(IFieldUpdatingProgressCallback value) { mFieldUpdatingProgressCallback = value; };
 
     private IFieldUpdatingProgressCallback mFieldUpdatingProgressCallback;
 

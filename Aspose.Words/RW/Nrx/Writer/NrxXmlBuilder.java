@@ -453,7 +453,7 @@ class NrxXmlBuilder extends AnyXmlBuilder
     /// <param name="value">Guid value for the attribute.</param>
     void writeAttribute(String attributeName, Guid value)
     {
-        // WORDSNET-10971 Format string "B" matches to the regular expression pattern
+        // FIX 10971. Format string "B" matches to the regular expression pattern
         // \{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\}
         // and corresponds to ST_Guid type of 5.1.12.27, ECMA-376, part 4.
         writeAttributeString(attributeName, value.toString("B"));
@@ -473,7 +473,7 @@ class NrxXmlBuilder extends AnyXmlBuilder
     /// </remarks>
     void writeAttribute(String attributeName, DateTime value)
     {
-        //WORDSJAVA-2406: if data-time is Local - convert it to UTC.
+        //FIX WORDSJAVA-2406: if data-time is Local - convert it to UTC.
         if (value.getKind() == DateTimeKind.LOCAL)
             value = value.toUniversalTime();
 
@@ -618,7 +618,7 @@ class NrxXmlBuilder extends AnyXmlBuilder
         if (border == null || border.isInherited())
             return;
 
-        // WORDSNET-11214 MS Word writes 'DistanceFromText' even when LineStyle is 'None'.
+        // FIX 11214. MS Word writes 'DistanceFromText' even when LineStyle is 'None'.
         if (border.isNil())
             writeElementWithAttributes(elementName, "w:val", "nil");
         else

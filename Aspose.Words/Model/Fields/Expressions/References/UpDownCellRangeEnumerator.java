@@ -131,7 +131,7 @@ class UpDownCellRangeEnumerator extends OneDimensionCellRangeEnumerator
             // The right end of the current cell.
             double rowCellEnd = rowCellStart + rowCells.get(cellColumnIndex).getCellFormat().getWidth();
 
-            // WORDSNET-14013 Compare double values with small epsilon because of precision error.
+            // WORDSNET-14013: Compare double values with small epsilon because of precision error.
             isValidCellFound = (rowCellEnd >= mReferenceCellRightEnd - EPSILON);
             if(isValidCellFound)
             {

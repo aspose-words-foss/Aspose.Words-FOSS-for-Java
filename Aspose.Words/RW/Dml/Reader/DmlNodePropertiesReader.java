@@ -232,7 +232,7 @@ class DmlNodePropertiesReader extends DmlReaderBase
     {
         DmlConnection connection  = new DmlConnection();
 
-        // WORDSNET-23908 Identifiers of shape connectors have "unsignedInt" type.
+        // FIX 23908. Identifiers of shape connectors have "unsignedInt" type.
         connection.setId(reader.readUIntAttribute("id", 0));
         connection.setIndex(reader.readUIntAttribute("idx", 0));
 

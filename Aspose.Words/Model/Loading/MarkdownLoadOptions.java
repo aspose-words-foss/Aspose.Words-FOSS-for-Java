@@ -6,22 +6,22 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Allows to specify additional options when loading <see cref="LoadFormat.Markdown"/> document into a <see cref="Document"/> object.
-/// </summary>
-/// <dev>
-/// We do not inherit this class from <see cref="TxtLoadOptions"/>, as for the moment there is a number of properties,
-/// such as <see cref="TxtLoadOptions.DetectNumberingWithWhitespaces"/>, <see cref="TxtLoadOptions.DetectHyperlinks"/>
-/// and some others that we do not want to have in <see cref="MarkdownLoadOptions"/> class.
-/// </dev>
+/**
+ * Allows to specify additional options when loading {@link com.aspose.words.LoadFormat#MARKDOWN} document into a {@link com.aspose.words.Document} object.
+ */
 public class MarkdownLoadOptions extends LoadOptions
 {
-    /// <summary>
-    /// Initializes a new instance of <see cref="MarkdownLoadOptions"/> class.
-    /// </summary>
-    /// <remarks>
-    /// Automatically sets <see cref="LoadFormat"/> to <see cref="LoadFormat.Markdown"/>.
-    /// </remarks>
+    /**
+     * Initializes a new instance of {@link com.aspose.words.MarkdownLoadOptions} class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Automatically sets {@link com.aspose.words.LoadFormat} to {@link com.aspose.words.LoadFormat#MARKDOWN}.
+     * </p>
+     */
     public MarkdownLoadOptions()
     {
         setLoadFormat(LoadFormat.MARKDOWN);
@@ -40,36 +40,69 @@ public class MarkdownLoadOptions extends LoadOptions
         setLoadFormat(LoadFormat.MARKDOWN);
     }
 
-    /// <summary>
-    /// Gets or sets a boolean value indicating whether to preserve empty lines while load a <see cref="LoadFormat.Markdown"/> document.
-    /// The default value is <c>false</c>.
-    /// <para>
-    /// Normally, empty lines between block-level elements in Markdown are ignored. Empty lines at the beginning and
-    /// end of the document are also ignored. This option allows to import such empty lines.
-    /// </para>
-    /// </summary>
-    public boolean getPreserveEmptyLines() { return mPreserveEmptyLines; }; public void setPreserveEmptyLines(boolean value) { mPreserveEmptyLines = value; };
+    /**
+     * Gets a boolean value indicating whether to preserve empty lines while load a {@link com.aspose.words.LoadFormat#MARKDOWN} document. The default value is {@code false}.
+     * <p>
+     * Normally, empty lines between block-level elements in Markdown are ignored. Empty lines at the beginning and end of the document are also ignored. This option allows to import such empty lines.
+     * </p>
+     *
+     * @return A boolean value indicating whether to preserve empty lines while load a {@link com.aspose.words.LoadFormat#MARKDOWN} document.
+     */
+    public boolean getPreserveEmptyLines() { return mPreserveEmptyLines; };
+    /**
+     * Sets a boolean value indicating whether to preserve empty lines while load a {@link com.aspose.words.LoadFormat#MARKDOWN} document. The default value is {@code false}.
+     * <p>
+     * Normally, empty lines between block-level elements in Markdown are ignored. Empty lines at the beginning and end of the document are also ignored. This option allows to import such empty lines.
+     * </p>
+     *
+     * @param value A boolean value indicating whether to preserve empty lines while load a {@link com.aspose.words.LoadFormat#MARKDOWN} document.
+     */
+    public void setPreserveEmptyLines(boolean value) { mPreserveEmptyLines = value; };
 
     private boolean mPreserveEmptyLines;
 
-    /// <summary>
-    /// Gets or sets a boolean value indicating either to recognize a sequence
-    /// of two plus characters "++" as underline text formatting.
-    /// The default value is <c>false</c>.
-    /// </summary>
-    public boolean getImportUnderlineFormatting() { return mImportUnderlineFormatting; }; public void setImportUnderlineFormatting(boolean value) { mImportUnderlineFormatting = value; };
+    /**
+     * Gets a boolean value indicating either to recognize a sequence of two plus characters "++" as underline text formatting. The default value is {@code false}.
+     *
+     * @return A boolean value indicating either to recognize a sequence of two plus characters "++" as underline text formatting.
+     */
+    public boolean getImportUnderlineFormatting() { return mImportUnderlineFormatting; };
+    /**
+     * Sets a boolean value indicating either to recognize a sequence of two plus characters "++" as underline text formatting. The default value is {@code false}.
+     *
+     * @param value A boolean value indicating either to recognize a sequence of two plus characters "++" as underline text formatting.
+     */
+    public void setImportUnderlineFormatting(boolean value) { mImportUnderlineFormatting = value; };
 
     private boolean mImportUnderlineFormatting;
 
-    /// <summary>
-    /// Gets or sets a character value representing `soft line break`.
-    /// The default value is <c>SPACE (U+0020)</c>.
-    /// </summary>
-    /// <remarks>
-    /// Note, setting this option to <see cref="ControlChar.LineBreakChar"/> allows you
-    /// to load soft line breaks as hard line breaks.
-    /// </remarks>
+    /**
+     * Gets a character value representing `soft line break`. The default value is {@code SPACE (U+0020)}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Note, setting this option to {@link com.aspose.words.ControlChar#LINE_BREAK_CHAR} allows you to load soft line breaks as hard line breaks.
+     * </p>
+     *
+     * @return A character value representing `soft line break`.
+     */
     public char getSoftLineBreakCharacter() { return mSoftLineBreakCharacter; }
+    /**
+     * Sets a character value representing `soft line break`. The default value is {@code SPACE (U+0020)}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Note, setting this option to {@link com.aspose.words.ControlChar#LINE_BREAK_CHAR} allows you to load soft line breaks as hard line breaks.
+     * </p>
+     *
+     * @param value A character value representing `soft line break`.
+     */
     public void setSoftLineBreakCharacter(char value) { mSoftLineBreakCharacter = value; }
 
     /// <summary>

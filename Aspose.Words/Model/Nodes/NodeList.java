@@ -10,18 +10,32 @@ import java.util.List;
 //Java: java NodeList so differ from C# one because jaxen XPath selectNodes() returns ordinary java.util.List
 //and this List used as backing for the NodeList.
 
-/// <summary>
-/// Represents a collection of nodes matching an XPath query executed using the <see cref="CompositeNode.SelectNodes"/> method.
-/// </summary>
-/// <remarks>
-/// <p><b>NodeList</b> is returned by <see cref="CompositeNode.SelectNodes"/> and contains a collection
-/// of nodes matching the XPath query.</p>
-/// <p><b>NodeList</b> supports indexed access and iteration.</p>
-/// <note>Treat the <b>NodeList</b> collection as a "snapshot" collection. <b>NodeList</b> starts
-/// as a "live" collection because the nodes are not actually retrieved when the XPath query is run.
-/// The nodes are only retrieved upon access and at this time the node and all nodes that precede
-/// it are cached forming a "snapshot" collection.</note>
-/// </remarks>
+/**
+ * Represents a collection of nodes matching an XPath query executed using the {@link com.aspose.words.CompositeNode#selectNodes(java.lang.String)} method.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/aspose-words-document-object-model/">
+ * Aspose.Words Document Object Model (DOM)
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * {@link com.aspose.words.NodeList} is returned by {@link com.aspose.words.CompositeNode#selectNodes(java.lang.String)} and contains a collection of nodes matching the XPath query.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.NodeList} supports indexed access and iteration.
+ * </p>
+ * <note>
+ * Treat the {@link com.aspose.words.NodeList} collection as a "snapshot" collection. {@link com.aspose.words.NodeList} starts as a "live" collection because the nodes are not actually retrieved when the XPath query is run. The nodes are only retrieved upon access and at this time the node and all nodes that precede it are cached forming a "snapshot" collection.
+ * </note>
+ * </p>
+ */
 public class NodeList<T extends Node> implements Iterable<T>
 {
 	/// <summary>
@@ -32,11 +46,31 @@ public class NodeList<T extends Node> implements Iterable<T>
 		this.nodeList = nodeList;
 	}
 
-	/// <summary>
-	/// Retrieves a node at the given index.
-	/// </summary>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="NodeCollection.IndexerCommon"]/*'/>
-	/// <param name="index">An index into the list of nodes.</param>
+	/**
+	 * Retrieves a node at the given index.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * The index is zero-based.
+	 * </p>
+	 * <p>
+	 * Negative indexes are allowed and indicate access from the back of the collection. For example -1 means the last item, -2 means the second before last and so on.
+	 * </p>
+	 * <p>
+	 * If index is greater than or equal to the number of items in the list, this returns a null reference.
+	 * </p>
+	 * <p>
+	 * If index is negative and its absolute value is greater than the number of items in the list, this returns a null reference.
+	 * </p>
+	 * </p>
+	 *
+	 * @param index An index into the list of nodes.
+	 * @return The corresponding {@link com.aspose.words.Node} value.
+	 */
 	public Node get(int index)
 	{
 		if (index < 0)
@@ -54,21 +88,34 @@ public class NodeList<T extends Node> implements Iterable<T>
 		return nodeList.get(index);
 	}
 
-	/// <summary>
-	/// Gets the number of nodes in the list.
-	/// </summary>
+	/**
+	 * Gets the number of nodes in the list.
+	 *
+	 * @return The number of nodes in the list.
+	 */
 	public int getCount()
 	{
 		return nodeList.size();
 	}
 
-	/// <summary>
-	/// Copies all nodes from the collection to a new array of nodes.
-	/// </summary>
-	/// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="NodeCollection.ToArrayCommon"]/*'/>
-	/// </remarks>
-	/// <returns>An array of nodes.</returns>
+	/**
+	 * Copies all nodes from the collection to a new array of nodes.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * You should not be adding/removing nodes while iterating over a collection of nodes because it invalidates the iterator and requires refreshes for live collections.
+	 * </p>
+	 * <p>
+	 * To be able to add/remove nodes during iteration, use this method to copy nodes into a fixed-size array and then iterate over the array.
+	 * </p>
+	 * </p>
+	 *
+	 * @return An array of nodes.
+	 */
 	public Node[] toArray()
 	{
 		int count = getCount();
@@ -79,10 +126,11 @@ public class NodeList<T extends Node> implements Iterable<T>
 		return result;
 	}
 
-	/// <summary>
-	/// Provides a simple "foreach" style iteration over the collection of nodes.
-	/// </summary>
-	/// <returns>An <ms>IEnumerator</ms><java>Iterator</java>.</returns>
+	/**
+	 * Provides a simple "foreach" style iteration over the collection of nodes.
+	 *
+	 * @return An Iterator.
+	 */
 	public Iterator iterator()
 	{
 		return nodeList.iterator();

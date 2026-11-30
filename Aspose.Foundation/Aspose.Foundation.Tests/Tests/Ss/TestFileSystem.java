@@ -272,7 +272,7 @@ public class TestFileSystem
     }
 
     /// <summary>
-    /// WORDSNET-1016 Aspose generated documents sometimes are handled incorrectly by MS Outlook.
+    /// Defect 1016 (fixed) - Aspose generated documents sometimes are handled incorrectly by MS Outlook.
     /// </summary>
     @Test
     public void testDefect1016() throws Exception
@@ -300,7 +300,7 @@ public class TestFileSystem
     }
 
     /// <summary>
-    /// WORDSNET-1045 Document hangs up Aspose.Words when opened.
+    /// Defect 1045 (fixed) - Document hangs up Aspose.Words when opened.
     /// Reported by Salman Safraz: Document causes hang-up when opened by Aspose.Words. 
     /// Caused by invalid directory in the structured storage file, made resilient.
     /// </summary>
@@ -312,7 +312,7 @@ public class TestFileSystem
     }
 
     /// <summary>
-    /// WORDSNET-1048 Opening document in Aspose.Words fails with 'Unable to read beyond the end of the stream.' exception.
+    /// Defect 1048 (fixed) - Opening document in Aspose.Words fails with 'Unable to read beyond the end of the stream.' exception.
     /// The structures storage file is 1 byte shorter than it should be.
     /// Forum thread:
     ///   'Exceptions when trying to open mail merge document'
@@ -327,7 +327,7 @@ public class TestFileSystem
     }
 
     /// <summary>
-    /// WORDSNET-1049 Opening document in Aspose.Words fails with 'Object reference not set to an instance of an object.' exception.
+    /// Defect 1049 (fixed) - Opening document in Aspose.Words fails with 'Object reference not set to an instance of an object.' exception.
     /// The problem was the file was shorter by 1 byte. Made our code resilient.
     /// Forum thread:
     ///   'Exceptions when trying to open mail merge document'

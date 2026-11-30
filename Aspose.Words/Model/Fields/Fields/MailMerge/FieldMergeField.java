@@ -15,15 +15,24 @@ import com.aspose.ms.System.Text.RegularExpressions.Regex;
 import com.aspose.ms.System.Text.RegularExpressions.RegexOptions;
 
 
-/// <summary>
-/// Implements the MERGEFIELD field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Retrieves the name of a data field within the merge characters in a mail merge main document.
-/// When the main document is merged with the selected data source, information from the specified
-/// data field is inserted in place of the merge field.
-/// </remarks>
+/**
+ * Implements the MERGEFIELD field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Retrieves the name of a data field within the merge characters in a mail merge main document. When the main document is merged with the selected data source, information from the specified data field is inserted in place of the merge field.
+ * </p>
+ */
 public class FieldMergeField extends Field implements IFieldCodeTokenInfoProvider
 {
     FieldMergeField()
@@ -198,9 +207,11 @@ public class FieldMergeField extends Field implements IFieldCodeTokenInfoProvide
         return true;
     }
 
-    /// <summary>
-    /// Gets the Microsoft Word field type.
-    /// </summary>
+    /**
+     * Gets the Microsoft Word field type.
+     *
+     * @return The Microsoft Word field type. The returned value is one of {@link com.aspose.words.FieldType} constants.
+     */
     public /*override*/ /*FieldType*/int getType()
     {
         return FieldType.FIELD_MERGE_FIELD;
@@ -228,6 +239,10 @@ public class FieldMergeField extends Field implements IFieldCodeTokenInfoProvide
         super.endUpdate();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {
@@ -309,41 +324,78 @@ public class FieldMergeField extends Field implements IFieldCodeTokenInfoProvide
 
     private String mPrefix;
 
-    /// <summary>
-    /// Returns just the name of the data field. Any prefix is stripped to the prefix property.
-    /// </summary>
+    /**
+     * Returns just the name of the data field. Any prefix is stripped to the prefix property.
+     *
+     * @return Just the name of the data field.
+     */
     public String getFieldNameNoPrefix() { return mFieldNameNoPrefix; }; private void setFieldNameNoPrefix(String value) { mFieldNameNoPrefix = value; };
 
     private String mFieldNameNoPrefix;
 
-    /// <summary>
-    /// Gets or sets the name of a data field.
-    /// </summary>
+    /**
+     * Gets the name of a data field.
+     *
+     * @return The name of a data field.
+     */
     public String getFieldName() { return getFieldCodeCache().getArgumentAsString(FIELD_NAME_ARGUMENT_INDEX); }
+    /**
+     * Sets the name of a data field.
+     *
+     * @param value The name of a data field.
+     */
     public void setFieldName(String value) throws Exception { getFieldCodeCache().setArgument(FIELD_NAME_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets the text to be inserted before the field if the field is not blank.
-    /// </summary>
+    /**
+     * Gets the text to be inserted before the field if the field is not blank.
+     *
+     * @return The text to be inserted before the field if the field is not blank.
+     */
     public String getTextBefore() { return getFieldCodeCache().getSwitchArgumentAsString(TEXT_BEFORE_SWITCH); }
+    /**
+     * Sets the text to be inserted before the field if the field is not blank.
+     *
+     * @param value The text to be inserted before the field if the field is not blank.
+     */
     public void setTextBefore(String value) throws Exception { getFieldCodeCache().setSwitch(TEXT_BEFORE_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the text to be inserted after the field if the field is not blank.
-    /// </summary>
+    /**
+     * Gets the text to be inserted after the field if the field is not blank.
+     *
+     * @return The text to be inserted after the field if the field is not blank.
+     */
     public String getTextAfter() { return getFieldCodeCache().getSwitchArgumentAsString(TEXT_AFTER_SWITCH); }
+    /**
+     * Sets the text to be inserted after the field if the field is not blank.
+     *
+     * @param value The text to be inserted after the field if the field is not blank.
+     */
     public void setTextAfter(String value) throws Exception { getFieldCodeCache().setSwitch(TEXT_AFTER_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether this field is a mapped field.
-    /// </summary>
+    /**
+     * Gets whether this field is a mapped field.
+     *
+     * @return Whether this field is a mapped field.
+     */
     public boolean isMapped() { return getFieldCodeCache().hasSwitch(IS_MAPPED_SWITCH); }
+    /**
+     * Sets whether this field is a mapped field.
+     *
+     * @param value Whether this field is a mapped field.
+     */
     public void isMapped(boolean value) throws Exception { getFieldCodeCache().setSwitch(IS_MAPPED_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to enable character conversion for vertical formatting.
-    /// </summary>
+    /**
+     * Gets whether to enable character conversion for vertical formatting.
+     *
+     * @return Whether to enable character conversion for vertical formatting.
+     */
     public boolean isVerticalFormatting() { return getFieldCodeCache().hasSwitch(IS_VERTICAL_FORMATTING_SWITCH); }
+    /**
+     * Sets whether to enable character conversion for vertical formatting.
+     *
+     * @param value Whether to enable character conversion for vertical formatting.
+     */
     public void isVerticalFormatting(boolean value) throws Exception { getFieldCodeCache().setSwitch(IS_VERTICAL_FORMATTING_SWITCH, value); }
 
     /// <summary>

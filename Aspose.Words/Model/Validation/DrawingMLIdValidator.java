@@ -9,7 +9,7 @@ import com.aspose.ms.System.Collections.msArrayList;
 import com.aspose.IntToObjDictionary;
 import com.aspose.SortedIntegerListGeneric;
 import com.aspose.Debug;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.DictionaryExtension;
 import java.util.ArrayList;
 import com.aspose.ms.System.Collections.msDictionary;
@@ -43,7 +43,7 @@ class DrawingMLIdValidator
 
         for (ShapeBase dml : mDrawindMls)
         {
-            // WORDSNET-17926 ShapeId might be missing.
+            // FIX 17926. ShapeId might be missing.
             // Assign any value it will be validated below anyway.
             int prevId = dml.getShapePr().contains(ShapeAttr.SHAPE_ID)
                 ? (/*int*/Integer)dml.getShapePr().get(ShapeAttr.SHAPE_ID)
@@ -67,7 +67,7 @@ class DrawingMLIdValidator
                 
                 if (dml.isTopLevel())
                 {
-                    // WORDSNET-19042 Set the image id to get the same results when save the same document.
+                    // FIX 19042. Set the image id to get the same results when save the same document.
                     nvPr.setId((/*int*/Integer)dml.getShapePr().get(ShapeAttr.SHAPE_ID));
                 }
                 else
@@ -131,7 +131,7 @@ class DrawingMLIdValidator
     /// <param name="dmlShapes">Collection of the drawingML textboxes."</param>
     /// <param name="dmlLinkedShapes">Dictionary of the linked textboxes stores by textbox identifier.</param>       
     static void processLinkedTxbxId(IntToObjDictionary<ShapeBase> dmlShapes, 
-        HashMap<Integer, SortedIntegerListGeneric<ShapeBase>> dmlLinkedShapes)
+        LinkedHashMap<Integer, SortedIntegerListGeneric<ShapeBase>> dmlLinkedShapes)
     {
         Debug.assertTrue((dmlShapes != null) && (dmlLinkedShapes != null));
 
@@ -248,8 +248,8 @@ class DrawingMLIdValidator
         mNextTxbx.clear();
 
         // Key is a textbox identifier, value is a sorted collection of the linked textboxes.
-        HashMap<Integer, SortedIntegerListGeneric<ShapeBase>> linkedChains = 
-            new HashMap<Integer, SortedIntegerListGeneric<ShapeBase>>();            
+        LinkedHashMap<Integer, SortedIntegerListGeneric<ShapeBase>> linkedChains = 
+            new LinkedHashMap<Integer, SortedIntegerListGeneric<ShapeBase>>();            
 
         // Assign identifiers for textboxes and linked textboxes according to relations between shapes.
         // Textbox identifiers and linked textbox identifiers are not assigning during VML to DML conversion.
@@ -330,6 +330,6 @@ class DrawingMLIdValidator
     /// Stores shapes with textboxes that is references by another shapes.
     /// Elements will be deleted from the dictionary on shape identifiers validation.
     /// </summary>
-    private /*final*/ HashMap<Integer, ArrayList<ShapeBase>> mNextTxbx = new HashMap<Integer, ArrayList<ShapeBase>>();
+    private /*final*/ LinkedHashMap<Integer, ArrayList<ShapeBase>> mNextTxbx = new LinkedHashMap<Integer, ArrayList<ShapeBase>>();
 }
 

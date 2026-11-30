@@ -9,16 +9,19 @@ import com.aspose.TTFont;
 import com.aspose.FontUtil;
 
 
-/// <summary>
-/// Specifies font settings for a document.
-/// </summary>
-/// <remarks>
-/// <para>FOSS: font resolution, substitution, fallback and external/system font sources were removed
-/// together with the layout and rendering engine. This type is retained because it is exposed via
-/// <see cref="Document.FontSettings"/> and <see cref="Loading.LoadOptions.FontSettings"/>, but it no
-/// longer carries any configurable font sources or substitution rules. Fonts embedded into a document
-/// are still honored; every other font resolves to a built-in last-resort font.</para>
-/// </remarks>
+/**
+ * Specifies font settings for a document.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * FOSS: font resolution, substitution, fallback and external/system font sources were removed together with the layout and rendering engine. This type is retained because it is exposed via {@link com.aspose.words.Document#getFontSettings()} / {@link com.aspose.words.Document#setFontSettings(com.aspose.words.FontSettings)} and {@link com.aspose.words.LoadOptions#getFontSettings()} / {@link com.aspose.words.LoadOptions#setFontSettings(com.aspose.words.FontSettings)}, but it no longer carries any configurable font sources or substitution rules. Fonts embedded into a document are still honored; every other font resolves to a built-in last-resort font.
+ * </p>
+ * </p>
+ */
 public class FontSettings
 {
     public FontSettings()
@@ -26,12 +29,19 @@ public class FontSettings
         mSyncRoot = new Object();
     }
 
-    /// <summary>
-    /// Static default font settings.
-    /// </summary>
-    /// <remarks>
-    /// This instance is used by default in a document unless <see cref="Document.FontSettings"/> is specified.
-    /// </remarks>
+    /**
+     * Static default font settings.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This instance is used by default in a document unless {@link com.aspose.words.Document#getFontSettings()} / {@link com.aspose.words.Document#setFontSettings(com.aspose.words.FontSettings)} is specified.
+     * </p>
+     *
+     * @return The corresponding {@link com.aspose.words.FontSettings} value.
+     */
     public static FontSettings getDefaultInstance() { return G_DEFAULT_INSTANCE; }
 
     /// <summary>
@@ -42,7 +52,7 @@ public class FontSettings
     {
         synchronized (mSyncRoot)
         {
-            // WORDSNET-26980 Use font embedded into assembly resource as the last-resort font.
+            // FIX 26980: Use font embedded into assembly resource as the last-resort font.
             if (mLastResortFont == null)
             {
                 mLastResortFont = FontUtil.loadLastResortFontFromResources();

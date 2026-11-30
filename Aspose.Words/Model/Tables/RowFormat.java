@@ -8,16 +8,16 @@ import com.aspose.ConvertUtilCore;
 import com.aspose.ms.System.Collections.SortedList;
 
 
-/// <summary>
-/// Represents all formatting for a table row.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-tables/">Working with Tables</a> documentation article.</para>
-/// </summary>
-/// <dev>
-/// RK I don't expose Shading here because default shading in MS Word works very strange,
-/// cells do not seem to inherit the shading specified for the table so it will be pretty
-/// confusing to work with. Setting row shading should actually go and set shading for
-/// all of the cells in the row.
-/// </dev>
+/**
+ * Represents all formatting for a table row.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-tables/">
+ * Working with Tables
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class RowFormat implements IBorderAttrSource
 {
     RowFormat(IRowAttrSource parent)
@@ -25,17 +25,19 @@ public class RowFormat implements IBorderAttrSource
         mParent = parent;
     }
 
-    /// <summary>
-    /// Resets to default row formatting.
-    /// </summary>
+    /**
+     * Resets to default row formatting.
+     */
     public void clearFormatting() throws Exception
     {
         mParent.resetToDefaultAttrs();
     }
 
-    /// <summary>
-    /// Gets the collection of default cell borders for the row.
-    /// </summary>
+    /**
+     * Gets the collection of default cell borders for the row.
+     *
+     * @return The collection of default cell borders for the row.
+     */
     public BorderCollection getBorders()
     {
         if (mBorders == null)
@@ -43,44 +45,72 @@ public class RowFormat implements IBorderAttrSource
         return mBorders;
     }
 
-    /// <summary>
-    /// Gets or sets the height of the table row in points.
-    /// </summary>
+    /**
+     * Gets the height of the table row in points.
+     *
+     * @return The height of the table row in points.
+     */
     public double getHeight()
     {
         Height height = (Height)mParent.fetchRowAttr(TableAttr.ROW_HEIGHT);
         return ConvertUtilCore.twipToPoint(height.getValue());
     }
+    /**
+     * Sets the height of the table row in points.
+     *
+     * @param value The height of the table row in points.
+     */
     public void setHeight(double value)
     {
         Height height = (Height)fetchOrCreateComplexRowAttr(TableAttr.ROW_HEIGHT);
         height.setValue(ConvertUtilCore.pointToTwip(value));
     }
 
-    /// <summary>
-    /// Gets or sets the rule for determining the height of the table row.
-    /// </summary>
+    /**
+     * Gets the rule for determining the height of the table row.
+     *
+     * @return The rule for determining the height of the table row. The returned value is one of {@link com.aspose.words.HeightRule} constants.
+     */
     public /*HeightRule*/int getHeightRule()
     {
         Height height = (Height)mParent.fetchRowAttr(TableAttr.ROW_HEIGHT);
         return height.getRule();
     }
+    /**
+     * Sets the rule for determining the height of the table row.
+     *
+     * @param value The rule for determining the height of the table row. The value must be one of {@link com.aspose.words.HeightRule} constants.
+     */
     public void setHeightRule(/*HeightRule*/int value)
     {
         Height height = (Height)fetchOrCreateComplexRowAttr(TableAttr.ROW_HEIGHT);
         height.setRule(value);
     }
 
-    /// <summary>
-    /// True if the text in a table row is allowed to split across a page break.
-    /// </summary>
+    /**
+     * True if the text in a table row is allowed to split across a page break.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getAllowBreakAcrossPages() { return (/*boolean*/Boolean)fetchAttr(TableAttr.ALLOW_BREAK_ACROSS_PAGES); }
+    /**
+     * True if the text in a table row is allowed to split across a page break.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setAllowBreakAcrossPages(boolean value) { mParent.setRowAttr(TableAttr.ALLOW_BREAK_ACROSS_PAGES, value); }
 
-    /// <summary>
-    /// True if the row is repeated as a table heading on every page when the table spans more than one page.
-    /// </summary>
+    /**
+     * True if the row is repeated as a table heading on every page when the table spans more than one page.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getHeadingFormat() { return (/*boolean*/Boolean)fetchAttr(TableAttr.HEADING_FORMAT); }
+    /**
+     * True if the row is repeated as a table heading on every page when the table spans more than one page.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setHeadingFormat(boolean value) { mParent.setRowAttr(TableAttr.HEADING_FORMAT, value); }
 
     private Object fetchAttr(int key)
@@ -88,24 +118,40 @@ public class RowFormat implements IBorderAttrSource
         return mParent.fetchRowAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IBorderAttrSource.*/getDirectBorderAttr(int key)
     {
         return mParent.getDirectRowAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IBorderAttrSource.*/fetchInheritedBorderAttr(int key)
     {
         return mParent.fetchInheritedRowAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IBorderAttrSource.*/setBorderAttr(int key, Object value)
     {
         mParent.setRowAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public SortedList<Integer, Integer> /*IBorderAttrSource.*/getPossibleBorderKeys() { return TablePr.POSSIBLE_BORDER_KEYS; }
 

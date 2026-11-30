@@ -92,7 +92,7 @@ class HtmlTableReader
         mCommonBorderResolver.collectTable(table, mCssStyleTracker.getElementDeclarations());
         mIsRtlTable = mCssStyleTracker.isBlockRtl();
 
-        // WORDSNET-954 InsertHtml sometimes does not stop marking paragraphs as list members.
+        // FIX 954 - InsertHtml sometimes does not stop marking paragraphs as list members.
         // Table always starts with a new paragraph in MS Word, reset paragraph and list formatting.
         mBuilder.getParagraphFormat().clearFormatting();
 
@@ -180,18 +180,18 @@ class HtmlTableReader
     private void setInsideBorders(Row row)
     {
         Debug.assertTrue(row != null);
+
         TablePr rowTablePr = row.getTablePr();
-        if ((mInsideHorizontalCssBorder != null) &&
-            (mInsideHorizontalCssBorder.isVisible() || mInsideHorizontalCssBorder.isAwBorder()))
+        rowTablePr.remove(TableAttr.BORDER_HORIZONTAL);
+        rowTablePr.remove(TableAttr.BORDER_VERTICAL);
+
+        if ((mInsideHorizontalCssBorder != null) && mInsideHorizontalCssBorder.isVisibleOrAwBorder())
         {
-            rowTablePr.setAttr(TableAttr.BORDER_HORIZONTAL, new Border());
-            mInsideHorizontalCssBorder.toModelBorder(rowTablePr.getBorderHorizontal());
+            mInsideHorizontalCssBorder.toModelBorder(rowTablePr, TableAttr.BORDER_HORIZONTAL);
         }
-        if ((mInsideVerticalCssBorder != null) &&
-            (mInsideVerticalCssBorder.isVisible() || mInsideVerticalCssBorder.isAwBorder()))
+        if ((mInsideVerticalCssBorder != null) && mInsideVerticalCssBorder.isVisibleOrAwBorder())
         {
-            rowTablePr.setAttr(TableAttr.BORDER_VERTICAL, new Border());
-            mInsideVerticalCssBorder.toModelBorder(rowTablePr.getBorderVertical());
+            mInsideVerticalCssBorder.toModelBorder(rowTablePr, TableAttr.BORDER_VERTICAL);
         }
     }
 
@@ -240,7 +240,7 @@ class HtmlTableReader
             if (msString.equals(allowBreakAcrossPagesValue, "avoid", StringComparison.ORDINAL_IGNORE_CASE))
                 row.getRowFormat().setAllowBreakAcrossPages(false);
 
-            // WORDSNET-10504 Enable "Repeat as the header row at the top of each page" option when importing HTML thead rows.
+            // FIX 10504 - Enable "Repeat as the header row at the top of each page" option when importing HTML thead rows.
             if (mCurrentHtmlRowCanBeTableHeader)
             {
                 if (mCurrentHtmlRow.getRowGroup().isThead())
@@ -354,12 +354,12 @@ class HtmlTableReader
                     // that contains border properties from the TD element selector declaration block if they exist
                     // there.
                     mCssStyleTracker.pushElement(new HtmlElementNode("td"), false);
-                    Border defaultTopBorder = new Border();
-                    CssBorder.createBorder(mCssStyleTracker.getElementDeclarations(), BorderType.TOP, true)
-                        .toModelBorder(defaultTopBorder);
-                    Border defaultBottomBorder = new Border();
-                    CssBorder.createBorder(mCssStyleTracker.getElementDeclarations(), BorderType.BOTTOM, true)
-                        .toModelBorder(defaultBottomBorder);
+                    Border defaultTopBorder =
+                        CssBorder.createBorder(mCssStyleTracker.getElementDeclarations(), BorderType.TOP, true)
+                        .toModelBorder();
+                    Border defaultBottomBorder =
+                        CssBorder.createBorder(mCssStyleTracker.getElementDeclarations(), BorderType.BOTTOM, true)
+                        .toModelBorder();
                     mCssStyleTracker.popElement();
 
                     copyBorders(
@@ -509,7 +509,7 @@ class HtmlTableReader
 
             Border sourceBorder = ms.as(source.getCellPr().get(borderKey), Border.class);
 
-            // WORDSNET-28238 - 'borders: none' is not always processed correctly in table cells,
+            // WORDSNET-28238 'borders: none' is not always processed correctly in table cells,
             // so we should skip empty borders here.
             if (sourceBorder == null)
                 continue;
@@ -526,12 +526,10 @@ class HtmlTableReader
                 Border defaultBorder = (borderType == BorderType.TOP)
                     ? defaultTopBorder
                     : defaultBottomBorder;
-                if (defaultBorder.isVisible() && !defaultBorder.isNil())
+                if ((defaultBorder != null) && !defaultBorder.isNil() && defaultBorder.isVisible())
                 {
-                    Border newBorder = new Border(
-                        defaultBorder.getLineStyle(),
-                        defaultBorder.getRawLineWidth(),
-                        defaultBorder.getColorInternal());
+                    Border newBorder = new Border();
+                    newBorder.copyFrom(defaultBorder);
                     destination.getCellPr().setAttr(borderKey, newBorder);
                 }
             }
@@ -576,8 +574,8 @@ class HtmlTableReader
         Debug.assertTrue(cell != null);
 
         CssBoxBorders appliedBorders = mHtmlTable.isBorderCollapsed()
-            ? applyCollapsedBordersToCell(cell, cell.getColumnIndex(), rowIndex, colSpan, rowSpan)
-            : applySeparateBordersToCell(cell.getCellFormat().getBorders());
+            ? applyCollapsedBordersToCell(cell.getCellPr(), cell.getColumnIndex(), rowIndex, colSpan, rowSpan)
+            : applySeparateBordersToCell(cell.getCellPr());
 
         for (CssDeclaration declaration : mCssStyleTracker.getElementDeclarations())
         {
@@ -711,36 +709,24 @@ class HtmlTableReader
     /// <summary>
     /// Applies CSS separate border styles to model cell borders.
     /// </summary>
-    private CssBoxBorders applySeparateBordersToCell(BorderCollection cellBorders) throws Exception
+    private CssBoxBorders applySeparateBordersToCell(CellPr cellPr)
     {
         CssBoxBorders cssBorders = (mCurrentHtmlCell.getCssBorders() != null)
             ? mCurrentHtmlCell.getCssBorders()
             : CssBoxBorders.createBorders(mCssStyleTracker.getElementDeclarations(), true);
-
-        if (cssBorders.getTop().isVisible() || cssBorders.getTop().isAwBorder())
-            cssBorders.getTop().toModelBorder(cellBorders.getTop());
-        if (cssBorders.getBottom().isVisible() || cssBorders.getBottom().isAwBorder())
-            cssBorders.getBottom().toModelBorder(cellBorders.getBottom());
-
-        // When importing Rtl direction table into the AW model the left and the right
-        // cell borders are switched.
-        if (cssBorders.getLeft().isVisible() || cssBorders.getLeft().isAwBorder())
-        {
-            cssBorders.getLeft().toModelBorder(mIsRtlTable ? cellBorders.getRight() : cellBorders.getLeft());
-        }
-
-        if (cssBorders.getRight().isVisible() || cssBorders.getRight().isAwBorder())
-        {
-            cssBorders.getRight().toModelBorder(mIsRtlTable ? cellBorders.getLeft() : cellBorders.getRight());
-        }
-
+        cssBorders.toModelBorders(cellPr, mIsRtlTable);
         return cssBorders;
     }
 
     /// <summary>
     /// Applies CSS collapsed borders to a model cell.
     /// </summary>
-    private CssBoxBorders applyCollapsedBordersToCell(Cell cell, int cellIndex, int rowIndex, int colSpan, int rowSpan) throws Exception
+    private CssBoxBorders applyCollapsedBordersToCell(
+        CellPr cellPr,
+        int cellIndex,
+        int rowIndex,
+        int colSpan,
+        int rowSpan)
     {
         CssBoxBorders cellBorders = (mCurrentHtmlCell.getCssBorders() != null)
             ? mCurrentHtmlCell.getCssBorders()
@@ -750,10 +736,12 @@ class HtmlTableReader
         // and they should not participate in the border conflict resolution.
         if (rowIndex < 0)
         {
-            cellBorders.toModelBorders(cell.getCellFormat().getBorders());
+            cellBorders.toModelBorders(cellPr, mIsRtlTable);
         }
         else
         {
+            cellPr.removeBorders();
+
             /*BorderType*/int[] borderTypes = new /*BorderType*/int[]
             {
                 BorderType.TOP,
@@ -767,8 +755,7 @@ class HtmlTableReader
             {
                 CssBorder winnerBorder = getWinnerBorder(borderType, cellIndex, rowIndex, colSpan, rowSpan);
 
-                // When importing Rtl direction table into the AW model the left and the right
-                // cell borders are switched.
+                // When importing Rtl direction table into the AW model the left and the right cell borders are switched.
                 /*BorderType*/int rtlAwareBorderType = borderType;
                 if (mIsRtlTable)
                 {
@@ -782,11 +769,9 @@ class HtmlTableReader
                     }
                 }
 
-                Border modelBorder = cell.getCellFormat().getBorders().getByBorderType(rtlAwareBorderType);
-
-                if (winnerBorder.isVisible() || winnerBorder.isAwBorder())
+                if (winnerBorder.isVisibleOrAwBorder())
                 {
-                    winnerBorder.toModelBorder(modelBorder);
+                    winnerBorder.toModelBorder(cellPr, borderTypeToCellAttr(rtlAwareBorderType));
                     appliedBorders[appliedBorderIndex] = winnerBorder;
                 }
                 else
@@ -799,9 +784,7 @@ class HtmlTableReader
                             ((rowIndex != 0) || (rtlAwareBorderType != BorderType.TOP)) &&
                             ((rowIndex != (mHtmlTable.getRowCount() - 1)) || (rtlAwareBorderType != BorderType.BOTTOM)))
                     {
-
-                        winnerBorder.toModelBorder(modelBorder);
-                        modelBorder.isNil(true);
+                        cellPr.setAttr(borderTypeToCellAttr(rtlAwareBorderType), Border.createNilBorder());
                     }
                 }
 
@@ -1004,23 +987,16 @@ class HtmlTableReader
     /// <remarks>Table captions are imported as table rows. Top captions become leading table rows and bottom captions
     /// become trailing rows. To distinguish 'normal' table rows from caption rows we need to know how many top and bottom
     /// caption rows the table contains.</remarks>
-    private void applyTableBorders(Table table, int topCaptionCount, int bottomCaptionCount) throws Exception
+    private void applyTableBorders(Table table, int topCaptionCount, int bottomCaptionCount)
     {
         // Table borders are applied at row level, but only to 'normal' table rows, not to captions.
         int firstTableRowIndex = topCaptionCount;
         int lastTableRowIndex = table.getRows().getCount() - bottomCaptionCount - 1;
         for (int i = firstTableRowIndex; i <= lastTableRowIndex; ++i)
         {
-            BorderCollection rowBorders = table.getRows().get(i).getRowFormat().getBorders();
+            TablePr rowTablePr = table.getRows().get(i).getTablePr();
             CssBoxBorders htmlTableBorders = mHtmlTable.getCssBorders();
-            if (htmlTableBorders.getTop().isVisible() || htmlTableBorders.getTop().isAwBorder())
-                htmlTableBorders.getTop().toModelBorder(rowBorders.getTop());
-            if (htmlTableBorders.getRight().isVisible() || htmlTableBorders.getRight().isAwBorder())
-                htmlTableBorders.getRight().toModelBorder(rowBorders.getRight());
-            if (htmlTableBorders.getBottom().isVisible() || htmlTableBorders.getBottom().isAwBorder())
-                htmlTableBorders.getBottom().toModelBorder(rowBorders.getBottom());
-            if (htmlTableBorders.getLeft().isVisible() || htmlTableBorders.getLeft().isAwBorder())
-                htmlTableBorders.getLeft().toModelBorder(rowBorders.getLeft());
+            htmlTableBorders.toModelBorders(rowTablePr, mIsRtlTable);
         }
     }
 
@@ -1254,6 +1230,23 @@ class HtmlTableReader
             {
                 table.setLeftIndent(leftIndent);
             }
+        }
+    }
+
+    private static int borderTypeToCellAttr(/*BorderType*/int borderType)
+    {
+        switch (borderType)
+        {
+            case BorderType.TOP:
+                return CellAttr.BORDER_TOP;
+            case BorderType.RIGHT:
+                return CellAttr.BORDER_RIGHT;
+            case BorderType.BOTTOM:
+                return CellAttr.BORDER_BOTTOM;
+            case BorderType.LEFT:
+                return CellAttr.BORDER_LEFT;
+            default:
+                throw new IllegalStateException("Unexpected border type value.");
         }
     }
 

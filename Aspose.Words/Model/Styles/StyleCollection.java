@@ -19,7 +19,7 @@ import com.aspose.SortedIntegerListGeneric;
 import com.aspose.StringUtil;
 import com.aspose.StringListGeneric;
 import com.aspose.DictionaryExtension;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Globalization.msCultureInfo;
 import com.aspose.ms.System.StringComparison;
 import com.aspose.IntToIntDictionary;
@@ -29,16 +29,16 @@ import com.aspose.ArrayUtil;
 import java.util.Comparator;
 
 
-/// <summary>
-/// A collection of <see cref="Style"/> objects that represent both the built-in and user-defined styles in a document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-styles-and-themes/">Working with Styles and Themes</a> documentation article.</para>
-/// </summary>
-/// <dev>
-/// At the moment the styles are identified by istd (style index) that never changes (it only changes
-/// when importing a style from another document). Will it be better if I used a string name as an
-/// identifier? Note however, it should not change once it has been assigned, otherwise will need to
-/// update all references to the style in the model.
-/// </dev>
+/**
+ * A collection of {@link com.aspose.words.Style} objects that represent both the built-in and user-defined styles in a document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-styles-and-themes/">
+ * Working with Styles and Themes
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class StyleCollection implements Iterable<Style>, Cloneable
 {
     StyleCollection(DocumentBase doc)
@@ -47,9 +47,9 @@ public class StyleCollection implements Iterable<Style>, Cloneable
 
     }
 
-    /// <summary>
-    /// Removes all styles from the Quick Style Gallery panel.
-    /// </summary>
+    /**
+     * Removes all styles from the Quick Style Gallery panel.
+     */
     public void clearQuickStyleGallery()
     {
         for (Style style : this)
@@ -61,18 +61,28 @@ public class StyleCollection implements Iterable<Style>, Cloneable
                 getLatentStyles().get(i).setQuickStyle(false);
     }
 
-    /// <summary>
-    /// Gets the owner document.
-    /// </summary>
+    /**
+     * Gets the owner document.
+     *
+     * @return The owner document.
+     */
     public DocumentBase getDocument() { return mDoc; }
 
-    /// <summary>
-    /// Gets document default text formatting.
-    /// </summary>
-    /// <remarks>
-    /// <p>Note that document-wide defaults were introduced in Microsoft Word 2007 and are fully supported in OOXML formats (<see cref="LoadFormat.Docx" />) only.
-    /// Earlier document formats have limited support for this feature and only font names can be stored.</p>
-    /// </remarks>
+    /**
+     * Gets document default text formatting.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Note that document-wide defaults were introduced in Microsoft Word 2007 and are fully supported in OOXML formats ( {@link com.aspose.words.LoadFormat#DOCX}) only. Earlier document formats have limited support for this feature and only font names can be stored.
+     * </p>
+     * </p>
+     *
+     * @return Document default text formatting.
+     */
     public Font getDefaultFont()
     {
         if (mDefaultFont == null)
@@ -81,16 +91,21 @@ public class StyleCollection implements Iterable<Style>, Cloneable
         return mDefaultFont;
     }
 
-    /// <summary>
-    /// Gets document default paragraph formatting.
-    /// </summary>
-    /// <remarks>
-    /// <p>Note that document-wide defaults were introduced in Microsoft Word 2007 and are fully supported in OOXML formats (<see cref="LoadFormat.Docx" />) only.
-    /// Earlier document formats have no support for document default paragraph formatting.</p>
-    /// </remarks>
-    /// <dev>
-    /// Default paragraph formatting is copied to all top level styles when it is not supported in target document format.
-    /// </dev>
+    /**
+     * Gets document default paragraph formatting.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Note that document-wide defaults were introduced in Microsoft Word 2007 and are fully supported in OOXML formats ( {@link com.aspose.words.LoadFormat#DOCX}) only. Earlier document formats have no support for document default paragraph formatting.
+     * </p>
+     * </p>
+     *
+     * @return Document default paragraph formatting.
+     */
     public ParagraphFormat getDefaultParagraphFormat()
     {
         if (mDefaultParagraphFormat == null)
@@ -99,36 +114,59 @@ public class StyleCollection implements Iterable<Style>, Cloneable
         return mDefaultParagraphFormat;
     }
 
-    /// <summary>
-    /// Gets the number of styles in the collection.
-    /// </summary>
+    /**
+     * Gets the number of styles in the collection.
+     *
+     * @return The number of styles in the collection.
+     */
     public int getCount() { return mStylesByIstd.getCount(); }
 
-    /// <overloads>Retrieves a style from the collection.</overloads>
-    /// <summary>
-    /// Gets a style by name or alias.
-    /// </summary>
-    /// <remarks>
-    /// <p>Case sensitive, returns <c>null</c> if the style with the given name is not found.</p>
-    /// <p>If this is an English name of a built in style that does not yet exist, automatically creates it.</p>
-    /// </remarks>
+    /**
+     * <overloads>
+     * Retrieves a style from the collection.
+     * </overloads>
+     * Gets a style by name or alias.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Case sensitive, returns {@code null} if the style with the given name is not found.
+     * </p>
+     * <p>
+     * If this is an English name of a built in style that does not yet exist, automatically creates it.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link com.aspose.words.Style} value.
+     */
     public Style get(String name) { return getByName(name, true); }
 
-    /// <summary>
-    /// Gets a built-in style by its locale independent identifier.
-    /// </summary>
-    /// <remarks>
-    /// <p>When accessing a style that does not yet exist, automatically creates it.</p>
-    /// </remarks>
-    /// <param name="sti">A <see cref="StyleIdentifier"/> value that specifies the built in style to retrieve.</param>
+    /**
+     * Gets a built-in style by its locale independent identifier.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When accessing a style that does not yet exist, automatically creates it.
+     * </p>
+     * </p>
+     *
+     * @param sti A {@link com.aspose.words.StyleIdentifier} value that specifies the built in style to retrieve. The value must be one of {@link com.aspose.words.StyleIdentifier} constants.
+     * @return A built-in style by its locale independent identifier.
+     */
     public Style getByStyleIdentifier(/*StyleIdentifier*/int sti) { return getBySti(sti, true); }
 
-    /// <summary>
-    /// Gets a style by index.
-    /// </summary>
-    /// <dev>
-    /// Gets by index, not by istd.
-    /// </dev>
+    /**
+     * Gets a style by index.
+     *
+     * @return A style by index.
+     */
     public Style get(int index) { return mStylesByIstd.getByIndex(index); }
 
 
@@ -361,7 +399,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
     /// </summary>
     int getNextFreeIstd()
     {
-        // WORDSNET-1389 Too many styles created results in an invalid document that hangs MS Word.
+        // FIX 1389 - Too many styles created results in an invalid document that hangs MS Word.
         if (!hasFreeIstd())
         {
             throw new IllegalStateException("There are too many styles in the document.");
@@ -388,9 +426,9 @@ public class StyleCollection implements Iterable<Style>, Cloneable
         return Math.max(getMaxIstd(), MAX_FIXED_ISTD) + 1;
     }
 
-    /// <summary>
-    /// Gets an enumerator object that will enumerate styles in the alphabetical order of their names.
-    /// </summary>
+    /**
+     * Gets an enumerator object that will enumerate styles in the alphabetical order of their names.
+     */
     public Iterator<Style> iterator()
     {
         ArrayList<Style> result = new ArrayList<Style>();
@@ -410,18 +448,28 @@ public class StyleCollection implements Iterable<Style>, Cloneable
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    /// <summary>
-    /// Creates a new user defined style and adds it the collection.
-    /// </summary>
-    /// <remarks>
-    /// <p>You can create character, paragraph or a list style.</p>
-    ///
-    /// <p>When creating a list style, the style is created with default numbered list formatting (1 \ a \ i).</p>
-    ///
-    /// <p>Throws an exception if a style with this name already exists.</p>
-    /// </remarks>
-    /// <param name="type">A <see cref="StyleType"/> value that specifies the type of the style to create.</param>
-    /// <param name="name">Case sensitive name of the style to create.</param>
+    /**
+     * Creates a new user defined style and adds it the collection.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can create character, paragraph or a list style.
+     * </p>
+     * <p>
+     * When creating a list style, the style is created with default numbered list formatting (1 \ a \ i).
+     * </p>
+     * <p>
+     * Throws an exception if a style with this name already exists.
+     * </p>
+     * </p>
+     *
+     * @param type A {@link com.aspose.words.StyleType} value that specifies the type of the style to create. The value must be one of {@link com.aspose.words.StyleType} constants.
+     * @param name Case sensitive name of the style to create.
+     */
     public Style add(/*StyleType*/int type, String name)
     {
         ArgumentUtil.checkHasChars(name, "name");
@@ -832,7 +880,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
         {
             for (String alias : aliases)
             {
-                // WORDSNET-19960 Avoid Normal style name for other than Normal style.
+                // FIX 19960 Avoid Normal style name for other than Normal style.
                 if ((NORMAL_STYLE_NAME.equals(alias)) && (style.getStyleIdentifier() != StyleIdentifier.NORMAL))
                     continue;
 
@@ -887,19 +935,31 @@ public class StyleCollection implements Iterable<Style>, Cloneable
         return uniqueName;
     }
 
-    /// <summary>
-    /// Copies a style into this collection.
-    /// </summary>
-    /// <param name="style">Style to be copied.</param>
-    /// <returns>Copied style ready for usage.</returns>
-    /// <remarks>
-    /// <para>Style to be copied can belong to the same document as well as to different document.</para>
-    /// <para>Linked style is copied.</para>
-    /// <para>This method does doesn't copy base styles.</para>
-    /// <para>If collection already contains a style with the same name, then new name is
-    /// automatically generated by adding "_number" suffix starting from 0 e.g. "Normal_0", "Heading 1_1" etc.
-    /// Use <see cref="Style.Name"/> setter for changing the name of the imported style.</para>
-    /// </remarks>
+    /**
+     * Copies a style into this collection.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Style to be copied can belong to the same document as well as to different document.
+     * </p>
+     * <p>
+     * Linked style is copied.
+     * </p>
+     * <p>
+     * This method does doesn't copy base styles.
+     * </p>
+     * <p>
+     * If collection already contains a style with the same name, then new name is automatically generated by adding "_number" suffix starting from 0 e.g. "Normal_0", "Heading 1_1" etc. Use {@link com.aspose.words.Style#getName()} / {@link com.aspose.words.Style#setName(java.lang.String)} setter for changing the name of the imported style.
+     * </p>
+     * </p>
+     *
+     * @param style Style to be copied.
+     * @return Copied style ready for usage.
+     */
     public Style addCopy(Style style)
     {
         return addCopy(style, null);
@@ -998,7 +1058,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
         if ((dstStyle.hasRevisions()) && (dstStyle.getDocument() instanceof Document))
             ((Document)dstStyle.getDocument()).getRevisions().addStyleRevisions(dstStyle);
 
-        // WORDSNET-20704 We should calculate styles difference at the very end,
+        // FIX 20704. We should calculate styles difference at the very end,
         // after all related staff has been imported already.
         Document srcDoc = ms.as(style.getDocument(), Document.class);
         if ((srcDoc != null) && !srcDoc.getStyles().isBuiltinStylesTemplate())
@@ -1043,18 +1103,18 @@ public class StyleCollection implements Iterable<Style>, Cloneable
         ParaPr expParaPr = srcStyle.getExpandedParaPr(EXPAND_FLAGS);
         ParaPr baseExpParaPr = dstStyle.getExpandedParaPr(EXPAND_FLAGS | ParaPrExpandFlags.NO_DIRECT_FORMATTING);
 
-        // WORDSNET-20704 When we expand destination style with flag 'NoDirectFormatting',
+        // FIX 20704. When we expand destination style with flag 'NoDirectFormatting',
         // the corresponding direct list properties are not expanded as well.
         // So, expand them over the destination attributes forcibly.
-        // WORDSNET-21615 When style has numbered style reference, the corresponding referenced style might
+        // FIX 21615. When style has numbered style reference, the corresponding referenced style might
         // been not set to the style at this point yet. As we need just appropriate list level formatting to be
         // expanded and it should not be changed during import in any case, we can take it from the source style.
         if (srcStyle.getParaPr().getListId() != 0)
             srcStyle.getDocument().getLists().expandDirectList(srcStyle.getParaPr(), baseExpParaPr);
 
-        // WORDSNET-23910 Don't collapse attributes that were present in direct formatting of source style
+        // FIX 23910. Don't collapse attributes that were present in direct formatting of source style
         // to not (possible) lose them. This is behavior by design in KeepDifferentStyles mode.
-        // WORDSNET-23461 Also don't collapse attributes when 'ForceCopyStyles' option is enabled, by design.
+        // FIX 23461. Also don't collapse attributes when 'ForceCopyStyles' option is enabled, by design.
         int[] keysToIgnore = (context != null) &&
                              ((context.getImportFormatMode() == ImportFormatMode.KEEP_DIFFERENT_STYLES) ||
                               context.getImportFormatOptions().getForceCopyStyles())
@@ -1066,7 +1126,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
         // TODO IN We store 'istd' in paragraph and run properties along with the storing
         // it in a separate field of Style. It would be nice to get rid of storing it in
         // attribute collections, but a lot of golds are failed. See also details in Style.SetIstd().
-        // WORDSNET-21296 It is possible that the style is not a list in the source document,
+        // FIX 21296. It is possible that the style is not a list in the source document,
         // but one of its basic styles is a list in the destination document. Because of this,
         // the style also becomes a list in the destination document. In this case we should
         // set this style explicitly not a list item.
@@ -1102,11 +1162,11 @@ public class StyleCollection implements Iterable<Style>, Cloneable
         {
             RunPr baseRunPr = dstStyle.getExpandedRunPr(expandFlags | RunPrExpandFlags.NO_DIRECT_FORMATTING);
 
-            // WORDSNET-17186 We should not apply Themes to a destination attributes
+            // FIX 17186. We should not apply Themes to a destination attributes
             // even Themes are different to mimic Word behavior.
-            // WORDSNET-23910 Don't collapse attributes that were present in direct formatting of source style
+            // FIX 23910. Don't collapse attributes that were present in direct formatting of source style
             // to not (possible) lose them. This is behavior by design in KeepDifferentStyles mode.
-            // WORDSNET-23461 Also don't collapse attributes when 'ForceCopyStyles' option is enabled, by design.
+            // FIX 23461. Also don't collapse attributes when 'ForceCopyStyles' option is enabled, by design.
             int[] keysToIgnore = (context != null) &&
                                  ((context.getImportFormatMode() == ImportFormatMode.KEEP_DIFFERENT_STYLES) ||
                                   context.getImportFormatOptions().getForceCopyStyles())
@@ -1150,7 +1210,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
         TableStyle baseStyle = ms.as(dstTableStyle.getBaseStyle(), TableStyle.class);
         if (baseStyle != null)
         {
-            // WORDSNET-23910 Don't collapse attributes that were present in direct formatting of source style
+            // FIX 23910. Don't collapse attributes that were present in direct formatting of source style
             // to not (possible) lose them. This is behavior by design in KeepDifferentStyles mode.
             if ((context != null) && (context.getImportFormatMode() == ImportFormatMode.KEEP_DIFFERENT_STYLES))
             {
@@ -1244,7 +1304,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
     /// </summary>
     private void cacheAliases()
     {
-        mStyleAliasesCache = new HashMap<Style, String>(mStylesByName.getCount());
+        mStyleAliasesCache = new LinkedHashMap<Style, String>(mStylesByName.getCount());
 
         for (int i = 0; i < mStylesByName.getCount(); i++)
         {
@@ -1283,7 +1343,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
     /// </summary>
     Style getByName(String name, boolean isAllowAutoCreate)
     {
-        // WORDSNET-1431 Allow empty style name as a document in this defect has one.
+        // FIX 1431 - Allow empty style name as a document in this defect has one.
         ArgumentUtil.checkNotNull(name, "name");
 
         Style style = (Style)mStylesByName.get(name);
@@ -1454,7 +1514,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
         	if (srcStyle.getStyles() == this)
             	return srcStyle;
 
-        	// WORDSNET-16135 Recurse to import base style.
+        	// FIX 16135. Recurse to import base style.
         	if (srcStyle.getBasedOnIstd() != StyleIndex.NIL)
         	{
             	int dstBasedOnIstd = getDstBasedOnIstd(srcStyle, context);
@@ -1498,7 +1558,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
     {
         if (srcStyle.getBuiltIn())
         {
-            // WORDSNET-3658 For built in styles we must look by name if cannot find by style identifier
+            // FIX 3658 For built in styles we must look by name if cannot find by style identifier
             // because a style with this name might still exist but with a different identifier.
             Style dstStyle = getBySti(srcStyle.getStyleIdentifier(), false);
             if (dstStyle != null)
@@ -1605,7 +1665,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
 
             // Otherwise, we should check first if there is equal style in this collection to reuse it.
             Style dstStyleImported = importStyleKeepSourceFormatting(context, srcStyle);
-            // WORDSNET-21485 Don't search equal styles when 'KeepSourceNumbering' option is enabled
+            // FIX 21485. Don't search equal styles when 'KeepSourceNumbering' option is enabled
             // in order to always use the imported style.
             if (context.getImportFormatOptions().getKeepSourceNumbering())
                 return dstStyleImported;
@@ -1621,7 +1681,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
             // Replace imported style with existing style in cache.
             context.getImportedIstds().set(srcStyle.getIstd(), dstStyle.getIstd());
 
-            // WORDSNET-17179 Update also linked style.
+            // FIX 17179. Update also linked style.
             if (srcStyle.getLinkedIstd() != StyleIndex.NIL)
                 context.getImportedIstds().set(srcStyle.getLinkedIstd(), dstStyle.getLinkedIstd());
 
@@ -1638,7 +1698,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
     {
         if (srcStyle.getBasedOnIstd() != StyleIndex.NIL)
         {
-            // WORDSNET-16135 Set proper base style.
+            // FIX 16135. Set proper base style.
             // Note, at this point all base styles should be already either imported or exist in destination collection.
             int dstBasedOnIstd = getDstBasedOnIstd(srcStyle, context);
             Debug.assertTrue(dstBasedOnIstd != StyleIndex.NIL, msString.format("The base style for '{0}' must be already imported.", dstStyle.getName()));
@@ -1829,7 +1889,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
         if (dstStyle == null)
             return StyleIndex.NIL;
 
-        // WORDSNET-24640 Reset all related styles before copying.
+        // FIX 24640. Reset all related styles before copying.
         dstStyle.setBasedOnIstd(StyleIndex.NIL);
         dstStyle.setNextIstd(StyleIndex.NIL);
         dstStyle.setLinkedIstd(StyleIndex.NIL);
@@ -1904,7 +1964,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
     {
         for (Style style : this)
         {
-            // WORDSNET-14587 When import with KeepDifferentStyles mode, we first import style to calculate
+            // FIX 14587. When import with KeepDifferentStyles mode, we first import style to calculate
             // formatting difference and import related styles properly. Then we need to search for another equal style.
             // So, skip this style itself.
             if (msObject.referenceEquals(style, srcStyle))
@@ -1932,7 +1992,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
 
         // Word resets base style to one of the 'TableNormal', 'Normal', 'DefaultParagraphFont',
         // depending on the style type.
-        // WORDSNET-15319 First of all we have to reset base style and only then do collapse in CopyStyleAttributes() below.
+        // FIX 15319. First of all we have to reset base style and only then do collapse in CopyStyleAttributes() below.
         Style srcBaseStyle = srcStyle.getBaseStyle();
         if (srcBaseStyle != null)
         {
@@ -2083,7 +2143,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
             dstStyles.mStylesByName.set(alias, dstStyle);
 
         // Update aliases cache.
-        // WORDSNET-18574 Don't update cache if it does not exist.
+        // FIX 18574. Don't update cache if it does not exist.
         if (dstStyles.mStyleAliasesCache != null)
         {
             if (srcStyle.getStyles().mStyleAliasesCache.containsKey(srcStyle))
@@ -2114,7 +2174,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
     }
 
     /// <summary>
-    /// Checks if StyleIdentifier.BalloonText has zero size and corrects it. See WORDSNET-9442
+    /// Checks if StyleIdentifier.BalloonText has zero size and corrects it. See WORDSNET-9442.
     /// </summary>
     private void fixBalloonStyles()
     {
@@ -2186,7 +2246,7 @@ public class StyleCollection implements Iterable<Style>, Cloneable
     /// <summary>
     /// Cached map style to comma separated list of aliases.
     /// </summary>
-    private HashMap<Style, String> mStyleAliasesCache;
+    private LinkedHashMap<Style, String> mStyleAliasesCache;
 
     /// <summary>
     /// Gets the number of reserved istds.

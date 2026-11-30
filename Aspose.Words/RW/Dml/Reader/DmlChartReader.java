@@ -510,7 +510,7 @@ class DmlChartReader extends DmlReaderBase
             }
         }
 
-        // WORDSNET-23232 Chart data for the axis may be null when an axis follows before a chart node in the markup.
+        // FIX 23232. Chart data for the axis may be null when an axis follows before a chart node in the markup.
         // Let's set first chart from the plot area collection as works the logic above.
         for (ChartAxis axis : plotArea.getAxes())
         {

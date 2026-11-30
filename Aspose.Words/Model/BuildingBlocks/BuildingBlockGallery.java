@@ -6,138 +6,145 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the predefined gallery into which a building block is classified.
-/// </summary>
-/// <remarks>
-/// 
-/// <para>Corresponds to the <b>ST_DocPartGallery</b> type in OOXML.</para>
-/// 
-/// <seealso cref="BuildingBlock.Gallery"/>
-/// </remarks>
+/**
+ * Specifies the predefined gallery into which a building block is classified.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Corresponds to the <b>ST_DocPartGallery</b> type in OOXML.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.BuildingBlock#getGallery()
+ * @see com.aspose.words.BuildingBlock#setGallery(int)
+ */
 public /*enum*/ final class BuildingBlockGallery
 {
     private BuildingBlockGallery(){}
     
-    /// <summary>
-    /// Specifies that this glossary document entry shall be associated with all possible gallery classification values.
-    /// </summary>
+    /**
+     * Specifies that this glossary document entry shall be associated with all possible gallery classification values.
+     */
     public static final int ALL = 0;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int AUTO_TEXT = 1;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int BIBLIOGRAPHY = 2;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COVER_PAGE = 3;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_AUTO_TEXT = 4;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_BIBLIOGRAPHY = 5;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_COVER_PAGE = 6;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_EQUATIONS = 7;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_FOOTERS = 8;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_HEADERS = 9;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_1 = 10;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_2 = 11;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_3 = 12;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_4 = 13;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_5 = 14;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_PAGE_NUMBER = 15;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_PAGE_NUMBER_AT_BOTTOM = 16;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_PAGE_NUMBER_AT_MARGIN = 17;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_PAGE_NUMBER_AT_TOP = 18;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_QUICK_PARTS = 19;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_TABLE_OF_CONTENTS = 20;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_TABLES = 21;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_TEXT_BOX = 22;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CUSTOM_WATERMARKS = 23;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int NO_GALLERY = 24;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int QUICK_PARTS = 25;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int EQUATIONS = 26;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int FOOTERS = 27;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int HEADERS = 28;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int PAGE_NUMBER = 29;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int PAGE_NUMBER_AT_BOTTOM = 30;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int PAGE_NUMBER_AT_MARGIN = 31;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int PAGE_NUMBER_AT_TOP = 32;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int STRUCTURED_DOCUMENT_TAG_PLACEHOLDER_TEXT = 33;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_OF_CONTENTS = 34;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLES = 35;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXT_BOX = 36;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int WATERMARKS = 37;
 
-    /// <summary>
-    /// Same as <see cref="All"/>.
-    /// </summary>
+    /**
+     * Same as {@link com.aspose.words.BuildingBlockGallery#ALL}.
+     */
     public static final int DEFAULT = ALL;
     
     /// <summary>

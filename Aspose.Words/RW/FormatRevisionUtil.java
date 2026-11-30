@@ -93,12 +93,12 @@ import com.aspose.ArrayUtil;
 
                 if (originalListId != finalListId)
                 {
-                    // WORDSNET-14997 Since we remove left indent when list revision accepted we need to preserve
+                    // FIX 14997. Since we remove left indent when list revision accepted we need to preserve
                     // this indent in revised properties.
                     // I believe that we should also preserve all list related attributes:
                     // LeftIndent, FirstLineIndent and TabStops but lets postpone for a while.
                     expandedRevPr.moveTo(temp, ParaAttr.LEFT_INDENT);
-                    // WORDSNET-19608 Preserve "hanging" attribute in revised properties.
+                    // FIX 19608. Preserve "hanging" attribute in revised properties.
                     expandedRevPr.moveTo(temp, ParaAttr.FIRST_LINE_INDENT);
                 }
 
@@ -162,7 +162,7 @@ import com.aspose.ArrayUtil;
         RunPr beforeRunPr = inlineNode.getExpandedRunPr_IInline(beforeExpandFlags);
         RunPr afterRunPr = inlineNode.getExpandedRunPr_IInline(afterExpandFlags);
 
-        // WORDSNET-9784 If the style was applied during a formatting revision we should not perform collapsing.
+        // FIX 9784. If the style was applied during a formatting revision we should not perform collapsing.
         if (afterRunPr.containsKey(FontAttr.ISTD))
             return;
 

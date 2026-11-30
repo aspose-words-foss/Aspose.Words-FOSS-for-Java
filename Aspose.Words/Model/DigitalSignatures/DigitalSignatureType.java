@@ -6,24 +6,24 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the type of a digital signature.
-/// </summary>
+/**
+ * Specifies the type of a digital signature.
+ */
 public /*enum*/ final class DigitalSignatureType
 {
     private DigitalSignatureType(){}
     
-    /// <summary>
-    /// Indicates an error, unknown digital signature type.
-    /// </summary>
+    /**
+     * Indicates an error, unknown digital signature type.
+     */
     public static final int UNKNOWN = 0; 
-    /// <summary>
-    /// The Crypto API signature method used in Microsoft Word 97-2003 .DOC binary documents.
-    /// </summary>
+    /**
+     * The Crypto API signature method used in Microsoft Word 97-2003 .DOC binary documents.
+     */
     public static final int CRYPTO_API = 1;
-    /// <summary>
-    /// The XmlDsig signature method used in OOXML and OpenDocument documents.
-    /// </summary>
+    /**
+     * The XmlDsig signature method used in OOXML and OpenDocument documents.
+     */
     public static final int XML_DSIG = 2;
     
     /// <summary>

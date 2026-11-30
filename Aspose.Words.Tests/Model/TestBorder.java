@@ -221,7 +221,7 @@ public class TestBorder
 
     /// <summary>
     /// WORDSNET-11182 Table borders are missing after re-saving Docx
-    /// Duplicates WORDSNET-11539
+    /// Duplicates WORDSNET-11539.
     /// </summary>
     @Test
     public void testJira11182() throws Exception
@@ -245,7 +245,7 @@ public class TestBorder
 
     /// <summary>
     /// WORDSNET-4796 Table style cell borders override direct table formatting borders
-    /// Duplicates WORDSNET-11539
+    /// Duplicates WORDSNET-11539.
     /// </summary>
     @Test
     public void testJira4796() throws Exception

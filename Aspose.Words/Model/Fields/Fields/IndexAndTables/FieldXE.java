@@ -8,13 +8,24 @@ package com.aspose.words;
 import com.aspose.ms.java.collections.StringSwitchMap;
 import com.aspose.StringUtil;
 
-/// <summary>
-/// Implements the XE field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Defines the text and page number for an index entry, which is used by an INDEX field.
-/// </remarks>
+/**
+ * Implements the XE field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Defines the text and page number for an index entry, which is used by an INDEX field.
+ * </p>
+ */
 public class FieldXE extends Field implements IFieldCodeTokenInfoProvider
 {
     /// <summary>
@@ -95,6 +106,10 @@ public class FieldXE extends Field implements IFieldCodeTokenInfoProvider
         return NumberConverter.numberToString(pageNumber, formatSection.getPageSetup().getPageNumberStyle(), false);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {
@@ -113,10 +128,17 @@ public class FieldXE extends Field implements IFieldCodeTokenInfoProvider
         }
     }
 
-    /// <summary>
-    /// Gets or sets the text of the entry.
-    /// </summary>
+    /**
+     * Gets the text of the entry.
+     *
+     * @return The text of the entry.
+     */
     public String getText() { return getFieldCodeCache().getArgumentAsString(TEXT_ARGUMENT_INDEX); }
+    /**
+     * Sets the text of the entry.
+     *
+     * @param value The text of the entry.
+     */
     public void setText(String value) throws Exception { getFieldCodeCache().setArgument(TEXT_ARGUMENT_INDEX, value); }
 
     /// <summary>
@@ -124,34 +146,69 @@ public class FieldXE extends Field implements IFieldCodeTokenInfoProvider
     /// </summary>
     NodeRange getTextRange() { return getFieldCodeCache().getArgumentRange(TEXT_ARGUMENT_INDEX); }
 
-    /// <summary>
-    /// Gets or sets whether to apply bold formatting to the entry's page number.
-    /// </summary>
+    /**
+     * Gets whether to apply bold formatting to the entry's page number.
+     *
+     * @return Whether to apply bold formatting to the entry's page number.
+     */
     public boolean isBold() { return getFieldCodeCache().hasSwitch(IS_BOLD_SWITCH); }
+    /**
+     * Sets whether to apply bold formatting to the entry's page number.
+     *
+     * @param value Whether to apply bold formatting to the entry's page number.
+     */
     public void isBold(boolean value) throws Exception { getFieldCodeCache().setSwitch(IS_BOLD_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets an index entry type.
-    /// </summary>
+    /**
+     * Gets an index entry type.
+     *
+     * @return An index entry type.
+     */
     public String getEntryType() { return getFieldCodeCache().getSwitchArgumentAsString(ENTRY_TYPE_SWITCH); }
+    /**
+     * Sets an index entry type.
+     *
+     * @param value An index entry type.
+     */
     public void setEntryType(String value) throws Exception { getFieldCodeCache().setSwitch(ENTRY_TYPE_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to apply italic formatting to the entry's page number.
-    /// </summary>
+    /**
+     * Gets whether to apply italic formatting to the entry's page number.
+     *
+     * @return Whether to apply italic formatting to the entry's page number.
+     */
     public boolean isItalic() { return getFieldCodeCache().hasSwitch(IS_ITALIC_SWITCH); }
+    /**
+     * Sets whether to apply italic formatting to the entry's page number.
+     *
+     * @param value Whether to apply italic formatting to the entry's page number.
+     */
     public void isItalic(boolean value) throws Exception { getFieldCodeCache().setSwitch(IS_ITALIC_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the name of the bookmark that marks a range of pages that is inserted as the entry's page number.
-    /// </summary>
+    /**
+     * Gets the name of the bookmark that marks a range of pages that is inserted as the entry's page number.
+     *
+     * @return The name of the bookmark that marks a range of pages that is inserted as the entry's page number.
+     */
     public String getPageRangeBookmarkName() { return getFieldCodeCache().getSwitchArgumentAsString(PAGE_RANGE_BOOKMARK_NAME_SWITCH); }
+    /**
+     * Sets the name of the bookmark that marks a range of pages that is inserted as the entry's page number.
+     *
+     * @param value The name of the bookmark that marks a range of pages that is inserted as the entry's page number.
+     */
     public void setPageRangeBookmarkName(String value) throws Exception { getFieldCodeCache().setSwitch(PAGE_RANGE_BOOKMARK_NAME_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets text used in place of a page number.
-    /// </summary>
+    /**
+     * Gets text used in place of a page number.
+     *
+     * @return Text used in place of a page number.
+     */
     public String getPageNumberReplacement() { return getFieldCodeCache().getSwitchArgumentAsString(PAGE_NUMBER_REPLACEMENT_SWITCH); }
+    /**
+     * Sets text used in place of a page number.
+     *
+     * @param value Text used in place of a page number.
+     */
     public void setPageNumberReplacement(String value) throws Exception { getFieldCodeCache().setSwitch(PAGE_NUMBER_REPLACEMENT_SWITCH, value); }
 
     /// <summary>
@@ -159,10 +216,17 @@ public class FieldXE extends Field implements IFieldCodeTokenInfoProvider
     /// </summary>
     NodeRange getPageNumberReplacementRange() { return getFieldCodeCache().getSwitchArgumentRange(PAGE_NUMBER_REPLACEMENT_SWITCH); }
 
-    /// <summary>
-    /// Gets or sets the yomi (first phonetic character for sorting indexes) for the index entry
-    /// </summary>
+    /**
+     * Gets the yomi (first phonetic character for sorting indexes) for the index entry
+     *
+     * @return The yomi (first phonetic character for sorting indexes) for the index entry
+     */
     public String getYomi() { return getFieldCodeCache().getSwitchArgumentAsString(YOMI_SWITCH); }
+    /**
+     * Sets the yomi (first phonetic character for sorting indexes) for the index entry
+     *
+     * @param value The yomi (first phonetic character for sorting indexes) for the index entry
+     */
     public void setYomi(String value) throws Exception { getFieldCodeCache().setSwitch(YOMI_SWITCH, value); }
 
     static final int TEXT_ARGUMENT_INDEX = 0;

@@ -214,7 +214,7 @@ class CssResolver
         // In Quirks mode, tables get the 'color' value not from their parent elements, but from the <body> element.
         if ((mDocumentMode == CssDocumentMode.QUIRKS) && ("table".equals(element.getElementName())))
         {
-            // WORDSNET-11913 Insertion using DocumentBuilder.InsertHtml is always performed in Quirks mode.
+            // FIX 11913 - Insertion using DocumentBuilder.InsertHtml is always performed in Quirks mode.
             // By default the color should be black. In case of using the DocumentBuilder formatting (useBuilderFormatting=true), 
             // its color must be undefined.
             DrColor color = (mBodyColor != null) ? mBodyColor : mDefaultQuirksBodyColor;

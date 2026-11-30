@@ -8,19 +8,14 @@ package com.aspose.words;
 import com.aspose.ms.System.msObject;
 import com.aspose.ms.System.msString;
 
-/// <summary>
-/// Represents a value for charts that display multilevel data.
-/// </summary>
-/// <dev>
-/// The Word 2016 chart types allow three or fewer number of levels. The older chart types allow an unlimited
-/// number of levels, but multilevel values are rarely used in these charts: let's limit the number of levels
-/// to three for now.
-/// </dev>
+/**
+ * Represents a value for charts that display multilevel data.
+ */
 public class ChartMultilevelValue
 {
-    /// <summary>
-    /// Initializes a new instance of this class that represents a three-level value.
-    /// </summary>
+    /**
+     * Initializes a new instance of this class that represents a three-level value.
+     */
     public ChartMultilevelValue(String level1, String level2, String level3)
     {
         mLevel1 = level1;
@@ -28,18 +23,18 @@ public class ChartMultilevelValue
         mLevel3 = level3;
     }
 
-    /// <summary>
-    /// Initializes a new instance of this class that represents a two-level value.
-    /// </summary>
+    /**
+     * Initializes a new instance of this class that represents a two-level value.
+     */
     public ChartMultilevelValue(String level1, String level2)
     {
         mLevel1 = level1;
         mLevel2 = level2;
     }
 
-    /// <summary>
-    /// Initializes a new instance of this class that represents a single-level value.
-    /// </summary>
+    /**
+     * Initializes a new instance of this class that represents a single-level value.
+     */
     public ChartMultilevelValue(String level1)
     {
         mLevel1 = level1;
@@ -67,9 +62,9 @@ public class ChartMultilevelValue
         }
     }
 
-    /// <summary>
-    /// Gets a flag indicating whether the specified object is equal to the current multilevel data object.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether the specified object is equal to the current multilevel data object.
+     */
     public /*override*/ boolean equals(Object obj)
     {
         if (msObject.referenceEquals(null, obj))
@@ -84,23 +79,29 @@ public class ChartMultilevelValue
         return (msString.equals(value.getLevel1(), getLevel1())) && (msString.equals(value.getLevel2(), getLevel2())) && (msString.equals(value.getLevel3(), getLevel3()));
     }
 
-    /// <summary>
-    /// Gets the name of the chart top level that this value refers to.
-    /// </summary>
+    /**
+     * Gets the name of the chart top level that this value refers to.
+     *
+     * @return The name of the chart top level that this value refers to.
+     */
     public String getLevel1() { return mLevel1; };
 
     private  String mLevel1;
 
-    /// <summary>
-    /// Gets the name of the chart intermediate level that this value refers to.
-    /// </summary>
+    /**
+     * Gets the name of the chart intermediate level that this value refers to.
+     *
+     * @return The name of the chart intermediate level that this value refers to.
+     */
     public String getLevel2() { return mLevel2; };
 
     private  String mLevel2;
 
-    /// <summary>
-    /// Gets the name of the chart bottom level that this value refers to.
-    /// </summary>
+    /**
+     * Gets the name of the chart bottom level that this value refers to.
+     *
+     * @return The name of the chart bottom level that this value refers to.
+     */
     public String getLevel3() { return mLevel3; };
 
     private  String mLevel3;

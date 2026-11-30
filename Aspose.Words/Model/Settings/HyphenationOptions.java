@@ -7,10 +7,16 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Allows to configure document hyphenation options.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-hyphenation/">Working with Hyphenation</a> documentation article.</para>
-/// </summary>
+/**
+ * Allows to configure document hyphenation options.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-hyphenation/">
+ * Working with Hyphenation
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class HyphenationOptions implements Cloneable
 {
     /// <summary>
@@ -53,22 +59,56 @@ public class HyphenationOptions implements Cloneable
         return (value > 0) && (value <= 31680);
     }
 
-    /// <summary>
-    /// Gets or sets value determining whether automatic hyphenation is turned on for the document.
-    /// Default value for this property is <c>false</c>.
-    /// </summary>
+    /**
+     * Gets value determining whether automatic hyphenation is turned on for the document. Default value for this property is {@code false}.
+     *
+     * @return Value determining whether automatic hyphenation is turned on for the document.
+     */
     public boolean getAutoHyphenation() { return mAutoHyphenation; }
+    /**
+     * Sets value determining whether automatic hyphenation is turned on for the document. Default value for this property is {@code false}.
+     *
+     * @param value Value determining whether automatic hyphenation is turned on for the document.
+     */
     public void setAutoHyphenation(boolean value) { mAutoHyphenation = value; }
 
-    /// <summary>
-    /// Gets or sets the maximum number of consecutive lines that can end with hyphens.
-    /// Default value for this property is 0.
-    /// </summary>
-    /// <remarks>
-    /// <p>If value of this property is set to 0, any number of consecutive lines can end with hyphens.</p>
-    /// <p>The property does not have effect when saving to fixed page formats e.g. PDF.</p>
-    /// </remarks>
+    /**
+     * Gets the maximum number of consecutive lines that can end with hyphens. Default value for this property is 0.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If value of this property is set to 0, any number of consecutive lines can end with hyphens.
+     * </p>
+     * <p>
+     * The property does not have effect when saving to fixed page formats e.g. PDF.
+     * </p>
+     * </p>
+     *
+     * @return The maximum number of consecutive lines that can end with hyphens.
+     */
     public int getConsecutiveHyphenLimit() { return mConsecutiveHyphenLimit; }
+    /**
+     * Sets the maximum number of consecutive lines that can end with hyphens. Default value for this property is 0.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If value of this property is set to 0, any number of consecutive lines can end with hyphens.
+     * </p>
+     * <p>
+     * The property does not have effect when saving to fixed page formats e.g. PDF.
+     * </p>
+     * </p>
+     *
+     * @param value The maximum number of consecutive lines that can end with hyphens.
+     */
     public void setConsecutiveHyphenLimit(int value)
     {
         if (!isValidConsecutiveHyphenLimit(value))
@@ -76,17 +116,17 @@ public class HyphenationOptions implements Cloneable
         mConsecutiveHyphenLimit = value;
     }
 
-    /// <summary>        
-    /// Gets or sets the distance in 1/20 of a point from the right margin within which you do not want
-    /// to hyphenate words.
-    /// Default value for this property is 360 (0.25 inch).
-    /// </summary>
-    /// <dev>
-    /// MS Word does not hyphenate words starting inside the hyphenation zone. 
-    /// A smaller zone reduces the raggedness of the right margin, but more words may require hyphens. 
-    /// A larger zone increases the raggedness of the right margin, but fewer words may require hyphens.
-    /// </dev>
+    /**
+     * Gets the distance in 1/20 of a point from the right margin within which you do not want to hyphenate words. Default value for this property is 360 (0.25 inch).
+     *
+     * @return The distance in 1/20 of a point from the right margin within which you do not want to hyphenate words.
+     */
     public int getHyphenationZone() { return mHyphenationZone; }
+    /**
+     * Sets the distance in 1/20 of a point from the right margin within which you do not want to hyphenate words. Default value for this property is 360 (0.25 inch).
+     *
+     * @param value The distance in 1/20 of a point from the right margin within which you do not want to hyphenate words.
+     */
     public void setHyphenationZone(int value)
     {
         if (!isValidHyphenationZone(value))
@@ -94,11 +134,17 @@ public class HyphenationOptions implements Cloneable
         mHyphenationZone = value;
     }
 
-    /// <summary>
-    /// Gets or sets value determining whether words written in all capital letters are hyphenated.
-    /// Default value for this property is <c>true</c>.
-    /// </summary>
+    /**
+     * Gets value determining whether words written in all capital letters are hyphenated. Default value for this property is {@code true}.
+     *
+     * @return Value determining whether words written in all capital letters are hyphenated.
+     */
     public boolean getHyphenateCaps() { return mHyphenateCaps; }
+    /**
+     * Sets value determining whether words written in all capital letters are hyphenated. Default value for this property is {@code true}.
+     *
+     * @param value Value determining whether words written in all capital letters are hyphenated.
+     */
     public void setHyphenateCaps(boolean value) { mHyphenateCaps = value; }
 
     private boolean mAutoHyphenation;

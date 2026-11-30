@@ -10,27 +10,43 @@ import java.util.Iterator;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// Base class for <see cref="TaskPaneCollection"/>, <see cref="WebExtensionBindingCollection"/>,
-/// <see cref="WebExtensionPropertyCollection"/> and <see cref="WebExtensionReferenceCollection"/> collections.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/work-with-office-add-ins/">Work with Office Add-ins</a> documentation article.</para>
-/// </summary>
-/// <typeparam name="T">Type of a collection item.</typeparam>
+/**
+ * Base class for {@link com.aspose.words.TaskPaneCollection}, {@link com.aspose.words.WebExtensionBindingCollection}, {@link com.aspose.words.WebExtensionPropertyCollection} and {@link com.aspose.words.WebExtensionReferenceCollection} collections.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/work-with-office-add-ins/">
+ * Work with Office Add-ins
+ * </a>
+ *  documentation article.
+ * </p>
+ *
+ * @param <T> Type of a collection item.
+ */
 public abstract class BaseWebExtensionCollection<T extends Object> implements Iterable<T>
 {
-    /// <summary>
-    /// Gets the number of elements contained in the collection.
-    /// </summary>
+    /**
+     * Gets the number of elements contained in the collection.
+     *
+     * @return The number of elements contained in the collection.
+     */
     public int getCount() { return mItems.size(); }
 
-    /// <summary>
-    /// Gets or sets an item at the specified index.
-    /// </summary>
-    /// <param name="index">Zero-based index of the item.</param>
+    /**
+     * Gets an item at the specified index.
+     *
+     * @param index Zero-based index of the item.
+     * @return An item at the specified index.
+     */
     public T get(int index)
     {
         return mItems.get(index);
     }
+    /**
+     * Sets an item at the specified index.
+     *
+     * @param index Zero-based index of the item.
+     * @param value An item at the specified index.
+     */
     public void set(int index, T value)
     {
         mItems.set(index, value);
@@ -48,18 +64,19 @@ public abstract class BaseWebExtensionCollection<T extends Object> implements It
         msArrayList.add(mItems, item);
     }
 
-    /// <summary>
-    /// Removes all elements from the collection.
-    /// </summary>
+    /**
+     * Removes all elements from the collection.
+     */
     public void clear()
     {
         mItems.clear();
     }
 
-    /// <summary>
-    /// Removes the item at the specified index from the collection.
-    /// </summary>
-    /// <param name="index">The zero-based index of the collection item.</param>
+    /**
+     * Removes the item at the specified index from the collection.
+     *
+     * @param index The zero-based index of the collection item.
+     */
     public void remove(int index)
     {
         mItems.remove(index);
@@ -77,10 +94,11 @@ public abstract class BaseWebExtensionCollection<T extends Object> implements It
 
     //>>>>>>>> #region   IEnumerable<TaskPane>
 
-    /// <summary>
-    /// Returns an enumerator that can iterate through a collection.
-    /// </summary>
-    /// <returns></returns>
+    /**
+     * Returns an enumerator that can iterate through a collection.
+     *
+     * @return
+     */
     public Iterator<T> iterator()
     {
         return mItems.iterator();

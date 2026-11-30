@@ -35,7 +35,7 @@ class AutoLinkClosingDelimiter extends AutoLinkDelimiter
                 continue;
             }
 
-            // WORDSNET-20703 There cannot be nested AutoLinks by spec, so check it and exit if found.     
+            // FIX 20703. There cannot be nested AutoLinks by spec, so check it and exit if found.     
             if (curDelimiter.getType() == DelimiterType.AUTO_LINK_CLOSING)
                 return null;
 

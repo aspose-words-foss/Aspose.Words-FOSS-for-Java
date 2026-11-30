@@ -15,36 +15,48 @@ import java.lang.NumberFormatException;
 import com.aspose.FileFormat;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.DictionaryExtension;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.words.ref.RefInt;
 
 
-/// <summary>
-/// Provides utility methods for working with file formats, such as detecting file format
-/// or converting file extensions to/from file format enums.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/detect-file-format-and-check-format-compatibility/">Detect File Format and Check Format Compatibility</a> documentation article.</para>
-/// </summary>
+/**
+ * Provides utility methods for working with file formats, such as detecting file format or converting file extensions to/from file format enums.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/detect-file-format-and-check-format-compatibility/">
+ * Detect File Format and Check Format Compatibility
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public /*static*/ class FileFormatUtil
 {
 	/* Simulation of static class by using private constructor */
 	private FileFormatUtil()
 	{}
 
-    /// <overloads>Detects and returns the information about a format of a document.</overloads>
-    /// <summary>
-    /// Detects and returns the information about a format of a document stored in a disk file.
-    /// </summary>
-    /// <remarks>
-    /// <para>Even if this method detects the document format, it does not guarantee
-    /// that the specified document is valid. This method only detects the document format by
-    /// reading data that is sufficient for detection. To fully verify that a document is valid
-    /// you need to load the document into a <see cref="Document"/> object.</para>
-    /// <para>This method throws <see cref="FileCorruptedException"/> when the format is
-    /// recognized, but the detection cannot complete because of corruption.</para>
-    /// </remarks>
-    ///
-    /// <param name="fileName">The file name.</param>
-    /// <returns>A <see cref="FileFormatInfo"/> object that contains the detected information.</returns>
+    /**
+     * <overloads>
+     * Detects and returns the information about a format of a document.
+     * </overloads>
+     * Detects and returns the information about a format of a document stored in a disk file.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Even if this method detects the document format, it does not guarantee that the specified document is valid. This method only detects the document format by reading data that is sufficient for detection. To fully verify that a document is valid you need to load the document into a {@link com.aspose.words.Document} object.
+     * </p>
+     * <p>
+     * This method throws {@link com.aspose.words.FileCorruptedException} when the format is recognized, but the detection cannot complete because of corruption.
+     * </p>
+     * </p>
+     *
+     * @param fileName The file name.
+     * @return A {@link com.aspose.words.FileFormatInfo} object that contains the detected information.
+     */
     public static FileFormatInfo detectFileFormat(String fileName) throws Exception
     {
         ArgumentUtil.checkHasChars(fileName, "fileName");
@@ -57,31 +69,32 @@ public /*static*/ class FileFormatUtil
         finally { if (stream != null) stream.close(); }
     }
 
-    /// <summary>
-    /// Detects and returns the information about a format of a document stored in a stream.
-    /// </summary>
-    /// <remarks>
-    /// <para>The stream must be positioned at the beginning of the document.</para>
-    ///
-    /// <ms><para>When this method returns, the position in the stream is restored to the original position.</para></ms>
-    /// <cpp><para>When this method returns, the position in the stream is restored to the original position.</para></cpp>
-    ///
-    /// <java><para>Detecting a file format might require seeking to various positions in the stream. Because java.io.InputStream
-    /// is not seekable, this method loads the whole stream into memory temporarily. When this method returns,
-    /// the stream is positioned at the end of the document.</para></java>
-    ///
-    /// <para>Even if this method detects the document format, it does not guarantee
-    /// that the specified document is valid. This method only detects the document format by
-    /// reading data that is sufficient for detection. To fully verify that a document is valid
-    /// you need to load the document into a <see cref="Document"/> object.</para>
-    /// <para>This method throws <see cref="FileCorruptedException"/> when the format is
-    /// recognized, but the detection cannot complete because of corruption.</para>
-    /// </remarks>
-    ///
-    /// <param name="stream">The stream.</param>
-    /// <returns>A <see cref="FileFormatInfo"/> object that contains the detected information.</returns>
-    /// <javaName>com.aspose.words.FileFormatInfo detectFileFormat(java.io.InputStream stream)</javaName>
-    // WORDSJAVA-25686 - Loading from InputStream always load into memory first
+    /**
+     * Detects and returns the information about a format of a document stored in a stream.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The stream must be positioned at the beginning of the document.
+     * </p>
+     * <p>
+     * Detecting a file format might require seeking to various positions in the stream. Because java.io.InputStream is not seekable, this method loads the whole stream into memory temporarily. When this method returns, the stream is positioned at the end of the document.
+     * </p>
+     * <p>
+     * Even if this method detects the document format, it does not guarantee that the specified document is valid. This method only detects the document format by reading data that is sufficient for detection. To fully verify that a document is valid you need to load the document into a {@link com.aspose.words.Document} object.
+     * </p>
+     * <p>
+     * This method throws {@link com.aspose.words.FileCorruptedException} when the format is recognized, but the detection cannot complete because of corruption.
+     * </p>
+     * </p>
+     *
+     * @param stream The stream.
+     * @return A {@link com.aspose.words.FileFormatInfo} object that contains the detected information.
+     */
+    // WORDSJAVA-25686 Loading from InputStream always load into memory first
     //JAVA-added public wrapper for internalized method
     public static FileFormatInfo detectFileFormat(java.io.InputStream stream) throws Exception
     {
@@ -105,10 +118,11 @@ public /*static*/ class FileFormatUtil
         }
     }
 
-    /// <summary>
-    /// Converts IANA content type into a load format enumerated value.
-    /// </summary>
-    /// <exception cref="ArgumentException">Throws when cannot convert.</exception>
+    /**
+     * Converts IANA content type into a load format enumerated value.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when cannot convert.
+     */
     public static /*LoadFormat*/int contentTypeToLoadFormat(String contentType)
     {
         /*LoadFormat*/int loadFormat = toLoadFormat(FileFormatCore.fromContentType(contentType));
@@ -118,10 +132,11 @@ public /*static*/ class FileFormatUtil
             throw new IllegalArgumentException("Cannot convert this content type to a load format.");
     }
 
-    /// <summary>
-    /// Converts IANA content type into a save format enumerated value.
-    /// </summary>
-    /// <exception cref="ArgumentException">Throws when cannot convert.</exception>
+    /**
+     * Converts IANA content type into a save format enumerated value.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when cannot convert.
+     */
     public static /*SaveFormat*/int contentTypeToSaveFormat(String contentType)
     {
         /*SaveFormat*/int saveFormat = toSaveFormat(FileFormatCore.fromContentType(contentType));
@@ -131,13 +146,21 @@ public /*static*/ class FileFormatUtil
             throw new IllegalArgumentException("Cannot convert this content type to a save format.");
     }
 
-    /// <summary>
-    /// Converts a load format enumerated value into a file extension. The returned extension is a lower-case string with a leading dot.
-    /// </summary>
-    /// <remarks>
-    /// <para>The <see cref="SaveFormat.WordML"/> value is converted to ".wml".</para>
-    /// </remarks>
-    /// <exception cref="ArgumentException">Throws when cannot convert.</exception>
+    /**
+     * Converts a load format enumerated value into a file extension. The returned extension is a lower-case string with a leading dot.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when cannot convert.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The {@link com.aspose.words.SaveFormat#WORD_ML} value is converted to ".wml".
+     * </p>
+     * </p>
+     */
     public static String loadFormatToExtension(/*LoadFormat*/int loadFormat)
     {
         if (loadFormat == LoadFormat.DOC_PRE_WORD_60)
@@ -150,10 +173,11 @@ public /*static*/ class FileFormatUtil
             throw new IllegalArgumentException("Cannot convert this load format to a file extension.");
     }
 
-    /// <summary>
-    /// Converts a <see cref="SaveFormat"/> value to a <see cref="LoadFormat"/> value if possible.
-    /// </summary>
-    /// <exception cref="ArgumentException">Throws when cannot convert.</exception>
+    /**
+     * Converts a {@link com.aspose.words.SaveFormat} value to a {@link com.aspose.words.LoadFormat} value if possible.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when cannot convert.
+     */
     public static /*LoadFormat*/int saveFormatToLoadFormat(/*SaveFormat*/int saveFormat)
     {
         /*LoadFormat*/int loadFormat = toLoadFormat(fromSaveFormat(saveFormat));
@@ -163,10 +187,11 @@ public /*static*/ class FileFormatUtil
             throw new IllegalArgumentException("Cannot convert this save format to a load format.");
     }
 
-    /// <summary>
-    /// Converts a <see cref="LoadFormat"/> value to a <see cref="SaveFormat"/> value if possible.
-    /// </summary>
-    /// <exception cref="ArgumentException">Throws when cannot convert.</exception>
+    /**
+     * Converts a {@link com.aspose.words.LoadFormat} value to a {@link com.aspose.words.SaveFormat} value if possible.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when cannot convert.
+     */
     public static /*SaveFormat*/int loadFormatToSaveFormat(/*LoadFormat*/int loadFormat)
     {
         /*SaveFormat*/int saveFormat = toSaveFormat(fromLoadFormat(loadFormat));
@@ -176,14 +201,24 @@ public /*static*/ class FileFormatUtil
             throw new IllegalArgumentException("Cannot convert this load format to a save format.");
     }
 
-    /// <summary>
-    /// Converts a save format enumerated value into a file extension. The returned extension is a lower-case string with a leading dot.
-    /// </summary>
-    /// <remarks>
-    /// <para>The <see cref="SaveFormat.WordML"/> value is converted to ".wml".</para>
-    /// <para>The <see cref="SaveFormat.FlatOpc"/> value is converted to ".fopc".</para>
-    /// </remarks>
-    /// <exception cref="ArgumentException">Throws when cannot convert.</exception>
+    /**
+     * Converts a save format enumerated value into a file extension. The returned extension is a lower-case string with a leading dot.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when cannot convert.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The {@link com.aspose.words.SaveFormat#WORD_ML} value is converted to ".wml".
+     * </p>
+     * <p>
+     * The {@link com.aspose.words.SaveFormat#FLAT_OPC} value is converted to ".fopc".
+     * </p>
+     * </p>
+     */
     public static String saveFormatToExtension(/*SaveFormat*/int saveFormat)
     {
         String ext = FileFormatCore.toExt(fromSaveFormat(saveFormat));
@@ -193,14 +228,22 @@ public /*static*/ class FileFormatUtil
             throw new IllegalArgumentException("Cannot convert this save format to a file extension.");
     }
 
-    /// <summary>
-    /// Converts a file name extension into a <see cref="SaveFormat"/> value.
-    /// </summary>
-    /// <param name="extension">The file extension. Can be with or without a leading dot. Case-insensitive.</param>
-    /// <remarks>
-    /// <p>If the extension cannot be recognized, returns <see cref="SaveFormat.Unknown"/>.</p>
-    /// </remarks>
-    /// <exception cref="ArgumentNullException">Throws if the parameter is <c>null</c>.</exception>
+    /**
+     * Converts a file name extension into a {@link com.aspose.words.SaveFormat} value.
+     *
+     * @throws com.aspose.words.net.System.ArgumentNullException Throws if the parameter is {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If the extension cannot be recognized, returns {@link com.aspose.words.SaveFormat#UNKNOWN}.
+     * </p>
+     * </p>
+     * @param extension The file extension. Can be with or without a leading dot. Case-insensitive.
+     */
     public static /*SaveFormat*/int extensionToSaveFormat(String extension)
     {
         if (extension == null)
@@ -209,10 +252,11 @@ public /*static*/ class FileFormatUtil
         return toSaveFormat(FileFormatCore.fromExt(extension));
     }
 
-    /// <summary>
-    /// Converts an Aspose.Words image type enumerated value into a file extension. The returned extension is a lower-case string with a leading dot.
-    /// </summary>
-    /// <exception cref="ArgumentException">Throws when cannot convert.</exception>
+    /**
+     * Converts an Aspose.Words image type enumerated value into a file extension. The returned extension is a lower-case string with a leading dot.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when cannot convert.
+     */
     public static String imageTypeToExtension(/*ImageType*/int imageType)
     {
         switch (imageType)
@@ -451,13 +495,13 @@ public /*static*/ class FileFormatUtil
 
     //<<<<<<<< #endregion 
 
-    private static /*final*/ HashMap<Integer, Integer> G_FROM_LOAD_FORMAT = new HashMap<Integer, Integer>();
-    private static /*final*/ HashMap<Integer, Integer> G_FROM_SAVE_FORMAT = new HashMap<Integer, Integer>();
-    private static /*final*/ HashMap<Integer, Integer> G_FROM_IMAGE_TYPE = new HashMap<Integer, Integer>();
+    private static /*final*/ LinkedHashMap<Integer, Integer> G_FROM_LOAD_FORMAT = new LinkedHashMap<Integer, Integer>();
+    private static /*final*/ LinkedHashMap<Integer, Integer> G_FROM_SAVE_FORMAT = new LinkedHashMap<Integer, Integer>();
+    private static /*final*/ LinkedHashMap<Integer, Integer> G_FROM_IMAGE_TYPE = new LinkedHashMap<Integer, Integer>();
 
-    private static /*final*/ HashMap<Integer, Integer> G_TO_LOAD_FORMAT = new HashMap<Integer, Integer>();
-    private static /*final*/ HashMap<Integer, Integer> G_TO_SAVE_FORMAT = new HashMap<Integer, Integer>();
-    private static /*final*/ HashMap<Integer, Integer> G_TO_IMAGE_TYPE = new HashMap<Integer, Integer>();
+    private static /*final*/ LinkedHashMap<Integer, Integer> G_TO_LOAD_FORMAT = new LinkedHashMap<Integer, Integer>();
+    private static /*final*/ LinkedHashMap<Integer, Integer> G_TO_SAVE_FORMAT = new LinkedHashMap<Integer, Integer>();
+    private static /*final*/ LinkedHashMap<Integer, Integer> G_TO_IMAGE_TYPE = new LinkedHashMap<Integer, Integer>();
 
     static/* FileFormatUtil()*/
     {

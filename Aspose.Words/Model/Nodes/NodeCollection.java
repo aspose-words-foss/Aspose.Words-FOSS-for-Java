@@ -11,27 +11,38 @@ import java.util.ArrayList;
 import com.aspose.Debug;
 
 
-/// <summary>
-/// Represents a collection of nodes of a specific type.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/aspose-words-document-object-model/">Aspose.Words Document Object Model (DOM)</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p><see cref="NodeCollection"/> does not own the nodes it contains, rather, is just a selection of nodes
-/// of the specified type, but the nodes are stored in the tree under their respective parent nodes.</p>
-///
-/// <p><see cref="NodeCollection"/> supports indexed access, iteration and provides add and remove methods.</p>
-///
-/// <p>The <see cref="NodeCollection"/> collection is "live", i.e. changes to the children of the node object
-/// that it was created from are immediately reflected in the nodes returned by the <see cref="NodeCollection"/>
-/// properties and methods.</p>
-///
-/// <p><see cref="NodeCollection"/> is returned by <see cref="CompositeNode.GetChildNodes(NodeType, bool)"/>
-/// and also serves as a base class for typed node collections such as <see cref="SectionCollection"/>,
-/// <see cref="ParagraphCollection"/> etc.</p>
-///
-/// <p><see cref="NodeCollection"/> can be "flat" and contain only immediate children of the node it was created
-/// from, or it can be "deep" and contain all descendant children.</p>
-/// </remarks>
+/**
+ * Represents a collection of nodes of a specific type.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/aspose-words-document-object-model/">
+ * Aspose.Words Document Object Model (DOM)
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * {@link com.aspose.words.NodeCollection} does not own the nodes it contains, rather, is just a selection of nodes of the specified type, but the nodes are stored in the tree under their respective parent nodes.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.NodeCollection} supports indexed access, iteration and provides add and remove methods.
+ * </p>
+ * <p>
+ * The {@link com.aspose.words.NodeCollection} collection is "live", i.e. changes to the children of the node object that it was created from are immediately reflected in the nodes returned by the {@link com.aspose.words.NodeCollection} properties and methods.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.NodeCollection} is returned by {@link com.aspose.words.CompositeNode#getChildNodes(int, boolean)} and also serves as a base class for typed node collections such as {@link com.aspose.words.SectionCollection}, {@link com.aspose.words.ParagraphCollection} etc.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.NodeCollection} can be "flat" and contain only immediate children of the node it was created from, or it can be "deep" and contain all descendant children.
+ * </p>
+ * </p>
+ */
 public class NodeCollection<T extends Node> implements INodeCollection, Iterable<T>
 {
     /// <summary>
@@ -71,11 +82,31 @@ public class NodeCollection<T extends Node> implements INodeCollection, Iterable
         invalidate();
     }
 
-    /// <summary>
-    /// Retrieves a node at the given index.
-    /// </summary>
-    /// <param name="index">An index into the collection of nodes.</param>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="NodeCollection.IndexerCommon"]/*'/>
+    /**
+     * Retrieves a node at the given index.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The index is zero-based.
+     * </p>
+     * <p>
+     * Negative indexes are allowed and indicate access from the back of the collection. For example -1 means the last item, -2 means the second before last and so on.
+     * </p>
+     * <p>
+     * If index is greater than or equal to the number of items in the list, this returns a null reference.
+     * </p>
+     * <p>
+     * If index is negative and its absolute value is greater than the number of items in the list, this returns a null reference.
+     * </p>
+     * </p>
+     *
+     * @param index An index into the collection of nodes.
+     * @return The corresponding {@link com.aspose.words.Node} value.
+     */
     
     public Node get(int index)
     {
@@ -124,15 +155,27 @@ public class NodeCollection<T extends Node> implements INodeCollection, Iterable
     	}
     }
 
-    /// <summary>
-    /// Adds a node to the end of the collection.
-    /// </summary>
-    /// <remarks>
-    /// <p>The node is inserted as a child into the node object from which the collection was created.</p>
-    /// </remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="NodeCollection.InsertCommon"]/*'/>
-    /// <param name="node">The node to be added to the end of the collection.</param>
-    /// <exception cref="NotSupportedException">The <see cref="NodeCollection"/> is a "deep" collection.</exception>
+    /**
+     * Adds a node to the end of the collection.
+     *
+     * @throws com.aspose.words.net.System.NotSupportedException The {@link com.aspose.words.NodeCollection} is a "deep" collection.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The node is inserted as a child into the node object from which the collection was created.
+     * </p>
+     * </p>
+     * <p>
+     * <p>
+     * If the node being inserted was created from another document, you should use {@link com.aspose.words.DocumentBase#importNode(com.aspose.words.Node, boolean, int)} to import the node to the current document. The imported node can then be inserted into the current document.
+     * </p>
+     * </p>
+     * @param node The node to be added to the end of the collection.
+     */
     public void add(Node node)
     {
         if (mIsDeep)
@@ -141,20 +184,34 @@ public class NodeCollection<T extends Node> implements INodeCollection, Iterable
         mContainer.appendChild(node);
     }
 
-    /// <summary>
-    /// Inserts a node into the collection at the specified index.
-    /// </summary>
-    /// <remarks>
-    /// <p>The node is inserted as a child into the node object from which the collection was created.</p>
-    /// <p>If the index is equal to or greater than <see cref="Count"/>, the node is added at the end of the collection.</p>
-    /// <p>If the index is negative and its absolute value is greater than <see cref="Count"/>, the node is added at the end of the collection.</p>
-    /// </remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="NodeCollection.InsertCommon"]/*'/>
-    /// <param name="index">The zero-based index of the node.
-    /// Negative indexes are allowed and indicate access from the back of the list.
-    /// For example -1 means the last node, -2 means the second before last and so on.</param>
-    /// <param name="node">The node to insert.</param>
-    /// <exception cref="NotSupportedException">The <see cref="NodeCollection"/> is a "deep" collection.</exception>
+    /**
+     * Inserts a node into the collection at the specified index.
+     *
+     * @throws com.aspose.words.net.System.NotSupportedException The {@link com.aspose.words.NodeCollection} is a "deep" collection.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The node is inserted as a child into the node object from which the collection was created.
+     * </p>
+     * <p>
+     * If the index is equal to or greater than {@link com.aspose.words.NodeCollection#getCount()}, the node is added at the end of the collection.
+     * </p>
+     * <p>
+     * If the index is negative and its absolute value is greater than {@link com.aspose.words.NodeCollection#getCount()}, the node is added at the end of the collection.
+     * </p>
+     * </p>
+     * <p>
+     * <p>
+     * If the node being inserted was created from another document, you should use {@link com.aspose.words.DocumentBase#importNode(com.aspose.words.Node, boolean, int)} to import the node to the current document. The imported node can then be inserted into the current document.
+     * </p>
+     * </p>
+     * @param index The zero-based index of the node. Negative indexes are allowed and indicate access from the back of the list. For example -1 means the last node, -2 means the second before last and so on.
+     * @param node The node to insert.
+     */
     public void insert(int index, Node node)
     {
         if (mIsDeep)
@@ -163,29 +220,29 @@ public class NodeCollection<T extends Node> implements INodeCollection, Iterable
         mContainer.insertBefore(node, this.get(index));
     }
 
-    /// <summary>
-    /// Removes the node from the collection and from the document.
-    /// </summary>
-    /// <param name="node">The node to remove.</param>
+    /**
+     * Removes the node from the collection and from the document.
+     *
+     * @param node The node to remove.
+     */
     public void remove(Node node)
     {
         node.remove();
     }
 
-    /// <summary>
-    /// Removes the node at the specified index from the collection and from the document.
-    /// </summary>
-    /// <param name="index">The zero-based index of the node.
-    /// Negative indexes are allowed and indicate access from the back of the list.
-    /// For example -1 means the last node, -2 means the second before last and so on.</param>
+    /**
+     * Removes the node at the specified index from the collection and from the document.
+     *
+     * @param index The zero-based index of the node. Negative indexes are allowed and indicate access from the back of the list. For example -1 means the last node, -2 means the second before last and so on.
+     */
     public void removeAt(int index)
     {
         this.get(index).remove();
     }
 
-    /// <summary>
-    /// Removes all nodes from this collection and from the document.
-    /// </summary>
+    /**
+     * Removes all nodes from this collection and from the document.
+     */
     public void clear()
     {
         // When a node is removed, NodeCollectionEnumerator remembers the previous node visited in the collection's
@@ -194,27 +251,43 @@ public class NodeCollection<T extends Node> implements INodeCollection, Iterable
             node.remove();
     }
 
-    /// <summary>
-    /// Determines whether a node is in the collection.
-    /// </summary>
-    /// <remarks>
-    /// <p>This method performs a linear search; therefore, the average execution time is proportional to <see cref="Count"/>.</p>
-    /// </remarks>
-    /// <param name="node">The node to locate.</param>
-    /// <returns><c>true</c> if item is found in the collection; otherwise, <c>false</c>.</returns>
+    /**
+     * Determines whether a node is in the collection.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method performs a linear search; therefore, the average execution time is proportional to {@link com.aspose.words.NodeCollection#getCount()}.
+     * </p>
+     * </p>
+     *
+     * @param node The node to locate.
+     * @return {@code true} if item is found in the collection; otherwise, {@code false}.
+     */
     public boolean contains(Node node)
     {
         return (indexOf(node) != -1);
     }
 
-    /// <summary>
-    /// Returns the zero-based index of the specified node.
-    /// </summary>
-    /// <param name="node">The node to locate.</param>
-    /// <returns>The zero-based index of the node within the collection, if found; otherwise, -1.</returns>
-    /// <remarks>
-    /// <p>This method performs a linear search; therefore, the average execution time is proportional to <see cref="Count"/>.</p>
-    /// </remarks>
+    /**
+     * Returns the zero-based index of the specified node.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method performs a linear search; therefore, the average execution time is proportional to {@link com.aspose.words.NodeCollection#getCount()}.
+     * </p>
+     * </p>
+     *
+     * @param node The node to locate.
+     * @return The zero-based index of the node within the collection, if found; otherwise, -1.
+     */
     public int indexOf(Node node)
     {
         int i = 0;
@@ -227,22 +300,34 @@ public class NodeCollection<T extends Node> implements INodeCollection, Iterable
         return -1;
     }
 
-    /// <summary>
-    /// Copies all nodes from the collection to a new array of nodes.
-    /// </summary>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="NodeCollection.ToArrayCommon"]/*'/>
-    /// </remarks>
-    /// <returns>An array of nodes.</returns>
+    /**
+     * Copies all nodes from the collection to a new array of nodes.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You should not be adding/removing nodes while iterating over a collection of nodes because it invalidates the iterator and requires refreshes for live collections.
+     * </p>
+     * <p>
+     * To be able to add/remove nodes during iteration, use this method to copy nodes into a fixed-size array and then iterate over the array.
+     * </p>
+     * </p>
+     *
+     * @return An array of nodes.
+     */
     public Node[] toArray()
     {
         return msArrayList.toArray(this.<Node>toList(), new Node[0]);
     }
 
-    /// <summary>
-    /// Provides a simple "foreach" style iteration over the collection of nodes.
-    /// </summary>
-    /// <returns>An <ms>IEnumerator</ms><java>Iterator</java><cpp>IEnumerator</cpp>.</returns>
+    /**
+     * Provides a simple "foreach" style iteration over the collection of nodes.
+     *
+     * @return An Iterator.
+     */
     public Iterator<T> iterator()
     {
         return new NodeCollectionEnumerator<T>(this);
@@ -306,10 +391,10 @@ public class NodeCollection<T extends Node> implements INodeCollection, Iterable
         return node;
     }
 
-    /// <summary>
-    /// <para>Gets the next matching node in the collection forward from the specified node,
-    /// see <see cref="GetMatchingNode(Node, bool)"/>.</para>
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Node /*INodeCollection.*/getNextMatchingNode(Node curNode) throws Exception
     {
@@ -405,7 +490,7 @@ public class NodeCollection<T extends Node> implements INodeCollection, Iterable
             resultNode = (node == mContainer) ? mContainer.getLastNonMarkupDescendant() : node.getPreviousNonMarkupNodeLimited();
         }
 
-        // WORDSNET-15251 It's a sibling traversal, so we should stay on a descendant's line.
+        // FIX 15251. It's a sibling traversal, so we should stay on a descendant's line.
         if ((resultNode == mContainer.getNextSibling()) || (resultNode == mContainer.getPreviousSibling()))
             resultNode = null;
 
@@ -438,9 +523,11 @@ public class NodeCollection<T extends Node> implements INodeCollection, Iterable
         return (mDocument != null) ? mDocument.getTreeChangeCount() : 0;
     }
 
-    /// <summary>
-    /// Gets the number of nodes in the collection.
-    /// </summary>
+    /**
+     * Gets the number of nodes in the collection.
+     *
+     * @return The number of nodes in the collection.
+     */
     
     public int getCount()
     {
@@ -452,6 +539,10 @@ public class NodeCollection<T extends Node> implements INodeCollection, Iterable
         return mCount;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     
     public Node /*INodeCollection.*/getCurrentNode()
@@ -459,9 +550,10 @@ public class NodeCollection<T extends Node> implements INodeCollection, Iterable
         return mCurrent;
     }
 
-    /// <summary>
-    /// Gets a container (the root node) of the collection.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public 
     CompositeNode /*INodeCollection.*/getContainer() { return mContainer; }

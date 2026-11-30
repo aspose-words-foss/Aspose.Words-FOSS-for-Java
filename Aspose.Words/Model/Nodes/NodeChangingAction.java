@@ -6,22 +6,23 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the type of node change.
-/// </summary>
-/// <seealso cref="NodeChangingArgs"/>
-/// <seealso cref="NodeChangingArgs.Action"/>
+/**
+ * Specifies the type of node change.
+ *
+ * @see com.aspose.words.NodeChangingArgs
+ * @see com.aspose.words.NodeChangingArgs#getAction()
+ */
 public /*enum*/ final class NodeChangingAction
 {
     private NodeChangingAction(){}
     
-    /// <summary>
-    /// A node is being inserted in the tree.
-    /// </summary>
+    /**
+     * A node is being inserted in the tree.
+     */
     public static final int INSERT = 0;
-    /// <summary>
-    /// A node is being removed from the tree.
-    /// </summary>
+    /**
+     * A node is being removed from the tree.
+     */
     public static final int REMOVE = 1;
     
     /// <summary>

@@ -21,7 +21,7 @@ import com.aspose.XmlUtilPal;
 import com.aspose.ms.System.Text.Encoding;
 import java.util.ArrayList;
 import com.aspose.Language;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.ms.System.BitConverter;
 import com.aspose.ms.System.Convert;
@@ -240,7 +240,7 @@ public class TestSdtXmlMapping
     }
 
     /// <summary>
-    /// WORDSNET-16888 Document.UpdatePageLayout does not stop.
+    /// WORDSNET-16888 (Fixed) - Document.UpdatePageLayout does not stop.
     /// Mapped SDT data contains another SDT which references to itself. This cyclic
     /// reference causes the problem. Word maps data for the topmost SDT and skips
     /// nested mapping at this case. Mimic Word behavior to fix the problem.
@@ -377,7 +377,7 @@ public class TestSdtXmlMapping
 
 
     /// <summary>
-    /// Related with WORDSNET-22617
+    /// Related with WORDSNET-22617.
     /// The Word does not update content of nested SDT when ancestor and child SDT mapped to OOXML document.
     /// This case also related with the document in the test <see cref="Import.Docx.TestImportDocx.Test20722" />.
     /// </summary>
@@ -458,7 +458,7 @@ public class TestSdtXmlMapping
     }
 
     /// <summary>
-    /// Relates to WORDSNET-23284
+    /// Relates to WORDSNET-23284.
     /// Checks that non-empty paragraph is not removed, but reference node is removed in cell-level SDT.
     /// </summary>
     @Test
@@ -471,7 +471,7 @@ public class TestSdtXmlMapping
     }
 
     /// <summary>
-    /// Relates to WORDSNET-23284
+    /// Relates to WORDSNET-23284.
     /// Checks that non-empty paragraph is not removed and cannot be overriden as it has numbering,
     /// Thus reference node is also not removed in cell-level SDT.
     /// </summary>
@@ -486,7 +486,7 @@ public class TestSdtXmlMapping
     }
 
     /// <summary>
-    /// Relates to WORDSNET-23284
+    /// Relates to WORDSNET-23284.
     /// Checks that empty paragraph is not removed and cannot be overriden as it has numbering,
     /// Thus reference node is also not removed in cell-level SDT.
     /// </summary>
@@ -501,7 +501,7 @@ public class TestSdtXmlMapping
     }
 
     /// <summary>
-    /// Relates to WORDSNET-23284
+    /// Relates to WORDSNET-23284.
     /// Checks that empty paragraph is removed and thus reference node is not removed in cell-level SDT.
     /// </summary>
     @Test
@@ -514,7 +514,7 @@ public class TestSdtXmlMapping
     }
 
     /// <summary>
-    /// Relates to WORDSNET-23284
+    /// Relates to WORDSNET-23284.
     /// Checks that empty paragraph with non built-in style is removed and
     /// thus reference node is not removed in cell-level SDT.
     /// </summary>
@@ -528,7 +528,7 @@ public class TestSdtXmlMapping
     }
 
     /// <summary>
-    /// Relates to WORDSNET-23284
+    /// Relates to WORDSNET-23284.
     /// Checks that empty paragraph with built-in style is not removed and
     /// thus reference node is also not removed in cell-level SDT.
     /// </summary>
@@ -586,7 +586,7 @@ public class TestSdtXmlMapping
 
 
     /// <summary>
-    /// Additional test case for WORDSNET-23777
+    /// Additional test case for WORDSNET-23777.
     /// </summary>
     @Test (dataProvider = "test23777ADataProvider")
     public void test23777A(String testName, String expectedText) throws Exception
@@ -612,7 +612,7 @@ public class TestSdtXmlMapping
 
 
     /// <summary>
-    /// Simplified test for WORDSNET-24190
+    /// Simplified test for WORDSNET-24190.
     /// </summary>
     @Test
     public void test24190A() throws Exception
@@ -622,7 +622,7 @@ public class TestSdtXmlMapping
         StructuredDocumentTagCollection tags = doc.getRange().getStructuredDocumentTags();
         msAssert.areEqual(2, tags.getCount());
 
-        // WORDSNET-25442 Seems MS has changed mapping behavior when inline SDT is updated from multiline document.
+        // FIX 25442. Seems MS has changed mapping behavior when inline SDT is updated from multiline document.
         // Now parent paragraph is moved into SDT as reference paragraph while all content of this paragraph including
         // SDT is moved out.
         StructuredDocumentTag tag0 = (StructuredDocumentTag)tags.get(0);
@@ -640,7 +640,7 @@ public class TestSdtXmlMapping
     }
 
     /// <summary>
-    /// Simplified case for WORDSNET-22815
+    /// Simplified case for WORDSNET-22815.
     /// </summary>
     @Test
     public void test22815A() throws Exception
@@ -750,7 +750,7 @@ public class TestSdtXmlMapping
 
 
     /// <summary>
-    /// Simplified test for WORDSNET-25442
+    /// Simplified test for WORDSNET-25442.
     /// </summary>
     /// <remarks>
     /// Seems that MS constantly changes XML Mapping logic.
@@ -773,7 +773,7 @@ public class TestSdtXmlMapping
 
 
     /// <summary>
-    /// Additional test for WORDSNET-25442
+    /// Additional test for WORDSNET-25442.
     /// Tests that adjacent bookmarks are correctly handled.
     /// </summary>
     @Test
@@ -789,7 +789,7 @@ public class TestSdtXmlMapping
     }
 
     /// <summary>
-    /// Additional test for WORDSNET-25442
+    /// Additional test for WORDSNET-25442.
     /// Tests that adjacent bookmarks are correctly handled.
     /// </summary>
     @Test
@@ -1103,7 +1103,7 @@ public class TestSdtXmlMapping
     @Test
     public void test28542() throws Exception
     {
-        HashMap<String, String> values = new HashMap<String, String>();
+        LinkedHashMap<String, String> values = new LinkedHashMap<String, String>();
         msDictionary.add(values, "DocumentNumber", "TestDocument");
         msDictionary.add(values, "RevisionIssueDate", "11/08/2025");
 
@@ -1143,7 +1143,7 @@ public class TestSdtXmlMapping
 
 
 
-    private static void fillFields(Document document, HashMap<String, String> reportValues)
+    private static void fillFields(Document document, LinkedHashMap<String, String> reportValues)
     {
         NodeCollection nodeCollection = document.getChildNodes(NodeType.STRUCTURED_DOCUMENT_TAG, true);
         for (StructuredDocumentTag structuredDocumentTag : (Iterable<StructuredDocumentTag>) nodeCollection)

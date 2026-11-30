@@ -6,38 +6,48 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// The comparison evaluation result.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
+/**
+ * The comparison evaluation result.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public final class ComparisonEvaluationResult
 {
-    /// <summary>
-    /// Creates a comparison evaluation result.
-    /// </summary>
+    /**
+     * Creates a comparison evaluation result.
+     */
     public ComparisonEvaluationResult(boolean result)
     {
         mResult = result;
     }
 
-    /// <summary>
-    /// Creates a failed comparison evaluation result with the corresponding error message.
-    /// </summary>
+    /**
+     * Creates a failed comparison evaluation result with the corresponding error message.
+     */
     public ComparisonEvaluationResult(String errorMessage)
     {
         mErrorMessage = errorMessage;
     }
 
-    /// <summary>
-    /// Gets the comparison evaluation result.
-    /// </summary>
+    /**
+     * Gets the comparison evaluation result.
+     *
+     * @return The comparison evaluation result.
+     */
     public boolean getResult() { return mResult; };
 
     private  boolean mResult;
 
-    /// <summary>
-    /// Gets the failed comparison evaluation result's error message.
-    /// </summary>
+    /**
+     * Gets the failed comparison evaluation result's error message.
+     *
+     * @return The failed comparison evaluation result's error message.
+     */
     public String getErrorMessage() { return mErrorMessage; };
 
     private  String mErrorMessage;

@@ -7,20 +7,39 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Can be used to specify additional options when saving a document into the <see cref="Words.SaveFormat.WordML"/> format.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/specify-save-options/">Specify Save Options</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>At the moment provides only the <see cref="SaveFormat"/> property, but in the future may have other options added.</para>
-/// </remarks>
+/**
+ * Can be used to specify additional options when saving a document into the {@link com.aspose.words.SaveFormat#WORD_ML} format.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/specify-save-options/">
+ * Specify Save Options
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * At the moment provides only the {@link com.aspose.words.WordML2003SaveOptions#getSaveFormat()} / {@link com.aspose.words.WordML2003SaveOptions#setSaveFormat(int)} property, but in the future may have other options added.
+ * </p>
+ * </p>
+ */
 public class WordML2003SaveOptions extends SaveOptions
 {
-    /// <summary>
-    /// Specifies the format in which the document will be saved if this save options object is used.
-    /// Can only be <see cref="Words.SaveFormat.WordML"/>.
-    /// </summary>
+    /**
+     * Specifies the format in which the document will be saved if this save options object is used. Can only be {@link com.aspose.words.SaveFormat#WORD_ML}.
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.SaveFormat} constants.
+     */
     public /*override*/ /*SaveFormat*/int getSaveFormat() { return SaveFormat.WORD_ML; }
+    /**
+     * Specifies the format in which the document will be saved if this save options object is used. Can only be {@link com.aspose.words.SaveFormat#WORD_ML}.
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.SaveFormat} constants.
+     */
     public /*override*/ void setSaveFormat(/*SaveFormat*/int value)
     {
         if (value != SaveFormat.WORD_ML)

@@ -93,7 +93,7 @@ class DocxThemeReader extends DmlReaderBase
         if (themeOverridePart == null)
             return null;
 
-        // WORDSNET-21265 Clone theme override part to avoid duplicated references to the same part (i.e. stream).
+        // FIX 21265. Clone theme override part to avoid duplicated references to the same part (i.e. stream).
         DocxXmlReader themeXmlReader = new DocxXmlReader(themeOverridePart.deepClone(), reader.getLoadOptions().getWarningCallback(), WarningSource.DRAWING_ML, reader.getComplianceInfo());
         reader.pushPartReader(themeXmlReader);
 
@@ -135,7 +135,7 @@ class DocxThemeReader extends DmlReaderBase
         }
         else
         {
-            // WORDSNET-24536 Skip parts which has "NULL" target in relations.
+            // FIX 24536. Skip parts which has "NULL" target in relations.
             reader.warn(WarningType.DATA_LOSS,
                 WarningSource.DOCX,
                 msString.format(WarningStrings.THEME_PART_MISSING, partName));

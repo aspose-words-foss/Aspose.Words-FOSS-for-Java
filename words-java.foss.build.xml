@@ -16,7 +16,7 @@
 <project name="words-java.foss" default="compile" basedir="." xmlns:if="ant:if" xmlns:unless="ant:unless">
 
     <!-- The release, the same as AssemblyConstants.VERSION; it goes into the jar manifest. -->
-    <property name="version" value="26.3.0"/>
+    <property name="version" value="26.4.0"/>
     <property name="jdk.home" value="${java.home}/.."/>
     <property name="javac.exe" value="${jdk.home}/bin/javac"/>
     <condition property="ms.dir" value="${basedir}/ms" else="${basedir}/../csporter/ms">
@@ -247,7 +247,7 @@
          predictable random generator, for example) which the gold files expect. -->
     <property name="net.repo.url" value="https://github.com/aspose-words-foss/Aspose.Words-FOSS-for-.NET.git"/>
     <!-- A tag (or commit) of that repository; moves with every release of this one. -->
-    <property name="net.ref" value="v26.3.0"/>
+    <property name="net.ref" value="v26.4.0"/>
     <property name="net.paths" value="TestData TestGold Aspose.Foundation/TestData"/>
     <!-- The same folders for Git LFS, which would otherwise fetch the documents of the whole commit. -->
     <property name="net.lfs.include" value="TestData/**,TestGold/**,Aspose.Foundation/TestData/**"/>

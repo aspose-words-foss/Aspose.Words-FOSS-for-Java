@@ -6,11 +6,16 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies a list of persisted task pane objects.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/work-with-office-add-ins/">Work with Office Add-ins</a> documentation article.</para>
-/// </summary>
-/// <dev>2.2.9 CT_OsfTaskpanes</dev>
+/**
+ * Specifies a list of persisted task pane objects.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/work-with-office-add-ins/">
+ * Work with Office Add-ins
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class TaskPaneCollection extends BaseWebExtensionCollection<TaskPane>
 {
     // Hide ctr.

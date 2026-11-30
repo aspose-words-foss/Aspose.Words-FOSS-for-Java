@@ -65,7 +65,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// One of base tests with style separator. See explanations inside test.
     /// </summary>
     @Test
@@ -127,7 +127,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Checks how builder positon has to be changed after style separator insertion.
     /// </summary>
     @Test
@@ -176,7 +176,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Checks how style separators have to be inserted into document with multiple sections.
     /// </summary>
     @Test
@@ -209,7 +209,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Case description:
     /// First section contains two paragraphs which have style separator properties.
     /// One more style separator will be inserted.
@@ -234,7 +234,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// One of base tests with SDT. See explanations inside test.
     /// </summary>
     @Test
@@ -293,7 +293,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// One of Base test with SDT. See explanations inside test.
     /// </summary>
     @Test
@@ -336,7 +336,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Case checks style separator insertion when paragraph before SDT has style separator attributes.
     /// </summary>
     @Test
@@ -362,7 +362,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Case checks style separator insertion for two sequently positioned SDT's.
     /// </summary>
     @Test
@@ -398,7 +398,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Case with nested SDT.
     /// </summary>
     @Test
@@ -438,7 +438,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Case with nested SDT.
     /// </summary>
     @Test
@@ -465,7 +465,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Case with nested SDT. Style separator inserts for paragraph into SDT which positioned before another SDT.
     /// </summary>
     @Test
@@ -489,7 +489,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Checks that inline SDT is skipped while style separator inserting. 
     /// </summary>
     @Test
@@ -515,7 +515,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Checks the case when document builder is positioned to the empty paragraph before SDT.
     /// AW behavior: Nothing is changed. MSW behavior: One more paragraph with the space is added.
     /// </summary>
@@ -537,7 +537,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Checks the case when paragraph is the last paragraph inside SDT and this paragraph is last in last section.
     /// Also paragraph is empty and builder is positioned to this paragraph. Expected behavior: nothing is happened.
     /// </summary>
@@ -554,7 +554,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Checks how style separators have to be inserted into document with table.
     /// </summary>
     @Test
@@ -588,7 +588,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Checks the case when style separators insert within table cell which nested into SDT and another tables.
     /// </summary>
     @Test
@@ -613,7 +613,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Checks the case when style separators insert into document where table is following after block level SDT.
     /// </summary>
     @Test
@@ -632,7 +632,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Checks the case when style separator inserts into table cell which placed within shape content.
     /// </summary>
 
@@ -654,7 +654,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Checks the case when style separators insert into cell where SDT following after the paragraph. 
     /// </summary>
     @Test
@@ -684,7 +684,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Checks that style separator can not be inserted within header.
     /// </summary>
     @Test
@@ -694,7 +694,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Checks that style separator can not be inserted within footer.
     /// </summary>
 
@@ -705,7 +705,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Checks that style separator can not be inserted within shape content.
     /// </summary>
     @Test
@@ -727,7 +727,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Picture with block level content occurred in paragraph. 
     /// Current case checks that processing is skipped for such content.
     /// </summary>  
@@ -747,7 +747,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Checks insertion of style separator to footnote.
     /// </summary>
     @Test
@@ -767,7 +767,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Checks insertion of style separator to endnote.
     /// </summary>
     @Test
@@ -787,7 +787,7 @@ public class TestDocBuilderStyleSeparator
     }
 
     /// <summary>
-    /// This test is the part of the WORDSNET-15943
+    /// This test is the part of the WORDSNET-15943.
     /// Simple test which inserts style separator to document with one paragraph in the body.
     /// </summary>
     @Test

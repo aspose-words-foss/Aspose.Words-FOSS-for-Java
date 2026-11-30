@@ -61,7 +61,7 @@ import com.aspose.Debug;
         readChildren(reader, rowPr);
         reader.flushPendingParagraphs(row);
 
-        // WORDSNET-19201 Flush formatting collected outside 'tr' element.
+        // FIX 19201. Flush formatting collected outside 'tr' element.
         if (reader.GlobalRowPr.getCount() > 0)
         {
             reader.GlobalRowPr.expandTo(rowPr);
@@ -101,7 +101,7 @@ import com.aspose.Debug;
             {
                 DocxReaderFactory.getCellReader().read(reader);
 
-                // WORDSNET-24470 Flush pending paragraphs to a first occurred cell.
+                // FIX 24470. Flush pending paragraphs to a first occurred cell.
                 if ((reader.getCurContainer() != null) && (reader.getCurContainer().getNodeType() == NodeType.ROW))
                     reader.flushPendingParagraphs(((Row)reader.getCurContainer()).getLastCell());
                 break;

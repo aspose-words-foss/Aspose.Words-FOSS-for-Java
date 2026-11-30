@@ -7,26 +7,38 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies Markup language used for the shape.
-/// </summary>
+/**
+ * Specifies Markup language used for the shape.
+ */
 // JAVA: byte backing type added to resolve Shape's ctors signature conflict in java.
 public /*enum*/ final class ShapeMarkupLanguage /*: byte*/
 {
     private ShapeMarkupLanguage(){}
     
-    /// <summary>
-    /// Drawing Markup Language is used to define the shape.
-    /// </summary>
-    /// <remarks>
-    /// This is the new standard for drawing for Office Open XML which has appeared first in ECMA-376 1st edition (2006), first appeared in MS Word 2007.
-    /// </remarks>
+    /**
+     * Drawing Markup Language is used to define the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This is the new standard for drawing for Office Open XML which has appeared first in ECMA-376 1st edition (2006), first appeared in MS Word 2007.
+     * </p>
+     */
     public static final byte DML = (byte)0;
 
-    /// <summary>
-    /// Vector Markup Language is used to define the shape. 
-    /// </summary>
-    /// <remarks>A deprecated format included in Office Open XML for legacy reasons only.</remarks>
+    /**
+     * Vector Markup Language is used to define the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * A deprecated format included in Office Open XML for legacy reasons only.
+     * </p>
+     */
     public static final byte VML = (byte)1;
     
     /// <summary>

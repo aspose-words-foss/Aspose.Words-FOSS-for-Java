@@ -6,30 +6,32 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies vertical justification of text on each page.
-/// </summary>
-/// <seealso cref="PageSetup"/>
-/// <seealso cref="PageSetup.VerticalAlignment"/>
+/**
+ * Specifies vertical justification of text on each page.
+ *
+ * @see com.aspose.words.PageSetup
+ * @see com.aspose.words.PageSetup#getVerticalAlignment()
+ * @see com.aspose.words.PageSetup#setVerticalAlignment(int)
+ */
 public /*enum*/ final class PageVerticalAlignment
 {
     private PageVerticalAlignment(){}
     
-    /// <summary>
-    /// Text is aligned at the bottom of the page.
-    /// </summary>
+    /**
+     * Text is aligned at the bottom of the page.
+     */
     public static final int BOTTOM = 3;
-    /// <summary>
-    /// Text is aligned in the middle of the page.
-    /// </summary>
+    /**
+     * Text is aligned in the middle of the page.
+     */
     public static final int CENTER = 1;
-    /// <summary>
-    /// Text is spread to fill the page.
-    /// </summary>
+    /**
+     * Text is spread to fill the page.
+     */
     public static final int JUSTIFY = 2;
-    /// <summary>
-    /// Text is aligned at the top of the page.
-    /// </summary>
+    /**
+     * Text is aligned at the top of the page.
+     */
     public static final int TOP = 0;
     
     /// <summary>

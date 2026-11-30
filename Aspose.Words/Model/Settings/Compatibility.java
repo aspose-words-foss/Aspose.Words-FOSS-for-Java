@@ -6,116 +6,116 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies names of compatibility options.
-/// </summary>
+/**
+ * Specifies names of compatibility options.
+ */
 public /*enum*/ final class Compatibility
 {
     private Compatibility(){}
     
-    /// <summary>
-    /// No Tab Hang Indent
-    /// </summary>
+    /**
+     * No Tab Hang Indent
+     */
     public static final int NO_TAB_HANG_IND = 0;
 
-    /// <summary>
-    /// No Space Raise Lower
-    /// </summary>
+    /**
+     * No Space Raise Lower
+     */
     public static final int NO_SPACE_RAISE_LOWER = 1;
 
-    /// <summary>
-    /// Suppress Space Before Paragraph Break
-    /// </summary>
+    /**
+     * Suppress Space Before Paragraph Break
+     */
     public static final int SUPPRESS_SP_BF_AFTER_PG_BRK = 2;
 
-    /// <summary>
-    /// Wrap Trailing Spaces
-    /// </summary>
+    /**
+     * Wrap Trailing Spaces
+     */
     public static final int WRAP_TRAIL_SPACES = 3;
 
-    /// <summary>
-    /// Print Column Background
-    /// </summary>
+    /**
+     * Print Column Background
+     */
     public static final int PRINT_COL_BLACK = 4;
 
-    /// <summary>
-    /// No Column Balancing
-    /// </summary>
+    /**
+     * No Column Balancing
+     */
     public static final int NO_COLUMN_BALANCE = 5;
 
-    /// <summary>
-    /// Convert Mail Merge Escapes
-    /// </summary>
+    /**
+     * Convert Mail Merge Escapes
+     */
     public static final int CONV_MAIL_MERGE_ESC = 6;
 
-    /// <summary>
-    /// Suppress Top Spacing
-    /// </summary>
+    /**
+     * Suppress Top Spacing
+     */
     public static final int SUPPRESS_TOP_SPACING = 7;
 
-    /// <summary>
-    /// Use Single Border for Contiguous Cells
-    /// </summary>
+    /**
+     * Use Single Border for Contiguous Cells
+     */
     public static final int USE_SINGLE_BORDERFOR_CONTIGUOUS_CELLS = 8;
 
-    /// <summary>
-    /// Transparent Metafiles
-    /// </summary>
+    /**
+     * Transparent Metafiles
+     */
     public static final int TRANSPARENT_METAFILES = 9;
 
-    /// <summary>
-    /// Show Breaks in Frames
-    /// </summary>
+    /**
+     * Show Breaks in Frames
+     */
     public static final int SHOW_BREAKS_IN_FRAMES = 10;
 
-    /// <summary>
-    /// Swap Borders on Odd-Facing Pages
-    /// </summary>
+    /**
+     * Swap Borders on Odd-Facing Pages
+     */
     public static final int SWAP_BORDERS_ODD_FACING_PGS = 11;
 
-    /// <summary>
-    /// Do Not Leave Backslash Alone
-    /// </summary>
+    /**
+     * Do Not Leave Backslash Alone
+     */
     public static final int DO_NOT_LEAVE_BACKSLASH_ALONE = 12;
 
-    /// <summary>
-    /// Do Not Expand on Shift Return
-    /// </summary>
+    /**
+     * Do Not Expand on Shift Return
+     */
     public static final int DO_NOT_EXPAND_ON_SHIFT_RETURN = 13;
 
-    /// <summary>
-    /// Underline Trailing Space
-    /// </summary>
+    /**
+     * Underline Trailing Space
+     */
     public static final int UL_TRAIL_SPACE = 14;
 
-    /// <summary>
-    /// Balance Single-Byte and Double-Byte Widths
-    /// </summary>
+    /**
+     * Balance Single-Byte and Double-Byte Widths
+     */
     public static final int BALANCE_SINGLE_BYTE_DOUBLE_BYTE_WIDTH = 15;
 
-    /// <summary>
-    /// Suppress Top Line Spacing in WordPerfect
-    /// </summary>
+    /**
+     * Suppress Top Line Spacing in WordPerfect
+     */
     public static final int SUPPRESS_TOP_SPACING_AT_TOP_OF_PAGE = 16;
 
-    /// <summary>
-    /// Spacing in Whole Points
-    /// </summary>
+    /**
+     * Spacing in Whole Points
+     */
     public static final int SPACING_IN_WHOLE_POINTS = 17;
 
-    /// <summary>
-    /// Print Body Text Before Header
-    /// </summary>
+    /**
+     * Print Body Text Before Header
+     */
     public static final int PRINT_BODY_TEXT_BEFORE_HEADER = 18;
 
-    /// <summary>
-    /// No Leading
-    /// </summary>
+    /**
+     * No Leading
+     */
     public static final int NO_LEADING = 19;
 
-    /// <summary>
-    /// Space for Underline
-    /// </summary>
+    /**
+     * Space for Underline
+     */
     public static final int SPACE_FOR_UL = 20;
 
     /// <summary>
@@ -123,39 +123,39 @@ public /*enum*/ final class Compatibility
     /// </summary>
     public static final int MW_SMALL_CAPS = 21;
 
-    /// <summary>
-    /// Suppress Top Line Spacing in WordPerfect
-    /// </summary>
+    /**
+     * Suppress Top Line Spacing in WordPerfect
+     */
     public static final int SUPPRESS_TOP_LINE_SPACING_WP = 22;
 
-    /// <summary>
-    /// Truncate Font Height Like WordPerfect 6
-    /// </summary>
+    /**
+     * Truncate Font Height Like WordPerfect 6
+     */
     public static final int TRUNCATE_FONT_HEIGHT_LIKE_WP_6 = 23;
 
-    /// <summary>
-    /// Substitute Font by Size
-    /// </summary>
+    /**
+     * Substitute Font by Size
+     */
     public static final int SUB_FONT_BY_SIZE = 24;
 
-    /// <summary>
-    /// Line Wrap Like Word 6
-    /// </summary>
+    /**
+     * Line Wrap Like Word 6
+     */
     public static final int LINE_WRAP_LIKE_WORD_6 = 25;
 
-    /// <summary>
-    /// Do Not Suppress Paragraph Border
-    /// </summary>
+    /**
+     * Do Not Suppress Paragraph Border
+     */
     public static final int DO_NOT_SUPPRESS_PARAGRAPH_BORDER = 26;
 
-    /// <summary>
-    /// No Extra Line Spacing
-    /// </summary>
+    /**
+     * No Extra Line Spacing
+     */
     public static final int NO_EXTRA_LINE_SPACING = 27;
 
-    /// <summary>
-    /// Suppress Bottom Spacing
-    /// </summary>
+    /**
+     * Suppress Bottom Spacing
+     */
     public static final int SUPPRESS_BOTTOM_SPACING = 28;
 
     /// <summary>
@@ -168,174 +168,174 @@ public /*enum*/ final class Compatibility
     /// </summary>
     public static final int WP_JUSTIFICATION = 30;
 
-    /// <summary>
-    /// Use Printer Metrics
-    /// </summary>
+    /**
+     * Use Printer Metrics
+     */
     public static final int USE_PRINTER_METRICS = 31;
 
-    /// <summary>
-    /// Shape Layout Like Word 2000
-    /// </summary>
+    /**
+     * Shape Layout Like Word 2000
+     */
     public static final int SHAPE_LAYOUT_LIKE_WW_8 = 32;
 
-    /// <summary>
-    /// Footnote Layout Like Word 2000
-    /// </summary>
+    /**
+     * Footnote Layout Like Word 2000
+     */
     public static final int FOOTNOTE_LAYOUT_LIKE_WW_8 = 33;
 
-    /// <summary>
-    /// Do Not Use HTML Paragraph Auto Spacing
-    /// </summary>
+    /**
+     * Do Not Use HTML Paragraph Auto Spacing
+     */
     public static final int DO_NOT_USE_HTML_PARAGRAPH_AUTO_SPACING = 34;
 
-    /// <summary>
-    /// Adjust Line Height in Table
-    /// </summary>
+    /**
+     * Adjust Line Height in Table
+     */
     public static final int ADJUST_LINE_HEIGHT_IN_TABLE = 35;
 
-    /// <summary>
-    /// Forget Last Tab Alignment
-    /// </summary>
+    /**
+     * Forget Last Tab Alignment
+     */
     public static final int FORGET_LAST_TAB_ALIGNMENT = 36;
 
-    /// <summary>
-    /// Auto Space Like Word 95
-    /// </summary>
+    /**
+     * Auto Space Like Word 95
+     */
     public static final int AUTO_SPACE_LIKE_WORD_95 = 37;
 
-    /// <summary>
-    /// Align Table Rows by Rule
-    /// </summary>
+    /**
+     * Align Table Rows by Rule
+     */
     public static final int ALIGN_TABLE_ROW_BY_ROW = 38;
 
-    /// <summary>
-    /// Layout Raw Table Width
-    /// </summary>
+    /**
+     * Layout Raw Table Width
+     */
     public static final int LAYOUT_RAW_TABLE_WIDTH = 39;
 
-    /// <summary>
-    /// Layout Table Rows Apart
-    /// </summary>
+    /**
+     * Layout Table Rows Apart
+     */
     public static final int LAYOUT_TABLE_ROWS_APART = 40;
 
-    /// <summary>
-    /// Use Word 97 Line Break Rules
-    /// </summary>
+    /**
+     * Use Word 97 Line Break Rules
+     */
     public static final int USE_WORD_97_LINE_BREAK_RULES = 41;
 
-    /// <summary>
-    /// Do Not Break Wrapped Tables
-    /// </summary>
+    /**
+     * Do Not Break Wrapped Tables
+     */
     public static final int DO_NOT_BREAK_WRAPPED_TABLES = 42;
 
-    /// <summary>
-    /// Do Not Snap to Grid in Cells
-    /// </summary>
+    /**
+     * Do Not Snap to Grid in Cells
+     */
     public static final int DO_NOT_SNAP_TO_GRID_IN_CELL = 43;
 
-    /// <summary>
-    /// Select Field with First or Last Character
-    /// </summary>
+    /**
+     * Select Field with First or Last Character
+     */
     public static final int SELECT_FLD_WITH_FIRST_OR_LAST_CHAR = 44;
 
-    /// <summary>
-    /// Apply Breaking Rules
-    /// </summary>
+    /**
+     * Apply Breaking Rules
+     */
     public static final int APPLY_BREAKING_RULES = 45;
 
-    /// <summary>
-    /// Do Not Wrap Text with Punctuation
-    /// </summary>
+    /**
+     * Do Not Wrap Text with Punctuation
+     */
     public static final int DO_NOT_WRAP_TEXT_WITH_PUNCT = 46;
 
-    /// <summary>
-    /// Do Not Use East Asian Break Rules
-    /// </summary>
+    /**
+     * Do Not Use East Asian Break Rules
+     */
     public static final int DO_NOT_USE_EAST_ASIAN_BREAK_RULES = 47;
 
-    /// <summary>
-    /// Use Word 2002 Table Style Rules
-    /// </summary>
+    /**
+     * Use Word 2002 Table Style Rules
+     */
     public static final int USE_WORD_2002_TABLE_STYLE_RULES = 48;
 
-    /// <summary>
-    /// Grow AutoFit
-    /// </summary>
+    /**
+     * Grow AutoFit
+     */
     public static final int GROW_AUTOFIT = 49;
 
-    /// <summary>
-    /// Use Normal Style for List
-    /// </summary>
+    /**
+     * Use Normal Style for List
+     */
     public static final int USE_NORMAL_STYLE_FOR_LIST = 50;
 
-    /// <summary>
-    /// Do Not Use Indent as Numbering Tab Stop
-    /// </summary>
+    /**
+     * Do Not Use Indent as Numbering Tab Stop
+     */
     public static final int DO_NOT_USE_INDENT_AS_NUMBERING_TAB_STOP = 51;
 
-    /// <summary>
-    /// Use Alt Kinsoku Line Break Rules
-    /// </summary>
+    /**
+     * Use Alt Kinsoku Line Break Rules
+     */
     public static final int USE_ALT_KINSOKU_LINE_BREAK_RULES = 52;
 
-    /// <summary>
-    /// Allow Space of Same Style in Table
-    /// </summary>
+    /**
+     * Allow Space of Same Style in Table
+     */
     public static final int ALLOW_SPACE_OF_SAME_STYLE_IN_TABLE = 53;
 
-    /// <summary>
-    /// Do Not Suppress Indentation
-    /// </summary>
+    /**
+     * Do Not Suppress Indentation
+     */
     public static final int DO_NOT_SUPPRESS_INDENTATION = 54;
 
-    /// <summary>
-    /// Do Not AutoFit Constrained Tables
-    /// </summary>
+    /**
+     * Do Not AutoFit Constrained Tables
+     */
     public static final int DO_NOT_AUTOFIT_CONSTRAINED_TABLES = 55;
 
-    /// <summary>
-    /// AutoFit to First Fixed-Width Cell
-    /// </summary>
+    /**
+     * AutoFit to First Fixed-Width Cell
+     */
     public static final int AUTOFIT_TO_FIRST_FIXED_WIDTH_CELL = 56;
 
-    /// <summary>
-    /// Underline Tab in Numbered List
-    /// </summary>
+    /**
+     * Underline Tab in Numbered List
+     */
     public static final int UNDERLINE_TAB_IN_NUM_LIST = 57;
 
-    /// <summary>
-    /// Display Hangul Fixed Width
-    /// </summary>
+    /**
+     * Display Hangul Fixed Width
+     */
     public static final int DISPLAY_HANGUL_FIXED_WIDTH = 58;
 
-    /// <summary>
-    /// Split Page Break and Paragraph Mark
-    /// </summary>
+    /**
+     * Split Page Break and Paragraph Mark
+     */
     public static final int SPLIT_PG_BREAK_AND_PARA_MARK = 59;
 
-    /// <summary>
-    /// Do Not Vertically Align Cell with Spacing
-    /// </summary>
+    /**
+     * Do Not Vertically Align Cell with Spacing
+     */
     public static final int DO_NOT_VERT_ALIGN_CELL_WITH_SP = 60;
 
-    /// <summary>
-    /// Do Not Break Constrained Forced Tables
-    /// </summary>
+    /**
+     * Do Not Break Constrained Forced Tables
+     */
     public static final int DO_NOT_BREAK_CONSTRAINED_FORCED_TABLE = 61;
 
-    /// <summary>
-    /// Do Not Vertically Align in Textboxes
-    /// </summary>
+    /**
+     * Do Not Vertically Align in Textboxes
+     */
     public static final int DO_NOT_VERT_ALIGN_IN_TXBX = 62;
 
-    /// <summary>
-    /// Use ANSI Kerning Pairs
-    /// </summary>
+    /**
+     * Use ANSI Kerning Pairs
+     */
     public static final int USE_ANSI_KERNING_PAIRS = 63;
 
-    /// <summary>
-    /// Cached Column Balancing
-    /// </summary>
+    /**
+     * Cached Column Balancing
+     */
     public static final int CACHED_COL_BALANCE = 64;
 
     /// <summary>
@@ -348,24 +348,24 @@ public /*enum*/ final class Compatibility
     /// </summary>
     public static final int UI_COMPAT_97_TO_2003 = 66;
 
-    /// <summary>
-    /// Override Table Style Font Size and Justification
-    /// </summary>
+    /**
+     * Override Table Style Font Size and Justification
+     */
     public static final int OVERRIDE_TABLE_STYLE_FONT_SIZE_AND_JUSTIFICATION = 67;
 
-    /// <summary>
-    /// Disable OpenType Font Formatting Features
-    /// </summary>
+    /**
+     * Disable OpenType Font Formatting Features
+     */
     public static final int DISABLE_OPEN_TYPE_FONT_FORMATTING_FEATURES = 68;
 
-    /// <summary>
-    /// Swap Inside and Outside for Mirror Indents and Relative Positioning
-    /// </summary>
+    /**
+     * Swap Inside and Outside for Mirror Indents and Relative Positioning
+     */
     public static final int SWAP_INSIDE_AND_OUTSIDE_FOR_MIRROR_INDENTS_AND_RELATIVE_POSITIONING = 69;
 
-    /// <summary>
-    /// Use Word 2010 Table Style Rules
-    /// </summary>
+    /**
+     * Use Word 2010 Table Style Rules
+     */
     public static final int USE_WORD_2010_TABLE_STYLE_RULES = 70;
     
     /// <summary>

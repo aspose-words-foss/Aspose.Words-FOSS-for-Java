@@ -6,60 +6,60 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Represents possible table areas to which conditional formatting may be defined in a table style.
-/// </summary>
+/**
+ * Represents possible table areas to which conditional formatting may be defined in a table style.
+ */
 public /*enum*/ final class ConditionalStyleType
 {
     private ConditionalStyleType(){}
     
-    /// <summary>
-    /// Specifies formatting of the first row of a table.
-    /// </summary>
+    /**
+     * Specifies formatting of the first row of a table.
+     */
     public static final int FIRST_ROW = 0;
-    /// <summary>
-    /// Specifies formatting of the first column of a table.
-    /// </summary>
+    /**
+     * Specifies formatting of the first column of a table.
+     */
     public static final int FIRST_COLUMN = 1;
-    /// <summary>
-    /// Specifies formatting of the last row of a table.
-    /// </summary>
+    /**
+     * Specifies formatting of the last row of a table.
+     */
     public static final int LAST_ROW = 2;
-    /// <summary>
-    /// Specifies formatting of the last column of a table.
-    /// </summary>
+    /**
+     * Specifies formatting of the last column of a table.
+     */
     public static final int LAST_COLUMN = 3;
-    /// <summary>
-    /// Specifies formatting of odd-numbered row stripe.
-    /// </summary>
+    /**
+     * Specifies formatting of odd-numbered row stripe.
+     */
     public static final int ODD_ROW_BANDING = 4;
-    /// <summary>
-    /// Specifies formatting of odd-numbered column stripe.
-    /// </summary>
+    /**
+     * Specifies formatting of odd-numbered column stripe.
+     */
     public static final int ODD_COLUMN_BANDING = 5;
-    /// <summary>
-    /// Specifies formatting of even-numbered row stripe.
-    /// </summary>
+    /**
+     * Specifies formatting of even-numbered row stripe.
+     */
     public static final int EVEN_ROW_BANDING = 6;
-    /// <summary>
-    /// Specifies formatting of even-numbered column stripe.
-    /// </summary>
+    /**
+     * Specifies formatting of even-numbered column stripe.
+     */
     public static final int EVEN_COLUMN_BANDING = 7;
-    /// <summary>
-    /// Specifies formatting of the top left cell of a table.
-    /// </summary>
+    /**
+     * Specifies formatting of the top left cell of a table.
+     */
     public static final int TOP_LEFT_CELL = 8;
-    /// <summary>
-    /// Specifies formatting of the top right cell of a table.
-    /// </summary>
+    /**
+     * Specifies formatting of the top right cell of a table.
+     */
     public static final int TOP_RIGHT_CELL = 9;
-    /// <summary>
-    /// Specifies formatting of the bottom left cell of a table.
-    /// </summary>
+    /**
+     * Specifies formatting of the bottom left cell of a table.
+     */
     public static final int BOTTOM_LEFT_CELL = 10;
-    /// <summary>
-    /// Specifies formatting of the bottom right cell of a table.
-    /// </summary>
+    /**
+     * Specifies formatting of the bottom right cell of a table.
+     */
     public static final int BOTTOM_RIGHT_CELL = 11;
     
     /// <summary>

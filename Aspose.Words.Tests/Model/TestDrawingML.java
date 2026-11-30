@@ -20,7 +20,7 @@ import com.aspose.ms.System.msString;
 import java.util.ArrayList;
 import com.aspose.StringUtil;
 import com.aspose.MathUtil;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ConvertUtilCore;
 import org.testng.annotations.DataProvider;
 
@@ -320,7 +320,7 @@ public class TestDrawingML
     }
 
     /// <summary>
-    /// WORDSNET-10837 Test Dml shape fill Color, Opacity and On properties.
+    /// WORDSNET- 10837 Test Dml shape fill Color, Opacity and On properties.
     /// </summary>
     @Test
     public void testDmlShapeFillColor() throws Exception
@@ -1168,7 +1168,7 @@ public class TestDrawingML
         msAssert.isFalse(destShape.canInsert(newShape));
 
         // 5. Case when destination shape is nested canvas and new shape is graphic frame.
-        // AM. It seems that GroupShape can be child node of LockedCanvas. See WORDSNET-15844
+        // AM. It seems that GroupShape can be child node of LockedCanvas. See WORDSNET-15844.
         destShape.setDmlNode(new DmlLockedCanvas(DmlNodeType.LOCKED_CANVAS));
         msAssert.isTrue(destShape.canInsert(newShape));
 
@@ -1369,7 +1369,7 @@ public class TestDrawingML
     }
 
     /// <summary>
-    /// Relates to WORDSNET-16362
+    /// Relates to WORDSNET-16362.
     /// Checks how changes of the absolute sizes values are affected to relative sizes.
     /// </summary>
     @Test
@@ -1417,7 +1417,7 @@ public class TestDrawingML
 
 
     /// <summary>
-    /// Related to WORDSNET-16976
+    /// Related to WORDSNET-16976.
     /// Issue with hidden property, which returns invalid value for nested shapes.
     /// </summary>
     @Test
@@ -1437,7 +1437,7 @@ public class TestDrawingML
 
 
     /// <summary>
-    /// Relates to WORDSNET-13967
+    /// Relates to WORDSNET-13967.
     /// Checks, that shape constructor raises exception for SingleCornerSnipped shape type.
     /// </summary>
     @Test (expectedExceptions = UnsupportedOperationException.class, expectedExceptionsMessageRegExp = "\\QCannot create shapes of this type.\\E")
@@ -1448,7 +1448,7 @@ public class TestDrawingML
 
 
     /// <summary>
-    /// Realted to  WORDSNET-17530
+    /// Realted to  WORDSNET-17530.
     /// Checks case when document contains textbox.
     /// </summary>
     @Test
@@ -1487,7 +1487,7 @@ public class TestDrawingML
     }
 
     /// <summary>
-    /// Related to WORDSNET-17672
+    /// Related to WORDSNET-17672.
     /// Checks sequence of child nodes of the graphic frame placed into the locked canvas.
     /// </summary>
     @Test
@@ -1513,7 +1513,7 @@ public class TestDrawingML
 
 
     /// <summary>
-    /// Related with WORDSNET-21498
+    /// Related with WORDSNET-21498.
     /// The case when link is reset for a group.
     /// <see cref="DmlNvPrBase.NvDrawingProperties"/> is not changed at a this case.
     /// </summary>
@@ -1537,7 +1537,7 @@ public class TestDrawingML
     }
 
     /// <summary>
-    /// Related with WORDSNET-21498
+    /// Related with WORDSNET-21498.
     /// The case when link is reset for a rectangle.
     /// <see cref="DmlNvPrBase.NvDrawingProperties"/> is not changed at a this case.
     /// </summary>
@@ -1560,7 +1560,7 @@ public class TestDrawingML
 
 
     /// <summary>
-    /// Relates to WORDSNET-21597
+    /// Relates to WORDSNET-21597.
     /// Tests whether Decorative is preserved during the roundtrip.
     /// </summary>
     // FOSS: only the OOXML roundtrip survives — Doc/Rtf/Wml load+save were removed.
@@ -1653,7 +1653,7 @@ public class TestDrawingML
     /// <summary>
     /// Sequentially sets passed shape types for specified shapes.
     /// </summary>
-    private static void checkShapeTypeSetter(Shape shape, /*ShapeType*/int[] shapeTypes, HashMap<Integer, Object> exclusions)
+    private static void checkShapeTypeSetter(Shape shape, /*ShapeType*/int[] shapeTypes, LinkedHashMap<Integer, Object> exclusions)
     {
         for (/*ShapeType*/int shapeType : shapeTypes)
         {

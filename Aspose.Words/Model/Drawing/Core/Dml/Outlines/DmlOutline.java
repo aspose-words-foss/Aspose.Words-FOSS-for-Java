@@ -130,7 +130,7 @@ class DmlOutline extends DmlExtensionListSource implements IDmlColorable, IStrok
     /// </remarks>
     void setParentProperties(DmlOutline dmlParentOutline)
     {
-        // WORDSNET-25330 Release parent in the Fill before it is replaced with a new Fill
+        // FIX 25330. Release parent in the Fill before it is replaced with a new Fill
         // in this parent properties bag to prevent possible memory leak.
         IDmlHierarchicalPropertyBag parentBag = mPropertyBag.getParentBagProvider().getParentBag();
         if (parentBag != null)
@@ -242,7 +242,7 @@ class DmlOutline extends DmlExtensionListSource implements IDmlColorable, IStrok
         if (value < 0)
             throw new IllegalArgumentException("Specified argument was out of the range of valid values.\r\nParameter name: " + "value");
 
-        // WORDSNET-14095 Add required effect extent to enable display outline of the image.
+        // FIX 14095 - Add required effect extent to enable display outline of the image.
         if (getOn())
             updateEffectExtent(ConvertUtilCore.emuToPoint(getWidthInEmus()), value);
 

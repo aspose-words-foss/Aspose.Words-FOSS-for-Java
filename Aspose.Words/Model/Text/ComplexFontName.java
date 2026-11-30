@@ -37,7 +37,7 @@ class ComplexFontName extends InternableComplexAttr implements IComplexAttr, Clo
     /// <param name="name">Font name. Can not be null.</param>
     static ComplexFontName fromName(String name)
     {
-        // WORDSNET-23252 Seems Word always truncates too long font name.
+        // FIX 23252. Seems Word always truncates too long font name.
         return new ComplexFontName(
             (name.length() > FontInfo.MAX_FONT_NAME_LENGTH)
                 ? name.substring((0), (0) + (FontInfo.MAX_FONT_NAME_LENGTH))

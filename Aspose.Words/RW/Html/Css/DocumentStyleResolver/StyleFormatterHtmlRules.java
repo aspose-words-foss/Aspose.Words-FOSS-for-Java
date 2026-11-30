@@ -55,11 +55,11 @@ class StyleFormatterHtmlRules extends StyleFormatter
                 Style style = Document.getStyles().getBySti(sti, true);
                 format(style, headingStyleDeclarations);
 
-                // WORDSNET-9026 Use default font name for heading styles.
+                // FIX 9026 - Use default font name for heading styles.
                 // FOSS: font substitution was removed; the default substitution font name was "Times New Roman".
                 if (headingStyleDeclarations.get("font-family") == null)
                     style.getFont().setName("Times New Roman");
-                // WORDSNET-8693 By default, <h2> and <h5> elements use normal font, but 'Heading 2' and 'Heading 5' use italic font.
+                // FIX 8693 By default, <h2> and <h5> elements use normal font, but 'Heading 2' and 'Heading 5' use italic font.
                 if (headingStyleDeclarations.get("font-style") == null)
                     style.getFont().setItalic(false);
             }

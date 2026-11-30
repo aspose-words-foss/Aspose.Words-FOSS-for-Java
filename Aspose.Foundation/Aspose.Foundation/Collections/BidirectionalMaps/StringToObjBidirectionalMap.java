@@ -5,7 +5,7 @@ package com.aspose;
 
 // ********* THIS FILE IS AUTO PORTED *********
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.words.ref.Ref;
 
@@ -30,7 +30,7 @@ public class StringToObjBidirectionalMap<TValue extends Object>
     public StringToObjBidirectionalMap(boolean isCaseSensitive)
     {
         mKeyToValueDictionary = new StringToObjDictionary<TValue>(isCaseSensitive);
-        mValueToKeyDictionary = new HashMap<TValue, String>();
+        mValueToKeyDictionary = new LinkedHashMap<TValue, String>();
     }
 
     /// <summary>
@@ -133,6 +133,6 @@ public class StringToObjBidirectionalMap<TValue extends Object>
     }
 
     private /*final*/ StringToObjDictionary<TValue> mKeyToValueDictionary;
-    private /*final*/ HashMap<TValue, String> mValueToKeyDictionary;
+    private /*final*/ LinkedHashMap<TValue, String> mValueToKeyDictionary;
 }
 

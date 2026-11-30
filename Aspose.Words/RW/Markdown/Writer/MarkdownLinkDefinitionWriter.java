@@ -16,7 +16,7 @@ import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.HashUtil;
 import com.aspose.DigestAlgorithm;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.words.ref.Ref;
 
 
@@ -400,7 +400,7 @@ class MarkdownLinkDefinitionWriter
     /// <summary>
     /// The collection of shapes and their hashes.
     /// </summary>
-    private /*final*/ HashMap<ShapeBase, byte[]> mShapeBytesMap = new HashMap<ShapeBase, byte[]>();
+    private /*final*/ LinkedHashMap<ShapeBase, byte[]> mShapeBytesMap = new LinkedHashMap<ShapeBase, byte[]>();
 
     private int mShapeReferenceNameGenerator;
 }

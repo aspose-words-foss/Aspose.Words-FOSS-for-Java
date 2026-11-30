@@ -7,17 +7,38 @@ package com.aspose.words;
 import com.aspose.ms.System.DateTime;
 
 
-/// <summary>
-/// A collection of custom document properties.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/work-with-document-properties/">Work with Document Properties</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>Each <see cref="DocumentProperty"/> object represents a custom property of a container document.</p>
-/// </remarks>
-/// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentProperties.Common"]/*'/>
-/// <seealso cref="Document"/>
-/// <seealso cref="Document.BuiltInDocumentProperties"/>
-/// <seealso cref="Document.CustomDocumentProperties"/>
+/**
+ * A collection of custom document properties.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/work-with-document-properties/">
+ * Work with Document Properties
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Each {@link com.aspose.words.DocumentProperty} object represents a custom property of a container document.
+ * </p>
+ * </p>
+ * <p>
+ * <p>
+ * The names of the properties are case-insensitive.
+ * </p>
+ * <p>
+ * The properties in the collection are sorted alphabetically by name.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.Document
+ * @see com.aspose.words.Document#getBuiltInDocumentProperties()
+ * @see com.aspose.words.Document#getCustomDocumentProperties()
+ */
 public class CustomDocumentProperties extends DocumentPropertyCollection
 {
     CustomDocumentProperties(Document document)
@@ -29,24 +50,28 @@ public class CustomDocumentProperties extends DocumentPropertyCollection
     {
     }
 
-    /// <overloads>Creates a new custom document property.</overloads>
-    /// <summary>
-    /// Creates a new custom document property of the <see cref="PropertyType.String"/> data type.
-    /// </summary>
-    /// <param name="name">The name of the property.</param>
-    /// <param name="value">The value of the property.</param>
-    /// <returns>The newly created property object.</returns>
+    /**
+     * <overloads>
+     * Creates a new custom document property.
+     * </overloads>
+     * Creates a new custom document property of the {@link com.aspose.words.PropertyType#STRING} data type.
+     *
+     * @param name The name of the property.
+     * @param value The value of the property.
+     * @return The newly created property object.
+     */
     public DocumentProperty add(String name,  String value)
     {
         return super.add(name, value);
     }
 
-    /// <summary>
-    /// Creates a new custom document property of the <see cref="PropertyType.Number"/> data type.
-    /// </summary>
-    /// <param name="name">The name of the property.</param>
-    /// <param name="value">The value of the property.</param>
-    /// <returns>The newly created property object.</returns>
+    /**
+     * Creates a new custom document property of the {@link com.aspose.words.PropertyType#NUMBER} data type.
+     *
+     * @param name The name of the property.
+     * @param value The value of the property.
+     * @return The newly created property object.
+     */
     public DocumentProperty add(String name, int value)
     {
         return super.add(name, value);
@@ -65,39 +90,49 @@ public class CustomDocumentProperties extends DocumentPropertyCollection
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Creates a new custom document property of the {@link com.aspose.words.PropertyType#DATE_TIME} data type.
+	 *
+	 * @param name The name of the property.
+	 * @param value The value of the property.
+	 * @return The newly created property object.
+	 */
 	public DocumentProperty add(String name, java.util.Date value)
 	{
 		return addInternal(name, DateTime.fromJava(value));
 	}
 
-    /// <summary>
-    /// Creates a new custom document property of the <see cref="PropertyType.Boolean"/> data type.
-    /// </summary>
-    /// <param name="name">The name of the property.</param>
-    /// <param name="value">The value of the property.</param>
-    /// <returns>The newly created property object.</returns>
+    /**
+     * Creates a new custom document property of the {@link com.aspose.words.PropertyType#BOOLEAN} data type.
+     *
+     * @param name The name of the property.
+     * @param value The value of the property.
+     * @return The newly created property object.
+     */
     public DocumentProperty add(String name, boolean value)
     {
         return super.add(name, value);
     }
 
-    /// <summary>
-    /// Creates a new custom document property of the <see cref="PropertyType.Double"/> data type.
-    /// </summary>
-    /// <param name="name">The name of the property.</param>
-    /// <param name="value">The value of the property.</param>
-    /// <returns>The newly created property object.</returns>
+    /**
+     * Creates a new custom document property of the {@link com.aspose.words.PropertyType#DOUBLE} data type.
+     *
+     * @param name The name of the property.
+     * @param value The value of the property.
+     * @return The newly created property object.
+     */
     public DocumentProperty add(String name, double value)
     {
         return super.add(name, value);
     }
 
-    /// <summary>
-    /// Creates a new linked to content custom document property.
-    /// </summary>
-    /// <param name="name">The name of the property.</param>
-    /// <param name="linkSource">The source of the property.</param>
-    /// <returns>The newly created property object or <c>null</c> when the <paramref name="linkSource"/> is invalid.</returns>
+    /**
+     * Creates a new linked to content custom document property.
+     *
+     * @param name The name of the property.
+     * @param linkSource The source of the property.
+     * @return The newly created property object or {@code null} when the {@code linkSource} is invalid.
+     */
     public DocumentProperty addLinkToContent(String name, String linkSource) throws Exception
     {
         String value = getLinkedContent(mDocument, linkSource);

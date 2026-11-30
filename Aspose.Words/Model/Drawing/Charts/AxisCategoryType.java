@@ -6,26 +6,26 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies type of a category axis.
-/// </summary>
+/**
+ * Specifies type of a category axis.
+ */
 public /*enum*/ final class AxisCategoryType
 {
     private AxisCategoryType(){}
     
-    /// <summary>
-    /// Specifies that type of a category axis is determined automatically based on data.
-    /// </summary>
+    /**
+     * Specifies that type of a category axis is determined automatically based on data.
+     */
     public static final int AUTOMATIC = 0;
 
-    /// <summary>
-    /// Specifies an axis of an arbitrary set of categories.
-    /// </summary>
+    /**
+     * Specifies an axis of an arbitrary set of categories.
+     */
     public static final int CATEGORY = 1;
 
-    /// <summary>
-    /// Specifies a time category axis.
-    /// </summary>
+    /**
+     * Specifies a time category axis.
+     */
     public static final int TIME = 2;
     
     /// <summary>

@@ -10,31 +10,40 @@ import com.aspose.ConvertUtilCore;
 
 
 
-/// <summary>
-/// Contains information about image size and resolution.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-images/">Working with Images</a> documentation article.</para>
-/// </summary>
-/// <seealso cref="ImageData.ImageSize"/>
+/**
+ * Contains information about image size and resolution.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-images/">
+ * Working with Images
+ * </a>
+ *  documentation article.
+ * </p>
+ *
+ * @see com.aspose.words.ImageData#getImageSize()
+ */
 public class ImageSize
 {
-    /// <summary>
-    /// Initializes width and height to the given values in pixels. Initializes resolution to 96 dpi.
-    /// </summary>
-    /// <param name="widthPixels">Width in pixels.</param>
-    /// <param name="heightPixels">Height in pixels.</param>
+    /**
+     * Initializes width and height to the given values in pixels. Initializes resolution to 96 dpi.
+     *
+     * @param widthPixels Width in pixels.
+     * @param heightPixels Height in pixels.
+     */
     public ImageSize(int widthPixels, int heightPixels)
     {
     	this(widthPixels, heightPixels, 96.0, 96.0);
 	
     }
 
-    /// <summary>
-    /// Initializes width, height and resolution to the given values.
-    /// </summary>
-    /// <param name="widthPixels">Width in pixels.</param>
-    /// <param name="heightPixels">Height in pixels.</param>
-    /// <param name="horizontalResolution">Horizontal resolution in DPI.</param>
-    /// <param name="verticalResolution">Vertical resolution in DPI.</param>
+    /**
+     * Initializes width, height and resolution to the given values.
+     *
+     * @param widthPixels Width in pixels.
+     * @param heightPixels Height in pixels.
+     * @param horizontalResolution Horizontal resolution in DPI.
+     * @param verticalResolution Vertical resolution in DPI.
+     */
     public ImageSize(int widthPixels, int heightPixels, double horizontalResolution, double verticalResolution)
     {
         mWidthPixels = widthPixels;
@@ -60,34 +69,46 @@ public class ImageSize
     boolean isValid() { return (getWidthPixels() > 0) && (getHeightPixels() > 0); }
 
 
-    /// <summary>
-    /// Gets the width of the image in pixels.
-    /// </summary>
+    /**
+     * Gets the width of the image in pixels.
+     *
+     * @return The width of the image in pixels.
+     */
     public int getWidthPixels() { return mWidthPixels; }
 
-    /// <summary>
-    /// Gets the height of the image in pixels.
-    /// </summary>
+    /**
+     * Gets the height of the image in pixels.
+     *
+     * @return The height of the image in pixels.
+     */
     public int getHeightPixels() { return mHeightPixels; }
 
-    /// <summary>
-    /// Gets the horizontal resolution in DPI.
-    /// </summary>
+    /**
+     * Gets the horizontal resolution in DPI.
+     *
+     * @return The horizontal resolution in DPI.
+     */
     public double getHorizontalResolution() { return mHorizontalResolution; }
 
-    /// <summary>
-    /// Gets the vertical resolution in DPI.
-    /// </summary>
+    /**
+     * Gets the vertical resolution in DPI.
+     *
+     * @return The vertical resolution in DPI.
+     */
     public double getVerticalResolution() { return mVerticalResolution; }
     
-    /// <summary>
-    /// Gets the width of the image in points. 1 point is 1/72 inch.
-    /// </summary>
+    /**
+     * Gets the width of the image in points. 1 point is 1/72 inch.
+     *
+     * @return The width of the image in points.
+     */
     public double getWidthPoints() { return ConvertUtil.pixelToPoint(mWidthPixels, mHorizontalResolution); }
 
-    /// <summary>
-    /// Gets the height of the image in points. 1 point is 1/72 inch.
-    /// </summary>
+    /**
+     * Gets the height of the image in points. 1 point is 1/72 inch.
+     *
+     * @return The height of the image in points.
+     */
     public double getHeightPoints() { return ConvertUtil.pixelToPoint(mHeightPixels, mVerticalResolution); }
 
     int getWidthTwips() { return ConvertUtilCore.pixelToTwip(mWidthPixels, mHorizontalResolution); }

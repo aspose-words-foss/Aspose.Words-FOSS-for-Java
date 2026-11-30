@@ -147,7 +147,7 @@ class DocxInlineReader extends NrxInlineReaderBase
             case /*"altChunk"*/30:
                 DocxAltChunkReader.read(reader);
                 break;
-            // WORDSNET-11281 numPr element was not loaded if it is in p element
+            // FIX 11281 - numPr element was not loaded if it is in p element
             case /*"numPr"*/31:
                 if (reader.getCurContainer().getNodeType() == NodeType.PARAGRAPH)
                 {
@@ -164,7 +164,7 @@ class DocxInlineReader extends NrxInlineReaderBase
                 break;
             default:
             {
-                // WORDSNET-20919 There is drawing element in 'p'. Fixed by reading text level elements here.
+                // AN: FIX 20919 - there is drawing element in 'p'. Fixed by reading text level elements here.
                 if (!DocxReaderFactory.getRunReader().readTextLevelElement(reader, runPr))
                     // DD: Left for resiliency, per spec it seems that we read all inlines that are out there.
                     readChildren(reader);

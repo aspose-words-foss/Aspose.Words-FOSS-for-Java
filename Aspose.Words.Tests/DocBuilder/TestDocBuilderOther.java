@@ -68,7 +68,7 @@ public class TestDocBuilderOther
     }
 
     /// <summary>
-    /// WORDSNET-940 Add support for formula fields to DocumentBuilder.InsertField
+    /// Defect 940 (fixed) - Add support for formula fields to DocumentBuilder.InsertField
     /// </summary>
     @Test
     public void testInsertFormula() throws Exception
@@ -283,7 +283,7 @@ public class TestDocBuilderOther
     }
 
     /// <summary>
-    /// WORDSNET-3052 Poor quality foot notes.
+    /// Defect 3052 (fixed) - Poor quality foot notes.
     /// Added a method to insert a footnote to document builder.
     /// </summary>
     @Test
@@ -626,7 +626,7 @@ public class TestDocBuilderOther
     }
 
     /// <summary>
-    /// WORDSNET-17397 Add feature to insert Horizontal Rule into document.
+    /// WORDSNET-17397. Add feature to insert Horizontal Rule into document.
     /// </summary>
     @Test
     public void testJira17397() throws Exception
@@ -665,7 +665,7 @@ public class TestDocBuilderOther
     }
 
     /// <summary>
-    /// WORDSNET-18182 Add feature to set properties of horizontal rule.
+    /// WORDSNET-18182. Add feature to set properties of horizontal rule.
     /// </summary>
     @Test (dataProvider = "test18182DataProvider")
     public void test18182(/*HorizontalRuleAlignment*/int expectedAlignment, double expectedWidthPercent, double expectedHeight,
@@ -767,7 +767,7 @@ public class TestDocBuilderOther
 	}
 
     /// <summary>
-    /// Case for WORDSNET-13983
+    /// Case for WORDSNET-13983.
     /// Writing emphasis marks for simple runs.
     /// </summary>
     @Test
@@ -789,7 +789,7 @@ public class TestDocBuilderOther
     }
 
     /// <summary>
-    /// Case for WORDSNET-13983
+    /// Case for WORDSNET-13983.
     /// Writing emphasis marks for a numbered list.
     /// </summary>
     @Test
@@ -812,7 +812,7 @@ public class TestDocBuilderOther
     }
 
     /// <summary>
-    /// WORDSNET-10148 Tests cursor moving to a specific character index within a paragraph.
+    /// WORDSNET-10148. Tests cursor moving to a specific character index within a paragraph.
     /// </summary>
     @Test
     public void testMoveToParagraphCharIndex() throws Exception
@@ -872,7 +872,7 @@ public class TestDocBuilderOther
     }
 
     /// <summary>
-    /// WORDSNET-10148 Tests cursor moving to the special character indexes (0, -1) within a paragraph.
+    /// WORDSNET-10148. Tests cursor moving to the special character indexes (0, -1) within a paragraph.
     /// </summary>
     @Test
     public void testMoveToParagraphSpecialCharIndex() throws Exception
@@ -901,7 +901,7 @@ public class TestDocBuilderOther
     }
 
     /// <summary>
-    /// WORDSNET-10148 Tests cursor moving to a specific character index within a table cell.
+    /// WORDSNET-10148. Tests cursor moving to a specific character index within a table cell.
     /// </summary>
     @Test
     public void testMoveToCellCharIndex() throws Exception

@@ -6,21 +6,21 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the possible scale types for an axis.
-/// </summary>
+/**
+ * Specifies the possible scale types for an axis.
+ */
 public /*enum*/ final class AxisScaleType
 {
     private AxisScaleType(){}
     
-    /// <summary>
-    /// Linear scaling.
-    /// </summary>
+    /**
+     * Linear scaling.
+     */
     public static final int LINEAR = 0; 
 
-    /// <summary>
-    /// Logarithmic scaling.
-    /// </summary>
+    /**
+     * Logarithmic scaling.
+     */
     public static final int LOGARITHMIC = 1;
     
     /// <summary>

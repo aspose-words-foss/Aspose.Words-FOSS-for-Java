@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import com.aspose.ms.System.Collections.msArrayList;
 import java.util.Map;
 import com.aspose.ms.System.Collections.msDictionary;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Comparator;
 import java.util.Collections;
 
@@ -195,7 +195,7 @@ class RevisionHandlingContext
     {
         mCurrentNode = value;
 
-        // WORDSNET-18519 Comment node can contain move revision.
+        // FIX 18519 - Comment node can contain move revision.
         IMoveTrackableNode trackable = ms.as(value, IMoveTrackableNode.class);
         setCurrentMoveRange(((trackable != null) && ((trackable.getMoveFromRevision() != null) || (trackable.getMoveToRevision() != null)))
             ? MoveRangeFinder.findMoveRange(value, trackable.getMoveToRevision() != null)
@@ -297,8 +297,8 @@ class RevisionHandlingContext
     /// <summary>
     /// Stores possible nesting SDTs. Key: child SDT, value: parent SDT info.
     /// </summary>
-    private /*final*/ HashMap<StructuredDocumentTag, RevisionHandlingContext.ParentSdtInfo> mSdtNesting =
-        new HashMap<StructuredDocumentTag, RevisionHandlingContext.ParentSdtInfo>();
+    private /*final*/ LinkedHashMap<StructuredDocumentTag, RevisionHandlingContext.ParentSdtInfo> mSdtNesting =
+        new LinkedHashMap<StructuredDocumentTag, RevisionHandlingContext.ParentSdtInfo>();
     private /*final*/ ArrayList<StructuredDocumentTag> mInlinedSdts = new ArrayList<StructuredDocumentTag>();
 
     private Node mCurrentNode;

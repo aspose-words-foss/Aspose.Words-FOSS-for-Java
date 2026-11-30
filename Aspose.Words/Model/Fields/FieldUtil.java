@@ -132,7 +132,7 @@ import com.aspose.ms.System.Text.RegularExpressions.RegexOptions;
     /// Retrieves a field type from the specified string.
     /// If cannot find the corresponding field type, returns FieldType.FieldNone.
     /// Field code can have spaces in front. Not case-sensitive.
-    /// WORDSNET-2727 Field code is not separated by space so we don't use space as separator anymore.
+    /// FIX 2727. Field code is not separated by space so we don't use space as separator anymore.
     /// </summary>
     static /*FieldType*/int getFieldType(String fieldCode)
     {
@@ -141,7 +141,7 @@ import com.aspose.ms.System.Text.RegularExpressions.RegexOptions;
         if (!StringUtil.hasChars(fieldCode))
             return FieldType.FIELD_NONE;
 
-        // WORDSNET-940 where a formula field is not recognized.
+        // FIX 940 where a formula field is not recognized.
         if (fieldCode.charAt(0) == '=')
             return FieldType.FIELD_FORMULA;
 
@@ -605,7 +605,7 @@ import com.aspose.ms.System.Text.RegularExpressions.RegexOptions;
         // update (when there was no result before the update) and any subsequent update of this field due to
         // MS Word behavior.
         //
-        // However, there is WORDSNET-8355 Normally, an INDEX field result should be removed in the same way.
+        // However, there is WORDSNET-8355. Normally, an INDEX field result should be removed in the same way.
         // But when a column number is provided through its field code, additional sections should be created.
         // MS Word does not create a full-value start section's clones in this case. Instead, it creates them
         // as linked-to-previous ones. AW mimics this as well. That is why we should make an exception in this
@@ -978,7 +978,7 @@ import com.aspose.ms.System.Text.RegularExpressions.RegexOptions;
 
     private static Stream openStream(String fileName) throws Exception
     {
-        // WORDSNET-4608 We try to create Uri safely. If unsuccessful we check file existence in addition
+        // FIX 4608: We try to create Uri safely. If unsuccessful we check file existence in addition
         // because an invalid uri might be a valid file path.
         msUri uri = UriUtil.createUriSafely(fileName);
         boolean isHttpOrHttpsLink = isUriHttpOrHttps(uri);
@@ -1001,7 +1001,7 @@ import com.aspose.ms.System.Text.RegularExpressions.RegexOptions;
 
         try
         {
-            // WORDSNET-9570 Handle an exception thrown when the source path is invalid.
+            // FIX 9570. Handle an exception thrown when the source path is invalid.
             return uri.getLocalPath();
         }
         catch(Exception e)

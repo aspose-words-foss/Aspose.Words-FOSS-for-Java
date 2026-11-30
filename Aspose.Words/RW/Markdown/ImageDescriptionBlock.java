@@ -56,7 +56,7 @@ class ImageDescriptionBlock extends ReferenceBlock
             shape.setShapeAttrInternal(ShapeAttr.IMAGE_TITLE, getLinkDestinationBlock().getTitle());
         shape.setName(getDefinitionLabel());
 
-        // WORDSNET-21685 Update shape size from the actual image bytes.
+        // FIX 21685. Update shape size from the actual image bytes.
         HtmlResourceLoader resourceLoader = new HtmlResourceLoader(doc.getResourceLoadingCallback(), doc.getWarningCallback());
         resourceLoader.updateShape(shape);
 

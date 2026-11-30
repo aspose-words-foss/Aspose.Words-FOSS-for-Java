@@ -61,7 +61,7 @@ class ImportContext
         {
             mImportFormatOptions = new ImportFormatOptions();
             {
-                // WORDSNET-24169 Use "UseExistingLists" by default to avoid creating new lists and list definitions.
+                // FIX 24169. Use "UseExistingLists" by default to avoid creating new lists and list definitions.
                 mImportFormatOptions.setUseExistingLists(true);
             }
         }
@@ -122,7 +122,7 @@ class ImportContext
     /// </summary>
     boolean canReuseListDefId(int listDefId)
     {
-        // WORDSNET-17534 The new ImportFormatOptions.KeepSourceNumbering option is introduced.
+        // FIX 17534. The new ImportFormatOptions.KeepSourceNumbering option is introduced.
         return (!mImportFormatOptions.getKeepSourceNumbering() && (mNonReusableListDefId != listDefId));
     }
 

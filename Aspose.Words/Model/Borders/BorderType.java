@@ -6,49 +6,55 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies sides of a border.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/programming-with-documents/">Programming with Documents</a> documentation article.</para>
-/// </summary>
+/**
+ * Specifies sides of a border.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/programming-with-documents/">
+ * Programming with Documents
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public /*enum*/ final class BorderType
 {
     private BorderType(){}
     
-    /// <summary>
-    /// Default value.
-    /// </summary>
+    /**
+     * Default value.
+     */
     public static final int NONE            = -1;
-    /// <summary>
-    /// Specifies the bottom border of a paragraph or a table cell.
-    /// </summary>
+    /**
+     * Specifies the bottom border of a paragraph or a table cell.
+     */
     public static final int BOTTOM          = 0;
-    /// <summary>
-    /// Specifies the left border of a paragraph or a table cell.
-    /// </summary>
+    /**
+     * Specifies the left border of a paragraph or a table cell.
+     */
     public static final int LEFT            = 1;
-    /// <summary>
-    /// Specifies the right border of a paragraph or a table cell.
-    /// </summary>
+    /**
+     * Specifies the right border of a paragraph or a table cell.
+     */
     public static final int RIGHT           = 2;
-    /// <summary>
-    /// Specifies the top border of a paragraph or a table cell.
-    /// </summary>
+    /**
+     * Specifies the top border of a paragraph or a table cell.
+     */
     public static final int TOP             = 3;
-    /// <summary>
-    /// Specifies the horizontal border between cells in a table or between conforming paragraphs.
-    /// </summary>
+    /**
+     * Specifies the horizontal border between cells in a table or between conforming paragraphs.
+     */
     public static final int HORIZONTAL      = 4;
-    /// <summary>
-    /// Specifies the vertical border between cells in a table.
-    /// </summary>
+    /**
+     * Specifies the vertical border between cells in a table.
+     */
     public static final int VERTICAL        = 5;
-    /// <summary>
-    /// Specifies the diagonal border in a table cell.
-    /// </summary>
+    /**
+     * Specifies the diagonal border in a table cell.
+     */
     public static final int DIAGONAL_DOWN    = 6;
-    /// <summary>
-    /// Specifies the diagonal border in a table cell.
-    /// </summary>
+    /**
+     * Specifies the diagonal border in a table cell.
+     */
     public static final int DIAGONAL_UP      = 7;
     
     /// <summary>

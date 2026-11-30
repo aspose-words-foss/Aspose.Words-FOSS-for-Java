@@ -6,26 +6,26 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies available options for leading space handling during import from <see cref="LoadFormat.Text"/> file.
-/// </summary>
+/**
+ * Specifies available options for leading space handling during import from {@link com.aspose.words.LoadFormat#TEXT} file.
+ */
 public /*enum*/ final class TxtLeadingSpacesOptions
 {
     private TxtLeadingSpacesOptions(){}
     
-    /// <summary>
-    /// Leading spaces are removed and converted to left indent.
-    /// </summary>
+    /**
+     * Leading spaces are removed and converted to left indent.
+     */
     public static final int CONVERT_TO_INDENT = 0;
 
-    /// <summary>
-    /// Leading spaces are trimmed
-    /// </summary>
+    /**
+     * Leading spaces are trimmed
+     */
     public static final int TRIM = 1;
 
-    /// <summary>
-    /// Leading spaces are preserved. 
-    /// </summary>
+    /**
+     * Leading spaces are preserved.
+     */
     public static final int PRESERVE = 2;
     
     /// <summary>

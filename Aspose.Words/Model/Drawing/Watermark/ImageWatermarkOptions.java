@@ -8,31 +8,70 @@ package com.aspose.words;
 import com.aspose.ArgumentUtil;
 
 
-/// <summary>
-/// Contains options that can be specified when adding a watermark with image.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-watermark/">Working with Watermark</a> documentation article.</para>
-/// </summary>
+/**
+ * Contains options that can be specified when adding a watermark with image.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-watermark/">
+ * Working with Watermark
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ImageWatermarkOptions
 {
-    /// <summary>
-    /// Gets or sets the scale factor expressed as a fraction of the image. The default value is 0 - auto.
-    /// </summary>
-    /// <remarks>
-    /// <p>Valid values range from 0 to 65.5 inclusive.</p>
-    /// <p>Auto scale means that the watermark will be scaled to its max width and max height relative to
-    /// the page margins.</p>
-    /// </remarks>
-    /// <exception cref="ArgumentOutOfRangeException">
-    /// Throws when argument was out of the range of valid values.
-    /// </exception>
+    /**
+     * Gets the scale factor expressed as a fraction of the image. The default value is 0 - auto.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when argument was out of the range of valid values.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Valid values range from 0 to 65.5 inclusive.
+     * </p>
+     * <p>
+     * Auto scale means that the watermark will be scaled to its max width and max height relative to the page margins.
+     * </p>
+     * </p>
+     * @return The scale factor expressed as a fraction of the image.
+     */
     public double getScale() { return mScale; }
+    /**
+     * Sets the scale factor expressed as a fraction of the image. The default value is 0 - auto.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when argument was out of the range of valid values.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Valid values range from 0 to 65.5 inclusive.
+     * </p>
+     * <p>
+     * Auto scale means that the watermark will be scaled to its max width and max height relative to the page margins.
+     * </p>
+     * </p>
+     * @param value The scale factor expressed as a fraction of the image.
+     */
     public void setScale(double value) { setScaleInternal(value); }
 
-    /// <summary>
-    /// Gets or sets a boolean value which is responsible for washout effect of the watermark.
-    /// The default value is <c>true</c>.
-    /// </summary>
+    /**
+     * Gets a boolean value which is responsible for washout effect of the watermark. The default value is {@code true}.
+     *
+     * @return A boolean value which is responsible for washout effect of the watermark.
+     */
     public boolean isWashout() { return mIsWashout; }
+    /**
+     * Sets a boolean value which is responsible for washout effect of the watermark. The default value is {@code true}.
+     *
+     * @param value A boolean value which is responsible for washout effect of the watermark.
+     */
     public void isWashout(boolean value) { mIsWashout = value; }
 
     boolean isScaleAuto() { return mScale == AUTO_SCALE; }

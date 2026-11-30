@@ -6,12 +6,17 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Implements the ADDIN field.
-/// </summary>
-/// <remarks>
-/// Contains data created by an add-in.
-/// </remarks>
+/**
+ * Implements the ADDIN field.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Contains data created by an add-in.
+ * </p>
+ */
 public class FieldAddIn extends Field
 {
 }

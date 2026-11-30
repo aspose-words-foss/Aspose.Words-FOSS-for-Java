@@ -10,15 +10,14 @@ import com.aspose.ms.System.Drawing.msColor;
 import com.aspose.ms.System.msString;
 
 
-/// <summary>
-/// <p>Represents the color scheme of the document theme which contains twelve colors.</p>
-/// <p><see cref="ThemeColors"/> object contains six accent colors, two dark colors, two light colors 
-/// and a color for each of a hyperlink and followed hyperlink.</p>
-/// </summary>
-/// <dev>
-/// 20.1.6.2 clrScheme (Color Scheme)
-/// Defines a set of colors which are referred to as a color scheme. The Color Scheme Color elements appear in a sequence. 
-/// </dev>
+/**
+ * <p>
+ * Represents the color scheme of the document theme which contains twelve colors.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.ThemeColors} object contains six accent colors, two dark colors, two light colors and a color for each of a hyperlink and followed hyperlink.
+ * </p>
+ */
 public class ThemeColors implements Cloneable
 {
     ThemeColors(IThemeProvider theme)
@@ -26,76 +25,160 @@ public class ThemeColors implements Cloneable
         mTheme = theme;
     }
 
-    /// <summary>
-    /// Specifies color Accent 1.
-    /// </summary>
+    /**
+     * Specifies color Accent 1.
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getAccent1() { return getNativeColor(ThemeColor.ACCENT_1); }
+    /**
+     * Specifies color Accent 1.
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setAccent1(Color value) { setNativeColor(ThemeColor.ACCENT_1, value); }
 
-    /// <summary>
-    /// Specifies color Accent 2.
-    /// </summary>
+    /**
+     * Specifies color Accent 2.
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getAccent2() { return getNativeColor(ThemeColor.ACCENT_2); }
+    /**
+     * Specifies color Accent 2.
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setAccent2(Color value) { setNativeColor(ThemeColor.ACCENT_2, value); }
 
-    /// <summary>
-    /// Specifies color Accent 3.
-    /// </summary>
+    /**
+     * Specifies color Accent 3.
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getAccent3() { return getNativeColor(ThemeColor.ACCENT_3); }
+    /**
+     * Specifies color Accent 3.
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setAccent3(Color value) { setNativeColor(ThemeColor.ACCENT_3, value); }
 
-    /// <summary>
-    /// Specifies color Accent 4.
-    /// </summary>
+    /**
+     * Specifies color Accent 4.
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getAccent4() { return getNativeColor(ThemeColor.ACCENT_4); }
+    /**
+     * Specifies color Accent 4.
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setAccent4(Color value) { setNativeColor(ThemeColor.ACCENT_4, value); }
 
-    /// <summary>
-    /// Specifies color Accent 5.
-    /// </summary>
+    /**
+     * Specifies color Accent 5.
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getAccent5() { return getNativeColor(ThemeColor.ACCENT_5); }
+    /**
+     * Specifies color Accent 5.
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setAccent5(Color value) { setNativeColor(ThemeColor.ACCENT_5, value); }
 
-    /// <summary>
-    /// Specifies color Accent 6.
-    /// </summary>
+    /**
+     * Specifies color Accent 6.
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getAccent6() { return getNativeColor(ThemeColor.ACCENT_6); }
+    /**
+     * Specifies color Accent 6.
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setAccent6(Color value) { setNativeColor(ThemeColor.ACCENT_6, value); }
 
-    /// <summary>
-    /// Specifies color Dark 1.
-    /// </summary>
+    /**
+     * Specifies color Dark 1.
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getDark1() { return getNativeColor(ThemeColor.DARK_1); }
+    /**
+     * Specifies color Dark 1.
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setDark1(Color value) { setNativeColor(ThemeColor.DARK_1, value); }
 
-    /// <summary>
-    /// Specifies color Dark 2.
-    /// </summary>
+    /**
+     * Specifies color Dark 2.
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getDark2() { return getNativeColor(ThemeColor.DARK_2); }
+    /**
+     * Specifies color Dark 2.
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setDark2(Color value) { setNativeColor(ThemeColor.DARK_2, value); }
 
-    /// <summary>
-    /// Specifies color for a clicked hyperlink.
-    /// </summary>
+    /**
+     * Specifies color for a clicked hyperlink.
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getFollowedHyperlink() { return getNativeColor(ThemeColor.FOLLOWED_HYPERLINK); }
+    /**
+     * Specifies color for a clicked hyperlink.
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setFollowedHyperlink(Color value) { setNativeColor(ThemeColor.FOLLOWED_HYPERLINK, value); }
 
-    /// <summary>
-    /// Specifies color for a hyperlink.
-    /// </summary>
+    /**
+     * Specifies color for a hyperlink.
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getHyperlink() { return getNativeColor(ThemeColor.HYPERLINK); }
+    /**
+     * Specifies color for a hyperlink.
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setHyperlink(Color value) { setNativeColor(ThemeColor.HYPERLINK, value); }
 
-    /// <summary>
-    /// Specifies color Light 1.
-    /// </summary>
+    /**
+     * Specifies color Light 1.
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getLight1() { return getNativeColor(ThemeColor.LIGHT_1); }
+    /**
+     * Specifies color Light 1.
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setLight1(Color value) { setNativeColor(ThemeColor.LIGHT_1, value); }
 
-    /// <summary>
-    /// Specifies color Light 2.
-    /// </summary>
+    /**
+     * Specifies color Light 2.
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getLight2() { return getNativeColor(ThemeColor.LIGHT_2); }
+    /**
+     * Specifies color Light 2.
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setLight2(Color value) { setNativeColor(ThemeColor.LIGHT_2, value); }
 
     /// <summary>
@@ -195,7 +278,7 @@ public class ThemeColors implements Cloneable
         addColor(newDmlColor, colorIndex);
         mIsModified = true;
 
-        // WORDSNET-15915 Update document immediately.
+        // FIX 15915. Update document immediately.
         mTheme.onChange();
     }
 

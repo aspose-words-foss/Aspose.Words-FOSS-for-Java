@@ -52,7 +52,7 @@ class FieldSwitch
 
     private FieldArgument mArgument;
 
-    // WORDSNET-5091 Word works differently for the cases when no switch argument is specified
+    // FIX 5091 - Word works differently for the cases when no switch argument is specified
     // and when an empty switch argument is specified.
     /// <summary>
     /// Gets a boolean value indicating whether switch argument was specified.

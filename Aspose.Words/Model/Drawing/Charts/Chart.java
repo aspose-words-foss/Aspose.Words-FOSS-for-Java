@@ -7,17 +7,16 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Provides access to the chart shape properties.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a> documentation article.</para>
-/// </summary>
-/// <dev>
-/// There are text properties at the chart (chart space) level, but when a chart is created in MS Word, child elements
-/// of a chart override text properties. Therefore implementing a Chart.Font property does not provide much benefit,
-/// actually it would affect only data labels shown in AW, whose text properties are then empty. It looks like Word
-/// VBA has no the Chart.Font property. Moreover, MS Word ignores any text properties defined in a chart space in
-/// Word 2016 charts. So it seems there is no need to implement this property in AW too.
-/// </dev>
+/**
+ * Provides access to the chart shape properties.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class Chart implements IChartFormatSource
 {
     Chart(DmlChartSpace dmlChartSpace)
@@ -25,9 +24,11 @@ public class Chart implements IChartFormatSource
         mChartSpace = dmlChartSpace;
     }
 
-    /// <summary>
-    /// Provides access to series collection.
-    /// </summary>
+    /**
+     * Provides access to series collection.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartSeriesCollection} value.
+     */
     public ChartSeriesCollection getSeries()
     {
         if (mSeriesCollection == null)
@@ -36,9 +37,11 @@ public class Chart implements IChartFormatSource
         return mSeriesCollection;
     }
 
-    /// <summary>
-    /// Provides access to a series group collection of this chart.
-    /// </summary>
+    /**
+     * Provides access to a series group collection of this chart.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartSeriesGroupCollection} value.
+     */
     public ChartSeriesGroupCollection getSeriesGroups()
     {
         if (mSeriesGroups == null)
@@ -47,9 +50,11 @@ public class Chart implements IChartFormatSource
         return mSeriesGroups;
     }
 
-    /// <summary>
-    /// Provides access to the chart title properties.
-    /// </summary>
+    /**
+     * Provides access to the chart title properties.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartTitle} value.
+     */
     public ChartTitle getTitle()
     {
         if (mTitle == null)
@@ -58,9 +63,11 @@ public class Chart implements IChartFormatSource
         return mTitle;
     }
 
-    /// <summary>
-    /// Provides access to the chart legend properties.
-    /// </summary>
+    /**
+     * Provides access to the chart legend properties.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartLegend} value.
+     */
     public ChartLegend getLegend()
     {
         if (getChartFormat().getLegend() == null)
@@ -69,10 +76,11 @@ public class Chart implements IChartFormatSource
         return getChartFormat().getLegend();
     }
 
-    /// <summary>
-    /// Provides access to properties of a data table of this chart.
-    /// The data table can be shown using the <see cref="ChartDataTable.Show"/> property.
-    /// </summary>
+    /**
+     * Provides access to properties of a data table of this chart. The data table can be shown using the {@link com.aspose.words.ChartDataTable#getShow()} / {@link com.aspose.words.ChartDataTable#setShow(boolean)} property.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartDataTable} value.
+     */
     public ChartDataTable getDataTable()
     {
         if (getPlotArea().getDataTable() == null)
@@ -81,24 +89,32 @@ public class Chart implements IChartFormatSource
         return getPlotArea().getDataTable();
     }
 
-    /// <summary>
-    /// Provides access to properties of the primary X axis of the chart.
-    /// </summary>
+    /**
+     * Provides access to properties of the primary X axis of the chart.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartAxis} value.
+     */
     public ChartAxis getAxisX() { return getPlotArea().getPrimaryXAxis(); }
 
-    /// <summary>
-    /// Provides access to properties of the primary Y axis of the chart.
-    /// </summary>
+    /**
+     * Provides access to properties of the primary Y axis of the chart.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartAxis} value.
+     */
     public ChartAxis getAxisY() { return getPlotArea().getPrimaryYAxis(); }
 
-    /// <summary>
-    /// Provides access to properties of the Z axis of the chart.
-    /// </summary>
+    /**
+     * Provides access to properties of the Z axis of the chart.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartAxis} value.
+     */
     public ChartAxis getAxisZ() { return getPlotArea().getZAxis(); }
 
-    /// <summary>
-    /// Gets a collection of all axes of this chart.
-    /// </summary>
+    /**
+     * Gets a collection of all axes of this chart.
+     *
+     * @return A collection of all axes of this chart.
+     */
     public ChartAxisCollection getAxes()
     {
         if (mAxes == null)
@@ -107,15 +123,24 @@ public class Chart implements IChartFormatSource
         return mAxes;
     }
 
-    /// <summary>
-    /// Gets the path and name of an xls/xlsx file this chart is linked to.
-    /// </summary>
+    /**
+     * Gets the path and name of an xls/xlsx file this chart is linked to.
+     *
+     * @return The path and name of an xls/xlsx file this chart is linked to.
+     */
     public String getSourceFullName() { return mChartSpace.getLinkedData(); }
+    /**
+     * Gets the path and name of an xls/xlsx file this chart is linked to.
+     *
+     * @param value The path and name of an xls/xlsx file this chart is linked to.
+     */
     public void setSourceFullName(String value) { mChartSpace.setLinkedData(value); }
 
-    /// <summary>
-    /// Provides access to fill and line formatting of the chart.
-    /// </summary>
+    /**
+     * Provides access to fill and line formatting of the chart.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartFormat} value.
+     */
     public ChartFormat getFormat()
     {
         if (mFormat == null)
@@ -124,15 +149,22 @@ public class Chart implements IChartFormatSource
         return mFormat;
     }
 
-    /// <summary>
-    /// Gets or sets the style of the chart.
-    /// </summary>
+    /**
+     * Gets the style of the chart.
+     *
+     * @return The style of the chart. The returned value is one of {@link com.aspose.words.ChartStyle} constants.
+     */
     public /*ChartStyle*/int getStyle()
     {
         return (getChartSpace().getDmlChartStyle() != null)
             ? ChartStyleResolver.getChartStyle(getChartSpace().getDmlChartStyle().getIntId())
             : ChartStyle.NORMAL;
     }
+    /**
+     * Sets the style of the chart.
+     *
+     * @param value The style of the chart. The value must be one of {@link com.aspose.words.ChartStyle} constants.
+     */
     public void setStyle(/*ChartStyle*/int value) throws Exception { getChartSpace().setChartStyle(value); }
 
     /// <summary>
@@ -157,40 +189,80 @@ public class Chart implements IChartFormatSource
 
     //>>>>>>>> #region  IChartFormatSource implementation
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/materializeSpPr()
     {
         // Do nothing for a chart.
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IChartFormatSource.*/isFillSupported() { return true; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlFill /*IChartFormatSource.*/getFill() { return getChartSpace().getSpPr().getFill(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setFill(DmlFill value) { getChartSpace().getSpPr().setFill(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlOutline /*IChartFormatSource.*/getOutline() { return getChartSpace().getSpPr().getOutline(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setOutline(DmlOutline value) { getChartSpace().getSpPr().setOutline(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ChartShapeType*/int /*IChartFormatSource.*/getShapeType()
     {
         // Not supported by a chart.
         return ChartShapeType.DEFAULT;
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setShapeType(/*ChartShapeType*/int value)
     {
         // Not supported by a chart.
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public IThemeProvider /*IChartFormatSource.*/getThemeProvider() { return getDocument().getThemeInternal(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IChartFormatSource.*/isFormatDefined() { return !getChartSpace().getSpPr().isEmpty(); }
 

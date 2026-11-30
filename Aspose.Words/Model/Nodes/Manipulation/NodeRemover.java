@@ -174,11 +174,11 @@ class NodeRemover extends NodeTraverser
                 continue;
 
             // Not sure that we need to join with tables.
-            if ((prevSibling.getNodeType() == NodeType.TABLE) || // WORDSNET-13874
-                (sourceNode.getNodeType() == NodeType.TABLE))    // WORDSNET-14353
+            if ((prevSibling.getNodeType() == NodeType.TABLE) || // FIX 13874.
+                (sourceNode.getNodeType() == NodeType.TABLE))    // FIX 14353.
                 continue;
 
-            // WORDSNET-15194 Do not join paragraph with StructuredDocumentTag.
+            // FIX 15194. Do not join paragraph with StructuredDocumentTag.
             if (prevSibling.getNodeType() == NodeType.STRUCTURED_DOCUMENT_TAG)
                 continue;
 
@@ -248,7 +248,7 @@ class NodeRemover extends NodeTraverser
             if (joinNode.getNodeType() == NodeType.STRUCTURED_DOCUMENT_TAG)
                 continue;
 
-            // WORDSNET-25105 Do not join OfficeMath.
+            // FIX 25105. Do not join OfficeMath.
             if (joinNode.getNodeType() == NodeType.OFFICE_MATH)
                 continue;
 

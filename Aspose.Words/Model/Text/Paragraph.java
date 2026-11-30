@@ -19,50 +19,61 @@ import com.aspose.words.ref.RefDouble;
 import com.aspose.words.ref.RefBoolean;
 
 
-/// <summary>
-/// Represents a paragraph of text.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-paragraphs/">Working with Paragraphs</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p><see cref="Paragraph"/> is a block-level node and can be a child of classes derived from
-/// <see cref="Aspose.Words.Story"/> or <see cref="Aspose.Words.InlineStory"/>.</p>
-///
-/// <p><see cref="Paragraph"/> can contain any number of inline-level nodes and bookmarks.</p>
-///
-/// <p>The complete list of child nodes that can occur inside a paragraph consists of
-/// <see cref="BookmarkStart"/>, <see cref="BookmarkEnd"/>,
-/// <see cref="Fields.FieldStart"/>, <see cref="Fields.FieldSeparator"/>,
-/// <see cref="Fields.FieldEnd"/>, <see cref="Fields.FormField"/>,
-/// <see cref="Comment"/>, <see cref="Footnote"/>,
-/// <see cref="Run"/>, <see cref="SpecialChar"/>,
-/// <see cref="Aspose.Words.Drawing.Shape"/>, <see cref="Aspose.Words.Drawing.GroupShape"/>,
-/// <see cref="Aspose.Words.Markup.SmartTag"/>.</p>
-///
-/// <p>A valid paragraph in Microsoft Word always ends with a paragraph break character and
-/// a minimal valid paragraph consists just of a paragraph break. The <see cref="Paragraph"/>
-/// class automatically appends the appropriate paragraph break character at the end
-/// and this character is not part of the child nodes of the <see cref="Paragraph"/>, therefore
-/// a <see cref="Paragraph"/> can be empty.</p>
-///
-/// <p>Do not include the end of paragraph <see cref="ControlChar.ParagraphBreak"/>
-/// or end of cell <see cref="ControlChar.Cell"/> characters inside the text of
-/// the paragraph as it might make the paragraph invalid when the document is opened in Microsoft Word.</p>
-/// </remarks>
+/**
+ * Represents a paragraph of text.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-paragraphs/">
+ * Working with Paragraphs
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * {@link com.aspose.words.Paragraph} is a block-level node and can be a child of classes derived from {@link com.aspose.words.Story} or {@link com.aspose.words.InlineStory}.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.Paragraph} can contain any number of inline-level nodes and bookmarks.
+ * </p>
+ * <p>
+ * The complete list of child nodes that can occur inside a paragraph consists of {@link com.aspose.words.BookmarkStart}, {@link com.aspose.words.BookmarkEnd}, {@link com.aspose.words.FieldStart}, {@link com.aspose.words.FieldSeparator}, {@link com.aspose.words.FieldEnd}, {@link com.aspose.words.FormField}, {@link com.aspose.words.Comment}, {@link com.aspose.words.Footnote}, {@link com.aspose.words.Run}, {@link com.aspose.words.SpecialChar}, {@link com.aspose.words.Shape}, {@link com.aspose.words.GroupShape}, {@link com.aspose.words.SmartTag}.
+ * </p>
+ * <p>
+ * A valid paragraph in Microsoft Word always ends with a paragraph break character and a minimal valid paragraph consists just of a paragraph break. The {@link com.aspose.words.Paragraph} class automatically appends the appropriate paragraph break character at the end and this character is not part of the child nodes of the {@link com.aspose.words.Paragraph}, therefore a {@link com.aspose.words.Paragraph} can be empty.
+ * </p>
+ * <p>
+ * Do not include the end of paragraph {@link com.aspose.words.ControlChar#PARAGRAPH_BREAK} or end of cell {@link com.aspose.words.ControlChar#CELL} characters inside the text of the paragraph as it might make the paragraph invalid when the document is opened in Microsoft Word.
+ * </p>
+ * </p>
+ */
 public class Paragraph extends CompositeNode<Node> implements
     IParaAttrSource,
     IRunAttrSource,
     ITrackableNode
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="Paragraph"/> class.
-    /// </summary>
-    /// <remarks>
-    /// <p>When <see cref="Paragraph"/> is created, it belongs to the specified document, but is not
-    /// yet part of the document and <see cref="Node.ParentNode"/> is <c>null</c>.</p>
-    /// <p>To append <see cref="Paragraph"/> to the document use <see cref="CompositeNode.InsertAfter{T}(T, Node)"/> or <see cref="CompositeNode.InsertBefore{T}(T, Node)"/>
-    /// on the story where you want the paragraph inserted.</p>
-    /// </remarks>
-    /// <param name="doc">The owner document.</param>
+    /**
+     * Initializes a new instance of the {@link com.aspose.words.Paragraph} class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@link com.aspose.words.Paragraph} is created, it belongs to the specified document, but is not yet part of the document and {@link com.aspose.words.Node#getParentNode()} is {@code null}.
+     * </p>
+     * <p>
+     * To append {@link com.aspose.words.Paragraph} to the document use {@link com.aspose.words.CompositeNode#insertAfter(com.aspose.words.Node, com.aspose.words.Node)} or {@link com.aspose.words.CompositeNode#insertBefore(com.aspose.words.Node, com.aspose.words.Node)} on the story where you want the paragraph inserted.
+     * </p>
+     * </p>
+     *
+     * @param doc The owner document.
+     */
     public Paragraph(DocumentBase doc)
     {
     	this(doc, new ParaPr(), new RunPr());
@@ -83,27 +94,35 @@ public class Paragraph extends CompositeNode<Node> implements
         mParagraphBreakRunPr = runPr;
     }
 
-    /// <summary>
-    /// Returns <see cref="NodeType.Paragraph"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#PARAGRAPH}.
+     *
+     * @return {@link com.aspose.words.NodeType#PARAGRAPH}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.PARAGRAPH; }
 
-    /// <summary>
-    /// Retrieves the parent section-level story that can be <see cref="Body"/> or <see cref="HeaderFooter"/>.
-    /// </summary>
+    /**
+     * Retrieves the parent section-level story that can be {@link com.aspose.words.Body} or {@link com.aspose.words.HeaderFooter}.
+     *
+     * @return The corresponding {@link com.aspose.words.Story} value.
+     */
     public Story getParentStory()
     {
         return (Story)getAncestor(Story.class);
     }
 
-    /// <summary>
-    /// Retrieves the parent <see cref="Section"/> of the paragraph.
-    /// </summary>
+    /**
+     * Retrieves the parent {@link com.aspose.words.Section} of the paragraph.
+     *
+     * @return The corresponding {@link com.aspose.words.Section} value.
+     */
     public Section getParentSection() { return (Section)getAncestor(NodeType.SECTION); }
 
-    /// <summary>
-    /// True if this paragraph is an immediate child of <see cref="Cell"/>; false otherwise.
-    /// </summary>
+    /**
+     * True if this paragraph is an immediate child of {@link com.aspose.words.Cell}; false otherwise.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isInCell() { return (getFirstNonMarkupParentNode() instanceof Cell); }
 
     /// <summary>
@@ -124,19 +143,22 @@ public class Paragraph extends CompositeNode<Node> implements
         return isInCell() && (this == parent.getFirstNonMarkupCompositeDescendant());
     }
 
-    /// <summary>
-    /// True if this paragraph is the last paragraph in a <see cref="Cell"/>; false otherwise.
-    /// </summary>
+    /**
+     * True if this paragraph is the last paragraph in a {@link com.aspose.words.Cell}; false otherwise.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isEndOfCell()
     {
         CompositeNode parent = getFirstNonMarkupParentNode();
         return (parent instanceof Cell) && (parent.getLastNonMarkupCompositeDescendant() == this);
     }
 
-    /// <summary>
-    /// True if this paragraph break is a Style Separator. A style separator allows one
-    /// paragraph to consist of parts that have different paragraph styles.
-    /// </summary>
+    /**
+     * True if this paragraph break is a Style Separator. A style separator allows one paragraph to consist of parts that have different paragraph styles.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getBreakIsStyleSeparator()
     {
         return InlineHelper.getBool(mParagraphBreakRunPr, FontAttr.HIDDEN) &&
@@ -161,13 +183,13 @@ public class Paragraph extends CompositeNode<Node> implements
 
     Row getParentRow()
     {
-        // WORDSNET-11447 IsInCell is true, but ParentCell is null when its child is cloned.
+        // WORDSNET-11447: IsInCell is true, but ParentCell is null when its child is cloned.
         return (getParentCell() != null) ? getParentCell().getParentRow() : null;
     }
 
     Table getParentTable()
     {
-        // WORDSNET-11447 IsInCell is true, but ParentRow is null when its child is cloned.
+        // WORDSNET-11447: IsInCell is true, but ParentRow is null when its child is cloned.
         return (getParentRow() != null) ? getParentRow().getParentTable() : null;
     }
 
@@ -176,9 +198,11 @@ public class Paragraph extends CompositeNode<Node> implements
     /// </summary>
     boolean isInShape() { return getFirstNonMarkupParentNode() instanceof Shape; }
 
-    /// <summary>
-    /// True if this paragraph is the last paragraph in the <see cref="Body"/> (main text story) of a <see cref="Section"/>; false otherwise.
-    /// </summary>
+    /**
+     * True if this paragraph is the last paragraph in the {@link com.aspose.words.Body} (main text story) of a {@link com.aspose.words.Section}; false otherwise.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isEndOfSection()
     {
         Story parentStory = getParentStory();
@@ -187,18 +211,22 @@ public class Paragraph extends CompositeNode<Node> implements
             (this == parentStory.getLastNonMarkupCompositeDescendant()));
     }
 
-    /// <summary>
-    /// True if this paragraph is the last paragraph in the <see cref="HeaderFooter"/> (main text story) of a <see cref="Section"/>; false otherwise.
-    /// </summary>
+    /**
+     * True if this paragraph is the last paragraph in the {@link com.aspose.words.HeaderFooter} (main text story) of a {@link com.aspose.words.Section}; false otherwise.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isEndOfHeaderFooter()
     {
         Story parentStory = getParentStory();
         return (parentStory instanceof HeaderFooter && parentStory.getLastNonMarkupCompositeDescendant() == this);
     }
 
-    /// <summary>
-    /// True if this paragraph is the last paragraph in the last section of the document.
-    /// </summary>
+    /**
+     * True if this paragraph is the last paragraph in the last section of the document.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isEndOfDocument()
     {
         if (!isEndOfSection())
@@ -227,9 +255,11 @@ public class Paragraph extends CompositeNode<Node> implements
         return true;
     }
 
-    /// <summary>
-    /// Provides access to the paragraph formatting properties.
-    /// </summary>
+    /**
+     * Provides access to the paragraph formatting properties.
+     *
+     * @return The corresponding {@link com.aspose.words.ParagraphFormat} value.
+     */
     public ParagraphFormat getParagraphFormat()
     {
         if (mParagraphFormat == null)
@@ -237,9 +267,11 @@ public class Paragraph extends CompositeNode<Node> implements
         return mParagraphFormat;
     }
 
-    /// <summary>
-    /// Provides access to the list formatting properties of the paragraph.
-    /// </summary>
+    /**
+     * Provides access to the list formatting properties of the paragraph.
+     *
+     * @return The corresponding {@link com.aspose.words.ListFormat} value.
+     */
     public ListFormat getListFormat()
     {
         if (mListFormat == null)
@@ -247,9 +279,11 @@ public class Paragraph extends CompositeNode<Node> implements
         return mListFormat;
     }
 
-    /// <summary>
-    /// Provides access to the frame formatting properties.
-    /// </summary>
+    /**
+     * Provides access to the frame formatting properties.
+     *
+     * @return The corresponding {@link com.aspose.words.FrameFormat} value.
+     */
     public FrameFormat getFrameFormat()
     {
         if (mFrameFormat == null)
@@ -257,10 +291,11 @@ public class Paragraph extends CompositeNode<Node> implements
         return mFrameFormat;
     }
 
-    /// <summary>
-    /// Gets a <see cref="ListLabel"/> object that provides access to list numbering value and formatting
-    /// for this paragraph.
-    /// </summary>
+    /**
+     * Gets a {@link com.aspose.words.Paragraph#getListLabel()} object that provides access to list numbering value and formatting for this paragraph.
+     *
+     * @return A {@link com.aspose.words.Paragraph#getListLabel()} object that provides access to list numbering value and formatting for this paragraph.
+     */
     public ListLabel getListLabel()
     {
         if (mListLabel == null)
@@ -268,9 +303,11 @@ public class Paragraph extends CompositeNode<Node> implements
         return mListLabel;
     }
 
-    /// <summary>
-    /// Provides access to the typed collection of pieces of text inside the paragraph.
-    /// </summary>
+    /**
+     * Provides access to the typed collection of pieces of text inside the paragraph.
+     *
+     * @return The corresponding {@link com.aspose.words.RunCollection} value.
+     */
     public RunCollection getRuns()
     {
         if (mRuns == null)
@@ -278,24 +315,46 @@ public class Paragraph extends CompositeNode<Node> implements
         return mRuns;
     }
 
-    /// <summary>
-    /// Provides access to the font formatting of the paragraph break character.
-    /// </summary>
+    /**
+     * Provides access to the font formatting of the paragraph break character.
+     *
+     * @return The corresponding {@link com.aspose.words.Font} value.
+     */
     public Font getParagraphBreakFont() { return new Font(this, getDocument()); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsInsertRevision"]/*'/>
+    /**
+     * Returns true if this object was inserted in Microsoft Word while change tracking was enabled.
+     *
+     * @return True if this object was inserted in Microsoft Word while change tracking was enabled.
+     */
     public boolean isInsertRevision() { return mParagraphBreakRunPr.hasInsertRevision(); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsDeleteRevision"]/*'/>
+    /**
+     * Returns true if this object was deleted in Microsoft Word while change tracking was enabled.
+     *
+     * @return True if this object was deleted in Microsoft Word while change tracking was enabled.
+     */
     public boolean isDeleteRevision() { return mParagraphBreakRunPr.hasDeleteRevision(); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsMoveFromRevision"]/*'/>
+    /**
+     * Returns {@code true} if this object was moved (deleted) in Microsoft Word while change tracking was enabled.
+     *
+     * @return {@code true} if this object was moved (deleted) in Microsoft Word while change tracking was enabled.
+     */
     public boolean isMoveFromRevision() { return mParagraphBreakRunPr.hasMoveFromRevision(); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsMoveToRevision"]/*'/>
+    /**
+     * Returns {@code true} if this object was moved (inserted) in Microsoft Word while change tracking was enabled.
+     *
+     * @return {@code true} if this object was moved (inserted) in Microsoft Word while change tracking was enabled.
+     */
     public boolean isMoveToRevision() { return mParagraphBreakRunPr.hasMoveToRevision(); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsFormatRevision"]/*'/>
+    /**
+     * Returns true if formatting of the object was changed in Microsoft Word while change tracking was enabled.
+     *
+     * @return True if formatting of the object was changed in Microsoft Word while change tracking was enabled.
+     */
     public boolean isFormatRevision() { return mParaPr.hasFormatRevision(); }
 
     /// <summary>
@@ -323,7 +382,7 @@ public class Paragraph extends CompositeNode<Node> implements
         mParaPr = value;
     }
 
-    // WORDSNET-7485
+    // FIX 7485
     void cloneListLabelStringAndValueIfNeeded(Paragraph other)
     {
         if ((other.getListLabel().getLabelFragments() != null) && (other.getListLabel().getNumberState() != null))
@@ -374,52 +433,83 @@ public class Paragraph extends CompositeNode<Node> implements
         return lhs;
     }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Node.Accept"]/*'/>
-    /// <remarks>
-    /// Calls <see cref="DocumentVisitor.VisitParagraphStart"/>, then calls <see cref="Node.Accept"/> for all child nodes
-    /// of the paragraph and calls <see cref="DocumentVisitor.VisitParagraphEnd"/> at the end.
-    /// </remarks>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Enumerates over this node and all of its children. Each node calls a corresponding method on {@link com.aspose.words.DocumentVisitor}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitParagraphStart(com.aspose.words.Paragraph)}, then calls {@link com.aspose.words.Node#accept(com.aspose.words.DocumentVisitor)} for all child nodes of the paragraph and calls {@link com.aspose.words.DocumentVisitor#visitParagraphEnd(com.aspose.words.Paragraph)} at the end.
+     * </p>
+     *
+     * @param visitor The visitor that will visit the nodes.
+     * @return True if all nodes were visited; false if {@link com.aspose.words.DocumentVisitor} stopped the operation before visiting all nodes.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return acceptCore(visitor);
     }
 
 
-    /// <summary>
-    /// Accepts a visitor for visiting the start of the document's paragraph.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the start of the document's paragraph.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptStart(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitParagraphStart(this);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the end of the document's paragraph.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the end of the document's paragraph.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptEnd(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitParagraphEnd(this);
     }
 
-    /// <summary>
-    /// Gets the text of this paragraph including the end of paragraph character.
-    /// </summary>
-    ///<remarks>
-    ///<p>The text of all child nodes is concatenated and the end of paragraph character is appended as follows:</p>
-    ///<list type="bullet">
-    ///<item>If the paragraph is the last paragraph of <see cref="Body"/>, then
-    ///<see cref="ControlChar.SectionBreak"/> (\x000c) is appended.</item>
-    ///<item>If the paragraph is the last paragraph of <see cref="Cell"/>, then
-    ///<see cref="ControlChar.Cell"/> (\x0007) is appended.</item>
-    ///<item>For all other paragraphs
-    ///<see cref="ControlChar.ParagraphBreak"/> (\r) is appended.</item>
-    ///</list>
-    ///<p>The returned string includes all control and special characters as described in <see cref="ControlChar"/>.</p>
-    ///</remarks>
+    /**
+     * Gets the text of this paragraph including the end of paragraph character.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The text of all child nodes is concatenated and the end of paragraph character is appended as follows:
+     * </p>
+     * <ul>
+     * <li>
+     * If the paragraph is the last paragraph of {@link com.aspose.words.Body}, then {@link com.aspose.words.ControlChar#SECTION_BREAK} (\x000c) is appended.
+     * </li>
+     * <li>
+     * If the paragraph is the last paragraph of {@link com.aspose.words.Cell}, then {@link com.aspose.words.ControlChar#CELL} (\x0007) is appended.
+     * </li>
+     * <li>
+     * For all other paragraphs {@link com.aspose.words.ControlChar#PARAGRAPH_BREAK} (\r) is appended.
+     * </li>
+     * </ul>
+     * <p>
+     * The returned string includes all control and special characters as described in {@link com.aspose.words.ControlChar}.
+     * </p>
+     * </p>
+     */
     public /*override*/ String getText()
     {
         // RK Although resharper says this is redundant method override, I want to keep it here
@@ -506,7 +596,7 @@ public class Paragraph extends CompositeNode<Node> implements
         // Check if direct formatting defines either different listId or different list level.
         if ((dstParaPr.getListId() != srcParaPr.getListId()) || (dstParaPr.getListLevel() != srcParaPr.getListLevel()))
         {
-            // WORDSNET-11291 If srcPara has no list level defined we should inherit it from parent style.
+            // FIX 11291. If srcPara has no list level defined we should inherit it from parent style.
             // Here I use the fact that we already have parent style expanded into dstParaPr and
             // don't need to calculate it once again.
             ParaPr newParaPr = srcParaPr;
@@ -542,7 +632,7 @@ public class Paragraph extends CompositeNode<Node> implements
             if (!srcParaPr.contains(ParaAttr.LEFT_INDENT))
                 dstParaPr.setLeftIndent(0);
 
-            // WORDSNET-21040 LeftIndentUnits and FirstLineIndentUnits should be also handled here.
+            // FIX 21040. LeftIndentUnits and FirstLineIndentUnits should be also handled here.
             // Note, we need to remove only inherited values and
             // return zero, if global defaults were requested.
             if (!srcParaPr.contains(ParaAttr.LEFT_INDENT_UNITS))
@@ -563,7 +653,7 @@ public class Paragraph extends CompositeNode<Node> implements
             }
         }
 
-        // WORDSNET-7115 It seems that Word ignores floating attributes for textboxes.
+        // FIX 7115. It seems that Word ignores floating attributes for textboxes.
         if (isInShape())
             dstParaPr.removeFloatingAttrs();
 
@@ -611,6 +701,11 @@ public class Paragraph extends CompositeNode<Node> implements
             {
                 // Remove direct formatting. The inherited value will be used instead.
                 mParaPr.removeAt(i);
+            }
+            else if(value instanceof IExpandableAttr)
+            {
+                // Collapse direct and inherited formatting. This is needed for complex values like tab stop collections.
+                ((IExpandableAttr)value).collapse((IExpandableAttr)inheritedReferenceValue);
             }
         }
     }
@@ -724,7 +819,7 @@ public class Paragraph extends CompositeNode<Node> implements
     /// </summary>
     /*override*/ boolean canInsert(Node newChild)
     {
-        // WORDSNET-22783, 23418. Not allowing textboxes and line shapes to be child to textboxes.
+        // FIX 22783, 23418. Not allowing textboxes and line shapes to be child to textboxes.
         Shape childShape = ms.as(newChild, Shape.class);
         if ((childShape != null) &&
             (childShape.isTextBox() || (childShape.getShapeType() == ShapeType.LINE)))
@@ -739,30 +834,50 @@ public class Paragraph extends CompositeNode<Node> implements
 
     //>>>>>>>> #region  IParaAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IParaAttrSource.*/getDirectParaAttr(int key)
     {
         return mParaPr.getDirectAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IParaAttrSource.*/getDirectParaAttr(int key, /*RevisionsView*/int revisionsView)
     {
         return mParaPr.getDirectAttr(key, revisionsView);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IParaAttrSource.*/fetchInheritedParaAttr(int key)
     {
         return fetchInheritedParaAttr(key, RevisionsView.ORIGINAL);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IParaAttrSource.*/fetchParaAttr(int key)
     {
         return fetchParaAttr(key, RevisionsView.ORIGINAL);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IParaAttrSource.*/setParaAttr(int key, Object value)
     {
@@ -784,12 +899,20 @@ public class Paragraph extends CompositeNode<Node> implements
         }
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IParaAttrSource.*/removeParaAttr(int key)
     {
         mParaPr.remove(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IParaAttrSource.*/clearParaAttrs()
     {
@@ -814,9 +937,9 @@ public class Paragraph extends CompositeNode<Node> implements
         {
             Object listId = mParaPr.getDirectAttr(ParaAttr.LIST_ID, view);
 
-            // WORDSNET-18137 (related to 1545) - Microsoft Word seems to be resetting to zero indents for a paragraph
+            // FIX 18137 (related to 1545) - Microsoft Word seems to be resetting to zero indents for a paragraph
             // that has bulleting explicitly turned off, but formatted with a style that has bullets.)
-            // WORDSNET-21040 Note, the reason of such behavior is actually not related to bullets,
+            // FIX 21040. Note, the reason of such behavior is actually not related to bullets,
             // but rather just relates to the fact that listId explicitly set to zero.
             // This is a special case in Word described in 17.9.18 numId
             // (Numbering Definition Instance Reference) of ISO29500-1.
@@ -878,18 +1001,30 @@ public class Paragraph extends CompositeNode<Node> implements
 
     //>>>>>>>> #region  IRunAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key)
     {
         return ((IRunAttrSource)this).getDirectRunAttr(key, RevisionsView.ORIGINAL);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key, /*RevisionsView*/int revisionsView)
     {
         return mParagraphBreakRunPr.getDirectAttr(key, revisionsView);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/fetchInheritedRunAttr(int key)
     {
@@ -904,18 +1039,30 @@ public class Paragraph extends CompositeNode<Node> implements
         return getParagraphStyle().getFontAttr(key, true);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/setRunAttr(int key, Object value)
     {
         mParagraphBreakRunPr.setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/removeRunAttr(int key)
     {
         mParagraphBreakRunPr.remove(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/clearRunAttrs()
     {
@@ -924,26 +1071,62 @@ public class Paragraph extends CompositeNode<Node> implements
 
     //<<<<<<<< #endregion 
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public EditRevision /*ITrackableNode.*/getInsertRevision() { return getParagraphBreakRunPr().getInsertRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ITrackableNode.*/setInsertRevision(EditRevision value) { getParagraphBreakRunPr().setInsertRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public EditRevision /*ITrackableNode.*/getDeleteRevision() { return getParagraphBreakRunPr().getDeleteRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ITrackableNode.*/setDeleteRevision(EditRevision value) { getParagraphBreakRunPr().setDeleteRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public MoveRevision /*IMoveTrackableNode.*/getMoveFromRevision() { return getParagraphBreakRunPr().getMoveFromRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/setMoveFromRevision(MoveRevision value) { getParagraphBreakRunPr().setMoveFromRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public MoveRevision /*IMoveTrackableNode.*/getMoveToRevision() { return getParagraphBreakRunPr().getMoveToRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/setMoveToRevision(MoveRevision value) { getParagraphBreakRunPr().setMoveToRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/removeMoveRevisions()
     {
@@ -1046,14 +1229,16 @@ public class Paragraph extends CompositeNode<Node> implements
         return ((parentStory != null) && (parentStory.getStoryType() == StoryType.MAIN_TEXT));
     }
 
-    /// <summary>
-    /// True when the paragraph is an item in a bulleted or numbered list in original revision.
-    /// </summary>
+    /**
+     * True when the paragraph is an item in a bulleted or numbered list in original revision.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isListItem() { return isListItemOriginal(); }
 
-    /// <summary>
-    /// Returns array of all tab stops applied to this paragraph, including applied indirectly by styles or lists.
-    /// </summary>
+    /**
+     * Returns array of all tab stops applied to this paragraph, including applied indirectly by styles or lists.
+     */
     public TabStop[] getEffectiveTabStops()
     {
         ParaPr expandedParaPr = getExpandedParaPr(ParaPrExpandFlags.NORMAL);
@@ -1068,20 +1253,22 @@ public class Paragraph extends CompositeNode<Node> implements
         return tabStops;
     }
 
-    /// <summary>
-    /// Joins runs with the same formatting in the paragraph.
-    /// </summary>
-    /// <returns>Number of joins performed. When <b>N</b> adjacent runs are being joined they count as <b>N - 1</b> joins.</returns>
+    /**
+     * Joins runs with the same formatting in the paragraph.
+     *
+     * @return Number of joins performed. When <b>N</b> adjacent runs are being joined they count as <b>N - 1</b> joins.
+     */
     public int joinRunsWithSameFormatting()
     {
         return joinRunsWithSameFormatting(new StringBuilder(), null);
     }
 
-    /// <summary>
-    /// Joins runs with the same formatting in the paragraph.
-    /// </summary>
-    /// <param name = "options" > Additional options</param>
-    /// <returns>Number of joins performed. When <b>N</b> adjacent runs are being joined they count as <b>N - 1</b> joins.</returns>
+    /**
+     * Joins runs with the same formatting in the paragraph.
+     *
+     * @param options Additional options
+     * @return Number of joins performed. When <b>N</b> adjacent runs are being joined they count as <b>N - 1</b> joins.
+     */
     public int joinRunsWithSameFormatting(JoinRunsOptions options)
     {
         return joinRunsWithSameFormatting(new StringBuilder(), options);
@@ -1217,7 +1404,7 @@ public class Paragraph extends CompositeNode<Node> implements
                 prevRunPrExp = null;
             }
 
-            // WORDSNET-20358 Join runs within StructuredDocumentTag.
+            // FIX 20358. Join runs within StructuredDocumentTag.
             if (curNode.getNodeType() == NodeType.STRUCTURED_DOCUMENT_TAG)
             {
                 StructuredDocumentTag sdt = (StructuredDocumentTag)curNode;
@@ -1379,73 +1566,83 @@ public class Paragraph extends CompositeNode<Node> implements
         }
     }
 
-    /// <overloads>Appends a Word field to this paragraph.</overloads>
-    /// <summary>
-    /// Appends a field to this paragraph.
-    /// </summary>
-    /// <param name="fieldType">The type of the field to append.</param>
-    /// <param name="updateField">Specifies whether to update the field immediately.</param>
-    /// <returns>A <see cref="Field"/> object that represents the appended field.</returns>
+    /**
+     * <overloads>
+     * Appends a Word field to this paragraph.
+     * </overloads>
+     * Appends a field to this paragraph.
+     *
+     * @param fieldType The type of the field to append. The value must be one of {@link com.aspose.words.FieldType} constants.
+     * @param updateField Specifies whether to update the field immediately.
+     * @return A {@link com.aspose.words.Field} object that represents the appended field.
+     */
     public Field appendField(/*FieldType*/int fieldType, boolean updateField) throws Exception
     {
         return insertField(fieldType, updateField, null, true);
     }
 
-    /// <summary>
-    /// Appends a field to this paragraph.
-    /// </summary>
-    /// <param name="fieldCode">The field code to append (without curly braces).</param>
-    /// <returns>A <see cref="Field"/> object that represents the appended field.</returns>
+    /**
+     * Appends a field to this paragraph.
+     *
+     * @param fieldCode The field code to append (without curly braces).
+     * @return A {@link com.aspose.words.Field} object that represents the appended field.
+     */
     public Field appendField(String fieldCode) throws Exception
     {
         return insertField(fieldCode, null, true);
     }
 
-    /// <summary>
-    /// Appends a field to this paragraph.
-    /// </summary>
-    /// <param name="fieldCode">The field code to append (without curly braces).</param>
-    /// <param name="fieldValue">The field value to append. Pass <c>null</c> for fields that do not have a value.</param>
-    /// <returns>A <see cref="Field"/> object that represents the appended field.</returns>
+    /**
+     * Appends a field to this paragraph.
+     *
+     * @param fieldCode The field code to append (without curly braces).
+     * @param fieldValue The field value to append. Pass {@code null} for fields that do not have a value.
+     * @return A {@link com.aspose.words.Field} object that represents the appended field.
+     */
     public Field appendField(String fieldCode, String fieldValue)
     {
         return insertField(fieldCode, fieldValue, null, true);
     }
 
-    /// <overloads>Inserts a Word field into this paragraph.</overloads>
-    /// <summary>
-    /// Inserts a field into this paragraph.
-    /// </summary>
-    /// <param name="fieldType">The type of the field to insert.</param>
-    /// <param name="updateField">Specifies whether to update the field immediately.</param>
-    /// <param name="refNode">Reference node inside this paragraph (if <paramref name="refNode"/> is <c>null</c>, then appends to the end of the paragraph).</param>
-    /// <param name="isAfter">Whether to insert the field after or before reference node.</param>
-    /// <returns>A <see cref="Field"/> object that represents the inserted field.</returns>
+    /**
+     * <overloads>
+     * Inserts a Word field into this paragraph.
+     * </overloads>
+     * Inserts a field into this paragraph.
+     *
+     * @param fieldType The type of the field to insert. The value must be one of {@link com.aspose.words.FieldType} constants.
+     * @param updateField Specifies whether to update the field immediately.
+     * @param refNode Reference node inside this paragraph (if {@code refNode} is {@code null}, then appends to the end of the paragraph).
+     * @param isAfter Whether to insert the field after or before reference node.
+     * @return A {@link com.aspose.words.Field} object that represents the inserted field.
+     */
     public Field insertField(/*FieldType*/int fieldType, boolean updateField, Node refNode, boolean isAfter) throws Exception
     {
         return FieldAppender.insertField(fieldType, updateField, getRunPr(refNode), this, refNode, isAfter);
     }
 
-    /// <summary>
-    /// Inserts a field into this paragraph.
-    /// </summary>
-    /// <param name="fieldCode">The field code to insert (without curly braces).</param>
-    /// <param name="refNode">Reference node inside this paragraph (if <paramref name="refNode"/> is <c>null</c>, then appends to the end of the paragraph).</param>
-    /// <param name="isAfter">Whether to insert the field after or before reference node.</param>
-    /// <returns>A <see cref="Field"/> object that represents the inserted field.</returns>
+    /**
+     * Inserts a field into this paragraph.
+     *
+     * @param fieldCode The field code to insert (without curly braces).
+     * @param refNode Reference node inside this paragraph (if {@code refNode} is {@code null}, then appends to the end of the paragraph).
+     * @param isAfter Whether to insert the field after or before reference node.
+     * @return A {@link com.aspose.words.Field} object that represents the inserted field.
+     */
     public Field insertField(String fieldCode, Node refNode, boolean isAfter) throws Exception
     {
         return FieldAppender.insertField(fieldCode, getRunPr(refNode), this, refNode, isAfter);
     }
 
-    /// <summary>
-    /// Inserts a field into this paragraph.
-    /// </summary>
-    /// <param name="fieldCode">The field code to insert (without curly braces).</param>
-    /// <param name="fieldValue">The field value to insert. Pass <c>null</c> for fields that do not have a value.</param>
-    /// <param name="refNode">Reference node inside this paragraph (if <paramref name="refNode"/> is <c>null</c>, then appends to the end of the paragraph).</param>
-    /// <param name="isAfter">Whether to insert the field after or before reference node.</param>
-    /// <returns>A <see cref="Field"/> object that represents the inserted field.</returns>
+    /**
+     * Inserts a field into this paragraph.
+     *
+     * @param fieldCode The field code to insert (without curly braces).
+     * @param fieldValue The field value to insert. Pass {@code null} for fields that do not have a value.
+     * @param refNode Reference node inside this paragraph (if {@code refNode} is {@code null}, then appends to the end of the paragraph).
+     * @param isAfter Whether to insert the field after or before reference node.
+     * @return A {@link com.aspose.words.Field} object that represents the inserted field.
+     */
     public Field insertField(String fieldCode, String fieldValue, Node refNode, boolean isAfter)
     {
         return FieldAppender.insertField(fieldCode, fieldValue, getRunPr(refNode), this, refNode, isAfter);

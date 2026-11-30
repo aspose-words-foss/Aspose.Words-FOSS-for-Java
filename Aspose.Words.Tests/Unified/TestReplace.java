@@ -757,7 +757,7 @@ public class TestReplace
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14046
+    /// Relates to WORDSNET-14046.
     /// Tests that content of adjacent cell in not joined to be replaced.
     /// </summary>
     @Test
@@ -874,7 +874,7 @@ public class TestReplace
     }
 
     /// <summary>
-    /// Related to WORDSNET-16189
+    /// Related to WORDSNET-16189.
     /// Tests FindReplaceIndexer for GroupShape.
     /// </summary>
     @Test
@@ -888,7 +888,7 @@ public class TestReplace
     }
 
     /// <summary>
-    ///  WORDSNET-15840 ReplacingArgs.Replacement returns incorrect value.
+    ///  WORDSNET-15840. ReplacingArgs.Replacement returns incorrect value.
     ///  Added replacement option to preserve meta-characters beginning with "&amp;".
     /// </summary>
     @Test
@@ -898,7 +898,7 @@ public class TestReplace
         DocumentBuilder builder = new DocumentBuilder(doc);
         builder.write("text");
 
-        // WORDSNET-20266 Obsolete FindReplaceOptions.PreserveMetaCharacters option removed.
+        // FIX 20266. Obsolete FindReplaceOptions.PreserveMetaCharacters option removed.
         // & character should be escaped.
         doc.getRange().replace("text", "&&ldquo;");
         msAssert.areEqual("&ldquo;\f", doc.getText());
@@ -929,7 +929,7 @@ public class TestReplace
 
 
     /// <summary>
-    /// Relates to WORDSNET-16217
+    /// Relates to WORDSNET-16217.
     /// Tests Replace without Regex.
     /// </summary>
     @Test
@@ -1244,7 +1244,7 @@ public class TestReplace
 
     /// <summary>
     /// WORDSNET-20186 Document.Range.Replace regex string anchors not working.
-    /// Duplicates WORDSNET-20212
+    /// Duplicates WORDSNET-20212.
     /// </summary>
     @Test
     public void test20186() throws Exception
@@ -1320,7 +1320,7 @@ public class TestReplace
 	}
 
     /// <summary>
-    /// Relates to WORDSNET-21588
+    /// Relates to WORDSNET-21588.
     /// Checks various combinations of anchors with multiline regex.
     /// </summary>
     @Test (dataProvider = "test21588AnchorsDataProvider")
@@ -1804,7 +1804,7 @@ public class TestReplace
     }
 
     /// <summary>
-    /// The replacing callback method for WORDSNET-21588
+    /// The replacing callback method for WORDSNET-21588.
     /// </summary>
     private static class Test21588ReplacingCallback implements IReplacingCallback
     {

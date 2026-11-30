@@ -8,7 +8,7 @@ package com.aspose.words;
 import com.aspose.Debug;
 import com.aspose.DictionaryExtension;
 import com.aspose.ms.System.Collections.msDictionary;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -72,7 +72,7 @@ class HtmlSelectorStyleCache
     /// </remarks>
     private static /*final*/ Style G_NULL_STYLE = Style.create(StyleType.CHARACTER);
 
-    private /*final*/ HashMap<HtmlSelectorStyleCacheKey, Style> mCachedStyles =
-        new HashMap<HtmlSelectorStyleCacheKey, Style>();
+    private /*final*/ LinkedHashMap<HtmlSelectorStyleCacheKey, Style> mCachedStyles =
+        new LinkedHashMap<HtmlSelectorStyleCacheKey, Style>();
 }
 

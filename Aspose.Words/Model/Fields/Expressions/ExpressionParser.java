@@ -99,7 +99,7 @@ class ExpressionParser
             {
                 mExpressionContext.nextChar();
 
-                // WORDSNET-5301 Conditional field is "< =" instead of "<=" in expression.
+                // FIX 5301: Conditional field is "< =" instead of "<=" in expression.
                 if (mExpressionContext.isEof())
                     return null;
             }
@@ -321,7 +321,7 @@ class ExpressionParser
         Function functionItem = parseFunction(operand);
         if (functionItem != null)
         {
-            // WORDSNET-13860 Whitespace between function name and opening parenthesis.
+            // FIX 13860 Whitespace between function name and opening parenthesis.
             mExpressionContext.skipWhitespace();
 
             if ((!mExpressionContext.isEof()) && (mExpressionContext.getCurrentChar() == '('))

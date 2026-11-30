@@ -8,33 +8,33 @@ package com.aspose.words;
 import java.util.Set;
 
 
-/// <summary>
-/// Specifies the style of an embedded font inside a <see cref="FontInfo"/> object.
-/// </summary>
+/**
+ * Specifies the style of an embedded font inside a {@link com.aspose.words.FontInfo} object.
+ */
 public /*enum*/ final class EmbeddedFontStyle
 {
     private EmbeddedFontStyle(){}
     
     //Integer values of enum items are used on reading/writing DOC files. So do not change them.
 
-    /// <summary>
-    /// Specifies the Regular embedded font.
-    /// </summary>
+    /**
+     * Specifies the Regular embedded font.
+     */
     public static final int REGULAR = 0;
 
-    /// <summary>
-    /// Specifies the Bold embedded font.
-    /// </summary>
+    /**
+     * Specifies the Bold embedded font.
+     */
     public static final int BOLD = 1;
 
-    /// <summary>
-    /// Specifies the Italic embedded font.
-    /// </summary>
+    /**
+     * Specifies the Italic embedded font.
+     */
     public static final int ITALIC = 2;
 
-    /// <summary>
-    /// Specifies the Bold-Italic embedded font.
-    /// </summary>
+    /**
+     * Specifies the Bold-Italic embedded font.
+     */
     public static final int BOLD_ITALIC = 3;
     
     /// <summary>

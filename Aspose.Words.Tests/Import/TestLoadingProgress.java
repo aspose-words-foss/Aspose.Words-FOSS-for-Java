@@ -41,7 +41,7 @@ public class TestLoadingProgress
 
 
     /// <summary>
-    /// Related with WORDSNET-14472
+    /// Related with WORDSNET-14472.
     /// Checks that content was read and may be saved when progress callback is set.
     /// </summary>
     @Test
@@ -68,7 +68,7 @@ public class TestLoadingProgress
 
 
     /// <summary>
-    /// Related with WORDSNET-14472
+    /// Related with WORDSNET-14472.
     /// Checks how loading errors process.
     /// </summary>
     @Test (expectedExceptions = FileCorruptedException.class)
@@ -79,7 +79,7 @@ public class TestLoadingProgress
     }
 
     /// <summary>
-    /// Related with WORDSNET-14472
+    /// Related with WORDSNET-14472.
     /// Checks the case when source document has zero paragraphs.
     /// </summary>
     @Test (groups = "SingleThreadGroup")
@@ -95,7 +95,7 @@ public class TestLoadingProgress
     }
 
     /// <summary>
-    /// Related with WORDSNET-14472
+    /// Related with WORDSNET-14472.
     /// Checks the case when post loading stage progress may complete with value less than 100%.
     /// I.e. we should notify about 100% progress at the end of post loading stage.
     /// </summary>

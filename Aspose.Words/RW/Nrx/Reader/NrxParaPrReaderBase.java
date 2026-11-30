@@ -39,7 +39,7 @@ abstract class NrxParaPrReaderBase
     {
         if (reader.getLoadOptions().getSkipFormatting())
         {
-            // WORDSNET-13301 Text of some headers/footers and text that appears directly in an pPr element
+            // FIX 13301. Text of some headers/footers and text that appears directly in an pPr element
             // were not extracted.
             return readSectPrAndTextIfExist(reader, runPr);
         }
@@ -54,7 +54,7 @@ abstract class NrxParaPrReaderBase
             {
                 case /*"pStyle"*/0:
                 {
-                    // WORDSNET-23667 Use style index of the actual default style by default. 
+                    // FIX 23667. Use style index of the actual default style by default. 
                     Style defaultStyle = reader.getDefaultStyles().get((int)StyleType.PARAGRAPH);
                     int defaultStyleIndex = (defaultStyle != null) ? defaultStyle.getIstd() : StyleIndex.NORMAL;
                     
@@ -176,7 +176,7 @@ abstract class NrxParaPrReaderBase
                     complianceInfo.isDocxExtensions(true);
                     break;
                 default:
-                    // WORDSNET-7923 If this is an unknown pPr attribute, it could be a rPr attribute and MS Word seems to handle it okay so do we.
+                    // FIX 7923 If this is an unknown pPr attribute, it could be a rPr attribute and MS Word seems to handle it okay so do we.
                     readFormatSpecific(xmlReader.getLocalName(), reader, paraPr, runPr);
                         mRunPrReader.readChild(reader, runPr, true);
                     break;
@@ -469,18 +469,18 @@ abstract class NrxParaPrReaderBase
     /// </summary>
     private static void validate(LineSpacing lineSpacing)
     {
-        // WORDSNET-19392 Seems that value should be cast to short.
+        // FIX 19392. Seems that value should be cast to short.
         // AM. Maybe we need to move validation to LineSpacing class.
         lineSpacing.setValue((short)lineSpacing.getValue());
 
-        // WORDSNET-10830 Negative line spacing value means that rule is Exactly.
+        // FIX 10830. Negative line spacing value means that rule is Exactly.
         if (lineSpacing.getValue() < 0)
         {
             lineSpacing.setValue(Math.abs(lineSpacing.getValue()));
             lineSpacing.setRule(LineSpacingRule.EXACTLY);
         }
 
-        // WORDSNET-13091 If line spacing rule is Exactly and value is zero, MS Word interprets the rule as At least.
+        // FIX 13091. If line spacing rule is Exactly and value is zero, MS Word interprets the rule as At least.
         if ((lineSpacing.getRule() == LineSpacingRule.EXACTLY) && (lineSpacing.getValue() == 0))
             lineSpacing.setRule(LineSpacingRule.AT_LEAST);
     }
@@ -511,7 +511,7 @@ abstract class NrxParaPrReaderBase
             switch (gStringSwitchMap.of(xmlReader.getLocalName()))
             {
                 case /*"tab"*/92:
-                    // WORDSNET-21091 If 'val' attr is omitted, Word treats it as Left, so default is Left.
+                    // FIX 21091. If 'val' attr is omitted, Word treats it as Left, so default is Left.
                     /*TabAlignment*/int val = TabAlignment.LEFT;
                     /*TabLeader*/int leader = TabLeader.NONE;
                     int pos = 0;

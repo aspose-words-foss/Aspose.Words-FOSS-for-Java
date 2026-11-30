@@ -6,145 +6,234 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies one of the predefined list formats available in Microsoft Word.
-/// </summary>
-/// <remarks>
-/// <p>A list template value is used as a parameter into the
-/// <see cref="ListCollection.Add(ListTemplate)"/> method.</p>
-///
-/// <p>Aspose.Words list templates correspond to the 21 list templates available
-/// in the Bullets and Numbering dialog box in Microsoft Word 2003.</p>
-/// </remarks>
+/**
+ * Specifies one of the predefined list formats available in Microsoft Word.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * A list template value is used as a parameter into the {@link com.aspose.words.ListCollection#add(int)} method.
+ * </p>
+ * <p>
+ * Aspose.Words list templates correspond to the 21 list templates available in the Bullets and Numbering dialog box in Microsoft Word 2003.
+ * </p>
+ * </p>
+ */
 public /*enum*/ final class ListTemplate
 {
     private ListTemplate(){}
     
-    /// <summary>
-    /// <p>Default bulleted list with 9 levels. Bullet of the first level is a disc,
-    /// bullet of the second level is a circle, bullet of the third level is a square.
-    /// Then formatting repeats for the remaining levels.</p>
-    ///
-    /// <p>Each level is indented to the right by 0.25" relative to the previous level.</p>
-    ///
-    /// <p>Corresponds to the 1st bulleted list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * Default bulleted list with 9 levels. Bullet of the first level is a disc, bullet of the second level is a circle, bullet of the third level is a square. Then formatting repeats for the remaining levels.
+     * </p>
+     * <p>
+     * Each level is indented to the right by 0.25" relative to the previous level.
+     * </p>
+     * <p>
+     * Corresponds to the 1st bulleted list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int BULLET_DEFAULT = 0;
-    /// <summary>
-    /// <p>Same as <see cref="BulletDefault"/>.</p>
-    /// <p>Corresponds to the 1st bulleted list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * Same as {@link com.aspose.words.ListTemplate#BULLET_DEFAULT}.
+     * </p>
+     * <p>
+     * Corresponds to the 1st bulleted list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int BULLET_DISK = BULLET_DEFAULT;
-    /// <summary>
-    /// <p>The bullet of the first level is a circle. The remaining levels are same as in <see cref="BulletDefault"/>.</p>
-    /// <p>Corresponds to the 2nd bulleted list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * The bullet of the first level is a circle. The remaining levels are same as in {@link com.aspose.words.ListTemplate#BULLET_DEFAULT}.
+     * </p>
+     * <p>
+     * Corresponds to the 2nd bulleted list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int BULLET_CIRCLE = 1;
-    /// <summary>
-    /// <p>The bullet of the first level is a square. The remaining levels are same as in <see cref="BulletDefault"/>.</p>
-    /// <p>Corresponds to the 3rd bulleted list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * The bullet of the first level is a square. The remaining levels are same as in {@link com.aspose.words.ListTemplate#BULLET_DEFAULT}.
+     * </p>
+     * <p>
+     * Corresponds to the 3rd bulleted list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int BULLET_SQUARE = 2;
 
     // bullet 4 here we don't have yet, it has a picture.
 
-    /// <summary>
-    /// <p>The bullet of the first level is a 4-diamond Wingding character. The remaining levels are same as in <see cref="BulletDefault"/>.</p>
-    /// <p>Corresponds to the 5th bulleted list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * The bullet of the first level is a 4-diamond Wingding character. The remaining levels are same as in {@link com.aspose.words.ListTemplate#BULLET_DEFAULT}.
+     * </p>
+     * <p>
+     * Corresponds to the 5th bulleted list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int BULLET_DIAMONDS = 3;
-    /// <summary>
-    /// <p>The bullet of the first level is an arrow head Wingding character. The remaining levels are same as in <see cref="BulletDefault"/>.</p>
-    /// <p>Corresponds to the 6th bulleted list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * The bullet of the first level is an arrow head Wingding character. The remaining levels are same as in {@link com.aspose.words.ListTemplate#BULLET_DEFAULT}.
+     * </p>
+     * <p>
+     * Corresponds to the 6th bulleted list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int BULLET_ARROW_HEAD = 4;
-    /// <summary>
-    /// <p>The bullet of the first level is a tick Wingding character. The remaining levels are same as in <see cref="BulletDefault"/>.</p>
-    /// <p>Corresponds to the 7th bulleted list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * The bullet of the first level is a tick Wingding character. The remaining levels are same as in {@link com.aspose.words.ListTemplate#BULLET_DEFAULT}.
+     * </p>
+     * <p>
+     * Corresponds to the 7th bulleted list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int BULLET_TICK = 5;
 
-    /// <summary>
-    /// <p>Default numbered list with 9 levels. Arabic numbering (1., 2., 3., ...) for the first level,
-    /// lowercase letter numbering (a., b., c., ...) for the second level,
-    /// lowercase roman numbering (i., ii., iii., ...) for the third level.
-    /// Then formatting repeats for the remaining levels.</p>
-    ///
-    /// <p>Each level is indented to the right by 0.25" relative to the previous level.</p>
-    ///
-    /// <p>Corresponds to the 1st numbered list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * Default numbered list with 9 levels. Arabic numbering (1., 2., 3., ...) for the first level, lowercase letter numbering (a., b., c., ...) for the second level, lowercase roman numbering (i., ii., iii., ...) for the third level. Then formatting repeats for the remaining levels.
+     * </p>
+     * <p>
+     * Each level is indented to the right by 0.25" relative to the previous level.
+     * </p>
+     * <p>
+     * Corresponds to the 1st numbered list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int NUMBER_DEFAULT = 6;
-    /// <summary>
-    /// <p>Same as <see cref="NumberDefault"/>.</p>
-    /// <p>Corresponds to the 1st numbered list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * Same as {@link com.aspose.words.ListTemplate#NUMBER_DEFAULT}.
+     * </p>
+     * <p>
+     * Corresponds to the 1st numbered list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int NUMBER_ARABIC_DOT = NUMBER_DEFAULT;
-    /// <summary>
-    /// <p>The number of the first level is "1)". The remaining levels are same as in <see cref="NumberDefault"/>.</p>
-    /// <p>Corresponds to the 2nd numbered list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * The number of the first level is "1)". The remaining levels are same as in {@link com.aspose.words.ListTemplate#NUMBER_DEFAULT}.
+     * </p>
+     * <p>
+     * Corresponds to the 2nd numbered list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int NUMBER_ARABIC_PARENTHESIS = 7;
-    /// <summary>
-    /// <p>The number of the first level is "I.". The remaining levels are same as in <see cref="NumberDefault"/>.</p>
-    /// <p>Corresponds to the 3rd numbered list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * The number of the first level is "I.". The remaining levels are same as in {@link com.aspose.words.ListTemplate#NUMBER_DEFAULT}.
+     * </p>
+     * <p>
+     * Corresponds to the 3rd numbered list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int NUMBER_UPPERCASE_ROMAN_DOT = 8;
-    /// <summary>
-    /// <p>The number of the first level is "A.". The remaining levels are same as in <see cref="NumberDefault"/>.</p>
-    /// <p>Corresponds to the 4th numbered list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * The number of the first level is "A.". The remaining levels are same as in {@link com.aspose.words.ListTemplate#NUMBER_DEFAULT}.
+     * </p>
+     * <p>
+     * Corresponds to the 4th numbered list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int NUMBER_UPPERCASE_LETTER_DOT = 9;
-    /// <summary>
-    /// <p>The number of the first level is "a)". The remaining levels are same as in <see cref="NumberDefault"/>.</p>
-    /// <p>Corresponds to the 5th numbered list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * The number of the first level is "a)". The remaining levels are same as in {@link com.aspose.words.ListTemplate#NUMBER_DEFAULT}.
+     * </p>
+     * <p>
+     * Corresponds to the 5th numbered list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int NUMBER_LOWERCASE_LETTER_PARENTHESIS = 10;
-    /// <summary>
-    /// <p>The number of the first level is "a.". The remaining levels are same as in <see cref="NumberDefault"/>.</p>
-    /// <p>Corresponds to the 6th numbered list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * The number of the first level is "a.". The remaining levels are same as in {@link com.aspose.words.ListTemplate#NUMBER_DEFAULT}.
+     * </p>
+     * <p>
+     * Corresponds to the 6th numbered list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int NUMBER_LOWERCASE_LETTER_DOT = 11;
-    /// <summary>
-    /// <p>The number of the first level is "i.". The remaining levels are same as in <see cref="NumberDefault"/>.</p>
-    /// <p>Corresponds to the 7th numbered list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * The number of the first level is "i.". The remaining levels are same as in {@link com.aspose.words.ListTemplate#NUMBER_DEFAULT}.
+     * </p>
+     * <p>
+     * Corresponds to the 7th numbered list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int NUMBER_LOWERCASE_ROMAN_DOT = 12;
 
-    /// <summary>
-    /// <p>An outline list with levels numbered "1), a), i), (1), (a), (i), 1., a., i.".</p>
-    /// <p>Corresponds to the 1st outline list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * An outline list with levels numbered "1), a), i), (1), (a), (i), 1., a., i.".
+     * </p>
+     * <p>
+     * Corresponds to the 1st outline list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int OUTLINE_NUMBERS = 13;
-    /// <summary>
-    /// <p>An outline list with levels are numbered "1., 1.1., 1.1.1, ...".</p>
-    /// <p>Corresponds to the 2nd outline list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * An outline list with levels are numbered "1., 1.1., 1.1.1, ...".
+     * </p>
+     * <p>
+     * Corresponds to the 2nd outline list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int OUTLINE_LEGAL = 14;
-    /// <summary>
-    /// <p>An outline lists with various bullets for different levels.</p>
-    /// <p>Corresponds to the 3rd outline list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * An outline lists with various bullets for different levels.
+     * </p>
+     * <p>
+     * Corresponds to the 3rd outline list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int OUTLINE_BULLETS = 15;
-    /// <summary>
-    /// <p>An outline list with levels linked to Heading styles.</p>
-    /// <p>Corresponds to the 4th outline list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * An outline list with levels linked to Heading styles.
+     * </p>
+     * <p>
+     * Corresponds to the 4th outline list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int OUTLINE_HEADINGS_ARTICLE_SECTION = 16;
-    /// <summary>
-    /// <p>An outline list with levels linked to Heading styles.</p>
-    /// <p>Corresponds to the 5th outline list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * An outline list with levels linked to Heading styles.
+     * </p>
+     * <p>
+     * Corresponds to the 5th outline list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int OUTLINE_HEADINGS_LEGAL = 17;
-    /// <summary>
-    /// <p>An outline list with levels linked to Heading styles.</p>
-    /// <p>Corresponds to the 6th outline list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * An outline list with levels linked to Heading styles.
+     * </p>
+     * <p>
+     * Corresponds to the 6th outline list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int OUTLINE_HEADINGS_NUMBERS = 18;
-    /// <summary>
-    /// <p>An outline list with levels linked to Heading styles.</p>
-    /// <p>Corresponds to the 7th outline list template in the Bullets and Numbering dialog box in Microsoft Word.</p>
-    /// </summary>
+    /**
+     * <p>
+     * An outline list with levels linked to Heading styles.
+     * </p>
+     * <p>
+     * Corresponds to the 7th outline list template in the Bullets and Numbering dialog box in Microsoft Word.
+     * </p>
+     */
     public static final int OUTLINE_HEADINGS_CHAPTER = 19;
     
     /// <summary>

@@ -6,58 +6,59 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies data type of a document property.
-/// </summary>
-/// <seealso cref="DocumentProperty"/>
-/// <seealso cref="DocumentProperty.Type"/>
+/**
+ * Specifies data type of a document property.
+ *
+ * @see com.aspose.words.DocumentProperty
+ * @see com.aspose.words.DocumentProperty#getType()
+ */
 public /*enum*/ final class PropertyType
 {
     private PropertyType(){}
     
-    /// <summary>
-    /// The property is a boolean value.
-    /// </summary>
+    /**
+     * The property is a boolean value.
+     */
     public static final int BOOLEAN = 0;
 
-    /// <summary>
-    /// The property is a date time value.
-    /// </summary>
+    /**
+     * The property is a date time value.
+     */
     public static final int DATE_TIME = 1;
 
-    /// <summary>
-    /// The property is a floating number.
-    /// </summary>
+    /**
+     * The property is a floating number.
+     */
     public static final int DOUBLE = 2;
 
-    /// <summary>
-    /// The property is an integer number.
-    /// </summary>
+    /**
+     * The property is an integer number.
+     */
     public static final int NUMBER = 3;
 
-    /// <summary>
-    /// The property is a string value.
-    /// </summary>
+    /**
+     * The property is a string value.
+     */
     public static final int STRING = 4;
 
-    /// <summary>
-    /// The property is an array of strings.
-    /// </summary>
+    /**
+     * The property is an array of strings.
+     */
     public static final int STRING_ARRAY = 5;
 
-    /// <summary>
-    /// The property is an array of objects.
-    /// </summary>
+    /**
+     * The property is an array of objects.
+     */
     public static final int OBJECT_ARRAY = 6;
 
-    /// <summary>
-    /// The property is an array of bytes.
-    /// </summary>
+    /**
+     * The property is an array of bytes.
+     */
     public static final int BYTE_ARRAY = 7;
 
-    /// <summary>
-    /// The property is some other type.
-    /// </summary>
+    /**
+     * The property is some other type.
+     */
     public static final int OTHER = 8;
     
     /// <summary>

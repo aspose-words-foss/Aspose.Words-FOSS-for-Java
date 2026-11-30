@@ -10,7 +10,7 @@ import com.aspose.ms.System.ms;
 import com.aspose.FormatterPal;
 import com.aspose.ms.System.Collections.msDictionary;
 import java.util.Map;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.MathUtil;
 import com.aspose.Debug;
 import com.aspose.ArrayUtil;
@@ -20,13 +20,24 @@ import com.aspose.words.ref.RefInt;
 import com.aspose.words.ref.Ref;
 
 
-/// <summary>
-/// Implements the DATABASE field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Inserts the results of a database query into a WordprocessingML table.
-/// </remarks>
+/**
+ * Implements the DATABASE field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Inserts the results of a database query into a WordprocessingML table.
+ * </p>
+ */
 public class FieldDatabase extends Field implements IFieldCodeTokenInfoProvider
 {
 
@@ -116,59 +127,121 @@ public class FieldDatabase extends Field implements IFieldCodeTokenInfoProvider
         FieldDatabaseTableStyleApplier.apply(table, style, tableFormat, attributes);
     }
 
-    /// <summary>
-    /// Gets or sets which attributes of the format are to be applied to the table.
-    /// </summary>
+    /**
+     * Gets which attributes of the format are to be applied to the table.
+     *
+     * @return Which attributes of the format are to be applied to the table.
+     */
     public String getFormatAttributes() { return getFieldCodeCache().getSwitchArgumentAsString(FORMAT_ATTRIBUTES_SWITCH); }
+    /**
+     * Sets which attributes of the format are to be applied to the table.
+     *
+     * @param value Which attributes of the format are to be applied to the table.
+     */
     public void setFormatAttributes(String value) throws Exception { getFieldCodeCache().setSwitchAsInt32(FORMAT_ATTRIBUTES_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a connection to the data.
-    /// </summary>
+    /**
+     * Gets a connection to the data.
+     *
+     * @return A connection to the data.
+     */
     public String getConnection() { return getFieldCodeCache().getSwitchArgumentAsString(CONNECTION_SWITCH); }
+    /**
+     * Sets a connection to the data.
+     *
+     * @param value A connection to the data.
+     */
     public void setConnection(String value) throws Exception { getFieldCodeCache().setSwitch(CONNECTION_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the complete path and file name of the database
-    /// </summary>
+    /**
+     * Gets the complete path and file name of the database
+     *
+     * @return The complete path and file name of the database
+     */
     public String getFileName() { return getFieldCodeCache().getSwitchArgumentAsString(FILE_NAME_SWITCH); }
+    /**
+     * Sets the complete path and file name of the database
+     *
+     * @param value The complete path and file name of the database
+     */
     public void setFileName(String value) throws Exception { getFieldCodeCache().setSwitch(FILE_NAME_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the integral record number of the first data record to insert.
-    /// </summary>
+    /**
+     * Gets the integral record number of the first data record to insert.
+     *
+     * @return The integral record number of the first data record to insert.
+     */
     public String getFirstRecord() { return getFieldCodeCache().getSwitchArgumentAsString(FIRST_RECORD_SWITCH); }
+    /**
+     * Sets the integral record number of the first data record to insert.
+     *
+     * @param value The integral record number of the first data record to insert.
+     */
     public void setFirstRecord(String value) throws Exception { getFieldCodeCache().setSwitchAsInt32(FIRST_RECORD_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert the field names from the database as column headings in
-    /// the resulting table.
-    /// </summary>
+    /**
+     * Gets whether to insert the field names from the database as column headings in the resulting table.
+     *
+     * @return Whether to insert the field names from the database as column headings in the resulting table.
+     */
     public boolean getInsertHeadings() { return getFieldCodeCache().hasSwitch(INSERT_HEADINGS_SWITCH); }
+    /**
+     * Sets whether to insert the field names from the database as column headings in the resulting table.
+     *
+     * @param value Whether to insert the field names from the database as column headings in the resulting table.
+     */
     public void setInsertHeadings(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_HEADINGS_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the format that is to be applied to the result of the database query.
-    /// </summary>
+    /**
+     * Gets the format that is to be applied to the result of the database query.
+     *
+     * @return The format that is to be applied to the result of the database query.
+     */
     public String getTableFormat() { return getFieldCodeCache().getSwitchArgumentAsString(TABLE_FORMAT_SWITCH); }
+    /**
+     * Sets the format that is to be applied to the result of the database query.
+     *
+     * @param value The format that is to be applied to the result of the database query.
+     */
     public void setTableFormat(String value) throws Exception { getFieldCodeCache().setSwitchAsInt32(TABLE_FORMAT_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert data at the beginning of a merge.
-    /// </summary>
+    /**
+     * Gets whether to insert data at the beginning of a merge.
+     *
+     * @return Whether to insert data at the beginning of a merge.
+     */
     public boolean getInsertOnceOnMailMerge() { return getFieldCodeCache().hasSwitch(INSERT_ONCE_ON_MAIL_MERGE_SWITCH); }
+    /**
+     * Sets whether to insert data at the beginning of a merge.
+     *
+     * @param value Whether to insert data at the beginning of a merge.
+     */
     public void setInsertOnceOnMailMerge(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_ONCE_ON_MAIL_MERGE_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a set of SQL instructions that query the database.
-    /// </summary>
+    /**
+     * Gets a set of SQL instructions that query the database.
+     *
+     * @return A set of SQL instructions that query the database.
+     */
     public String getQuery() { return getFieldCodeCache().getSwitchArgumentAsString(QUERY_SWITCH); }
+    /**
+     * Sets a set of SQL instructions that query the database.
+     *
+     * @param value A set of SQL instructions that query the database.
+     */
     public void setQuery(String value) throws Exception { getFieldCodeCache().setSwitch(QUERY_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the integral record number of the last data record to insert.
-    /// </summary>
+    /**
+     * Gets the integral record number of the last data record to insert.
+     *
+     * @return The integral record number of the last data record to insert.
+     */
     public String getLastRecord() { return getFieldCodeCache().getSwitchArgumentAsString(LAST_RECORD_SWITCH); }
+    /**
+     * Sets the integral record number of the last data record to insert.
+     *
+     * @param value The integral record number of the last data record to insert.
+     */
     public void setLastRecord(String value) throws Exception { getFieldCodeCache().setSwitchAsInt32(LAST_RECORD_SWITCH, value); }
 
     private /*FieldDatabaseFormatAttributes*/int getFormatAttributesCore()
@@ -187,6 +260,10 @@ public class FieldDatabase extends Field implements IFieldCodeTokenInfoProvider
             : (/*FieldDatabaseTableFormat*/int)tableFormat;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {
@@ -224,7 +301,7 @@ public class FieldDatabase extends Field implements IFieldCodeTokenInfoProvider
     private static final String QUERY_SWITCH = "\\s";
     private static final String LAST_RECORD_SWITCH = "\\t";
 
-    private static /*final*/ Map<Integer, Integer> G_TABLE_FORMAT_TO_STYLE_MAP = new HashMap<Integer, Integer>();
+    private static /*final*/ Map<Integer, Integer> G_TABLE_FORMAT_TO_STYLE_MAP = new LinkedHashMap<Integer, Integer>();
 
     private static class FieldDatabaseTableStyleApplier
     {
@@ -770,9 +847,9 @@ public class FieldDatabase extends Field implements IFieldCodeTokenInfoProvider
 
             private /*FieldDatabaseFormatAttributes*/int[] mLastFormats;
 
-            private /*final*/ Map<int[], ArrayList<Integer>> mTableAttrsMapping = new HashMap<int[], ArrayList<Integer>>();
-            private /*final*/ Map<int[], ArrayList<Integer>> mRunAttrsMapping = new HashMap<int[], ArrayList<Integer>>();
-            private /*final*/ Map<int[], ArrayList<Integer>> mCellAttrsMapping = new HashMap<int[], ArrayList<Integer>>();
+            private /*final*/ Map<int[], ArrayList<Integer>> mTableAttrsMapping = new LinkedHashMap<int[], ArrayList<Integer>>();
+            private /*final*/ Map<int[], ArrayList<Integer>> mRunAttrsMapping = new LinkedHashMap<int[], ArrayList<Integer>>();
+            private /*final*/ Map<int[], ArrayList<Integer>> mCellAttrsMapping = new LinkedHashMap<int[], ArrayList<Integer>>();
         }
 
         private interface ITableStyle

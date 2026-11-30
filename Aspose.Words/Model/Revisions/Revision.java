@@ -10,11 +10,16 @@ import com.aspose.StringUtil;
 import com.aspose.ms.System.DateTime;
 
 
-/// <summary>
-/// Represents a revision (tracked change) in a document node or style.
-/// Use <see cref="RevisionType"/> to check the type of this revision.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/track-changes-in-a-document/">Track Changes in a Document</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents a revision (tracked change) in a document node or style. Use {@link com.aspose.words.Revision#getRevisionType()} to check the type of this revision.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/track-changes-in-a-document/">
+ * Track Changes in a Document
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class Revision
 {
     Revision(
@@ -54,17 +59,17 @@ public class Revision
         mRevisionBase = revBase;
     }
 
-    /// <summary>
-    /// Accepts this revision.
-    /// </summary>
+    /**
+     * Accepts this revision.
+     */
     public void accept() throws Exception
     {
         handleRevisions(true, new RevisionHandlingContext(true, getRevisionType()));
     }
 
-    /// <summary>
-    /// Reject this revision.
-    /// </summary>
+    /**
+     * Reject this revision.
+     */
     public void reject() throws Exception
     {
         handleRevisions(true, new RevisionHandlingContext(false, getRevisionType()));
@@ -108,11 +113,18 @@ public class Revision
             mParentCollection.invalidate(this);
     }
 
-    /// <summary>
-    /// Gets or sets the author of this revision. Can not be empty string or <c>null</c>.
-    /// </summary>
+    /**
+     * Gets the author of this revision. Can not be empty string or {@code null}.
+     *
+     * @return The author of this revision.
+     */
     public String getAuthor() { return mRevisionBase.getAuthor(); }
 
+    /**
+     * Sets the author of this revision. Can not be empty string or {@code null}.
+     *
+     * @param value The author of this revision.
+     */
     public void setAuthor(String value)
     {
         if (!StringUtil.hasChars(value))
@@ -127,26 +139,44 @@ public class Revision
     //JAVA: property accessor is internalized
 	DateTime getDateTimeInternal() { return mRevisionBase.getDateTime(); }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets the date/time of this revision.
+	 *
+	 * @return The date/time of this revision.
+	 */
 	public java.util.Date getDateTime() { return DateTime.toJava(getDateTimeInternal()); }
     //JAVA: property accessor is internalized
 	void setDateTimeInternal(DateTime value) { mRevisionBase.setDateTime(value); }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Sets the date/time of this revision.
+	 *
+	 * @param value The date/time of this revision.
+	 */
 	public void setDateTime(java.util.Date value) { setDateTimeInternal(DateTime.fromJava(value)); }
 
-    /// <summary>
-    /// Gets the type of this revision.
-    /// </summary>
+    /**
+     * Gets the type of this revision.
+     *
+     * @return The type of this revision. The returned value is one of {@link com.aspose.words.RevisionType} constants.
+     */
     public /*RevisionType*/int getRevisionType() { return mRevisionType; };
 
     private /*RevisionType*/int mRevisionType;
 
-    /// <summary>
-    /// Gets the immediate parent node (owner) of this revision.
-    /// This property will work for any revision type other than <see cref="Aspose.Words.RevisionType.StyleDefinitionChange"/>.
-    /// </summary>
-    /// <remarks>
-    /// If this revision relates to change of Style formatting, use <see cref="ParentStyle"/> instead.
-    /// </remarks>
+    /**
+     * Gets the immediate parent node (owner) of this revision. This property will work for any revision type other than {@link com.aspose.words.RevisionType#STYLE_DEFINITION_CHANGE}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If this revision relates to change of Style formatting, use {@link com.aspose.words.Revision#getParentStyle()} instead.
+     * </p>
+     *
+     * @return The immediate parent node (owner) of this revision.
+     */
     public Node getParentNode()
     {
         if (mParentNode == null)
@@ -155,13 +185,19 @@ public class Revision
         return mParentNode;
     }
 
-    /// <summary>
-    /// Gets the immediate parent style (owner) of this revision.
-    /// This property will work for only for the <see cref="Aspose.Words.RevisionType.StyleDefinitionChange"/> revision type.
-    /// </summary>
-    /// <remarks>
-    /// If this revision relates to changes on document nodes, use <see cref="ParentNode"/> instead.
-    /// </remarks>
+    /**
+     * Gets the immediate parent style (owner) of this revision. This property will work for only for the {@link com.aspose.words.RevisionType#STYLE_DEFINITION_CHANGE} revision type.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If this revision relates to changes on document nodes, use {@link com.aspose.words.Revision#getParentNode()} instead.
+     * </p>
+     *
+     * @return The immediate parent style (owner) of this revision.
+     */
     public Style getParentStyle()
     {
         if (mParentStyle == null)
@@ -170,13 +206,19 @@ public class Revision
         return mParentStyle;
     }
 
-    /// <summary>
-    /// Gets the revision group. Returns <c>null</c> if the revision does not belong to any group.
-    /// </summary>
-    /// <remarks>
-    /// Revision has no group if revision type is <see cref="RevisionType.StyleDefinitionChange"/> or
-    /// if the revision is not longer exist in document context (accepted/rejected).
-    /// </remarks>
+    /**
+     * Gets the revision group. Returns {@code null} if the revision does not belong to any group.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Revision has no group if revision type is {@link com.aspose.words.RevisionType#STYLE_DEFINITION_CHANGE} or if the revision is not longer exist in document context (accepted/rejected).
+     * </p>
+     *
+     * @return The revision group.
+     */
     public RevisionGroup getGroup()
     {
         if (getRevisionType() == RevisionType.STYLE_DEFINITION_CHANGE)

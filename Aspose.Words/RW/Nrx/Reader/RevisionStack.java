@@ -106,7 +106,7 @@ class StoryRevisionStack
 
         RevisionStackItem popMoveFromRevision()
         {
-            // WORDSNET-17529 Ignore moveFromRangeEnd, when moveFromRangeStart element is missing.
+            // FIX 17529 - Ignore moveFromRangeEnd, when moveFromRangeStart element is missing.
             if (mPendingMoveFromRevisions.getCount() == 0)
                 return null;
 

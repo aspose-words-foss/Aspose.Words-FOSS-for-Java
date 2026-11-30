@@ -6,32 +6,32 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// The type of break at the beginning of the section.
-/// </summary>
+/**
+ * The type of break at the beginning of the section.
+ */
 public /*enum*/ final class SectionStart
 {
     private SectionStart(){}
     
-    /// <summary>
-    /// The new section starts on the same page as the previous section.
-    /// </summary>
+    /**
+     * The new section starts on the same page as the previous section.
+     */
     public static final int CONTINUOUS = 0;
-    /// <summary>
-    /// The section starts from a new column.
-    /// </summary>
+    /**
+     * The section starts from a new column.
+     */
     public static final int NEW_COLUMN = 1;
-    /// <summary>
-    /// The section starts from a new page.
-    /// </summary>
+    /**
+     * The section starts from a new page.
+     */
     public static final int NEW_PAGE = 2;
-    /// <summary>
-    /// The section starts on a new even page.
-    /// </summary>
+    /**
+     * The section starts on a new even page.
+     */
     public static final int EVEN_PAGE = 3;
-    /// <summary>
-    /// The section starts on a new odd page.
-    /// </summary>
+    /**
+     * The section starts on a new odd page.
+     */
     public static final int ODD_PAGE = 4;
     
     /// <summary>

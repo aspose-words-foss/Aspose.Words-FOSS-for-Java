@@ -5,7 +5,7 @@ package com.aspose.words;
 
 // ********* THIS FILE IS AUTO PORTED *********
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 
 
@@ -97,11 +97,11 @@ class VmlShapeTypeReaderContext implements IVmlShapeReaderContext
         throw new UnsupportedOperationException("This is intended for NrxDocumentReaderBase only so far.");
     }
 
-    private static /*final*/ HashMap<String, String> G_SHAPE_TYPE_NAMESPACES;
+    private static /*final*/ LinkedHashMap<String, String> G_SHAPE_TYPE_NAMESPACES;
 
     static/* VmlShapeTypeReaderContext()*/
     {
-        G_SHAPE_TYPE_NAMESPACES = new HashMap<String, String>();
+        G_SHAPE_TYPE_NAMESPACES = new LinkedHashMap<String, String>();
         msDictionary.add(G_SHAPE_TYPE_NAMESPACES, "v", NrxNamespaces.VML);
         msDictionary.add(G_SHAPE_TYPE_NAMESPACES, "o", NrxNamespaces.OFFICE);
     }

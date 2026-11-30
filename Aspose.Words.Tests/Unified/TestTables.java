@@ -394,7 +394,7 @@ public class TestTables extends UnifiedTestsBase
                 msAssert.areEqual(108, tablePr.get(TableAttr.RIGHT_PADDING));
                 break;
             case SaveFormat.RTF:
-                // WORDSNET-12347 Direct attributes are collapsed over style.
+                // FIX 12347 Direct attributes are collapsed over style.
                 msAssert.areEqual(null, tablePr.get(TableAttr.LEFT_PADDING));
                 msAssert.areEqual(null, tablePr.get(TableAttr.RIGHT_PADDING));
                 break;
@@ -680,7 +680,7 @@ public class TestTables extends UnifiedTestsBase
 
 
     /// <summary>
-    /// WORDSNET-837 RowFormat.AllowBreakAcrossPages is not saved when document is saved by Aspose.
+    /// Defect 837 (fixed) - RowFormat.AllowBreakAcrossPages is not saved when document is saved by Aspose.
     /// </summary>
     //JAVA: method is internalized
 	/*@Test*/
@@ -833,7 +833,7 @@ public class TestTables extends UnifiedTestsBase
                 break;
 
             case UnifiedScenario.RTF_2_RTF_NO_GOLD:
-                // WORDSNET-12347 Direct attributes are collapsed over table style.
+                // FIX 12347 Direct attributes are collapsed over table style.
                 msAssert.areEqual(null, left1);
                 msAssert.areEqual(null, right1);
                 msAssert.areEqual(null, left2);
@@ -946,7 +946,7 @@ public class TestTables extends UnifiedTestsBase
 	}
 
     /// <summary>
-    /// WORDSNET-854 Error while saving document in AsposePdf xml.
+    /// Defect 854 (fixed) - Error while saving document in AsposePdf xml.
     /// Forum thread:
     ///   'save to stream as FormatAsposePdf throws exception'
     ///   https://www.aspose.com/Community/Forums/43433/ShowPost.aspx
@@ -961,7 +961,7 @@ public class TestTables extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// WORDSNET-897 Imported table is treated by MS Word as 'corrupted' in the resulting document.
+    /// Defect 897 (fixed) - Imported table is treated by MS Word as 'corrupted' in the resulting document.
     /// The problem was caused by table being at the very end of a document. Document needs a paragraph at the end.
     /// </summary>
     //JAVA: method is internalized
@@ -1119,7 +1119,7 @@ public class TestTables extends UnifiedTestsBase
 
 
     /// <summary>
-    /// WORDSNET-1133 Setting Borders.LineWidth to value greater than 0 without explicit
+    /// Defect 1133 (fixed) - Setting Borders.LineWidth to value greater than 0 without explicit
     /// setting of Borders.LineStyle to value other than LineStyle.None crashes Word 2000 and 2002.
     /// </summary>
     @Test
@@ -1140,7 +1140,7 @@ public class TestTables extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// WORDSNET-1277 Inserting a HTML table using InsertHtml makes tables inserted after corrupted.
+    /// Defect 1277 (fixed) - Inserting a HTML table using InsertHtml makes tables inserted after corrupted.
     /// </summary>
     @Test
     public void testDefect1277()
@@ -1163,7 +1163,7 @@ public class TestTables extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// WORDSNET-1348 Setting borders properties for cell that is not appended to the row yet results in NullReferenceException.
+    /// Defect 1348 (fixed) - Setting borders properties for cell that is not appended to the row yet results in NullReferenceException.
     /// </summary>
     @Test
     public void testDefect1348() throws Exception
@@ -1279,7 +1279,7 @@ public class TestTables extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// WORDSNET-3381 Error with table containing in a cell a Paragraph and a Sub-table
+    /// Defect 3381 (fixed) - Error with table containing in a cell a Paragraph and a Sub-table
     /// https://www.aspose.com/Community/Forums/thread/84251.aspx
     /// Nested table corrupts DOC document.
     /// Open the resulting document in Word 2003.
@@ -1348,7 +1348,7 @@ public class TestTables extends UnifiedTestsBase
 	}
 
     /// <summary>
-    /// WORDSNET-4237 Table alignment does not work in created DOC files.
+    /// Defect 4237 (fixed) - Table alignment does not work in created DOC files.
     /// The problem was related to writing FIB. I made writing FIB in Word 2000 format for now.
     /// There is no actual test here, just open the generated files in Word and see.
     /// </summary>
@@ -1625,7 +1625,7 @@ public class TestTables extends UnifiedTestsBase
                 break;
 
             case UnifiedScenario.DOC_2_RTF:
-                // WORDSNET-12347 Table styles are supported in RTF. Direct attributes should be collapsed with style.
+                // FIX 12347. Table styles are supported in RTF. Direct attributes should be collapsed with style.
                 // Indent is resolved, formatting revision is lost.
                 msAssert.areEqual(0, tablePr.get(TableAttr.LEFT_INDENT));
                 msAssert.areEqual(null, tablePr.getFormatRevision());
@@ -2753,7 +2753,7 @@ public class TestTables extends UnifiedTestsBase
 
 
     /// <summary>
-    /// WORDSNET-4838 Vertical alignment of table cell defined using table style, is lost during converting and rendering.
+    /// WORDSNET-4838. Vertical alignment of table cell defined using table style, is lost during converting and rendering.
     /// AW always sets vertical alignment for cell to 'top' and this overrides an alignment, defined by table style.
     /// Removed setting default cell attributes. See TestTables.UnifiedTestJira6383 for details.
     /// </summary>
@@ -2778,7 +2778,7 @@ public class TestTables extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// WORDSNET-6383 Default cell attributes is read into model.
+    /// WORDSNET-6383. Default cell attributes is read into model.
     /// AW always treats vertical alignment 'top' for a cell as a default value and never writes it,
     /// even if it has overriding parent table style.
     /// See TestTables.UnifiedTestJira6383 for details.
@@ -2796,7 +2796,7 @@ public class TestTables extends UnifiedTestsBase
 
 
     /// <summary>
-    /// Relates to WORDSNET-9592
+    /// Relates to WORDSNET-9592.
     /// Tests how borders specified in table style exposed in CellFormat.
     /// </summary>
     @Test
@@ -2833,7 +2833,7 @@ public class TestTables extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-9592
+    /// Relates to WORDSNET-9592.
     /// Borders are defined in table style table formatting and should be inherited by cell.
     /// </summary>
     @Test
@@ -2851,7 +2851,7 @@ public class TestTables extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-9592
+    /// Relates to WORDSNET-9592.
     /// Tests how shading defined in conditional formatting is exposed in CellFormat.
     /// </summary>
     @Test
@@ -3117,7 +3117,7 @@ public class TestTables extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-12235
+    /// Relates to WORDSNET-12235.
     /// Shows that we have to split tables for DOCX format the same way we did previously for DOC.
     /// </summary>
     @Test
@@ -3320,7 +3320,7 @@ public class TestTables extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// WORDSNET-19873 Tests vertical anchor allowed values.
+    /// WORDSNET-19873. Tests vertical anchor allowed values.
     /// </summary>
     @Test (dataProvider = "test19873VerticalArgumentDataProvider")
     public void test19873VerticalArgument(/*RelativeVerticalPosition*/int vAnchor, boolean allowed) throws Exception
@@ -3359,7 +3359,7 @@ public class TestTables extends UnifiedTestsBase
 	}
 
     /// <summary>
-    /// WORDSNET-19873 Tests horizontal anchor allowed values.
+    /// WORDSNET-19873. Tests horizontal anchor allowed values.
     /// </summary>
     @Test (dataProvider = "test19873HorizontalArgumentDataProvider")
     public void test19873HorizontalArgument(/*RelativeHorizontalPosition*/int hAnchor, boolean allowed) throws Exception
@@ -3398,7 +3398,7 @@ public class TestTables extends UnifiedTestsBase
 	}
 
     /// <summary>
-    /// WORDSNET-19873 Tests vertical anchor applied to inline table.
+    /// WORDSNET-19873. Tests vertical anchor applied to inline table.
     /// </summary>
     @Test (dataProvider = "test19873VerticalResultDataProvider")
     public void test19873VerticalResult(/*RelativeVerticalPosition*/int vAnchor, String outputFile) throws Exception
@@ -3434,7 +3434,7 @@ public class TestTables extends UnifiedTestsBase
 	}
 
     /// <summary>
-    /// WORDSNET-19873 Tests horizontal anchor applied to inline table.
+    /// WORDSNET-19873. Tests horizontal anchor applied to inline table.
     /// </summary>
     @Test (dataProvider = "test19873HorizontalResultDataProvider")
     public void test19873HorizontalResult(/*RelativeHorizontalPosition*/int hAnchor, String outputFile) throws Exception
@@ -3503,7 +3503,7 @@ public class TestTables extends UnifiedTestsBase
 	}
 
     /// <summary>
-    /// WORDSNET-19873 Tests horizontal anchor applied to floating table.
+    /// WORDSNET-19873. Tests horizontal anchor applied to floating table.
     /// </summary>
     @Test (dataProvider = "test19873HorizontalFloatingDataProvider")
     public void test19873HorizontalFloating(/*RelativeHorizontalPosition*/int hAnchor) throws Exception
@@ -3666,7 +3666,7 @@ public class TestTables extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// WORDSNET-25297 (fixed) - Provide public access to CellPr.HideMark property.
+    /// WORDSNET-25297 Provide public access to CellPr.HideMark property.
     /// Added new public property CellFormat.HideMark.
     /// </summary>
     @Test

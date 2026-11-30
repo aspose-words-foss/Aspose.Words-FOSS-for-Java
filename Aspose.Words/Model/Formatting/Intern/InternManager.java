@@ -11,7 +11,7 @@ import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.Debug;
 import com.aspose.ms.System.msString;
 import java.util.Map;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -359,7 +359,7 @@ class InternManager extends DocumentVisitor
 
     private /*Mode*/int mMode;
 
-    private /*final*/ HashMap<AttrCollection, InternPoolItem> mPool = 
-        new HashMap<AttrCollection, InternPoolItem>();
+    private /*final*/ LinkedHashMap<AttrCollection, InternPoolItem> mPool = 
+        new LinkedHashMap<AttrCollection, InternPoolItem>();
 }
 

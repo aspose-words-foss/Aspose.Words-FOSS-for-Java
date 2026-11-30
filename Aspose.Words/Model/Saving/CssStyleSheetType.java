@@ -6,26 +6,27 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how CSS (Cascading Style Sheet) styles are exported to HTML.
-/// </summary>
-/// <seealso cref="HtmlSaveOptions.CssStyleSheetType"/>
+/**
+ * Specifies how CSS (Cascading Style Sheet) styles are exported to HTML.
+ *
+ * @see com.aspose.words.HtmlSaveOptions#getCssStyleSheetType()
+ * @see com.aspose.words.HtmlSaveOptions#setCssStyleSheetType(int)
+ */
 public /*enum*/ final class CssStyleSheetType
 {
     private CssStyleSheetType(){}
     
-    /// <summary>
-    /// CSS styles are written inline (as a value of the <b>style</b> attribute on every element).
-    /// </summary>
+    /**
+     * CSS styles are written inline (as a value of the <b>style</b> attribute on every element).
+     */
     public static final int INLINE = 0;
-    /// <summary>
-    /// CSS styles are written separately from the content in a style sheet embedded in the HTML file.
-    /// </summary>
+    /**
+     * CSS styles are written separately from the content in a style sheet embedded in the HTML file.
+     */
     public static final int EMBEDDED = 1;
-    /// <summary>
-    /// CSS styles are written separately from the content in a style sheet in an external file.
-    /// The HTML file links the style sheet. 
-    /// </summary>
+    /**
+     * CSS styles are written separately from the content in a style sheet in an external file. The HTML file links the style sheet.
+     */
     public static final int EXTERNAL = 2;
     
     /// <summary>

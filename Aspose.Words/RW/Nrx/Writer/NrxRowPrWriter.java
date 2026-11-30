@@ -336,7 +336,7 @@ import com.aspose.ms.System.msString;
         if (attrContainer.IsDocx && (context.getCompliance() != OoxmlComplianceCore.ECMA_376))
         {
 
-            // WORDSNET-22105 Word does not open document with table title and compatibilityMode < 12 (12 is Word2007).
+            // FIX-22105. Word does not open document with table title and compatibilityMode < 12 (12 is Word2007).
             /*MsWordVersionCore*/int mswVersion = context.getDocument().fetchDocumentOrGlossaryMain().getCompatibilityOptions().getMswVersion();
             boolean writeTableCaption = ((mswVersion == MsWordVersionCore.UNSPECIFIED) || (mswVersion > MsWordVersionCore.WORD_2003));
 
@@ -442,7 +442,7 @@ import com.aspose.ms.System.msString;
         if (options == TableStyleOptions.NONE)
             return;
 
-        // WORDSNET-19326 Write turned off values due to default value is turned on.
+        // FIX 19326. Write turned off values due to default value is turned on.
         builder.startElement("w:tblLook");
         builder.writeAttribute("w:firstColumn", (options & TableStyleOptions.FIRST_COLUMN) != 0);
         builder.writeAttribute("w:firstRow", (options & TableStyleOptions.FIRST_ROW) != 0);

@@ -7,40 +7,101 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Provides configuration flags for the join runs operation.
-/// </summary>
+/**
+ * Provides configuration flags for the join runs operation.
+ */
 public class JoinRunsOptions
 {
-    /// <summary>
-    /// True indicates that the spacing attributes of all runs will be ignored when joining runs with same formatting.
-    /// </summary>
-    /// <remarks>
-    /// The default value is False.
-    /// </remarks>
-    public boolean getIgnoreSpacing() { return mIgnoreSpacing; }; public void setIgnoreSpacing(boolean value) { mIgnoreSpacing = value; };
+    /**
+     * True indicates that the spacing attributes of all runs will be ignored when joining runs with same formatting.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is False.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
+    public boolean getIgnoreSpacing() { return mIgnoreSpacing; };
+    /**
+     * True indicates that the spacing attributes of all runs will be ignored when joining runs with same formatting.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is False.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
+    public void setIgnoreSpacing(boolean value) { mIgnoreSpacing = value; };
 
     private boolean mIgnoreSpacing;
 
-    /// <summary>
-    /// True indicates that the redundant attributes of all runs will be ignored when joining runs with same formatting.
-    /// </summary>
-    /// <remarks>
-    /// Redundant attributes are those attributes that do not affect the run with the given text content.
-    /// The default value is False.
-    /// </remarks>
-    public boolean getIgnoreRedundant() { return mIgnoreRedundant; }; public void setIgnoreRedundant(boolean value) { mIgnoreRedundant = value; };
+    /**
+     * True indicates that the redundant attributes of all runs will be ignored when joining runs with same formatting.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Redundant attributes are those attributes that do not affect the run with the given text content. The default value is False.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
+    public boolean getIgnoreRedundant() { return mIgnoreRedundant; };
+    /**
+     * True indicates that the redundant attributes of all runs will be ignored when joining runs with same formatting.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Redundant attributes are those attributes that do not affect the run with the given text content. The default value is False.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
+    public void setIgnoreRedundant(boolean value) { mIgnoreRedundant = value; };
 
     private boolean mIgnoreRedundant;
 
-    /// <summary>
-    /// True indicates that the insignificant attributes of all runs will be ignored when joining runs with same formatting.
-    /// </summary>
-    /// <remarks>
-    /// Insignificant attributes are those attributes that do not have a noticeable effect on the formatting of a run with the given text content.
-    /// The default value is False.
-    /// </remarks>
-    public boolean getIgnoreInsignificant() { return mIgnoreInsignificant; }; public void setIgnoreInsignificant(boolean value) { mIgnoreInsignificant = value; };
+    /**
+     * True indicates that the insignificant attributes of all runs will be ignored when joining runs with same formatting.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Insignificant attributes are those attributes that do not have a noticeable effect on the formatting of a run with the given text content. The default value is False.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
+    public boolean getIgnoreInsignificant() { return mIgnoreInsignificant; };
+    /**
+     * True indicates that the insignificant attributes of all runs will be ignored when joining runs with same formatting.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Insignificant attributes are those attributes that do not have a noticeable effect on the formatting of a run with the given text content. The default value is False.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
+    public void setIgnoreInsignificant(boolean value) { mIgnoreInsignificant = value; };
 
     private boolean mIgnoreInsignificant;
 }

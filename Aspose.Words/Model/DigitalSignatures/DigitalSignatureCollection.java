@@ -14,20 +14,31 @@ import java.util.ArrayList;
 import com.aspose.GuidToObjDictionary;
 
 
-/// <summary>
-/// Provides a read-only collection of digital signatures attached to a document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-digital-signatures/">Work with Digital Signatures</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <see cref="Document.DigitalSignatures"/>
-/// </remarks>
+/**
+ * Provides a read-only collection of digital signatures attached to a document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-digital-signatures/">
+ * Work with Digital Signatures
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * {@link com.aspose.words.Document#getDigitalSignatures()}
+ * </p>
+ */
 public class DigitalSignatureCollection implements Iterable<DigitalSignature>
 {
-    /// <summary>
-    /// Returns <c>true</c> if all digital signatures in this collection are valid and the document has not been tampered with
-    /// Also returns <c>true</c> if there are no digital signatures.
-    /// Returns <c>false</c> if at least one digital signature is invalid.
-    /// </summary>
+    /**
+     * Returns {@code true} if all digital signatures in this collection are valid and the document has not been tampered with Also returns {@code true} if there are no digital signatures. Returns {@code false} if at least one digital signature is invalid.
+     *
+     * @return {@code true} if all digital signatures in this collection are valid and the document has not been tampered with Also returns {@code true} if there are no digital signatures.
+     */
     public boolean isValid()
     {
         for (DigitalSignature signature : mItems)
@@ -39,15 +50,19 @@ public class DigitalSignatureCollection implements Iterable<DigitalSignature>
         return true;
     }
 
-    /// <summary>
-    /// Gets the number of elements contained in the collection.
-    /// </summary>
+    /**
+     * Gets the number of elements contained in the collection.
+     *
+     * @return The number of elements contained in the collection.
+     */
     public int getCount() { return mItems.size(); }
 
-    /// <summary>
-    /// Gets a document signature at the specified index.
-    /// </summary>
-    /// <param name="index">Zero-based index of the signature.</param>
+    /**
+     * Gets a document signature at the specified index.
+     *
+     * @param index Zero-based index of the signature.
+     * @return A document signature at the specified index.
+     */
     public DigitalSignature get(int index) { return mItems.get(index); }
 
     /// <summary>
@@ -81,9 +96,9 @@ public class DigitalSignatureCollection implements Iterable<DigitalSignature>
         return mSignatureBySetupId.get(new Guid(setupId));
     }
 
-    /// <summary>
-    /// Returns a dictionary <ms>enumerator</ms><java>iterator</java><cpp>enumerator</cpp> object that can be used to iterate over all items in the collection.
-    /// </summary>
+    /**
+     * Returns a dictionary iterator object that can be used to iterate over all items in the collection.
+     */
     public Iterator<DigitalSignature> iterator()
     {
         return mItems.iterator();

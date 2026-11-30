@@ -11,30 +11,47 @@ import com.aspose.ms.System.msNumber;
 import com.aspose.FormatterPal;
 
 
-/// <summary>
-/// Represents minimum or maximum bound of axis values.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>Bound can be specified as a numeric, datetime or a special "auto" value.</para>
-/// <para>The instances of this class are immutable.</para>
-/// <seealso cref="AxisScaling.Minimum"/>
-/// <seealso cref="AxisScaling.Maximum"/>
-/// </remarks>
+/**
+ * Represents minimum or maximum bound of axis values.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Bound can be specified as a numeric, datetime or a special "auto" value.
+ * </p>
+ * <p>
+ * The instances of this class are immutable.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.AxisScaling#getMinimum()
+ * @see com.aspose.words.AxisScaling#setMinimum(com.aspose.words.AxisBound)
+ * @see com.aspose.words.AxisScaling#getMaximum()
+ * @see com.aspose.words.AxisScaling#setMaximum(com.aspose.words.AxisBound)
+ */
 public final class AxisBound
 {
-    /// <summary>
-    /// Creates a new instance indicating that axis bound should be determined automatically by a word-processing
-    /// application.
-    /// </summary>
+    /**
+     * Creates a new instance indicating that axis bound should be determined automatically by a word-processing application.
+     */
     public AxisBound()
     {
         mIsAuto = true;
     }
 
-    /// <summary>
-    /// Creates an axis bound represented as a number.
-    /// </summary>
+    /**
+     * Creates an axis bound represented as a number.
+     */
     public AxisBound(double value)
     {
         mValue = value;
@@ -53,14 +70,17 @@ public final class AxisBound
     }
 
 	//JAVA-added public wrapper for internalized ctor
+	/**
+	 * Creates an axis bound represented as datetime value.
+	 */
 	public AxisBound(java.util.Date datetime)
 	{
 		this(DateTime.fromJava(datetime));
 	}
 
-    /// <summary>
-    /// Determines whether the specified object is equal in value to the current object.
-    /// </summary>
+    /**
+     * Determines whether the specified object is equal in value to the current object.
+     */
     public /*override*/ boolean equals(Object obj)
     {
         if (msObject.referenceEquals(null, obj))
@@ -74,10 +94,9 @@ public final class AxisBound
         return (mIsAuto == other.mIsAuto) && (mIsAuto || (mValue == other.mValue));
     }
 
-    /// <summary>
-    /// Serves as a hash function for this type. 
-    /// </summary>
-    /// <javaName>int hashCode()</javaName>
+    /**
+     * Serves as a hash function for this type.
+     */
     public /*override*/ int hashCode()
     {
         /*unchecked*/
@@ -86,9 +105,9 @@ public final class AxisBound
         }
     }
 
-    /// <summary>
-    /// Returns a user-friendly string that displays the value of this object.
-    /// </summary>
+    /**
+     * Returns a user-friendly string that displays the value of this object.
+     */
     public /*override*/ String toString()
     {
         return mIsAuto
@@ -98,14 +117,18 @@ public final class AxisBound
                 : FormatterPal.doubleToStr(mValue);
     }
 
-    /// <summary>
-    /// Returns a flag indicating that axis bound should be determined automatically.
-    /// </summary>
+    /**
+     * Returns a flag indicating that axis bound should be determined automatically.
+     *
+     * @return A flag indicating that axis bound should be determined automatically.
+     */
     public boolean isAuto() { return mIsAuto; }
 
-    /// <summary>
-    /// Returns numeric value of axis bound.
-    /// </summary>
+    /**
+     * Returns numeric value of axis bound.
+     *
+     * @return Numeric value of axis bound.
+     */
     public double getValue() { return mValue; }
 
     /// <summary>
@@ -125,6 +148,11 @@ public final class AxisBound
         }
     }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Returns value of axis bound represented as datetime.
+	 *
+	 * @return Value of axis bound represented as datetime.
+	 */
 	public java.util.Date getValueAsDate() { return DateTime.toJava(getValueAsDateInternal()); }
 
     private /*final*/ double mValue;

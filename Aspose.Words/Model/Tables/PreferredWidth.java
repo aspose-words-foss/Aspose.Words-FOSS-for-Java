@@ -13,18 +13,34 @@ import com.aspose.ms.System.msObject;
 import com.aspose.FormatterPal;
 
 
-/// <summary>
-/// Represents a value and its unit of measure that is used to specify the preferred width of a table or a cell.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-tables/">Working with Tables</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>Preferred width can be specified as a percentage, number of points or a special "none/auto" value.</para>
-///
-/// <para>The instances of this class are immutable.</para>
-///
-/// <seealso cref="Table.PreferredWidth"/>
-/// <seealso cref="CellFormat.PreferredWidth"/>
-/// </remarks>
+/**
+ * Represents a value and its unit of measure that is used to specify the preferred width of a table or a cell.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-tables/">
+ * Working with Tables
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Preferred width can be specified as a percentage, number of points or a special "none/auto" value.
+ * </p>
+ * <p>
+ * The instances of this class are immutable.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.Table#getPreferredWidth()
+ * @see com.aspose.words.Table#setPreferredWidth(com.aspose.words.PreferredWidth)
+ * @see com.aspose.words.CellFormat#getPreferredWidth()
+ * @see com.aspose.words.CellFormat#setPreferredWidth(com.aspose.words.PreferredWidth)
+ */
 public final class PreferredWidth
 {
     // RK The XXXSafe methods are supposed to silently bring the value into the correct range, but at the moment
@@ -107,29 +123,31 @@ public final class PreferredWidth
         return validPreferred;
     }
 
-    /// <summary>
-    /// A creation method that returns a new instance that represents a preferred width specified as a percentage.
-    /// </summary>
-    /// <param name="percent">The value must be from 0 to 100.</param>
+    /**
+     * A creation method that returns a new instance that represents a preferred width specified as a percentage.
+     *
+     * @param percent The value must be from 0 to 100.
+     */
     public static PreferredWidth fromPercent(double percent)
     {
         ArgumentUtil.validateRange(percent, 0.0, 0.0, MAX_PERCENT, MAX_PERCENT, true, "percent");
         return fromPercentSafe(percent);
     }
 
-    /// <summary>
-    /// A creation method that returns a new instance that represents a preferred width specified using a number of points.
-    /// </summary>
-    /// <param name="points">The value must be from 0 to 22 inches (22 * 72 points).</param>
+    /**
+     * A creation method that returns a new instance that represents a preferred width specified using a number of points.
+     *
+     * @param points The value must be from 0 to 22 inches (22 * 72 points).
+     */
     public static PreferredWidth fromPoints(double points)
     {
         ArgumentUtil.validateRange(points, 0.0, 0.0, MAX_POINTS, MAX_POINTS, true, "points");
         return fromPointsSafe(points);
     }
 
-    /// <summary>
-    /// Returns an instance that represents the "preferred width is not specified" value.
-    /// </summary>
+    /**
+     * Returns an instance that represents the "preferred width is not specified" value.
+     */
     public static /*final*/ PreferredWidth AUTO = new PreferredWidth(PreferredWidthType.AUTO, 0);
 
     /// <summary>
@@ -139,7 +157,7 @@ public final class PreferredWidth
     {
         mTypeOrig = type;
 
-        // WORDSNET-1311 MS Word has this Nil type, looks like it means Auto.
+        // FIX 1311 - MS Word has this Nil type, looks like it means Auto.
         if ((int)type == 0)
             type = PreferredWidthType.AUTO;
 
@@ -153,9 +171,11 @@ public final class PreferredWidth
         mValueRaw = rawValue;
     }
 
-    /// <summary>
-    /// Gets the unit of measure used for this preferred width value.
-    /// </summary>
+    /**
+     * Gets the unit of measure used for this preferred width value.
+     *
+     * @return The unit of measure used for this preferred width value. The returned value is one of {@link com.aspose.words.PreferredWidthType} constants.
+     */
     
     public /*PreferredWidthType*/int getType() { return mType; }
 
@@ -164,9 +184,11 @@ public final class PreferredWidth
     /// </summary>
     /*PreferredWidthType*/int getTypeOrig() { return mTypeOrig; }
 
-    /// <summary>
-    /// Gets the preferred width value. The unit of measure is specified in the <see cref="Type"/> property.
-    /// </summary>
+    /**
+     * Gets the preferred width value. The unit of measure is specified in the {@link com.aspose.words.PreferredWidth#getType()} property.
+     *
+     * @return The preferred width value.
+     */
     public double getValue()
     {
         switch (mType)
@@ -242,9 +264,9 @@ public final class PreferredWidth
                (mType == PreferredWidthType.POINTS);
     }
 
-    /// <summary>
-    /// Determines whether the specified <see cref="PreferredWidth"/> is equal in value to the current <see cref="PreferredWidth"/>.
-    /// </summary>
+    /**
+     * Determines whether the specified {@link com.aspose.words.PreferredWidth} is equal in value to the current {@link com.aspose.words.PreferredWidth}.
+     */
     public boolean equals(PreferredWidth other)
     {
         // Generated by ReSharper.
@@ -255,9 +277,9 @@ public final class PreferredWidth
         return (other.mType == mType) && (other.mValueRaw == mValueRaw);
     }
 
-    /// <summary>
-    /// Determines whether the specified object is equal in value to the current object.
-    /// </summary>
+    /**
+     * Determines whether the specified object is equal in value to the current object.
+     */
     public /*override*/ boolean equals(Object obj)
     {
         // Generated by ReSharper.
@@ -270,10 +292,9 @@ public final class PreferredWidth
         return equals((PreferredWidth)obj);
     }
 
-    /// <summary>
-    /// Serves as a hash function for this type.
-    /// </summary>
-    /// <javaName>int hashCode()</javaName>
+    /**
+     * Serves as a hash function for this type.
+     */
     public /*override*/ int hashCode()
     {
         // Generated by ReSharper.
@@ -282,9 +303,9 @@ public final class PreferredWidth
         return ((/*int.hashCode()*/((int)mType)) * 397) ^ mValueRaw;
     }
 
-    /// <summary>
-    /// Returns a user-friendly string that displays the value of this object.
-    /// </summary>
+    /**
+     * Returns a user-friendly string that displays the value of this object.
+     */
     public /*override*/ String toString()
     {
         switch (mType)

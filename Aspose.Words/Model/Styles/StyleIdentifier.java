@@ -7,1322 +7,1328 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Locale independent style identifier.
-/// </summary>
-/// <remarks>
-/// <p>The names of built-in styles in MS Word are localized for different languages.
-/// Using a style identifier you can find the correct style regardless of the document language.</p>
-/// <p>All user defined styles are assigned the <see cref="StyleIdentifier.User"/> value.</p>
-/// </remarks>
-/// <dev>DO NOT RENUMBER! These values are important for DOC import/export.</dev>
-/// <dev>Please note that the CURRENT USED MAXIMUM COUNT is SmartLink (371).</dev>
+/**
+ * Locale independent style identifier.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * The names of built-in styles in MS Word are localized for different languages. Using a style identifier you can find the correct style regardless of the document language.
+ * </p>
+ * <p>
+ * All user defined styles are assigned the {@link com.aspose.words.StyleIdentifier#USER} value.
+ * </p>
+ * </p>
+ */
 public /*enum*/ final class StyleIdentifier
 {
     private StyleIdentifier(){}
     
     // Character styles.
 
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int BOOK_TITLE = 264;
-    /// <summary>
-    /// The Annotation (Comment) Reference style.
-    /// </summary>
+    /**
+     * The Annotation (Comment) Reference style.
+     */
     public static final int COMMENT_REFERENCE = 39;    // 0x0027  char style
-    /// <summary>
-    /// The Default Paragraph Font style.
-    /// </summary>
+    /**
+     * The Default Paragraph Font style.
+     */
     public static final int DEFAULT_PARAGRAPH_FONT = 65;    // 0x0041  char style
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int EMPHASIS = 88;    // 0x0058  char style
-    /// <summary>
-    /// The Endnote Reference style.
-    /// </summary>
+    /**
+     * The Endnote Reference style.
+     */
     public static final int ENDNOTE_REFERENCE = 42;    // 0x002A  char style
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int FOLLOWED_HYPERLINK = 86; // 0x0056   char style
-    /// <summary>
-    /// The Footnote Reference style.
-    /// </summary>
+    /**
+     * The Footnote Reference style.
+     */
     public static final int FOOTNOTE_REFERENCE = 38;    // 0x0026  char style
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int HTML_ACRONYM = 95;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int HTML_CITE = 97;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int HTML_CODE = 98;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int HTML_DEFINITION = 99;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int HTML_KEYBOARD = 100;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int HTML_SAMPLE = 102;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int HTML_TYPEWRITER = 103;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int HTML_VARIABLE = 104;
-    /// <summary>
-    /// The Hyperlink style.
-    /// </summary>
+    /**
+     * The Hyperlink style.
+     */
     public static final int HYPERLINK = 85;    // 0x0055  char style
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int INTENSE_EMPHASIS = 261;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int INTENSE_REFERENCE = 263;
-    /// <summary>
-    /// The Line Number style.
-    /// </summary>
+    /**
+     * The Line Number style.
+     */
     public static final int LINE_NUMBER = 40;    // 0x0028  char style
-    /// <summary>
-    /// The Page Number style.
-    /// </summary>
+    /**
+     * The Page Number style.
+     */
     public static final int PAGE_NUMBER = 41;    // 0x0029  char style
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int PLACEHOLDER_TEXT = 156;
-    /// <summary>
-    /// The Smart Link style.
-    /// </summary>
+    /**
+     * The Smart Link style.
+     */
     public static final int SMART_LINK = 371;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int STRONG = 87;    // 0x0057  char style
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int SUBTLE_EMPHASIS = 260;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int SUBTLE_REFERENCE = 262;
 
 
     // Paragraph styles that have linked character styles.
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int BALLOON_TEXT = 153;    // 0x0099
-    /// <summary>
-    /// The Body Text style.
-    /// </summary>
+    /**
+     * The Body Text style.
+     */
     public static final int BODY_TEXT = 66;    // 0x0042
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int BODY_TEXT_2 = 80;    // 0x0050
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int BODY_TEXT_3 = 81;    // 0x0051
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int BODY_TEXT_1_I = 77;    // 0x004D
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int BODY_TEXT_1_I_2 = 78;    // 0x004E
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int BODY_TEXT_IND = 67;    // 0x0043
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int BODY_TEXT_IND_2 = 82;   // 0x0052
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int BODY_TEXT_IND_3 = 83;   // 0x0053
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CLOSING = 63;    // 0x003F
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COMMENT_SUBJECT = 106;
-    /// <summary>
-    /// The Annotation (Comment) Text style.
-    /// </summary>
+    /**
+     * The Annotation (Comment) Text style.
+     */
     public static final int COMMENT_TEXT = 30;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DATE = 76;    // 0X004C
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DOCUMENT_MAP = 89;    // 0x0059  char style
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int EMAIL_SIGNATURE = 91; // 0x005b
-    /// <summary>
-    /// The Endnote Text style.
-    /// </summary>
+    /**
+     * The Endnote Text style.
+     */
     public static final int ENDNOTE_TEXT = 43;    // 0x002B
-    /// <summary>
-    /// The Footer style.
-    /// </summary>
+    /**
+     * The Footer style.
+     */
     public static final int FOOTER = 32;
-    /// <summary>
-    /// The Footnote Text style.
-    /// </summary>
+    /**
+     * The Footnote Text style.
+     */
     public static final int FOOTNOTE_TEXT = 29;
-    /// <summary>
-    /// The Header style.
-    /// </summary>
+    /**
+     * The Header style.
+     */
     public static final int HEADER = 31;
-    /// <summary>
-    /// The Heading 1 style.
-    /// </summary>
+    /**
+     * The Heading 1 style.
+     */
     public static final int HEADING_1 = 1;
-    /// <summary>
-    /// The Heading 2 style.
-    /// </summary>
+    /**
+     * The Heading 2 style.
+     */
     public static final int HEADING_2 = 2;
-    /// <summary>
-    /// The Heading 3 style.
-    /// </summary>
+    /**
+     * The Heading 3 style.
+     */
     public static final int HEADING_3 = 3;
-    /// <summary>
-    /// The Heading 4 style.
-    /// </summary>
+    /**
+     * The Heading 4 style.
+     */
     public static final int HEADING_4 = 4;
-    /// <summary>
-    /// The Heading 5 style.
-    /// </summary>
+    /**
+     * The Heading 5 style.
+     */
     public static final int HEADING_5 = 5;
-    /// <summary>
-    /// The Heading 6 style.
-    /// </summary>
+    /**
+     * The Heading 6 style.
+     */
     public static final int HEADING_6 = 6;
-    /// <summary>
-    /// The Heading 7 style.
-    /// </summary>
+    /**
+     * The Heading 7 style.
+     */
     public static final int HEADING_7 = 7;
-    /// <summary>
-    /// The Heading 8 style.
-    /// </summary>
+    /**
+     * The Heading 8 style.
+     */
     public static final int HEADING_8 = 8;
-    /// <summary>
-    /// The Heading 9 style.
-    /// </summary>
+    /**
+     * The Heading 9 style.
+     */
     public static final int HEADING_9 = 9;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int HTML_ADDRESS = 96;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int HTML_TOP_OF_FORM = 92; // 0x005c       // This is an obscure style. Can be seen in the RTF spec and on the internet.
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int HTML_BOTTOM_OF_FORM = 93; // 0x005d    // This is an obscure style. Can be seen in the RTF spec and on the internet.
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int HTML_PREFORMATTED = 101;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int INTENSE_QUOTE = 181;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MACRO = 45;    // 0x002D
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MESSAGE_HEADER = 73;    // 0x0049
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int NOTE_HEADING = 79;    // 0x004F
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int PLAIN_TEXT = 90;    // 0x005A
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int QUOTE = 180;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int SALUTATION = 75;    // 0x004B
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int SIGNATURE = 64;    // 0x0040
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int SUBTITLE = 74;    // 0x004A
-    /// <summary>
-    /// The Title style.
-    /// </summary>
+    /**
+     * The Title style.
+     */
     public static final int TITLE = 62;    // 0x003E
 
 
     // Paragraph styles.
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int BIBLIOGRAPHY = 265;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int BLOCK_TEXT = 84;    // 0x0054
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int CAPTION = 34;
-    /// <summary>
-    /// The Envelope Address style.
-    /// </summary>
+    /**
+     * The Envelope Address style.
+     */
     public static final int ENVELOPE_ADDRESS = 36;
-    /// <summary>
-    /// The Envelope Return style.
-    /// </summary>
+    /**
+     * The Envelope Return style.
+     */
     public static final int ENVELOPE_RETURN = 37;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int INDEX_1 = 10;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int INDEX_2 = 11;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int INDEX_3 = 12;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int INDEX_4 = 13;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int INDEX_5 = 14;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int INDEX_6 = 15;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int INDEX_7 = 16;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int INDEX_8 = 17;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int INDEX_9 = 18;
-    /// <summary>
-    /// The Index Heading style.
-    /// </summary>
+    /**
+     * The Index Heading style.
+     */
     public static final int INDEX_HEADING = 33;
-    /// <summary>
-    /// The List style.
-    /// </summary>
+    /**
+     * The List style.
+     */
     public static final int LIST = 47;    // 0x002F
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_2 = 50;    // 0x0032
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_3 = 51;    // 0x0033
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_4 = 52;    // 0x0034
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_5 = 53;    // 0x0035
-    /// <summary>
-    /// The List Bullet style.
-    /// </summary>
+    /**
+     * The List Bullet style.
+     */
     public static final int LIST_BULLET = 48;    // 0x0030
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_BULLET_2 = 54;    // 0x0036
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_BULLET_3 = 55;    // 0x0037
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_BULLET_4 = 56;    // 0x0038
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_BULLET_5 = 57;    // 0x0039
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_CONTINUE = 68;    // 0x0044
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_CONTINUE_2 = 69;    // 0x0045
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_CONTINUE_3 = 70;    // 0x0046
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_CONTINUE_4 = 71;    // 0x0047
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_CONTINUE_5 = 72;    // 0x0048
-    /// <summary>
-    /// The List Number style.
-    /// </summary>
+    /**
+     * The List Number style.
+     */
     public static final int LIST_NUMBER = 49;    // 0x0031
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_NUMBER_2 = 58;    // 0x003A
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_NUMBER_3 = 59;    // 0x003B
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_NUMBER_4 = 60;    // 0x003C
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_NUMBER_5 = 61;    // 0x003D
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIST_PARAGRAPH = 179;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int NO_SPACING = 157;
-    /// <summary>
-    /// The Normal style.
-    /// </summary>
+    /**
+     * The Normal style.
+     */
     public static final int NORMAL = 0;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int NORMAL_WEB = 94;        // 0x005e
-    /// <summary>
-    /// The Normal Indent style.
-    /// </summary>
+    /**
+     * The Normal Indent style.
+     */
     public static final int NORMAL_INDENT = 28;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_OF_AUTHORITIES = 44;    // 0x002C
-    /// <summary>
-    /// The Table of Figures style.
-    /// </summary>
+    /**
+     * The Table of Figures style.
+     */
     public static final int TABLE_OF_FIGURES = 35;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TOA_HEADING = 46;    // 0x002E
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TOC_1 = 19;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TOC_2 = 20;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TOC_3 = 21;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TOC_4 = 22;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TOC_5 = 23;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TOC_6 = 24;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TOC_7 = 25;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TOC_8 = 26;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TOC_9 = 27;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TOC_HEADING = 266;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int REVISION = 178;
 
 
     // List styles.
-    /// <summary>
-    /// The 1 / a / i style.
-    /// </summary>
+    /**
+     * The 1 / a / i style.
+     */
     public static final int OUTLINE_LIST_1 = 108;
-    /// <summary>
-    /// The 1 / 1.1 / 1.1.1 style.
-    /// </summary>
+    /**
+     * The 1 / 1.1 / 1.1.1 style.
+     */
     public static final int OUTLINE_LIST_2 = 109;
-    /// <summary>
-    /// The Article / Section style.
-    /// </summary>
+    /**
+     * The Article / Section style.
+     */
     public static final int OUTLINE_LIST_3 = 110;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int NO_LIST = 107;        // 0x006b
 
 
     // Table styles.
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_GRID = 171;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_GRID_ACCENT_1 = 189;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_GRID_ACCENT_2 = 203;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_GRID_ACCENT_3 = 217;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_GRID_ACCENT_4 = 231;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_GRID_ACCENT_5 = 245;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_GRID_ACCENT_6 = 259;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_LIST = 170;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_LIST_ACCENT_1 = 188;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_LIST_ACCENT_2 = 202;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_LIST_ACCENT_3 = 216;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_LIST_ACCENT_4 = 230;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_LIST_ACCENT_5 = 244;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_LIST_ACCENT_6 = 258;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_SHADING = 169;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_SHADING_ACCENT_1 = 187;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_SHADING_ACCENT_2 = 201;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_SHADING_ACCENT_3 = 215;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_SHADING_ACCENT_4 = 229;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_SHADING_ACCENT_5 = 243;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int COLORFUL_SHADING_ACCENT_6 = 257;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DARK_LIST = 168;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DARK_LIST_ACCENT_1 = 186;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DARK_LIST_ACCENT_2 = 200;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DARK_LIST_ACCENT_3 = 214;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DARK_LIST_ACCENT_4 = 228;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DARK_LIST_ACCENT_5 = 242;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int DARK_LIST_ACCENT_6 = 256;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_GRID = 160;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_GRID_ACCENT_1 = 174;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_GRID_ACCENT_2 = 192;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_GRID_ACCENT_3 = 206;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_GRID_ACCENT_4 = 220;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_GRID_ACCENT_5 = 234;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_GRID_ACCENT_6 = 248;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_LIST = 159;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_LIST_ACCENT_1 = 173;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_LIST_ACCENT_2 = 191;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_LIST_ACCENT_3 = 205;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_LIST_ACCENT_4 = 219;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_LIST_ACCENT_5 = 233;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_LIST_ACCENT_6 = 247;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_SHADING = 158;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_SHADING_ACCENT_1 = 172;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_SHADING_ACCENT_2 = 190;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_SHADING_ACCENT_3 = 204;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_SHADING_ACCENT_4 = 218;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_SHADING_ACCENT_5 = 232;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LIGHT_SHADING_ACCENT_6 = 246;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_1 = 165;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_1_ACCENT_1 = 183;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_1_ACCENT_2 = 197;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_1_ACCENT_3 = 211;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_1_ACCENT_4 = 225;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_1_ACCENT_5 = 239;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_1_ACCENT_6 = 253;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_2 = 166;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_2_ACCENT_1 = 184;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_2_ACCENT_2 = 198;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_2_ACCENT_3 = 212;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_2_ACCENT_4 = 226;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_2_ACCENT_5 = 240;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_2_ACCENT_6 = 254;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_3 = 167;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_3_ACCENT_1 = 185;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_3_ACCENT_2 = 199;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_3_ACCENT_3 = 213;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_3_ACCENT_4 = 227;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_3_ACCENT_5 = 241;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_GRID_3_ACCENT_6 = 255;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_LIST_1 = 163;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_LIST_1_ACCENT_1 = 177;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_LIST_1_ACCENT_2 = 195;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_LIST_1_ACCENT_3 = 209;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_LIST_1_ACCENT_4 = 223;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_LIST_1_ACCENT_5 = 237;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_LIST_1_ACCENT_6 = 251;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_LIST_2 = 164;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_LIST_2_ACCENT_1 = 182;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_LIST_2_ACCENT_2 = 196;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_LIST_2_ACCENT_3 = 210;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_LIST_2_ACCENT_4 = 224;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_LIST_2_ACCENT_5 = 238;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_LIST_2_ACCENT_6 = 252;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_SHADING_1 = 161;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_SHADING_1_ACCENT_1 = 175;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_SHADING_1_ACCENT_2 = 193;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_SHADING_1_ACCENT_3 = 207;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_SHADING_1_ACCENT_4 = 221;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_SHADING_1_ACCENT_5 = 235;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_SHADING_1_ACCENT_6 = 249;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_SHADING_2 = 162;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_SHADING_2_ACCENT_1 = 176;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_SHADING_2_ACCENT_2 = 194;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_SHADING_2_ACCENT_3 = 208;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_SHADING_2_ACCENT_4 = 222;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_SHADING_2_ACCENT_5 = 236;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM_SHADING_2_ACCENT_6 = 250;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_3_D_EFFECTS_1 = 142;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_3_D_EFFECTS_2 = 143;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_3_D_EFFECTS_3 = 144;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_CLASSIC_1 = 114;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_CLASSIC_2 = 115;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_CLASSIC_3 = 116;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_CLASSIC_4 = 117;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_COLORFUL_1 = 118;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_COLORFUL_2 = 119;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_COLORFUL_3 = 120;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_COLUMNS_1 = 121;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_COLUMNS_2 = 122;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_COLUMNS_3 = 123;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_COLUMNS_4 = 124;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_COLUMNS_5 = 125;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_CONTEMPORARY = 145;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_ELEGANT = 146;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_GRID = 154;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_GRID_1 = 126;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_GRID_2 = 127;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_GRID_3 = 128;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_GRID_4 = 129;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_GRID_5 = 130;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_GRID_6 = 131;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_GRID_7 = 132;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_GRID_8 = 133;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_LIST_1 = 134;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_LIST_2 = 135;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_LIST_3 = 136;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_LIST_4 = 137;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_LIST_5 = 138;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_LIST_6 = 139;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_LIST_7 = 140;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_LIST_8 = 141;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_NORMAL = 105;    // 0x0069
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_PROFESSIONAL = 147;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_SIMPLE_1 = 111;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_SIMPLE_2 = 112;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_SIMPLE_3 = 113;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_SUBTLE_1 = 148;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_SUBTLE_2 = 149;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_THEME = 155;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_WEB_1 = 150;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_WEB_2 = 151;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TABLE_WEB_3 = 152;
 
     //>>>>>>>> #region  New table styles
     
-    /// <summary>
-    /// Plain Table 1
-    /// </summary>
+    /**
+     * Plain Table 1
+     */
     public static final int PLAIN_TABLE_1 = 267;
-    /// <summary>
-    /// Plain Table 2
-    /// </summary>
+    /**
+     * Plain Table 2
+     */
     public static final int PLAIN_TABLE_2 = 268;
-    /// <summary>
-    /// Plain Table 3
-    /// </summary>
+    /**
+     * Plain Table 3
+     */
     public static final int PLAIN_TABLE_3 = 269;
-    /// <summary>
-    /// Plain Table 4
-    /// </summary>
+    /**
+     * Plain Table 4
+     */
     public static final int PLAIN_TABLE_4 = 270;
-    /// <summary>
-    /// Plain Table 5
-    /// </summary>
+    /**
+     * Plain Table 5
+     */
     public static final int PLAIN_TABLE_5 = 271;
-    /// <summary>
-    /// Table Grid Light
-    /// </summary>
+    /**
+     * Table Grid Light
+     */
     public static final int TABLE_GRID_LIGHT = 272;
-    /// <summary>
-    /// Grid Table 1 Light
-    /// </summary>
+    /**
+     * Grid Table 1 Light
+     */
     public static final int GRID_TABLE_1_LIGHT = 273;
-    /// <summary>
-    /// Grid Table 2
-    /// </summary>
+    /**
+     * Grid Table 2
+     */
     public static final int GRID_TABLE_2 = 274;
-    /// <summary>
-    /// Grid Table 3
-    /// </summary>
+    /**
+     * Grid Table 3
+     */
     public static final int GRID_TABLE_3 = 275;
-    /// <summary>
-    /// Grid Table 4
-    /// </summary>
+    /**
+     * Grid Table 4
+     */
     public static final int GRID_TABLE_4 = 276;
-    /// <summary>
-    /// Grid Table 5 Dark
-    /// </summary>
+    /**
+     * Grid Table 5 Dark
+     */
     public static final int GRID_TABLE_5_DARK = 277;
-    /// <summary>
-    /// Grid Table 6 Colorful
-    /// </summary>
+    /**
+     * Grid Table 6 Colorful
+     */
     public static final int GRID_TABLE_6_COLORFUL = 278;
-    /// <summary>
-    /// Grid Table 7 Colorful
-    /// </summary>
+    /**
+     * Grid Table 7 Colorful
+     */
     public static final int GRID_TABLE_7_COLORFUL = 279;
-    /// <summary>
-    /// Grid Table 1 Light - Accent 1
-    /// </summary>
+    /**
+     * Grid Table 1 Light - Accent 1
+     */
     public static final int GRID_TABLE_1_LIGHT_ACCENT_1 = 280;
-    /// <summary>
-    /// Grid Table 2 - Accent 1
-    /// </summary>
+    /**
+     * Grid Table 2 - Accent 1
+     */
     public static final int GRID_TABLE_2_ACCENT_1 = 281;
-    /// <summary>
-    /// Grid Table 3 - Accent 1
-    /// </summary>
+    /**
+     * Grid Table 3 - Accent 1
+     */
     public static final int GRID_TABLE_3_ACCENT_1 = 282;
-    /// <summary>
-    /// Grid Table 4 - Accent 1
-    /// </summary>
+    /**
+     * Grid Table 4 - Accent 1
+     */
     public static final int GRID_TABLE_4_ACCENT_1 = 283;
-    /// <summary>
-    /// Grid Table 5 Dark - Accent 1
-    /// </summary>
+    /**
+     * Grid Table 5 Dark - Accent 1
+     */
     public static final int GRID_TABLE_5_DARK_ACCENT_1 = 284;
-    /// <summary>
-    /// Grid Table 6 Colorful - Accent 1
-    /// </summary>
+    /**
+     * Grid Table 6 Colorful - Accent 1
+     */
     public static final int GRID_TABLE_6_COLORFUL_ACCENT_1 = 285;
-    /// <summary>
-    /// Grid Table 7 Colorful - Accent 1
-    /// </summary>
+    /**
+     * Grid Table 7 Colorful - Accent 1
+     */
     public static final int GRID_TABLE_7_COLORFUL_ACCENT_1 = 286;
-    /// <summary>
-    /// Grid Table 1 Light - Accent 2
-    /// </summary>
+    /**
+     * Grid Table 1 Light - Accent 2
+     */
     public static final int GRID_TABLE_1_LIGHT_ACCENT_2 = 287;
-    /// <summary>
-    /// Grid Table 2 - Accent 2
-    /// </summary>
+    /**
+     * Grid Table 2 - Accent 2
+     */
     public static final int GRID_TABLE_2_ACCENT_2 = 288;
-    /// <summary>
-    /// Grid Table 3 - Accent 2
-    /// </summary>
+    /**
+     * Grid Table 3 - Accent 2
+     */
     public static final int GRID_TABLE_3_ACCENT_2 = 289;
-    /// <summary>
-    /// Grid Table 4 - Accent 2
-    /// </summary>
+    /**
+     * Grid Table 4 - Accent 2
+     */
     public static final int GRID_TABLE_4_ACCENT_2 = 290;
-    /// <summary>
-    /// Grid Table 5 Dark - Accent 2
-    /// </summary>
+    /**
+     * Grid Table 5 Dark - Accent 2
+     */
     public static final int GRID_TABLE_5_DARK_ACCENT_2 = 291;
-    /// <summary>
-    /// Grid Table 6 Colorful - Accent 2
-    /// </summary>
+    /**
+     * Grid Table 6 Colorful - Accent 2
+     */
     public static final int GRID_TABLE_6_COLORFUL_ACCENT_2 = 292;
-    /// <summary>
-    /// Grid Table 7 Colorful - Accent 2
-    /// </summary>
+    /**
+     * Grid Table 7 Colorful - Accent 2
+     */
     public static final int GRID_TABLE_7_COLORFUL_ACCENT_2 = 293;
-    /// <summary>
-    /// Grid Table 1 Light - Accent 3
-    /// </summary>
+    /**
+     * Grid Table 1 Light - Accent 3
+     */
     public static final int GRID_TABLE_1_LIGHT_ACCENT_3 = 294;
-    /// <summary>
-    /// Grid Table 2 - Accent 3
-    /// </summary>
+    /**
+     * Grid Table 2 - Accent 3
+     */
     public static final int GRID_TABLE_2_ACCENT_3 = 295;
-    /// <summary>
-    /// Grid Table 3 - Accent 3
-    /// </summary>
+    /**
+     * Grid Table 3 - Accent 3
+     */
     public static final int GRID_TABLE_3_ACCENT_3 = 296;
-    /// <summary>
-    /// Grid Table 4 - Accent 3
-    /// </summary>
+    /**
+     * Grid Table 4 - Accent 3
+     */
     public static final int GRID_TABLE_4_ACCENT_3 = 297;
-    /// <summary>
-    /// Grid Table 5 Dark - Accent 3
-    /// </summary>
+    /**
+     * Grid Table 5 Dark - Accent 3
+     */
     public static final int GRID_TABLE_5_DARK_ACCENT_3 = 298;
-    /// <summary>
-    /// Grid Table 6 Colorful - Accent 3
-    /// </summary>
+    /**
+     * Grid Table 6 Colorful - Accent 3
+     */
     public static final int GRID_TABLE_6_COLORFUL_ACCENT_3 = 299;
-    /// <summary>
-    /// Grid Table 7 Colorful - Accent 3
-    /// </summary>
+    /**
+     * Grid Table 7 Colorful - Accent 3
+     */
     public static final int GRID_TABLE_7_COLORFUL_ACCENT_3 = 300;
-    /// <summary>
-    /// Grid Table 1 Light - Accent 4
-    /// </summary>
+    /**
+     * Grid Table 1 Light - Accent 4
+     */
     public static final int GRID_TABLE_1_LIGHT_ACCENT_4 = 301;
-    /// <summary>
-    /// Grid Table 2 - Accent 4
-    /// </summary>
+    /**
+     * Grid Table 2 - Accent 4
+     */
     public static final int GRID_TABLE_2_ACCENT_4 = 302;
-    /// <summary>
-    /// Grid Table 3 - Accent 4
-    /// </summary>
+    /**
+     * Grid Table 3 - Accent 4
+     */
     public static final int GRID_TABLE_3_ACCENT_4 = 303;
-    /// <summary>
-    /// Grid Table 4 - Accent 4
-    /// </summary>
+    /**
+     * Grid Table 4 - Accent 4
+     */
     public static final int GRID_TABLE_4_ACCENT_4 = 304;
-    /// <summary>
-    /// Grid Table 5 Dark - Accent 4
-    /// </summary>
+    /**
+     * Grid Table 5 Dark - Accent 4
+     */
     public static final int GRID_TABLE_5_DARK_ACCENT_4 = 305;
-    /// <summary>
-    /// Grid Table 6 Colorful - Accent 4
-    /// </summary>
+    /**
+     * Grid Table 6 Colorful - Accent 4
+     */
     public static final int GRID_TABLE_6_COLORFUL_ACCENT_4 = 306;
-    /// <summary>
-    /// Grid Table 7 Colorful - Accent 4
-    /// </summary>
+    /**
+     * Grid Table 7 Colorful - Accent 4
+     */
     public static final int GRID_TABLE_7_COLORFUL_ACCENT_4 = 307;
-    /// <summary>
-    /// Grid Table 1 Light - Accent 5
-    /// </summary>
+    /**
+     * Grid Table 1 Light - Accent 5
+     */
     public static final int GRID_TABLE_1_LIGHT_ACCENT_5 = 308;
-    /// <summary>
-    /// Grid Table 2 - Accent 5
-    /// </summary>
+    /**
+     * Grid Table 2 - Accent 5
+     */
     public static final int GRID_TABLE_2_ACCENT_5 = 309;
-    /// <summary>
-    /// Grid Table 3 - Accent 5
-    /// </summary>
+    /**
+     * Grid Table 3 - Accent 5
+     */
     public static final int GRID_TABLE_3_ACCENT_5 = 310;
-    /// <summary>
-    /// Grid Table 4 - Accent 5
-    /// </summary>
+    /**
+     * Grid Table 4 - Accent 5
+     */
     public static final int GRID_TABLE_4_ACCENT_5 = 311;
-    /// <summary>
-    /// Grid Table 5 Dark - Accent 5
-    /// </summary>
+    /**
+     * Grid Table 5 Dark - Accent 5
+     */
     public static final int GRID_TABLE_5_DARK_ACCENT_5 = 312;
-    /// <summary>
-    /// Grid Table 6 Colorful - Accent 5
-    /// </summary>
+    /**
+     * Grid Table 6 Colorful - Accent 5
+     */
     public static final int GRID_TABLE_6_COLORFUL_ACCENT_5 = 313;
-    /// <summary>
-    /// Grid Table 7 Colorful - Accent 5
-    /// </summary>
+    /**
+     * Grid Table 7 Colorful - Accent 5
+     */
     public static final int GRID_TABLE_7_COLORFUL_ACCENT_5 = 314;
-    /// <summary>
-    /// Grid Table 1 Light - Accent 6
-    /// </summary>
+    /**
+     * Grid Table 1 Light - Accent 6
+     */
     public static final int GRID_TABLE_1_LIGHT_ACCENT_6 = 315;
-    /// <summary>
-    /// Grid Table 2 - Accent 6
-    /// </summary>
+    /**
+     * Grid Table 2 - Accent 6
+     */
     public static final int GRID_TABLE_2_ACCENT_6 = 316;
-    /// <summary>
-    /// Grid Table 3 - Accent 6
-    /// </summary>
+    /**
+     * Grid Table 3 - Accent 6
+     */
     public static final int GRID_TABLE_3_ACCENT_6 = 317;
-    /// <summary>
-    /// Grid Table 4 - Accent 6
-    /// </summary>
+    /**
+     * Grid Table 4 - Accent 6
+     */
     public static final int GRID_TABLE_4_ACCENT_6 = 318;
-    /// <summary>
-    /// Grid Table 5 Dark - Accent 6
-    /// </summary>
+    /**
+     * Grid Table 5 Dark - Accent 6
+     */
     public static final int GRID_TABLE_5_DARK_ACCENT_6 = 319;
-    /// <summary>
-    /// Grid Table 6 Colorful - Accent 6
-    /// </summary>
+    /**
+     * Grid Table 6 Colorful - Accent 6
+     */
     public static final int GRID_TABLE_6_COLORFUL_ACCENT_6 = 320;
-    /// <summary>
-    /// Grid Table 7 Colorful - Accent 6
-    /// </summary>
+    /**
+     * Grid Table 7 Colorful - Accent 6
+     */
     public static final int GRID_TABLE_7_COLORFUL_ACCENT_6 = 321;
-    /// <summary>
-    /// List Table 1 Light
-    /// </summary>
+    /**
+     * List Table 1 Light
+     */
     public static final int LIST_TABLE_1_LIGHT = 322;
-    /// <summary>
-    /// List Table 2
-    /// </summary>
+    /**
+     * List Table 2
+     */
     public static final int LIST_TABLE_2 = 323;
-    /// <summary>
-    /// List Table 3
-    /// </summary>
+    /**
+     * List Table 3
+     */
     public static final int LIST_TABLE_3 = 324;
-    /// <summary>
-    /// List Table 4
-    /// </summary>
+    /**
+     * List Table 4
+     */
     public static final int LIST_TABLE_4 = 325;
-    /// <summary>
-    /// List Table 5 Dark
-    /// </summary>
+    /**
+     * List Table 5 Dark
+     */
     public static final int LIST_TABLE_5_DARK = 326;
-    /// <summary>
-    /// List Table 6 Colorful
-    /// </summary>
+    /**
+     * List Table 6 Colorful
+     */
     public static final int LIST_TABLE_6_COLORFUL = 327;
-    /// <summary>
-    /// List Table 7 Colorful
-    /// </summary>
+    /**
+     * List Table 7 Colorful
+     */
     public static final int LIST_TABLE_7_COLORFUL = 328;
-    /// <summary>
-    /// List Table 1 Light - Accent 1
-    /// </summary>
+    /**
+     * List Table 1 Light - Accent 1
+     */
     public static final int LIST_TABLE_1_LIGHT_ACCENT_1 = 329;
-    /// <summary>
-    /// List Table 2 - Accent 1
-    /// </summary>
+    /**
+     * List Table 2 - Accent 1
+     */
     public static final int LIST_TABLE_2_ACCENT_1 = 330;
-    /// <summary>
-    /// List Table 3 - Accent 1
-    /// </summary>
+    /**
+     * List Table 3 - Accent 1
+     */
     public static final int LIST_TABLE_3_ACCENT_1 = 331;
-    /// <summary>
-    /// List Table 4 - Accent 1
-    /// </summary>
+    /**
+     * List Table 4 - Accent 1
+     */
     public static final int LIST_TABLE_4_ACCENT_1 = 332;
-    /// <summary>
-    /// List Table 5 Dark - Accent 1
-    /// </summary>
+    /**
+     * List Table 5 Dark - Accent 1
+     */
     public static final int LIST_TABLE_5_DARK_ACCENT_1 = 333;
-    /// <summary>
-    /// List Table 6 Colorful - Accent 1
-    /// </summary>
+    /**
+     * List Table 6 Colorful - Accent 1
+     */
     public static final int LIST_TABLE_6_COLORFUL_ACCENT_1 = 334;
-    /// <summary>
-    /// List Table 7 Colorful - Accent 1
-    /// </summary>
+    /**
+     * List Table 7 Colorful - Accent 1
+     */
     public static final int LIST_TABLE_7_COLORFUL_ACCENT_1 = 335;
-    /// <summary>
-    /// List Table 1 Light - Accent 2
-    /// </summary>
+    /**
+     * List Table 1 Light - Accent 2
+     */
     public static final int LIST_TABLE_1_LIGHT_ACCENT_2 = 336;
-    /// <summary>
-    /// List Table 2 - Accent 2
-    /// </summary>
+    /**
+     * List Table 2 - Accent 2
+     */
     public static final int LIST_TABLE_2_ACCENT_2 = 337;
-    /// <summary>
-    /// List Table 3 - Accent 2
-    /// </summary>
+    /**
+     * List Table 3 - Accent 2
+     */
     public static final int LIST_TABLE_3_ACCENT_2 = 338;
-    /// <summary>
-    /// List Table 4 - Accent 2
-    /// </summary>
+    /**
+     * List Table 4 - Accent 2
+     */
     public static final int LIST_TABLE_4_ACCENT_2 = 339;
-    /// <summary>
-    /// List Table 5 Dark - Accent 2
-    /// </summary>
+    /**
+     * List Table 5 Dark - Accent 2
+     */
     public static final int LIST_TABLE_5_DARK_ACCENT_2 = 340;
-    /// <summary>
-    /// List Table 6 Colorful - Accent 2
-    /// </summary>
+    /**
+     * List Table 6 Colorful - Accent 2
+     */
     public static final int LIST_TABLE_6_COLORFUL_ACCENT_2 = 341;
-    /// <summary>
-    /// List Table 7 Colorful - Accent 2
-    /// </summary>
+    /**
+     * List Table 7 Colorful - Accent 2
+     */
     public static final int LIST_TABLE_7_COLORFUL_ACCENT_2 = 342;
-    /// <summary>
-    /// List Table 1 Light - Accent 3
-    /// </summary>
+    /**
+     * List Table 1 Light - Accent 3
+     */
     public static final int LIST_TABLE_1_LIGHT_ACCENT_3 = 343;
-    /// <summary>
-    /// List Table 2 - Accent 3
-    /// </summary>
+    /**
+     * List Table 2 - Accent 3
+     */
     public static final int LIST_TABLE_2_ACCENT_3 = 344;
-    /// <summary>
-    /// List Table 3 - Accent 3
-    /// </summary>
+    /**
+     * List Table 3 - Accent 3
+     */
     public static final int LIST_TABLE_3_ACCENT_3 = 345;
-    /// <summary>
-    /// List Table 4 - Accent 3
-    /// </summary>
+    /**
+     * List Table 4 - Accent 3
+     */
     public static final int LIST_TABLE_4_ACCENT_3 = 346;
-    /// <summary>
-    /// List Table 5 Dark - Accent 3
-    /// </summary>
+    /**
+     * List Table 5 Dark - Accent 3
+     */
     public static final int LIST_TABLE_5_DARK_ACCENT_3 = 347;
-    /// <summary>
-    /// List Table 6 Colorful - Accent 3
-    /// </summary>
+    /**
+     * List Table 6 Colorful - Accent 3
+     */
     public static final int LIST_TABLE_6_COLORFUL_ACCENT_3 = 348;
-    /// <summary>
-    /// List Table 7 Colorful - Accent 3
-    /// </summary>
+    /**
+     * List Table 7 Colorful - Accent 3
+     */
     public static final int LIST_TABLE_7_COLORFUL_ACCENT_3 = 349;
-    /// <summary>
-    /// List Table 1 Light - Accent 4
-    /// </summary>
+    /**
+     * List Table 1 Light - Accent 4
+     */
     public static final int LIST_TABLE_1_LIGHT_ACCENT_4 = 350;
-    /// <summary>
-    /// List Table 2 - Accent 4
-    /// </summary>
+    /**
+     * List Table 2 - Accent 4
+     */
     public static final int LIST_TABLE_2_ACCENT_4 = 351;
-    /// <summary>
-    /// List Table 3 - Accent 4
-    /// </summary>
+    /**
+     * List Table 3 - Accent 4
+     */
     public static final int LIST_TABLE_3_ACCENT_4 = 352;
-    /// <summary>
-    /// List Table 4 - Accent 4
-    /// </summary>
+    /**
+     * List Table 4 - Accent 4
+     */
     public static final int LIST_TABLE_4_ACCENT_4 = 353;
-    /// <summary>
-    /// List Table 5 Dark - Accent 4
-    /// </summary>
+    /**
+     * List Table 5 Dark - Accent 4
+     */
     public static final int LIST_TABLE_5_DARK_ACCENT_4 = 354;
-    /// <summary>
-    /// List Table 6 Colorful - Accent 4
-    /// </summary>
+    /**
+     * List Table 6 Colorful - Accent 4
+     */
     public static final int LIST_TABLE_6_COLORFUL_ACCENT_4 = 355;
-    /// <summary>
-    /// List Table 7 Colorful - Accent 4
-    /// </summary>
+    /**
+     * List Table 7 Colorful - Accent 4
+     */
     public static final int LIST_TABLE_7_COLORFUL_ACCENT_4 = 356;
-    /// <summary>
-    /// List Table 1 Light - Accent 5
-    /// </summary>
+    /**
+     * List Table 1 Light - Accent 5
+     */
     public static final int LIST_TABLE_1_LIGHT_ACCENT_5 = 357;
-    /// <summary>
-    /// List Table 2 - Accent 5
-    /// </summary>
+    /**
+     * List Table 2 - Accent 5
+     */
     public static final int LIST_TABLE_2_ACCENT_5 = 358;
-    /// <summary>
-    /// List Table 3 - Accent 5
-    /// </summary>
+    /**
+     * List Table 3 - Accent 5
+     */
     public static final int LIST_TABLE_3_ACCENT_5 = 359;
-    /// <summary>
-    /// List Table 4 - Accent 5
-    /// </summary>
+    /**
+     * List Table 4 - Accent 5
+     */
     public static final int LIST_TABLE_4_ACCENT_5 = 360;
-    /// <summary>
-    /// List Table 5 Dark - Accent 5
-    /// </summary>
+    /**
+     * List Table 5 Dark - Accent 5
+     */
     public static final int LIST_TABLE_5_DARK_ACCENT_5 = 361;
-    /// <summary>
-    /// List Table 6 Colorful - Accent 5
-    /// </summary>
+    /**
+     * List Table 6 Colorful - Accent 5
+     */
     public static final int LIST_TABLE_6_COLORFUL_ACCENT_5 = 362;
-    /// <summary>
-    /// List Table 7 Colorful - Accent 5
-    /// </summary>
+    /**
+     * List Table 7 Colorful - Accent 5
+     */
     public static final int LIST_TABLE_7_COLORFUL_ACCENT_5 = 363;
-    /// <summary>
-    /// List Table 1 Light - Accent 6
-    /// </summary>
+    /**
+     * List Table 1 Light - Accent 6
+     */
     public static final int LIST_TABLE_1_LIGHT_ACCENT_6 = 364;
-    /// <summary>
-    /// List Table 2 - Accent 6
-    /// </summary>
+    /**
+     * List Table 2 - Accent 6
+     */
     public static final int LIST_TABLE_2_ACCENT_6 = 365;
-    /// <summary>
-    /// List Table 3 - Accent 6
-    /// </summary>
+    /**
+     * List Table 3 - Accent 6
+     */
     public static final int LIST_TABLE_3_ACCENT_6 = 366;
-    /// <summary>
-    /// List Table 4 - Accent 6
-    /// </summary>
+    /**
+     * List Table 4 - Accent 6
+     */
     public static final int LIST_TABLE_4_ACCENT_6 = 367;
-    /// <summary>
-    /// List Table 5 Dark - Accent 6
-    /// </summary>
+    /**
+     * List Table 5 Dark - Accent 6
+     */
     public static final int LIST_TABLE_5_DARK_ACCENT_6 = 368;
-    /// <summary>
-    /// List Table 6 Colorful - Accent 6
-    /// </summary>
+    /**
+     * List Table 6 Colorful - Accent 6
+     */
     public static final int LIST_TABLE_6_COLORFUL_ACCENT_6 = 369;
-    /// <summary>
-    /// List Table 7 Colorful - Accent 6
-    /// </summary>
+    /**
+     * List Table 7 Colorful - Accent 6
+     */
     public static final int LIST_TABLE_7_COLORFUL_ACCENT_6 = 370;
     //<<<<<<<< #endregion  New table styles
 
-    /// <summary>
-    /// The Mention style.
-    /// </summary>
+    /**
+     * The Mention style.
+     */
     public static final int MENTION = 372;
 
-    /// <summary>
-    /// The SmartHyperlink style.
-    /// </summary>
+    /**
+     * The SmartHyperlink style.
+     */
     public static final int SMART_HYPERLINK = 373;
 
-    /// <summary>
-    /// The Hashtag style.
-    /// </summary>
+    /**
+     * The Hashtag style.
+     */
     public static final int HASHTAG = 374;
 
-    /// <summary>
-    /// The UnresolvedMention style.
-    /// </summary>
+    /**
+     * The UnresolvedMention style.
+     */
     public static final int UNRESOLVED_MENTION = 375;
 
-    /// <summary>
-    /// A user defined style.
-    /// </summary>
+    /**
+     * A user defined style.
+     */
     public static final int USER = 0x0FFE;
-    /// <summary>
-    /// Reserved for internal use.
-    /// </summary>
+    /**
+     * Reserved for internal use.
+     */
     public static final int NIL = 0x2FFF;
     // WORDSCPP workaround - get rid of cyclic dependencies between StyleIdentifier and StyleIndex
     // Nil = StyleIndex.Nil

@@ -494,7 +494,7 @@ class ImageDataCore
             case FileFormat.GIF:
             case FileFormat.TIFF:
             case FileFormat.WEB_P:
-            // WORDSNET-3702 RK We no longer store BMP (DIB) in MS Word document directly because
+            // FIX 3702 RK We no longer store BMP (DIB) in MS Word document directly because
             // MS Word fails on some DIB formats (32 bit color for example). This code converts it to PNG.
             case FileFormat.BMP:
             // SVG is not directly supported in MS Word document, so return false here.

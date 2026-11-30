@@ -9,411 +9,413 @@ package com.aspose.words;
 
 // NOTE: FieldUtil.GetFieldType() should be updated after each change of this enum.
 
-/// <summary>
-/// Specifies Microsoft Word field types.
-/// </summary>
+/**
+ * Specifies Microsoft Word field types.
+ */
 public /*enum*/ final class FieldType
 {
     private FieldType(){}
     
-    /// <summary>
-    /// Field type is not specified or unknown.
-    /// </summary>
+    /**
+     * Field type is not specified or unknown.
+     */
     public static final int FIELD_NONE = 0;
-    /// <summary>
-    /// Specifies that the field was unable to be parsed.
-    /// </summary>
+    /**
+     * Specifies that the field was unable to be parsed.
+     */
     public static final int FIELD_CANNOT_PARSE = 1;
-    /// <summary>
-    /// Specifies the ADDIN field.
-    /// </summary>
+    /**
+     * Specifies the ADDIN field.
+     */
     public static final int FIELD_ADDIN = 81;
-    /// <summary>
-    /// Specifies the ADDRESSBLOCK field.
-    /// </summary>
+    /**
+     * Specifies the ADDRESSBLOCK field.
+     */
     public static final int FIELD_ADDRESS_BLOCK = 93;
-    /// <summary>
-    /// Specifies the ADVANCE field.
-    /// </summary>
+    /**
+     * Specifies the ADVANCE field.
+     */
     public static final int FIELD_ADVANCE = 84;
-    /// <summary>
-    /// Specifies the ASK field.
-    /// </summary>
+    /**
+     * Specifies the ASK field.
+     */
     public static final int FIELD_ASK = 38;
-    /// <summary>
-    /// Specifies the AUTHOR field.
-    /// </summary>
+    /**
+     * Specifies the AUTHOR field.
+     */
     public static final int FIELD_AUTHOR = 17;
-    /// <summary>
-    /// Specifies the AUTONUM field.
-    /// </summary>
+    /**
+     * Specifies the AUTONUM field.
+     */
     public static final int FIELD_AUTO_NUM = 54;
-    /// <summary>
-    /// Specifies the AUTONUMLGL field.
-    /// </summary>
+    /**
+     * Specifies the AUTONUMLGL field.
+     */
     public static final int FIELD_AUTO_NUM_LEGAL = 53;
-    /// <summary>
-    /// Specifies the AUTONUMOUT field.
-    /// </summary>
+    /**
+     * Specifies the AUTONUMOUT field.
+     */
     public static final int FIELD_AUTO_NUM_OUTLINE = 52;
-    /// <summary>
-    /// Specifies the AUTOTEXT field.
-    /// </summary>
+    /**
+     * Specifies the AUTOTEXT field.
+     */
     public static final int FIELD_AUTO_TEXT = 79;
-    /// <summary>
-    /// Specifies the AUTOTEXTLIST field.
-    /// </summary>
+    /**
+     * Specifies the AUTOTEXTLIST field.
+     */
     public static final int FIELD_AUTO_TEXT_LIST = 89;
-    /// <summary>
-    /// Specifies the BARCODE field.
-    /// </summary>
+    /**
+     * Specifies the BARCODE field.
+     */
     public static final int FIELD_BARCODE = 63;
-    /// <summary>
-    /// Specifies the BIBLIOGRAPHY field.
-    /// </summary>
+    /**
+     * Specifies the BIBLIOGRAPHY field.
+     */
     public static final int FIELD_BIBLIOGRAPHY = 100500;
-    /// <summary>
-    /// Specifies the BIDIOUTLINE field.
-    /// </summary>
+    /**
+     * Specifies the BIDIOUTLINE field.
+     */
     public static final int FIELD_BIDI_OUTLINE = 92;
-    /// <summary>
-    /// Specifies the CITATION field.
-    /// </summary>
+    /**
+     * Specifies the CITATION field.
+     */
     public static final int FIELD_CITATION = 1980;
-    /// <summary>
-    /// Specifies the COMMENTS field.
-    /// </summary>
+    /**
+     * Specifies the COMMENTS field.
+     */
     public static final int FIELD_COMMENTS = 19;
-    /// <summary>
-    /// Specifies the COMPARE field.
-    /// </summary>
+    /**
+     * Specifies the COMPARE field.
+     */
     public static final int FIELD_COMPARE = 80;
-    /// <summary>
-    /// Specifies the CREATEDATE field.
-    /// </summary>
+    /**
+     * Specifies the CREATEDATE field.
+     */
     public static final int FIELD_CREATE_DATE = 21;
-    /// <summary>
-    /// Specifies the DATA field.
-    /// </summary>
+    /**
+     * Specifies the DATA field.
+     */
     public static final int FIELD_DATA = 40;
-    /// <summary>
-    /// Specifies the DATABASE field.
-    /// </summary>
+    /**
+     * Specifies the DATABASE field.
+     */
     public static final int FIELD_DATABASE = 78;
-    /// <summary>
-    /// Specifies the DATE field.
-    /// </summary>
+    /**
+     * Specifies the DATE field.
+     */
     public static final int FIELD_DATE = 31;
-    /// <summary>
-    /// Specifies the DDE field.
-    /// </summary>
+    /**
+     * Specifies the DDE field.
+     */
     public static final int FIELD_DDE = 45;
-    /// <summary>
-    /// Specifies the DISPLAYBARCODE field.
-    /// </summary>
+    /**
+     * Specifies the DISPLAYBARCODE field.
+     */
     public static final int FIELD_DISPLAY_BARCODE = 6301;
-    /// <summary>
-    /// Specifies the MERGEBARCODE field.
-    /// </summary>
+    /**
+     * Specifies the MERGEBARCODE field.
+     */
     public static final int FIELD_MERGE_BARCODE = 6302;
-    /// <summary>
-    /// Specifies the DDEAUTO field.
-    /// </summary>
+    /**
+     * Specifies the DDEAUTO field.
+     */
     public static final int FIELD_DDE_AUTO = 46;
-    /// <summary>
-    /// Specifies the DOCPROPERTY field.
-    /// </summary>
+    /**
+     * Specifies the DOCPROPERTY field.
+     */
     public static final int FIELD_DOC_PROPERTY = 85;
-    /// <summary>
-    /// Specifies the DOCVARIABLE field.
-    /// </summary>
+    /**
+     * Specifies the DOCVARIABLE field.
+     */
     public static final int FIELD_DOC_VARIABLE = 64;
-    /// <summary>
-    /// Specifies the EDITTIME field.
-    /// </summary>
+    /**
+     * Specifies the EDITTIME field.
+     */
     public static final int FIELD_EDIT_TIME = 25;
-    /// <summary>
-    /// Specifies the EMBED field.
-    /// </summary>
+    /**
+     * Specifies the EMBED field.
+     */
     public static final int FIELD_EMBED = 58;
-    /// <summary>
-    /// Specifies the EQ field.
-    /// </summary>
+    /**
+     * Specifies the EQ field.
+     */
     public static final int FIELD_EQUATION = 49;
-    /// <summary>
-    /// Specifies the FILENAME field.
-    /// </summary>
+    /**
+     * Specifies the FILENAME field.
+     */
     public static final int FIELD_FILE_NAME = 29;
-    /// <summary>
-    /// Specifies the FILESIZE field.
-    /// </summary>
+    /**
+     * Specifies the FILESIZE field.
+     */
     public static final int FIELD_FILE_SIZE = 69;
-    /// <summary>
-    /// Specifies the FILLIN field.
-    /// </summary>
+    /**
+     * Specifies the FILLIN field.
+     */
     public static final int FIELD_FILL_IN = 39;
-    /// <summary>
-    /// Specifies the FOOTNOTEREF field.
-    /// </summary>
+    /**
+     * Specifies the FOOTNOTEREF field.
+     */
     public static final int FIELD_FOOTNOTE_REF = 5;
-    /// <summary>
-    /// Specifies the FORMCHECKBOX field.
-    /// </summary>
+    /**
+     * Specifies the FORMCHECKBOX field.
+     */
     public static final int FIELD_FORM_CHECK_BOX = 71;
-    /// <summary>
-    /// Specifies the FORMDROPDOWN field.
-    /// </summary>
+    /**
+     * Specifies the FORMDROPDOWN field.
+     */
     public static final int FIELD_FORM_DROP_DOWN = 83;
-    /// <summary>
-    /// Specifies the FORMTEXT field.
-    /// </summary>
+    /**
+     * Specifies the FORMTEXT field.
+     */
     public static final int FIELD_FORM_TEXT_INPUT = 70;
-    /// <summary>
-    /// Specifies the = (formula) field.
-    /// </summary>
+    /**
+     * Specifies the = (formula) field.
+     */
     public static final int FIELD_FORMULA = 34;
-    /// <summary>
-    /// Specifies the GREETINGLINE field.
-    /// </summary>
+    /**
+     * Specifies the GREETINGLINE field.
+     */
     public static final int FIELD_GREETING_LINE = 94;
-    /// <summary>
-    /// Specifies the GLOSSARY field.
-    /// </summary>
+    /**
+     * Specifies the GLOSSARY field.
+     */
     public static final int FIELD_GLOSSARY = 47;
-    /// <summary>
-    /// Specifies the GOTOBUTTON field.
-    /// </summary>
+    /**
+     * Specifies the GOTOBUTTON field.
+     */
     public static final int FIELD_GO_TO_BUTTON = 50;
-    /// <summary>
-    /// Specifies the field that represents an HTML control.
-    /// </summary>
+    /**
+     * Specifies the field that represents an HTML control.
+     */
     public static final int FIELD_HTML_ACTIVE_X = 91;
-    /// <summary>
-    /// Specifies the HYPERLINK field.
-    /// </summary>
+    /**
+     * Specifies the HYPERLINK field.
+     */
     public static final int FIELD_HYPERLINK = 88;
-    /// <summary>
-    /// Specifies the IF field.
-    /// </summary>
+    /**
+     * Specifies the IF field.
+     */
     public static final int FIELD_IF = 7;
-    /// <summary>
-    /// Specifies the INCLUDE field.
-    /// </summary>
+    /**
+     * Specifies the INCLUDE field.
+     */
     public static final int FIELD_INCLUDE = 36;
-    /// <summary>
-    /// Specifies the INCLUDEPICTURE field.
-    /// </summary>
+    /**
+     * Specifies the INCLUDEPICTURE field.
+     */
     public static final int FIELD_INCLUDE_PICTURE = 67;
-    /// <summary>
-    /// Specifies the INCLUDETEXT field.
-    /// </summary>
+    /**
+     * Specifies the INCLUDETEXT field.
+     */
     public static final int FIELD_INCLUDE_TEXT = 68;
-    /// <summary>
-    /// Specifies the INDEX field.
-    /// </summary>
+    /**
+     * Specifies the INDEX field.
+     */
     public static final int FIELD_INDEX = 8;
-    /// <summary>
-    /// Specifies the XE field.
-    /// </summary>
+    /**
+     * Specifies the XE field.
+     */
     public static final int FIELD_INDEX_ENTRY = 4;
-    /// <summary>
-    /// Specifies the INFO field.
-    /// </summary>
+    /**
+     * Specifies the INFO field.
+     */
     public static final int FIELD_INFO = 14;
-    /// <summary>
-    /// Specifies the IMPORT field.
-    /// </summary>
+    /**
+     * Specifies the IMPORT field.
+     */
     public static final int FIELD_IMPORT = 55;
-    /// <summary>
-    /// Specifies the KEYWORDS field.
-    /// </summary>
+    /**
+     * Specifies the KEYWORDS field.
+     */
     public static final int FIELD_KEYWORD = 18;
-    /// <summary>
-    /// Specifies the LASTSAVEDBY field.
-    /// </summary>
+    /**
+     * Specifies the LASTSAVEDBY field.
+     */
     public static final int FIELD_LAST_SAVED_BY = 20;
-    /// <summary>
-    /// Specifies the LINK field.
-    /// </summary>
+    /**
+     * Specifies the LINK field.
+     */
     public static final int FIELD_LINK = 56;
-    /// <summary>
-    /// Specifies the LISTNUM field.
-    /// </summary>
+    /**
+     * Specifies the LISTNUM field.
+     */
     public static final int FIELD_LIST_NUM = 90;
     // <summary>
     // Undocumented.
     // </summary>
     // FieldMacro = 76,
-    /// <summary>
-    /// Specifies the MACROBUTTON field.
-    /// </summary>
+    /**
+     * Specifies the MACROBUTTON field.
+     */
     public static final int FIELD_MACRO_BUTTON = 51;
-    /// <summary>
-    /// Specifies the MERGEFIELD field.
-    /// </summary>
+    /**
+     * Specifies the MERGEFIELD field.
+     */
     public static final int FIELD_MERGE_FIELD = 59;
-    /// <summary>
-    /// Specifies the MERGEREC field.
-    /// </summary>
+    /**
+     * Specifies the MERGEREC field.
+     */
     public static final int FIELD_MERGE_REC = 44;
-    /// <summary>
-    /// Specifies the MERGESEQ field.
-    /// </summary>
+    /**
+     * Specifies the MERGESEQ field.
+     */
     public static final int FIELD_MERGE_SEQ = 75;
-    /// <summary>
-    /// Specifies the NEXT field.
-    /// </summary>
+    /**
+     * Specifies the NEXT field.
+     */
     public static final int FIELD_NEXT = 41;
-    /// <summary>
-    /// Specifies the NEXTIF field.
-    /// </summary>
+    /**
+     * Specifies the NEXTIF field.
+     */
     public static final int FIELD_NEXT_IF = 42;
-    /// <summary>
-    /// Specifies the NOTEREF field.
-    /// </summary>
+    /**
+     * Specifies the NOTEREF field.
+     */
     public static final int FIELD_NOTE_REF = 72;
-    /// <summary>
-    /// Specifies the NUMCHARS field.
-    /// </summary>
+    /**
+     * Specifies the NUMCHARS field.
+     */
     public static final int FIELD_NUM_CHARS = 28;
-    /// <summary>
-    /// Specifies the NUMPAGES field.
-    /// </summary>
+    /**
+     * Specifies the NUMPAGES field.
+     */
     public static final int FIELD_NUM_PAGES = 26;
-    /// <summary>
-    /// Specifies the NUMWORDS field.
-    /// </summary>
+    /**
+     * Specifies the NUMWORDS field.
+     */
     public static final int FIELD_NUM_WORDS = 27;
-    /// <summary>
-    /// <p>Specifies the OCX field.</p>
-    /// <p>Normally, Aspose.Words will represent an ActiveX control as a
-    /// <see cref="Aspose.Words.Drawing.Shape"/> object, but for some documents, where a control does
-    /// not have data and/or seems to be invalid, it will be represented as a field.</p>
-    /// </summary>
+    /**
+     * <p>
+     * Specifies the OCX field.
+     * </p>
+     * <p>
+     * Normally, Aspose.Words will represent an ActiveX control as a {@link com.aspose.words.Shape} object, but for some documents, where a control does not have data and/or seems to be invalid, it will be represented as a field.
+     * </p>
+     */
     public static final int FIELD_OCX = 87;
-    /// <summary>
-    /// Specifies the PAGE field.
-    /// </summary>
+    /**
+     * Specifies the PAGE field.
+     */
     public static final int FIELD_PAGE = 33;
-    /// <summary>
-    /// Specifies the PAGEREF field.
-    /// </summary>
+    /**
+     * Specifies the PAGEREF field.
+     */
     public static final int FIELD_PAGE_REF = 37;
-    /// <summary>
-    /// Specifies the PRINT field.
-    /// </summary>
+    /**
+     * Specifies the PRINT field.
+     */
     public static final int FIELD_PRINT = 48;
-    /// <summary>
-    /// Specifies the PRINTDATE field.
-    /// </summary>
+    /**
+     * Specifies the PRINTDATE field.
+     */
     public static final int FIELD_PRINT_DATE = 23;
-    /// <summary>
-    /// Specifies the PRIVATE field.
-    /// </summary>
+    /**
+     * Specifies the PRIVATE field.
+     */
     public static final int FIELD_PRIVATE = 77;
-    /// <summary>
-    /// Specifies the QUOTE field.
-    /// </summary>
+    /**
+     * Specifies the QUOTE field.
+     */
     public static final int FIELD_QUOTE = 35;
-    /// <summary>
-    /// Specifies the REF field.
-    /// </summary>
+    /**
+     * Specifies the REF field.
+     */
     public static final int FIELD_REF = 3;
-    /// <summary>
-    /// Specifies that the field represents a REF field where the keyword has been omitted.
-    /// </summary>
+    /**
+     * Specifies that the field represents a REF field where the keyword has been omitted.
+     */
     public static final int FIELD_REF_NO_KEYWORD = 2;
-    /// <summary>
-    /// Specifies the RD field.
-    /// </summary>
+    /**
+     * Specifies the RD field.
+     */
     public static final int FIELD_REF_DOC = 11;
-    /// <summary>
-    /// Specifies the REVNUM field.
-    /// </summary>
+    /**
+     * Specifies the REVNUM field.
+     */
     public static final int FIELD_REVISION_NUM = 24;
-    /// <summary>
-    /// Specifies the SAVEDATE field.
-    /// </summary>
+    /**
+     * Specifies the SAVEDATE field.
+     */
     public static final int FIELD_SAVE_DATE = 22;
-    /// <summary>
-    /// Specifies the SECTION field.
-    /// </summary>
+    /**
+     * Specifies the SECTION field.
+     */
     public static final int FIELD_SECTION = 65;
-    /// <summary>
-    /// Specifies the SECTIONPAGES field.
-    /// </summary>
+    /**
+     * Specifies the SECTIONPAGES field.
+     */
     public static final int FIELD_SECTION_PAGES = 66;
-    /// <summary>
-    /// Specifies the SEQ field.
-    /// </summary>
+    /**
+     * Specifies the SEQ field.
+     */
     public static final int FIELD_SEQUENCE = 12;
-    /// <summary>
-    /// Specifies the SET field.
-    /// </summary>
+    /**
+     * Specifies the SET field.
+     */
     public static final int FIELD_SET = 6;
-    /// <summary>
-    /// Specifies the SHAPE field.
-    /// </summary>
+    /**
+     * Specifies the SHAPE field.
+     */
     public static final int FIELD_SHAPE = 95;
-    /// <summary>
-    /// Specifies the SKIPIF field.
-    /// </summary>
+    /**
+     * Specifies the SKIPIF field.
+     */
     public static final int FIELD_SKIP_IF = 43;
-    /// <summary>
-    /// Specifies the STYLEREF field.
-    /// </summary>
+    /**
+     * Specifies the STYLEREF field.
+     */
     public static final int FIELD_STYLE_REF = 10;
-    /// <summary>
-    /// Specifies the SUBJECT field.
-    /// </summary>
+    /**
+     * Specifies the SUBJECT field.
+     */
     public static final int FIELD_SUBJECT = 16;
     // <summary>
     // Undocumented.
     // </summary>
     // FieldSubscriber = 82,
-    /// <summary>
-    /// Specifies the SYMBOL field.
-    /// </summary>
+    /**
+     * Specifies the SYMBOL field.
+     */
     public static final int FIELD_SYMBOL = 57;
-    /// <summary>
-    /// Specifies the TEMPLATE field.
-    /// </summary>
+    /**
+     * Specifies the TEMPLATE field.
+     */
     public static final int FIELD_TEMPLATE = 30;
-    /// <summary>
-    /// Specifies the TIME field.
-    /// </summary>
+    /**
+     * Specifies the TIME field.
+     */
     public static final int FIELD_TIME = 32;
-    /// <summary>
-    /// Specifies the TITLE field.
-    /// </summary>
+    /**
+     * Specifies the TITLE field.
+     */
     public static final int FIELD_TITLE = 15;
-    /// <summary>
-    /// Specifies the TOA field.
-    /// </summary>
+    /**
+     * Specifies the TOA field.
+     */
     public static final int FIELD_TOA = 73;
-    /// <summary>
-    /// Specifies the TA field.
-    /// </summary>
+    /**
+     * Specifies the TA field.
+     */
     public static final int FIELD_TOA_ENTRY = 74;
-    /// <summary>
-    /// Specifies the TOC field.
-    /// </summary>
+    /**
+     * Specifies the TOC field.
+     */
     public static final int FIELD_TOC = 13;
-    /// <summary>
-    /// Specifies the TC field.
-    /// </summary>
+    /**
+     * Specifies the TC field.
+     */
     public static final int FIELD_TOC_ENTRY = 9;
-    /// <summary>
-    /// Specifies the USERADDRESS field.
-    /// </summary>
+    /**
+     * Specifies the USERADDRESS field.
+     */
     public static final int FIELD_USER_ADDRESS = 62;
-    /// <summary>
-    /// Specifies the USERINITIALS field.
-    /// </summary>
+    /**
+     * Specifies the USERINITIALS field.
+     */
     public static final int FIELD_USER_INITIALS = 61;
-    /// <summary>
-    /// Specifies the USERNAME field.
-    /// </summary>
+    /**
+     * Specifies the USERNAME field.
+     */
     public static final int FIELD_USER_NAME = 60;
     
     /// <summary>

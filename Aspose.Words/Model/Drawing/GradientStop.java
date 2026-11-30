@@ -10,18 +10,24 @@ import com.aspose.ArgumentUtil;
 import com.aspose.DrColor;
 
 
-/// <summary>
-/// Represents one gradient stop.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-graphic-elements/">Working with Graphic Elements</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents one gradient stop.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-graphic-elements/">
+ * Working with Graphic Elements
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class GradientStop
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="GradientStop" /> class.
-    /// </summary>
-    /// <param name="color">Represents the color of the gradient stop.</param>
-    /// <param name="position">Represents the position of a stop within
-    /// the gradient expressed as a percent in range 0.0 to 1.0.</param>
+    /**
+     * Initializes a new instance of the {@link com.aspose.words.GradientStop} class.
+     *
+     * @param color Represents the color of the gradient stop.
+     * @param position Represents the position of a stop within the gradient expressed as a percent in range 0.0 to 1.0.
+     */
     public GradientStop(Color color, double position)
     {
         ArgumentUtil.checkNotNull(color, "Color");
@@ -31,14 +37,13 @@ public class GradientStop
         mDmlGradientStop = new DmlGradientStop(position, dmlColor);
     }
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="GradientStop" /> class.
-    /// </summary>
-    /// <param name="color">Represents the color of the gradient stop.</param>
-    /// <param name="position">Represents the position of a stop within
-    /// the gradient expressed as a percent in range 0.0 to 1.0.</param>
-    /// <param name="transparency">Represents the transparency of a stop within
-    /// the gradient expressed as a percent in range 0.0 to 1.0.</param>
+    /**
+     * Initializes a new instance of the {@link com.aspose.words.GradientStop} class.
+     *
+     * @param color Represents the color of the gradient stop.
+     * @param position Represents the position of a stop within the gradient expressed as a percent in range 0.0 to 1.0.
+     * @param transparency Represents the transparency of a stop within the gradient expressed as a percent in range 0.0 to 1.0.
+     */
     public GradientStop(Color color, double position, double transparency)
     {
     	this(color, position);
@@ -59,9 +64,9 @@ public class GradientStop
         mParentCollection = parentCollection;
     }
 
-    /// <summary>
-    /// Removes the gradient stop from the parent <see cref="GradientStopCollection"/>.
-    /// </summary>
+    /**
+     * Removes the gradient stop from the parent {@link com.aspose.words.GradientStopCollection}.
+     */
     public void remove()
     {
         if (getParentCollection() == null)
@@ -71,39 +76,55 @@ public class GradientStop
     }
 
 
-    /// <summary>
-    /// Gets or sets a value representing the color of the gradient stop.
-    /// </summary>
+    /**
+     * Gets a value representing the color of the gradient stop.
+     *
+     * @return A value representing the color of the gradient stop.
+     */
     public Color getColor()
     {
         return getDrColor().toColorFixAlpha().toNativeColor();
     }
+    /**
+     * Sets a value representing the color of the gradient stop.
+     *
+     * @param value A value representing the color of the gradient stop.
+     */
     public void setColor(Color value)
     {
         ArgumentUtil.checkNotNull(value, "Color");
         getDmlGradientStop().setColor(DmlColor.createFromDrColor(DrColor.fromNativeColor(value)));
     }
 
-    /// <summary>
-    /// Gets a value representing the color of the gradient stop without any modifiers.
-    /// </summary>
+    /**
+     * Gets a value representing the color of the gradient stop without any modifiers.
+     *
+     * @return A value representing the color of the gradient stop without any modifiers.
+     */
     public Color getBaseColor() { return getDmlColor().createUnmodifiedDrColor(mThemeProvider).toColorFixAlpha().toNativeColor(); }
 
-    /// <summary>
-    /// Gets or sets a value representing the position of a stop within the gradient
-    /// expressed as a percent in range 0.0 to 1.0.
-    /// </summary>
+    /**
+     * Gets a value representing the position of a stop within the gradient expressed as a percent in range 0.0 to 1.0.
+     *
+     * @return A value representing the position of a stop within the gradient expressed as a percent in range 0.0 to 1.0.
+     */
     public double getPosition() { return getDmlGradientStop().getPosition(); }
+    /**
+     * Sets a value representing the position of a stop within the gradient expressed as a percent in range 0.0 to 1.0.
+     *
+     * @param value A value representing the position of a stop within the gradient expressed as a percent in range 0.0 to 1.0.
+     */
     public void setPosition(double value)
     {
         ArgumentUtil.checkRangeInclusive(value, 0.0, 1.0, "Position");
         getDmlGradientStop().setPosition(value);
     }
 
-    /// <summary>
-    /// Gets or sets a value representing the transparency of the gradient fill
-    /// expressed as a percent in range 0.0 to 1.0.
-    /// </summary>
+    /**
+     * Gets a value representing the transparency of the gradient fill expressed as a percent in range 0.0 to 1.0.
+     *
+     * @return A value representing the transparency of the gradient fill expressed as a percent in range 0.0 to 1.0.
+     */
     public double getTransparency()
     {
         if (getParentCollection() != null)
@@ -111,6 +132,11 @@ public class GradientStop
 
         return (getDmlColor().getAlpha() == null) ? 0.0 : getDmlColor().getAlpha().getValue();
     }
+    /**
+     * Sets a value representing the transparency of the gradient fill expressed as a percent in range 0.0 to 1.0.
+     *
+     * @param value A value representing the transparency of the gradient fill expressed as a percent in range 0.0 to 1.0.
+     */
     public void setTransparency(double value)
     {
         ArgumentUtil.checkRangeInclusive(value, 0.0, 1.0, "Transparency");

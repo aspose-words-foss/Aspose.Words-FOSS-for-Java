@@ -8,60 +8,56 @@ package com.aspose.words;
 import java.util.Set;
 
 
-/// <summary>
-/// Specifies the type of a warning that is issued by Aspose.Words during document loading or saving.
-/// </summary>
+/**
+ * Specifies the type of a warning that is issued by Aspose.Words during document loading or saving.
+ */
 public /*enum*/ final class WarningType
 {
     private WarningType(){}
     
-    /// <summary>
-    /// Some text/char/image or other data will be missing from either the document tree following load, 
-    /// or from the created document following save.
-    /// </summary>
+    /**
+     * Some text/char/image or other data will be missing from either the document tree following load, or from the created document following save.
+     */
     public static final int DATA_LOSS_CATEGORY = 0x000000FF;
-    /// <summary>
-    /// Generic data loss, no specific code.
-    /// </summary>
+    /**
+     * Generic data loss, no specific code.
+     */
     public static final int DATA_LOSS = 0x00000001;
-    /// <summary>
-    /// The resulting document or a particular location in it might look substantially different 
-    /// compared to the original document.
-    /// </summary>
+    /**
+     * The resulting document or a particular location in it might look substantially different compared to the original document.
+     */
     public static final int MAJOR_FORMATTING_LOSS_CATEGORY = 0x0000FF00;
-    /// <summary>
-    /// Generic major formatting loss, no specific code.
-    /// </summary>
+    /**
+     * Generic major formatting loss, no specific code.
+     */
     public static final int MAJOR_FORMATTING_LOSS = 0x00000100;
-    /// <summary>
-    /// The resulting document or a particular location in it might look somewhat different compared 
-    /// to the original document.
-    /// </summary>
+    /**
+     * The resulting document or a particular location in it might look somewhat different compared to the original document.
+     */
     public static final int MINOR_FORMATTING_LOSS_CATEGORY = 0x00FF0000;
-    /// <summary>
-    /// Generic minor formatting loss, no specific code.
-    /// </summary>
+    /**
+     * Generic minor formatting loss, no specific code.
+     */
     public static final int MINOR_FORMATTING_LOSS = 0x00010000;
-    /// <summary>
-    /// Font has been substituted.
-    /// </summary>
+    /**
+     * Font has been substituted.
+     */
     public static final int FONT_SUBSTITUTION = 0x00020000;
-    /// <summary>
-    /// Loss of embedded font information during document saving.
-    /// </summary>
+    /**
+     * Loss of embedded font information during document saving.
+     */
     public static final int FONT_EMBEDDING = 0x00040000;
-    /// <summary>
-    /// Some content in the source document could not be recognized (i.e. is unsupported), this may or may not 
-    /// cause issues or result in data/formatting loss. 
-    /// </summary>
+    /**
+     * Some content in the source document could not be recognized (i.e. is unsupported), this may or may not cause issues or result in data/formatting loss.
+     */
     public static final int UNEXPECTED_CONTENT_CATEGORY = 0x0F000000;
-    /// <summary>
-    /// Generic unexpected content, no specific code.
-    /// </summary>
+    /**
+     * Generic unexpected content, no specific code.
+     */
     public static final int UNEXPECTED_CONTENT = 0x01000000;
-    /// <summary>
-    /// Advises of a potential problem or suggests an improvement.
-    /// </summary>
+    /**
+     * Advises of a potential problem or suggests an improvement.
+     */
     public static final int HINT = 0x10000000;
     
     /// <summary>

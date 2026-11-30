@@ -6,27 +6,28 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Allows the user to specify what happens to the current match during a replace operation.
-/// </summary>
-/// <seealso cref="IReplacingCallback"/>
-/// <seealso cref="Range"/>
-/// <seealso cref="Range.Replace(string, string, FindReplaceOptions)"/>
+/**
+ * Allows the user to specify what happens to the current match during a replace operation.
+ *
+ * @see com.aspose.words.IReplacingCallback
+ * @see com.aspose.words.Range
+ * @see com.aspose.words.Range#replace(java.lang.String, java.lang.String, com.aspose.words.FindReplaceOptions)
+ */
 public /*enum*/ final class ReplaceAction
 {
     private ReplaceAction(){}
     
-    /// <summary>
-    /// Replace the current match.
-    /// </summary>
+    /**
+     * Replace the current match.
+     */
     public static final int REPLACE = 0;
-    /// <summary>
-    /// Skip the current match.
-    /// </summary>
+    /**
+     * Skip the current match.
+     */
     public static final int SKIP = 1;
-    /// <summary>
-    /// Terminate the replace operation.
-    /// </summary>
+    /**
+     * Terminate the replace operation.
+     */
     public static final int STOP = 2;
     
     /// <summary>

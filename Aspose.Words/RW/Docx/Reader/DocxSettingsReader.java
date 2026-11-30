@@ -1004,7 +1004,7 @@ import com.aspose.LocaleConverter;
             }
             else if ("docVars".equals(xmlReader.getLocalName()))
             {
-                // WORDSNET-6248 Nested 'docVars' elements. 
+                // FIX 6248. Nested 'docVars' elements. 
                 // MS Word loads file successfully and has access to variables so we have to read it.
                 readVars(xmlReader, vars);
             }
@@ -1073,7 +1073,7 @@ import com.aspose.LocaleConverter;
                 case /*"footnote"*/229:
                 case /*"endnote"*/230:
                 {
-                    // WORDSNET-16479 Notify customer that footnote/endnote part is missing.
+                    // FIX 16479. Notify customer that footnote/endnote part is missing.
                     String relType = ("footnote".equals(xmlReader.getLocalName()))
                         ? reader.getRelTypes().getFootnotes()
                         : reader.getRelTypes().getEndnotes();

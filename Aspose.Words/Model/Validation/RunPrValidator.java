@@ -47,7 +47,7 @@ class RunPrValidator extends RunPrCollectorBase
         {
             collectFontNames(runPr);
 
-            // WORDSNET-9373 Collect font names also inside format revisions.
+            // FIX 9373. Collect font names also inside format revisions.
             if (runPr.hasFormatRevision())
                 collectFontNames((RunPr)runPr.getFormatRevision().getRevPr());
         }

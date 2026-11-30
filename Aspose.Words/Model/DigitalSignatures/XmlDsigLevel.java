@@ -6,27 +6,36 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the level of a digital signature based on XML-DSig standard.
-/// </summary>
+/**
+ * Specifies the level of a digital signature based on XML-DSig standard.
+ */
 public /*enum*/ final class XmlDsigLevel
 {
     private XmlDsigLevel(){}
     
-    /// <summary>
-    /// Specifies XML-DSig signature level.
-    /// </summary>
-    /// <remarks>
-    /// A simple digital signature that should not be trusted after its signing certificate expires.
-    /// </remarks>
+    /**
+     * Specifies XML-DSig signature level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * A simple digital signature that should not be trusted after its signing certificate expires.
+     * </p>
+     */
     public static final int XML_D_SIG = 0;
-    /// <summary>
-    /// Specifies XAdES-EPES signature level.
-    /// </summary>
-    /// <remarks>
-    /// Adds information about the signing certificate to the XML-DSig signature.
-    /// A malicious user cannot switch the signing certificate for another certificate with the same public/private key.
-    /// </remarks>
+    /**
+     * Specifies XAdES-EPES signature level.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Adds information about the signing certificate to the XML-DSig signature. A malicious user cannot switch the signing certificate for another certificate with the same public/private key.
+     * </p>
+     */
     public static final int X_AD_ES_EPES = 1;
     
     /// <summary>

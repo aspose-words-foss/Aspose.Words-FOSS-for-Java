@@ -9,10 +9,16 @@ import com.aspose.ArgumentUtil;
 import com.aspose.StringToObjDictionary;
 
 
-/// <summary>
-/// Represents the scaling options of the axis.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents the scaling options of the axis.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class AxisScaling implements IDmlExtensionListSource, Cloneable
 {
     /// <summary>
@@ -36,27 +42,78 @@ public class AxisScaling implements IDmlExtensionListSource, Cloneable
         mType = AxisScaleType.LOGARITHMIC;
     }
 
-    /// <summary>
-    /// Gets or sets scaling type of the axis.
-    /// </summary>
-    /// <remarks>
-    /// The <see cref="AxisScaleType.Linear"/> value is the only that is allowed in MS Office 2016 new charts.
-    /// </remarks>
+    /**
+     * Gets scaling type of the axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The {@link com.aspose.words.AxisScaleType#LINEAR} value is the only that is allowed in MS Office 2016 new charts.
+     * </p>
+     *
+     * @return Scaling type of the axis. The returned value is one of {@link com.aspose.words.AxisScaleType} constants.
+     */
     public /*AxisScaleType*/int getType() { return mType; }
+    /**
+     * Sets scaling type of the axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The {@link com.aspose.words.AxisScaleType#LINEAR} value is the only that is allowed in MS Office 2016 new charts.
+     * </p>
+     *
+     * @param value Scaling type of the axis. The value must be one of {@link com.aspose.words.AxisScaleType} constants.
+     */
     public void setType(/*AxisScaleType*/int value) { mType = value; }
 
-    /// <summary>
-    /// Gets or sets the logarithmic base for a logarithmic axis.
-    /// </summary>
-    /// <remarks>
-    /// <para>The property is not supported by MS Office 2016 new charts.</para>
-    /// <para>Valid range of a floating point value is greater than or equal to 2 and less than or 
-    /// equal to 1000. The property has effect only if <see cref="Type"/> is set to 
-    /// <see cref="AxisScaleType.Logarithmic"/>.</para>
-    /// <para>Setting this property sets the <see cref="Type"/> property to <see cref="AxisScaleType.Logarithmic"/>.
-    /// </para>
-    /// </remarks>
+    /**
+     * Gets the logarithmic base for a logarithmic axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The property is not supported by MS Office 2016 new charts.
+     * </p>
+     * <p>
+     * Valid range of a floating point value is greater than or equal to 2 and less than or equal to 1000. The property has effect only if {@link com.aspose.words.AxisScaling#getType()} / {@link com.aspose.words.AxisScaling#setType(int)} is set to {@link com.aspose.words.AxisScaleType#LOGARITHMIC}.
+     * </p>
+     * <p>
+     * Setting this property sets the {@link com.aspose.words.AxisScaling#getType()} / {@link com.aspose.words.AxisScaling#setType(int)} property to {@link com.aspose.words.AxisScaleType#LOGARITHMIC}.
+     * </p>
+     * </p>
+     *
+     * @return The logarithmic base for a logarithmic axis.
+     */
     public double getLogBase() { return mLogBase; }
+    /**
+     * Sets the logarithmic base for a logarithmic axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The property is not supported by MS Office 2016 new charts.
+     * </p>
+     * <p>
+     * Valid range of a floating point value is greater than or equal to 2 and less than or equal to 1000. The property has effect only if {@link com.aspose.words.AxisScaling#getType()} / {@link com.aspose.words.AxisScaling#setType(int)} is set to {@link com.aspose.words.AxisScaleType#LOGARITHMIC}.
+     * </p>
+     * <p>
+     * Setting this property sets the {@link com.aspose.words.AxisScaling#getType()} / {@link com.aspose.words.AxisScaling#setType(int)} property to {@link com.aspose.words.AxisScaleType#LOGARITHMIC}.
+     * </p>
+     * </p>
+     *
+     * @param value The logarithmic base for a logarithmic axis.
+     */
     public void setLogBase(double value)
     {
         ArgumentUtil.checkRangeInclusive(value, 2.0, 1000.0, "value");
@@ -64,26 +121,66 @@ public class AxisScaling implements IDmlExtensionListSource, Cloneable
         mType = AxisScaleType.LOGARITHMIC;
     }
 
-    /// <summary>
-    /// Gets or sets minimum value of the axis.
-    /// </summary>
-    /// <remarks>
-    /// The default value is "auto".
-    /// </remarks>
+    /**
+     * Gets minimum value of the axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is "auto".
+     * </p>
+     *
+     * @return Minimum value of the axis.
+     */
     public AxisBound getMinimum() { return mMinimum != null ? mMinimum : AxisBound.AUTO; }
+    /**
+     * Sets minimum value of the axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is "auto".
+     * </p>
+     *
+     * @param value Minimum value of the axis.
+     */
     public void setMinimum(AxisBound value)
     {
         ArgumentUtil.checkNotNull(value, "value");
         mMinimum = value;
     }
 
-    /// <summary>
-    /// Gets or sets the maximum value of the axis.
-    /// </summary>
-    /// <remarks>
-    /// The default value is "auto".
-    /// </remarks>
+    /**
+     * Gets the maximum value of the axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is "auto".
+     * </p>
+     *
+     * @return The maximum value of the axis.
+     */
     public AxisBound getMaximum() { return mMaximum != null ? mMaximum : AxisBound.AUTO; }
+    /**
+     * Sets the maximum value of the axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is "auto".
+     * </p>
+     *
+     * @param value The maximum value of the axis.
+     */
     public void setMaximum(AxisBound value)
     {
         ArgumentUtil.checkNotNull(value, "value");
@@ -114,15 +211,16 @@ public class AxisScaling implements IDmlExtensionListSource, Cloneable
     /*AxisOrientation*/int getOrientation() { return mOrientation; }
     void setOrientation(/*AxisOrientation*/int value) { mOrientation = value; }
 
-    /// <summary>
-    /// Represents extLst: a CT_OfficeArtExtensionList ([ISO/IEC29500-1:2012] section A.4.1) element that specifies
-    /// the extension list in which all future extensions of element type ext is defined. 
-    ///  </summary>
-    /// <remarks>
-    /// Explicit implementation hides this from public.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public StringToObjDictionary<DmlExtension> /*IDmlExtensionListSource.*/getExtensions() { return mExtensions; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IDmlExtensionListSource.*/setExtensions(StringToObjDictionary<DmlExtension> value) { mExtensions = value; }
 

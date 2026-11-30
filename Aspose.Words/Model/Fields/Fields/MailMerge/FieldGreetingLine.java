@@ -9,13 +9,24 @@ import com.aspose.ms.java.collections.StringSwitchMap;
 import com.aspose.StringToObjDictionary;
 
 
-/// <summary>
-/// Implements the GREETINGLINE field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Inserts a mail merge greeting line.
-/// </remarks>
+/**
+ * Implements the GREETINGLINE field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Inserts a mail merge greeting line.
+ * </p>
+ */
 public class FieldGreetingLine extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ FieldUpdateAction updateCore()
@@ -23,24 +34,49 @@ public class FieldGreetingLine extends Field implements IFieldCodeTokenInfoProvi
         return MergeFieldUtil.processUnusedField(this, "«GreetingLine»");
     }
 
-    /// <summary>
-    /// Gets or sets the text to include in the field if the name is blank.
-    /// </summary>
+    /**
+     * Gets the text to include in the field if the name is blank.
+     *
+     * @return The text to include in the field if the name is blank.
+     */
     public String getAlternateText() { return getFieldCodeCache().getSwitchArgumentAsString(ALTERNATE_TEXT_SWITCH); }
+    /**
+     * Sets the text to include in the field if the name is blank.
+     *
+     * @param value The text to include in the field if the name is blank.
+     */
     public void setAlternateText(String value) throws Exception { getFieldCodeCache().setSwitch(ALTERNATE_TEXT_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the format of the name included in the field.
-    /// </summary>
+    /**
+     * Gets the format of the name included in the field.
+     *
+     * @return The format of the name included in the field.
+     */
     public String getNameFormat() { return getFieldCodeCache().getSwitchArgumentAsString(NAME_FORMAT_SWITCH); }
+    /**
+     * Sets the format of the name included in the field.
+     *
+     * @param value The format of the name included in the field.
+     */
     public void setNameFormat(String value) throws Exception { getFieldCodeCache().setSwitch(NAME_FORMAT_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the language id used to format the name.
-    /// </summary>
+    /**
+     * Gets the language id used to format the name.
+     *
+     * @return The language id used to format the name.
+     */
     public String getLanguageId() { return getFieldCodeCache().getSwitchArgumentAsString(LANGUAGE_ID_SWITCH); }
+    /**
+     * Sets the language id used to format the name.
+     *
+     * @param value The language id used to format the name.
+     */
     public void setLanguageId(String value) throws Exception { getFieldCodeCache().setSwitch(LANGUAGE_ID_SWITCH, value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

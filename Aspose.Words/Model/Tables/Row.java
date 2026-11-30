@@ -10,27 +10,52 @@ import com.aspose.ArgumentUtil;
 import com.aspose.Debug;
 
 
-/// <summary>
-/// Represents a table row.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-tables/">Working with Tables</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p><see cref="Row"/> can only be a child of a <see cref="Table"/>.</p>
-/// <p><see cref="Row"/> can contain one or more <see cref="Cell"/> nodes.</p>
-/// <p>A minimal valid row needs to have at least one <see cref="Cell"/>.</p>
-/// </remarks>
+/**
+ * Represents a table row.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-tables/">
+ * Working with Tables
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * {@link com.aspose.words.Row} can only be a child of a {@link com.aspose.words.Table}.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.Row} can contain one or more {@link com.aspose.words.Cell} nodes.
+ * </p>
+ * <p>
+ * A minimal valid row needs to have at least one {@link com.aspose.words.Cell}.
+ * </p>
+ * </p>
+ */
 public class Row extends CompositeNode<Cell> implements IRowAttrSource, ITrackableNode
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="Row"/> class.
-    /// </summary>
-    /// <remarks>
-    /// <p>When <see cref="Row"/> is created, it belongs to the specified document, but is not
-    /// yet part of the document and <see cref="Node.ParentNode"/> is <c>null</c>.</p>
-    /// <p>To append <see cref="Row"/> to the document use <see cref="CompositeNode.InsertAfter{T}(T, Node)"/> or <see cref="CompositeNode.InsertBefore{T}(T, Node)"/>
-    /// on the table where you want the row inserted.</p>
-    /// </remarks>
-    /// <param name="doc">The owner document.</param>
+    /**
+     * Initializes a new instance of the {@link com.aspose.words.Row} class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@link com.aspose.words.Row} is created, it belongs to the specified document, but is not yet part of the document and {@link com.aspose.words.Node#getParentNode()} is {@code null}.
+     * </p>
+     * <p>
+     * To append {@link com.aspose.words.Row} to the document use {@link com.aspose.words.CompositeNode#insertAfter(com.aspose.words.Node, com.aspose.words.Node)} or {@link com.aspose.words.CompositeNode#insertBefore(com.aspose.words.Node, com.aspose.words.Node)} on the table where you want the row inserted.
+     * </p>
+     * </p>
+     *
+     * @param doc The owner document.
+     */
     public Row(DocumentBase doc)  // It seems a good idea to make the table look like created in MS Word when user creates it via the public ctor.
     {  // It seems a good idea to make the table look like created in MS Word when user creates it via the public ctor.
     	this(
@@ -46,27 +71,32 @@ public class Row extends CompositeNode<Cell> implements IRowAttrSource, ITrackab
         mTablePr = rowPr;
     }
 
-    /// <summary>
-    /// Returns <see cref="NodeType.Row"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#ROW}.
+     *
+     * @return {@link com.aspose.words.NodeType#ROW}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.ROW; }
 
-    /// <summary>
-    /// Returns the immediate parent table of the row.
-    /// </summary>
-    /// <dev>
-    /// Equivalent to <see cref="Node.FirstNonMarkupParentNode"/> casted to <see cref="Table"/>.
-    /// </dev>
+    /**
+     * Returns the immediate parent table of the row.
+     *
+     * @return The immediate parent table of the row.
+     */
     public Table getParentTable() { return (Table)getFirstNonMarkupParentNode(); }
 
-    /// <summary>
-    /// True if this is the first row in a table; false otherwise.
-    /// </summary>
+    /**
+     * True if this is the first row in a table; false otherwise.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isFirstRow() { return (this == getParentTable().getFirstRow()); }
 
-    /// <summary>
-    /// True if this is the last row in a table; false otherwise.
-    /// </summary>
+    /**
+     * True if this is the last row in a table; false otherwise.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isLastRow() { return (this == getParentTable().getLastRow()); }
 
     /// <summary>
@@ -84,24 +114,34 @@ public class Row extends CompositeNode<Cell> implements IRowAttrSource, ITrackab
         return isFirstRow() || getPreviousRow().isHeadingRow();
     }
 
-    /// <summary>
-    /// Gets the next <see cref="Row"/> node.
-    /// </summary>
-    /// <remarks>
-    /// The method can be used when you need to have typed access to table rows. If a
-    /// <see cref="StructuredDocumentTag"/> node is found in a table instead of a row,
-    /// it is automatically traversed to get a row contained within.
-    /// </remarks>
+    /**
+     * Gets the next {@link com.aspose.words.Row} node.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The method can be used when you need to have typed access to table rows. If a {@link com.aspose.words.StructuredDocumentTag} node is found in a table instead of a row, it is automatically traversed to get a row contained within.
+     * </p>
+     *
+     * @return The next {@link com.aspose.words.Row} node.
+     */
     public Row getNextRow() { return (Row)getNextNonMarkupCompositeLimited(); }
 
-    /// <summary>
-    /// Gets the previous <see cref="Row"/> node.
-    /// </summary>
-    /// <remarks>
-    /// The method can be used when you need to have typed access to table rows. If a
-    /// <see cref="StructuredDocumentTag"/> node is found in a table instead of a row,
-    /// it is automatically traversed to get a row contained within.
-    /// </remarks>
+    /**
+     * Gets the previous {@link com.aspose.words.Row} node.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The method can be used when you need to have typed access to table rows. If a {@link com.aspose.words.StructuredDocumentTag} node is found in a table instead of a row, it is automatically traversed to get a row contained within.
+     * </p>
+     *
+     * @return The previous {@link com.aspose.words.Row} node.
+     */
     public Row getPreviousRow() { return (Row)getPreviousNonMarkupCompositeLimited(); }
 
     /// <summary>
@@ -125,19 +165,25 @@ public class Row extends CompositeNode<Cell> implements IRowAttrSource, ITrackab
         return -1;
     }
 
-    /// <summary>
-    /// Returns the first <see cref="Cell"/> in the row.
-    /// </summary>
+    /**
+     * Returns the first {@link com.aspose.words.Cell} in the row.
+     *
+     * @return The first {@link com.aspose.words.Cell} in the row.
+     */
     public Cell getFirstCell() { return (Cell)getFirstNonMarkupCompositeDescendant(); }
 
-    /// <summary>
-    /// Returns the last <see cref="Cell"/> in the row.
-    /// </summary>
+    /**
+     * Returns the last {@link com.aspose.words.Cell} in the row.
+     *
+     * @return The last {@link com.aspose.words.Cell} in the row.
+     */
     public Cell getLastCell() { return (Cell)getLastNonMarkupCompositeDescendant(); }
 
-    /// <summary>
-    /// Provides typed access to the <see cref="Cell"/> child nodes of the row.
-    /// </summary>
+    /**
+     * Provides typed access to the {@link com.aspose.words.Cell} child nodes of the row.
+     *
+     * @return The corresponding {@link com.aspose.words.CellCollection} value.
+     */
     public CellCollection getCells()
     {
         if (mCells == null)
@@ -145,9 +191,11 @@ public class Row extends CompositeNode<Cell> implements IRowAttrSource, ITrackab
         return mCells;
     }
 
-    /// <summary>
-    /// Provides access to the formatting properties of the row.
-    /// </summary>
+    /**
+     * Provides access to the formatting properties of the row.
+     *
+     * @return The corresponding {@link com.aspose.words.RowFormat} value.
+     */
     public RowFormat getRowFormat()
     {
         if (mRowFormat == null)
@@ -155,16 +203,33 @@ public class Row extends CompositeNode<Cell> implements IRowAttrSource, ITrackab
         return mRowFormat;
     }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether this row is hidden or not.
-    /// </summary>
-    /// <remarks>
-    /// Hidden row is not supported for WordML and ODT documents.
-    /// </remarks>
-    /// <dev>
-    /// Corresponds to the 17.4.20 hidden attribute (Hidden Table Row Marker) [ISO/IEC 29500].
-    /// </dev>
+    /**
+     * Gets a flag indicating whether this row is hidden or not.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Hidden row is not supported for WordML and ODT documents.
+     * </p>
+     *
+     * @return A flag indicating whether this row is hidden or not.
+     */
     public boolean getHidden() { return mTablePr.getHidden(); }
+    /**
+     * Sets a flag indicating whether this row is hidden or not.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Hidden row is not supported for WordML and ODT documents.
+     * </p>
+     *
+     * @param value A flag indicating whether this row is hidden or not.
+     */
     public void setHidden(boolean value)
     {
         mTablePr.setHidden(value);
@@ -305,7 +370,7 @@ public class Row extends CompositeNode<Cell> implements IRowAttrSource, ITrackab
         if (!getTablePr().isSameFloatingPositioning(rhs.getTablePr()))
             return false;
 
-        // WORDSNET-21068 Do not compare floating of paragraphs in nested tables.
+        // FIX 21068. Do not compare floating of paragraphs in nested tables.
         if (!(getTablePr().isFloating() || getParentTable().isNested()))
         {
             Cell cell1 = getFirstCell();
@@ -353,53 +418,80 @@ public class Row extends CompositeNode<Cell> implements IRowAttrSource, ITrackab
     }
 
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Node.Accept"]/*'/>
-    /// <remarks>
-    /// Calls <see cref="DocumentVisitor.VisitRowStart"/>, then calls <see cref="Node.Accept"/> for all child nodes of the section
-    /// and calls <see cref="DocumentVisitor.VisitRowEnd"/> at the end.
-    /// </remarks>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Enumerates over this node and all of its children. Each node calls a corresponding method on {@link com.aspose.words.DocumentVisitor}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitRowStart(com.aspose.words.Row)}, then calls {@link com.aspose.words.Node#accept(com.aspose.words.DocumentVisitor)} for all child nodes of the section and calls {@link com.aspose.words.DocumentVisitor#visitRowEnd(com.aspose.words.Row)} at the end.
+     * </p>
+     *
+     * @param visitor The visitor that will visit the nodes.
+     * @return True if all nodes were visited; false if {@link com.aspose.words.DocumentVisitor} stopped the operation before visiting all nodes.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return acceptCore(visitor);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the start of the row.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the start of the row.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptStart(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitRowStart(this);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the end of the row.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the end of the row.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptEnd(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitRowEnd(this);
     }
 
-    /// <summary>
-    /// Gets the text of all cells in this row including the end of row character.
-    /// </summary>
-    ///<remarks>
-    ///<p>Returns concatenated text of all child nodes with the end of row character
-    /// <see cref="ControlChar.Cell"/> appended at the end.</p>
-    ///<p>The returned string includes all control and special characters as described in <see cref="ControlChar"/>.</p>
-    ///</remarks>
+    /**
+     * Gets the text of all cells in this row including the end of row character.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Returns concatenated text of all child nodes with the end of row character {@link com.aspose.words.ControlChar#CELL} appended at the end.
+     * </p>
+     * <p>
+     * The returned string includes all control and special characters as described in {@link com.aspose.words.ControlChar}.
+     * </p>
+     * </p>
+     */
     public /*override*/ String getText()
     {
         //Overridden here only so I can provide detailed API documentation.
         return super.getText();
     }
 
-    /// <summary>
-    /// If the <see cref="Row"/> has no cells, creates and appends one <see cref="Cell"/>.
-    /// </summary>
+    /**
+     * If the {@link com.aspose.words.Row} has no cells, creates and appends one {@link com.aspose.words.Cell}.
+     */
     public void ensureMinimum()
     {
         Cell cell = getFirstCell();
@@ -463,12 +555,20 @@ public class Row extends CompositeNode<Cell> implements IRowAttrSource, ITrackab
 
     //>>>>>>>> #region  IRowAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRowAttrSource.*/getDirectRowAttr(int key)
     {
         return mTablePr.getDirectAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRowAttrSource.*/fetchRowAttr(int key)
     {
@@ -476,6 +576,10 @@ public class Row extends CompositeNode<Cell> implements IRowAttrSource, ITrackab
         return (value != null) ? value : ((IRowAttrSource)this).fetchInheritedRowAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRowAttrSource.*/fetchInheritedRowAttr(int key)
     {
@@ -488,18 +592,30 @@ public class Row extends CompositeNode<Cell> implements IRowAttrSource, ITrackab
         return TablePr.fetchDefaultAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRowAttrSource.*/setRowAttr(int key, Object value)
     {
         mTablePr.setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRowAttrSource.*/clearRowAttrs()
     {
         mTablePr.clear();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRowAttrSource.*/resetToDefaultAttrs() throws Exception
     {
@@ -565,26 +681,62 @@ public class Row extends CompositeNode<Cell> implements IRowAttrSource, ITrackab
     int getTextId() { return mTextId; }
     void setTextId(int value) { mTextId = value; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public EditRevision /*ITrackableNode.*/getInsertRevision() { return getTablePr().getInsertRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ITrackableNode.*/setInsertRevision(EditRevision value) { getTablePr().setInsertRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public EditRevision /*ITrackableNode.*/getDeleteRevision() { return getTablePr().getDeleteRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ITrackableNode.*/setDeleteRevision(EditRevision value) { getTablePr().setDeleteRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public MoveRevision /*IMoveTrackableNode.*/getMoveFromRevision() { return getTablePr().getMoveFromRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/setMoveFromRevision(MoveRevision value) { getTablePr().setMoveFromRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public MoveRevision /*IMoveTrackableNode.*/getMoveToRevision() { return getTablePr().getMoveToRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/setMoveToRevision(MoveRevision value) { getTablePr().setMoveToRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/removeMoveRevisions()
     {

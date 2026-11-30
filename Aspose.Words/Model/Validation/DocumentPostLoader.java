@@ -18,7 +18,7 @@ import com.aspose.ms.System.Collections.msStack;
 import com.aspose.Language;
 import com.aspose.LocaleClassifier;
 import com.aspose.FontUtil;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msArrayList;
 
 
@@ -33,7 +33,7 @@ class DocumentPostLoader extends DocumentVisitor
     {
         mLoadOptions = loadOptions;
 
-        // WORDSNET-16401 The language preferences are introduced to set up initial locales.
+        // FIX 16401 The language preferences are introduced to set up initial locales.
         applyLanguagePreferences(doc);
 
         mProgressProcessor = (loadOptions.getLoadFormat() != LoadFormat.PDF) && (detectedFormat != LoadFormat.PDF)
@@ -341,7 +341,7 @@ class DocumentPostLoader extends DocumentVisitor
         if (StringUtil.hasChars(progId) || (oleObject == null))
             return;
 
-        // WORDSNET-18205 Try to obtain missing "ProgId" from the OLE data.
+        // FIX 18205 Try to obtain missing "ProgId" from the OLE data.
         CompObjStream compObj = CompObjStream.read(oleObject.getData());
 
         if (compObj != null && StringUtil.hasChars(compObj.getProgId()))
@@ -350,7 +350,7 @@ class DocumentPostLoader extends DocumentVisitor
 
     private void convertOleObjectWithoutDataIntoImage(Shape shape) throws Exception
     {
-        // WORDSNET-21788 Avoid caching OLE package while calculating OLE object type.
+        // FIX 21788 Avoid caching OLE package while calculating OLE object type.
         if (!shape.isOle())
             return;
 
@@ -361,7 +361,7 @@ class DocumentPostLoader extends DocumentVisitor
         {
             case OleObjectType.EMBEDDED:
             case OleObjectType.CONTROL:
-            // WORDSNET-3466 There is an embedded OLE object in the document but it has no data.
+                // FIX 3466 There is an embedded OLE object in the document but it has no data.
                 // We fix it by turning the object into a simple image.
                 // This is what MS Word does when working with WordML anyway.
                     warnUnexpected(WarningStrings.EMBEDDED_OLE_WITHOUT_DATA);
@@ -382,14 +382,14 @@ class DocumentPostLoader extends DocumentVisitor
         {
             if (MathUtil.isZero(shape.getWidth()) && MathUtil.isZero(shape.getHeight()))
             {
-                // WORDSNET-11685 This seems to be the value that MS Word uses when image shape size is zero.
+                // FIX 11685 - This seems to be the value that MS Word uses when image shape size is zero.
                 warnUnexpected(WarningStrings.ZERO_SHAPE_SIZE);
 
                 shape.setWidthSafe(Shape.DefaultShapeSize);
                 shape.setHeightSafe(Shape.DefaultShapeSize);
             }
 
-            // WORDSNET-21857 Word uses different sizes when width is absent and when width is zero.
+            // FIX 21857. Word uses different sizes when width is absent and when width is zero.
             if (!shape.getShapePr().contains(ShapeAttr.WIDTH))
                 shape.setWidthSafe(Shape.INVALID_SHAPE_SIZE_DEFAULT);
 
@@ -407,7 +407,7 @@ class DocumentPostLoader extends DocumentVisitor
             if (cell.getCellPr() == null)
                 cell.setCellPr(new CellPr());
 
-            // WORDSNET-5164 RK Zero widths in normal non-merged cell are bad for us, correct them.
+            // FIX 5164 RK Zero widths in normal non-merged cell are bad for us, correct them.
             cell.getCellPr().validateWidth();
         }
 
@@ -431,7 +431,7 @@ class DocumentPostLoader extends DocumentVisitor
         if(mLoadOptions.getUpdateCharacterUnits())
             mUnitConverter.visitParagraphStart(para);
 
-        // WORDSNET-11324 List level exceed maximum allowed.
+        // FIX 11324. List level exceed maximum allowed.
         if (para.getParaPr().getListLevel() > ListLevel.MAX_LEVELS)
         {
             para.getParaPr().setAttr(ParaAttr.LIST_ID, 0);
@@ -453,14 +453,14 @@ class DocumentPostLoader extends DocumentVisitor
     /// </summary>
     private static void validateParagraphStyle(Style style, Paragraph para)
     {
-        // WORDSNET-11034 Remove reference to style if style is a character style.
+        // FIX 11034. Remove reference to style if style is a character style.
         if (style.getType() == StyleType.CHARACTER)
         {
             para.getParaPr().remove(ParaAttr.ISTD);
         }
         else if (style.isHeading())
         {
-            // WORDSNET-19542 Mimic the Word behavior for paragraphs formatted with a "Heading" style and outline level.
+            // FIX 19542. Mimic the Word behavior for paragraphs formatted with a "Heading" style and outline level.
             fixUpParagraphOutlineLevel(para, style);
         }
     }
@@ -506,7 +506,7 @@ class DocumentPostLoader extends DocumentVisitor
             if (isAccepted)
                 return true;
 
-            // WORDSNET-5720 Seems to be another variation of "dead" revision.
+            // FIX 5720. Seems to be another variation of "dead" revision.
             // ParaPr.NumberRevision.IsInserted = true - this is insertion of list.
             // ParaPr.NumberRevision.WasNumbered = false - was not numbered before.
             // para.IsListItem = false - but currently it's not list item.
@@ -535,10 +535,10 @@ class DocumentPostLoader extends DocumentVisitor
 
         if (mLoadOptions.getUpdateXmlMapping())
         {
-            // WORDSNET-18112 Update SDT bound content.
+            // FIX 18112. Update SDT bound content.
             if (sdt.getXmlMapping().checksumNotEqual(mXmlMappingContext))
             {
-                // WORDSNET-16209 Do not update SDT marked for deletion.
+                // FIX 16209 Do not update SDT marked for deletion.
             if (((ITrackableNode)sdt).getDeleteRevision() == null)
                 sdt.getXmlMapping().updateContent(mXmlMappingContext);
         }
@@ -641,7 +641,7 @@ class DocumentPostLoader extends DocumentVisitor
 
     public /*override*/ /*VisitorAction*/int visitTableStart(Table table) throws Exception
     {
-        // WORDSNET-23913 Remove empty rows.
+        // FIX 23913. Remove empty rows.
         ArrayList<Row> rows = table.getRows().<Row>toList();
         for(Row row : rows)
         {
@@ -693,7 +693,7 @@ class DocumentPostLoader extends DocumentVisitor
                 {
                     // Now the grid can be updated for the merged table.
 
-                    // WORDSNET-21928 remove unneeded gridBefore/widthBefore.
+                    // WORDSNET-21928: remove unneeded gridBefore/widthBefore.
                     // Ideally that should be done by table grid calculation below,
                     // but currently it does not yet handle tables with gridBefore.
                     boolean isMergedTable = (table != combinedTable);
@@ -726,7 +726,7 @@ class DocumentPostLoader extends DocumentVisitor
     /// to indicate cells missing before the first row cell. If they are the same for all rows, then every row starts
     /// from the same column and the attributes are not needed.
     /// It seems, WPS Office can generate documents with tables having the same gridBefore/widthBefore for all rows for some reason.
-    /// Removing them fixes WORDSNET-21928 and WORDSNET-21935
+    /// Removing them fixes WORDSNET-21928 and WORDSNET-21935.
     /// It would be best to handle the situation during grid calculation,
     /// but tables with gridBefore are not handled by the new algorithm yet.
     /// </remarks>
@@ -825,7 +825,7 @@ class DocumentPostLoader extends DocumentVisitor
 
     public /*override*/ /*VisitorAction*/int visitRowStart(Row row)
     {
-        // WORDSNET-12368 Should verify that style type is 'Table'.
+        // FIX 12368. Should verify that style type is 'Table'.
         // We do this check here as well as in DocumentValidator because some of operations
         // can be performed before DocumentValidator is invoked. For example,
         // document comparison has thrown an exception before this fix.
@@ -960,7 +960,7 @@ class DocumentPostLoader extends DocumentVisitor
     private void validateStyleListLinks(StyleCollection styles, ListCollection lists)
     {
         // Style to ListId + ListLevel references table.
-        HashMap<Integer, HashMap<Integer, ArrayList<Style>>> refCount = new HashMap<Integer, HashMap<Integer, ArrayList<Style>>>();
+        LinkedHashMap<Integer, LinkedHashMap<Integer, ArrayList<Style>>> refCount = new LinkedHashMap<Integer, LinkedHashMap<Integer, ArrayList<Style>>>();
 
         // Loop for all styles and collect references to list levels.
         for (int istd = 0; istd < styles.getMaxIstd(); istd++)
@@ -1000,7 +1000,7 @@ class DocumentPostLoader extends DocumentVisitor
 
             // Fill reference count table.
             if (!refCount.containsKey(listId))
-                refCount.put(listId, new HashMap<Integer, ArrayList<Style>>());
+                refCount.put(listId, new LinkedHashMap<Integer, ArrayList<Style>>());
 
             if (!refCount.get(listId).containsKey(listLevel))
                 refCount.get(listId).put(listLevel, new ArrayList<Style>());

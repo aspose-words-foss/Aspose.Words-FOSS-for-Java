@@ -13,10 +13,16 @@ import com.aspose.ms.System.Collections.msArrayList;
 import com.aspose.ms.System.Text.msStringBuilder;
 
 
-/// <summary>
-/// Represents a group of sequential <see cref="Aspose.Words.Revision" /> objects.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/track-changes-in-a-document/">Track Changes in a Document</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents a group of sequential {@link com.aspose.words.Revision} objects.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/track-changes-in-a-document/">
+ * Track Changes in a Document
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class RevisionGroup
 {
     RevisionGroup(ArrayList<Node> nodes, EditRevision revision)
@@ -54,9 +60,11 @@ public class RevisionGroup
         mMoveRangeName = moveRangeName;
     }
 
-    /// <summary>
-    /// Returns inserted/deleted/moved text or description of format change.
-    /// </summary>
+    /**
+     * Returns inserted/deleted/moved text or description of format change.
+     *
+     * @return Inserted/deleted/moved text or description of format change.
+     */
     public String getText()
     {
         // Table formatted
@@ -88,14 +96,18 @@ public class RevisionGroup
         return getFormatRevision() != null ? FormatRevisionText.getText(getFormatRevision(), getStart().getDocument()) : getVisibleText();
     }
 
-    /// <summary>
-    /// Gets the author of this revision group.
-    /// </summary>
+    /**
+     * Gets the author of this revision group.
+     *
+     * @return The author of this revision group.
+     */
     public String getAuthor() { return mRevision.getAuthor(); }
 
-    /// <summary>
-    /// Gets the type of revisions included in this group.
-    /// </summary>
+    /**
+     * Gets the type of revisions included in this group.
+     *
+     * @return The type of revisions included in this group. The returned value is one of {@link com.aspose.words.RevisionType} constants.
+     */
     public /*RevisionType*/int getRevisionType()
     {
         if (mStyle != null)
@@ -164,7 +176,7 @@ public class RevisionGroup
                     }
                 }
 
-                // WORDSNET-16209 Skip SDTs.
+                // FIX 16209. Skip SDTs.
                 if (node.getNodeType() != NodeType.STRUCTURED_DOCUMENT_TAG)
                     msArrayList.add(mVisibleNodes, node);
             }

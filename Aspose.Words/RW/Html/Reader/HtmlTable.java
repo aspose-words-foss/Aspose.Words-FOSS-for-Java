@@ -236,7 +236,7 @@ class HtmlTable
 
     private void handleCellNodeStart(HtmlElementNode node)
     {
-        // WORDSNET-8117 In order to provide export/import roundtrip
+        // FIX 8117 - In order to provide export/import roundtrip
         // here we should ignore unnecessary cells previously added on HTML import.
         String style = node.getAttributes().getAttributeValue("style", "");
         Regex styleRegex = new Regex("width:0pt; height:\\d+(\\.\\d+)?pt; border:none");
@@ -284,7 +284,7 @@ class HtmlTable
             }
         }
 
-        // WORDSNET-9219 Consider only cells which span one row.
+        // FIX 9219 - Consider only cells which span one row.
         if (rowSpan == 1)
         {
             CssDeclaration heightDeclaration = mCssStyleTracker.getElementDeclarations().get("height");
@@ -668,7 +668,7 @@ class HtmlTable
     private boolean mIsInTable;
 
     /// <summary>
-    /// WORDSNET-16075, WORDSNET-13896 Indicates, if table is CSS table (not HTML table).
+    /// FIX WORDSNET 16075, 13896 - Indicates, if table is CSS table (not HTML table).
     /// Looks like that browsers don't mix HTML tables with CSS tables, and we do the same.
     /// </summary>
     private boolean mIsCssTable;

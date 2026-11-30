@@ -7,138 +7,134 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Indicates the format of the document that is to be loaded.
-/// </summary>
-/// <dev>
-/// We should only use values 0..255 here because these values are used as bit flags in the UnifiedScenario enum.
-/// </dev>
+/**
+ * Indicates the format of the document that is to be loaded.
+ */
 public /*enum*/ final class LoadFormat
 {
     private LoadFormat(){}
     
-    /// <summary>
-    /// Instructs Aspose.Words to recognize the format automatically.
-    /// </summary>
+    /**
+     * Instructs Aspose.Words to recognize the format automatically.
+     */
     public static final int AUTO = 0;
 
-    /// <summary>
-    /// Microsoft Works 8 Document.
-    /// </summary>
+    /**
+     * Microsoft Works 8 Document.
+     */
     public static final int MS_WORKS = 8;
 
-    /// <summary>
-    /// Microsoft Word 95 or Word 97 - 2003 Document.
-    /// </summary>
+    /**
+     * Microsoft Word 95 or Word 97 - 2003 Document.
+     */
     public static final int DOC = 10;
-    /// <summary>
-    /// Microsoft Word 95 or Word 97 - 2003 Template.
-    /// </summary>
+    /**
+     * Microsoft Word 95 or Word 97 - 2003 Template.
+     */
     public static final int DOT = 11;
-    /// <summary>
-    /// The document is in pre-Word 95 format.
-    /// Aspose.Words does not currently support loading such documents.
-    /// </summary>
+    /**
+     * The document is in pre-Word 95 format. Aspose.Words does not currently support loading such documents.
+     */
     public static final int DOC_PRE_WORD_60 = 12;
 
-    /// <summary>
-    /// Office Open XML WordprocessingML Document (macro-free).
-    /// </summary>
+    /**
+     * Office Open XML WordprocessingML Document (macro-free).
+     */
     public static final int DOCX = 20;
-    /// <summary>
-    /// Office Open XML WordprocessingML Macro-Enabled Document.
-    /// </summary>
+    /**
+     * Office Open XML WordprocessingML Macro-Enabled Document.
+     */
     public static final int DOCM = 21;
-    /// <summary>
-    /// Office Open XML WordprocessingML Template (macro-free).
-    /// </summary>
+    /**
+     * Office Open XML WordprocessingML Template (macro-free).
+     */
     public static final int DOTX = 22;
-    /// <summary>
-    /// Office Open XML WordprocessingML Macro-Enabled Template.
-    /// </summary>
+    /**
+     * Office Open XML WordprocessingML Macro-Enabled Template.
+     */
     public static final int DOTM = 23;
-    /// <summary>
-    /// Office Open XML WordprocessingML stored in a flat XML file instead of a ZIP package.
-    /// </summary>
+    /**
+     * Office Open XML WordprocessingML stored in a flat XML file instead of a ZIP package.
+     */
     public static final int FLAT_OPC = 24;
-    /// <summary>
-    /// Office Open XML WordprocessingML Macro-Enabled Document stored in a flat XML file instead of a ZIP package.
-    /// </summary>
+    /**
+     * Office Open XML WordprocessingML Macro-Enabled Document stored in a flat XML file instead of a ZIP package.
+     */
     public static final int FLAT_OPC_MACRO_ENABLED = 25;
-    /// <summary>
-    /// Office Open XML WordprocessingML Template (macro-free) stored in a flat XML file instead of a ZIP package.
-    /// </summary>
+    /**
+     * Office Open XML WordprocessingML Template (macro-free) stored in a flat XML file instead of a ZIP package.
+     */
     public static final int FLAT_OPC_TEMPLATE = 26;
-    /// <summary>
-    /// Office Open XML WordprocessingML Macro-Enabled Template stored in a flat XML file instead of a ZIP package.
-    /// </summary>
+    /**
+     * Office Open XML WordprocessingML Macro-Enabled Template stored in a flat XML file instead of a ZIP package.
+     */
     public static final int FLAT_OPC_TEMPLATE_MACRO_ENABLED = 27;
-    /// <summary>
-    /// RTF format.
-    /// </summary>
+    /**
+     * RTF format.
+     */
     public static final int RTF = 30;
-    /// <summary>
-    /// Microsoft Word 2003 WordprocessingML format.
-    /// </summary>
+    /**
+     * Microsoft Word 2003 WordprocessingML format.
+     */
     public static final int WORD_ML = 31;
 
-    /// <summary>
-    /// HTML format.
-    /// </summary>
+    /**
+     * HTML format.
+     */
     public static final int HTML = 50;
-    /// <summary>
-    /// MHTML (Web archive) format.
-    /// </summary>
+    /**
+     * MHTML (Web archive) format.
+     */
     public static final int MHTML = 51;
-    /// <summary>
-    /// MOBI format. Used by MobiPocket reader and Amazon Kindle readers.
-    /// </summary>
+    /**
+     * MOBI format. Used by MobiPocket reader and Amazon Kindle readers.
+     */
     public static final int MOBI = 52;
-    /// <summary>
-    /// CHM (Compiled HTML Help) format.
-    /// </summary>
+    /**
+     * CHM (Compiled HTML Help) format.
+     */
     public static final int CHM = 53;
-    /// <summary>
-    /// AZW3 format. Used by Amazon Kindle readers.
-    /// </summary>
+    /**
+     * AZW3 format. Used by Amazon Kindle readers.
+     */
     public static final int AZW_3 = 54;
-    /// <summary>
-    /// EPUB format.
-    /// </summary>
+    /**
+     * EPUB format.
+     */
     public static final int EPUB = 55;
 
-    /// <summary>
-    /// ODF Text Document.
-    /// </summary>
+    /**
+     * ODF Text Document.
+     */
     public static final int ODT = 60;
-    /// <summary>
-    /// ODF Text Document Template.
-    /// </summary>
+    /**
+     * ODF Text Document Template.
+     */
     public static final int OTT = 61;
 
-    /// <summary>
-    /// Plain Text.
-    /// </summary>
+    /**
+     * Plain Text.
+     */
     public static final int TEXT = 62;
 
-    /// <summary>
-    /// Markdown text document.
-    /// </summary>
+    /**
+     * Markdown text document.
+     */
     public static final int MARKDOWN = 63;
 
-    /// <summary>
-    /// Pdf document.
-    /// </summary>
+    /**
+     * Pdf document.
+     */
     public static final int PDF = 64;
 
-    /// <summary>
-    /// XML document.
-    /// </summary>
+    /**
+     * XML document.
+     */
     public static final int XML = 65;
 
-    /// <summary>
-    /// Unrecognized format, cannot be loaded by Aspose.Words.
-    /// </summary>
+    /**
+     * Unrecognized format, cannot be loaded by Aspose.Words.
+     */
     public static final int UNKNOWN = 255;
     
     /// <summary>

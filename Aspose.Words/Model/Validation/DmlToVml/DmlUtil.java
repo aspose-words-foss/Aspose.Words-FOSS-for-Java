@@ -64,13 +64,13 @@ package com.aspose.words;
         if (fallbackShape == null)
             return false;
 
-        // WORDSNET-6729 We need to preserve run properties that were on the original DrawingML node, assign them onto the fallback VML shape.
+        // FIX 6729 - We need to preserve run properties that were on the original DrawingML node, assign them onto the fallback VML shape.
         fallbackShape.setRunPr(dml.getRunPr());
 
         // andrnosk: WORDSNET-9723 Mimic MS Word behavior and set drawingML z-order to fallback shape.
         fallbackShape.setZOrder(dml.getZOrder());
 
-        // WORDSNET-12083 Copy hyperlink from DML when it is replaced by Fallback.
+        // FIX 12083. Copy hyperlink from DML when it is replaced by Fallback.
         if (dml.hasHyperlink() && !fallbackShape.hasHyperlink())
             fallbackShape.setHRef(dml.getHRef());
 

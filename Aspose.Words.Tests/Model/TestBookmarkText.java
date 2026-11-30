@@ -315,7 +315,7 @@ public class TestBookmarkText
         msAssert.areEqual("1111111\r", doc.getRange().getBookmarks().get("mark1").getText());
         msAssert.areEqual("1111111\r\rbbbbbbb", doc.getRange().getBookmarks().get("mark2").getText());
 
-        // WORDSNET-22642 Word removes `mark1` as its both End and Start are located inside 'mark2'.
+        // FIX 22642. Word removes `mark1` as its both End and Start are located inside 'mark2'.
         doc.getRange().getBookmarks().get("mark2").setText("2222222\r");
         msAssert.areEqual(1, doc.getRange().getBookmarks().getCount());
         msAssert.areEqual("2222222\r", doc.getRange().getBookmarks().get("mark2").getText());

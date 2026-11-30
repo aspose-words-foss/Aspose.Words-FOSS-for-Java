@@ -7,194 +7,191 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Indicates the format in which the document is saved.
-/// </summary>
-/// <seealso cref="Document.Save(Stream, SaveFormat)"/>
-/// <seealso cref="SaveOptions"/>
-/// <dev>
-/// We should only use values 0..255 here because these values are used as bit flags in the UnifiedScenario enum.
-/// </dev>
+/**
+ * Indicates the format in which the document is saved.
+ *
+ * @see com.aspose.words.Document#save(java.io.OutputStream, int)
+ * @see com.aspose.words.SaveOptions
+ */
 public /*enum*/ final class SaveFormat
 {
     private SaveFormat(){}
     
-    /// <summary>
-    /// Default, invalid value for file format.
-    /// </summary>
+    /**
+     * Default, invalid value for file format.
+     */
     public static final int UNKNOWN = 0;
 
-    /// <summary>
-    /// Saves the document in the Microsoft Word 97 - 2007 Document format.
-    /// </summary>
+    /**
+     * Saves the document in the Microsoft Word 97 - 2007 Document format.
+     */
     public static final int DOC = 10;
-    /// <summary>
-    /// Saves the document in the Microsoft Word 97 - 2007 Template format.
-    /// </summary>
+    /**
+     * Saves the document in the Microsoft Word 97 - 2007 Template format.
+     */
     public static final int DOT = 11;
 
-    /// <summary>
-    /// Saves the document as an Office Open XML WordprocessingML Document (macro-free).
-    /// </summary>
+    /**
+     * Saves the document as an Office Open XML WordprocessingML Document (macro-free).
+     */
     public static final int DOCX = 20;
-    /// <summary>
-    /// Saves the document as an Office Open XML WordprocessingML Macro-Enabled Document.
-    /// </summary>
+    /**
+     * Saves the document as an Office Open XML WordprocessingML Macro-Enabled Document.
+     */
     public static final int DOCM = 21;
-    /// <summary>
-    /// Saves the document as an Office Open XML WordprocessingML Template (macro-free).
-    /// </summary>
+    /**
+     * Saves the document as an Office Open XML WordprocessingML Template (macro-free).
+     */
     public static final int DOTX = 22;
-    /// <summary>
-    /// Saves the document as an Office Open XML WordprocessingML Macro-Enabled Template.
-    /// </summary>
+    /**
+     * Saves the document as an Office Open XML WordprocessingML Macro-Enabled Template.
+     */
     public static final int DOTM = 23;
-    /// <summary>
-    /// Saves the document as an Office Open XML WordprocessingML stored in a flat XML file instead of a ZIP package.
-    /// </summary>
+    /**
+     * Saves the document as an Office Open XML WordprocessingML stored in a flat XML file instead of a ZIP package.
+     */
     public static final int FLAT_OPC = 24;
-    /// <summary>
-    /// Saves the document as an Office Open XML WordprocessingML Macro-Enabled Document stored in a flat XML file instead of a ZIP package.
-    /// </summary>
+    /**
+     * Saves the document as an Office Open XML WordprocessingML Macro-Enabled Document stored in a flat XML file instead of a ZIP package.
+     */
     public static final int FLAT_OPC_MACRO_ENABLED = 25;
-    /// <summary>
-    /// Saves the document as an Office Open XML WordprocessingML Template (macro-free) stored in a flat XML file instead of a ZIP package.
-    /// </summary>
+    /**
+     * Saves the document as an Office Open XML WordprocessingML Template (macro-free) stored in a flat XML file instead of a ZIP package.
+     */
     public static final int FLAT_OPC_TEMPLATE = 26;
-    /// <summary>
-    /// Saves the document as an Office Open XML WordprocessingML Macro-Enabled Template stored in a flat XML file instead of a ZIP package.
-    /// </summary>
+    /**
+     * Saves the document as an Office Open XML WordprocessingML Macro-Enabled Template stored in a flat XML file instead of a ZIP package.
+     */
     public static final int FLAT_OPC_TEMPLATE_MACRO_ENABLED = 27;
-    /// <summary>
-    /// Saves the document in the RTF format. 
-    /// All characters above 7-bits are escaped as hexadecimal or Unicode characters.
-    /// </summary>
+    /**
+     * Saves the document in the RTF format. All characters above 7-bits are escaped as hexadecimal or Unicode characters.
+     */
     public static final int RTF = 30;
-    /// <summary>
-    /// Saves the document in the Microsoft Word 2003 WordprocessingML format.
-    /// </summary>
+    /**
+     * Saves the document in the Microsoft Word 2003 WordprocessingML format.
+     */
     public static final int WORD_ML = 31;
 
-    /// <summary>
-    /// Saves the document as PDF (Adobe Portable Document) format.
-    /// </summary>
+    /**
+     * Saves the document as PDF (Adobe Portable Document) format.
+     */
     public static final int PDF = 40;
-    /// <summary>
-    /// Saves the document in the XPS (XML Paper Specification) format.
-    /// </summary>
+    /**
+     * Saves the document in the XPS (XML Paper Specification) format.
+     */
     public static final int XPS = 41;
-    /// <summary>
-    /// Saves the document in the Extensible Application Markup Language (XAML) format as a fixed document.
-    /// </summary>
+    /**
+     * Saves the document in the Extensible Application Markup Language (XAML) format as a fixed document.
+     */
     public static final int XAML_FIXED = 42;
-    /// <summary>
-    /// Saves the document in the Svg (Scalable Vector Graphics) format.
-    /// </summary>
+    /**
+     * Saves the document in the Svg (Scalable Vector Graphics) format.
+     */
     public static final int SVG = 44;
-    /// <summary>
-    /// Saves the document in the HTML format using absolutely positioned elements
-    /// </summary>
+    /**
+     * Saves the document in the HTML format using absolutely positioned elements
+     */
     public static final int HTML_FIXED = 45;
-    /// <summary>
-    /// Saves the document in the OpenXPS (Ecma-388) format.
-    /// </summary>
+    /**
+     * Saves the document in the OpenXPS (Ecma-388) format.
+     */
     public static final int OPEN_XPS = 46;
-    /// <summary>
-    /// Saves the document in the PS (PostScript) format.
-    /// </summary>
+    /**
+     * Saves the document in the PS (PostScript) format.
+     */
     public static final int PS = 47;
-    /// <summary>
-    /// Saves the document in the PCL (Printer Control Language) format.
-    /// </summary>
+    /**
+     * Saves the document in the PCL (Printer Control Language) format.
+     */
     public static final int PCL = 48;
-    /// <summary>
-    /// Saves the document in the HTML format.
-    /// </summary>
+    /**
+     * Saves the document in the HTML format.
+     */
     public static final int HTML = 50;
-    /// <summary>
-    /// Saves the document in the MHTML (Web archive) format.
-    /// </summary>
+    /**
+     * Saves the document in the MHTML (Web archive) format.
+     */
     public static final int MHTML = 51;
-    /// <summary>
-    /// Saves the document in the EPUB format.
-    /// </summary>
+    /**
+     * Saves the document in the EPUB format.
+     */
     public static final int EPUB = 52;
-    /// <summary>
-    /// Saves the document in the AZW3 format.
-    /// </summary>
+    /**
+     * Saves the document in the AZW3 format.
+     */
     public static final int AZW_3 = 53;
-    /// <summary>
-    /// Saves the document in the MOBI format.
-    /// </summary>
+    /**
+     * Saves the document in the MOBI format.
+     */
     public static final int MOBI = 54;
 
-    /// <summary>
-    /// Saves the document as an ODF Text Document.
-    /// </summary>
+    /**
+     * Saves the document as an ODF Text Document.
+     */
     public static final int ODT = 60;
-    /// <summary>
-    /// Saves the document as an ODF Text Document Template.
-    /// </summary>
+    /**
+     * Saves the document as an ODF Text Document Template.
+     */
     public static final int OTT = 61;
 
-    /// <summary>
-    /// Saves the document in the plain text format.
-    /// </summary>
+    /**
+     * Saves the document in the plain text format.
+     */
     public static final int TEXT = 70;
-    /// <summary>
-    /// <b>Beta.</b> Saves the document in the Extensible Application Markup Language (XAML) format as a flow document.
-    /// </summary>
+    /**
+     * <b>Beta.</b> Saves the document in the Extensible Application Markup Language (XAML) format as a flow document.
+     */
     public static final int XAML_FLOW = 71;
-    /// <summary>
-    /// <b>Beta.</b> Saves the document in the Extensible Application Markup Language (XAML) package format as a flow document.
-    /// </summary>
+    /**
+     * <b>Beta.</b> Saves the document in the Extensible Application Markup Language (XAML) package format as a flow document.
+     */
     public static final int XAML_FLOW_PACK = 72;
-    /// <summary>
-    /// Saves the document in the Markdown format.
-    /// </summary>
+    /**
+     * Saves the document in the Markdown format.
+     */
     public static final int MARKDOWN = 73;
 
-    /// <summary>
-    /// Saves the document as an Office Open XML SpreadsheetML Document (macro-free).
-    /// </summary>
+    /**
+     * Saves the document as an Office Open XML SpreadsheetML Document (macro-free).
+     */
     public static final int XLSX = 80;
 
-    /// <summary>
-    /// Saves the document in Docling JSON format.
-    /// </summary>
+    /**
+     * Saves the document in Docling JSON format.
+     */
     public static final int DOCLING = 81;
 
-    /// <summary>
-    /// Renders a page or pages of the document and saves them into a single or multipage TIFF file.
-    /// </summary>
+    /**
+     * Renders a page or pages of the document and saves them into a single or multipage TIFF file.
+     */
     public static final int TIFF = 100;
-    /// <summary>
-    /// Renders a page of the document and saves it as a PNG file.
-    /// </summary>
+    /**
+     * Renders a page of the document and saves it as a PNG file.
+     */
     public static final int PNG = 101;
-    /// <summary>
-    /// Renders a page of the document and saves it as a BMP file.
-    /// </summary>
+    /**
+     * Renders a page of the document and saves it as a BMP file.
+     */
     public static final int BMP = 102;
-    /// <summary>
-    /// Renders a page of the document and saves it as a vector EMF (Enhanced Meta File) file.
-    /// </summary>
+    /**
+     * Renders a page of the document and saves it as a vector EMF (Enhanced Meta File) file.
+     */
     public static final int EMF = 103;
-    /// <summary>
-    /// Renders a page of the document and saves it as a JPEG file.
-    /// </summary>
+    /**
+     * Renders a page of the document and saves it as a JPEG file.
+     */
     public static final int JPEG = 104;
-    /// <summary>
-    /// Renders a page of the document and saves it as a GIF file.
-    /// </summary>
+    /**
+     * Renders a page of the document and saves it as a GIF file.
+     */
     public static final int GIF = 105;
-    /// <summary>
-    /// Renders a page of the document and saves it as an EPS file.
-    /// </summary>
+    /**
+     * Renders a page of the document and saves it as an EPS file.
+     */
     public static final int EPS = 106;
-    /// <summary>
-    /// Renders a page of the document and saves it as a WebP file.
-    /// </summary>
+    /**
+     * Renders a page of the document and saves it as a WebP file.
+     */
     public static final int WEB_P = 107;
 
     

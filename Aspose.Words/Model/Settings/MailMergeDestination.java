@@ -7,39 +7,36 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies the possible results which may be generated when a mail merge is carried out on a document.
-/// </summary>
-/// <seealso cref="MailMergeSettings.Destination"/>
-/// <dev>Do not renumber these as they values are used in the DOC codec.</dev>
+/**
+ * Specifies the possible results which may be generated when a mail merge is carried out on a document.
+ *
+ * @see com.aspose.words.MailMergeSettings#getDestination()
+ * @see com.aspose.words.MailMergeSettings#setDestination(int)
+ */
 public /*enum*/ final class MailMergeDestination
 {
     private MailMergeDestination(){}
     
-    /// <summary>
-    /// Specifies that conforming hosting applications shall generate new documents by populating the fields
-    /// within a given document with data from the specified external data source.
-    /// </summary>
+    /**
+     * Specifies that conforming hosting applications shall generate new documents by populating the fields within a given document with data from the specified external data source.
+     */
     public static final int NEW_DOCUMENT = 0;
-    /// <summary>
-    /// Specifies that conforming hosting applications shall print the documents that result from populating the
-    /// fields within a given document with external data from the specified external data source.
-    /// </summary>
+    /**
+     * Specifies that conforming hosting applications shall print the documents that result from populating the fields within a given document with external data from the specified external data source.
+     */
     public static final int PRINTER = 1;
-    /// <summary>
-    /// Specifies that conforming hosting applications shall generate emails using the documents that result from
-    /// populating the fields within a given document with data from the specified external data source.
-    /// </summary>
+    /**
+     * Specifies that conforming hosting applications shall generate emails using the documents that result from populating the fields within a given document with data from the specified external data source.
+     */
     public static final int EMAIL = 2;
-    /// <summary>
-    /// Specifies that conforming hosting applications shall generate faxes using the documents that result from
-    /// populating the fields within a given document with data from the specified external data source.
-    /// </summary>
+    /**
+     * Specifies that conforming hosting applications shall generate faxes using the documents that result from populating the fields within a given document with data from the specified external data source.
+     */
     public static final int FAX = 4;
 
-    /// <summary>
-    /// Equals to the <see cref="NewDocument"/> value.
-    /// </summary>
+    /**
+     * Equals to the {@link com.aspose.words.MailMergeDestination#NEW_DOCUMENT} value.
+     */
     public static final int DEFAULT = NEW_DOCUMENT;
     
     /// <summary>

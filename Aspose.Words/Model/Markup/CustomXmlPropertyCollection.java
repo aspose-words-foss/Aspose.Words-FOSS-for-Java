@@ -9,13 +9,26 @@ import java.util.Iterator;
 import com.aspose.SortedStringListGeneric;
 
 
-/// <summary>
-/// Represents a collection of custom XML attributes or smart tag properties.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-content-control-sdt/">Structured Document Tags or Content Control</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>Items are <see cref="CustomXmlProperty"/> objects.</para>
-/// </remarks>
+/**
+ * Represents a collection of custom XML attributes or smart tag properties.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-content-control-sdt/">
+ * Structured Document Tags or Content Control
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Items are {@link com.aspose.words.CustomXmlProperty} objects.
+ * </p>
+ * </p>
+ */
 public class CustomXmlPropertyCollection implements Iterable<CustomXmlProperty>
 {
     /// <summary>
@@ -25,28 +38,36 @@ public class CustomXmlPropertyCollection implements Iterable<CustomXmlProperty>
     {
     }
 
-    /// <summary>
-    /// Gets the number of elements contained in the collection.
-    /// </summary>
+    /**
+     * Gets the number of elements contained in the collection.
+     *
+     * @return The number of elements contained in the collection.
+     */
     public int getCount() { return mItems.getCount(); }
 
-    /// <overloads>Provides access to the collection items.</overloads>
-    /// <summary>
-    /// Gets a property with the specified name.
-    /// </summary>
-    /// <param name="name">Case-sensitive name of the property to locate.</param>
+    /**
+     * <overloads>
+     * Provides access to the collection items.
+     * </overloads>
+     * Gets a property with the specified name.
+     *
+     * @param name Case-sensitive name of the property to locate.
+     * @return The corresponding {@link com.aspose.words.CustomXmlProperty} value.
+     */
     public CustomXmlProperty get(String name) { return DictionaryExtension.getValueOrNull(mItems, name); }
 
 
-    /// <summary>
-    /// Gets a property at the specified index.
-    /// </summary>
-    /// <param name="index">Zero-based index of the property.</param>
+    /**
+     * Gets a property at the specified index.
+     *
+     * @param index Zero-based index of the property.
+     * @return A property at the specified index.
+     */
     public CustomXmlProperty get(int index) { return mItems.getByIndex(index); }
 
-    /// <summary>
-    /// Returns an <ms>enumerator</ms><java>iterator</java><cpp>enumerator</cpp> object that can be used to iterate over all items in the collection.
-    /// </summary>
+    /**
+     * Returns an iterator object that can be used to iterate over all items in the collection.
+     */
     public Iterator<CustomXmlProperty> iterator()
     {
         return mItems.getValues().iterator();
@@ -55,10 +76,11 @@ public class CustomXmlPropertyCollection implements Iterable<CustomXmlProperty>
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    /// <summary>
-    /// Adds a property to the collection.
-    /// </summary>
-    /// <param name="property">The property to add.</param>
+    /**
+     * Adds a property to the collection.
+     *
+     * @param property The property to add.
+     */
     public void add(CustomXmlProperty property)
     {
         mItems.add(property.getName(), property);
@@ -73,47 +95,51 @@ public class CustomXmlPropertyCollection implements Iterable<CustomXmlProperty>
         mItems.set(property.getName(), property);
     }
 
-    /// <summary>
-    /// Determines whether the collection contains a property with the given name.
-    /// </summary>
-    /// <param name="name">Case-sensitive name of the property to locate.</param>
-    /// <returns><c>true</c> if the item is found in the collection; otherwise, <c>false</c>.</returns>
+    /**
+     * Determines whether the collection contains a property with the given name.
+     *
+     * @param name Case-sensitive name of the property to locate.
+     * @return {@code true} if the item is found in the collection; otherwise, {@code false}.
+     */
     public boolean contains(String name)
     {
         return mItems.containsKey(name);
     }
 
-    /// <summary>
-    /// Returns the zero-based index of the specified property in the collection.
-    /// </summary>
-    /// <param name="name">The case-sensitive name of the property.</param>
-    /// <returns>The zero based index. Negative value if not found.</returns>
+    /**
+     * Returns the zero-based index of the specified property in the collection.
+     *
+     * @param name The case-sensitive name of the property.
+     * @return The zero based index. Negative value if not found.
+     */
     public int indexOfKey(String name)
     {
         return mItems.indexOfKey(name);
     }
 
-    /// <summary>
-    /// Removes a property with the specified name from the collection.
-    /// </summary>
-    /// <param name="name">The case-sensitive name of the property.</param>
+    /**
+     * Removes a property with the specified name from the collection.
+     *
+     * @param name The case-sensitive name of the property.
+     */
     public void remove(String name)
     {
         mItems.remove(name);
     }
 
-    /// <summary>
-    /// Removes a property at the specified index.
-    /// </summary>
-    /// <param name="index">The zero based index.</param>
+    /**
+     * Removes a property at the specified index.
+     *
+     * @param index The zero based index.
+     */
     public void removeAt(int index)
     {
         mItems.removeAt(index);
     }
 
-    /// <summary>
-    /// Removes all elements from the collection.
-    /// </summary>
+    /**
+     * Removes all elements from the collection.
+     */
     public void clear()
     {
         mItems.clear();

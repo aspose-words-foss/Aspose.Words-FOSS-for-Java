@@ -40,7 +40,7 @@ import java.util.ArrayList;
         {
             String text = run.getText();
 
-            // WORDSNET-19668 Try to get information about the surrogate char, which is an emoji.
+            // FIX 19668. Try to get information about the surrogate char, which is an emoji.
             CharacterInfo thisInfo = tryGetSurrogateCharacterInfo(run, i);
             boolean surrogate = thisInfo != null;
 
@@ -77,7 +77,7 @@ import java.util.ArrayList;
 
         if (charInfo.getSetComplexScript())
         {
-            // WORDSNET-16910 Update size and formatting, when the "ComplexScript" attribute is not set.
+            // FIX 16910 - Update size and formatting, when the "ComplexScript" attribute is not set.
             if (!isComplexScript)
                 updateComplexScriptFormatting(run);
 
@@ -96,7 +96,7 @@ import java.util.ArrayList;
 
         // First try to get information from FontInfo.Signature to know whether font has this character.
         char ch = run.getText().charAt(0);
-        // WORDSNET-17046 Use appropriate font name depending on original value of the "ComplexScript" flag.
+        // FIX 17046 - Use appropriate font name depending on original value of the "ComplexScript" flag.
         String effectiveFontName = isComplexScript ? run.getFont().getNameBi() : run.getFont().getName();
         FontInfo info = run.getDocument().getFontInfos().get(effectiveFontName);
 
@@ -211,7 +211,7 @@ import java.util.ArrayList;
             returnInitializer.add(new CharacterInfo(0x16A0, 0x16FF, Language.LANGUAGE_NOT_SET, "Segoe UI Historic", false)); // Runic
             returnInitializer.add(new CharacterInfo(0x1780, 0x17FF, Language.LANGUAGE_NOT_SET, "DaunPenh", false));
 
-            // WORDSNET-16856 It's a range with a single symbol. Mimic MSW for Mac. 
+            // FIX 16856. It's a range with a single symbol. Mimic MSW for Mac. 
             returnInitializer.add(new CharacterInfo(0x2060, 0x2060, Language.LANGUAGE_NOT_SET, "Segoe UI Symbol", false));
         }
         return returnInitializer;

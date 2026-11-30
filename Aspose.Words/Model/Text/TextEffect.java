@@ -6,40 +6,33 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Animation effect for text runs.
-/// </summary>
+/**
+ * Animation effect for text runs.
+ */
 public /*enum*/ final class TextEffect
 {
     private TextEffect(){}
     
-    /// <summary>
-    ///
-    /// </summary>
+    /**
+     */
     public static final int NONE = 0;
-    /// <summary>
-    ///
-    /// </summary>
+    /**
+     */
     public static final int LAS_VEGAS_LIGHTS = 1;
-    /// <summary>
-    ///
-    /// </summary>
+    /**
+     */
     public static final int BLINKING_BACKGROUND = 2;
-    /// <summary>
-    ///
-    /// </summary>
+    /**
+     */
     public static final int SPARKLE_TEXT = 3;
-    /// <summary>
-    ///
-    /// </summary>
+    /**
+     */
     public static final int MARCHING_BLACK_ANTS = 4;
-    /// <summary>
-    ///
-    /// </summary>
+    /**
+     */
     public static final int MARCHING_RED_ANTS = 5;
-    /// <summary>
-    ///
-    /// </summary>
+    /**
+     */
     public static final int SHIMMER = 6;
     
     /// <summary>

@@ -6,24 +6,24 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Allows the visitor to control the enumeration of nodes.
-/// </summary>
+/**
+ * Allows the visitor to control the enumeration of nodes.
+ */
 public /*enum*/ final class VisitorAction
 {
     private VisitorAction(){}
     
-    /// <summary>
-    /// The visitor requests the enumeration to continue.
-    /// </summary>
+    /**
+     * The visitor requests the enumeration to continue.
+     */
     public static final int CONTINUE = 0;
-    /// <summary>
-    /// The visitor requests to skip the current node and continue enumeration.
-    /// </summary>
+    /**
+     * The visitor requests to skip the current node and continue enumeration.
+     */
     public static final int SKIP_THIS_NODE = 1;
-    /// <summary>
-    /// The visitor requests the enumeration of nodes to stop.
-    /// </summary>
+    /**
+     * The visitor requests the enumeration of nodes to stop.
+     */
     public static final int STOP = 2;
     
     /// <summary>

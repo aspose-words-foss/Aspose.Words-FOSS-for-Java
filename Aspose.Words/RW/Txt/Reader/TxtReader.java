@@ -9,7 +9,7 @@ import com.aspose.ms.System.ms;
 import com.aspose.ms.System.IO.Stream;
 import com.aspose.Debug;
 import com.aspose.ms.System.IO.StreamReader;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Text.Encoding;
 import com.aspose.DrFont;
 import com.aspose.DictionaryExtension;
@@ -71,7 +71,7 @@ class TxtReader implements IDocumentReader
         boolean wasEmptyDocument = mDocument.getFirstSection() == null;
         mDocumentBuilder = new DocumentBuilder(mDocument);
 
-        // WORDSNET-19067 We have introduced a new DocumentDirection load option and
+        // FIX 19067. We have introduced a new DocumentDirection load option and
         // need to set paragraph BiDi attribute in accordance with it.
         if ((mLoadOptions.getDocumentDirection() == DocumentDirection.RIGHT_TO_LEFT) ||
             ((mLoadOptions.getDocumentDirection() == DocumentDirection.AUTO) && mHasRtlScript))
@@ -79,10 +79,10 @@ class TxtReader implements IDocumentReader
 
         setFontProperties(mDocumentBuilder);
         TxtParagraphReader paragraphReader = new TxtParagraphReader(new StreamReader(mStream, mEncoding), mLoadOptions);
-        mParagraphLists = new HashMap<TxtParagraph, List>();
+        mParagraphLists = new LinkedHashMap<TxtParagraph, List>();
         mSpaceWidth = -1;
 
-        // WORDSNET-22891 Implemented TXT loading progress notification.
+        // FIX 22891. Implemented TXT loading progress notification.
         LoadingProgressProcessor progressProcessor = new LoadingProgressProcessor(mDocument, mLoadOptions);
         TxtParagraph[] paragraphs = paragraphReader.read(progressProcessor);
         for (TxtParagraph paragraph : paragraphs)
@@ -96,7 +96,7 @@ class TxtReader implements IDocumentReader
         // If necessary, runs are split to several to assign font.
         mDocumentBuilder.getDocument().accept(new TxtFontSetter());
 
-        // WORDSNET-17877 Set locale-dependent default page size.
+        // FIX 17877 Set locale-dependent default page size.
         mDocument.getFirstSection().getSectPr().setDefaultPageSize();
     }
 
@@ -202,7 +202,7 @@ class TxtReader implements IDocumentReader
 
         paragraph.write(mDocumentBuilder, mLoadOptions);
 
-        // WORDSNET-10612 List paragraph could be built from the string, which is ended with page break symbol (0x12).
+        // FIX 10612. List paragraph could be built from the string, which is ended with page break symbol (0x12).
         if (paragraph.isNewSectionRequested())
             mDocumentBuilder.insertSection(SectionStart.NEW_PAGE);
     }
@@ -238,7 +238,7 @@ class TxtReader implements IDocumentReader
         mDocumentBuilder.getListFormat().setListLevelNumber(numbering.getListLevelNumber());
         mDocumentBuilder.getListFormat().getListLevel().setNumberStyle(numbering.getNumberingStyle().getNumberStyle());
 
-        // WORDSNET-9968 We should specify font properties for a ListLevel, in case the document starts from a list paragraph.
+        // FIX 9968. We should specify font properties for a ListLevel, in case the document starts from a list paragraph.
         setFontProperties(mDocumentBuilder.getListFormat().getListLevel().getFont());
 
         mDocumentBuilder.getListFormat().getListLevel().setNumberFormat(numbering.getNumberingStyle().getNumberFormat(numbering.getListLevelNumber()));
@@ -269,7 +269,7 @@ class TxtReader implements IDocumentReader
 
     private DocumentBuilder mDocumentBuilder;
     private TxtParagraph mPrevParagraph;
-    private HashMap<TxtParagraph, List> mParagraphLists;
+    private LinkedHashMap<TxtParagraph, List> mParagraphLists;
     private double mSpaceWidth;
     private /*final*/ Stream mStream;
     private /*final*/ Document mDocument;

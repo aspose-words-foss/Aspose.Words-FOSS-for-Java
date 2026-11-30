@@ -14,7 +14,7 @@ import com.aspose.DrColor;
 import com.aspose.ConvertUtilCore;
 import com.aspose.ms.System.msString;
 import com.aspose.MemoryStorage;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Iterator;
 import com.aspose.StringUtil;
 import com.aspose.HashSetGeneric;
@@ -89,9 +89,9 @@ class ShapeValidator
         if (shape.isOleControl())
             updateOleControlImage(shape);
 
-        // WORDSNET-15796 Modify textbox, which was produced by a customer's code.
+        // FIX 15796. Modify textbox, which was produced by a customer's code.
         fixTextBoxWithImageData(shape);
-        // WORDSNET-12170 Update signature line image with proper signer name.
+        // FIX 12170. Update signature line image with proper signer name.
         SignatureLine signatureLine = shape.getSignatureLine();
         if (signatureLine != null)
         {
@@ -120,7 +120,7 @@ class ShapeValidator
 
         validateEquationXML(shape);
 
-        // WORDSNET-17909 If the shape is converted to office math then no further processing is required,
+        // FIX-17909: If the shape is converted to office math then no further processing is required,
         // because the shape was removed in the "ValidateEquationXML" from the model.
         if (shape.getParentNode() == null)
             return VisitorAction.SKIP_THIS_NODE;
@@ -356,16 +356,16 @@ class ShapeValidator
     {
         shape.updateSizeAndPositionFromRelative();
 
-        // WORDSNET-5000 Do not shrink custom shape.
-        // WORDSNET-9471 Do not shrink group shape.
+        // FIX 5000. Do not shrink custom shape.
+        // FIX 9471. Do not shrink group shape.
         if ((shape.getShapeType() != ShapeType.CUSTOM_SHAPE) && (shape.getNodeType() != NodeType.GROUP_SHAPE))
         {
             // Resiliency: Shape size is limited in MS Word.
             // DS: Looks like a shape size is limited only for updating and few rare cases on reading "old" formats.
             // Old Word versions may also open and re-save document with huge shape sizes.
 
-            // WORDSNET-19128 In some cases, Word doesn't shrink shape.
-            // WORDSNET-24026 The Word does not shrink shape to lower size exclude some cases for "old" formats.
+            // FIX 19128. In some cases, Word doesn't shrink shape.
+            // FIX 24026. The Word does not shrink shape to lower size exclude some cases for "old" formats.
             // Also see related tests: TestDefect2749, TestDefect2749.
             shape.validateZeroSizeShape();
         }
@@ -390,7 +390,7 @@ class ShapeValidator
         }
 
         // dmatv: a fix for WORDSNET-7327 by Andrey Noskov was present here.
-        // It did not cover all the cases so I updated the logic and moved it to AttributeConverter per WORDSNET-14632
+        // It did not cover all the cases so I updated the logic and moved it to AttributeConverter per WORDSNET-14632.
 
         if (isSaveAction(DocumentValidatorActions.PREPARE_SHAPES_FOR_RENDERING))
         {
@@ -425,7 +425,7 @@ class ShapeValidator
         if (!isSaveFormatXml() && !isSaveAction(DocumentValidatorActions.PREPARE_SHAPES_FOR_RENDERING))
             return;
 
-        // WORDSNET-17541 Word resets top position of the shape when it has "top" value of the relative vertical alignment.
+        // FIX 17541 Word resets top position of the shape when it has "top" value of the relative vertical alignment.
         /*VerticalAlignment*/int vertAlignment = (/*VerticalAlignment*/Integer)shape.fetchShapeAttrInternal(ShapeAttr.VERTICAL_ALIGNMENT);
         if ((VerticalAlignment.TOP == vertAlignment) && !MathUtil.isZero(shape.getTop()))
             shape.setShapeAttrInternal(ShapeAttr.TOP, 0.0);
@@ -676,7 +676,7 @@ class ShapeValidator
                     (shape.getRelativeVerticalPosition() == RelativeVerticalPosition.PAGE);
                 if ((shape.getMarkupLanguage() == ShapeMarkupLanguage.VML) && anchoredToPage)
                 {
-                    // WORDSNET-20143 Move the floating shape to the end of the body if it's anchored to a page.
+                    // FIX 20143. Move the floating shape to the end of the body if it's anchored to a page.
                     Document doc = ms.as(shape.getDocument(), Document.class);
                     CompositeNode paragraph = doc.getLastSection().getBody().getLastParagraph();
                     if (paragraph != null)
@@ -800,7 +800,7 @@ class ShapeValidator
     /// </summary>
     private void validateLinkedTextboxes()
     {
-        HashMap<String, ShapeBase> shapeNames = new HashMap<String, ShapeBase>();
+        LinkedHashMap<String, ShapeBase> shapeNames = new LinkedHashMap<String, ShapeBase>();
 
         Iterator<Integer> enumerator = mSaveInfo.LinkedShapeIds.iterator();
         while (enumerator.hasNext())

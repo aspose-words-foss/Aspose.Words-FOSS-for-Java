@@ -281,7 +281,7 @@ import com.aspose.ms.java.collections.StringSwitchMap;
                 return ParagraphAlignment.JUSTIFY;
             case /*"distribute"*/30: 
                 return ParagraphAlignment.DISTRIBUTED;
-            // WORDSNET-4870 Arabic alignment roundtrip support. See TestJira4870 for details.
+            // FIX 4870. Arabic alignment roundtrip support. See TestJira4870 for details.
             case /*"lowKashida"*/31: 
             case /*"low-kashida"*/32:
                 return ParagraphAlignment.ARABIC_LOW_KASHIDA;
@@ -312,7 +312,7 @@ import com.aspose.ms.java.collections.StringSwitchMap;
             case ParagraphAlignment.RIGHT: return (isIsoStrict) ? "end" : "right";
             case ParagraphAlignment.JUSTIFY: return "both";
             case ParagraphAlignment.DISTRIBUTED: return "distribute";
-            // WORDSNET-4870 Arabic alignment roundtrip support.
+            // FIX 4870. Arabic alignment roundtrip support.
             case ParagraphAlignment.ARABIC_LOW_KASHIDA: return isDocx ? "lowKashida" : "low-kashida";
             case ParagraphAlignment.ARABIC_MEDIUM_KASHIDA: return isDocx ? "mediumKashida" : "medium-kashida";
             case ParagraphAlignment.ARABIC_HIGH_KASHIDA: return isDocx ? "highKashida" : "high-kashida";

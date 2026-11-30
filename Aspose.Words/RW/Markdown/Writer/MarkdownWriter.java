@@ -149,7 +149,7 @@ class MarkdownWriter extends TxtWriterBase
         if (getParagraphWriter().getHtmlSyntaxRequired())
             mHtmlSyntaxConsumers++;
 
-        // WORDSNET-24544 A new option is introduced. When it is enabled, we should write
+        // FIX 24544. A new option is introduced. When it is enabled, we should write
         // list labels as raw text.
         if (getSaveOptions().getListExportMode() == MarkdownListExportMode.PLAIN_TEXT)
         {
@@ -175,7 +175,7 @@ class MarkdownWriter extends TxtWriterBase
         // Write closing emphases for a very last run.
         getParagraphWriter().onRun(null);
 
-        // WORDSNET-24544 Remove dummy run we created in VisitParagraphStart().
+        // FIX 24544. Remove dummy run we created in VisitParagraphStart().
         if ((getSaveOptions().getListExportMode() == MarkdownListExportMode.PLAIN_TEXT) && hasNonEmptyListLabel(paragraph))
             paragraph.removeChild(paragraph.getFirstRun());
 
@@ -204,7 +204,7 @@ class MarkdownWriter extends TxtWriterBase
     /// </summary>
     public /*override*/ /*VisitorAction*/int visitRun(Run run) throws Exception
     {
-        // WORDSNET-24585 Don't write hidden runs.
+        // FIX 24585. Don't write hidden runs.
         if (InlineHelper.fetchAttr(run, FontAttr.HIDDEN) == AttrBoolEx.TRUE)
             return VisitorAction.CONTINUE;
 
@@ -279,7 +279,8 @@ class MarkdownWriter extends TxtWriterBase
         if ((shape.getHorizontalRule() != null) && shape.getHorizontalRule().getOn())
             appendText(HORIZONTAL_RULE);
         else if (getImageWriter().onShape(shape))
-            // WORDSNET-24969 We don't need to escape characters (* and _) for ImageWriter, as there is either file name, or base64 image data.
+            //FIX 24969. We don't need to escape characters (* and _) for ImageWriter,
+            //as there is either file name, or base64 image data.
             appendText(getImageWriter().getText(), false);
 
         return VisitorAction.CONTINUE;
@@ -538,7 +539,7 @@ class MarkdownWriter extends TxtWriterBase
     {
         if (mImageWriter == null)
         {
-            // WORDSNET-24219 Set FileName in automatic mode when saving into FileStream.
+            // FIX 24219. Set FileName in automatic mode when saving into FileStream.
             String fileName = getSaveInfo().getFileName();
             if ((fileName == null) && (getSaveInfo().Stream instanceof FileStream))
                 fileName = ((FileStream)(getSaveInfo().Stream)).getName();

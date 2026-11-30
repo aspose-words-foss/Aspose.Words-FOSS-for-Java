@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import com.aspose.ms.System.msString;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.ms.System.Text.msStringBuilder;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -56,7 +56,7 @@ class MarkdownDocument extends ContainerBlock
         int start = 0;
         while (txtLine != null)
         {
-            // WORDSNET-22892 Adding a Callback event that notifies the progress of loading document.
+            // FIX 22892. Adding a Callback event that notifies the progress of loading document.
             if (progressProcessor != null)
                 progressProcessor.execute(reader.getBaseStream());
 
@@ -293,7 +293,7 @@ class MarkdownDocument extends ContainerBlock
     /// <summary>
     /// Gets Link Definitions.
     /// </summary>
-    HashMap<String, LinkDefinitionBlock> getLinkDefinitions() { return mLinkDefinitions; }
+    LinkedHashMap<String, LinkDefinitionBlock> getLinkDefinitions() { return mLinkDefinitions; }
 
     /// <summary>
     /// Gets Footnote Definitions.
@@ -324,6 +324,6 @@ class MarkdownDocument extends ContainerBlock
     /// </remarks>
     private /*final*/ ArrayList<FootnoteDefinitionBlock> mFootnoteDefinitions = new ArrayList<FootnoteDefinitionBlock>();
 
-    private /*final*/ HashMap<String, LinkDefinitionBlock> mLinkDefinitions = new HashMap<String, LinkDefinitionBlock>();
+    private /*final*/ LinkedHashMap<String, LinkDefinitionBlock> mLinkDefinitions = new LinkedHashMap<String, LinkDefinitionBlock>();
 }
 

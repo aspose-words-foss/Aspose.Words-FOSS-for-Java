@@ -12,7 +12,7 @@ import com.aspose.Debug;
 import com.aspose.ms.System.Collections.msArrayList;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.StringToObjDictionary;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -146,8 +146,8 @@ class OleRegistryInfo
         new StringToObjDictionary<OleRegistryInfo>();
     private static /*final*/ StringToObjDictionary<OleRegistryInfo> G_MAP_BY_CLS_ID =
         new StringToObjDictionary<OleRegistryInfo>();
-    private static /*final*/ HashMap<String, String> G_MAP_EXT_BY_CLS_ID =
-        new HashMap<String, String>();
+    private static /*final*/ LinkedHashMap<String, String> G_MAP_EXT_BY_CLS_ID =
+        new LinkedHashMap<String, String>();
 
     private static /*final*/ OleRegistryInfo G_PACKAGE;
 

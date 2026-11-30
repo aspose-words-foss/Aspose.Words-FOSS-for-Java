@@ -12,7 +12,7 @@ import com.aspose.StringUtil;
 import com.aspose.ms.System.msString;
 import com.aspose.UriUtil;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msArrayList;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.words.ref.Ref;
@@ -464,7 +464,7 @@ class HtmlHyperlinkResolver
             mInlineBookmarksById = new StringToObjDictionary<Bookmark>();
             mPendingBookmarkNodes = new StringToObjDictionary<HtmlHyperlinkResolver.NodePair>();
             mPendingBookmarkOrder = new ArrayList<String>();
-            mPendingNodes = new HashMap<Node, ArrayList<String>>();
+            mPendingNodes = new LinkedHashMap<Node, ArrayList<String>>();
         }
 
         void addInlineBookmark(String elementId, Bookmark bookmark)
@@ -563,7 +563,7 @@ class HtmlHyperlinkResolver
         /// Holds nodes for which bookmarks will be inserted during processing bookmarks and hyperlinks.
         /// Keys - Nodes. Values - bookmark names.
         /// </summary>
-        private /*final*/ HashMap<Node, ArrayList<String>> mPendingNodes;
+        private /*final*/ LinkedHashMap<Node, ArrayList<String>> mPendingNodes;
     }
 
     /// <summary>

@@ -42,7 +42,7 @@ import com.aspose.MathUtil;
             // import, because we convert percentage into line height multiplicator. Thus we need to know whether
             // the 'line-height' value was specified in percentage terms.
             // Because of this behavior, line heights in imported documents differ from that of documents rendered in
-            // browsers. However, MS Word produces the same results. See WORDSNET-11773
+            // browsers. However, MS Word produces the same results. See WORDSNET-11773.
             CssValue specifiedValue = computedLineHeight.getOriginalSpecifiedValue().getFirstValue();
             paragraphFormat.setLineSpacingRule(LineSpacingRule.MULTIPLE);
             double lines = ((CssPercentageValue)specifiedValue).getDoubleValue() / 100.0;

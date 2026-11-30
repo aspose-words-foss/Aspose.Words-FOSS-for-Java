@@ -7,7 +7,7 @@ package com.aspose.words;
 
 import com.aspose.ms.java.collections.StringSwitchMap;
 import com.aspose.Debug;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import java.util.Collection;
 import com.aspose.ms.System.Collections.msStack;
@@ -141,11 +141,11 @@ class HtmlElementCategorizer
     }
 
     private /*final*/ CssClassFactory mClassFactory;
-    private static /*final*/ HashMap<CssValue, Integer> M_CSS_VALUE_TO_DISPLAY_TYPE_MAP;
+    private static /*final*/ LinkedHashMap<CssValue, Integer> M_CSS_VALUE_TO_DISPLAY_TYPE_MAP;
 
     static/* HtmlElementCategorizer()*/
     {
-        M_CSS_VALUE_TO_DISPLAY_TYPE_MAP = new HashMap<CssValue, Integer>();
+        M_CSS_VALUE_TO_DISPLAY_TYPE_MAP = new LinkedHashMap<CssValue, Integer>();
         msDictionary.add(M_CSS_VALUE_TO_DISPLAY_TYPE_MAP, CssValue.Inline, CssDisplayType.INLINE);
         msDictionary.add(M_CSS_VALUE_TO_DISPLAY_TYPE_MAP, CssValue.Block, CssDisplayType.BLOCK);
         msDictionary.add(M_CSS_VALUE_TO_DISPLAY_TYPE_MAP, CssValue.InlineBlock, CssDisplayType.INLINE_BLOCK);

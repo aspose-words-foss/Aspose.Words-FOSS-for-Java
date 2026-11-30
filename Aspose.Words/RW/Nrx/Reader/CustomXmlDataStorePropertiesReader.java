@@ -60,7 +60,7 @@ import com.aspose.ms.System.IO.Stream;
         }
         catch(Exception e)
         {
-            // WORDSNET-10259 Resiliently catch any XML errors.
+            // FIX 10259. Resiliently catch any XML errors.
             WarningUtil.warnUnexpected(warningCallback, WarningSource.UNKNOWN, WarningStrings.CUSTOM_XML_ERROR);
         }
     }

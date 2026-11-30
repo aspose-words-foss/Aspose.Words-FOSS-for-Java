@@ -202,7 +202,7 @@ import com.aspose.ms.System.DateTime;
                 for (int i = 0; i < columnCount; i++)
                     tableGrid.add(totalWidth / columnCount);
             }
-            // WORDSNET-11185 If table with insufficient grid cols has layout type 'fixed',
+            // FIX 11185. If table with insufficient grid cols has layout type 'fixed',
             // then MS Word adds an extra grid cols with fixed width.
             else
             {

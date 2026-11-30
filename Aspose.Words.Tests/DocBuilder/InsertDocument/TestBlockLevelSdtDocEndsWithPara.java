@@ -11,7 +11,7 @@ import com.aspose.ms.NUnit.Framework.msAssert;
 
 
 /// <summary>
-/// WORDSNET-5251 Consider providing a one line method in the API for InsertDocument.
+/// WORDSNET-5251. Consider providing a one line method in the API for InsertDocument.
 /// Tests insertion of document with block level SDT and paragraph at the end.
 /// </summary>
 @Test

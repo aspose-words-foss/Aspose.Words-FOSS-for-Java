@@ -215,13 +215,13 @@ class NodeTextCollector extends NodeEnumerator
                 processFieldCodeStart();
                 break;
             case NodeType.FIELD_SEPARATOR:
-                // WORDSNET-8937 Do not unlock an invisible field result.
+                // FIX 8937. Do not unlock an invisible field result.
                 if (!FieldUtil.isFieldResultInvisible((FieldSeparator)getCurrentNode()))
                     processFieldCodeEnd();
                 break;
             case NodeType.FIELD_END:
                 // If the field has separator, the output was already unlocked.
-                // WORDSNET-8937 Unlock an invisible field result here.
+                // FIX 8937. Unlock an invisible field result here.
                 FieldEnd fieldEnd = (FieldEnd)getCurrentNode();
                 if (!fieldEnd.hasSeparator() || FieldUtil.isFieldResultInvisible(fieldEnd))
                     processFieldCodeEnd();

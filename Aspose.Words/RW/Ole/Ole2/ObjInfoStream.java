@@ -23,7 +23,7 @@ class ObjInfoStream extends Ole2StreamBase
         if (!storage.containsKey(OBJ_INFO_STREAM_NAME))
             return null;
         
-        // WORDSJAVA-2266 The resilience against a zero length stream.
+        // FIX WORDSJAVA-2266. The resilience against a zero length stream.
         MemoryStream memoryStream = storage.getStreamZeroPositioned(OBJ_INFO_STREAM_NAME);
         if (memoryStream.getLength() == 0)
             return null;

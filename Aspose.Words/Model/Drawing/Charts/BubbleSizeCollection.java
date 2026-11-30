@@ -13,21 +13,30 @@ import com.aspose.MathUtil;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// Represents a collection of bubble sizes for a chart series.
-/// </summary>
-/// <remarks>
-/// <p>The collection allows only changing bubble sizes. To add or insert new values to a chart series, or remove
-/// values, the appropriate methods of the <see cref="ChartSeries"/> class can be used.</p>
-/// <p>Empty bubble size values are represented as <see cref="double.NaN"/>.</p>
-/// </remarks>
-/// <seealso cref="ChartSeries.Add(ChartXValue)"/>
-/// <seealso cref="ChartSeries.Add(ChartXValue, ChartYValue)"/>
-/// <seealso cref="ChartSeries.Add(ChartXValue, ChartYValue, double)"/>
-/// <seealso cref="ChartSeries.Insert(int, ChartXValue)"/>
-/// <seealso cref="ChartSeries.Insert(int, ChartXValue, ChartYValue)"/>
-/// <seealso cref="ChartSeries.Insert(int, ChartXValue, ChartYValue, double)"/>
-/// <seealso cref="ChartSeries.Remove"/>
+/**
+ * Represents a collection of bubble sizes for a chart series.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * The collection allows only changing bubble sizes. To add or insert new values to a chart series, or remove values, the appropriate methods of the {@link com.aspose.words.ChartSeries} class can be used.
+ * </p>
+ * <p>
+ * Empty bubble size values are represented as {@link double#NA_N}.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.ChartSeries#add(com.aspose.words.ChartXValue)
+ * @see com.aspose.words.ChartSeries#add(com.aspose.words.ChartXValue, com.aspose.words.ChartYValue)
+ * @see com.aspose.words.ChartSeries#add(com.aspose.words.ChartXValue, com.aspose.words.ChartYValue, double)
+ * @see com.aspose.words.ChartSeries#insert(int, com.aspose.words.ChartXValue)
+ * @see com.aspose.words.ChartSeries#insert(int, com.aspose.words.ChartXValue, com.aspose.words.ChartYValue)
+ * @see com.aspose.words.ChartSeries#insert(int, com.aspose.words.ChartXValue, com.aspose.words.ChartYValue, double)
+ * @see com.aspose.words.ChartSeries#remove(int)
+ */
 public class BubbleSizeCollection implements Iterable<Double>
 {
     /// <summary>
@@ -38,9 +47,9 @@ public class BubbleSizeCollection implements Iterable<Double>
         mSeriesDataStore = seriesDataStore;
     }
 
-    /// <summary>
-    /// Returns an enumerator object.
-    /// </summary>
+    /**
+     * Returns an enumerator object.
+     */
     public Iterator<Double> iterator()
     {
         // Some bubble sizes may not yet be materialized, so use the special Enumerator class to materialize them
@@ -121,17 +130,21 @@ public class BubbleSizeCollection implements Iterable<Double>
         return Double.isNaN(value);
     }
 
-    /// <summary>
-    /// Gets the number of items in this collection.
-    /// </summary>
+    /**
+     * Gets the number of items in this collection.
+     *
+     * @return The number of items in this collection.
+     */
     public int getCount()
     {
         return mSeriesDataStore.isBubbleSizeSupported() ? mSeriesDataStore.getValueCount() : 0;
     }
 
-    /// <summary>
-    /// Gets or sets the bubble size value at the specified index.
-    /// </summary>
+    /**
+     * Gets the bubble size value at the specified index.
+     *
+     * @return The bubble size value at the specified index.
+     */
     public double get(int index)
     {
         if ((index < 0) || (index >= getCount()))
@@ -139,6 +152,11 @@ public class BubbleSizeCollection implements Iterable<Double>
 
         return materializeItem(index);
     }
+    /**
+     * Sets the bubble size value at the specified index.
+     *
+     * @param value The bubble size value at the specified index.
+     */
     public void set(int index, double value)
     {
         if (!mSeriesDataStore.isBubbleSizeSupported())
@@ -155,23 +173,87 @@ public class BubbleSizeCollection implements Iterable<Double>
         mSeriesDataStore.changeBubbleSize(value, index);
     }
 
-    /// <summary>
-    /// Gets or sets the format code applied to the bubble sizes.
-    /// </summary>
-    /// <remarks>
-    /// Number formatting is used to change the way values appears in the chart.
-    /// The examples of number formats:
-    /// <para>Number - "#,##0.00"</para>
-    /// <para>Currency - "\"$\"#,##0.00"</para>
-    /// <para>Time - "[$-x-systime]h:mm:ss AM/PM"</para>
-    /// <para>Date - "d/mm/yyyy"</para>
-    /// <para>Percentage - "0.00%"</para>
-    /// <para>Fraction - "# ?/?"</para>
-    /// <para>Scientific - "0.00E+00"</para>
-    /// <para>Accounting - "_-\"$\"* #,##0.00_-;-\"$\"* #,##0.00_-;_-\"$\"* \"-\"??_-;_-@_-"</para>
-    /// <para>Custom with color - "[Red]-#,##0.0"</para>
-    /// </remarks>
+    /**
+     * Gets the format code applied to the bubble sizes.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Number formatting is used to change the way values appears in the chart. The examples of number formats:
+     * <p>
+     * Number - "#,##0.00"
+     * </p>
+     * <p>
+     * Currency - "\"$\"#,##0.00"
+     * </p>
+     * <p>
+     * Time - "[$-x-systime]h:mm:ss AM/PM"
+     * </p>
+     * <p>
+     * Date - "d/mm/yyyy"
+     * </p>
+     * <p>
+     * Percentage - "0.00%"
+     * </p>
+     * <p>
+     * Fraction - "# ?/?"
+     * </p>
+     * <p>
+     * Scientific - "0.00E+00"
+     * </p>
+     * <p>
+     * Accounting - "_-\"$\"* #,##0.00_-;-\"$\"* #,##0.00_-;_-\"$\"* \"-\"??_-;_-@_-"
+     * </p>
+     * <p>
+     * Custom with color - "[Red]-#,##0.0"
+     * </p>
+     * </p>
+     *
+     * @return The format code applied to the bubble sizes.
+     */
     public String getFormatCode() { return (mSeriesDataStore.getBubbleSizeFormatCode() != null ? mSeriesDataStore.getBubbleSizeFormatCode() : ""); }
+    /**
+     * Sets the format code applied to the bubble sizes.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Number formatting is used to change the way values appears in the chart. The examples of number formats:
+     * <p>
+     * Number - "#,##0.00"
+     * </p>
+     * <p>
+     * Currency - "\"$\"#,##0.00"
+     * </p>
+     * <p>
+     * Time - "[$-x-systime]h:mm:ss AM/PM"
+     * </p>
+     * <p>
+     * Date - "d/mm/yyyy"
+     * </p>
+     * <p>
+     * Percentage - "0.00%"
+     * </p>
+     * <p>
+     * Fraction - "# ?/?"
+     * </p>
+     * <p>
+     * Scientific - "0.00E+00"
+     * </p>
+     * <p>
+     * Accounting - "_-\"$\"* #,##0.00_-;-\"$\"* #,##0.00_-;_-\"$\"* \"-\"??_-;_-@_-"
+     * </p>
+     * <p>
+     * Custom with color - "[Red]-#,##0.0"
+     * </p>
+     * </p>
+     *
+     * @param value The format code applied to the bubble sizes.
+     */
     public void setFormatCode(String value) { mSeriesDataStore.setBubbleSizeFormatCode(value); }
 
     private /*final*/ ISeriesDataStore mSeriesDataStore;

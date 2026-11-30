@@ -124,7 +124,7 @@ class DocxFieldsWriter extends NrxFieldsWriter
             return canWriteAsHyperlink;
         }
 
-        // WORDSNET-23465 Word does not write hyperlink tag in case bookmark node adjacent to parent paragraph.
+        // FIX 23465. Word does not write hyperlink tag in case bookmark node adjacent to parent paragraph.
         Field field = fieldChar.getField();
         Paragraph parentPara = field.getStart().getParentParagraph();
         Node prevSibling = parentPara.getPreviousSibling();
@@ -190,7 +190,7 @@ class DocxFieldsWriter extends NrxFieldsWriter
         getBuilder().writeVal("w:type", DocxEnum.textFormFieldTypeToDocx(formFieldPr.getTextInputType()));
         getBuilder().writeVal("w:default", formFieldPr.getTextInputDefault());
 
-        // WORDSNET-18021 The value may be in the Int32 range.
+        // FIX-18021: The value may be in the Int32 range.
         int textInputMaxLength = Convert.toInt32(formFieldPr.getTextInputMaxLength());
         textInputMaxLength = (textInputMaxLength > Short.MAX_VALUE) ? Short.MAX_VALUE : textInputMaxLength;
         getBuilder().writeValIfPositive("w:maxLength", textInputMaxLength);

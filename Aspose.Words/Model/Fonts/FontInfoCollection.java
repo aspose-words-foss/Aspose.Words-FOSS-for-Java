@@ -16,32 +16,50 @@ import com.aspose.Debug;
 import java.util.Collections;
 
 
-/// <summary>
-/// Represents a collection of fonts used in a document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fonts/">Working with Fonts</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>Items are <see cref="FontInfo"/> objects.</para>
-/// 
-/// <para>You do not create instances of this class directly. 
-/// Use the <see cref="DocumentBase.FontInfos"/> property to access the collection of fonts 
-/// defined in the document.</para>
-/// 
-/// <seealso cref="FontInfo"/>
-/// <seealso cref="DocumentBase.FontInfos"/>
-/// </remarks>
+/**
+ * Represents a collection of fonts used in a document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fonts/">
+ * Working with Fonts
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Items are {@link com.aspose.words.FontInfo} objects.
+ * </p>
+ * <p>
+ * You do not create instances of this class directly. Use the {@link com.aspose.words.DocumentBase#getFontInfos()} property to access the collection of fonts defined in the document.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.FontInfo
+ * @see com.aspose.words.DocumentBase#getFontInfos()
+ */
 public class FontInfoCollection implements Iterable<FontInfo>
 {
-    /// <summary>
-    /// Gets the number of elements contained in the collection.
-    /// </summary>
+    /**
+     * Gets the number of elements contained in the collection.
+     *
+     * @return The number of elements contained in the collection.
+     */
     public int getCount() { return mItems.size(); }
 
-    /// <overloads>Provides access to the collection items.</overloads>
-    /// <summary>
-    /// Gets a font with the specified name.
-    /// </summary>
-    /// <param name="name">Case-insensitive name of the font to locate.</param>
+    /**
+     * <overloads>
+     * Provides access to the collection items.
+     * </overloads>
+     * Gets a font with the specified name.
+     *
+     * @param name Case-insensitive name of the font to locate.
+     * @return The corresponding {@link com.aspose.words.FontInfo} value.
+     */
     public FontInfo get(String name)
     {
         int fontIndex = mFontNameToItemIndex.get(name);
@@ -49,15 +67,17 @@ public class FontInfoCollection implements Iterable<FontInfo>
     }
 
 
-    /// <summary>
-    /// Gets a font at the specified index.
-    /// </summary>
-    /// <param name="index">Zero-based index of the font.</param>
+    /**
+     * Gets a font at the specified index.
+     *
+     * @param index Zero-based index of the font.
+     * @return A font at the specified index.
+     */
     public FontInfo get(int index) { return mItems.get(index); }
 
-    /// <summary>
-    /// Returns an <ms>enumerator</ms><java>iterator</java><cpp>enumerator</cpp> object that can be used to iterate over all items in the collection.
-    /// </summary>
+    /**
+     * Returns an iterator object that can be used to iterate over all items in the collection.
+     */
     public Iterator<FontInfo> iterator()
     {
         return mItems.iterator();
@@ -66,54 +86,142 @@ public class FontInfoCollection implements Iterable<FontInfo>
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    /// <summary>
-    /// Determines whether the collection contains a font with the given name.
-    /// </summary>
-    /// <param name="name">Case-insensitive name of the font to locate.</param>
-    /// <returns><c>true</c> if the item is found in the collection; otherwise, <c>false</c>.</returns>
+    /**
+     * Determines whether the collection contains a font with the given name.
+     *
+     * @param name Case-insensitive name of the font to locate.
+     * @return {@code true} if the item is found in the collection; otherwise, {@code false}.
+     */
     public boolean contains(String name)
     {
         return mFontNameToItemIndex.containsKey(name);
     }
 
-    /// <summary>
-    /// Specifies whether or not to embed TrueType fonts in a document when it is saved.
-    /// Default value for this property is <c>false</c>.
-    /// </summary>
-    /// <remarks>
-    /// <para>Embedding TrueType fonts allows others to view the document with the same fonts that were used to create it,
-    /// but may substantially increase the document size.</para>
-    /// <para>This option works for DOC, DOCX and RTF formats only.</para>
-    /// </remarks>
+    /**
+     * Specifies whether or not to embed TrueType fonts in a document when it is saved. Default value for this property is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Embedding TrueType fonts allows others to view the document with the same fonts that were used to create it, but may substantially increase the document size.
+     * </p>
+     * <p>
+     * This option works for DOC, DOCX and RTF formats only.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getEmbedTrueTypeFonts() { return mEmbedTrueTypeFonts; }
+    /**
+     * Specifies whether or not to embed TrueType fonts in a document when it is saved. Default value for this property is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Embedding TrueType fonts allows others to view the document with the same fonts that were used to create it, but may substantially increase the document size.
+     * </p>
+     * <p>
+     * This option works for DOC, DOCX and RTF formats only.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setEmbedTrueTypeFonts(boolean value) { mEmbedTrueTypeFonts = value; }
 
-    /// <summary>
-    /// <para>Specifies whether or not to embed System fonts into the document.
-    /// Default value for this property is <c>false</c>.</para>
-    /// <para>This option works only when <see cref="EmbedTrueTypeFonts"/> option is set to <c>true</c>.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>
-    /// Setting this property to <c>true</c> is useful if the user is on an East Asian system
-    /// and wants to create a document that is readable by others who do not have fonts for that
-    /// language on their system. For example, a user on a Japanese system could choose to embed the
-    /// fonts in a document so that the Japanese document would be readable on all systems.
-    /// </para>
-    /// <para>This option works for DOC, DOCX and RTF formats only.</para>
-    /// </remarks>
+    /**
+     * <p>
+     * Specifies whether or not to embed System fonts into the document. Default value for this property is {@code false}.
+     * </p>
+     * <p>
+     * This option works only when {@link com.aspose.words.FontInfoCollection#getEmbedTrueTypeFonts()} / {@link com.aspose.words.FontInfoCollection#setEmbedTrueTypeFonts(boolean)} option is set to {@code true}.
+     * </p>
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Setting this property to {@code true} is useful if the user is on an East Asian system and wants to create a document that is readable by others who do not have fonts for that language on their system. For example, a user on a Japanese system could choose to embed the fonts in a document so that the Japanese document would be readable on all systems.
+     * </p>
+     * <p>
+     * This option works for DOC, DOCX and RTF formats only.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getEmbedSystemFonts() { return mEmbedSystemFonts; }
+    /**
+     * <p>
+     * Specifies whether or not to embed System fonts into the document. Default value for this property is {@code false}.
+     * </p>
+     * <p>
+     * This option works only when {@link com.aspose.words.FontInfoCollection#getEmbedTrueTypeFonts()} / {@link com.aspose.words.FontInfoCollection#setEmbedTrueTypeFonts(boolean)} option is set to {@code true}.
+     * </p>
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Setting this property to {@code true} is useful if the user is on an East Asian system and wants to create a document that is readable by others who do not have fonts for that language on their system. For example, a user on a Japanese system could choose to embed the fonts in a document so that the Japanese document would be readable on all systems.
+     * </p>
+     * <p>
+     * This option works for DOC, DOCX and RTF formats only.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setEmbedSystemFonts(boolean value) { mEmbedSystemFonts = value; }
 
-    /// <summary>
-    /// <para>Specifies whether or not to save a subset of the embedded TrueType fonts with the document.
-    /// Default value for this property is <c>false</c>.</para>
-    /// <para>This option works only when <see cref="EmbedTrueTypeFonts"/> property is set to <c>true</c>.</para>
-    /// </summary>
-    /// <remarks>
-    /// This option works for DOC, DOCX and RTF formats only.
-    /// </remarks>
+    /**
+     * <p>
+     * Specifies whether or not to save a subset of the embedded TrueType fonts with the document. Default value for this property is {@code false}.
+     * </p>
+     * <p>
+     * This option works only when {@link com.aspose.words.FontInfoCollection#getEmbedTrueTypeFonts()} / {@link com.aspose.words.FontInfoCollection#setEmbedTrueTypeFonts(boolean)} property is set to {@code true}.
+     * </p>
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This option works for DOC, DOCX and RTF formats only.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getSaveSubsetFonts() { return mSaveSubsetFonts; }
+    /**
+     * <p>
+     * Specifies whether or not to save a subset of the embedded TrueType fonts with the document. Default value for this property is {@code false}.
+     * </p>
+     * <p>
+     * This option works only when {@link com.aspose.words.FontInfoCollection#getEmbedTrueTypeFonts()} / {@link com.aspose.words.FontInfoCollection#setEmbedTrueTypeFonts(boolean)} property is set to {@code true}.
+     * </p>
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This option works for DOC, DOCX and RTF formats only.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setSaveSubsetFonts(boolean value) { mSaveSubsetFonts = value; }
 
     /// <summary>

@@ -6,29 +6,34 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how Aspose.Words exports empty paragraphs to Markdown.
-/// </summary>
+/**
+ * Specifies how Aspose.Words exports empty paragraphs to Markdown.
+ */
 public /*enum*/ final class MarkdownEmptyParagraphExportMode
 {
     private MarkdownEmptyParagraphExportMode(){}
     
-    /// <summary>
-    /// Export as empty lines.
-    /// </summary>
-    /// <remarks>
-    /// Note, empty lines are not meaningful in Markdown and will be lost upon loading.
-    /// </remarks>
+    /**
+     * Export as empty lines.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Note, empty lines are not meaningful in Markdown and will be lost upon loading.
+     * </p>
+     */
     public static final int EMPTY_LINE = 0;
 
-    /// <summary>
-    /// Export as Markdown HardLineBreak character '\'.
-    /// </summary>
+    /**
+     * Export as Markdown HardLineBreak character '\'.
+     */
     public static final int MARKDOWN_HARD_LINE_BREAK = 1;
 
-    /// <summary>
-    /// Don't export empty paragraphs.
-    /// </summary>
+    /**
+     * Don't export empty paragraphs.
+     */
     public static final int NONE = 2;
     
     /// <summary>

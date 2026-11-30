@@ -6,26 +6,28 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies which pages the page border is printed on.
-/// </summary>
-/// <seealso cref="PageSetup"/>
-/// <seealso cref="PageSetup.BorderAppliesTo"/>
+/**
+ * Specifies which pages the page border is printed on.
+ *
+ * @see com.aspose.words.PageSetup
+ * @see com.aspose.words.PageSetup#getBorderAppliesTo()
+ * @see com.aspose.words.PageSetup#setBorderAppliesTo(int)
+ */
 public /*enum*/ final class PageBorderAppliesTo
 {
     private PageBorderAppliesTo(){}
     
-    /// <summary>
-    /// Page border is shown on all pages of the section.
-    /// </summary>
+    /**
+     * Page border is shown on all pages of the section.
+     */
     public static final int ALL_PAGES = 0;
-    /// <summary>
-    /// Page border is shown on the first page of the section only.
-    /// </summary>
+    /**
+     * Page border is shown on the first page of the section only.
+     */
     public static final int FIRST_PAGE = 1;
-    /// <summary>
-    /// Page border is shown on all pages except the first page of the section.
-    /// </summary>
+    /**
+     * Page border is shown on all pages except the first page of the section.
+     */
     public static final int OTHER_PAGES = 2;
     
     /// <summary>

@@ -229,7 +229,7 @@ public class TestFillFormatTransparency extends TestFillFormatBase
         fill.setTransparency(desiredValue);
         msAssert.areEqual(desiredValue, 0.005, fill.getTransparency());
 
-        // WORDSNET-25216 Need to specify color for a DML pattern fill otherwise it will not be written to
+        // FIX 25216. Need to specify color for a DML pattern fill otherwise it will not be written to
         // the output document.
         if (isNoFill && (fill.getFillType() == FillType.PATTERNED) && (markupLanguage == ShapeMarkupLanguage.DML))
         {

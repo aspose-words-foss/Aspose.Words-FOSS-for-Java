@@ -69,7 +69,7 @@ abstract class NrxMathReaderBase implements INrxMathReader
                     break;
                 case /*"annotation"*/1:
                 case /*"content"*/2:
-                   // WORDSNET-12224 Ignore 'annotation' elements while read EquationXML.
+                   // FIX 12224. Ignore 'annotation' elements while read EquationXML.
                     break;
                 default:
                     if (!readFormatSpecificAttribute(getXmlReader().getLocalName(), rPr))

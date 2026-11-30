@@ -9,16 +9,28 @@ import com.aspose.WarningTypeCore;
 import com.aspose.WarningSourceCore;
 
 
-/// <summary>
-/// Contains information about a warning that Aspose.Words issued during document loading or saving.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/programming-with-documents/">Programming with Documents</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>You do not create instances of this class. Objects of this class are created
-/// and passed by Aspose.Words to the <see cref="IWarningCallback.Warning"/> method.</para>
-///
-/// <seealso cref="IWarningCallback"/>
-/// </remarks>
+/**
+ * Contains information about a warning that Aspose.Words issued during document loading or saving.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/programming-with-documents/">
+ * Programming with Documents
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * You do not create instances of this class. Objects of this class are created and passed by Aspose.Words to the {@link com.aspose.words.IWarningCallback#warning(com.aspose.words.WarningInfo)} method.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.IWarningCallback
+ */
 public class WarningInfo
 {
     /// <summary>
@@ -124,19 +136,25 @@ public class WarningInfo
         }
     }
 
-    /// <summary>
-    /// Returns the type of the warning.
-    /// </summary>
+    /**
+     * Returns the type of the warning.
+     *
+     * @return The type of the warning. The returned value is a bitwise combination of {@link com.aspose.words.WarningType} constants.
+     */
     public /*WarningType*/int getWarningType() { return mWarningType; }
 
-    /// <summary>
-    /// Returns the description of the warning.
-    /// </summary>
+    /**
+     * Returns the description of the warning.
+     *
+     * @return The description of the warning.
+     */
     public String getDescription() { return mDescription; }
 
-    /// <summary>
-    /// Returns the source of the warning.
-    /// </summary>
+    /**
+     * Returns the source of the warning.
+     *
+     * @return The source of the warning. The returned value is one of {@link com.aspose.words.WarningSource} constants.
+     */
     public /*WarningSource*/int getSource() { return mSource; }
 
 

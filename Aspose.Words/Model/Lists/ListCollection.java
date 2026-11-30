@@ -13,48 +13,54 @@ import java.util.ArrayList;
 import com.aspose.StringUtil;
 
 
-/// <summary>
-/// Stores and manages formatting of bulleted and numbered lists used in a document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-lists/">Working with Lists</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>A list in a Microsoft Word document is a set of list formatting properties.
-/// The formatting of the lists is stored in the <see cref="ListCollection"/> collection separately
-/// from the paragraphs of text.</p>
-///
-/// <p>You do not create objects of this class. There is always only one <see cref="ListCollection"/>
-/// object per document and it is accessible via the <see cref="Aspose.Words.DocumentBase.Lists"/> property.</p>
-///
-/// <p>To create a new list based on a predefined list template or based on a list style,
-/// use the <see cref="Add(Style)"/> method.</p>
-///
-/// <p>To create a new list with formatting identical to an existing list,
-/// use the <see cref="AddCopy(List)"/> method.</p>
-///
-/// <p>To make a paragraph bulleted or numbered, you need to apply list formatting
-/// to a paragraph by assigning a <see cref="List"/> object to the
-/// <see cref="ListFormat.List"/> property of <see cref="ListFormat"/>.</p>
-///
-/// <p>To remove list formatting from a paragraph, use the <see cref="ListFormat.RemoveNumbers"/>
-/// method.</p>
-///
-/// <p>If you know a bit about WordprocessingML, then you might know it defines separate concepts
-/// for "list" and "list definition". This exactly corresponds to how list formatting is stored
-/// in a Microsoft Word document at the low level. List definition is like a "schema" and
-/// list is like an instance of a list definition.</p>
-///
-/// <p>To simplify programming model, Aspose.Words hides the distinction between list and list
-/// definition in much the same way like Microsoft Word hides this in its user interface.
-/// This allows you to concentrate more on how you want your document to look like, rather than
-/// building low-level objects to satisfy requirements of the Microsoft Word file format.</p>
-///
-/// <p>It is not possible to delete lists once they are created in the current version of Aspose.Words.
-/// This is similar to Microsoft Word where user does not have explicit control over list definitions.</p>
-///
-/// <seealso cref="List"/>
-/// <seealso cref="ListLevel"/>
-/// <seealso cref="ListFormat"/>
-/// </remarks>
+/**
+ * Stores and manages formatting of bulleted and numbered lists used in a document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-lists/">
+ * Working with Lists
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * A list in a Microsoft Word document is a set of list formatting properties. The formatting of the lists is stored in the {@link com.aspose.words.ListCollection} collection separately from the paragraphs of text.
+ * </p>
+ * <p>
+ * You do not create objects of this class. There is always only one {@link com.aspose.words.ListCollection} object per document and it is accessible via the {@link com.aspose.words.DocumentBase#getLists()} property.
+ * </p>
+ * <p>
+ * To create a new list based on a predefined list template or based on a list style, use the {@link com.aspose.words.ListCollection#add(com.aspose.words.Style)} method.
+ * </p>
+ * <p>
+ * To create a new list with formatting identical to an existing list, use the {@link com.aspose.words.ListCollection#addCopy(com.aspose.words.List)} method.
+ * </p>
+ * <p>
+ * To make a paragraph bulleted or numbered, you need to apply list formatting to a paragraph by assigning a {@link com.aspose.words.List} object to the {@link com.aspose.words.ListFormat#getList()} / {@link com.aspose.words.ListFormat#setList(com.aspose.words.List)} property of {@link com.aspose.words.ListFormat}.
+ * </p>
+ * <p>
+ * To remove list formatting from a paragraph, use the {@link com.aspose.words.ListFormat#removeNumbers()} method.
+ * </p>
+ * <p>
+ * If you know a bit about WordprocessingML, then you might know it defines separate concepts for "list" and "list definition". This exactly corresponds to how list formatting is stored in a Microsoft Word document at the low level. List definition is like a "schema" and list is like an instance of a list definition.
+ * </p>
+ * <p>
+ * To simplify programming model, Aspose.Words hides the distinction between list and list definition in much the same way like Microsoft Word hides this in its user interface. This allows you to concentrate more on how you want your document to look like, rather than building low-level objects to satisfy requirements of the Microsoft Word file format.
+ * </p>
+ * <p>
+ * It is not possible to delete lists once they are created in the current version of Aspose.Words. This is similar to Microsoft Word where user does not have explicit control over list definitions.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.List
+ * @see com.aspose.words.ListLevel
+ * @see com.aspose.words.ListFormat
+ */
 public class ListCollection implements Iterable<List>, Cloneable
 {
     /// <summary>
@@ -66,9 +72,9 @@ public class ListCollection implements Iterable<List>, Cloneable
         mDocument = document;
     }
 
-    /// <summary>
-    /// Gets the enumerator object that will enumerate lists in the document.
-    /// </summary>
+    /**
+     * Gets the enumerator object that will enumerate lists in the document.
+     */
     public Iterator<List> iterator()
     {
         return mLists.iterator();
@@ -77,41 +83,57 @@ public class ListCollection implements Iterable<List>, Cloneable
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    /// <overloads>Creates a new list and adds it to the collection of lists in the document.</overloads>
-    /// <summary>
-    /// Creates a new list based on a predefined template and adds it to the collection of lists in the document.
-    /// </summary>
-    /// <param name="listTemplate">The template of the list.</param>
-    /// <returns>The newly created list.</returns>
-    /// <remarks>
-    /// <p>Aspose.Words list templates correspond to the 21 list templates available
-    /// in the Bullets and Numbering dialog box in Microsoft Word 2003.</p>
-    ///
-    /// <p>All lists created using this method have 9 list levels.</p>
-    /// </remarks>
+    /**
+     * <overloads>
+     * Creates a new list and adds it to the collection of lists in the document.
+     * </overloads>
+     * Creates a new list based on a predefined template and adds it to the collection of lists in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words list templates correspond to the 21 list templates available in the Bullets and Numbering dialog box in Microsoft Word 2003.
+     * </p>
+     * <p>
+     * All lists created using this method have 9 list levels.
+     * </p>
+     * </p>
+     *
+     * @param listTemplate The template of the list. The value must be one of {@link com.aspose.words.ListTemplate} constants.
+     * @return The newly created list.
+     */
     public List add(/*ListTemplate*/int listTemplate)
     {
         return ListFactory.createList(this, listTemplate);
     }
 
-    /// <summary>
-    /// Creates a new single level list based on the predefined template and adds it to the list collection in the document.
-    /// </summary>
+    /**
+     * Creates a new single level list based on the predefined template and adds it to the list collection in the document.
+     */
     public List addSingleLevelList(/*ListTemplate*/int listTemplate)
     {
         return ListFactory.createSingleLevelList(this, listTemplate);
     }
 
-    /// <summary>
-    /// Creates a new list that references a list style and adds it to the collection of lists in the document.
-    /// </summary>
-    /// <param name="listStyle">The list style.</param>
-    /// <returns>The newly created list.</returns>
-    /// <remarks>
-    /// <p>The newly created list references the list style. If you change the properties of the list
-    /// style, it is reflected in the properties of the list. Vice versa, if you change the properties
-    /// of the list, it is reflected in the properties of the list style.</p>
-    /// </remarks>
+    /**
+     * Creates a new list that references a list style and adds it to the collection of lists in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The newly created list references the list style. If you change the properties of the list style, it is reflected in the properties of the list. Vice versa, if you change the properties of the list, it is reflected in the properties of the list style.
+     * </p>
+     * </p>
+     *
+     * @param listStyle The list style.
+     * @return The newly created list.
+     */
     public List add(Style listStyle)
     {
         if (listStyle == null)
@@ -131,18 +153,25 @@ public class ListCollection implements Iterable<List>, Cloneable
         return newList;
     }
 
-    /// <summary>
-    /// Creates a new list by copying the specified list and adding it to the collection of lists in the document.
-    /// </summary>
-    /// <param name="srcList">The source list to copy from.</param>
-    /// <returns>The newly created list.</returns>
-    /// <remarks>
-    /// <p>The source list can be from any document. If the source list belongs to a different document,
-    /// a copy of the list is created and added to the current document.</p>
-    ///
-    /// <p>If the source list is a reference to or a definition of a list style,
-    /// the newly created list is not related to the original list style.</p>
-    /// </remarks>
+    /**
+     * Creates a new list by copying the specified list and adding it to the collection of lists in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The source list can be from any document. If the source list belongs to a different document, a copy of the list is created and added to the current document.
+     * </p>
+     * <p>
+     * If the source list is a reference to or a definition of a list style, the newly created list is not related to the original list style.
+     * </p>
+     * </p>
+     *
+     * @param srcList The source list to copy from.
+     * @return The newly created list.
+     */
     public List addCopy(List srcList)
     {
         return addCopy(srcList, true);
@@ -164,11 +193,11 @@ public class ListCollection implements Iterable<List>, Cloneable
         boolean isSameDocument = (getDocument() == srcList.getDocument());
         if (isSameDocument || !isImport)
         {
-            // WORDSNET-14595 If we copy lists between different documents,
+            // FIX 14595. If we copy lists between different documents,
             // then first try to use existing list with the same 'ListDefId'.
             // These ids are random generated so chances they match
             // for different styles are near zero.
-            // Additional information can be found in similar WORDSNET-4174
+            // Additional information can be found in similar WORDSNET-4174.
             if (!isSameDocument)
             {
                 newList = findListWithEqualDefIdAndOverrides(srcList);
@@ -205,16 +234,22 @@ public class ListCollection implements Iterable<List>, Cloneable
         return newList;
     }
 
-    /// <summary>
-    /// Gets a list by a list identifier.
-    /// </summary>
-    /// <param name="listId">The list identifier.</param>
-    /// <returns>Returns the list object. Returns <c>null</c> if a list with the specified identifier was not found.</returns>
-    /// <remarks>
-    /// <p>You don't normally need to use this method. Most of the time you apply list formatting
-    /// to paragraphs just by settings the <see cref="ListFormat.List"/> property
-    /// of the <see cref="ListFormat"/> object.</p>
-    /// </remarks>
+    /**
+     * Gets a list by a list identifier.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You don't normally need to use this method. Most of the time you apply list formatting to paragraphs just by settings the {@link com.aspose.words.ListFormat#getList()} / {@link com.aspose.words.ListFormat#setList(com.aspose.words.List)} property of the {@link com.aspose.words.ListFormat} object.
+     * </p>
+     * </p>
+     *
+     * @param listId The list identifier.
+     * @return Returns the list object. Returns {@code null} if a list with the specified identifier was not found.
+     */
     public List getListByListId(int listId)
     {
         int translatedListId = mListIdTranslationTable.get(listId);
@@ -468,7 +503,7 @@ public class ListCollection implements Iterable<List>, Cloneable
 
         // We must override list definition with the same id, so remove existing one from the destination collection.
         int dstIdx = getIndexOfListDefByListDefId(srcList.getListDefId());
-        // WORDSNET-17878 Skip removing of the list definition when it was imported previously from the source.
+        // FIX 17878 - Skip removing of the list definition when it was imported previously from the source.
         if ((dstIdx != -1) && !context.getImportedListDefIds().containsKey(srcList.getListDefId()))
             getListDefs().remove(dstIdx);
 
@@ -523,7 +558,7 @@ public class ListCollection implements Iterable<List>, Cloneable
     {
         Debug.assertTrue(context != null);
 
-        // WORDSNET-1462 System.ArgumentException during list import.
+        // FIX 1462 - System.ArgumentException during list import.
         // Paragraph style references a non-existing list, this was causing import of the last
         // list twice. Fixed to return 0 and therefore imported paragraph style becomes non list.
         List srcList = context.getSrcLists().getListByListId(srcListId);
@@ -543,7 +578,7 @@ public class ListCollection implements Iterable<List>, Cloneable
 
             if (srcList.getListDef().isListStyleDefinition() && !context.isImported(srcList.getStyle()))
             {
-                // WORDSNET-11757 We must preserve IsListStyleDefinition on import - use dstStyle.List.ListDef.
+                // FIX 11757. We must preserve IsListStyleDefinition on import - use dstStyle.List.ListDef.
                 dstList.setListDefId(dstStyle.getList().getListDefId());
                 context.getImportedListDefIds().set(srcList.getListDefId(), dstList.getListDefId());
                 return dstList.getListId();
@@ -553,7 +588,7 @@ public class ListCollection implements Iterable<List>, Cloneable
         }
 
         // Perform per-level importing tasks.
-        // WORDSNET-26460 There is some problem when going through List.GetListLevels because it goes via "terminal list def",
+        // FIX 26460 There is some problem when going through List.GetListLevels because it goes via "terminal list def",
         // which goes into the list style and so on. I don't understand "terminal list def" fully so I think when importing
         // we need to deal with direct data, hence get the list, list def and list levels directly.
         ListLevelCollection srcLevels = srcList.getListDef().getLevels();
@@ -586,12 +621,12 @@ public class ListCollection implements Iterable<List>, Cloneable
             return false;
 
         List dstList;
-        // WORDSNET-4174 MS Word reuses lists with equal DefIds and equal Overrides.
+        // FIX 4174. MS Word reuses lists with equal DefIds and equal Overrides.
         if (context.canReuseListDefId(srcList.getListDefId()))
         {
             dstList = findListWithEqualDefIdAndOverrides(srcList);
 
-            // WORDSNET-15788 Mimic MSW and re-use only lists which initially were placed in the destination.
+            // FIX 15788 -  Mimic MSW and re-use only lists which initially were placed in the destination.
             if ((dstList != null) && !context.getImportedListDefIds().containsValue(dstList.getListDefId()))
             {
                 context.getImportedListIds().add(srcList.getListId(), dstList.getListId());
@@ -647,7 +682,7 @@ public class ListCollection implements Iterable<List>, Cloneable
         Style srcLinkedStyle = srcLevel.getLinkedStyle();
         if (srcLinkedStyle != null)
         {
-            // WORDSNET-RESILIENCY 3321 - A document seems to have a list linked to a character style.
+            // FIX RESILIENCY 3321 - A document seems to have a list linked to a character style.
             // MS Word does not complain and show the style, but I think this is wrong.
             // Added resiliency to avoid importing linked style if it is not a paragraph style.
             Style dstLinkedStyle = srcLinkedStyle.getType() == StyleType.PARAGRAPH
@@ -758,14 +793,18 @@ public class ListCollection implements Iterable<List>, Cloneable
         return foundList;
     }
 
-    /// <summary>
-    /// Gets the count of numbered and bulleted lists in the document.
-    /// </summary>
+    /**
+     * Gets the count of numbered and bulleted lists in the document.
+     *
+     * @return The count of numbered and bulleted lists in the document.
+     */
     public int getCount() { return mLists.size(); }
 
-    /// <summary>
-    /// Gets a list by index.
-    /// </summary>
+    /**
+     * Gets a list by index.
+     *
+     * @return A list by index.
+     */
     public List get(int index) { return mLists.get(index); }
 
     /// <summary>
@@ -810,9 +849,11 @@ public class ListCollection implements Iterable<List>, Cloneable
         return (getListByListDef(listDef) != null ? getListByListDef(listDef) : addList(listDef));
     }
 
-    /// <summary>
-    /// Gets the owner document.
-    /// </summary>
+    /**
+     * Gets the owner document.
+     *
+     * @return The owner document.
+     */
     public DocumentBase getDocument() { return mDocument; }
 
     int getListDefCount() { return mListDefs.size(); }
@@ -900,7 +941,7 @@ public class ListCollection implements Iterable<List>, Cloneable
         }
         else
         {
-            // WORDSNET-1545, 625 - Microsoft Word seems to be using zero indent for a paragraph that
+            // FIX 1545, 625 - Microsoft Word seems to be using zero indent for a paragraph that
             // is not bulleted, but formatted with a style that has bullets. We hack to mimic the same.
             if (srcParaPr.isExplicitlyNotListItem())
             {

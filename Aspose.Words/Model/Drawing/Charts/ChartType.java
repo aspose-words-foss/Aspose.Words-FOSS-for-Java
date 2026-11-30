@@ -6,221 +6,221 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies type of a chart.
-/// </summary>
+/**
+ * Specifies type of a chart.
+ */
 public /*enum*/ final class ChartType
 {
     private ChartType(){}
     
-    /// <summary>
-    /// Area chart. 
-    /// </summary>
+    /**
+     * Area chart.
+     */
     public static final int AREA = 0;
 
-    /// <summary>
-    /// Stacked Area chart.
-    /// </summary>
+    /**
+     * Stacked Area chart.
+     */
     public static final int AREA_STACKED = 1;
 
-    /// <summary>
-    /// 100% Stacked Area chart.
-    /// </summary>
+    /**
+     * 100% Stacked Area chart.
+     */
     public static final int AREA_PERCENT_STACKED = 2;
 
-    /// <summary>
-    /// 3D Area chart.
-    /// </summary>
+    /**
+     * 3D Area chart.
+     */
     public static final int AREA_3_D = 3;
 
-    /// <summary>
-    /// 3D Stacked Area chart.
-    /// </summary>
+    /**
+     * 3D Stacked Area chart.
+     */
     public static final int AREA_3_D_STACKED = 4;
 
-    /// <summary>
-    /// 3D 100% Stacked Area chart.
-    /// </summary>
+    /**
+     * 3D 100% Stacked Area chart.
+     */
     public static final int AREA_3_D_PERCENT_STACKED = 5;
 
-    /// <summary>
-    /// Bar chart.
-    /// </summary>
+    /**
+     * Bar chart.
+     */
     public static final int BAR = 6;
 
-    /// <summary>
-    /// Stacked Bar chart.
-    /// </summary>
+    /**
+     * Stacked Bar chart.
+     */
     public static final int BAR_STACKED = 7;
 
-    /// <summary>
-    /// 100% Stacked Bar chart.
-    /// </summary>
+    /**
+     * 100% Stacked Bar chart.
+     */
     public static final int BAR_PERCENT_STACKED = 8;
 
-    /// <summary>
-    /// 3D Bar chart.
-    /// </summary>
+    /**
+     * 3D Bar chart.
+     */
     public static final int BAR_3_D = 9;
 
-    /// <summary>
-    /// 3D Stacked Bar chart.
-    /// </summary>
+    /**
+     * 3D Stacked Bar chart.
+     */
     public static final int BAR_3_D_STACKED = 10;
 
-    /// <summary>
-    /// 3D 100% Stacked Bar chart.
-    /// </summary>
+    /**
+     * 3D 100% Stacked Bar chart.
+     */
     public static final int BAR_3_D_PERCENT_STACKED = 11;
 
-    /// <summary>
-    /// Bubble chart.
-    /// </summary>
+    /**
+     * Bubble chart.
+     */
     public static final int BUBBLE = 12;
 
-    /// <summary>
-    /// 3D Bubble chart.
-    /// </summary>
+    /**
+     * 3D Bubble chart.
+     */
     public static final int BUBBLE_3_D = 13;
 
-    /// <summary>
-    /// Column chart.
-    /// </summary>
+    /**
+     * Column chart.
+     */
     public static final int COLUMN = 14;
 
-    /// <summary>
-    /// Stacked Column chart.
-    /// </summary>
+    /**
+     * Stacked Column chart.
+     */
     public static final int COLUMN_STACKED = 15;
 
-    /// <summary>
-    /// 100% Stacked Column chart.
-    /// </summary>
+    /**
+     * 100% Stacked Column chart.
+     */
     public static final int COLUMN_PERCENT_STACKED = 16;
 
-    /// <summary>
-    /// 3D Column chart.
-    /// </summary>
+    /**
+     * 3D Column chart.
+     */
     public static final int COLUMN_3_D = 17;
 
-    /// <summary>
-    /// 3D Stacked Column chart.
-    /// </summary>
+    /**
+     * 3D Stacked Column chart.
+     */
     public static final int COLUMN_3_D_STACKED = 18;
 
-    /// <summary>
-    /// 3D 100% Stacked Column chart.
-    /// </summary>
+    /**
+     * 3D 100% Stacked Column chart.
+     */
     public static final int COLUMN_3_D_PERCENT_STACKED = 19;
 
-    /// <summary>
-    /// 3D Clustered Column chart.
-    /// </summary>
+    /**
+     * 3D Clustered Column chart.
+     */
     public static final int COLUMN_3_D_CLUSTERED = 20;
 
-    /// <summary>
-    /// Doughnut chart.
-    /// </summary>
+    /**
+     * Doughnut chart.
+     */
     public static final int DOUGHNUT = 21;
 
-    /// <summary>
-    /// Line chart.
-    /// </summary>
+    /**
+     * Line chart.
+     */
     public static final int LINE = 22;
 
-    /// <summary>
-    /// Stacked Line chart.
-    /// </summary>
+    /**
+     * Stacked Line chart.
+     */
     public static final int LINE_STACKED = 23;
 
-    /// <summary>
-    /// 100% Stacked Line chart.
-    /// </summary>
+    /**
+     * 100% Stacked Line chart.
+     */
     public static final int LINE_PERCENT_STACKED = 24;
 
-    /// <summary>
-    /// 3D Line chart.
-    /// </summary>
+    /**
+     * 3D Line chart.
+     */
     public static final int LINE_3_D = 25;
 
-    /// <summary>
-    /// Pie chart.
-    /// </summary>
+    /**
+     * Pie chart.
+     */
     public static final int PIE = 26;
 
-    /// <summary>
-    /// 3D Pie chart.
-    /// </summary>
+    /**
+     * 3D Pie chart.
+     */
     public static final int PIE_3_D = 27;
 
-    /// <summary>
-    /// Pie of Bar chart.
-    /// </summary>
+    /**
+     * Pie of Bar chart.
+     */
     public static final int PIE_OF_BAR = 28;
 
-    /// <summary>
-    /// Pie of Pie chart.
-    /// </summary>
+    /**
+     * Pie of Pie chart.
+     */
     public static final int PIE_OF_PIE = 29;
 
-    /// <summary>
-    /// Radar chart.
-    /// </summary>
+    /**
+     * Radar chart.
+     */
     public static final int RADAR = 30;
 
-    /// <summary>
-    /// Scatter chart.
-    /// </summary>
+    /**
+     * Scatter chart.
+     */
     public static final int SCATTER = 31;
 
-    /// <summary>
-    /// Stock chart.
-    /// </summary>
+    /**
+     * Stock chart.
+     */
     public static final int STOCK = 32;
 
-    /// <summary>
-    /// Surface chart.
-    /// </summary>
+    /**
+     * Surface chart.
+     */
     public static final int SURFACE = 33;
 
-    /// <summary>
-    /// 3D Surface chart.
-    /// </summary>
+    /**
+     * 3D Surface chart.
+     */
     public static final int SURFACE_3_D = 34;
 
-    /// <summary>
-    /// Treemap chart.
-    /// </summary>
+    /**
+     * Treemap chart.
+     */
     public static final int TREEMAP = 35;
 
-    /// <summary>
-    /// Sunburst chart.
-    /// </summary>
+    /**
+     * Sunburst chart.
+     */
     public static final int SUNBURST = 36;
 
-    /// <summary>
-    /// Histogram chart.
-    /// </summary>
+    /**
+     * Histogram chart.
+     */
     public static final int HISTOGRAM = 37;
 
-    /// <summary>
-    /// Pareto chart.
-    /// </summary>
+    /**
+     * Pareto chart.
+     */
     public static final int PARETO = 38;
 
-    /// <summary>
-    /// Box and Whisker chart.
-    /// </summary>
+    /**
+     * Box and Whisker chart.
+     */
     public static final int BOX_AND_WHISKER = 39;
 
-    /// <summary>
-    /// Waterfall chart.
-    /// </summary>
+    /**
+     * Waterfall chart.
+     */
     public static final int WATERFALL = 40;
 
-    /// <summary>
-    /// Funnel chart.
-    /// </summary>
+    /**
+     * Funnel chart.
+     */
     public static final int FUNNEL = 41;
     
     /// <summary>

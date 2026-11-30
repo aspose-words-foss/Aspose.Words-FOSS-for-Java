@@ -7,15 +7,14 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Implement this interface if you want to control how Aspose.Words saves separate pages when 
-/// saving a document to fixed page formats.
-/// </summary>
+/**
+ * Implement this interface if you want to control how Aspose.Words saves separate pages when saving a document to fixed page formats.
+ */
 public interface IPageSavingCallback
 {
-    /// <summary>
-    /// Called when Aspose.Words saves a separate page to fixed page formats.
-    /// </summary>
+    /**
+     * Called when Aspose.Words saves a separate page to fixed page formats.
+     */
     public void pageSaving(PageSavingArgs args) throws Exception;
 }
 

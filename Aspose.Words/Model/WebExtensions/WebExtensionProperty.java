@@ -6,11 +6,16 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies a web extension custom property.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/work-with-office-add-ins/">Work with Office Add-ins</a> documentation article.</para>
-/// </summary>
-/// <dev>2.2.1 CT_OsfWebExtensionProperty</dev>
+/**
+ * Specifies a web extension custom property.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/work-with-office-add-ins/">
+ * Work with Office Add-ins
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class WebExtensionProperty
 {
     /// <summary>
@@ -18,28 +23,45 @@ public class WebExtensionProperty
     /// </summary>
     WebExtensionProperty() { }
 
-    /// <summary>
-    /// Creates web extension custom property with specified name and value.
-    /// </summary>
-    /// <param name="name">Property name.</param>
-    /// <param name="value">Property value.</param>
+    /**
+     * Creates web extension custom property with specified name and value.
+     *
+     * @param name Property name.
+     * @param value Property value.
+     */
     public WebExtensionProperty(String name, String value)
     {
         setName(name);
         setValue(value);
     }
 
-    /// <summary>
-    ///  Specifies a custom property name
-    /// </summary>
-    public String getName() { return mName; }; public void setName(String value) { mName = value; };
+    /**
+     * Specifies a custom property name
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
+    public String getName() { return mName; };
+    /**
+     * Specifies a custom property name
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
+    public void setName(String value) { mName = value; };
 
     private String mName;
 
-    /// <summary>
-    ///  Specifies a custom property value.
-    /// </summary>
-    public String getValue() { return mValue; }; public void setValue(String value) { mValue = value; };
+    /**
+     * Specifies a custom property value.
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
+    public String getValue() { return mValue; };
+    /**
+     * Specifies a custom property value.
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
+    public void setValue(String value) { mValue = value; };
 
     private String mValue;
 }

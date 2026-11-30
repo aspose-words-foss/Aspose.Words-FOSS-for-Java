@@ -6,24 +6,24 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how bookmarks in headers/footers are exported.
-/// </summary>
+/**
+ * Specifies how bookmarks in headers/footers are exported.
+ */
 public /*enum*/ final class HeaderFooterBookmarksExportMode
 {
     private HeaderFooterBookmarksExportMode(){}
     
-    /// <summary>
-    /// Bookmarks in headers/footers are not exported.
-    /// </summary>
+    /**
+     * Bookmarks in headers/footers are not exported.
+     */
     public static final int NONE = 0;
-    /// <summary>
-    /// Only bookmark in first header/footer of the section is exported.
-    /// </summary>
+    /**
+     * Only bookmark in first header/footer of the section is exported.
+     */
     public static final int FIRST = 1;
-    /// <summary>
-    /// Bookmarks in all headers/footers are exported.
-    /// </summary>
+    /**
+     * Bookmarks in all headers/footers are exported.
+     */
     public static final int ALL = 2;
     
     /// <summary>

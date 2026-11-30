@@ -348,7 +348,7 @@ import java.util.Map;
             builder.writeAttribute("w:edit", DocxDopEnum.protectionTypeToDocx(prot.getEdit()));
 
         builder.writeAttributeIfTrue("w:formatting", prot.getFormatting());
-        // WORDSNET-4700 Write enforcement attribute always in case of omitted attribute Word enforces protection in spite of OOXML spec.
+        // FIX 4700. Write enforcement attribute always in case of omitted attribute Word enforces protection in spite of OOXML spec.
         builder.writeAttribute("w:enforcement", prot.getEnforcement());
 
         prot.updateDocxHash();
@@ -374,7 +374,7 @@ import java.util.Map;
             String cryptProviderType =
                 (
                     (hash.CryptAlgorithmSid == PasswordHash.cryptAlgorithmSidFromAlgorithmName("SHA-512")) ||
-                    // WORDSNET-21134 SHA-256 is also used for AES encryption.
+                    // FIX 21134. SHA-256 is also used for AES encryption.
                     (hash.CryptAlgorithmSid == PasswordHash.cryptAlgorithmSidFromAlgorithmName("SHA-256"))
                 )
                     ? "rsaAES"
@@ -495,7 +495,7 @@ import java.util.Map;
             CustomCompatibilitySettingCollection settings = co.getCustomCompatibilitySettings();
             for (int iSetting = 0; iSetting < settings.getCount(); iSetting++)
             {
-                // WORDSNET-4777 It's essential to write "w" namespace prefix. Otherwise Word2010 shows "Compatibility mode" warning.
+                // FIX 4777. It's essential to write "w" namespace prefix. Otherwise Word2010 shows "Compatibility mode" warning.
                 builder.startElement("w:compatSetting"); // w:compatSetting
                 builder.writeAttribute("w:name", settings.get(iSetting).getName());
                 builder.writeAttribute("w:uri", settings.get(iSetting).getUri());
@@ -513,7 +513,7 @@ import java.util.Map;
 
             for (Map.Entry<String, String> var : variables)
             {
-                // WORDSNET-22135 The correct writing of the Line Break character for the 'w:docVar' element.
+                // FIX 22135. The correct writing of the Line Break character for the 'w:docVar' element.
                 // AM. Someday we need to move all these transformation into NrxXmlBuilder class.
                 String value = (var.getValue() != null) ? var.getValue().replace("\u000b", "_x000b_") : null;
 

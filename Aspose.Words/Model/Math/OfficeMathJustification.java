@@ -7,42 +7,41 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies the justification of the equation.
-/// </summary>
+/**
+ * Specifies the justification of the equation.
+ */
 public /*enum*/ final class OfficeMathJustification
 {
     private OfficeMathJustification(){}
     
-    /// <summary>
-    /// Justifies instances of mathematical text to the left with respect to each other, and centers the group of mathematical
-    /// text (the Math Paragraph) with respect to the page.
-    /// </summary>
+    /**
+     * Justifies instances of mathematical text to the left with respect to each other, and centers the group of mathematical text (the Math Paragraph) with respect to the page.
+     */
     public static final int CENTER_GROUP = 1;
 
-    /// <summary>
-    /// Centers each instance of mathematical text individually with respect to margins.
-    /// </summary>
+    /**
+     * Centers each instance of mathematical text individually with respect to margins.
+     */
     public static final int CENTER = 2;
     
-    /// <summary>
-    /// Left justification of Math Paragraph.
-    /// </summary>
+    /**
+     * Left justification of Math Paragraph.
+     */
     public static final int LEFT = 3;
     
-    /// <summary>
-    /// Right Justification of Math Paragraph.
-    /// </summary>
+    /**
+     * Right Justification of Math Paragraph.
+     */
     public static final int RIGHT = 4;
 
-    /// <summary>
-    /// Inline position of Math.
-    /// </summary>
+    /**
+     * Inline position of Math.
+     */
     public static final int INLINE = 7;
 
-    /// <summary>
-    /// Default value <see cref="CenterGroup"/>.
-    /// </summary>
+    /**
+     * Default value {@link com.aspose.words.OfficeMathJustification#CENTER_GROUP}.
+     */
     public static final int DEFAULT = CENTER_GROUP;
     
     /// <summary>

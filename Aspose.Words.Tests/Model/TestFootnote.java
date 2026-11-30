@@ -80,7 +80,7 @@ public class TestFootnote
 
 
     /// <summary>
-    /// WORDSNET-13982 Now an exception is thrown, if a document contains several references to the same
+    /// WORDSNET-13982. Now an exception is thrown, if a document contains several references to the same
     /// footnote/endnote, like MS Word does.
     /// </summary>
     @Test (expectedExceptions = FileCorruptedException.class)
@@ -94,7 +94,7 @@ public class TestFootnote
 
 
     /// <summary>
-    /// Additional test related to WORDSNET-22954
+    /// Additional test related to WORDSNET-22954.
     /// </summary>
     // FOSS: Doc reader removed; dropped the three .doc cases (the assertion is format-agnostic).
     @Test (enabled = false)

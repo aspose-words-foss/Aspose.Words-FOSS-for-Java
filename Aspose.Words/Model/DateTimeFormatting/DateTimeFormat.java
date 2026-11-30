@@ -243,7 +243,7 @@ class DateTimeFormat
     {
         String currentFormatSubstring = wordFormat.substring(charIdx).toUpperCase();
 
-        // WORDSNET-7025 Added "tt" pattern for backward compatibility.
+        // FIX 7025: Added "tt" pattern for backward compatibility.
         String[] languageSpecificPictureElements = { "AM/PM", "PM/AM", "A/P", "P/A", "TT" };
 
         int pictureElementLength = tryAmpmPictureElements(currentFormatSubstring, languageSpecificPictureElements, false);

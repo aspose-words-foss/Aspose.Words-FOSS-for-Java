@@ -380,7 +380,7 @@ class FieldCode implements IFieldCodeTokenInfoProvider, IFieldCode
 
     private NodeRange getArgumentRange(FieldArgument argument)
     {
-        // WORDSNET-22419 NullReferenceException occurs during UpdateFields.
+        // FIX 22419 - NullReferenceException occurs during UpdateFields.
         // Field argument may be missing, though such field is incorrect.
         if (argument != null)
             return argument.getRange();

@@ -7,47 +7,48 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies the possible types for a mail merge source document.
-/// </summary>
-/// <seealso cref="MailMergeSettings.MainDocumentType"/>
-/// <dev>Do not renumber these because the values are used in the DOC codec.</dev>
+/**
+ * Specifies the possible types for a mail merge source document.
+ *
+ * @see com.aspose.words.MailMergeSettings#getMainDocumentType()
+ * @see com.aspose.words.MailMergeSettings#setMainDocumentType(int)
+ */
 public /*enum*/ final class MailMergeMainDocumentType
 {
     private MailMergeMainDocumentType(){}
     
-    /// <summary>
-    /// This document is not a mail merge document.
-    /// </summary>
+    /**
+     * This document is not a mail merge document.
+     */
     public static final int NOT_A_MERGE_DOCUMENT = 0x00;
-    /// <summary>
-    /// Specifies that the mail merge source document is of the form letter type.
-    /// </summary>
+    /**
+     * Specifies that the mail merge source document is of the form letter type.
+     */
     public static final int FORM_LETTERS = 0x01;
-    /// <summary>
-    /// Specifies that the mail merge source document is of the mailing label type.
-    /// </summary>
+    /**
+     * Specifies that the mail merge source document is of the mailing label type.
+     */
     public static final int MAILING_LABELS = 0x02;
-    /// <summary>
-    /// Specifies that the mail merge source document is of the envelope type.
-    /// </summary>
+    /**
+     * Specifies that the mail merge source document is of the envelope type.
+     */
     public static final int ENVELOPES = 0x04;
-    /// <summary>
-    /// Specifies that the mail merge source document is of the catalog type.
-    /// </summary>
+    /**
+     * Specifies that the mail merge source document is of the catalog type.
+     */
     public static final int CATALOG = 0x08;
-    /// <summary>
-    /// Specifies that the mail merge source document is of the e-mail message type.
-    /// </summary>
+    /**
+     * Specifies that the mail merge source document is of the e-mail message type.
+     */
     public static final int EMAIL = 0x10;
-    /// <summary>
-    /// Specifies that the mail merge source document is of the fax type.
-    /// </summary>
+    /**
+     * Specifies that the mail merge source document is of the fax type.
+     */
     public static final int FAX = 0x20; 
 
-    /// <summary>
-    /// Equals to <see cref="NotAMergeDocument"/>
-    /// </summary>
+    /**
+     * Equals to {@link com.aspose.words.MailMergeMainDocumentType#NOT_A_MERGE_DOCUMENT}
+     */
     public static final int DEFAULT = NOT_A_MERGE_DOCUMENT;
     
     /// <summary>

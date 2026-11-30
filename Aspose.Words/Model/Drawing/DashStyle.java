@@ -7,62 +7,64 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Dashed line style.
-/// </summary>
-/// <seealso cref="Stroke.DashStyle"/>
+/**
+ * Dashed line style.
+ *
+ * @see com.aspose.words.Stroke#getDashStyle()
+ * @see com.aspose.words.Stroke#setDashStyle(int)
+ */
 public /*enum*/ final class DashStyle
 {
     private DashStyle(){}
     
-    /// <summary>
-    /// Solid (continuous) pen.
-    /// </summary>
+    /**
+     * Solid (continuous) pen.
+     */
     public static final int SOLID = 0;
-    /// <summary>
-    /// System dash style.
-    /// </summary>
+    /**
+     * System dash style.
+     */
     public static final int SHORT_DASH = 1;
-    /// <summary>
-    /// System dash style.
-    /// </summary>
+    /**
+     * System dash style.
+     */
     public static final int SHORT_DOT = 2;
-    /// <summary>
-    /// System dash style.
-    /// </summary>
+    /**
+     * System dash style.
+     */
     public static final int SHORT_DASH_DOT = 3;
-    /// <summary>
-    /// System dash style.
-    /// </summary>
+    /**
+     * System dash style.
+     */
     public static final int SHORT_DASH_DOT_DOT = 4;
-    /// <summary>
-    /// Square dot style.
-    /// </summary>
+    /**
+     * Square dot style.
+     */
     public static final int DOT = 5;
-    /// <summary>
-    /// Dash style.
-    /// </summary>
+    /**
+     * Dash style.
+     */
     public static final int DASH = 6;
-    /// <summary>
-    /// Long dash style.
-    /// </summary>
+    /**
+     * Long dash style.
+     */
     public static final int LONG_DASH = 7;
-    /// <summary>
-    /// Dash short dash.
-    /// </summary>
+    /**
+     * Dash short dash.
+     */
     public static final int DASH_DOT = 8;
-    /// <summary>
-    /// Long dash short dash.
-    /// </summary>
+    /**
+     * Long dash short dash.
+     */
     public static final int LONG_DASH_DOT = 9;
-    /// <summary>
-    /// Long dash short dash short dash.
-    /// </summary>
+    /**
+     * Long dash short dash short dash.
+     */
     public static final int LONG_DASH_DOT_DOT = 10;
 
-    /// <summary>
-    /// Same as <see cref="Solid"/>.
-    /// </summary>
+    /**
+     * Same as {@link com.aspose.words.DashStyle#SOLID}.
+     */
     public static final int DEFAULT = SOLID;
     
     /// <summary>

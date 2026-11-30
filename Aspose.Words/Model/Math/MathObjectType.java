@@ -7,170 +7,166 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies type of an Office Math object.
-/// </summary>
+/**
+ * Specifies type of an Office Math object.
+ */
 public /*enum*/ final class MathObjectType
 {
     private MathObjectType(){}
     
-    /// <summary>
-    /// Instance of mathematical text.
-    /// </summary>
+    /**
+     * Instance of mathematical text.
+     */
     public static final int O_MATH = 0; 
     
-    /// <summary>
-    /// Math paragraph, or display math zone, that contains one or more <see cref="OMath"/> elements that are in display mode.
-    /// </summary>
+    /**
+     * Math paragraph, or display math zone, that contains one or more {@link com.aspose.words.MathObjectType#O_MATH} elements that are in display mode.
+     */
     public static final int O_MATH_PARA = 1;
 
-    /// <summary>
-    /// Accent function, consisting of a base and a combining diacritical mark.
-    /// </summary>
+    /**
+     * Accent function, consisting of a base and a combining diacritical mark.
+     */
     public static final int ACCENT = 2;
     
-    /// <summary>
-    /// Bar function, consisting of a base argument and an overbar or underbar.
-    /// </summary>
+    /**
+     * Bar function, consisting of a base argument and an overbar or underbar.
+     */
     public static final int BAR = 3;
     
-    /// <summary>
-    /// Border Box object, consisting of a border drawn around an instance of mathematical text (such as a formula or equation)
-    /// </summary>
+    /**
+     * Border Box object, consisting of a border drawn around an instance of mathematical text (such as a formula or equation)
+     */
     public static final int BORDER_BOX = 4;
     
-    /// <summary>
-    /// Box object, which is used to group components of an equation or other instance of mathematical text.
-    /// </summary>
+    /**
+     * Box object, which is used to group components of an equation or other instance of mathematical text.
+     */
     public static final int BOX = 5;
     
-    /// <summary>
-    /// Delimiter object, consisting of opening and closing delimiters (such as parentheses, 
-    /// braces, brackets, and vertical bars), and an element contained inside.
-    /// </summary>
+    /**
+     * Delimiter object, consisting of opening and closing delimiters (such as parentheses, braces, brackets, and vertical bars), and an element contained inside.
+     */
     public static final int DELIMITER = 6;
 
-    /// <summary>
-    /// Degree in the mathematical radical.
-    /// </summary>
+    /**
+     * Degree in the mathematical radical.
+     */
     public static final int DEGREE = 7;
     
-    /// <summary>
-    /// Argument object. Encloses Office Math entities when they are used as arguments to other Office Math entities.
-    /// </summary>
+    /**
+     * Argument object. Encloses Office Math entities when they are used as arguments to other Office Math entities.
+     */
     public static final int ARGUMENT = 8;
     
-    /// <summary>
-    /// Array object, consisting of one or more equations, expressions, or other mathematical text runs 
-    /// that can be vertically justified as a unit with respect to surrounding text on the line.
-    /// </summary>
+    /**
+     * Array object, consisting of one or more equations, expressions, or other mathematical text runs that can be vertically justified as a unit with respect to surrounding text on the line.
+     */
     public static final int ARRAY = 9;
     
-    /// <summary>
-    /// Fraction object, consisting of a numerator and denominator separated by a fraction bar.
-    /// </summary>
+    /**
+     * Fraction object, consisting of a numerator and denominator separated by a fraction bar.
+     */
     public static final int FRACTION = 10;
     
-    /// <summary>
-    /// Denominator of a fraction object.
-    /// </summary>
+    /**
+     * Denominator of a fraction object.
+     */
     public static final int DENOMINATOR = 11;
     
-    /// <summary>
-    /// Numerator of the Fraction object.
-    /// </summary>
+    /**
+     * Numerator of the Fraction object.
+     */
     public static final int NUMERATOR = 12;
     
-    /// <summary>
-    /// Function-Apply object, which consists of a function name and an argument element acted upon.
-    /// </summary>
+    /**
+     * Function-Apply object, which consists of a function name and an argument element acted upon.
+     */
     public static final int FUNCTION = 13;
     
-    /// <summary>
-    /// Name of the function. For example, function names are sin and cos.
-    /// </summary>
+    /**
+     * Name of the function. For example, function names are sin and cos.
+     */
     public static final int FUNCTION_NAME = 14;
     
-    /// <summary>
-    /// Group-Character object, consisting of a character drawn above or below text, often 
-    /// with the purpose of visually grouping items
-    /// </summary>
+    /**
+     * Group-Character object, consisting of a character drawn above or below text, often with the purpose of visually grouping items
+     */
     public static final int GROUP_CHARACTER = 15;
     
-    /// <summary>
-    /// Lower limit of the <see cref="LowerLimit"/> object and 
-    /// the upper limit of the <see cref="UpperLimit"/> function.
-    /// </summary>
+    /**
+     * Lower limit of the {@link com.aspose.words.MathObjectType#LOWER_LIMIT} object and the upper limit of the {@link com.aspose.words.MathObjectType#UPPER_LIMIT} function.
+     */
     public static final int LIMIT = 16;
     
-    /// <summary>
-    /// Lower-Limit object, consisting of text on the baseline and reduced-size text immediately below it.
-    /// </summary>
+    /**
+     * Lower-Limit object, consisting of text on the baseline and reduced-size text immediately below it.
+     */
     public static final int LOWER_LIMIT = 17;
     
-    /// <summary>
-    /// Upper-Limit object, consisting of text on the baseline and reduced-size text immediately above it.
-    /// </summary>
+    /**
+     * Upper-Limit object, consisting of text on the baseline and reduced-size text immediately above it.
+     */
     public static final int UPPER_LIMIT = 18;
     
-    /// <summary>
-    /// Matrix object, consisting of one or more elements laid out in one or more rows and one or more columns.
-    /// </summary>
+    /**
+     * Matrix object, consisting of one or more elements laid out in one or more rows and one or more columns.
+     */
     public static final int MATRIX = 19;
     
-    /// <summary>
-    /// Single row of the matrix.
-    /// </summary>
+    /**
+     * Single row of the matrix.
+     */
     public static final int MATRIX_ROW = 20;
     
-    /// <summary>
-    /// N-ary object, consisting of an n-ary object, a base (or operand), and optional upper and lower limits.
-    /// </summary>
+    /**
+     * N-ary object, consisting of an n-ary object, a base (or operand), and optional upper and lower limits.
+     */
     public static final int N_ARY = 21;
     
-    /// <summary>
-    /// Phantom object.
-    /// </summary>
+    /**
+     * Phantom object.
+     */
     public static final int PHANTOM = 22;
     
-    /// <summary>
-    /// Radical object, consisting of a radical, a base element, and an optional degree .
-    /// </summary>
+    /**
+     * Radical object, consisting of a radical, a base element, and an optional degree .
+     */
     public static final int RADICAL = 23;
 
-    /// <summary>
-    /// Subscript of the object that can have subscript part.
-    /// </summary>
+    /**
+     * Subscript of the object that can have subscript part.
+     */
     public static final int SUBSCRIPT_PART = 24;
 
-    /// <summary>
-    /// Superscript of the superscript object.
-    /// </summary>
+    /**
+     * Superscript of the superscript object.
+     */
     public static final int SUPERSCRIPT_PART = 25;
     
-    /// <summary>
-    /// Pre-Sub-Superscript object, which consists of a base element and a subscript and superscript placed to the left of the base.
-    /// </summary>
+    /**
+     * Pre-Sub-Superscript object, which consists of a base element and a subscript and superscript placed to the left of the base.
+     */
     public static final int PRE_SUB_SUPERSCRIPT = 26;
     
-    /// <summary>
-    /// Subscript object, which consists of a base element and a reduced-size script placed below and to the right.
-    /// </summary>
+    /**
+     * Subscript object, which consists of a base element and a reduced-size script placed below and to the right.
+     */
     public static final int SUBSCRIPT = 27;
     
-    /// <summary>
-    /// Sub-superscript object, which consists of a base element, a reduced-size script placed below and to the right, and a reduced-size script placed above and to the right.
-    /// </summary>
+    /**
+     * Sub-superscript object, which consists of a base element, a reduced-size script placed below and to the right, and a reduced-size script placed above and to the right.
+     */
     public static final int SUB_SUPERSCRIPT = 28;
 
-    /// <summary>
-    /// Superscript object, which consists of a base element and a reduced-size script placed above and to the right.
-    /// </summary>
+    /**
+     * Superscript object, which consists of a base element and a reduced-size script placed above and to the right.
+     */
     public static final int SUPERSCRIPT = 29;
 
-    /// <summary>
-    /// Type of object is not specified.
-    /// </summary>
+    /**
+     * Type of object is not specified.
+     */
     public static final int NONE = 30;
     
     /// <summary>

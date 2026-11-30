@@ -8,6 +8,7 @@ package com.aspose;
 import com.aspose.ms.System.msString;
 import com.aspose.ms.System.IO.Path;
 import com.aspose.ms.System.StringComparison;
+import com.aspose.ms.System.IO.File;
 import com.aspose.ms.System.IO.Directory;
 import com.aspose.ms.System.Environment;
 import com.aspose.ms.System.Text.msStringBuilder;
@@ -105,6 +106,68 @@ public /*static*/ class TestEnvironment
             return null;
 
         return assemblyPath.substring((0), (0) + (projectNamePos));
+    }
+
+    /// <summary>
+    /// Returns the root of the checkout: the first directory at or above the executing assembly that
+    /// holds the solution file, or else one that holds both TestData and TestGold. Returns null when
+    /// neither is found.
+    /// </summary>
+    /// <remarks>
+    /// <see cref="GetProjectParentPath"/> recognizes the checkout by an "aw" or "words" inside its
+    /// path, which only holds for the directory layout used inside Aspose. This is what answers for a
+    /// checkout of any name in any place.
+    /// </remarks>
+    private static String findRepositoryRoot()
+    {
+        String dir = TestUtilPal.getExecutingAssemblyPath();
+
+        for (int i = 0; i < 16 && !msString.isNullOrEmpty(dir); i++)
+        {
+            if (isProjectDir(dir))
+                return addPathSeparatorAtEnd(dir);
+
+            String parent = getParentDir(dir);
+            if (msString.isNullOrEmpty(parent) || msString.equals(parent, dir))
+                break;
+
+            dir = parent;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Returns the directory the test documents are read from: the "awnet" directory beside the
+    /// checkout when that one holds them, and the checkout itself otherwise.
+    /// </summary>
+    private static String getDefaultProjectDir(String root, String repositoryRoot)
+    {
+        String beside = normalizePath(root + "awnet\\");
+        if (isProjectDir(beside) || msString.isNullOrEmpty(repositoryRoot))
+            return beside;
+
+        return repositoryRoot;
+    }
+
+    /// <summary>
+    /// Tells whether the given directory is a checkout of this project: it holds the solution file,
+    /// or it holds both test document trees. Existing is not enough — a run that wrote its output to
+    /// a guessed location leaves a directory behind that holds neither.
+    /// </summary>
+    private static boolean isProjectDir(String dir)
+    {
+        return File.exists(Path.combine(dir, "Aspose.Words.sln")) ||
+               (Directory.exists(Path.combine(dir, "TestData")) && Directory.exists(Path.combine(dir, "TestGold")));
+    }
+
+    /// <summary>
+    /// Returns the parent of the given directory with a path separator at the end, or null at the top.
+    /// </summary>
+    private static String getParentDir(String dir)
+    {
+        String parent = Path.getDirectoryName(removeLastPathSeparator(dir));
+        return msString.isNullOrEmpty(parent) ? null : addPathSeparatorAtEnd(parent);
     }
 
     public static String normalizePath(String path)
@@ -207,7 +270,11 @@ public /*static*/ class TestEnvironment
     	/*JAVA-added try/catch to wrap a checked exception into unchecked one*/
     	try
     	{
+        	String repositoryRoot = findRepositoryRoot();
+
         	G_ROOT = getProp("dir.root", getProjectParentPath());
+        	if (msString.isNullOrEmpty(G_ROOT) && !msString.isNullOrEmpty(repositoryRoot))
+            	G_ROOT = normalizePath(getParentDir(repositoryRoot));
 
         	// Originally, the exception was thrown inside the GetProjectParentPath method in case if
         	// the default AW project root path is not found. So for non-AW projects using this class, 
@@ -223,7 +290,7 @@ public /*static*/ class TestEnvironment
         	G_JAVA_PROJECT = getDirectoryName(G_DIR_WORDS_JAVA);
 
 
-        	G_DIR_AWNET = getProp("dir.awnet", G_ROOT + "awnet\\");
+        	G_DIR_AWNET = getProp("dir.awnet", getDefaultProjectDir(G_ROOT, repositoryRoot));
         	G_DIR_CSPORTER = getProp("dir.csporter", G_ROOT + "csporter\\");
 
         	G_DIR_AWCPP = getProp("dir.awcpp", G_ROOT + "words-cpp\\");
@@ -268,9 +335,7 @@ public /*static*/ class TestEnvironment
             	G_WIN_FONTS_FOLDER = G_USER_HOME + ".fonts";
         	}
 
-        	String ip =
-            	"192.168.0.105";
-        	G_REMOTE_COMPARER_IP = getProp("remote_comparer_ip", ip);
+        	G_REMOTE_COMPARER_IP = getProp("remote_comparer_ip", "127.0.0.1");
 
         	G_REMOTE_COMPARER_PORT = getProp("remote_comparer_port", "8092");
         	G_SHARED_OUT_ROOT = getProp("shared_out_root");

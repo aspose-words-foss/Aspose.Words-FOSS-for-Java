@@ -6,7 +6,7 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import com.aspose.DictionaryExtension;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -29,7 +29,7 @@ class FieldParagraphFinderCache
         return results;
     }
 
-    private /*final*/ HashMap<FieldStart, LastParagraphSearchResult> mCache =
-        new HashMap<FieldStart, LastParagraphSearchResult>();
+    private /*final*/ LinkedHashMap<FieldStart, LastParagraphSearchResult> mCache =
+        new LinkedHashMap<FieldStart, LastParagraphSearchResult>();
 }
 

@@ -7,9 +7,9 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Represents a bibliography source contributor. Can be either an corporate (an organization) or a list of persons.
-/// </summary>
+/**
+ * Represents a bibliography source contributor. Can be either an corporate (an organization) or a list of persons.
+ */
 public abstract class Contributor
 {
     Contributor()

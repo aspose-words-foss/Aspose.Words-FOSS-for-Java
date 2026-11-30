@@ -6,30 +6,26 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the character spacing adjustment for a document.
-/// The default value is <c>Expand</c>.
-/// </summary>
-/// <dev>
-/// In HTML, this is equivalent to setting text-justify-trim on the BODY element.
-/// </dev>
+/**
+ * Specifies the character spacing adjustment for a document. The default value is {@code Expand}.
+ */
 public /*enum*/ final class JustificationMode
 {
     private JustificationMode(){}
     
-    /// <summary>
-    /// Do not compress character spacing.
-    /// </summary>
+    /**
+     * Do not compress character spacing.
+     */
     public static final int EXPAND = 0;
 
-    /// <summary>
-    /// Compress character spacing.
-    /// </summary>
+    /**
+     * Compress character spacing.
+     */
     public static final int COMPRESS = 1;
 
-    /// <summary>
-    /// Compress, using rules of the kana syllabaries, Hiragana and Katakana.
-    /// </summary>
+    /**
+     * Compress, using rules of the kana syllabaries, Hiragana and Katakana.
+     */
     public static final int COMPRESS_KANA = 2;
     
     /// <summary>

@@ -7,76 +7,160 @@ package com.aspose.words;
 
 import com.aspose.ms.java.collections.StringSwitchMap;
 
-/// <summary>
-/// Implements the DDEAUTO field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// For information copied from another application, this field links that information to its original source file using DDE
-/// and is updated automatically.
-/// </remarks>
+/**
+ * Implements the DDEAUTO field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * For information copied from another application, this field links that information to its original source file using DDE and is updated automatically.
+ * </p>
+ */
 public class FieldDdeAuto extends Field implements IFieldCodeTokenInfoProvider
 {
-    /// <summary>
-    /// Gets or sets the application type of the link information.
-    /// </summary>
+    /**
+     * Gets the application type of the link information.
+     *
+     * @return The application type of the link information.
+     */
     public String getProgId() { return getFieldCodeCache().getArgumentAsString(PROG_ID_ARGUMENT_INDEX); }
+    /**
+     * Sets the application type of the link information.
+     *
+     * @param value The application type of the link information.
+     */
     public void setProgId(String value) throws Exception { getFieldCodeCache().setArgument(PROG_ID_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets the name and location of the source file.
-    /// </summary>
+    /**
+     * Gets the name and location of the source file.
+     *
+     * @return The name and location of the source file.
+     */
     public String getSourceFullName() { return getFieldCodeCache().getArgumentAsString(SOURCE_FULL_NAME_ARGUMENT_INDEX); }
+    /**
+     * Sets the name and location of the source file.
+     *
+     * @param value The name and location of the source file.
+     */
     public void setSourceFullName(String value) throws Exception { getFieldCodeCache().setArgument(SOURCE_FULL_NAME_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets the portion of the source file that's being linked.
-    /// </summary>
+    /**
+     * Gets the portion of the source file that's being linked.
+     *
+     * @return The portion of the source file that's being linked.
+     */
     public String getSourceItem() { return getFieldCodeCache().getArgumentAsString(SOURCE_ITEM_ARGUMENT_INDEX); }
+    /**
+     * Sets the portion of the source file that's being linked.
+     *
+     * @param value The portion of the source file that's being linked.
+     */
     public void setSourceItem(String value) throws Exception { getFieldCodeCache().setArgument(SOURCE_ITEM_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert the linked object as a bitmap.
-    /// </summary>
+    /**
+     * Gets whether to insert the linked object as a bitmap.
+     *
+     * @return Whether to insert the linked object as a bitmap.
+     */
     public boolean getInsertAsBitmap() { return getFieldCodeCache().hasSwitch(INSERT_AS_BITMAP_SWITCH); }
+    /**
+     * Sets whether to insert the linked object as a bitmap.
+     *
+     * @param value Whether to insert the linked object as a bitmap.
+     */
     public void setInsertAsBitmap(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_AS_BITMAP_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to reduce the file size by not storing graphics data with the document.
-    /// </summary>
+    /**
+     * Gets whether to reduce the file size by not storing graphics data with the document.
+     *
+     * @return Whether to reduce the file size by not storing graphics data with the document.
+     */
     public boolean isLinked() { return getFieldCodeCache().hasSwitch(IS_LINKED_SWITCH); }
+    /**
+     * Sets whether to reduce the file size by not storing graphics data with the document.
+     *
+     * @param value Whether to reduce the file size by not storing graphics data with the document.
+     */
     public void isLinked(boolean value) throws Exception { getFieldCodeCache().setSwitch(IS_LINKED_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert the linked object as HTML format text.
-    /// </summary>
+    /**
+     * Gets whether to insert the linked object as HTML format text.
+     *
+     * @return Whether to insert the linked object as HTML format text.
+     */
     public boolean getInsertAsHtml() { return getFieldCodeCache().hasSwitch(INSERT_AS_HTML_SWITCH); }
+    /**
+     * Sets whether to insert the linked object as HTML format text.
+     *
+     * @param value Whether to insert the linked object as HTML format text.
+     */
     public void setInsertAsHtml(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_AS_HTML_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert the linked object as a picture.
-    /// </summary>
+    /**
+     * Gets whether to insert the linked object as a picture.
+     *
+     * @return Whether to insert the linked object as a picture.
+     */
     public boolean getInsertAsPicture() { return getFieldCodeCache().hasSwitch(INSERT_AS_PICTURE_SWITCH); }
+    /**
+     * Sets whether to insert the linked object as a picture.
+     *
+     * @param value Whether to insert the linked object as a picture.
+     */
     public void setInsertAsPicture(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_AS_PICTURE_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert the linked object in rich-text format (RTF).
-    /// </summary>
+    /**
+     * Gets whether to insert the linked object in rich-text format (RTF).
+     *
+     * @return Whether to insert the linked object in rich-text format (RTF).
+     */
     public boolean getInsertAsRtf() { return getFieldCodeCache().hasSwitch(INSERT_AS_RTF_SWITCH); }
+    /**
+     * Sets whether to insert the linked object in rich-text format (RTF).
+     *
+     * @param value Whether to insert the linked object in rich-text format (RTF).
+     */
     public void setInsertAsRtf(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_AS_RTF_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert the linked object in text-only format.
-    /// </summary>
+    /**
+     * Gets whether to insert the linked object in text-only format.
+     *
+     * @return Whether to insert the linked object in text-only format.
+     */
     public boolean getInsertAsText() { return getFieldCodeCache().hasSwitch(INSERT_AS_TEXT_SWITCH); }
+    /**
+     * Sets whether to insert the linked object in text-only format.
+     *
+     * @param value Whether to insert the linked object in text-only format.
+     */
     public void setInsertAsText(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_AS_TEXT_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert the linked object as Unicode text.
-    /// </summary>
+    /**
+     * Gets whether to insert the linked object as Unicode text.
+     *
+     * @return Whether to insert the linked object as Unicode text.
+     */
     public boolean getInsertAsUnicode() { return getFieldCodeCache().hasSwitch(INSERT_AS_UNICODE_SWITCH); }
+    /**
+     * Sets whether to insert the linked object as Unicode text.
+     *
+     * @param value Whether to insert the linked object as Unicode text.
+     */
     public void setInsertAsUnicode(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_AS_UNICODE_SWITCH, value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

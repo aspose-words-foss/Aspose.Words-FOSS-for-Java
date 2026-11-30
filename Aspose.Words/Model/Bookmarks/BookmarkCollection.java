@@ -11,10 +11,16 @@ import java.util.Iterator;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// A collection of <see cref="Bookmark"/> objects that represent the bookmarks in the specified range.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-bookmarks/">Working with Bookmarks</a> documentation article.</para>
-/// </summary>
+/**
+ * A collection of {@link com.aspose.words.Bookmark} objects that represent the bookmarks in the specified range.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-bookmarks/">
+ * Working with Bookmarks
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class BookmarkCollection implements Iterable<Bookmark>
 {
     BookmarkCollection(Node parent)
@@ -30,25 +36,56 @@ public class BookmarkCollection implements Iterable<Bookmark>
         mBookmarkStarts = new NodeCollection(nodeRange.getDocument(), new BookmarkMatcher(nodeRange), true);
     }
 
-    /// <summary>
-    /// Returns the number of bookmarks in the collection.
-    /// </summary>
+    /**
+     * Returns the number of bookmarks in the collection.
+     *
+     * @return The number of bookmarks in the collection.
+     */
     public int getCount() { return mBookmarkStarts.getCount(); }
 
-    /// <summary>
-    /// Returns a bookmark at the specified index.
-    /// </summary>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="NodeCollection.IndexerCommon"]/*'/>
-    /// <param name="index">An index into the collection.</param>
+    /**
+     * Returns a bookmark at the specified index.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The index is zero-based.
+     * </p>
+     * <p>
+     * Negative indexes are allowed and indicate access from the back of the collection. For example -1 means the last item, -2 means the second before last and so on.
+     * </p>
+     * <p>
+     * If index is greater than or equal to the number of items in the list, this returns a null reference.
+     * </p>
+     * <p>
+     * If index is negative and its absolute value is greater than the number of items in the list, this returns a null reference.
+     * </p>
+     * </p>
+     *
+     * @param index An index into the collection.
+     * @return A bookmark at the specified index.
+     */
     public Bookmark get(int index) { return ((BookmarkStart)mBookmarkStarts.get(index)).getBookmark(); }
 
-    /// <summary>
-    /// Returns a bookmark by name.
-    /// </summary>
-    /// <remarks>
-    /// <p>Returns <c>null</c> if the bookmark with the specified name cannot be found.</p>
-    /// </remarks>
-    /// <param name="bookmarkName">Case-insensitive name of the bookmark.</param>
+    /**
+     * Returns a bookmark by name.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Returns {@code null} if the bookmark with the specified name cannot be found.
+     * </p>
+     * </p>
+     *
+     * @param bookmarkName Case-insensitive name of the bookmark.
+     * @return A bookmark by name.
+     */
     public Bookmark get(String bookmarkName)
     {
         ArgumentUtil.checkNotNull(bookmarkName, "bookmarkName");
@@ -78,10 +115,11 @@ public class BookmarkCollection implements Iterable<Bookmark>
         return -1;
     }
 
-    /// <summary>
-    /// Removes the specified bookmark from the document.
-    /// </summary>
-    /// <param name="bookmark">The bookmark to remove.</param>
+    /**
+     * Removes the specified bookmark from the document.
+     *
+     * @param bookmark The bookmark to remove.
+     */
     public void remove(Bookmark bookmark) throws Exception
     {
         if (bookmark == null)
@@ -89,28 +127,30 @@ public class BookmarkCollection implements Iterable<Bookmark>
         bookmark.remove();
     }
 
-    /// <summary>
-    /// Removes a bookmark with the specified name.
-    /// </summary>
-    /// <param name="bookmarkName">The case-insensitive name of the bookmark to remove.</param>
+    /**
+     * Removes a bookmark with the specified name.
+     *
+     * @param bookmarkName The case-insensitive name of the bookmark to remove.
+     */
     public void remove(String bookmarkName) throws Exception
     {
         ArgumentUtil.checkNotNull(bookmarkName, "bookmarkName");
         remove(this.get(bookmarkName));
     }
 
-    /// <summary>
-    /// Removes a bookmark at the specified index.
-    /// </summary>
-    /// <param name="index">The zero-based index of the bookmark to remove.</param>
+    /**
+     * Removes a bookmark at the specified index.
+     *
+     * @param index The zero-based index of the bookmark to remove.
+     */
     public void removeAt(int index) throws Exception
     {
         remove(this.get(index));
     }
 
-    /// <summary>
-    /// Removes all bookmarks from this collection and from the document.
-    /// </summary>
+    /**
+     * Removes all bookmarks from this collection and from the document.
+     */
     public void clear() throws Exception
     {
         // SPEED This is a proper way for removing.
@@ -122,9 +162,9 @@ public class BookmarkCollection implements Iterable<Bookmark>
         }
     }
 
-    /// <summary>
-    /// Returns an enumerator object.
-    /// </summary>
+    /**
+     * Returns an enumerator object.
+     */
     public Iterator<Bookmark> iterator()
     {
         return new BookmarkIterator(mBookmarkStarts);

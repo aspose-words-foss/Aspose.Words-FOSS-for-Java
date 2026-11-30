@@ -12,17 +12,32 @@ import java.util.ArrayList;
 import com.aspose.ms.System.Collections.msArrayList;
 
 
-/// <summary>
-/// A collection of <see cref="Field"/> objects that represents the fields in the specified range.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>An instance of this collection iterates fields which start fall within the specified range.</p>
-/// <p>The <see cref="FieldCollection"/> collection does not own the fields it contains, rather, is just a selection of fields.</p>
-/// <p>The <see cref="FieldCollection"/> collection is "live", i.e. changes to the children of the node object
-/// that it was created from are immediately reflected in the fields returned by the <see cref="FieldCollection"/>
-/// properties and methods.</p>
-/// </remarks>
+/**
+ * A collection of {@link com.aspose.words.Field} objects that represents the fields in the specified range.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * An instance of this collection iterates fields which start fall within the specified range.
+ * </p>
+ * <p>
+ * The {@link com.aspose.words.FieldCollection} collection does not own the fields it contains, rather, is just a selection of fields.
+ * </p>
+ * <p>
+ * The {@link com.aspose.words.FieldCollection} collection is "live", i.e. changes to the children of the node object that it was created from are immediately reflected in the fields returned by the {@link com.aspose.words.FieldCollection} properties and methods.
+ * </p>
+ * </p>
+ */
 public class FieldCollection implements Iterable<Field>
 {
     /// <summary>
@@ -41,26 +56,49 @@ public class FieldCollection implements Iterable<Field>
         mFieldStarts = new NodeCollection(nodeRange.getDocument(), new FieldMatcher(nodeRange), true);
     }
 
-    /// <summary>
-    /// Returns the number of the fields in the collection.
-    /// </summary>
+    /**
+     * Returns the number of the fields in the collection.
+     *
+     * @return The number of the fields in the collection.
+     */
     public int getCount() { return mFieldStarts.getCount(); }
 
-    /// <summary>
-    /// Returns a field at the specified index.
-    /// </summary>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="NodeCollection.IndexerCommon"]/*'/>
-    /// <param name="index">An index into the collection.</param>
+    /**
+     * Returns a field at the specified index.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The index is zero-based.
+     * </p>
+     * <p>
+     * Negative indexes are allowed and indicate access from the back of the collection. For example -1 means the last item, -2 means the second before last and so on.
+     * </p>
+     * <p>
+     * If index is greater than or equal to the number of items in the list, this returns a null reference.
+     * </p>
+     * <p>
+     * If index is negative and its absolute value is greater than the number of items in the list, this returns a null reference.
+     * </p>
+     * </p>
+     *
+     * @param index An index into the collection.
+     * @return A field at the specified index.
+     */
     public Field get(int index)
     {
         FieldStart fieldStart = (FieldStart)mFieldStarts.get(index);
         return (fieldStart != null) ? fieldStart.getField() : null;
     }
 
-    /// <summary>
-    /// Removes the specified field from this collection and from the document.
-    /// </summary>
-    /// <param name="field">A field to remove.</param>
+    /**
+     * Removes the specified field from this collection and from the document.
+     *
+     * @param field A field to remove.
+     */
     public void remove(Field field) throws Exception
     {
         if (field == null)
@@ -69,10 +107,11 @@ public class FieldCollection implements Iterable<Field>
         field.remove();
     }
 
-    /// <summary>
-    /// Removes a field at the specified index from this collection and from the document.
-    /// </summary>
-    /// <param name="index">An index into the collection.</param>
+    /**
+     * Removes a field at the specified index from this collection and from the document.
+     *
+     * @param index An index into the collection.
+     */
     public void removeAt(int index) throws Exception
     {
         FieldStart fieldStart = (FieldStart)mFieldStarts.get(index);
@@ -94,9 +133,9 @@ public class FieldCollection implements Iterable<Field>
         NodeRemover.remove(fieldStart, fieldEnd);
     }
 
-    /// <summary>
-    /// Removes all fields of this collection from the document and from this collection itself.
-    /// </summary>
+    /**
+     * Removes all fields of this collection from the document and from this collection itself.
+     */
     public void clear() throws Exception
     {
         // Fields can be nested to each other so we can not rely on their count like we do for BookmarkCollection.
@@ -110,9 +149,9 @@ public class FieldCollection implements Iterable<Field>
         }
     }
 
-    /// <summary>
-    /// Returns an enumerator object.
-    /// </summary>
+    /**
+     * Returns an enumerator object.
+     */
     public Iterator<Field> iterator()
     {
         return new FieldEnumerator(mFieldStarts);

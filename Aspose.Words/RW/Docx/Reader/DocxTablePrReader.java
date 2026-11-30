@@ -48,7 +48,7 @@ import com.aspose.ms.java.collections.StringSwitchMap;
 
         if (reader.getLoadOptions().getSkipFormatting())
         {
-            // WORDSNET-13301 Table layout type should be read to determine if merged cells should be combined.
+            // FIX 13301. Table layout type should be read to determine if merged cells should be combined.
             // Otherwise, different text may be returned in the skip-formatting mode.
             readTableLayoutIfExists(reader, tablePr);
             return;
@@ -88,7 +88,7 @@ import com.aspose.ms.java.collections.StringSwitchMap;
             }
         }
 
-        // WORDSNET-22587 When TableNormal is not default paragraph style and there is no style defined at the table,
+        // FIX 22587. When TableNormal is not default paragraph style and there is no style defined at the table,
         // Word applies default style to this table explicitly.
         if (!isStyle)
             reader.applyDefaultStyle(tablePr, StyleType.TABLE);

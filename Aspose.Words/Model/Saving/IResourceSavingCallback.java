@@ -7,15 +7,14 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Implement this interface if you want to control how Aspose.Words saves external resources (images, fonts and css) when 
-/// saving a document to fixed page HTML or SVG.
-/// </summary>
+/**
+ * Implement this interface if you want to control how Aspose.Words saves external resources (images, fonts and css) when saving a document to fixed page HTML or SVG.
+ */
 public interface IResourceSavingCallback
 {
-    /// <summary>
-    /// Called when Aspose.Words saves an external resource to fixed page HTML or SVG formats.
-    /// </summary>
+    /**
+     * Called when Aspose.Words saves an external resource to fixed page HTML or SVG formats.
+     */
     public void resourceSaving(ResourceSavingArgs args) throws Exception;
 }
 

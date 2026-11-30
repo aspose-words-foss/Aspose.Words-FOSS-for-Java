@@ -10,12 +10,17 @@ import java.awt.Color;
 import com.aspose.DrColor;
 
 
-/// <summary>
-/// Defines a layout for rendering multiple pages into a single output.
-/// </summary>
-/// <remarks>
-/// Use one of the static factory methods to create a layout configuration.
-/// </remarks>
+/**
+ * Defines a layout for rendering multiple pages into a single output.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Use one of the static factory methods to create a layout configuration.
+ * </p>
+ */
 public final class MultiPageLayout
 {
     /// <summary>
@@ -40,33 +45,34 @@ public final class MultiPageLayout
         setBackColor(msColor.Empty);
     }
 
-    /// <summary>
-    /// Creates a layout where all specified pages are rendered vertically one below the other in a single output.
-    /// </summary>
-    /// <param name="verticalGap">The vertical gap between pages in points.</param>
+    /**
+     * Creates a layout where all specified pages are rendered vertically one below the other in a single output.
+     *
+     * @param verticalGap The vertical gap between pages in points.
+     */
     public static MultiPageLayout vertical(float verticalGap)
     {
         return new MultiPageLayout(MultiPageLayoutMode.VERTICAL, 1, 0f, verticalGap);
     }
 
-    /// <summary>
-    /// Creates a layout in which all specified pages are rendered horizontally side by side,
-    /// left to right, in a single output.
-    /// </summary>
-    /// <param name="horizontalGap">The horizontal gap between pages in points.</param>
+    /**
+     * Creates a layout in which all specified pages are rendered horizontally side by side, left to right, in a single output.
+     *
+     * @param horizontalGap The horizontal gap between pages in points.
+     */
     public static MultiPageLayout horizontal(float horizontalGap)
     {
         return new MultiPageLayout(MultiPageLayoutMode.HORIZONTAL, Integer.MAX_VALUE, horizontalGap, 0f);
     }
 
-    /// <summary>
-    /// Creates a layout in which pages are rendered left-to-right, top-to-bottom, in a grid with the
-    /// specified number of columns.
-    /// </summary>
-    /// <param name="columns">The number of columns in the layout. Must be greater than zero.</param>
-    /// <param name="horizontalGap">The horizontal gap between columns in points.</param>
-    /// <param name="verticalGap">The vertical gap between rows in points.</param>
-    /// <exception cref="ArgumentOutOfRangeException">Thrown if <paramref name="columns"/> is less than or equal to zero.</exception>
+    /**
+     * Creates a layout in which pages are rendered left-to-right, top-to-bottom, in a grid with the specified number of columns.
+     *
+     * @throws java.lang.IllegalArgumentException Thrown if {@code columns} is less than or equal to zero.
+     * @param columns The number of columns in the layout. Must be greater than zero.
+     * @param horizontalGap The horizontal gap between columns in points.
+     * @param verticalGap The vertical gap between rows in points.
+     */
     public static MultiPageLayout grid(int columns, float horizontalGap, float verticalGap)
     {
         if (columns <= 0)
@@ -75,42 +81,59 @@ public final class MultiPageLayout
         return new MultiPageLayout(MultiPageLayoutMode.GRID, columns, horizontalGap, verticalGap);
     }
 
-    /// <summary>
-    /// Creates a layout where each page is rendered as a separate frame in a multi-frame TIFF image.
-    /// Applicable only to TIFF image formats.
-    /// </summary>
+    /**
+     * Creates a layout where each page is rendered as a separate frame in a multi-frame TIFF image. Applicable only to TIFF image formats.
+     */
     public static MultiPageLayout tiffFrames()
     {
         return new MultiPageLayout(MultiPageLayoutMode.TIFF_FRAMES, 0, 0f, 0f);
     }
 
-    /// <summary>
-    /// Creates a layout that renders only the first of specified pages.
-    /// </summary>
+    /**
+     * Creates a layout that renders only the first of specified pages.
+     */
     public static MultiPageLayout singlePage()
     {
         return new MultiPageLayout(MultiPageLayoutMode.SINGLE_PAGE, 0, 0f, 0f);
     }
 
-    /// <summary>
-    /// Gets or sets the background color of the output.
-    /// The default is <see cref="Color.Empty"/>.
-    /// </summary>
+    /**
+     * Gets the background color of the output. The default is {@link java.awt.Color#EMPTY}.
+     *
+     * @return The background color of the output.
+     */
     public Color getBackColor() { return mBackColor.toNativeColor(); }
+    /**
+     * Sets the background color of the output. The default is {@link java.awt.Color#EMPTY}.
+     *
+     * @param value The background color of the output.
+     */
     public void setBackColor(Color value) { mBackColor = DrColor.fromNativeColor(value); }
 
-    /// <summary>
-    /// Gets or sets the color of the pages border.
-    /// The default is <see cref="Color.Empty"/>.
-    /// </summary>
+    /**
+     * Gets the color of the pages border. The default is {@link java.awt.Color#EMPTY}.
+     *
+     * @return The color of the pages border.
+     */
     public Color getBorderColor() { return mBorderColor.toNativeColor(); }
+    /**
+     * Sets the color of the pages border. The default is {@link java.awt.Color#EMPTY}.
+     *
+     * @param value The color of the pages border.
+     */
     public void setBorderColor(Color value) { mBorderColor = DrColor.fromNativeColor(value); }
 
-    /// <summary>
-    /// Gets or sets the width of the pages border.
-    /// The default is 0.
-    /// </summary>
+    /**
+     * Gets the width of the pages border. The default is 0.
+     *
+     * @return The width of the pages border.
+     */
     public float getBorderWidth() { return mBorderWidth; }
+    /**
+     * Sets the width of the pages border. The default is 0.
+     *
+     * @param value The width of the pages border.
+     */
     public void setBorderWidth(float value)
     {
         if (value < 0)

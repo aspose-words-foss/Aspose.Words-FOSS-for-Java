@@ -51,7 +51,7 @@ class TxtFormatDetector
             case ControlChar.CELL_CHAR:
             case ControlChar.LINE_BREAK_CHAR:
                 return true;
-            // WORDSNET-23607 Allow 0x80 control char for Shift JIS encoding.
+            // FIX 23607. Allow 0x80 control char for Shift JIS encoding.
             case (char)0x80:
                 return (codePage == CodePage.WINDOWS_JAPANESE_SHIFT_JIS);
             default:
@@ -150,7 +150,7 @@ class TxtFormatDetector
         final double LEGAL_LETTERS_RATIO = 0.3;
         if ((totalCharsCount > 0) && ((double)letterAndDigitCount / totalCharsCount >= LEGAL_LETTERS_RATIO))
         {
-            // WORDSNET-7000 UnsupportedFileFormatException occurs when loading a TEXT file into DOM.
+            // FIX 7000 - UnsupportedFileFormatException occurs when loading a TEXT file into DOM.
             // The problem occurs because of too strong criteria for text files detecting.
             // This criterion is weightier now and all criteria are weaker.
             txtConfidence += LETTERS_RATIO_WEIGHT;
@@ -191,9 +191,9 @@ class TxtFormatDetector
         if (maxSequenceZeroCount > LEGAL_SEQUENCE_ZERO_COUNT)
             txtConfidence -= 2;
 
-        // WORDSNET-7574 Incorrect encoding is used while loading TXT file.
+        // FIX 7574 - Incorrect encoding is used while loading TXT file.
         // Allow several non-printable characters in a text. (Let's believe that they are erroneous characters).
-        // WORDSNET-13777 Wrong detection of text file that contains non-printable characters.
+        // FIX 13777 - Wrong detection of text file that contains non-printable characters.
         final int NON_PRINTABLE_CHAR_MAX_COUNT = 2;
         if (nonPrintableCharCount > NON_PRINTABLE_CHAR_MAX_COUNT)
             txtConfidence -= 100 * nonPrintableCharCount / totalCharsCount;

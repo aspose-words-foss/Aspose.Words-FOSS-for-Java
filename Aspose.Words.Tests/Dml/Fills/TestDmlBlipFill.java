@@ -34,7 +34,7 @@ public class TestDmlBlipFill
     }
 
     /// <summary>
-    /// Relates with WORDSNET-16359
+    /// Relates with WORDSNET-16359.
     /// Checks obtaining and setting opacity for blip fill.
     /// </summary>
     @Test

@@ -624,7 +624,7 @@ class StyleConvertUtil
         G_STYLE_IDENTIFIER_MAP.addEntry("line number", (int)StyleIdentifier.LINE_NUMBER);
         G_STYLE_IDENTIFIER_MAP.addEntry("page number", (int)StyleIdentifier.PAGE_NUMBER);
         G_STYLE_IDENTIFIER_MAP.addEntry("Placeholder Text", (int)StyleIdentifier.PLACEHOLDER_TEXT);
-        // WORDSNET-21757 Added style used in MS Word 2019, Office 365.
+        // FIX 21757. Added style used in MS Word 2019, Office 365.
         G_STYLE_IDENTIFIER_MAP.addEntry("Smart Link", (int)StyleIdentifier.SMART_LINK);
         G_STYLE_IDENTIFIER_MAP.addEntry("Strong", (int)StyleIdentifier.STRONG);
         G_STYLE_IDENTIFIER_MAP.addEntry("Subtle Emphasis", (int)StyleIdentifier.SUBTLE_EMPHASIS);

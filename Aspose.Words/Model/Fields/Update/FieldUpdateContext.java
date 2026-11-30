@@ -143,7 +143,7 @@ final class FieldUpdateContext extends FieldUpdateContextContainer implements ID
                 setStageToDefer(FieldUpdateStage.MAIN_LOOP);
                 break;
             case FieldUpdatePreferredStageStrategy.SKIP:
-                // WORDSNET-9610 We should keep a context for a field which update is rejected by some listener in field update tree.
+                // FIX 9610. We should keep a context for a field which update is rejected by some listener in field update tree.
                 // Otherwise, collisions may take place in case when a nested mail merge region captures an outer field either.
                 // The example:
                 //

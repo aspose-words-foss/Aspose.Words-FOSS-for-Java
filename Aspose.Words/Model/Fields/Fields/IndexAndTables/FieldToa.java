@@ -13,15 +13,24 @@ import com.aspose.StringUtil;
 import com.aspose.ms.System.msString;
 
 
-/// <summary>
-/// Implements the TOA field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Builds a table of authorities (that is, a list of the references in a legal document, such as references
-/// to cases, statutes, and rules, along with the numbers of the pages on which the references appear) using the
-/// entries specified by TA fields.
-/// </remarks>
+/**
+ * Implements the TOA field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Builds a table of authorities (that is, a list of the references in a legal document, such as references to cases, statutes, and rules, along with the numbers of the pages on which the references appear) using the entries specified by TA fields.
+ * </p>
+ */
 public class FieldToa extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -164,6 +173,10 @@ public class FieldToa extends Field implements IFieldCodeTokenInfoProvider
         return bookmark;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {
@@ -186,69 +199,136 @@ public class FieldToa extends Field implements IFieldCodeTokenInfoProvider
         }
     }
 
-    /// <summary>
-    /// Gets or sets the name of the bookmark that marks the portion of the document used to build the table.
-    /// </summary>
+    /**
+     * Gets the name of the bookmark that marks the portion of the document used to build the table.
+     *
+     * @return The name of the bookmark that marks the portion of the document used to build the table.
+     */
     public String getBookmarkName() { return getFieldCodeCache().getSwitchArgumentAsString(BOOKMARK_NAME_SWITCH); }
+    /**
+     * Sets the name of the bookmark that marks the portion of the document used to build the table.
+     *
+     * @param value The name of the bookmark that marks the portion of the document used to build the table.
+     */
     public void setBookmarkName(String value) throws Exception { getFieldCodeCache().setSwitch(BOOKMARK_NAME_SWITCH, value); }
 
     boolean hasBookmarkNameSwitch() { return getFieldCodeCache().hasSwitch(BOOKMARK_NAME_SWITCH);}
 
-    /// <summary>
-    /// Gets or sets the integral category for entries included in the table.
-    /// </summary>
+    /**
+     * Gets the integral category for entries included in the table.
+     *
+     * @return The integral category for entries included in the table.
+     */
     public String getEntryCategory() { return getFieldCodeCache().getSwitchArgumentAsString(ENTRY_CATEGORY_SWITCH); }
+    /**
+     * Sets the integral category for entries included in the table.
+     *
+     * @param value The integral category for entries included in the table.
+     */
     public void setEntryCategory(String value) throws Exception { getFieldCodeCache().setSwitchAsInt32(ENTRY_CATEGORY_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the character sequence that is used to separate sequence numbers and page numbers.
-    /// </summary>
+    /**
+     * Gets the character sequence that is used to separate sequence numbers and page numbers.
+     *
+     * @return The character sequence that is used to separate sequence numbers and page numbers.
+     */
     public String getSequenceSeparator() { return getFieldCodeCache().getSwitchArgumentAsString(SEQUENCE_SEPARATOR_SWITCH); }
+    /**
+     * Sets the character sequence that is used to separate sequence numbers and page numbers.
+     *
+     * @param value The character sequence that is used to separate sequence numbers and page numbers.
+     */
     public void setSequenceSeparator(String value) throws Exception { getFieldCodeCache().setSwitch(SEQUENCE_SEPARATOR_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the character sequence that is used to separate a table of authorities entry and its page number.
-    /// </summary>
+    /**
+     * Gets the character sequence that is used to separate a table of authorities entry and its page number.
+     *
+     * @return The character sequence that is used to separate a table of authorities entry and its page number.
+     */
     public String getEntrySeparator() { return getFieldCodeCache().getSwitchArgumentAsString(ENTRY_SEPARATOR_SWITCH); }
+    /**
+     * Sets the character sequence that is used to separate a table of authorities entry and its page number.
+     *
+     * @param value The character sequence that is used to separate a table of authorities entry and its page number.
+     */
     public void setEntrySeparator(String value) throws Exception { getFieldCodeCache().setSwitch(ENTRY_SEPARATOR_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to remove the formatting of the entry text in the document from the
-    /// entry in the table of authorities.
-    /// </summary>
+    /**
+     * Gets whether to remove the formatting of the entry text in the document from the entry in the table of authorities.
+     *
+     * @return Whether to remove the formatting of the entry text in the document from the entry in the table of authorities.
+     */
     public boolean getRemoveEntryFormatting() { return getFieldCodeCache().hasSwitch(REMOVE_ENTRY_FORMATTING_SWITCH); }
+    /**
+     * Sets whether to remove the formatting of the entry text in the document from the entry in the table of authorities.
+     *
+     * @param value Whether to remove the formatting of the entry text in the document from the entry in the table of authorities.
+     */
     public void setRemoveEntryFormatting(boolean value) throws Exception { getFieldCodeCache().setSwitch(REMOVE_ENTRY_FORMATTING_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the character sequence that is used to separate the start and end of a page range.
-    /// </summary>
+    /**
+     * Gets the character sequence that is used to separate the start and end of a page range.
+     *
+     * @return The character sequence that is used to separate the start and end of a page range.
+     */
     public String getPageRangeSeparator() { return getFieldCodeCache().getSwitchArgumentAsString(PAGE_RANGE_SEPARATOR_SWITCH); }
+    /**
+     * Sets the character sequence that is used to separate the start and end of a page range.
+     *
+     * @param value The character sequence that is used to separate the start and end of a page range.
+     */
     public void setPageRangeSeparator(String value) throws Exception { getFieldCodeCache().setSwitch(PAGE_RANGE_SEPARATOR_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to include the category heading for the entries in a table of authorities.
-    /// </summary>
+    /**
+     * Gets whether to include the category heading for the entries in a table of authorities.
+     *
+     * @return Whether to include the category heading for the entries in a table of authorities.
+     */
     public boolean getUseHeading() { return getFieldCodeCache().hasSwitch(HEADING_SWITCH); }
+    /**
+     * Sets whether to include the category heading for the entries in a table of authorities.
+     *
+     * @param value Whether to include the category heading for the entries in a table of authorities.
+     */
     public void setUseHeading(boolean value) throws Exception { getFieldCodeCache().setSwitch(HEADING_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the character sequence that is used to separate two page numbers in a page number list.
-    /// </summary>
+    /**
+     * Gets the character sequence that is used to separate two page numbers in a page number list.
+     *
+     * @return The character sequence that is used to separate two page numbers in a page number list.
+     */
     public String getPageNumberListSeparator() { return getFieldCodeCache().getSwitchArgumentAsString(PAGE_NUMBER_LIST_SEPARATOR_SWITCH); }
+    /**
+     * Sets the character sequence that is used to separate two page numbers in a page number list.
+     *
+     * @param value The character sequence that is used to separate two page numbers in a page number list.
+     */
     public void setPageNumberListSeparator(String value) throws Exception { getFieldCodeCache().setSwitch(PAGE_NUMBER_LIST_SEPARATOR_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to replace five or more different page references to the same
-    /// authority with "passim", which is used to indicate that a word or passage occurs frequently
-    /// in the work cited.
-    /// </summary>
+    /**
+     * Gets whether to replace five or more different page references to the same authority with "passim", which is used to indicate that a word or passage occurs frequently in the work cited.
+     *
+     * @return Whether to replace five or more different page references to the same authority with "passim", which is used to indicate that a word or passage occurs frequently in the work cited.
+     */
     public boolean getUsePassim() { return getFieldCodeCache().hasSwitch(USE_PASSIM_SWITCH); }
+    /**
+     * Sets whether to replace five or more different page references to the same authority with "passim", which is used to indicate that a word or passage occurs frequently in the work cited.
+     *
+     * @param value Whether to replace five or more different page references to the same authority with "passim", which is used to indicate that a word or passage occurs frequently in the work cited.
+     */
     public void setUsePassim(boolean value) throws Exception { getFieldCodeCache().setSwitch(USE_PASSIM_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the name of a sequence whose number is included with the page number.
-    /// </summary>
+    /**
+     * Gets the name of a sequence whose number is included with the page number.
+     *
+     * @return The name of a sequence whose number is included with the page number.
+     */
     public String getSequenceName() { return getFieldCodeCache().getSwitchArgumentAsString(SEQUENCE_NAME_SWITCH); }
+    /**
+     * Sets the name of a sequence whose number is included with the page number.
+     *
+     * @param value The name of a sequence whose number is included with the page number.
+     */
     public void setSequenceName(String value) throws Exception { getFieldCodeCache().setSwitch(SEQUENCE_NAME_SWITCH, value); }
 
     private static final String BOOKMARK_NAME_SWITCH = "\\b";

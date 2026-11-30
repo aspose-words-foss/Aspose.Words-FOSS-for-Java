@@ -209,7 +209,7 @@ public class TestThemes
 
 
     /// <summary>
-    /// Additional test for WORDSNET-15143
+    /// Additional test for WORDSNET-15143.
     /// </summary>
     @Test
     public void testJira15146() throws Exception
@@ -327,7 +327,7 @@ public class TestThemes
     }
 
     /// <summary>
-    /// Relates to  WORDSNET-21183
+    /// Relates to  WORDSNET-21183.
     /// Tests changing non-theme font name to the themed one and vice versa by applying theme font 'None'.
     /// </summary>
     @Test
@@ -346,7 +346,7 @@ public class TestThemes
     }
 
     /// <summary>
-    /// Relates to  WORDSNET-21183
+    /// Relates to  WORDSNET-21183.
     /// Checks changing non-theme font name to themed one and vice versa by applying some simple font name.
     /// </summary>
     @Test
@@ -365,7 +365,7 @@ public class TestThemes
     }
 
     /// <summary>
-    /// Relates to  WORDSNET-21183
+    /// Relates to  WORDSNET-21183.
     /// Tests changing non-theme color to the theme color and vice versa by applying theme font color 'None'.
     /// </summary>
     @Test
@@ -394,7 +394,7 @@ public class TestThemes
     }
 
     /// <summary>
-    /// Relates to  WORDSNET-21183
+    /// Relates to  WORDSNET-21183.
     /// Tests changing non-theme color to the theme color and vice versa by applying some simple color.
     /// </summary>
     @Test
@@ -423,7 +423,7 @@ public class TestThemes
     }
 
     /// <summary>
-    /// Relates to  WORDSNET-21183
+    /// Relates to  WORDSNET-21183.
     /// Tests various combinations of TintAndShade.
     /// </summary>
     @Test (dataProvider = "testTintAndShadeDataProvider")
@@ -461,7 +461,7 @@ public class TestThemes
 	}
 
     /// <summary>
-    /// Relates to  WORDSNET-21183
+    /// Relates to  WORDSNET-21183.
     /// Tests that exception is thrown when applying value to TintAndShade out of [-1, 1] range.
     /// </summary>
     @Test (expectedExceptions = IllegalArgumentException.class)
@@ -475,7 +475,7 @@ public class TestThemes
     }
 
     /// <summary>
-    /// Relates to  WORDSNET-21183
+    /// Relates to  WORDSNET-21183.
     /// Tests that exception is thrown when applying value to TintAndShade for non-theme font color.
     /// </summary>
     @Test (expectedExceptions = IllegalStateException.class)
@@ -513,7 +513,7 @@ public class TestThemes
     }
 
     /// <summary>
-    /// Relates to WORDSNET-24441
+    /// Relates to WORDSNET-24441.
     /// Tests the public API of ThemeColor and TintAndShade properties in Border.
     /// Paragraph border case.
     /// </summary>
@@ -538,7 +538,7 @@ public class TestThemes
     }
 
     /// <summary>
-    /// Relates to WORDSNET-24441
+    /// Relates to WORDSNET-24441.
     /// Tests the public API of ThemeColor and TintAndShade properties in Border.
     /// Text border case.
     /// </summary>
@@ -560,7 +560,7 @@ public class TestThemes
     }
 
     /// <summary>
-    /// Relates to WORDSNET-24441
+    /// Relates to WORDSNET-24441.
     /// Tests the public API of ThemeColor and TintAndShade properties in Border.
     /// Table border case.
     /// </summary>
@@ -587,7 +587,7 @@ public class TestThemes
     }
 
     /// <summary>
-    /// Relates to  WORDSNET-24441
+    /// Relates to  WORDSNET-24441.
     /// Tests the public API of ThemeColor and TintAndShade properties in Border.
     /// Cell border case.
     /// </summary>
@@ -614,7 +614,7 @@ public class TestThemes
     }
 
     /// <summary>
-    /// Relates to  WORDSNET-24441
+    /// Relates to  WORDSNET-24441.
     /// Tests that exception is thrown when applying value to TintAndShade out of [-1, 1] range.
     /// </summary>
     @Test (expectedExceptions = IllegalArgumentException.class)
@@ -628,7 +628,7 @@ public class TestThemes
     }
 
     /// <summary>
-    /// Relates to  WORDSNET-24441
+    /// Relates to  WORDSNET-24441.
     /// Tests that exception is thrown when applying value to TintAndShade for non-theme font color.
     /// </summary>
     @Test (expectedExceptions = IllegalStateException.class)
@@ -678,7 +678,7 @@ public class TestThemes
     }
 
     /// <summary>
-    /// Relates to WORDSNET-24456
+    /// Relates to WORDSNET-24456.
     /// Tests the public API of ForegroundThemeColor, BackgroundThemeColor, ForegroundTintAndShade
     /// and BackgroundTintAndShade properties in Shading.
     /// Text shading case.
@@ -706,7 +706,7 @@ public class TestThemes
     }
 
     /// <summary>
-    /// Relates to WORDSNET-24456
+    /// Relates to WORDSNET-24456.
     /// Tests the public API of ForegroundThemeColor, BackgroundThemeColor, ForegroundTintAndShade
     /// and BackgroundTintAndShade properties in Shading.
     /// Table style shading case.
@@ -743,7 +743,7 @@ public class TestThemes
     }
 
     /// <summary>
-    /// Relates to WORDSNET-24456
+    /// Relates to WORDSNET-24456.
     /// Tests the public API of ForegroundThemeColor, BackgroundThemeColor, ForegroundTintAndShade
     /// and BackgroundTintAndShade properties in Shading.
     /// Table cell shading case.
@@ -772,7 +772,7 @@ public class TestThemes
     }
 
     /// <summary>
-    /// Relates to WORDSNET-24456
+    /// Relates to WORDSNET-24456.
     /// Tests that exception is thrown when applying value to ForegroundTintAndShade or BackgroundTintAndShade out of [-1, 1] range.
     /// </summary>
     @Test (expectedExceptions = IllegalArgumentException.class, dataProvider = "testShadingTintAndShadeOutOfRangeDataProvider")
@@ -801,7 +801,7 @@ public class TestThemes
 	}
 
     /// <summary>
-    /// Relates to WORDSNET-24456
+    /// Relates to WORDSNET-24456.
     /// Tests that exception is thrown when applying value to ForegroundTintAndShade or BackgroundTintAndShade for non-theme color.
     /// </summary>
     @Test (expectedExceptions = IllegalStateException.class, dataProvider = "testShadingTintAndShadeNonThemeColorDataProvider")

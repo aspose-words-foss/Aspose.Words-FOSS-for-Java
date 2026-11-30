@@ -7,22 +7,21 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies the available recovery options when a document encounters errors during loading.
-/// </summary>
+/**
+ * Specifies the available recovery options when a document encounters errors during loading.
+ */
 public /*enum*/ final class DocumentRecoveryMode
 {
     private DocumentRecoveryMode(){}
     
-    /// <summary>
-    /// No recovery is attempted.
-    /// If the document is invalid, loading will fail with an error.
-    /// </summary>
+    /**
+     * No recovery is attempted. If the document is invalid, loading will fail with an error.
+     */
     public static final int NONE = 0;
 
-    /// <summary>
-    /// Attempts to recover the document while preserving as much data as possible.
-    /// </summary>
+    /**
+     * Attempts to recover the document while preserving as much data as possible.
+     */
     public static final int TRY_RECOVER = 1;
     
     /// <summary>

@@ -139,7 +139,7 @@ class HtmlBidiTextArranger
                 mTextIsVisuallyOrdered,
                 true);
 
-            // WORDSNET-13311 All text after STRONG tag contained in PRE tag becomes bold in output documents.
+            // FIX 13311 - All text after STRONG tag contained in PRE tag becomes bold in output documents.
             RunPr oldRunPr = mBuilder.getRunPrCopy();
             // Write reordered runs with corresponding font properties.
             for (BidiRun bidiRun : bidiRuns)

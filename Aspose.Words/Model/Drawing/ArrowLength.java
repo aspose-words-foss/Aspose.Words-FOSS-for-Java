@@ -6,28 +6,31 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Length of the arrow at the end of a line.
-/// </summary>
-/// <seealso cref="Stroke.StartArrowLength"/>
-/// <seealso cref="Stroke.EndArrowLength"/>
+/**
+ * Length of the arrow at the end of a line.
+ *
+ * @see com.aspose.words.Stroke#getStartArrowLength()
+ * @see com.aspose.words.Stroke#setStartArrowLength(int)
+ * @see com.aspose.words.Stroke#getEndArrowLength()
+ * @see com.aspose.words.Stroke#setEndArrowLength(int)
+ */
 public /*enum*/ final class ArrowLength
 {
     private ArrowLength(){}
     
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int SHORT = 0;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int MEDIUM = 1;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int LONG = 2;
 
-    /// <summary>
-    /// Same as <see cref="Short"/>.
-    /// </summary>
+    /**
+     * Same as {@link com.aspose.words.ArrowLength#SHORT}.
+     */
     public static final int DEFAULT = SHORT;
     
     /// <summary>

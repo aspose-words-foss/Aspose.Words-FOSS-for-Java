@@ -71,7 +71,7 @@ class DmlBlipFill extends DmlFill
 
     public /*override*/ void setOpacity(double value)
     {
-        // WORDSNET-16359 Set opacity for appropriate blip instead of fill color.
+        // FIX 16359 - Set opacity for appropriate blip instead of fill color.
         DmlAlphaModulateFixedEffect alphaFixedEffect = getAlphaFixedEffect();
 
         if (alphaFixedEffect == null)

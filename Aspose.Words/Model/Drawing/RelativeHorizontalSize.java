@@ -6,46 +6,43 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies relatively to what the width of a shape or a text frame is calculated horizontally.
-/// </summary>
-/// <seealso cref="ShapeBase.RelativeHorizontalSize"/>
-/// <dev>
-/// Do not renumber. The values are taken from the RTF specification.
-/// </dev>
+/**
+ * Specifies relatively to what the width of a shape or a text frame is calculated horizontally.
+ *
+ * @see com.aspose.words.ShapeBase#getRelativeHorizontalSize()
+ * @see com.aspose.words.ShapeBase#setRelativeHorizontalSize(int)
+ */
 public /*enum*/ final class RelativeHorizontalSize
 {
     private RelativeHorizontalSize(){}
     
-    /// <summary>
-    /// Specifies that the width is calculated relatively to the space between the left and the right margins.
-    /// </summary>
+    /**
+     * Specifies that the width is calculated relatively to the space between the left and the right margins.
+     */
     public static final int MARGIN = 0;
-    /// <summary>
-    /// Specifies that the width is calculated relatively to the page width.
-    /// </summary>
+    /**
+     * Specifies that the width is calculated relatively to the page width.
+     */
     public static final int PAGE = 1;
-    /// <summary>
-    /// Specifies that the width is calculated relatively to the left margin area size.
-    /// </summary>
+    /**
+     * Specifies that the width is calculated relatively to the left margin area size.
+     */
     public static final int LEFT_MARGIN = 2;
-    /// <summary>
-    /// Specifies that the width is calculated relatively to the right margin area size.
-    /// </summary>
+    /**
+     * Specifies that the width is calculated relatively to the right margin area size.
+     */
     public static final int RIGHT_MARGIN = 3;
-    /// <summary>
-    /// Specifies that the width is calculated relatively to the inside margin area size,
-    /// to the left margin area size for odd pages and to the right margin area size for even pages.
-    /// </summary>
+    /**
+     * Specifies that the width is calculated relatively to the inside margin area size, to the left margin area size for odd pages and to the right margin area size for even pages.
+     */
     public static final int INNER_MARGIN = 4;
-    /// <summary>
-    /// Specifies that the width is calculated relatively to the outside margin area size,
-    /// to the right margin area size for odd pages and to the left margin area size for even pages.
-    /// </summary>
+    /**
+     * Specifies that the width is calculated relatively to the outside margin area size, to the right margin area size for odd pages and to the left margin area size for even pages.
+     */
     public static final int OUTER_MARGIN = 5;
-    /// <summary>
-    /// Default value is <see cref="Margin"/>.
-    /// </summary>
+    /**
+     * Default value is {@link com.aspose.words.RelativeHorizontalSize#MARGIN}.
+     */
     public static final int DEFAULT = PAGE;
     
     /// <summary>

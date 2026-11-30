@@ -7,7 +7,7 @@ package com.aspose.words;
 
 import com.aspose.Debug;
 import com.aspose.StringUtil;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.DictionaryExtension;
 
 
@@ -139,11 +139,11 @@ class HtmlCharacterReferenceNames
         {
             // Find or create a prefix that starts with the current prefix and is one character longer.
             char c = name.charAt(i);
-            HashMap<HtmlCharacterReferenceNamePrefix, HtmlCharacterReferenceNamePrefix> prefixes =
+            LinkedHashMap<HtmlCharacterReferenceNamePrefix, HtmlCharacterReferenceNamePrefix> prefixes =
                 DictionaryExtension.getValueOrNull(mCharacters, c);
             if (prefixes == null)
             {
-                prefixes = new HashMap<HtmlCharacterReferenceNamePrefix, HtmlCharacterReferenceNamePrefix>();
+                prefixes = new LinkedHashMap<HtmlCharacterReferenceNamePrefix, HtmlCharacterReferenceNamePrefix>();
                 mCharacters.put(c, prefixes);
             }
             HtmlCharacterReferenceNamePrefix longerPrefix = DictionaryExtension.getValueOrNull(prefixes, prefix);
@@ -207,7 +207,7 @@ class HtmlCharacterReferenceNames
             for (int i = 0; i < name.length(); ++i)
             {
                 char c = name.charAt(i);
-                HashMap<HtmlCharacterReferenceNamePrefix, HtmlCharacterReferenceNamePrefix> prefixes =
+                LinkedHashMap<HtmlCharacterReferenceNamePrefix, HtmlCharacterReferenceNamePrefix> prefixes =
                     DictionaryExtension.getValueOrNull(mCharacters, c);
                 if (prefixes == null)
                 {
@@ -230,8 +230,8 @@ class HtmlCharacterReferenceNames
     /// <summary>
     /// The first-level hashtable that maps the next observed character to state transition tables.
     /// </summary>
-    private /*final*/ HashMap<Character, HashMap<HtmlCharacterReferenceNamePrefix, HtmlCharacterReferenceNamePrefix>> mCharacters =
-            new HashMap<Character, HashMap<HtmlCharacterReferenceNamePrefix, HtmlCharacterReferenceNamePrefix>>();
+    private /*final*/ LinkedHashMap<Character, LinkedHashMap<HtmlCharacterReferenceNamePrefix, HtmlCharacterReferenceNamePrefix>> mCharacters =
+            new LinkedHashMap<Character, LinkedHashMap<HtmlCharacterReferenceNamePrefix, HtmlCharacterReferenceNamePrefix>>();
 
     /// <summary>
     /// The initial empty prefix (the initial state).

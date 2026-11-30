@@ -7,14 +7,24 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Allows to specify formatting of a single data point on the chart.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// On a series, the <see cref="ChartDataPoint"/> object is a member of the <see cref="ChartDataPointCollection"/>. 
-/// The <see cref="ChartDataPointCollection"/> contains a <see cref="ChartDataPoint"/> object for each point. 
-/// </remarks>
+/**
+ * Allows to specify formatting of a single data point on the chart.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * On a series, the {@link com.aspose.words.ChartDataPoint} object is a member of the {@link com.aspose.words.ChartDataPointCollection}. The {@link com.aspose.words.ChartDataPointCollection} contains a {@link com.aspose.words.ChartDataPoint} object for each point.
+ * </p>
+ */
 public class ChartDataPoint implements IChartDataPoint, IChartFormatSource, Cloneable
 {
     // Represents 5.7.2.52 dPt (Data Point) element.
@@ -25,9 +35,9 @@ public class ChartDataPoint implements IChartDataPoint, IChartFormatSource, Clon
         mPointPr = new DmlChartDataPointPr((chart != null) ? chart.getDocument() : null);
     }
 
-    /// <summary>
-    /// Clears format of this data point. The properties are set to the default values defined in the parent series.
-    /// </summary>
+    /**
+     * Clears format of this data point. The properties are set to the default values defined in the parent series.
+     */
     public void clearFormat()
     {
         int index = getIndex();
@@ -131,6 +141,10 @@ public class ChartDataPoint implements IChartDataPoint, IChartFormatSource, Clon
 
     //>>>>>>>> #region  IChartFormatSource implementation
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/materializeSpPr()
     {
@@ -146,24 +160,52 @@ public class ChartDataPoint implements IChartDataPoint, IChartFormatSource, Clon
         setSpPr(spPr);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IChartFormatSource.*/isFillSupported() { return true; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlFill /*IChartFormatSource.*/getFill() { return getSpPr().getFill(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setFill(DmlFill value) { getSpPr().setFill(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlOutline /*IChartFormatSource.*/getOutline() { return getSpPr().getOutline(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setOutline(DmlOutline value) { getSpPr().setOutline(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ChartShapeType*/int /*IChartFormatSource.*/getShapeType()
     {
         return ChartShapeType.DEFAULT;
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setShapeType(/*ChartShapeType*/int value)
     {
@@ -171,26 +213,41 @@ public class ChartDataPoint implements IChartDataPoint, IChartFormatSource, Clon
             throw new IllegalStateException("Cannot change the shape type of this chart element.");
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public IThemeProvider /*IChartFormatSource.*/getThemeProvider() { return mChart.getDocument().getThemeInternal(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IChartFormatSource.*/isFormatDefined() { return mPointPr.isPropertySpecified(DmlChartDataPointAttr.SP_PR) && !getSpPr().isEmpty(); }
 
     //<<<<<<<< #endregion 
 
-    /// <summary>
-    /// Index of the data point this object applies formatting to.
-    /// </summary>
+    /**
+     * Index of the data point this object applies formatting to.
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getIndex() { return (/*int*/Integer)mPointPr.getProperty(DmlChartDataPointAttr.INDEX); }
     void setIndex(int value) { mPointPr.setProperty(DmlChartDataPointAttr.INDEX, value); }
 
-    /// <summary>
-    /// Specifies the amount the data point shall be moved from the center of the pie.
-    /// Can be negative, negative means that property is not set and no explosion should be applied.
-    /// Applies only to Pie charts.
-    /// </summary>
+    /**
+     * Specifies the amount the data point shall be moved from the center of the pie. Can be negative, negative means that property is not set and no explosion should be applied. Applies only to Pie charts.
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getExplosion() { return (/*int*/Integer)mPointPr.getProperty(DmlChartDataPointAttr.EXPLOSION); }
+    /**
+     * Specifies the amount the data point shall be moved from the center of the pie. Can be negative, negative means that property is not set and no explosion should be applied. Applies only to Pie charts.
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setExplosion(int value)
     {
         if (mChart.isPieChart())
@@ -199,16 +256,30 @@ public class ChartDataPoint implements IChartDataPoint, IChartFormatSource, Clon
             mChart.warn(WarningType.MINOR_FORMATTING_LOSS, "Explosion is not supported by this type of chart, value will not be set.");
     }
 
-    /// <summary>
-    /// Specifies whether the parent element shall inverts its colors if the value is negative.
-    /// </summary>
+    /**
+     * Specifies whether the parent element shall inverts its colors if the value is negative.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getInvertIfNegative() { return (/*boolean*/Boolean)mPointPr.getProperty(DmlChartDataPointAttr.INVERT_IF_NEGATIVE); }
+    /**
+     * Specifies whether the parent element shall inverts its colors if the value is negative.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setInvertIfNegative(boolean value) { mPointPr.setProperty(DmlChartDataPointAttr.INVERT_IF_NEGATIVE, value); }
 
-    /// <summary>
-    /// Specifies whether the bubbles in Bubble chart should have a 3-D effect applied to them.
-    /// </summary>
+    /**
+     * Specifies whether the bubbles in Bubble chart should have a 3-D effect applied to them.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getBubble3D() { return (/*boolean*/Boolean)mPointPr.getProperty(DmlChartDataPointAttr.BUBBLE_3_D); }
+    /**
+     * Specifies whether the bubbles in Bubble chart should have a 3-D effect applied to them.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setBubble3D(boolean value)
     {
         if (mChart.getChartType() == DmlChartType.BUBBLE_CHART)
@@ -217,9 +288,11 @@ public class ChartDataPoint implements IChartDataPoint, IChartFormatSource, Clon
             mChart.warn(WarningType.MINOR_FORMATTING_LOSS, "Bubble3D is not supported by this type of chart, value will not be set.");
     }
 
-    /// <summary>
-    /// Provides access to fill and line formatting of this data point.
-    /// </summary>
+    /**
+     * Provides access to fill and line formatting of this data point.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartFormat} value.
+     */
     public ChartFormat getFormat()
     {
         if (mFormat == null)
@@ -250,9 +323,11 @@ public class ChartDataPoint implements IChartDataPoint, IChartFormatSource, Clon
         return mSpPr;
     }
 
-    /// <summary>
-    /// Specifies chart data marker.
-    /// </summary>
+    /**
+     * Specifies chart data marker.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartMarker} value.
+     */
     public ChartMarker getMarker()
     {
         if (mMarker == null)

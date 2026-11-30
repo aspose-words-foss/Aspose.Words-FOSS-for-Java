@@ -7,7 +7,7 @@ package com.aspose.words;
 
 import java.util.ArrayList;
 import com.aspose.ms.System.Collections.msArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.DictionaryExtension;
 import com.aspose.Debug;
 import java.util.Map;
@@ -83,7 +83,7 @@ class FieldFakeResultAppender implements INodeCopierListener
         if (!hasClonesToSourcesMap())
         {
             // Create on the first demand.
-            mClonesToSourcesMap = new HashMap<FieldStart, FieldStart>();
+            mClonesToSourcesMap = new LinkedHashMap<FieldStart, FieldStart>();
         }
         else
         {
@@ -198,7 +198,7 @@ class FieldFakeResultAppender implements INodeCopierListener
 
     private /*final*/ Field mRefField;
     private /*final*/ IFieldFakeResultNodeModifier mNodeModifier;
-    private HashMap<FieldStart, FieldStart> mClonesToSourcesMap;
+    private LinkedHashMap<FieldStart, FieldStart> mClonesToSourcesMap;
     private ArrayList<Node> mClones;
 }
 

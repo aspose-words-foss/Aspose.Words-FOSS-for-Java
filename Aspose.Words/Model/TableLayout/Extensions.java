@@ -33,7 +33,7 @@ import com.aspose.Debug;
         // Resolve tblw in percent units.
         if ((table.getPreferredWidth().isPercent()) && (table.getPreferredWidth().getValueRaw() > 0))
         {
-            // WORDSNET-19625 Add back table indent for calculation of table preferred width in percent units.
+            // WORDSNET-19625: Add back table indent for calculation of table preferred width in percent units.
             tableWidth += ConvertUtilCore.pointToTwip(table.getLeftIndent());
             tableWidth = (int)msMath.round(tableWidth * table.getPreferredWidth().getValue() / 100d);
         }
@@ -65,7 +65,7 @@ import com.aspose.Debug;
     /// for the legacy table layouter.
     /// </summary>
     /// <remarks>
-    /// When spacing was implemented per WORDSNET-4794, it turned out that the result of old table layouter
+    /// When spacing was implemented per #WORDSNET-4794, it turned out that the result of old table layouter
     /// may look worse if metrics that take spacing into accounts are used.
     /// So this method preserves the old logic to avoid possible breakages older table layout logic.
     /// </remarks>

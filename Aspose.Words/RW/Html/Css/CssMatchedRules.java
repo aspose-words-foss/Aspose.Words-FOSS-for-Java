@@ -8,7 +8,7 @@ package com.aspose.words;
 import java.util.ArrayList;
 import com.aspose.DictionaryExtension;
 import com.aspose.ms.System.Collections.msArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -103,7 +103,7 @@ class CssMatchedRules
         {
             if (mPseudoElementRules == null)
             {
-                mPseudoElementRules = new HashMap<Integer, ArrayList<CssStyleRule>>();
+                mPseudoElementRules = new LinkedHashMap<Integer, ArrayList<CssStyleRule>>();
             }
             ArrayList<CssStyleRule> rules = DictionaryExtension.getValueOrNull(mPseudoElementRules, part);
             if (rules == null)
@@ -124,6 +124,6 @@ class CssMatchedRules
     /// <summary>
     /// Most HTML elements don't have visible pseudo-elements. This field is lazily initialized when needed.
     /// </summary>
-    private HashMap<Integer, ArrayList<CssStyleRule>> mPseudoElementRules;
+    private LinkedHashMap<Integer, ArrayList<CssStyleRule>> mPseudoElementRules;
 }
 

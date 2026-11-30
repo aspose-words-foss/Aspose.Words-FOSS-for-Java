@@ -16,7 +16,7 @@ class HtmlBodyElementDef extends HtmlElementDef
         // Presentational hints.
 
         // The "link", "alink", and "vlink" attributes are not supported.
-        // WORDSNET-8615 "background" attribute is not supported in HTML5 but we support it.
+        // FIX 8615 - "background" attribute is not supported in HTML5 but we support it.
         translateBackgroundAttributeToCss(element, cssDeclarations);
 
         //>>>>>>>> #region  Margin attributes

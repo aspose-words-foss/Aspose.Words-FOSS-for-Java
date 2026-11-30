@@ -6,7 +6,7 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import java.util.Map;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.StringUtil;
 
@@ -27,7 +27,7 @@ class BookmarksTillPersistNodeFiller
     /// </summary>
     Map<Node, Node> fillBookmarks()
     {
-        mBookmarks = new HashMap<Node, Node>();
+        mBookmarks = new LinkedHashMap<Node, Node>();
         fillBookmarksForNode(mDocument, false);
         return mBookmarks;
     }

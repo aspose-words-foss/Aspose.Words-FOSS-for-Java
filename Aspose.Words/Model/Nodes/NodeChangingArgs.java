@@ -6,14 +6,20 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Provides data for methods of the <see cref="INodeChangingCallback"/> interface.
-///
-/// <seealso cref="DocumentBase"/>
-/// <seealso cref="INodeChangingCallback"/>
-/// <seealso cref="NodeChangingAction"/>
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/aspose-words-document-object-model/">Aspose.Words Document Object Model (DOM)</a> documentation article.</para>
-/// </summary>
+/**
+ * Provides data for methods of the {@link com.aspose.words.INodeChangingCallback} interface.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/aspose-words-document-object-model/">
+ * Aspose.Words Document Object Model (DOM)
+ * </a>
+ *  documentation article.
+ * </p>
+ *
+ * @see com.aspose.words.DocumentBase
+ * @see com.aspose.words.INodeChangingCallback
+ * @see com.aspose.words.NodeChangingAction
+ */
 public class NodeChangingArgs
 {
     NodeChangingArgs(Node node, Node oldParent, Node newParent, /*NodeChangingAction*/int action)
@@ -24,24 +30,32 @@ public class NodeChangingArgs
         mAction = action;
     }
 
-    /// <summary>
-    /// Gets the <see cref="Node"/> that is being added or removed.
-    /// </summary>
+    /**
+     * Gets the {@link com.aspose.words.NodeChangingArgs#getNode()} that is being added or removed.
+     *
+     * @return The {@link com.aspose.words.NodeChangingArgs#getNode()} that is being added or removed.
+     */
     public Node getNode() { return mNode; }
 
-    /// <summary>
-    /// Gets the node's parent before the operation began.
-    /// </summary>
+    /**
+     * Gets the node's parent before the operation began.
+     *
+     * @return The node's parent before the operation began.
+     */
     public Node getOldParent() { return mOldParent; }
 
-    /// <summary>
-    /// Gets the node's parent that will be set after the operation completes.
-    /// </summary>
+    /**
+     * Gets the node's parent that will be set after the operation completes.
+     *
+     * @return The node's parent that will be set after the operation completes.
+     */
     public Node getNewParent() { return mNewParent; }
 
-    /// <summary>
-    /// Gets a value indicating what type of node change event is occurring.
-    /// </summary>
+    /**
+     * Gets a value indicating what type of node change event is occurring.
+     *
+     * @return A value indicating what type of node change event is occurring. The returned value is one of {@link com.aspose.words.NodeChangingAction} constants.
+     */
     public /*NodeChangingAction*/int getAction() { return mAction; }
 
     private /*final*/ Node mNode;

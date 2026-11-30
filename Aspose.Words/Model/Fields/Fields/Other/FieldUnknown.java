@@ -13,13 +13,16 @@ import com.aspose.CaseInsensitiveHashSet;
 import com.aspose.words.ref.RefBoolean;
 
 
-/// <summary>
-/// Implements an unknown or unrecognized field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <dev>
-/// Such fields are normally treated as references to bookmarks.
-/// </dev>
+/**
+ * Implements an unknown or unrecognized field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class FieldUnknown extends Field implements IMergeFieldSurrogate
 {
     /*override*/ /*FieldUpdateStage*/int getUpdateStage() throws Exception
@@ -64,6 +67,10 @@ public class FieldUnknown extends Field implements IMergeFieldSurrogate
             false);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     
     public String /*IMergeFieldSurrogate.*/getMergeFieldName()
@@ -71,6 +78,10 @@ public class FieldUnknown extends Field implements IMergeFieldSurrogate
         return getBookmarkName();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     
     public boolean /*IMergeFieldSurrogate.*/canWorkAsMergeField()
@@ -78,6 +89,10 @@ public class FieldUnknown extends Field implements IMergeFieldSurrogate
         return !msString.isNullOrEmpty(getBookmarkName());
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     
     public boolean /*IMergeFieldSurrogate.*/isMergeValueRequired()
@@ -115,7 +130,7 @@ public class FieldUnknown extends Field implements IMergeFieldSurrogate
         /*FieldType*/int actualFieldType = FieldUtil.getFieldType(fieldCode);
 
         // Get a surrogate field type from the field start.
-        // WORDSNET-8031 FieldType.FieldRefNoKeyword should be treated as FieldType.FieldNone.
+        // FIX 8031. FieldType.FieldRefNoKeyword should be treated as FieldType.FieldNone.
         /*FieldType*/int surrogateFieldType = fieldType;
         if (surrogateFieldType == FieldType.FIELD_REF_NO_KEYWORD)
             surrogateFieldType = FieldType.FIELD_NONE;
@@ -125,7 +140,7 @@ public class FieldUnknown extends Field implements IMergeFieldSurrogate
             return false;
 
         // The field can be treated as a bookmark reference only if a bookmark name is provided through its code.
-        // WORDSNET-10968
+        // WORDSNET-10968:
         // - Bookmark name are limited to 40 characters. All symbols over this limit are ignored.
         // - Bookmark name must contain only alphabetical characters, numbers and underline symbols.
         // - Bookmark name must start with an alphabetical character or an underline symbol.

@@ -90,7 +90,7 @@ class FieldValidator
         if (mFormFieldValidationCounter != 0)
             return;
 
-        // WORDSNET-8448 mFormFieldValidationCounter is 0, because there was no FieldStart.
+        // FIX 8448 mFormFieldValidationCounter is 0, because there was no FieldStart.
         // We should remove formField, like it happens in MSWord.
         warn(WarningType.DATA_LOSS, WarningSource.VALIDATOR, WarningStrings.FIELD_VALIDATOR_REMOVED_INVALID_FORM_FIELD);
         formField.remove();
@@ -116,7 +116,7 @@ class FieldValidator
 
         if ((bundle.getStart() != null) && (bundle.getEnd() != null))
         {
-            // WORDSNET-7346 Update dirty/locked flags for all field parts.
+            // FIX 7346 Update dirty/locked flags for all field parts.
             bundle.updateDirtyLocked();
 
             determineFieldType(bundle);
@@ -129,11 +129,11 @@ class FieldValidator
 
     private void removeCrossStoryFieldNodes(FieldBundle bundle)
     {
-        // WORDSNET-7641 Field starts in header and ends in body which causes Office Validator complains.
+        // FIX 7641 Field starts in header and ends in body which causes Office Validator complains.
         // AM. It seems that field must not go outside header/footer.
         // Because it's just assumption type is limited to FieldType.None as it is in problematic document.
         // andrnosk: WORDSNET-7910 One more problematic document with FieldType.FieldPage.
-        // WORDSNET-7913 Lets do this correction for any field type.
+        // FIX 7913 Lets do this correction for any field type.
         Node startStory = bundle.getStart().getStoryAncestor(NodeType.ANY);
 
         // WORDSNET-23439 Document contains field which spreads for two shapes.
@@ -188,7 +188,7 @@ class FieldValidator
     /// </summary>
     private boolean needReplaceWithResult(FieldChar fieldChar)
     {
-        // WORDSNET-21460 Replace "Bibliography" field with it's result.
+        // FIX 21460. Replace "Bibliography" field with it's result.
         // DS: Strange behavior, but the Word replaces problematic field with the result while saving to DOC/WML.
         // It's better to do it in writers and do not change the model. But lets postpone for a while.
         if (fieldChar.getFieldType() != FieldType.FIELD_BIBLIOGRAPHY)

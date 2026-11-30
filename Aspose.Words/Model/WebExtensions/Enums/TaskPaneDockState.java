@@ -6,21 +6,20 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Enumerates available locations of task pane object.
-/// </summary>
-/// <dev>"top", "bottom", "fill" do not work. Add more available values upon request.</dev>
+/**
+ * Enumerates available locations of task pane object.
+ */
 public /*enum*/ final class TaskPaneDockState
 {
     private TaskPaneDockState(){}
     
-    /// <summary>
-    /// Dock the task pane on the right side of the document window.
-    /// </summary>
+    /**
+     * Dock the task pane on the right side of the document window.
+     */
     public static final int RIGHT = 0;
-    /// <summary>
-    /// Dock the task pane on the left side of the document window.
-    /// </summary>
+    /**
+     * Dock the task pane on the left side of the document window.
+     */
     public static final int LEFT = 1;
     
     /// <summary>

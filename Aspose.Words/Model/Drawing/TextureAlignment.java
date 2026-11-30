@@ -6,64 +6,61 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the alignment for the tiling of the texture fill.
-/// </summary>
-/// <dev>
-/// Public analogue of <see cref="Core.Dml.Fills.DmlRectangleAlignment"/>.
-/// </dev>
+/**
+ * Specifies the alignment for the tiling of the texture fill.
+ */
 public /*enum*/ final class TextureAlignment
 {
     private TextureAlignment(){}
     
-    /// <summary>
-    /// Top left texture alignment.
-    /// </summary>
+    /**
+     * Top left texture alignment.
+     */
     public static final int TOP_LEFT = 0;
 
-    /// <summary>
-    /// Top texture alignment.
-    /// </summary>
+    /**
+     * Top texture alignment.
+     */
     public static final int TOP = 1;
 
-    /// <summary>
-    /// Top right texture alignment.
-    /// </summary>
+    /**
+     * Top right texture alignment.
+     */
     public static final int TOP_RIGHT = 2;
 
-    /// <summary>
-    /// Left texture alignment.
-    /// </summary>
+    /**
+     * Left texture alignment.
+     */
     public static final int LEFT = 3;
 
-    /// <summary>
-    /// Center texture alignment.
-    /// </summary>
+    /**
+     * Center texture alignment.
+     */
     public static final int CENTER = 4;
 
-    /// <summary>
-    /// Right texture alignment.
-    /// </summary>
+    /**
+     * Right texture alignment.
+     */
     public static final int RIGHT = 5;
 
-    /// <summary>
-    /// Bottom left texture alignment.
-    /// </summary>
+    /**
+     * Bottom left texture alignment.
+     */
     public static final int BOTTOM_LEFT = 6;
 
-    /// <summary>
-    /// Bottom texture alignment.
-    /// </summary>
+    /**
+     * Bottom texture alignment.
+     */
     public static final int BOTTOM = 7;
 
-    /// <summary>
-    /// Bottom right texture alignment.
-    /// </summary>
+    /**
+     * Bottom right texture alignment.
+     */
     public static final int BOTTOM_RIGHT = 8;
 
-    /// <summary>
-    /// None texture alignment.
-    /// </summary>
+    /**
+     * None texture alignment.
+     */
     public static final int NONE = 9;
     
     /// <summary>

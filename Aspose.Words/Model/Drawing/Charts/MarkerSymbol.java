@@ -6,73 +6,73 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies marker symbol style.
-/// </summary>
+/**
+ * Specifies marker symbol style.
+ */
 public /*enum*/ final class MarkerSymbol
 {
     private MarkerSymbol(){}
     
     // Corresponds ST_MarkerStyle simple type (5.7.3.27).
     
-    /// <summary>
-    /// Specifies a default marker symbol shall be drawn at each data point.
-    /// </summary>
+    /**
+     * Specifies a default marker symbol shall be drawn at each data point.
+     */
     public static final int DEFAULT = 0;
 
-    /// <summary>
-    /// Specifies a circle shall be drawn at each data point.
-    /// </summary>
+    /**
+     * Specifies a circle shall be drawn at each data point.
+     */
     public static final int CIRCLE = 1;
 
-    /// <summary>
-    /// Specifies a dash shall be drawn at each data point.
-    /// </summary>
+    /**
+     * Specifies a dash shall be drawn at each data point.
+     */
     public static final int DASH = 2;
 
-    /// <summary>
-    /// Specifies a diamond shall be drawn at each data point.
-    /// </summary>
+    /**
+     * Specifies a diamond shall be drawn at each data point.
+     */
     public static final int DIAMOND = 3;
 
-    /// <summary>
-    /// Specifies a dot shall be drawn at each data point.
-    /// </summary>
+    /**
+     * Specifies a dot shall be drawn at each data point.
+     */
     public static final int DOT = 4;
 
-    /// <summary>
-    /// Specifies nothing shall be drawn at each data point.
-    /// </summary>
+    /**
+     * Specifies nothing shall be drawn at each data point.
+     */
     public static final int NONE = 5;
 
-    /// <summary>
-    /// Specifies a picture shall be drawn at each data point.
-    /// </summary>
+    /**
+     * Specifies a picture shall be drawn at each data point.
+     */
     public static final int PICTURE = 6;
 
-    /// <summary>
-    /// Specifies a plus shall be drawn at each data point.
-    /// </summary>
+    /**
+     * Specifies a plus shall be drawn at each data point.
+     */
     public static final int PLUS = 7;
 
-    /// <summary>
-    /// Specifies a square shall be drawn at each data point.
-    /// </summary>
+    /**
+     * Specifies a square shall be drawn at each data point.
+     */
     public static final int SQUARE = 8;
 
-    /// <summary>
-    /// Specifies a star shall be drawn at each data point.
-    /// </summary>
+    /**
+     * Specifies a star shall be drawn at each data point.
+     */
     public static final int STAR = 9;
 
-    /// <summary>
-    /// Specifies a triangle shall be drawn at each data point.
-    /// </summary>
+    /**
+     * Specifies a triangle shall be drawn at each data point.
+     */
     public static final int TRIANGLE = 10;
 
-    /// <summary>
-    /// Specifies an X shall be drawn at each data point.
-    /// </summary>
+    /**
+     * Specifies an X shall be drawn at each data point.
+     */
     public static final int X = 11;
     
     /// <summary>

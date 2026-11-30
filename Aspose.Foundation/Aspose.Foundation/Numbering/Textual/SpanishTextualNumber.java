@@ -36,7 +36,7 @@ class SpanishTextualNumber extends EuropeanTextualNumberProvider
     {
         if (value < 20)
         {
-            // WORDSNET-4984 Index out of range when converting 100.
+            // FIX 4984 - Index out of range when converting 100.
             if (value > 0)
                 appendWord(builder, getNumeralFirst19(value, isCardinal), true);
         }

@@ -6,7 +6,7 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import com.aspose.DictionaryExtension;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.IO.Stream;
 import com.aspose.ms.System.IO.StreamReader;
 import com.aspose.ms.System.msString;
@@ -30,7 +30,7 @@ class PresetGeometryXmlRepository implements IPresetGeometryXmlRepository
     	}
     }
 
-    private static HashMap<String, String> loadPresetGeometriesXml() throws Exception
+    private static LinkedHashMap<String, String> loadPresetGeometriesXml() throws Exception
     {
         final String RESOURCE_NAME = "Aspose.Words.Resources.PresetShapeDefinitions.xml";
 
@@ -40,7 +40,7 @@ class PresetGeometryXmlRepository implements IPresetGeometryXmlRepository
             StreamReader sr = new StreamReader(stream);
             try /*JAVA: was using*/
             {
-                HashMap<String, String> result = new HashMap<String, String>(190); // There are about 188 standard preset shapes.
+                LinkedHashMap<String, String> result = new LinkedHashMap<String, String>(190); // There are about 188 standard preset shapes.
 
                 skipHeader(sr);
 
@@ -98,6 +98,6 @@ class PresetGeometryXmlRepository implements IPresetGeometryXmlRepository
 
     private static /*final*/ Object G_XML_CACHE_SYNC_ROOT = new Object();
     //JAVA: volatile modifier is added to static field with purpose to double-check pattern work in java.
-    private static volatile HashMap<String, String> gXmlCache;
+    private static volatile LinkedHashMap<String, String> gXmlCache;
 }
 

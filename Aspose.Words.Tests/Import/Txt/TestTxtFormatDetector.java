@@ -82,7 +82,7 @@ public class TestTxtFormatDetector
     }
 
     /// <summary>
-    /// WORDSNET-7000 UnsupportedFileFormatException occurs when loading a TEXT file into DOM.
+    /// Defect Jira 7000 (fixed) - UnsupportedFileFormatException occurs when loading a TEXT file into DOM.
     /// The problem occurs because of too strong criteria for text files detecting.
     /// The criteria are weaker now.
     /// </summary>
@@ -96,7 +96,7 @@ public class TestTxtFormatDetector
 
 
     /// <summary>
-    /// WORDSNET-8196 UnsupportedFileFormatException occurs when loading a TEXT file into DOM
+    /// Defect Jira 8196 - UnsupportedFileFormatException occurs when loading a TEXT file into DOM
     /// </summary>
     @Test
     public void testJira8196() throws Exception

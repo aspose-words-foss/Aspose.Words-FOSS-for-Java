@@ -182,12 +182,12 @@ abstract class FieldExtractor extends DocumentVisitor
         if (!fieldEnd.isVisitorAcceptable(this))
             return VisitorAction.CONTINUE;
 
-        // WORDSNET-23717 FieldSeparator can be removed from the model. Don't throw.
+        // FIX 23717 FieldSeparator can be removed from the model. Don't throw.
         FieldSeparator fieldSeparator = (FieldSeparator)StackExtension.popIfInstanceOf(mFieldCharsStack, FieldSeparator.class);
         if (fieldSeparator != null && fieldSeparator.isDeleteRevision())
             fieldSeparator = null;
 
-        // WORDSNET-23717 FieldStart can be removed from the model. Don't throw.
+        // FIX 23717 FieldStart can be removed from the model. Don't throw.
         FieldStart fieldStart = (FieldStart)StackExtension.popIfInstanceOf(mFieldCharsStack, FieldStart.class);
         if (fieldStart == null)
         {

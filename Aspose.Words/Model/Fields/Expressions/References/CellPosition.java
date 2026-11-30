@@ -130,7 +130,7 @@ class CellPosition implements Cloneable
     	/*JAVA-added try/catch to wrap a checked exception into unchecked one*/
     	try
     	{
-        	// WORDSNET-6456 Because mColumnIndex might get a negative value in the constructor
+        	// FIX 6456: Because mColumnIndex might get a negative value in the constructor
         	// (after parsing an invalid column name), we need to check it before using.
         	if (getColumnIndex() < 0)
             	return false;
@@ -154,7 +154,7 @@ class CellPosition implements Cloneable
     /// <returns>A boolean value indicating if the new position is valid (true) or not (false)</returns>
     boolean moveDown(int step)
     {
-        // WORDSNET-6456 Since mColumnIndex might get a negative value in the constructor
+        // FIX 6456: Since mColumnIndex might get a negative value in the constructor
         // (after parsing an invalid column name), we have to prohibit any operation with invalid cell position.
         if (getColumnIndex() < 0)
             return false;

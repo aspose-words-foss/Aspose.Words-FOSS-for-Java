@@ -81,7 +81,7 @@ import com.aspose.ms.System.Text.msStringBuilder;
                     // WORDSNET-5572 put whole content of INCLUDEPICTURE field into SourceFullname (in field code), include nested fields
                     else if (getStart().getFieldType() != FieldType.FIELD_INCLUDE_PICTURE)
                     {
-                        // WORDSNET-5997 We should prevent the reading runs of nested field because it might lead to wrong field type determination.
+                        // FIX 5997: We should prevent the reading runs of nested field because it might lead to wrong field type determination.
                         // For example, outer field for such fields as {{MERGEFIELD somename}} gets type MergeField instead of FieldNone.
                         // This will lead to errors during executing MailMerge.Execute method.
                         breakLoop = fieldDepth == 0;

@@ -6,24 +6,24 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Indicates the format in which metafiles are saved to HTML documents.
-/// </summary>
+/**
+ * Indicates the format in which metafiles are saved to HTML documents.
+ */
 public /*enum*/ final class HtmlMetafileFormat
 {
     private HtmlMetafileFormat(){}
     
-    /// <summary>
-    /// Metafiles are rendered to raster PNG images.
-    /// </summary>
+    /**
+     * Metafiles are rendered to raster PNG images.
+     */
     public static final int PNG = 0;
-    /// <summary>
-    /// Metafiles are converted to vector SVG images.
-    /// </summary>
+    /**
+     * Metafiles are converted to vector SVG images.
+     */
     public static final int SVG = 1;
-    /// <summary>
-    /// Metafiles are saved as is, without conversion.
-    /// </summary>
+    /**
+     * Metafiles are saved as is, without conversion.
+     */
     public static final int EMF_OR_WMF = 2;
     
     /// <summary>

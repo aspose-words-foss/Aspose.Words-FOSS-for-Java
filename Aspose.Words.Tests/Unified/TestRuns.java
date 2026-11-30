@@ -96,7 +96,7 @@ public class TestRuns extends UnifiedTestsBase
         else if (sf == SaveFormat.RTF)
         {
             // Original file is DOC.
-            // WORDSNET-3480 Paragraph is split at carriage return. Line2 goes to separate paragraph.
+            // FIX 3480 Paragraph is split at carriage return. Line2 goes to separate paragraph.
             msAssert.areEqual("Line 1 ends with a carriage return, not a paragraph break.\r", para.getText());
         }
         else
@@ -706,7 +706,7 @@ public class TestRuns extends UnifiedTestsBase
 	}
 
     /// <summary>
-    /// WORDSNET-803 Setting LocaleID does not influence the language setting,
+    /// Defect 803 (fixed) - Setting LocaleID does not influence the language setting,
     /// seeing in statusbar of MS Word.
     /// Test creating a document and specifying locale id for runs.
     /// </summary>
@@ -850,7 +850,7 @@ public class TestRuns extends UnifiedTestsBase
 	}
 
     /// <summary>
-    /// WORDSNET-4653 Font.HighlightColor doesn’t work for DOCX documents.
+    /// Defect 4653 (fixed) - Font.HighlightColor doesn’t work for DOCX documents.
     /// Export of highlight was incorrect.
     /// </summary>
     //JAVA: method is internalized
@@ -2628,7 +2628,7 @@ public class TestRuns extends UnifiedTestsBase
 
 
     /// <summary>
-    /// Relates to WORDSNET-11841 Additional check for run split logic.
+    /// Relates to WORDSNET-11841. Additional check for run split logic.
     /// </summary>
     @Test
     public void testJira11841Text() throws Exception
@@ -2753,7 +2753,7 @@ public class TestRuns extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-4136 Tests various alignment.
+    /// Relates to WORDSNET-4136. Tests various alignment.
     /// </summary>
     @Test
     public void testRubyAlignment() throws Exception
@@ -2955,7 +2955,7 @@ public class TestRuns extends UnifiedTestsBase
 
 
     /// <summary>
-    /// Additional test for WORDSNET-13910 Tests that Ruby has 30 chars limit for its parts.
+    /// Additional test for WORDSNET-13910. Tests that Ruby has 30 chars limit for its parts.
     /// </summary>
     @Test
     public void testJira13910C() throws Exception
@@ -3009,7 +3009,7 @@ public class TestRuns extends UnifiedTestsBase
 
 
     /// <summary>
-    /// Simplified case for WORDSNET-20144
+    /// Simplified case for WORDSNET-20144.
     /// </summary>
     @Test
     public void test20144A()
@@ -3041,7 +3041,7 @@ public class TestRuns extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Case for WORDSNET-13983
+    /// Case for WORDSNET-13983.
     /// Check the emphasis mark inheritance from the specified style.
     /// </summary>
     @Test
@@ -3091,7 +3091,7 @@ public class TestRuns extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-25173
+    /// Relates to WORDSNET-25173.
     /// Tests when Run is not a phonetic guide.
     /// </summary>
     @Test

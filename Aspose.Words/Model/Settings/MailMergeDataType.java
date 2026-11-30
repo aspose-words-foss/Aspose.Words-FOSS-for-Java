@@ -6,47 +6,48 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the type of an external mail merge data source.
-/// </summary>
-/// <seealso cref="MailMergeSettings.DataType"/>
-/// <dev>Do not renumber these values as they are used in the DOC codec.</dev>
+/**
+ * Specifies the type of an external mail merge data source.
+ *
+ * @see com.aspose.words.MailMergeSettings#getDataType()
+ * @see com.aspose.words.MailMergeSettings#setDataType(int)
+ */
 public /*enum*/ final class MailMergeDataType
 {
     private MailMergeDataType(){}
     
-    /// <summary>
-    /// No mail merge data source is specified.
-    /// </summary>
+    /**
+     * No mail merge data source is specified.
+     */
     public static final int NONE = -1;
-    /// <summary>
-    /// Specifies that a given document has been connected to a text file via the Dynamic Data Exchange (DDE) system.
-    /// </summary>
+    /**
+     * Specifies that a given document has been connected to a text file via the Dynamic Data Exchange (DDE) system.
+     */
     public static final int TEXT_FILE = 0;
-    /// <summary>
-    /// Specifies that a given document has been connected to an Access database via the Dynamic Data Exchange (DDE) system.
-    /// </summary>
+    /**
+     * Specifies that a given document has been connected to an Access database via the Dynamic Data Exchange (DDE) system.
+     */
     public static final int DATABASE = 1;
-    /// <summary>
-    /// Specifies that a given document has been connected to an Excel spreadsheet via the Dynamic Data Exchange (DDE) system.
-    /// </summary>
+    /**
+     * Specifies that a given document has been connected to an Excel spreadsheet via the Dynamic Data Exchange (DDE) system.
+     */
     public static final int SPREADSHEET = 2;
-    /// <summary>
-    /// Specifies that a given document has been connected to an external data source using an external query tool.
-    /// </summary>
+    /**
+     * Specifies that a given document has been connected to an external data source using an external query tool.
+     */
     public static final int QUERY = 3;
-    /// <summary>
-    /// Specifies that a given document has been connected to an external data source via the Open Database Connectivity interface.
-    /// </summary>
+    /**
+     * Specifies that a given document has been connected to an external data source via the Open Database Connectivity interface.
+     */
     public static final int ODBC = 4;
-    /// <summary>
-    /// Specifies that a given document has been connected to an external data source via the Office Data Source Object (ODSO) interface.
-    /// </summary>
+    /**
+     * Specifies that a given document has been connected to an external data source via the Office Data Source Object (ODSO) interface.
+     */
     public static final int NATIVE = 5;
 
-    /// <summary>
-    /// Equals to <see cref="None"/>.
-    /// </summary>
+    /**
+     * Equals to {@link com.aspose.words.MailMergeDataType#NONE}.
+     */
     public static final int DEFAULT = NONE;
     
     /// <summary>

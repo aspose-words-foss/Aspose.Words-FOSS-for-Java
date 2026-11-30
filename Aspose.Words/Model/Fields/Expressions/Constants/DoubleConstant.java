@@ -185,7 +185,7 @@ class DoubleConstant extends Constant
 
         double value = FormatterPal.tryParseCurrencyCurrent(s);
 
-        // WORDSNET-5321 The numeric string can be in exponential notation. Need to check this out.
+        // FIX 5321: The numeric string can be in exponential notation. Need to check this out.
         if (Double.isNaN(value))
             value = FormatterPal.tryParseDoubleCurrent(s);
 
@@ -262,7 +262,7 @@ class DoubleConstant extends Constant
 
     private static String removeCurrencySymbol(String s, /*out*/RefBoolean isCurrency)
     {
-        // WORDSNET-3679 For "fr-CH" culture might be set either of the two currency symbols - "SFr." or (optional) "fr.".
+        // FIX 3679: For "fr-CH" culture might be set either of the two currency symbols - "SFr." or (optional) "fr.".
         // WORDSNET-17864 For "fr-CH" culture the currency symbol is "CHF" in .NET 4.0 and above.
         s = FormatterPal.normalizeCurrencySymbols(s);
 

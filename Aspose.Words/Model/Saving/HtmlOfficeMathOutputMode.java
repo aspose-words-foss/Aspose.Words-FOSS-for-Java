@@ -6,24 +6,24 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how Aspose.Words exports OfficeMath to HTML, MHTML and EPUB.
-/// </summary>
+/**
+ * Specifies how Aspose.Words exports OfficeMath to HTML, MHTML and EPUB.
+ */
 public /*enum*/ final class HtmlOfficeMathOutputMode
 {
     private HtmlOfficeMathOutputMode(){}
     
-    /// <summary>
-    /// OfficeMath is converted to HTML as image specified by &lt;img&gt; tag.
-    /// </summary>
+    /**
+     * OfficeMath is converted to HTML as image specified by <img> tag.
+     */
     public static final int IMAGE = 0;
-    /// <summary>
-    /// OfficeMath is converted to HTML using MathML.
-    /// </summary>
+    /**
+     * OfficeMath is converted to HTML using MathML.
+     */
     public static final int MATH_ML = 1;
-    /// <summary>
-    /// OfficeMath is converted to HTML as sequence of runs specified by &lt;span&gt; tags.
-    /// </summary>
+    /**
+     * OfficeMath is converted to HTML as sequence of runs specified by <span> tags.
+     */
     public static final int TEXT = 2;
     
     /// <summary>

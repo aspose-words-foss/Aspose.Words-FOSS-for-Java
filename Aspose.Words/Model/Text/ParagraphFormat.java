@@ -9,10 +9,16 @@ import com.aspose.ArgumentUtil;
 import com.aspose.ms.System.Collections.SortedList;
 
 
-/// <summary>
-/// Represents all the formatting for a paragraph.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-paragraphs/">Working with Paragraphs</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents all the formatting for a paragraph.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-paragraphs/">
+ * Working with Paragraphs
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ParagraphFormat implements IBorderAttrSource, IShadingAttrSource
 {
     /// <summary>
@@ -27,28 +33,46 @@ public class ParagraphFormat implements IBorderAttrSource, IShadingAttrSource
         mStyles = styles;
     }
 
-    /// <summary>
-    /// Resets to default paragraph formatting.
-    /// </summary>
-    /// <remarks>
-    /// Default paragraph formatting is Normal style, left aligned, no indentation,
-    /// no spacing, no borders and no shading.
-    /// </remarks>
+    /**
+     * Resets to default paragraph formatting.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Default paragraph formatting is Normal style, left aligned, no indentation, no spacing, no borders and no shading.
+     * </p>
+     */
     public void clearFormatting()
     {
         mParent.clearParaAttrs();
     }
 
-    /// <summary>
-    /// Gets or sets text alignment for the paragraph.
-    /// </summary>
+    /**
+     * Gets text alignment for the paragraph.
+     *
+     * @return Text alignment for the paragraph. The returned value is one of {@link com.aspose.words.ParagraphAlignment} constants.
+     */
     public /*ParagraphAlignment*/int getAlignment() { return (/*ParagraphAlignment*/Integer)mParent.fetchParaAttr(ParaAttr.ALIGNMENT); }
+    /**
+     * Sets text alignment for the paragraph.
+     *
+     * @param value Text alignment for the paragraph. The value must be one of {@link com.aspose.words.ParagraphAlignment} constants.
+     */
     public void setAlignment(/*ParagraphAlignment*/int value) { mParent.setParaAttr(ParaAttr.ALIGNMENT, value); }
 
-    /// <summary>
-    /// Gets or sets fonts vertical position on a line.
-    /// </summary>
+    /**
+     * Gets fonts vertical position on a line.
+     *
+     * @return Fonts vertical position on a line. The returned value is one of {@link com.aspose.words.BaselineAlignment} constants.
+     */
     public /*BaselineAlignment*/int getBaselineAlignment() { return (/*BaselineAlignment*/Integer)mParent.fetchParaAttr(ParaAttr.BASELINE_ALIGNMENT); }
+    /**
+     * Sets fonts vertical position on a line.
+     *
+     * @param value Fonts vertical position on a line. The value must be one of {@link com.aspose.words.BaselineAlignment} constants.
+     */
     public void setBaselineAlignment(/*BaselineAlignment*/int value) { mParent.setParaAttr(ParaAttr.BASELINE_ALIGNMENT, value); }
 
     boolean isJustified()
@@ -58,89 +82,183 @@ public class ParagraphFormat implements IBorderAttrSource, IShadingAttrSource
             (getAlignment() == ParagraphAlignment.DISTRIBUTED));
     }
 
-    /// <summary>
-    /// When <c>true</c>, <see cref="SpaceBefore"/> and <see cref="SpaceAfter"/> will be ignored
-    /// between the paragraphs of the same style.
-    /// </summary>
-    /// <remarks>
-    /// <p>This setting only takes affect when applied to a paragraph style. If applied to
-    /// a paragraph directly, it has no effect.</p>
-    /// </remarks>
+    /**
+     * When {@code true}, {@link com.aspose.words.ParagraphFormat#getSpaceBefore()} / {@link com.aspose.words.ParagraphFormat#setSpaceBefore(double)} and {@link com.aspose.words.ParagraphFormat#getSpaceAfter()} / {@link com.aspose.words.ParagraphFormat#setSpaceAfter(double)} will be ignored between the paragraphs of the same style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This setting only takes affect when applied to a paragraph style. If applied to a paragraph directly, it has no effect.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getNoSpaceBetweenParagraphsOfSameStyle() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.NO_SPACE_BETWEEN_SAME_STYLE); }
+    /**
+     * When {@code true}, {@link com.aspose.words.ParagraphFormat#getSpaceBefore()} / {@link com.aspose.words.ParagraphFormat#setSpaceBefore(double)} and {@link com.aspose.words.ParagraphFormat#getSpaceAfter()} / {@link com.aspose.words.ParagraphFormat#setSpaceAfter(double)} will be ignored between the paragraphs of the same style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This setting only takes affect when applied to a paragraph style. If applied to a paragraph directly, it has no effect.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setNoSpaceBetweenParagraphsOfSameStyle(boolean value) { mParent.setParaAttr(ParaAttr.NO_SPACE_BETWEEN_SAME_STYLE, value); }
 
     boolean getSideBySide() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.SIDE_BY_SIDE); }
     void setSideBySide(boolean value) { mParent.setParaAttr(ParaAttr.SIDE_BY_SIDE, value); }
 
-    /// <summary>
-    /// True if all lines in the paragraph are to remain on the same page.
-    /// </summary>
+    /**
+     * True if all lines in the paragraph are to remain on the same page.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getKeepTogether() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.KEEP_TOGETHER); }
+    /**
+     * True if all lines in the paragraph are to remain on the same page.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setKeepTogether(boolean value) { mParent.setParaAttr(ParaAttr.KEEP_TOGETHER, value); }
 
-    /// <summary>
-    /// True if the paragraph is to remains on the same page as the paragraph that follows it.
-    /// </summary>
+    /**
+     * True if the paragraph is to remains on the same page as the paragraph that follows it.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getKeepWithNext() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.KEEP_WITH_NEXT); }
+    /**
+     * True if the paragraph is to remains on the same page as the paragraph that follows it.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setKeepWithNext(boolean value) { mParent.setParaAttr(ParaAttr.KEEP_WITH_NEXT, value); }
 
-    /// <summary>
-    /// True if a page break is forced before the paragraph.
-    /// </summary>
+    /**
+     * True if a page break is forced before the paragraph.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getPageBreakBefore() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.PAGE_BREAK_BEFORE); }
+    /**
+     * True if a page break is forced before the paragraph.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setPageBreakBefore(boolean value) { mParent.setParaAttr(ParaAttr.PAGE_BREAK_BEFORE, value); }
 
-    /// <summary>
-    /// Specifies whether the current paragraph's lines should be exempted from line numbering
-    /// which is applied in the parent section.
-    /// </summary>
+    /**
+     * Specifies whether the current paragraph's lines should be exempted from line numbering which is applied in the parent section.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getSuppressLineNumbers() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.SUPPRESS_LINE_NUMBERS); }
+    /**
+     * Specifies whether the current paragraph's lines should be exempted from line numbering which is applied in the parent section.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setSuppressLineNumbers(boolean value) { mParent.setParaAttr(ParaAttr.SUPPRESS_LINE_NUMBERS, value); }
 
-    /// <summary>
-    /// Specifies whether the current paragraph should be exempted from any hyphenation which
-    /// is applied in the document settings.
-    /// </summary>
+    /**
+     * Specifies whether the current paragraph should be exempted from any hyphenation which is applied in the document settings.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getSuppressAutoHyphens() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.SUPPRESS_AUTO_HYPHENS); }
+    /**
+     * Specifies whether the current paragraph should be exempted from any hyphenation which is applied in the document settings.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setSuppressAutoHyphens(boolean value) { mParent.setParaAttr(ParaAttr.SUPPRESS_AUTO_HYPHENS, value); }
 
-    /// <summary>
-    /// True if the first and last lines in the paragraph are to remain on the same page as the rest of the paragraph.
-    /// </summary>
+    /**
+     * True if the first and last lines in the paragraph are to remain on the same page as the rest of the paragraph.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getWidowControl() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.WIDOW_CONTROL); }
+    /**
+     * True if the first and last lines in the paragraph are to remain on the same page as the rest of the paragraph.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setWidowControl(boolean value) { mParent.setParaAttr(ParaAttr.WIDOW_CONTROL, value); }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether inter-character spacing is automatically adjusted between regions
-    /// of Latin text and regions of East Asian text in the current paragraph.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether inter-character spacing is automatically adjusted between regions of Latin text and regions of East Asian text in the current paragraph.
+     *
+     * @return A flag indicating whether inter-character spacing is automatically adjusted between regions of Latin text and regions of East Asian text in the current paragraph.
+     */
     public boolean getAddSpaceBetweenFarEastAndAlpha() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.ADD_SPACE_BETWEEN_FAR_EAST_AND_ALPHA); }
+    /**
+     * Sets a flag indicating whether inter-character spacing is automatically adjusted between regions of Latin text and regions of East Asian text in the current paragraph.
+     *
+     * @param value A flag indicating whether inter-character spacing is automatically adjusted between regions of Latin text and regions of East Asian text in the current paragraph.
+     */
     public void setAddSpaceBetweenFarEastAndAlpha(boolean value) { mParent.setParaAttr(ParaAttr.ADD_SPACE_BETWEEN_FAR_EAST_AND_ALPHA, value); }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether inter-character spacing is automatically adjusted between regions
-    /// of numbers and regions of East Asian text in the current paragraph.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether inter-character spacing is automatically adjusted between regions of numbers and regions of East Asian text in the current paragraph.
+     *
+     * @return A flag indicating whether inter-character spacing is automatically adjusted between regions of numbers and regions of East Asian text in the current paragraph.
+     */
     public boolean getAddSpaceBetweenFarEastAndDigit() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.ADD_SPACE_BETWEEN_FAR_EAST_AND_DIGIT); }
+    /**
+     * Sets a flag indicating whether inter-character spacing is automatically adjusted between regions of numbers and regions of East Asian text in the current paragraph.
+     *
+     * @param value A flag indicating whether inter-character spacing is automatically adjusted between regions of numbers and regions of East Asian text in the current paragraph.
+     */
     public void setAddSpaceBetweenFarEastAndDigit(boolean value) { mParent.setParaAttr(ParaAttr.ADD_SPACE_BETWEEN_FAR_EAST_AND_DIGIT, value); }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether East Asian line-breaking rules are applied to the current paragraph.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether East Asian line-breaking rules are applied to the current paragraph.
+     *
+     * @return A flag indicating whether East Asian line-breaking rules are applied to the current paragraph.
+     */
     public boolean getFarEastLineBreakControl() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.FAR_EAST_LINE_BREAK_CONTROL); }
+    /**
+     * Sets a flag indicating whether East Asian line-breaking rules are applied to the current paragraph.
+     *
+     * @param value A flag indicating whether East Asian line-breaking rules are applied to the current paragraph.
+     */
     public void setFarEastLineBreakControl(boolean value) { mParent.setParaAttr(ParaAttr.FAR_EAST_LINE_BREAK_CONTROL, value); }
 
-    /// <summary>
-    /// If this property is <c>false</c>, Latin text in the middle of a word can be wrapped for
-    /// the current paragraph. Otherwise Latin text is wrapped by whole words.
-    /// </summary>
+    /**
+     * If this property is {@code false}, Latin text in the middle of a word can be wrapped for the current paragraph. Otherwise Latin text is wrapped by whole words.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getWordWrap() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.WORD_WRAP); }
+    /**
+     * If this property is {@code false}, Latin text in the middle of a word can be wrapped for the current paragraph. Otherwise Latin text is wrapped by whole words.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setWordWrap(boolean value) { mParent.setParaAttr(ParaAttr.WORD_WRAP, value); }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether hanging punctuation is enabled for the current paragraph.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether hanging punctuation is enabled for the current paragraph.
+     *
+     * @return A flag indicating whether hanging punctuation is enabled for the current paragraph.
+     */
     public boolean getHangingPunctuation() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.HANGING_PUNCTUATION); }
+    /**
+     * Sets a flag indicating whether hanging punctuation is enabled for the current paragraph.
+     *
+     * @param value A flag indicating whether hanging punctuation is enabled for the current paragraph.
+     */
     public void setHangingPunctuation(boolean value) { mParent.setParaAttr(ParaAttr.HANGING_PUNCTUATION, value); }
 
     boolean getTopLinePunctuation() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.TOP_LINE_PUNCTUATION); }
@@ -149,97 +267,346 @@ public class ParagraphFormat implements IBorderAttrSource, IShadingAttrSource
     boolean getAutoAdjustRightIndent() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.AUTO_ADJUST_RIGHT_INDENT); }
     void setAutoAdjustRightIndent(boolean value) { mParent.setParaAttr(ParaAttr.AUTO_ADJUST_RIGHT_INDENT, value); }
 
-    /// <summary>
-    /// Gets or sets whether this is a right-to-left paragraph.
-    /// </summary>
-    /// <remarks>
-    /// <p>When <c>true</c>, the runs and other inline objects in this paragraph
-    /// are laid out right to left.</p>
-    /// </remarks>
+    /**
+     * Gets whether this is a right-to-left paragraph.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@code true}, the runs and other inline objects in this paragraph are laid out right to left.
+     * </p>
+     * </p>
+     *
+     * @return Whether this is a right-to-left paragraph.
+     */
     public boolean getBidi() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.BIDI); }
+    /**
+     * Sets whether this is a right-to-left paragraph.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@code true}, the runs and other inline objects in this paragraph are laid out right to left.
+     * </p>
+     * </p>
+     *
+     * @param value Whether this is a right-to-left paragraph.
+     */
     public void setBidi(boolean value) { mParent.setParaAttr(ParaAttr.BIDI, value); }
 
-    /// <summary>
-    /// Gets or sets the value (in points) that represents the left indent for paragraph.
-    /// </summary>
+    /**
+     * Gets the value (in points) that represents the left indent for paragraph.
+     *
+     * @return The value (in points) that represents the left indent for paragraph.
+     */
     public double getLeftIndent() { return ConvertUtilCore.twipToPoint((/*int*/Integer)mParent.fetchParaAttr(ParaAttr.LEFT_INDENT)); }
+    /**
+     * Sets the value (in points) that represents the left indent for paragraph.
+     *
+     * @param value The value (in points) that represents the left indent for paragraph.
+     */
     public void setLeftIndent(double value)
     {
         mParent.removeParaAttr(ParaAttr.LEFT_INDENT_UNITS);
         mParent.setParaAttr(ParaAttr.LEFT_INDENT, ConvertUtilCore.pointToTwip(value));
     }
 
-    /// <summary>
-    /// Gets or sets the left indent value (in characters) for the specified paragraphs.
-    /// </summary>
+    /**
+     * Gets the left indent value (in characters) for the specified paragraphs.
+     *
+     * @return The left indent value (in characters) for the specified paragraphs.
+     */
     public double getCharacterUnitLeftIndent() { return ((/*int*/Integer)mParent.fetchParaAttr(ParaAttr.LEFT_INDENT_UNITS)) / 100.0; }
+    /**
+     * Sets the left indent value (in characters) for the specified paragraphs.
+     *
+     * @param value The left indent value (in characters) for the specified paragraphs.
+     */
     public void setCharacterUnitLeftIndent(double value) { mParent.setParaAttr(ParaAttr.LEFT_INDENT_UNITS, (int)(value * 100.0)); }
 
-    /// <summary>
-    /// Gets or sets the value (in points) that represents the right indent for paragraph.
-    /// </summary>
+    /**
+     * Gets the value (in points) that represents the right indent for paragraph.
+     *
+     * @return The value (in points) that represents the right indent for paragraph.
+     */
     public double getRightIndent() { return ConvertUtilCore.twipToPoint((/*int*/Integer)mParent.fetchParaAttr(ParaAttr.RIGHT_INDENT)); }
+    /**
+     * Sets the value (in points) that represents the right indent for paragraph.
+     *
+     * @param value The value (in points) that represents the right indent for paragraph.
+     */
     public void setRightIndent(double value)
     {
         mParent.removeParaAttr(ParaAttr.RIGHT_INDENT_UNITS);
         mParent.setParaAttr(ParaAttr.RIGHT_INDENT, ConvertUtilCore.pointToTwip(value));
     }
 
-    /// <summary>
-    /// Gets or sets the right indent value (in characters) for the specified paragraphs.
-    /// </summary>
+    /**
+     * Gets the right indent value (in characters) for the specified paragraphs.
+     *
+     * @return The right indent value (in characters) for the specified paragraphs.
+     */
     public double getCharacterUnitRightIndent() { return ((/*int*/Integer)mParent.fetchParaAttr(ParaAttr.RIGHT_INDENT_UNITS)) / 100.0; }
+    /**
+     * Sets the right indent value (in characters) for the specified paragraphs.
+     *
+     * @param value The right indent value (in characters) for the specified paragraphs.
+     */
     public void setCharacterUnitRightIndent(double value) { mParent.setParaAttr(ParaAttr.RIGHT_INDENT_UNITS, (int)(value * 100.0)); }
 
-    /// <summary>
-    /// Gets or sets the value (in points) for a first line or hanging indent.
-    /// <p>Use positive values to set the first-line indent, and negative values to set the hanging indent.</p>
-    /// </summary>
+    /**
+     * Gets the value (in points) for a first line or hanging indent.
+     * <p>
+     * Use positive values to set the first-line indent, and negative values to set the hanging indent.
+     * </p>
+     *
+     * @return The value (in points) for a first line or hanging indent.
+     */
     public double getFirstLineIndent() { return ConvertUtilCore.twipToPoint((/*int*/Integer)mParent.fetchParaAttr(ParaAttr.FIRST_LINE_INDENT)); }
+    /**
+     * Sets the value (in points) for a first line or hanging indent.
+     * <p>
+     * Use positive values to set the first-line indent, and negative values to set the hanging indent.
+     * </p>
+     *
+     * @param value The value (in points) for a first line or hanging indent.
+     */
     public void setFirstLineIndent(double value)
     {
         mParent.removeParaAttr(ParaAttr.FIRST_LINE_INDENT_UNITS);
         mParent.setParaAttr(ParaAttr.FIRST_LINE_INDENT, ConvertUtilCore.pointToTwip(value));
     }
 
-    /// <summary>
-    /// Gets or sets the value (in characters) for the first-line or hanging indent.
-    /// <p>Use positive values to set the first-line indent, and negative values to set the hanging indent.</p>
-    /// </summary>
+    /**
+     * Gets the value (in characters) for the first-line or hanging indent.
+     * <p>
+     * Use positive values to set the first-line indent, and negative values to set the hanging indent.
+     * </p>
+     *
+     * @return The value (in characters) for the first-line or hanging indent.
+     */
     public double getCharacterUnitFirstLineIndent() { return ((/*int*/Integer)mParent.fetchParaAttr(ParaAttr.FIRST_LINE_INDENT_UNITS)) / 100.0; }
+    /**
+     * Sets the value (in characters) for the first-line or hanging indent.
+     * <p>
+     * Use positive values to set the first-line indent, and negative values to set the hanging indent.
+     * </p>
+     *
+     * @param value The value (in characters) for the first-line or hanging indent.
+     */
     public void setCharacterUnitFirstLineIndent(double value) { mParent.setParaAttr(ParaAttr.FIRST_LINE_INDENT_UNITS, (int)(value * 100.0)); }
 
-    /// <summary>
-    /// True if the amount of spacing before the paragraph is set automatically.
-    /// </summary>
-    /// <remarks>
-    /// <p>When set to <c>true</c>, overrides the effect of <see cref="SpaceBefore"/>.</p>
-    /// </remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="ParagraphFormat.AutoSpacing"]/*'/>
+    /**
+     * True if the amount of spacing before the paragraph is set automatically.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When set to {@code true}, overrides the effect of {@link com.aspose.words.ParagraphFormat#getSpaceBefore()} / {@link com.aspose.words.ParagraphFormat#setSpaceBefore(double)}.
+     * </p>
+     * </p>
+     * <p>
+     * <p>
+     * When you set paragraph Space Before and Space After to Auto, Microsoft Word adds 14 points spacing between paragraphs automatically according to the following rules:
+     * </p>
+     * <ul>
+     * <li>
+     * Normally, spacing is added after all paragraphs.
+     * </li>
+     * <li>
+     * In a bulleted or numbered list, spacing is added only after the last item in the list. Spacing is not added between the list items.
+     * </li>
+     * <li>
+     * In a nested bulleted or numbered list spacing is not added.
+     * </li>
+     * <li>
+     * Spacing is normally added after a table.
+     * </li>
+     * <li>
+     * Spacing is not added after a table if it is the last block in a table cell.
+     * </li>
+     * <li>
+     * Spacing is not added after the last paragraph in a table cell.
+     * </li>
+     * </ul>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getSpaceBeforeAuto() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.SPACE_BEFORE_AUTO); }
+    /**
+     * True if the amount of spacing before the paragraph is set automatically.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When set to {@code true}, overrides the effect of {@link com.aspose.words.ParagraphFormat#getSpaceBefore()} / {@link com.aspose.words.ParagraphFormat#setSpaceBefore(double)}.
+     * </p>
+     * </p>
+     * <p>
+     * <p>
+     * When you set paragraph Space Before and Space After to Auto, Microsoft Word adds 14 points spacing between paragraphs automatically according to the following rules:
+     * </p>
+     * <ul>
+     * <li>
+     * Normally, spacing is added after all paragraphs.
+     * </li>
+     * <li>
+     * In a bulleted or numbered list, spacing is added only after the last item in the list. Spacing is not added between the list items.
+     * </li>
+     * <li>
+     * In a nested bulleted or numbered list spacing is not added.
+     * </li>
+     * <li>
+     * Spacing is normally added after a table.
+     * </li>
+     * <li>
+     * Spacing is not added after a table if it is the last block in a table cell.
+     * </li>
+     * <li>
+     * Spacing is not added after the last paragraph in a table cell.
+     * </li>
+     * </ul>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setSpaceBeforeAuto(boolean value) { mParent.setParaAttr(ParaAttr.SPACE_BEFORE_AUTO, value); }
 
-    /// <summary>
-    /// True if the amount of spacing after the paragraph is set automatically.
-    /// </summary>
-    /// <remarks>
-    /// <p>When set to <c>true</c>, overrides the effect of <see cref="SpaceAfter"/>.</p>
-    /// </remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="ParagraphFormat.AutoSpacing"]/*'/>
+    /**
+     * True if the amount of spacing after the paragraph is set automatically.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When set to {@code true}, overrides the effect of {@link com.aspose.words.ParagraphFormat#getSpaceAfter()} / {@link com.aspose.words.ParagraphFormat#setSpaceAfter(double)}.
+     * </p>
+     * </p>
+     * <p>
+     * <p>
+     * When you set paragraph Space Before and Space After to Auto, Microsoft Word adds 14 points spacing between paragraphs automatically according to the following rules:
+     * </p>
+     * <ul>
+     * <li>
+     * Normally, spacing is added after all paragraphs.
+     * </li>
+     * <li>
+     * In a bulleted or numbered list, spacing is added only after the last item in the list. Spacing is not added between the list items.
+     * </li>
+     * <li>
+     * In a nested bulleted or numbered list spacing is not added.
+     * </li>
+     * <li>
+     * Spacing is normally added after a table.
+     * </li>
+     * <li>
+     * Spacing is not added after a table if it is the last block in a table cell.
+     * </li>
+     * <li>
+     * Spacing is not added after the last paragraph in a table cell.
+     * </li>
+     * </ul>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getSpaceAfterAuto() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.SPACE_AFTER_AUTO); }
+    /**
+     * True if the amount of spacing after the paragraph is set automatically.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When set to {@code true}, overrides the effect of {@link com.aspose.words.ParagraphFormat#getSpaceAfter()} / {@link com.aspose.words.ParagraphFormat#setSpaceAfter(double)}.
+     * </p>
+     * </p>
+     * <p>
+     * <p>
+     * When you set paragraph Space Before and Space After to Auto, Microsoft Word adds 14 points spacing between paragraphs automatically according to the following rules:
+     * </p>
+     * <ul>
+     * <li>
+     * Normally, spacing is added after all paragraphs.
+     * </li>
+     * <li>
+     * In a bulleted or numbered list, spacing is added only after the last item in the list. Spacing is not added between the list items.
+     * </li>
+     * <li>
+     * In a nested bulleted or numbered list spacing is not added.
+     * </li>
+     * <li>
+     * Spacing is normally added after a table.
+     * </li>
+     * <li>
+     * Spacing is not added after a table if it is the last block in a table cell.
+     * </li>
+     * <li>
+     * Spacing is not added after the last paragraph in a table cell.
+     * </li>
+     * </ul>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setSpaceAfterAuto(boolean value) { mParent.setParaAttr(ParaAttr.SPACE_AFTER_AUTO, value); }
 
-    /// <summary>
-    /// Gets or sets the amount of spacing (in points) before the paragraph.
-    /// </summary>
-    /// <remarks>
-    /// <p>Has no effect when <see cref="SpaceBeforeAuto"/> is <c>true</c>.</p>
-    /// <p>Valid values range from 0 to 1584 inclusive.</p>
-    /// </remarks>
-    /// <exception cref="ArgumentOutOfRangeException">
-    /// Throws when argument was out of the range of valid values.
-    /// </exception>
+    /**
+     * Gets the amount of spacing (in points) before the paragraph.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when argument was out of the range of valid values.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Has no effect when {@link com.aspose.words.ParagraphFormat#getSpaceBeforeAuto()} / {@link com.aspose.words.ParagraphFormat#setSpaceBeforeAuto(boolean)} is {@code true}.
+     * </p>
+     * <p>
+     * Valid values range from 0 to 1584 inclusive.
+     * </p>
+     * </p>
+     * @return The amount of spacing (in points) before the paragraph.
+     */
     public double getSpaceBefore() { return ConvertUtilCore.twipToPoint((/*int*/Integer)mParent.fetchParaAttr(ParaAttr.SPACE_BEFORE)); }
+    /**
+     * Sets the amount of spacing (in points) before the paragraph.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when argument was out of the range of valid values.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Has no effect when {@link com.aspose.words.ParagraphFormat#getSpaceBeforeAuto()} / {@link com.aspose.words.ParagraphFormat#setSpaceBeforeAuto(boolean)} is {@code true}.
+     * </p>
+     * <p>
+     * Valid values range from 0 to 1584 inclusive.
+     * </p>
+     * </p>
+     * @param value The amount of spacing (in points) before the paragraph.
+     */
     public void setSpaceBefore(double value)
     {
         ArgumentUtil.validateRange(value, 0.0, 0.0, 1584.0, 1584.0, true, "SpaceBefore");
@@ -250,68 +617,151 @@ public class ParagraphFormat implements IBorderAttrSource, IShadingAttrSource
         mParent.setParaAttr(ParaAttr.SPACE_BEFORE, ConvertUtilCore.pointToTwip(value));
     }
 
-    /// <summary>
-    /// Gets or sets the amount of spacing (in gridlines) before the paragraphs.
-    /// </summary>
+    /**
+     * Gets the amount of spacing (in gridlines) before the paragraphs.
+     *
+     * @return The amount of spacing (in gridlines) before the paragraphs.
+     */
     public double getLineUnitBefore() { return ((/*int*/Integer)mParent.fetchParaAttr(ParaAttr.SPACE_BEFORE_UNITS)) / 100.0; }
+    /**
+     * Sets the amount of spacing (in gridlines) before the paragraphs.
+     *
+     * @param value The amount of spacing (in gridlines) before the paragraphs.
+     */
     public void setLineUnitBefore(double value) { mParent.setParaAttr(ParaAttr.SPACE_BEFORE_UNITS, (int)(value * 100.0)); }
 
-    /// <summary>
-    /// Gets or sets the amount of spacing (in points) after the paragraph.
-    /// </summary>
-    /// <remarks>
-    /// <p>Has no effect when <see cref="SpaceAfterAuto"/> is <c>true</c>.</p>
-    /// <p>Valid values ​​range from 0 to 1584 inclusive.</p>
-    /// </remarks>
-    /// <exception cref="ArgumentOutOfRangeException">
-    /// Throws when argument was out of the range of valid values.
-    /// </exception>
+    /**
+     * Gets the amount of spacing (in points) after the paragraph.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when argument was out of the range of valid values.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Has no effect when {@link com.aspose.words.ParagraphFormat#getSpaceAfterAuto()} / {@link com.aspose.words.ParagraphFormat#setSpaceAfterAuto(boolean)} is {@code true}.
+     * </p>
+     * <p>
+     * Valid values ​​range from 0 to 1584 inclusive.
+     * </p>
+     * </p>
+     * @return The amount of spacing (in points) after the paragraph.
+     */
     public double getSpaceAfter() { return ConvertUtilCore.twipToPoint((/*int*/Integer)mParent.fetchParaAttr(ParaAttr.SPACE_AFTER)); }
+    /**
+     * Sets the amount of spacing (in points) after the paragraph.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when argument was out of the range of valid values.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Has no effect when {@link com.aspose.words.ParagraphFormat#getSpaceAfterAuto()} / {@link com.aspose.words.ParagraphFormat#setSpaceAfterAuto(boolean)} is {@code true}.
+     * </p>
+     * <p>
+     * Valid values ​​range from 0 to 1584 inclusive.
+     * </p>
+     * </p>
+     * @param value The amount of spacing (in points) after the paragraph.
+     */
     public void setSpaceAfter(double value)
     {
-        // WORDSNET-19480 Added validation.
+        // FIX 19480. Added validation.
         ArgumentUtil.validateRange(value, 0.0, 0.0, 1584.0, 1584.0, true, "SpaceAfter");
 
         mParent.removeParaAttr(ParaAttr.SPACE_AFTER_UNITS);
         mParent.setParaAttr(ParaAttr.SPACE_AFTER, ConvertUtilCore.pointToTwip(value));
     }
 
-    /// <summary>
-    /// Gets or sets the amount of spacing (in gridlines) after the paragraphs.
-    /// </summary>
+    /**
+     * Gets the amount of spacing (in gridlines) after the paragraphs.
+     *
+     * @return The amount of spacing (in gridlines) after the paragraphs.
+     */
     public double getLineUnitAfter() { return ((/*int*/Integer)mParent.fetchParaAttr(ParaAttr.SPACE_AFTER_UNITS)) / 100.0; }
+    /**
+     * Sets the amount of spacing (in gridlines) after the paragraphs.
+     *
+     * @param value The amount of spacing (in gridlines) after the paragraphs.
+     */
     public void setLineUnitAfter(double value) { mParent.setParaAttr(ParaAttr.SPACE_AFTER_UNITS, (int)(value * 100.0)); }
 
-    /// <summary>
-    /// Gets or sets the line spacing for the paragraph.
-    /// </summary>
+    /**
+     * Gets the line spacing for the paragraph.
+     *
+     * @return The line spacing for the paragraph. The returned value is one of {@link com.aspose.words.LineSpacingRule} constants.
+     */
     public /*LineSpacingRule*/int getLineSpacingRule() { return ((LineSpacing)mParent.fetchParaAttr(ParaAttr.LINE_SPACING)).getRule(); }
+    /**
+     * Sets the line spacing for the paragraph.
+     *
+     * @param value The line spacing for the paragraph. The value must be one of {@link com.aspose.words.LineSpacingRule} constants.
+     */
     public void setLineSpacingRule(/*LineSpacingRule*/int value)
     {
         LineSpacing lineSpacing = (LineSpacing)fetchOrCreateComplexParaAttr(ParaAttr.LINE_SPACING);
         lineSpacing.setRule(value);
     }
 
-    /// <summary>
-    /// Gets or sets the line spacing (in points) for the paragraph.
-    /// </summary>
-    /// <remarks>
-    /// <p>When <see cref="LineSpacingRule"/> property is set to <see cref="LineSpacingRule.AtLeast"/>, the line spacing can be greater than or equal to,
-    /// but never less than the specified <see cref="LineSpacing"/> value.</p>
-    /// <p>When <see cref="LineSpacingRule"/> property is set to <see cref="LineSpacingRule.Exactly"/>, the line spacing never changes from
-    /// the specified <see cref="LineSpacing"/> value, even if a larger font is used within the paragraph.</p>
-    /// </remarks>
+    /**
+     * Gets the line spacing (in points) for the paragraph.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@link com.aspose.words.ParagraphFormat#getLineSpacingRule()} / {@link com.aspose.words.ParagraphFormat#setLineSpacingRule(int)} property is set to {@link com.aspose.words.LineSpacingRule#AT_LEAST}, the line spacing can be greater than or equal to, but never less than the specified {@link com.aspose.words.ParagraphFormat#getLineSpacing()} / {@link com.aspose.words.ParagraphFormat#setLineSpacing(double)} value.
+     * </p>
+     * <p>
+     * When {@link com.aspose.words.ParagraphFormat#getLineSpacingRule()} / {@link com.aspose.words.ParagraphFormat#setLineSpacingRule(int)} property is set to {@link com.aspose.words.LineSpacingRule#EXACTLY}, the line spacing never changes from the specified {@link com.aspose.words.ParagraphFormat#getLineSpacing()} / {@link com.aspose.words.ParagraphFormat#setLineSpacing(double)} value, even if a larger font is used within the paragraph.
+     * </p>
+     * </p>
+     *
+     * @return The line spacing (in points) for the paragraph.
+     */
     public double getLineSpacing() { return ConvertUtilCore.twipToPoint(((LineSpacing)mParent.fetchParaAttr(ParaAttr.LINE_SPACING)).getValue()); }
+    /**
+     * Sets the line spacing (in points) for the paragraph.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@link com.aspose.words.ParagraphFormat#getLineSpacingRule()} / {@link com.aspose.words.ParagraphFormat#setLineSpacingRule(int)} property is set to {@link com.aspose.words.LineSpacingRule#AT_LEAST}, the line spacing can be greater than or equal to, but never less than the specified {@link com.aspose.words.ParagraphFormat#getLineSpacing()} / {@link com.aspose.words.ParagraphFormat#setLineSpacing(double)} value.
+     * </p>
+     * <p>
+     * When {@link com.aspose.words.ParagraphFormat#getLineSpacingRule()} / {@link com.aspose.words.ParagraphFormat#setLineSpacingRule(int)} property is set to {@link com.aspose.words.LineSpacingRule#EXACTLY}, the line spacing never changes from the specified {@link com.aspose.words.ParagraphFormat#getLineSpacing()} / {@link com.aspose.words.ParagraphFormat#setLineSpacing(double)} value, even if a larger font is used within the paragraph.
+     * </p>
+     * </p>
+     *
+     * @param value The line spacing (in points) for the paragraph.
+     */
     public void setLineSpacing(double value)
     {
         LineSpacing lineSpacing = (LineSpacing)fetchOrCreateComplexParaAttr(ParaAttr.LINE_SPACING);
         lineSpacing.setValue(ConvertUtilCore.pointToTwip(value));
     }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether the left and right indents are of the same width.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether the left and right indents are of the same width.
+     *
+     * @return A flag indicating whether the left and right indents are of the same width.
+     */
     public boolean getMirrorIndents() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.MIRROR_INDENTS); }
+    /**
+     * Sets a flag indicating whether the left and right indents are of the same width.
+     *
+     * @param value A flag indicating whether the left and right indents are of the same width.
+     */
     public void setMirrorIndents(boolean value) { mParent.setParaAttr(ParaAttr.MIRROR_INDENTS, value); }
 
     /// <summary>
@@ -319,14 +769,18 @@ public class ParagraphFormat implements IBorderAttrSource, IShadingAttrSource
     /// </summary>
     double getLineSpacingInLines() { return ConvertUtilCore.pointToLine(getLineSpacing()); }
 
-    /// <summary>
-    /// True when the paragraph style is one of the built-in Heading styles.
-    /// </summary>
+    /**
+     * True when the paragraph style is one of the built-in Heading styles.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isHeading() { return getStyle().isHeading(); }
 
-    /// <summary>
-    /// True when the paragraph is an item in a bulleted or numbered list.
-    /// </summary>
+    /**
+     * True when the paragraph is an item in a bulleted or numbered list.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isListItem() { return (getListId() != 0); }
 
     /// <summary>
@@ -341,10 +795,17 @@ public class ParagraphFormat implements IBorderAttrSource, IShadingAttrSource
     int getListId() { return (/*int*/Integer)mParent.fetchParaAttr(ParaAttr.LIST_ID); }
     void setListId(int value) { mParent.setParaAttr(ParaAttr.LIST_ID, value); }
 
-    /// <summary>
-    /// Specifies the outline level of the paragraph in the document.
-    /// </summary>
+    /**
+     * Specifies the outline level of the paragraph in the document.
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.OutlineLevel} constants.
+     */
     public /*OutlineLevel*/int getOutlineLevel() { return (/*OutlineLevel*/Integer)mParent.fetchParaAttr(ParaAttr.OUTLINE_LEVEL); }
+    /**
+     * Specifies the outline level of the paragraph in the document.
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.OutlineLevel} constants.
+     */
     public void setOutlineLevel(/*OutlineLevel*/int value)
     {
         if ((value < OutlineLevel.LEVEL_1) || (value > OutlineLevel.BODY_TEXT))
@@ -459,10 +920,17 @@ public class ParagraphFormat implements IBorderAttrSource, IShadingAttrSource
     boolean getFrameSuppressOverlap() { return (/*boolean*/Boolean) mParent.fetchParaAttr(ParaAttr.FRAME_SUPPRESS_OVERLAP); }
     void setFrameSuppressOverlap(boolean value) { mParent.setParaAttr(ParaAttr.FRAME_SUPPRESS_OVERLAP, value); }
 
-    /// <summary>
-    /// Gets or sets the number of lines of the paragraph text used to calculate the drop cap height.
-    /// </summary>
+    /**
+     * Gets the number of lines of the paragraph text used to calculate the drop cap height.
+     *
+     * @return The number of lines of the paragraph text used to calculate the drop cap height.
+     */
     public int getLinesToDrop() { return (/*int*/Integer)mParent.fetchParaAttr(ParaAttr.DROP_CAP_LINES_TO_DROP); }
+    /**
+     * Sets the number of lines of the paragraph text used to calculate the drop cap height.
+     *
+     * @param value The number of lines of the paragraph text used to calculate the drop cap height.
+     */
     public void setLinesToDrop(int value)
     {
         if (value < 0)
@@ -471,10 +939,17 @@ public class ParagraphFormat implements IBorderAttrSource, IShadingAttrSource
         mParent.setParaAttr(ParaAttr.DROP_CAP_LINES_TO_DROP, value);
     }
 
-    /// <summary>
-    /// Gets or sets the position for a drop cap text.
-    /// </summary>
+    /**
+     * Gets the position for a drop cap text.
+     *
+     * @return The position for a drop cap text. The returned value is one of {@link com.aspose.words.DropCapPosition} constants.
+     */
     public /*DropCapPosition*/int getDropCapPosition() { return (/*DropCapPosition*/Integer)mParent.fetchParaAttr(ParaAttr.DROP_CAP_POSITION); }
+    /**
+     * Sets the position for a drop cap text.
+     *
+     * @param value The position for a drop cap text. The value must be one of {@link com.aspose.words.DropCapPosition} constants.
+     */
     public void setDropCapPosition(/*DropCapPosition*/int value)
     {
         if ((mParent.getDirectParaAttr(ParaAttr.DROP_CAP_POSITION) == null) && (value == DropCapPosition.NONE))
@@ -512,9 +987,11 @@ public class ParagraphFormat implements IBorderAttrSource, IShadingAttrSource
         }
     }
 
-    /// <summary>
-    /// Returns a <see cref="Aspose.Words.Shading"/> object that refers to the shading formatting for the paragraph.
-    /// </summary>
+    /**
+     * Returns a {@link com.aspose.words.Shading} object that refers to the shading formatting for the paragraph.
+     *
+     * @return A {@link com.aspose.words.Shading} object that refers to the shading formatting for the paragraph.
+     */
     public Shading getShading()
     {
         //<<GetOrCreateComplexAttr>> pattern
@@ -529,9 +1006,11 @@ public class ParagraphFormat implements IBorderAttrSource, IShadingAttrSource
         return shading;
     }
 
-    /// <summary>
-    /// Gets collection of borders of the paragraph.
-    /// </summary>
+    /**
+     * Gets collection of borders of the paragraph.
+     *
+     * @return Collection of borders of the paragraph.
+     */
     public BorderCollection getBorders()
     {
         if (mBorders == null)
@@ -539,9 +1018,11 @@ public class ParagraphFormat implements IBorderAttrSource, IShadingAttrSource
         return mBorders;
     }
 
-    /// <summary>
-    /// Gets or sets the paragraph style applied to this formatting.
-    /// </summary>
+    /**
+     * Gets the paragraph style applied to this formatting.
+     *
+     * @return The paragraph style applied to this formatting.
+     */
     public Style getStyle()
     {
         if (mStyles == null)
@@ -558,6 +1039,11 @@ public class ParagraphFormat implements IBorderAttrSource, IShadingAttrSource
 
         return mStyles.fetchByIstd(istd, StyleIndex.NORMAL);
     }
+    /**
+     * Sets the paragraph style applied to this formatting.
+     *
+     * @param value The paragraph style applied to this formatting.
+     */
     public void setStyle(Style value)
     {
         if (value == null)
@@ -572,23 +1058,43 @@ public class ParagraphFormat implements IBorderAttrSource, IShadingAttrSource
         setIstd(value.getIstd());
     }
 
-    /// <summary>
-    /// Gets or sets the name of the paragraph style applied to this formatting.
-    /// </summary>
+    /**
+     * Gets the name of the paragraph style applied to this formatting.
+     *
+     * @return The name of the paragraph style applied to this formatting.
+     */
     public String getStyleName() { return getStyle().getName(); }
+    /**
+     * Sets the name of the paragraph style applied to this formatting.
+     *
+     * @param value The name of the paragraph style applied to this formatting.
+     */
     public void setStyleName(String value) { setStyle(mStyles.fetchByName(value)); }
 
-    /// <summary>
-    /// Gets or sets the locale independent style identifier of the paragraph style applied to this formatting.
-    /// </summary>
+    /**
+     * Gets the locale independent style identifier of the paragraph style applied to this formatting.
+     *
+     * @return The locale independent style identifier of the paragraph style applied to this formatting. The returned value is one of {@link com.aspose.words.StyleIdentifier} constants.
+     */
     public /*StyleIdentifier*/int getStyleIdentifier() { return getStyle().getStyleIdentifier(); }
+    /**
+     * Sets the locale independent style identifier of the paragraph style applied to this formatting.
+     *
+     * @param value The locale independent style identifier of the paragraph style applied to this formatting. The value must be one of {@link com.aspose.words.StyleIdentifier} constants.
+     */
     public void setStyleIdentifier(/*StyleIdentifier*/int value) { setStyle(mStyles.fetchBySti(value)); }
 
-    /// <summary>
-    /// Specifies whether the current paragraph should use the document grid lines per page settings
-    /// when laying out the contents in the paragraph.
-    /// </summary>
+    /**
+     * Specifies whether the current paragraph should use the document grid lines per page settings when laying out the contents in the paragraph.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getSnapToGrid() { return (/*boolean*/Boolean)mParent.fetchParaAttr(ParaAttr.SNAP_TO_GRID); }
+    /**
+     * Specifies whether the current paragraph should use the document grid lines per page settings when laying out the contents in the paragraph.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setSnapToGrid(boolean value) { mParent.setParaAttr(ParaAttr.SNAP_TO_GRID, value); }
 
     int getIstd()
@@ -603,9 +1109,11 @@ public class ParagraphFormat implements IBorderAttrSource, IShadingAttrSource
         mParent.setParaAttr(ParaAttr.ISTD, value);
     }
 
-    /// <summary>
-    /// Gets the collection of custom tab stops defined for this object.
-    /// </summary>
+    /**
+     * Gets the collection of custom tab stops defined for this object.
+     *
+     * @return The collection of custom tab stops defined for this object.
+     */
     public TabStopCollection getTabStops()
     {
         //<<GetOrCreateComplexAttr>> pattern
@@ -626,27 +1134,47 @@ public class ParagraphFormat implements IBorderAttrSource, IShadingAttrSource
         return mParent.fetchParaAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IBorderAttrSource.*/getDirectBorderAttr(int key)
     {
         return mParent.getDirectParaAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IBorderAttrSource.*/fetchInheritedBorderAttr(int key)
     {
         return mParent.fetchInheritedParaAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IBorderAttrSource.*/setBorderAttr(int key, Object value)
     {
         mParent.setParaAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public SortedList<Integer, Integer> /*IBorderAttrSource.*/getPossibleBorderKeys() { return ParaPr.POSSIBLE_BORDER_KEYS; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IShadingAttrSource.*/fetchInheritedShadingAttr(int key)
     {

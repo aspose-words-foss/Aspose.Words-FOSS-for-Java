@@ -11,40 +11,68 @@ import java.lang.Class;
 import com.aspose.ms.System.Collections.msStack;
 import com.aspose.ms.System.msString;
 import com.aspose.Debug;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.words.ref.RefInt;
 
 
-/// <summary>
-/// Base class for all nodes of a Word document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/aspose-words-document-object-model/">Aspose.Words Document Object Model (DOM)</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>A document is represented as a tree of nodes, similar to DOM or XmlDocument.</p>
-/// <p>For more info see the Composite design pattern.</p>
-/// <p>The <see cref="Node"/> class:</p>
-/// <list type="bullet">
-/// <item>Defines the child node interface.</item>
-/// <item>Defines the interface for visiting nodes.</item>
-/// <item>Provides default cloning capability.</item>
-/// <item>Implements parent node and owner document mechanisms.</item>
-/// <item>Implements access to sibling nodes.</item>
-/// </list>
-/// </remarks>
+/**
+ * Base class for all nodes of a Word document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/aspose-words-document-object-model/">
+ * Aspose.Words Document Object Model (DOM)
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * A document is represented as a tree of nodes, similar to DOM or XmlDocument.
+ * </p>
+ * <p>
+ * For more info see the Composite design pattern.
+ * </p>
+ * <p>
+ * The {@link com.aspose.words.Node} class:
+ * </p>
+ * <ul>
+ * <li>
+ * Defines the child node interface.
+ * </li>
+ * <li>
+ * Defines the interface for visiting nodes.
+ * </li>
+ * <li>
+ * Provides default cloning capability.
+ * </li>
+ * <li>
+ * Implements parent node and owner document mechanisms.
+ * </li>
+ * <li>
+ * Implements access to sibling nodes.
+ * </li>
+ * </ul>
+ * </p>
+ */
 public abstract class Node implements Cloneable
 {
-    /// <summary>
-    /// Ctor for creating special nodes that never need to know the document.
-    /// </summary>
+    /**
+     * Ctor for creating special nodes that never need to know the document.
+     */
     protected Node()
     {
     }
 
-    /// <summary>
-    /// Ctor. This is the normal ctor to use.
-    /// </summary>
-    /// <param name="doc"></param>
+    /**
+     * Ctor. This is the normal ctor to use.
+     *
+     * @param doc
+     */
     protected Node(DocumentBase doc)
     {
     	this();
@@ -53,18 +81,28 @@ public abstract class Node implements Cloneable
     }
 
 
-    /// <summary>
-    /// Gets the type of this node.
-    /// </summary>
+    /**
+     * Gets the type of this node.
+     *
+     * @return The type of this node. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public abstract /*NodeType*/int getNodeType();
 
-    /// <summary>
-    /// Gets the immediate parent of this node.
-    /// </summary>
-    /// <remarks>
-    /// <p>If a node has just been created and not yet added to the tree,
-    /// or if it has been removed from the tree, the parent is <c>null</c>.</p>
-    /// </remarks>
+    /**
+     * Gets the immediate parent of this node.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If a node has just been created and not yet added to the tree, or if it has been removed from the tree, the parent is {@code null}.
+     * </p>
+     * </p>
+     *
+     * @return The immediate parent of this node.
+     */
     public CompositeNode getParentNode()
     {
         //Parent can be null for the document node for example.
@@ -108,13 +146,21 @@ public abstract class Node implements Cloneable
             getParentNode();
     }
 
-    /// <summary>
-    /// Gets the document to which this node belongs.
-    /// </summary>
-    /// <remarks>
-    /// <p>The node always belongs to a document even if it has just been created
-    /// and not yet added to the tree, or if it has been removed from the tree.</p>
-    /// </remarks>
+    /**
+     * Gets the document to which this node belongs.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The node always belongs to a document even if it has just been created and not yet added to the tree, or if it has been removed from the tree.
+     * </p>
+     * </p>
+     *
+     * @return The document to which this node belongs.
+     */
     public /*virtual*/ DocumentBase getDocument()
     {
         return (mParentNode != null)
@@ -147,12 +193,19 @@ public abstract class Node implements Cloneable
         return ((GlossaryDocument)doc).getMainDocument();
     }
 
-    /// <summary>
-    /// Gets the node immediately preceding this node.
-    /// </summary>
-    /// <remarks>
-    /// If there is no preceding node, a <c>null</c> is returned.
-    /// </remarks>
+    /**
+     * Gets the node immediately preceding this node.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If there is no preceding node, a {@code null} is returned.
+     * </p>
+     *
+     * @return The node immediately preceding this node.
+     */
     public Node getPreviousSibling() { return getPrevNode(); }
 
     /// <summary>
@@ -289,12 +342,19 @@ public abstract class Node implements Cloneable
         return (CompositeNode)node;
     }
 
-    /// <summary>
-    /// Gets the node immediately following this node.
-    /// </summary>
-    /// <remarks>
-    /// If there is no next node, a <c>null</c> is returned.
-    /// </remarks>
+    /**
+     * Gets the node immediately following this node.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If there is no next node, a {@code null} is returned.
+     * </p>
+     *
+     * @return The node immediately following this node.
+     */
     public Node getNextSibling() { return getNextNode(); }
 
     /// <summary>
@@ -315,15 +375,18 @@ public abstract class Node implements Cloneable
         return node;
     }
 
-    /// <summary>
-    /// Returns <c>true</c> if this node can contain other nodes.
-    /// </summary>
-    /// <value>This method returns <c>false</c> as <see cref="Node"/> cannot have child nodes.</value>
+    /**
+     * Returns {@code true} if this node can contain other nodes. <value>(78471,10)
+     *
+     * @return {@code true} if this node can contain other nodes.
+     */
     public /*virtual*/ boolean isComposite() { return false; }
 
-    /// <summary>
-    /// Returns a <see cref="Aspose.Words.Range"/> object that represents the portion of a document that is contained in this node.
-    /// </summary>
+    /**
+     * Returns a {@link com.aspose.words.Range} object that represents the portion of a document that is contained in this node.
+     *
+     * @return A {@link com.aspose.words.Range} object that represents the portion of a document that is contained in this node.
+     */
     public Range getRange() { return new Range(this); }
 
     boolean isLastChild() { return (getParentNode() == null) || (this == getParentNode().getLastChild()); }
@@ -481,12 +544,25 @@ public abstract class Node implements Cloneable
         return (contains(position)) ? this : null;
     }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Node.Clone(bool)"]/*'/>
-    /// <dev>
-    /// You should use the <see cref="Clone(bool, INodeCloningListener)"/> overload when
-    /// the node cloning is a part of another (usually composite) node cloning process.
-    /// And you should pass down the <see cref="INodeCloningListener"/> parameter in this case.
-    /// </dev>
+    /**
+     * Creates a duplicate of the node.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method serves as a copy constructor for nodes. The cloned node has no parent, but belongs to the same document as the original node.
+     * </p>
+     * <p>
+     * This method always performs a deep copy of the node. The {@code isCloneChildren} parameter specifies whether to perform copy all child nodes as well.
+     * </p>
+     * </p>
+     *
+     * @param isCloneChildren True to recursively clone the subtree under the specified node; false to clone only the node itself.
+     * @return The cloned node.
+     */
     public Node deepClone(boolean isCloneChildren)
     {
         return deepClone(isCloneChildren, new CommentIdGenerator(this));
@@ -512,13 +588,30 @@ public abstract class Node implements Cloneable
         return lhs;
     }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Node.Accept"]/*'/>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Enumerates over this node and all of its children. Each node calls a corresponding method on {@link com.aspose.words.DocumentVisitor}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     *
+     * @param visitor The visitor that will visit the nodes.
+     * @return True if all nodes were visited; false if {@link com.aspose.words.DocumentVisitor} stopped the operation before visiting all nodes.
+     */
     public abstract boolean accept(DocumentVisitor visitor) throws Exception;
 
-    /// <summary>
-    /// A utility function that all derived classes can call to convert a visitor action
-    /// into a boolean value when visiting the end of the node.
-    /// </summary>
+    /**
+     * A utility function that all derived classes can call to convert a visitor action into a boolean value when visiting the end of the node.
+     */
     protected static boolean visitorActionToBool(/*VisitorAction*/int action)
     {
         switch (action)
@@ -533,12 +626,19 @@ public abstract class Node implements Cloneable
         }
     }
 
-    /// <summary>
-    /// Gets the text of this node and of all its children.
-    /// </summary>
-    ///<remarks>
-    ///<p>The returned string includes all control and special characters as described in <see cref="ControlChar"/>.</p>
-    ///</remarks>
+    /**
+     * Gets the text of this node and of all its children.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The returned string includes all control and special characters as described in {@link com.aspose.words.ControlChar}.
+     * </p>
+     * </p>
+     */
     public /*virtual*/ String getText()
     {
         return "";
@@ -552,14 +652,22 @@ public abstract class Node implements Cloneable
         msStringBuilder.append(builder, getText());
     }
 
-    /// <summary>
-    /// Gets the first ancestor of the specified object type.
-    /// </summary>
-    /// <param name="ancestorType">The object type of the ancestor to retrieve.</param>
-    /// <returns>The ancestor of the specified type or <c>null</c> if no ancestor of this type was found.</returns>
-    /// <remarks>
-    /// <p>The ancestor type matches if it is equal to <paramref name="ancestorType"/> or derived from <paramref name="ancestorType"/>.</p>
-    /// </remarks>
+    /**
+     * Gets the first ancestor of the specified object type.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The ancestor type matches if it is equal to {@code ancestorType} or derived from {@code ancestorType}.
+     * </p>
+     * </p>
+     *
+     * @param ancestorType The object type of the ancestor to retrieve.
+     * @return The ancestor of the specified type or {@code null} if no ancestor of this type was found.
+     */
     public CompositeNode getAncestor(Class ancestorType)
     {
         CompositeNode curParent = getParentNode();
@@ -590,11 +698,12 @@ public abstract class Node implements Cloneable
         return null;
     }
 
-    /// <summary>
-    /// Gets the first ancestor of the specified <see cref="Aspose.Words.NodeType"/>.
-    /// </summary>
-    /// <param name="ancestorType">The node type of the ancestor to retrieve.</param>
-    /// <returns>The ancestor of the specified type or <c>null</c> if no ancestor of this type was found.</returns>
+    /**
+     * Gets the first ancestor of the specified {@link com.aspose.words.NodeType}.
+     *
+     * @param ancestorType The node type of the ancestor to retrieve. The value must be one of {@link com.aspose.words.NodeType} constants.
+     * @return The ancestor of the specified type or {@code null} if no ancestor of this type was found.
+     */
     public CompositeNode getAncestor(/*NodeType*/int ancestorType)
     {
         CompositeNode curParent = getParentNode();
@@ -608,9 +717,9 @@ public abstract class Node implements Cloneable
         return null;
     }
 
-    /// <summary>
-    /// Removes itself from the parent.
-    /// </summary>
+    /**
+     * Removes itself from the parent.
+     */
     public void remove()
     {
         if (getParentNode() == null)
@@ -679,11 +788,12 @@ public abstract class Node implements Cloneable
         return getText().length();
     }
 
-    /// <summary>
-    /// Gets next node according to the pre-order tree traversal algorithm.
-    /// </summary>
-    /// <param name="rootNode">The top node (limit) of traversal.</param>
-    /// <returns>Next node in pre-order order. Null if reached the <paramref name="rootNode"/>.</returns>
+    /**
+     * Gets next node according to the pre-order tree traversal algorithm.
+     *
+     * @param rootNode The top node (limit) of traversal.
+     * @return Next node in pre-order order. Null if reached the {@code rootNode}.
+     */
     public Node nextPreOrder(Node rootNode)
     {
         //For preorder walking, first try its child
@@ -714,11 +824,12 @@ public abstract class Node implements Cloneable
         return retNode;
     }
 
-    /// <summary>
-    /// Gets the previous node according to the pre-order tree traversal algorithm.
-    /// </summary>
-    /// <param name="rootNode">The top node (limit) of traversal.</param>
-    /// <returns>Previous node in pre-order order. Null if reached the <paramref name="rootNode"/>.</returns>
+    /**
+     * Gets the previous node according to the pre-order tree traversal algorithm.
+     *
+     * @param rootNode The top node (limit) of traversal.
+     * @return Previous node in pre-order order. Null if reached the {@code rootNode}.
+     */
     public Node previousPreOrder(Node rootNode)
     {
         //For preorder walking, the previous node will be the right-most node
@@ -853,21 +964,23 @@ public abstract class Node implements Cloneable
         getParentNode().insertBefore(start, end, this);
     }
 
-    /// <summary>
-    /// Exports the content of the node into a string in the specified format.
-    /// </summary>
-    /// <returns>The content of the node in the specified format.</returns>
+    /**
+     * Exports the content of the node into a string in the specified format.
+     *
+     * @return The content of the node in the specified format.
+     */
     public String toString(/*SaveFormat*/int saveFormat) throws Exception
     {
         IDocumentFragmentWriter fragmentWriter = FragmentWriterFactory.createFragmentWriter(saveFormat);
         return fragmentWriter.saveToString(this);
     }
 
-    /// <summary>
-    /// Exports the content of the node into a string using the specified save options.
-    /// </summary>
-    /// <param name="saveOptions">Specifies the options that control how the node is saved.</param>
-    /// <returns>The content of the node in the specified format.</returns>
+    /**
+     * Exports the content of the node into a string using the specified save options.
+     *
+     * @param saveOptions Specifies the options that control how the node is saved.
+     * @return The content of the node in the specified format.
+     */
     public String toString(SaveOptions saveOptions) throws Exception
     {
         IDocumentFragmentWriter fragmentWriter = FragmentWriterFactory.createFragmentWriter(saveOptions);
@@ -1042,9 +1155,9 @@ public abstract class Node implements Cloneable
         return lastMatchingObject;
     }
 
-    /// <summary>
-    /// A utility method that converts a node type enum value into a user friendly string.
-    /// </summary>
+    /**
+     * A utility method that converts a node type enum value into a user friendly string.
+     */
     public static String nodeTypeToString(/*NodeType*/int nodeType)
     {
         switch (nodeType)
@@ -1092,15 +1205,50 @@ public abstract class Node implements Cloneable
         }
     }
 
-    /// <summary>
-    /// Specifies custom node identifier.
-    /// </summary>
-    /// <remarks>
-    /// <p>Default is zero.</p>
-    /// <p>This identifier can be set and used arbitrarily. For example, as a key to get external data.</p>
-    /// <p>Important note, specified value is not saved to an output file and exists only during the node lifetime.</p>
-    /// </remarks>
-    public int getCustomNodeId() { return mCustomNodeId; }; public void setCustomNodeId(int value) { mCustomNodeId = value; };
+    /**
+     * Specifies custom node identifier.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Default is zero.
+     * </p>
+     * <p>
+     * This identifier can be set and used arbitrarily. For example, as a key to get external data.
+     * </p>
+     * <p>
+     * Important note, specified value is not saved to an output file and exists only during the node lifetime.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value.
+     */
+    public int getCustomNodeId() { return mCustomNodeId; };
+    /**
+     * Specifies custom node identifier.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Default is zero.
+     * </p>
+     * <p>
+     * This identifier can be set and used arbitrarily. For example, as a key to get external data.
+     * </p>
+     * <p>
+     * Important note, specified value is not saved to an output file and exists only during the node lifetime.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value.
+     */
+    public void setCustomNodeId(int value) { mCustomNodeId = value; };
 
     private int mCustomNodeId;
 
@@ -1196,7 +1344,7 @@ public abstract class Node implements Cloneable
             INodeWithAnnotationId annotation = (INodeWithAnnotationId)clone;
 
             if (mCommentIdMap == null)
-                mCommentIdMap = new HashMap<Integer, Integer>();
+                mCommentIdMap = new LinkedHashMap<Integer, Integer>();
 
             int newId = 0;
             RefInt referenceToNewId = new RefInt(newId);
@@ -1219,7 +1367,7 @@ public abstract class Node implements Cloneable
         }
 
         private /*final*/ Node mCloningNode;
-        private HashMap<Integer, Integer> mCommentIdMap;
+        private LinkedHashMap<Integer, Integer> mCommentIdMap;
     }
 
     //JAVA-added .Net MemberwiseClone emulation

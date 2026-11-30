@@ -13,19 +13,28 @@ import com.aspose.ms.System.msObject;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// Represents a collection of X values for a chart series.
-/// </summary>
-/// <remarks>
-/// <p>All items of the collection other than <b>null</b> must have the same <see cref="ChartXValue.ValueType"/>.</p>
-/// <p>The collection allows only changing X values. To add or insert new values to a chart series, or remove values,
-/// the appropriate methods of the <see cref="ChartSeries"/> class can be used.</p>
-/// </remarks>
-/// <seealso cref="ChartSeries.Add(ChartXValue, ChartYValue)"/>
-/// <seealso cref="ChartSeries.Add(ChartXValue, ChartYValue, double)"/>
-/// <seealso cref="ChartSeries.Insert(int, ChartXValue, ChartYValue)"/>
-/// <seealso cref="ChartSeries.Insert(int, ChartXValue, ChartYValue, double)"/>
-/// <seealso cref="ChartSeries.Remove"/>
+/**
+ * Represents a collection of X values for a chart series.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * All items of the collection other than <b>null</b> must have the same {@link com.aspose.words.ChartXValue#getValueType()}.
+ * </p>
+ * <p>
+ * The collection allows only changing X values. To add or insert new values to a chart series, or remove values, the appropriate methods of the {@link com.aspose.words.ChartSeries} class can be used.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.ChartSeries#add(com.aspose.words.ChartXValue, com.aspose.words.ChartYValue)
+ * @see com.aspose.words.ChartSeries#add(com.aspose.words.ChartXValue, com.aspose.words.ChartYValue, double)
+ * @see com.aspose.words.ChartSeries#insert(int, com.aspose.words.ChartXValue, com.aspose.words.ChartYValue)
+ * @see com.aspose.words.ChartSeries#insert(int, com.aspose.words.ChartXValue, com.aspose.words.ChartYValue, double)
+ * @see com.aspose.words.ChartSeries#remove(int)
+ */
 public class ChartXValueCollection implements Iterable<ChartXValue>
 {
     /// <summary>
@@ -36,9 +45,9 @@ public class ChartXValueCollection implements Iterable<ChartXValue>
         mSeriesDataStore = seriesDataStore;
     }
 
-    /// <summary>
-    /// Returns an enumerator object.
-    /// </summary>
+    /**
+     * Returns an enumerator object.
+     */
     public Iterator<ChartXValue> iterator()
     {
         // Some X values may not yet be materialized, so use the special Enumerator class to materialize them
@@ -162,17 +171,26 @@ public class ChartXValueCollection implements Iterable<ChartXValue>
         }
     }
 
-    /// <summary>
-    /// Gets the number of items in this collection.
-    /// </summary>
+    /**
+     * Gets the number of items in this collection.
+     *
+     * @return The number of items in this collection.
+     */
     public int getCount() { return mSeriesDataStore.isXValueSupported() ? mSeriesDataStore.getValueCount() : 0; }
 
-    /// <summary>
-    /// Gets or sets the X value at the specified index.
-    /// </summary>
-    /// <remarks>
-    /// Empty values are represented as <b>null</b>.
-    /// </remarks>
+    /**
+     * Gets the X value at the specified index.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Empty values are represented as <b>null</b>.
+     * </p>
+     *
+     * @return The X value at the specified index.
+     */
     public ChartXValue get(int index)
     {
         if ((index < 0) || (index >= getCount()))
@@ -180,6 +198,19 @@ public class ChartXValueCollection implements Iterable<ChartXValue>
 
         return materializeItem(index);
     }
+    /**
+     * Sets the X value at the specified index.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Empty values are represented as <b>null</b>.
+     * </p>
+     *
+     * @param value The X value at the specified index.
+     */
     public void set(int index, ChartXValue value)
     {
         if (!mSeriesDataStore.isXValueSupported())
@@ -193,23 +224,87 @@ public class ChartXValueCollection implements Iterable<ChartXValue>
         mSeriesDataStore.changeXValue(value, index);
     }
 
-    /// <summary>
-    /// Gets or sets the format code applied to the X values.
-    /// </summary>
-    /// <remarks>
-    /// Number formatting is used to change the way values appears in the chart.
-    /// The examples of number formats:
-    /// <para>Number - "#,##0.00"</para>
-    /// <para>Currency - "\"$\"#,##0.00"</para>
-    /// <para>Time - "[$-x-systime]h:mm:ss AM/PM"</para>
-    /// <para>Date - "d/mm/yyyy"</para>
-    /// <para>Percentage - "0.00%"</para>
-    /// <para>Fraction - "# ?/?"</para>
-    /// <para>Scientific - "0.00E+00"</para>
-    /// <para>Accounting - "_-\"$\"* #,##0.00_-;-\"$\"* #,##0.00_-;_-\"$\"* \"-\"??_-;_-@_-"</para>
-    /// <para>Custom with color - "[Red]-#,##0.0"</para>
-    /// </remarks>
+    /**
+     * Gets the format code applied to the X values.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Number formatting is used to change the way values appears in the chart. The examples of number formats:
+     * <p>
+     * Number - "#,##0.00"
+     * </p>
+     * <p>
+     * Currency - "\"$\"#,##0.00"
+     * </p>
+     * <p>
+     * Time - "[$-x-systime]h:mm:ss AM/PM"
+     * </p>
+     * <p>
+     * Date - "d/mm/yyyy"
+     * </p>
+     * <p>
+     * Percentage - "0.00%"
+     * </p>
+     * <p>
+     * Fraction - "# ?/?"
+     * </p>
+     * <p>
+     * Scientific - "0.00E+00"
+     * </p>
+     * <p>
+     * Accounting - "_-\"$\"* #,##0.00_-;-\"$\"* #,##0.00_-;_-\"$\"* \"-\"??_-;_-@_-"
+     * </p>
+     * <p>
+     * Custom with color - "[Red]-#,##0.0"
+     * </p>
+     * </p>
+     *
+     * @return The format code applied to the X values.
+     */
     public String getFormatCode() { return (mSeriesDataStore.getXFormatCode() != null ? mSeriesDataStore.getXFormatCode() : ""); }
+    /**
+     * Sets the format code applied to the X values.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Number formatting is used to change the way values appears in the chart. The examples of number formats:
+     * <p>
+     * Number - "#,##0.00"
+     * </p>
+     * <p>
+     * Currency - "\"$\"#,##0.00"
+     * </p>
+     * <p>
+     * Time - "[$-x-systime]h:mm:ss AM/PM"
+     * </p>
+     * <p>
+     * Date - "d/mm/yyyy"
+     * </p>
+     * <p>
+     * Percentage - "0.00%"
+     * </p>
+     * <p>
+     * Fraction - "# ?/?"
+     * </p>
+     * <p>
+     * Scientific - "0.00E+00"
+     * </p>
+     * <p>
+     * Accounting - "_-\"$\"* #,##0.00_-;-\"$\"* #,##0.00_-;_-\"$\"* \"-\"??_-;_-@_-"
+     * </p>
+     * <p>
+     * Custom with color - "[Red]-#,##0.0"
+     * </p>
+     * </p>
+     *
+     * @param value The format code applied to the X values.
+     */
     public void setFormatCode(String value) { mSeriesDataStore.setXFormatCode(value); }
 
     /// <summary>

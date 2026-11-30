@@ -7,20 +7,25 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Implement this interface if you want to control when certain <see cref="Revision"/> should be accepted/rejected
-/// or not by the <see cref="RevisionCollection.Accept"/>/<see cref="RevisionCollection.Reject"/> methods.
-/// </summary>
+/**
+ * Implement this interface if you want to control when certain {@link com.aspose.words.Revision} should be accepted/rejected or not by the {@link com.aspose.words.RevisionCollection#accept(com.aspose.words.IRevisionCriteria)}/ {@link com.aspose.words.RevisionCollection#reject(com.aspose.words.IRevisionCriteria)} methods.
+ */
 public interface IRevisionCriteria
 {
-    /// <summary>
-    /// Checks whether or not specified <paramref name="revision"/> matches criteria.
-    /// </summary>
-    /// <param name="revision">The <see cref="Revision"/> instance to match criteria.</param>
-    /// <returns><c>True</c> if the <paramref name="revision"/> matches criteria, otherwise <c>False</c>.</returns>
-    /// <remarks>
-    /// The method implementation should not accept/reject the revision or modify it in any way due to unexpected results.
-    /// </remarks>
+    /**
+     * Checks whether or not specified {@code revision} matches criteria.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The method implementation should not accept/reject the revision or modify it in any way due to unexpected results.
+     * </p>
+     *
+     * @param revision The {@link com.aspose.words.Revision} instance to match criteria.
+     * @return {@code True} if the {@code revision} matches criteria, otherwise {@code False}.
+     */
     public boolean isMatch(Revision revision) throws Exception;
 }
 

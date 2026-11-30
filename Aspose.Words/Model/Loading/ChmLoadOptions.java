@@ -6,15 +6,21 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Allows to specify additional options when loading CHM document into a <see cref="Document"/> object.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/specify-load-options/">Specify Load Options</a> documentation article.</para>
-/// </summary>
+/**
+ * Allows to specify additional options when loading CHM document into a {@link com.aspose.words.Document} object.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/specify-load-options/">
+ * Specify Load Options
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ChmLoadOptions extends LoadOptions
 {
-    /// <summary>
-    /// Initializes a new instance of this class with default values.
-    /// </summary>
+    /**
+     * Initializes a new instance of this class with default values.
+     */
     public ChmLoadOptions()
     {
         // Empty constructor.
@@ -57,23 +63,44 @@ public class ChmLoadOptions extends LoadOptions
         return settings;
     }
 
-    /// <summary>
-    /// The name of the CHM file.
-    /// Default value is <c>null</c>.
-    /// </summary>
-    /// <remarks>
-    /// <para>
-    /// CHM documents may contain links that reference the same document by file name. Aspose.Words supports such links
-    /// and normally uses <see cref="Document.OriginalFileName"/> to check whether the file referenced by a link
-    /// is the file that is being loaded. If a document is loaded from a stream, its original file name should be specified
-    /// explicitly via this property, since it cannot be determined automatically.
-    /// </para>
-    /// <para>
-    /// If a CHM document is loaded from a file and a non-null value for this property is specified, the value will take
-    /// priority over the actual name of the file stored in <see cref="Document.OriginalFileName"/>.
-    /// </para>
-    /// </remarks>
-    public String getOriginalFileName() { return mOriginalFileName; }; public void setOriginalFileName(String value) { mOriginalFileName = value; };
+    /**
+     * The name of the CHM file. Default value is {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * CHM documents may contain links that reference the same document by file name. Aspose.Words supports such links and normally uses {@link com.aspose.words.Document#getOriginalFileName()} to check whether the file referenced by a link is the file that is being loaded. If a document is loaded from a stream, its original file name should be specified explicitly via this property, since it cannot be determined automatically.
+     * </p>
+     * <p>
+     * If a CHM document is loaded from a file and a non-null value for this property is specified, the value will take priority over the actual name of the file stored in {@link com.aspose.words.Document#getOriginalFileName()}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
+    public String getOriginalFileName() { return mOriginalFileName; };
+    /**
+     * The name of the CHM file. Default value is {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * CHM documents may contain links that reference the same document by file name. Aspose.Words supports such links and normally uses {@link com.aspose.words.Document#getOriginalFileName()} to check whether the file referenced by a link is the file that is being loaded. If a document is loaded from a stream, its original file name should be specified explicitly via this property, since it cannot be determined automatically.
+     * </p>
+     * <p>
+     * If a CHM document is loaded from a file and a non-null value for this property is specified, the value will take priority over the actual name of the file stored in {@link com.aspose.words.Document#getOriginalFileName()}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
+    public void setOriginalFileName(String value) { mOriginalFileName = value; };
 
     private String mOriginalFileName;
 }

@@ -6,36 +6,36 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the type of the leader line displayed under the tab character.
-/// </summary>
+/**
+ * Specifies the type of the leader line displayed under the tab character.
+ */
 public /*enum*/ final class TabLeader
 {
     private TabLeader(){}
     
-    /// <summary>
-    /// No leader line is displayed.
-    /// </summary>
+    /**
+     * No leader line is displayed.
+     */
     public static final int NONE = 0;
-    /// <summary>
-    /// The leader line is made up from dots.
-    /// </summary>
+    /**
+     * The leader line is made up from dots.
+     */
     public static final int DOTS = 1;
-    /// <summary>
-    /// The leader line is made up from dashes.
-    /// </summary>
+    /**
+     * The leader line is made up from dashes.
+     */
     public static final int DASHES = 2;
-    /// <summary>
-    /// The leader line is a single line.
-    /// </summary>
+    /**
+     * The leader line is a single line.
+     */
     public static final int LINE = 3;
-    /// <summary>
-    /// The leader line is a single thick line.
-    /// </summary>
+    /**
+     * The leader line is a single thick line.
+     */
     public static final int HEAVY = 4;
-    /// <summary>
-    /// The leader line is made up from middle-dots.
-    /// </summary>
+    /**
+     * The leader line is made up from middle-dots.
+     */
     public static final int MIDDLE_DOT = 5;
     
     /// <summary>

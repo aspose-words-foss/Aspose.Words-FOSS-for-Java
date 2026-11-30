@@ -7,29 +7,31 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies line cap style.
-/// </summary>
-/// <seealso cref="Stroke.EndCap"/>
+/**
+ * Specifies line cap style.
+ *
+ * @see com.aspose.words.Stroke#getEndCap()
+ * @see com.aspose.words.Stroke#setEndCap(int)
+ */
 public /*enum*/ final class EndCap
 {
     private EndCap(){}
     
-    /// <summary>
-    /// Rounded ends.
-    /// </summary>
+    /**
+     * Rounded ends.
+     */
     public static final int ROUND = 0;
-    /// <summary>
-    /// Square protrudes by half line width.
-    /// </summary>
+    /**
+     * Square protrudes by half line width.
+     */
     public static final int SQUARE = 1;
-    /// <summary>
-    /// Line ends at end point.
-    /// </summary>
+    /**
+     * Line ends at end point.
+     */
     public static final int FLAT = 2;
-    /// <summary>
-    /// Default value is <see cref="Flat"/>.
-    /// </summary>
+    /**
+     * Default value is {@link com.aspose.words.EndCap#FLAT}.
+     */
     public static final int DEFAULT = FLAT;
     
     /// <summary>

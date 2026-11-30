@@ -6,29 +6,31 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how headers and footers are exported to HTML, MHTML or EPUB.
-/// </summary>
-/// <seealso cref="HtmlSaveOptions.ExportHeadersFootersMode"/>
+/**
+ * Specifies how headers and footers are exported to HTML, MHTML or EPUB.
+ *
+ * @see com.aspose.words.HtmlSaveOptions#getExportHeadersFootersMode()
+ * @see com.aspose.words.HtmlSaveOptions#setExportHeadersFootersMode(int)
+ */
 public /*enum*/ final class ExportHeadersFootersMode
 {
     private ExportHeadersFootersMode(){}
     
-    /// <summary>
-    /// Headers and footers are not exported.
-    /// </summary>
+    /**
+     * Headers and footers are not exported.
+     */
     public static final int NONE = 0;
-    /// <summary>
-    /// Primary headers and footers are exported at the beginning and the end of each section.
-    /// </summary>
+    /**
+     * Primary headers and footers are exported at the beginning and the end of each section.
+     */
     public static final int PER_SECTION = 1;
-    /// <summary>
-    /// Primary header of the first section is exported at the beginning of the document and primary footer is at the end.
-    /// </summary>
+    /**
+     * Primary header of the first section is exported at the beginning of the document and primary footer is at the end.
+     */
     public static final int FIRST_SECTION_HEADER_LAST_SECTION_FOOTER = 2;
-    /// <summary>
-    /// First page header and footer are exported at the beginning and the end of each section.
-    /// </summary>
+    /**
+     * First page header and footer are exported at the beginning and the end of each section.
+     */
     public static final int FIRST_PAGE_HEADER_FOOTER_PER_SECTION = 3;
     
     /// <summary>

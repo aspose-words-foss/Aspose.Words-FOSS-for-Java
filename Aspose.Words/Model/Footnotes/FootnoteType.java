@@ -6,27 +6,32 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies whether this is a footnote or an endnote.
-/// </summary>
-/// <remarks>
-/// <para>Both footnotes and endnotes are represented by objects by the <see cref="Footnote"/>
-/// class. Use <see cref="Aspose.Words.Notes.Footnote.FootnoteType"/> to distinguish between footnotes 
-/// and endnotes.</para>
-///
-/// <seealso cref="Footnote"/>
-/// </remarks>
+/**
+ * Specifies whether this is a footnote or an endnote.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Both footnotes and endnotes are represented by objects by the {@link com.aspose.words.FootnoteType#FOOTNOTE} class. Use {@link com.aspose.words.Footnote#getFootnoteType()} to distinguish between footnotes and endnotes.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.FootnoteType#FOOTNOTE
+ */
 public /*enum*/ final class FootnoteType
 {
     private FootnoteType(){}
     
-    /// <summary>
-    /// The object is a footnote.
-    /// </summary>
+    /**
+     * The object is a footnote.
+     */
     public static final int FOOTNOTE = 0;
-    /// <summary>
-    /// The object is an endnote.
-    /// </summary>
+    /**
+     * The object is an endnote.
+     */
     public static final int ENDNOTE = 1;
     
     /// <summary>

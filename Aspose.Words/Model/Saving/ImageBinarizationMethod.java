@@ -6,20 +6,20 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the method used to binarize image.
-/// </summary>
+/**
+ * Specifies the method used to binarize image.
+ */
 public /*enum*/ final class ImageBinarizationMethod
 {
     private ImageBinarizationMethod(){}
     
-    /// <summary>
-    /// Specifies threshold method.
-    /// </summary>
+    /**
+     * Specifies threshold method.
+     */
     public static final int THRESHOLD = 0;
-    /// <summary>
-    /// Specifies dithering using Floyd-Steinberg error diffusion method.
-    /// </summary>
+    /**
+     * Specifies dithering using Floyd-Steinberg error diffusion method.
+     */
     public static final int FLOYD_STEINBERG_DITHERING = 1;
     
     /// <summary>

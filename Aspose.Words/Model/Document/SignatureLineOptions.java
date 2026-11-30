@@ -6,38 +6,68 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Allows to specify options for signature line being inserted. Used in <see cref="DocumentBuilder"/>.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-digital-signatures/">Work with Digital Signatures</a> documentation article.</para>
-/// </summary>
+/**
+ * Allows to specify options for signature line being inserted. Used in {@link com.aspose.words.DocumentBuilder}.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-digital-signatures/">
+ * Work with Digital Signatures
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class SignatureLineOptions
 {
-    /// <summary>
-    /// Gets or sets suggested signer of the signature line.
-    /// Default value for this property is <b>empty string</b><ms> (<see cref="string.Empty"/>)</ms>.
-    /// </summary>
+    /**
+     * Gets suggested signer of the signature line. Default value for this property is <b>empty string</b>.
+     *
+     * @return Suggested signer of the signature line.
+     */
     public String getSigner() { return mSigner; }
+    /**
+     * Sets suggested signer of the signature line. Default value for this property is <b>empty string</b>.
+     *
+     * @param value Suggested signer of the signature line.
+     */
     public void setSigner(String value) { mSigner = value; }
 
-    /// <summary>
-    /// Gets or sets suggested signer's title.
-    /// Default value for this property is <b>empty string</b><ms> (<see cref="string.Empty"/>)</ms>.
-    /// </summary>
+    /**
+     * Gets suggested signer's title. Default value for this property is <b>empty string</b>.
+     *
+     * @return Suggested signer's title.
+     */
     public String getSignerTitle() { return mSignerTitle; }
+    /**
+     * Sets suggested signer's title. Default value for this property is <b>empty string</b>.
+     *
+     * @param value Suggested signer's title.
+     */
     public void setSignerTitle(String value) { mSignerTitle = value; }
 
-    /// <summary>
-    /// Gets or sets suggested signer's e-mail address.
-    /// Default value for this property is <b>empty string</b><ms> (<see cref="string.Empty"/>)</ms>.
-    /// </summary>
+    /**
+     * Gets suggested signer's e-mail address. Default value for this property is <b>empty string</b>.
+     *
+     * @return Suggested signer's e-mail address.
+     */
     public String getEmail() { return mEmail; }
+    /**
+     * Sets suggested signer's e-mail address. Default value for this property is <b>empty string</b>.
+     *
+     * @param value Suggested signer's e-mail address.
+     */
     public void setEmail(String value) { mEmail = value; }
 
-    /// <summary>
-    /// Gets or sets a value indicating that default instructions is shown in the Sign dialog.
-    /// Default value for this property is <c>true</c>.
-    /// </summary>
+    /**
+     * Gets a value indicating that default instructions is shown in the Sign dialog. Default value for this property is {@code true}.
+     *
+     * @return A value indicating that default instructions is shown in the Sign dialog.
+     */
     public boolean getDefaultInstructions() { return mDefaultInstructions; }
+    /**
+     * Sets a value indicating that default instructions is shown in the Sign dialog. Default value for this property is {@code true}.
+     *
+     * @param value A value indicating that default instructions is shown in the Sign dialog.
+     */
     public void setDefaultInstructions(boolean value)
     {
         mDefaultInstructions = value;
@@ -45,25 +75,43 @@ public class SignatureLineOptions
             mInstructions = "";
     }
 
-    /// <summary>
-    /// Gets or sets instructions to the signer that are displayed on signing the signature line.
-    /// Default value for this property is <b>empty string</b><ms> (<see cref="string.Empty"/>)</ms>.
-    /// </summary>
+    /**
+     * Gets instructions to the signer that are displayed on signing the signature line. Default value for this property is <b>empty string</b>.
+     *
+     * @return Instructions to the signer that are displayed on signing the signature line.
+     */
     public String getInstructions() { return mInstructions; }
+    /**
+     * Sets instructions to the signer that are displayed on signing the signature line. Default value for this property is <b>empty string</b>.
+     *
+     * @param value Instructions to the signer that are displayed on signing the signature line.
+     */
     public void setInstructions(String value) { mInstructions = value; }
 
-    /// <summary>
-    /// Gets or sets a value indicating that the signer can add comments in the Sign dialog.
-    /// Default value for this property is <c>false</c>.
-    /// </summary>
+    /**
+     * Gets a value indicating that the signer can add comments in the Sign dialog. Default value for this property is {@code false}.
+     *
+     * @return A value indicating that the signer can add comments in the Sign dialog.
+     */
     public boolean getAllowComments() { return mAllowComments; }
+    /**
+     * Sets a value indicating that the signer can add comments in the Sign dialog. Default value for this property is {@code false}.
+     *
+     * @param value A value indicating that the signer can add comments in the Sign dialog.
+     */
     public void setAllowComments(boolean value) { mAllowComments = value; }
 
-    /// <summary>
-    /// Gets or sets a value indicating that sign date is shown in the signature line.
-    /// Default value for this property is <c>true</c>.
-    /// </summary>
+    /**
+     * Gets a value indicating that sign date is shown in the signature line. Default value for this property is {@code true}.
+     *
+     * @return A value indicating that sign date is shown in the signature line.
+     */
     public boolean getShowDate() { return mShowDate; }
+    /**
+     * Sets a value indicating that sign date is shown in the signature line. Default value for this property is {@code true}.
+     *
+     * @param value A value indicating that sign date is shown in the signature line.
+     */
     public void setShowDate(boolean value) { mShowDate = value; }
 
     private String mSigner = "";

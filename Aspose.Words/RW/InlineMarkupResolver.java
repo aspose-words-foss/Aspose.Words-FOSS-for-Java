@@ -12,7 +12,7 @@ import com.aspose.Debug;
 import java.util.ArrayList;
 import com.aspose.DictionaryExtension;
 import com.aspose.ms.System.Collections.msDictionary;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -577,12 +577,12 @@ class InlineMarkupResolver
     /// <summary>
     /// The map of the nodes and paragraphs which have to be moved after these nodes.
     /// </summary>
-    private /*final*/ HashMap<Node, ArrayList<Node>> mParasToAppend = new HashMap<Node, ArrayList<Node>>();
+    private /*final*/ LinkedHashMap<Node, ArrayList<Node>> mParasToAppend = new LinkedHashMap<Node, ArrayList<Node>>();
 
     /// <summary>
     /// The map of paragraphs which have to be moved to a new positions and parents.
     /// </summary>
-    private /*final*/ HashMap<Node, CompositeNode> mParasToAppendParents = new HashMap<Node, CompositeNode>();
+    private /*final*/ LinkedHashMap<Node, CompositeNode> mParasToAppendParents = new LinkedHashMap<Node, CompositeNode>();
 
     /// <summary>
     /// Stores unresolved child nodes of inline SDT's. Keys are inline SDT's and values are 
@@ -591,13 +591,13 @@ class InlineMarkupResolver
     /// <remarks>
     /// Keys of inline SDT's retrieves while iterating through <see cref="mInlineSequence"/>.
     /// </remarks>
-    private /*final*/ HashMap<Node, ArrayList<Node>> mInlinePendingTable =
-        new HashMap<Node, ArrayList<Node>>();
+    private /*final*/ LinkedHashMap<Node, ArrayList<Node>> mInlinePendingTable =
+        new LinkedHashMap<Node, ArrayList<Node>>();
 
     /// <summary>
     /// Stores composite nodes from  <see cref="mInlineSequence"/> and parents map. 
     /// </summary>
-    private /*final*/ HashMap<Node, CompositeNode> mBlockLevelParents =
-        new HashMap<Node, CompositeNode>();
+    private /*final*/ LinkedHashMap<Node, CompositeNode> mBlockLevelParents =
+        new LinkedHashMap<Node, CompositeNode>();
 }
 

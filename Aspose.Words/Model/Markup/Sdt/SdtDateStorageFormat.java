@@ -6,31 +6,31 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how the date for a date SDT is stored/retrieved when the SDT is bound to an XML node in the document's data store.
-/// </summary>
+/**
+ * Specifies how the date for a date SDT is stored/retrieved when the SDT is bound to an XML node in the document's data store.
+ */
 public /*enum*/ final class SdtDateStorageFormat
 {
     private SdtDateStorageFormat(){}
     
-    /// <summary>
-    /// The date value for a date SDT is stored as a date in the standard XML Schema Date format.
-    /// </summary>
+    /**
+     * The date value for a date SDT is stored as a date in the standard XML Schema Date format.
+     */
     public static final int DATE = 0;
 
-    /// <summary>
-    /// The date value for a date SDT is stored as a date in the standard XML Schema DateTime format.
-    /// </summary>
+    /**
+     * The date value for a date SDT is stored as a date in the standard XML Schema DateTime format.
+     */
     public static final int DATE_TIME = 1; 
     
-    /// <summary>
-    ///  The date value for a date SDT is stored as text. 
-    /// </summary>
+    /**
+     * The date value for a date SDT is stored as text.
+     */
     public static final int TEXT = 2;
 
-    /// <summary>
-    /// Defaults to <see cref="DateTime"/>
-    /// </summary>
+    /**
+     * Defaults to {@link com.aspose.words.SdtDateStorageFormat#DATE_TIME}
+     */
     public static final int DEFAULT = DATE_TIME;
     
     /// <summary>

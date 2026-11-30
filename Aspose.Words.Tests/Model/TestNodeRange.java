@@ -325,7 +325,7 @@ public class TestNodeRange
     }
 
     /// <summary>
-    /// Relates to WORDSNET-16667 Checks that Range is updating in real-time.
+    /// Relates to WORDSNET-16667. Checks that Range is updating in real-time.
     /// </summary>
     @Test
     public void testJira16667() throws Exception

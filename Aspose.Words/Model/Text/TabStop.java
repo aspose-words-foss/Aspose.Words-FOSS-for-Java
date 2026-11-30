@@ -10,24 +10,34 @@ import com.aspose.ms.System.msNumber;
 import com.aspose.Debug;
 
 
-/// <summary>
-/// Represents a single custom tab stop. The <see cref="TabStop"/> object is a member of the
-/// <see cref="TabStopCollection"/> collection.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/aspose-words-document-object-model/">Aspose.Words Document Object Model (DOM)</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>Normally, a tab stop specifies a position where a tab stop exists. But because
-/// tab stops can be inherited from parent styles, it might be needed for the child object
-/// to define explicitly that there is no tab stop at a given position. To clear
-/// an inherited tab stop at a given position, create a <see cref="TabStop"/> object and set
-/// <see cref="Alignment"/> to <see cref="TabAlignment.Clear"/>.</p>
-///
-/// <p>For more information see <see cref="TabStopCollection"/>.</p>
-///
-/// <seealso cref="ParagraphFormat"/>
-/// <seealso cref="TabStopCollection"/>
-/// <seealso cref="Aspose.Words.Document.DefaultTabStop"/>
-/// </remarks>
+/**
+ * Represents a single custom tab stop. The {@link com.aspose.words.TabStop} object is a member of the {@link com.aspose.words.TabStopCollection} collection.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/aspose-words-document-object-model/">
+ * Aspose.Words Document Object Model (DOM)
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Normally, a tab stop specifies a position where a tab stop exists. But because tab stops can be inherited from parent styles, it might be needed for the child object to define explicitly that there is no tab stop at a given position. To clear an inherited tab stop at a given position, create a {@link com.aspose.words.TabStop} object and set {@link com.aspose.words.TabStop#getAlignment()} / {@link com.aspose.words.TabStop#setAlignment(int)} to {@link com.aspose.words.TabAlignment#CLEAR}.
+ * </p>
+ * <p>
+ * For more information see {@link com.aspose.words.TabStopCollection}.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.ParagraphFormat
+ * @see com.aspose.words.TabStopCollection
+ * @see com.aspose.words.Document#getDefaultTabStop()
+ * @see com.aspose.words.Document#setDefaultTabStop(double)
+ */
 public final class TabStop implements Cloneable
 {
     /// <summary>
@@ -37,23 +47,22 @@ public final class TabStop implements Cloneable
     {
     }
 
-    /// <summary>
-    /// Initializes a new instance of this class.
-    /// </summary>
+    /**
+     * Initializes a new instance of this class.
+     */
     public TabStop(double position)
     {
     	this(position, TabAlignment.LEFT, TabLeader.NONE);
 	
     }
 
-    /// <summary>
-    /// Initializes a new instance of this class.
-    /// </summary>
-    /// <param name="position">The position of the tab stop in points.</param>
-    /// <param name="alignment">A <see cref="TabAlignment"/> value that
-    /// specifies the alignment of text at this tab stop.</param>
-    /// <param name="leader">A <see cref="TabLeader"/> value that specifies
-    /// the type of the leader line displayed under the tab character.</param>
+    /**
+     * Initializes a new instance of this class.
+     *
+     * @param position The position of the tab stop in points.
+     * @param alignment A {@link com.aspose.words.TabAlignment} value that specifies the alignment of text at this tab stop. The value must be one of {@link com.aspose.words.TabAlignment} constants.
+     * @param leader A {@link com.aspose.words.TabLeader} value that specifies the type of the leader line displayed under the tab character. The value must be one of {@link com.aspose.words.TabLeader} constants.
+     */
     public TabStop(double position, /*TabAlignment*/int alignment, /*TabLeader*/int leader)
     {
     	this(ConvertUtilCore.pointToTwip(position), alignment, leader);
@@ -88,9 +97,9 @@ public final class TabStop implements Cloneable
         return (TabStop)memberwiseClone();
     }
 
-    /// <summary>
-    /// Compares with the specified <see cref="TabStop"/>.
-    /// </summary>
+    /**
+     * Compares with the specified {@link com.aspose.words.TabStop}.
+     */
     public boolean equals(TabStop rhs)
     {
         return
@@ -101,10 +110,9 @@ public final class TabStop implements Cloneable
             (mUndocumented40 == rhs.mUndocumented40);
     }
 
-    /// <summary>
-    /// Calculates hash code for this object.
-    /// </summary>
-    /// <javaName>int hashCode()</javaName>
+    /**
+     * Calculates hash code for this object.
+     */
     public /*override*/ int hashCode()
     {
         int hashCode = (/*int.hashCode()*/mPositionTwips);
@@ -115,32 +123,50 @@ public final class TabStop implements Cloneable
         return hashCode;
     }
 
-    /// <summary>
-    /// Gets the position of the tab stop in points.
-    /// </summary>
+    /**
+     * Gets the position of the tab stop in points.
+     *
+     * @return The position of the tab stop in points.
+     */
     public double getPosition() { return ConvertUtilCore.twipToPoint(mPositionTwips); }
 
-    /// <summary>
-    /// Gets or sets the alignment of text at this tab stop.
-    /// </summary>
+    /**
+     * Gets the alignment of text at this tab stop.
+     *
+     * @return The alignment of text at this tab stop. The returned value is one of {@link com.aspose.words.TabAlignment} constants.
+     */
     public /*TabAlignment*/int getAlignment() { return mAlignment; }
+    /**
+     * Sets the alignment of text at this tab stop.
+     *
+     * @param value The alignment of text at this tab stop. The value must be one of {@link com.aspose.words.TabAlignment} constants.
+     */
     public void setAlignment(/*TabAlignment*/int value)
     {
         mAlignment = value;
     }
 
-    /// <summary>
-    /// Gets or sets the type of the leader line displayed under the tab character.
-    /// </summary>
+    /**
+     * Gets the type of the leader line displayed under the tab character.
+     *
+     * @return The type of the leader line displayed under the tab character. The returned value is one of {@link com.aspose.words.TabLeader} constants.
+     */
     public /*TabLeader*/int getLeader() { return mLeader; }
+    /**
+     * Sets the type of the leader line displayed under the tab character.
+     *
+     * @param value The type of the leader line displayed under the tab character. The value must be one of {@link com.aspose.words.TabLeader} constants.
+     */
     public void setLeader(/*TabLeader*/int value)
     {
         mLeader = value;
     }
 
-    /// <summary>
-    /// Returns <c>true</c> if this tab stop clears any existing tab stops in this position.
-    /// </summary>
+    /**
+     * Returns {@code true} if this tab stop clears any existing tab stops in this position.
+     *
+     * @return {@code true} if this tab stop clears any existing tab stops in this position.
+     */
     public boolean isClear() { return mAlignment == TabAlignment.CLEAR; }
 
     int getPositionTwips() { return mPositionTwips; }

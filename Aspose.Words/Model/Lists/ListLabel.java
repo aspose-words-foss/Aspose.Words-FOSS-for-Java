@@ -9,21 +9,16 @@ import com.aspose.ms.System.ms;
 import com.aspose.ArrayUtil;
 
 
-/// <summary>
-/// Defines properties specific to a list label.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-lists/">Working with Lists</a> documentation article.</para>
-/// </summary>
-/// <dev>
-/// <para>Implements <see cref="IRunAttrSource" /> interface treating list level direct formatting
-/// as direct run attributes since they take priority over the other sources.</para>
-/// <para><see cref="ListLabel"/> contains the most common textual representation of the list label
-/// in its <see cref="LabelString"/> property.</para>
-/// <para>There are some classes which need different textual representation of list labels. Use
-/// <see cref="ListLabel"/>'s property <see cref="NumberState"/> which introduced to provide enough information
-/// to build custom labels from the inside of such classes.</para>
-/// <para>Both <see cref="LabelString"/> and <see cref="NumberState"/> are updated
-/// by <see cref="Document.UpdateListLabels"/>.</para>
-/// </dev>
+/**
+ * Defines properties specific to a list label.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-lists/">
+ * Working with Lists
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ListLabel implements IRunAttrSource
 {
     /// <summary>
@@ -72,9 +67,11 @@ public class ListLabel implements IRunAttrSource
     /// </remarks>
     ListNumberState getNumberStateFinal() { return mNumberStateFinal; }
 
-    /// <summary>
-    /// Gets the list label font.
-    /// </summary>
+    /**
+     * Gets the list label font.
+     *
+     * @return The list label font.
+     */
     public Font getFont()
     {
         if (mFont == null)
@@ -117,9 +114,11 @@ public class ListLabel implements IRunAttrSource
 
     String[] getLabelArabicNumbersFinal() { return mLabelArabicNumbersFinal; }
 
-    /// <summary>
-    /// Gets a string representation of list label.
-    /// </summary>
+    /**
+     * Gets a string representation of list label.
+     *
+     * @return A string representation of list label.
+     */
     public String getLabelString()
     {
         Document doc = ms.as(mPara.getDocument(), Document.class);
@@ -130,12 +129,19 @@ public class ListLabel implements IRunAttrSource
         return getLabelStringOriginal();
     }
 
-    /// <summary>
-    /// Gets a numeric value for this label.
-    /// </summary>
-    /// <remarks>
-    /// Use the <see cref="Document.UpdateListLabels"/> method to update the value of this property.
-    /// </remarks>
+    /**
+     * Gets a numeric value for this label.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Use the {@link com.aspose.words.Document#updateListLabels()} method to update the value of this property.
+     * </p>
+     *
+     * @return A numeric value for this label.
+     */
     public int getLabelValue() { return (mNumberStateOriginal == null) ? 0 : mNumberStateOriginal.getNumber(); }
 
     /// <summary>
@@ -180,12 +186,20 @@ public class ListLabel implements IRunAttrSource
 
     //>>>>>>>> #region  IRunAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key)
     {
         return ((IRunAttrSource)this).getDirectRunAttr(key, RevisionsView.ORIGINAL);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key, /*RevisionsView*/int revisionsView)
     {
@@ -193,15 +207,16 @@ public class ListLabel implements IRunAttrSource
         return (listLevel != null) ? listLevel.getRunPr().get(key) : null;
     }
 
-    /// <summary>
-    /// Performs the bottom-up single attribute resolution.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/fetchInheritedRunAttr(int key)
     {
         // RK This looks like needs rethought and simplification.
 
-        // WORDSNET-3944 Label font does not match in DOC and PDF.
+        // FIX 3944 - Label font does not match in DOC and PDF.
         // RK I don't fully understand the algorithm to resolve this attribute in MS Word,
         // just trying to do what MS Word seems to do.
 
@@ -236,11 +251,11 @@ public class ListLabel implements IRunAttrSource
         }
 
         // 2. If the attribute is not obtained above, get it from the paragraph style.
-        // Here we have some problem with attribute resolution. WORDSNET-9953.
-        // WORDSNET-10833 The problem occurred because paragraph style is list style and does not have Font.
+        // Here we have some problem with attribute resolution. See #9953.
+        // FIX 10833. The problem occurred because paragraph style is list style and does not have Font.
         if (mPara.getParagraphStyle().getFont() != null)
         {
-            // WORDSNET-15348 It seems that the underline attribute is never applied from the paragraph to the list label.
+            // FIX 15348 - It seems that the underline attribute is never applied from the paragraph to the list label.
             if (key != FontAttr.UNDERLINE)
                 return mPara.getParagraphStyle().getFont().fetchAttr(key);
         }
@@ -254,6 +269,10 @@ public class ListLabel implements IRunAttrSource
         return mPara.getDocument().getStyles().getByStyleIdentifier(StyleIdentifier.NORMAL).getFont().fetchAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/setRunAttr(int key, Object value)
     {
@@ -264,6 +283,10 @@ public class ListLabel implements IRunAttrSource
             throwCannotChangeException();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/removeRunAttr(int key)
     {
@@ -274,6 +297,10 @@ public class ListLabel implements IRunAttrSource
             throwCannotChangeException();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/clearRunAttrs()
     {
@@ -309,7 +336,7 @@ public class ListLabel implements IRunAttrSource
         // DM Neither should Hidden.
         result.remove(FontAttr.HIDDEN);
 
-        // WORDSNET-6782 List labels ignore shading.
+        // FIX 6782 List labels ignore shading.
         result.remove(FontAttr.SHADING);
 
         // expandListLevelFormatting is false when GetExpandedRunPr() is called for list label separators.
@@ -335,7 +362,7 @@ public class ListLabel implements IRunAttrSource
 
             if (listLevel.getRunPr().contains(FontAttr.ISTD))
             {
-                // WORDSNET-14864 Word takes font size from Normal style if Istd present in level properties.
+                // FIX 14864. Word takes font size from Normal style if Istd present in level properties.
                 Style styleNormal = mPara.getDocument().getStyles().getBySti(StyleIdentifier.NORMAL, false);
 
                 if (styleNormal != null)

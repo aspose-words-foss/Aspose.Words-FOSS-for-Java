@@ -116,7 +116,7 @@ public /*static*/ class NumberConverterCore
             case NumberStyleCore.NONE:
                 return "";
             case NumberStyleCore.THAI_LETTER:
-                // WORDSNET-16501 Process "ThaiLetter" number style.
+                // FIX 16501 - Process "ThaiLetter" number style.
                 return toLowercaseLetter(value, Language.THAI);
             case NumberStyleCore.VIET_CARDINAL_TEXT:
                 return VietnameseNumber.toVietnameseCardinal(value);
@@ -160,7 +160,7 @@ public /*static*/ class NumberConverterCore
     /// </summary>
     public static int parseExcelColumnName(String text)
     {
-        // WORDSNET-6456 Instead of throwing exception we return a negative value as error indication.
+        // FIX 6456: Instead of throwing exception we return a negative value as error indication.
         // This is needed to mimic Word's behavior.
         if (!StringUtil.hasChars(text) || (text.length() > MAX_EXCEL_COLUMN_NAME_LENGTH))
             return INVALID_COLUMN_INDEX;
@@ -188,7 +188,7 @@ public /*static*/ class NumberConverterCore
     /// </summary>
     public static String toExcelColumnName(int value)
     {
-        // WORDSNET-6456 Instead of throwing an exception, we return a null, and process it in the appropriate places.
+        // FIX 6456: Instead of throwing an exception, we return a null, and process it in the appropriate places.
         // This is needed to mimic Word's behavior.
         if (value < 0)
             return null;
@@ -327,7 +327,7 @@ public /*static*/ class NumberConverterCore
     ///  </summary>
     private static String toAlphabetCore(long value, String alphabet)
     {
-        // WORDSNET-5451 Do not throw here but simply return an empty string.
+        // FIX 5451 Do not throw here but simply return an empty string.
         if (value < 1)
             return "";
 

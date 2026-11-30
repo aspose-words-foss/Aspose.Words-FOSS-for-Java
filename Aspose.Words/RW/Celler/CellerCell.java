@@ -5,6 +5,7 @@ package com.aspose.words;
 
 // ********* THIS FILE IS AUTO PORTED *********
 
+import com.aspose.IntToObjDictionary;
 
 
 /// <summary>
@@ -19,6 +20,7 @@ class CellerCell
     {
         mCellPr = cellPr;
         mCellNode = cellNode;
+        mEffectiveBorders = new IntToObjDictionary<Border>();
     }
 
     /// <summary>
@@ -63,6 +65,16 @@ class CellerCell
         return new CellerCell(new CellPr(), null);
     }
 
+    Border getEffectiveBorder(int key)
+    {
+        return mEffectiveBorders.get(key);
+    }
+
+    void setEffectiveBorder(int key, Border value)
+    {
+        mEffectiveBorders.set(key, value);
+    }
+
     CellPr getCellPr() { return mCellPr; }
 
     Cell getCellNode() { return mCellNode; }
@@ -89,5 +101,16 @@ class CellerCell
     private int mRowSpan = 1;
     private int mUnmergedRowSpan = 1;
     private /*final*/ Cell mCellNode;
+
+    /// <summary>
+    /// Stores effective borders of the cell. 
+    /// </summary>
+    /// <remarks>
+    /// An effective border is either specified directly on the cell itself or is taken from the table style.
+    /// An effective border instance is always a direct instance, which means that its "is inherited" flag is not set.
+    /// 
+    /// This dictionary maps border <see cref="CellAttr"/> keys to <see cref="Border"/> instances.
+    /// </remarks>
+    private /*final*/ IntToObjDictionary<Border> mEffectiveBorders;
 }
 

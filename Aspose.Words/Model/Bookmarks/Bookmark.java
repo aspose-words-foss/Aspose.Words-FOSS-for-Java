@@ -12,14 +12,26 @@ import com.aspose.ms.System.msString;
 import com.aspose.StringUtil;
 
 
-/// <summary>
-/// Represents a single bookmark.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-bookmarks/">Working with Bookmarks</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p><see cref="Bookmark"/> is a "facade" object that encapsulates two nodes <see cref="BookmarkStart"/>
-/// and <see cref="BookmarkEnd"/> in a document tree and allows to work with a bookmark as a single object.</p>
-/// </remarks>
+/**
+ * Represents a single bookmark.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-bookmarks/">
+ * Working with Bookmarks
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * {@link com.aspose.words.Bookmark} is a "facade" object that encapsulates two nodes {@link com.aspose.words.Bookmark#getBookmarkStart()} and {@link com.aspose.words.Bookmark#getBookmarkEnd()} in a document tree and allows to work with a bookmark as a single object.
+ * </p>
+ * </p>
+ */
 public class Bookmark
 {
     /// <summary>
@@ -42,14 +54,33 @@ public class Bookmark
         mBookmarkEnd = bookmarkEnd;
     }
 
-    /// <summary>
-    /// Gets or sets the name of the bookmark.
-    /// </summary>
-    /// <remarks>
-    /// Note that if you change the name of a bookmark to a name that already exists in the document,
-    /// no error will be given and only the first bookmark will be stored when you save the document.
-    /// </remarks>
+    /**
+     * Gets the name of the bookmark.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Note that if you change the name of a bookmark to a name that already exists in the document, no error will be given and only the first bookmark will be stored when you save the document.
+     * </p>
+     *
+     * @return The name of the bookmark.
+     */
     public String getName() { return getBookmarkStart().getName(); }
+    /**
+     * Sets the name of the bookmark.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Note that if you change the name of a bookmark to a name that already exists in the document, no error will be given and only the first bookmark will be stored when you save the document.
+     * </p>
+     *
+     * @param value The name of the bookmark.
+     */
     public void setName(String value) throws Exception
     {
         ArgumentUtil.checkNotNull(value, "value");
@@ -59,13 +90,20 @@ public class Bookmark
         getBookmarkStart().setNameInternal(value);
     }
 
-    /// <summary>
-    /// Gets or sets the text enclosed in the bookmark.
-    /// </summary>
+    /**
+     * Gets the text enclosed in the bookmark.
+     *
+     * @return The text enclosed in the bookmark.
+     */
     public String getText() throws Exception
     {
         return getText(false);
     }
+    /**
+     * Sets the text enclosed in the bookmark.
+     *
+     * @param value The text enclosed in the bookmark.
+     */
     public void setText(String value) throws Exception
     {
         ArgumentUtil.checkNotNull(value, "value");
@@ -192,7 +230,7 @@ public class Bookmark
         // Word ignores end of cell character.
         text = text.replace(ControlChar.CELL, "");
 
-        // WORDSNET-24087 Take sibling Row as a parent in case when
+        // FIX 24087. Take sibling Row as a parent in case when
         // bookmark is placed just inside a Table to mimic Word.
         Row row = (getBookmarkStart().getParentNode().getNodeType() == NodeType.TABLE)
             ? (Row)getBookmarkStart().nextSiblingOfType(NodeType.ROW)
@@ -423,14 +461,18 @@ public class Bookmark
         return parentParagraph.getParagraphBreakRunPr();
     }
 
-    /// <summary>
-    /// Gets the node that represents the start of the bookmark.
-    /// </summary>
+    /**
+     * Gets the node that represents the start of the bookmark.
+     *
+     * @return The node that represents the start of the bookmark.
+     */
     public BookmarkStart getBookmarkStart() { return mBookmarkStart; }
 
-    /// <summary>
-    /// Gets the node that represents the end of the bookmark.
-    /// </summary>
+    /**
+     * Gets the node that represents the end of the bookmark.
+     *
+     * @return The node that represents the end of the bookmark.
+     */
     public BookmarkEnd getBookmarkEnd() throws Exception
     {
         if (mBookmarkEnd == null)
@@ -439,30 +481,46 @@ public class Bookmark
         return mBookmarkEnd;
     }
 
-    /// <summary>
-    /// Returns <c>true</c> if this bookmark is a table column bookmark.
-    /// </summary>
+    /**
+     * Returns {@code true} if this bookmark is a table column bookmark.
+     *
+     * @return {@code true} if this bookmark is a table column bookmark.
+     */
     public boolean isColumn() { return mBookmarkStart.isColumn(); }
 
-    /// <summary>
-    /// Gets the zero-based index of the first column of the table column range associated with the bookmark.
-    /// </summary>
-    /// <remarks>
-    /// Returns <b>-1</b> if this bookmark is not a table column bookmark.
-    /// </remarks>
+    /**
+     * Gets the zero-based index of the first column of the table column range associated with the bookmark.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Returns <b>-1</b> if this bookmark is not a table column bookmark.
+     * </p>
+     *
+     * @return The zero-based index of the first column of the table column range associated with the bookmark.
+     */
     public int getFirstColumn() { return mBookmarkStart.getFirstColumn(); }
 
-    /// <summary>
-    /// Gets the zero-based index of the last column of the table column range associated with the bookmark.
-    /// </summary>
-    /// <remarks>
-    /// Returns <b>-1</b> if this bookmark is not a table column bookmark.
-    /// </remarks>
+    /**
+     * Gets the zero-based index of the last column of the table column range associated with the bookmark.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Returns <b>-1</b> if this bookmark is not a table column bookmark.
+     * </p>
+     *
+     * @return The zero-based index of the last column of the table column range associated with the bookmark.
+     */
     public int getLastColumn() { return mBookmarkStart.getLastColumn(); }
 
-    /// <summary>
-    /// Removes the bookmark from the document. Does not remove text inside the bookmark.
-    /// </summary>
+    /**
+     * Removes the bookmark from the document. Does not remove text inside the bookmark.
+     */
     public void remove() throws Exception
     {
         getBookmarkEnd().remove();

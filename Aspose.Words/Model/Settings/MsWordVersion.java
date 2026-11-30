@@ -6,51 +6,51 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Allows Aspose.Wods to mimic MS Word version-specific application behavior.
-/// </summary>
+/**
+ * Allows Aspose.Wods to mimic MS Word version-specific application behavior.
+ */
 public /*enum*/ final class MsWordVersion
 {
     private MsWordVersion(){}
     
-    /// <summary>
-    /// Optimize Aspose.Words behavior to match MS Word 2000 version.
-    /// </summary>
+    /**
+     * Optimize Aspose.Words behavior to match MS Word 2000 version.
+     */
     public static final int WORD_2000 = 0;
 
-    /// <summary>
-    /// Optimize Aspose.Words behavior to match MS Word 2002 version.
-    /// </summary>
+    /**
+     * Optimize Aspose.Words behavior to match MS Word 2002 version.
+     */
     public static final int WORD_2002 = 1;
 
-    /// <summary>
-    /// Optimize Aspose.Words behavior to match MS Word 2003 version.
-    /// </summary>
+    /**
+     * Optimize Aspose.Words behavior to match MS Word 2003 version.
+     */
     public static final int WORD_2003 = 2;
 
-    /// <summary>
-    /// Optimize Aspose.Words behavior to match MS Word 2007 version.
-    /// </summary>
+    /**
+     * Optimize Aspose.Words behavior to match MS Word 2007 version.
+     */
     public static final int WORD_2007 = 3;
 
-    /// <summary>
-    /// Optimize Aspose.Words behavior to match MS Word 2010 version.
-    /// </summary>
+    /**
+     * Optimize Aspose.Words behavior to match MS Word 2010 version.
+     */
     public static final int WORD_2010 = 4;
 
-    /// <summary>
-    /// Optimize Aspose.Words behavior to match MS Word 2013 version.
-    /// </summary>
+    /**
+     * Optimize Aspose.Words behavior to match MS Word 2013 version.
+     */
     public static final int WORD_2013 = 5;
 
-    /// <summary>
-    /// Optimize Aspose.Words behavior to match MS Word 2016 version.
-    /// </summary>
+    /**
+     * Optimize Aspose.Words behavior to match MS Word 2016 version.
+     */
     public static final int WORD_2016 = 6;
 
-    /// <summary>
-    /// Optimize Aspose.Words behavior to match MS Word 2019 version.
-    /// </summary>
+    /**
+     * Optimize Aspose.Words behavior to match MS Word 2019 version.
+     */
     public static final int WORD_2019 = 7;
     
     /// <summary>

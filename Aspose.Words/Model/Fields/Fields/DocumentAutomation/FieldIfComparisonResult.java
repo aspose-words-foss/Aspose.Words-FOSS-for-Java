@@ -6,26 +6,26 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the result of the IF field condition evaluation.
-/// </summary>
+/**
+ * Specifies the result of the IF field condition evaluation.
+ */
 public /*enum*/ final class FieldIfComparisonResult
 {
     private FieldIfComparisonResult(){}
     
-    /// <summary>
-    /// There is an error in the condition.
-    /// </summary>
+    /**
+     * There is an error in the condition.
+     */
     public static final int ERROR = 0;
 
-    /// <summary>
-    /// The condition is <c>true</c>.
-    /// </summary>
+    /**
+     * The condition is {@code true}.
+     */
     public static final int TRUE = 1;
 
-    /// <summary>
-    /// The condition is <c>false</c>.
-    /// </summary>
+    /**
+     * The condition is {@code false}.
+     */
     public static final int FALSE = 2;
     
     /// <summary>

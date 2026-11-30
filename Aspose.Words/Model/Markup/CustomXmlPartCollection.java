@@ -15,34 +15,57 @@ import com.aspose.XmlUtilPal;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// Represents a collection of Custom XML Parts. The items are <see cref="CustomXmlPart"/> objects.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-content-control-sdt/">Structured Document Tags or Content Control</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>You do not normally need to create instances of this class. You can access custom XML data
-/// stored in a document via the <see cref="Document.CustomXmlParts"/> property.</para>
-///
-/// <seealso cref="CustomXmlPart"/>
-/// <seealso cref="Document.CustomXmlParts"/>
-/// </remarks>
+/**
+ * Represents a collection of Custom XML Parts. The items are {@link com.aspose.words.CustomXmlPart} objects.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-content-control-sdt/">
+ * Structured Document Tags or Content Control
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * You do not normally need to create instances of this class. You can access custom XML data stored in a document via the {@link com.aspose.words.Document#getCustomXmlParts()} / {@link com.aspose.words.Document#setCustomXmlParts(com.aspose.words.CustomXmlPartCollection)} property.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.CustomXmlPart
+ * @see com.aspose.words.Document#getCustomXmlParts()
+ * @see com.aspose.words.Document#setCustomXmlParts(com.aspose.words.CustomXmlPartCollection)
+ */
 public class CustomXmlPartCollection implements Iterable<CustomXmlPart>
 {
-    /// <summary>
-    /// Gets the number of elements contained in the collection.
-    /// </summary>
+    /**
+     * Gets the number of elements contained in the collection.
+     *
+     * @return The number of elements contained in the collection.
+     */
     public int getCount() { return mItems.size(); }
 
-    /// <summary>
-    /// Gets or sets an item at the specified index.
-    /// </summary>
-    /// <param name="index">Zero-based index of the item.</param>
+    /**
+     * Gets an item at the specified index.
+     *
+     * @param index Zero-based index of the item.
+     * @return An item at the specified index.
+     */
     public CustomXmlPart get(int index) { return mItems.get(index); }
+    /**
+     * Sets an item at the specified index.
+     *
+     * @param index Zero-based index of the item.
+     * @param value An item at the specified index.
+     */
     public void set(int index, CustomXmlPart value) { mItems.set(index, value); }
 
-    /// <summary>
-    /// Returns an <ms>enumerator</ms><java>iterator</java><cpp>enumerator</cpp> object that can be used to iterate over all items in the collection.
-    /// </summary>
+    /**
+     * Returns an iterator object that can be used to iterate over all items in the collection.
+     */
     public Iterator<CustomXmlPart> iterator()
     {
         return mItems.iterator();
@@ -51,21 +74,23 @@ public class CustomXmlPartCollection implements Iterable<CustomXmlPart>
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    /// <summary>
-    /// Adds an item to the collection.
-    /// </summary>
-    /// <param name="part">The custom XML part to add.</param>
+    /**
+     * Adds an item to the collection.
+     *
+     * @param part The custom XML part to add.
+     */
     public void add(CustomXmlPart part)
     {
         msArrayList.add(mItems, part);
     }
 
-    /// <summary>
-    /// Creates a new XML part with the specified XML and adds it to the collection.
-    /// </summary>
-    /// <param name="id">Identifier of a new custom XML part.</param>
-    /// <param name="xml">XML data of the part.</param>
-    /// <returns>Created custom XML part.</returns>
+    /**
+     * Creates a new XML part with the specified XML and adds it to the collection.
+     *
+     * @param id Identifier of a new custom XML part.
+     * @param xml XML data of the part.
+     * @return Created custom XML part.
+     */
     public CustomXmlPart add(String id, String xml)
     {
         CustomXmlPart part = new CustomXmlPart();
@@ -76,29 +101,31 @@ public class CustomXmlPartCollection implements Iterable<CustomXmlPart>
         return part;
     }
 
-    /// <summary>
-    /// Removes an item at the specified index.
-    /// </summary>
-    /// <param name="index">The zero based index.</param>
+    /**
+     * Removes an item at the specified index.
+     *
+     * @param index The zero based index.
+     */
     public void removeAt(int index)
     {
         mItems.remove(index);
     }
 
-    /// <summary>
-    /// Removes all elements from the collection.
-    /// </summary>
+    /**
+     * Removes all elements from the collection.
+     */
     public void clear()
     {
         mItems.clear();
         setDataStoreRaw(null);
     }
 
-    /// <summary>
-    /// Finds and returns a custom XML part by its identifier.
-    /// </summary>
-    /// <param name="id">Case-sensitive string that identifies the custom XML part.</param>
-    /// <returns>Returns <c>null</c> if a custom XML part with the specified identifier is not found.</returns>
+    /**
+     * Finds and returns a custom XML part by its identifier.
+     *
+     * @param id Case-sensitive string that identifies the custom XML part.
+     * @return Returns {@code null} if a custom XML part with the specified identifier is not found.
+     */
     public CustomXmlPart getById(String id)
     {
         for (CustomXmlPart part : mItems)
@@ -110,9 +137,9 @@ public class CustomXmlPartCollection implements Iterable<CustomXmlPart>
         return null;
     }
 
-    /// <summary>
-    /// Makes a deep copy of this collection and its items.
-    /// </summary>
+    /**
+     * Makes a deep copy of this collection and its items.
+     */
     public CustomXmlPartCollection deepClone()
     {
         // We don't have derived classes therefore we can simply create a new object, don't memberwise clone.

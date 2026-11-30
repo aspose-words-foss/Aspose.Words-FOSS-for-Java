@@ -13,7 +13,7 @@ import com.aspose.ms.System.Text.msStringBuilder;
 import com.aspose.ms.System.msString;
 import com.aspose.ms.System.Xml.XmlNodeType;
 import com.aspose.Debug;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 
 
@@ -139,7 +139,7 @@ import com.aspose.ms.System.Collections.msDictionary;
             if (attributes.getLength() == 0)
                 return null;
 
-            HashMap<String, String> result = new HashMap<String, String>(attributes.getLength());
+            LinkedHashMap<String, String> result = new LinkedHashMap<String, String>(attributes.getLength());
 
             for (int i = 0; i < attributes.getLength(); i++)
                 msDictionary.add(result, attributes.item(i).getLocalName(), attributes.item(i).getNodeValue());

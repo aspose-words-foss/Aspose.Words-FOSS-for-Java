@@ -140,7 +140,7 @@ class DocxAnnotationReader
                     SectPr revPr = AttrCollectionExtension.deepClone(sectPr);
                     sectPr.clear();
 
-                    // WORDSNET-25040 Try to copy Word behavior and handle certain revised attributes.
+                    // FIX 25040. Try to copy Word behavior and handle certain revised attributes.
                     revPr.copyTo(sectPr, SectAttr.ORIENTATION);
                     revPr.copyTo(sectPr, SectAttr.PAGE_WIDTH);
                     revPr.copyTo(sectPr, SectAttr.PAGE_HEIGHT);
@@ -199,7 +199,7 @@ class DocxAnnotationReader
                 case /*"rPr"*/2:
                     mNrxAnnotationReader.readRunPr(reader, runPr, annotation);
                     break;
-                // WORDSNET-10596 <m:t> element inside <w:del> occurred.
+                // FIX 10596. <m:t> element inside <w:del> occurred.
                 case /*"t"*/3:
                     DocxReaderFactory.getRunReader().readText(reader, runPr);
                     break;

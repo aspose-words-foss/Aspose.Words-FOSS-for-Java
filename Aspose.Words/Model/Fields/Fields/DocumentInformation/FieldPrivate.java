@@ -6,14 +6,24 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Implements the PRIVATE field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Provides a private storage area. This field is used to store data for documents converted from other
-/// file formats.
-/// </remarks>
+/**
+ * Implements the PRIVATE field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Provides a private storage area. This field is used to store data for documents converted from other file formats.
+ * </p>
+ */
 public class FieldPrivate extends Field
 {
 }

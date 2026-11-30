@@ -341,7 +341,7 @@ public class TestNodeCollection
 
 
     /// <summary>
-    /// WORDSNET-6825 Check removing the current node inside 'foreach' over NodeCollection.
+    /// Defect Jira 6825 (fixed) - Check removing the current node inside 'foreach' over NodeCollection.
     /// </summary>
     @Test
     public void testRemoveCurNodeInsideForeach() throws Exception
@@ -359,7 +359,7 @@ public class TestNodeCollection
     }
 
     /// <summary>
-    /// WORDSNET-6825 Check removing the previous node inside 'foreach' over NodeCollection.
+    /// Defect Jira 6825 (fixed) - Check removing the previous node inside 'foreach' over NodeCollection.
     /// </summary>
     @Test
     public void testRemovePrevNodeInsideForeach() throws Exception
@@ -377,7 +377,7 @@ public class TestNodeCollection
     }
 
     /// <summary>
-    /// WORDSNET-6825 Check removing the next node inside 'foreach' over NodeCollection.
+    /// Defect Jira 6825 (fixed) - Check removing the next node inside 'foreach' over NodeCollection.
     /// </summary>
     @Test
     public void testRemoveNextNodeInsideForeach() throws Exception
@@ -395,7 +395,7 @@ public class TestNodeCollection
     }
 
     /// <summary>
-    /// WORDSNET-6825 Check direct access to methods of <see cref="NodeCollectionEnumerator{T}"/>.
+    /// Defect Jira 6825 (fixed) - Check direct access to methods of <see cref="NodeCollectionEnumerator{T}"/>.
     /// </summary>
     @Test
     public void testReadFromEnumerator() throws Exception
@@ -421,7 +421,7 @@ public class TestNodeCollection
     }
 
     /// <summary>
-    /// WORDSNET-6825 Check reading beyond the end of an enumerator.
+    /// Defect Jira 6825 (fixed) - Check reading beyond the end of an enumerator.
     /// </summary>
     @Test (expectedExceptions = IllegalStateException.class)
     public void testReadBeyondEnumeratorEnd() throws Exception

@@ -107,7 +107,7 @@ abstract class HtmlControlReader
 
     private void insertRadioButton(HtmlElementNode node) throws Exception
     {
-        // WORDSNET-14401 Radio buttons were not shown as 'selected' or 'checked' when converting to fixed html.
+        // FIX 14401 - Radio buttons were not shown as 'selected' or 'checked' when converting to fixed html.
         boolean isChecked = node.getAttributes().get("checked") != null;
         byte[] imageBytes = getRadioButtonImage(getBuilder().getDocument(), isChecked);
 

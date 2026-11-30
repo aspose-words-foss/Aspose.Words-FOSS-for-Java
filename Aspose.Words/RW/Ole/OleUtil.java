@@ -165,7 +165,7 @@ import com.aspose.StringToObjDictionary;
         String prevXml = reader.readToEnd();
         String xml = prevXml.replace("visibility=\"hidden\"", "");
 
-        // WORDSNET-17333 Skip package recreating, when content was not changed.
+        // FIX 17333 - Skip package recreating, when content was not changed.
         if (prevXml.length() > xml.length())
         {
             // It is better to create a new stream than dealing with truncating the old one.

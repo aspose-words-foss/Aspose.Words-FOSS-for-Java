@@ -6,36 +6,32 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Indicates the symbol set that is used to represent numbers
-/// while rendering to fixed page formats.
-/// </summary>
+/**
+ * Indicates the symbol set that is used to represent numbers while rendering to fixed page formats.
+ */
 public /*enum*/ final class NumeralFormat
 {
     private NumeralFormat(){}
     
-    /// <summary>
-    /// European numerals: 0123456789.
-    /// </summary>
+    /**
+     * European numerals: 0123456789.
+     */
     public static final int EUROPEAN = 0;
-    /// <summary>
-    /// Numerals used in Arabic: ٠١٢٣٤٥٦٧٨٩.
-    /// Unicode range U+0660 - u+0669.
-    /// </summary>
+    /**
+     * Numerals used in Arabic: ٠١٢٣٤٥٦٧٨٩. Unicode range U+0660 - u+0669.
+     */
     public static final int ARABIC_INDIC = 1;
-    /// <summary>
-    /// Numerals used in Persian and Urdu: ۰۱۲۳۴۵۶۷۸۹.
-    /// Unicode range U+06F0 - u+06F9.
-    /// </summary>
+    /**
+     * Numerals used in Persian and Urdu: ۰۱۲۳۴۵۶۷۸۹. Unicode range U+06F0 - u+06F9.
+     */
     public static final int EASTERN_ARABIC_INDIC = 2;
-    /// <summary>
-    /// Symbol set is decided from context(locale and RTL property).
-    /// </summary>
+    /**
+     * Symbol set is decided from context(locale and RTL property).
+     */
     public static final int CONTEXT = 3;
-    /// <summary>
-    /// THIS OPTION IS NOT SUPPORTED.
-    /// Symbol set is decided from regional settings.
-    /// </summary>
+    /**
+     * THIS OPTION IS NOT SUPPORTED. Symbol set is decided from regional settings.
+     */
     public static final int SYSTEM = 4;
     
     /// <summary>

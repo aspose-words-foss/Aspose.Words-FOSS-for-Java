@@ -92,7 +92,7 @@ interface IElementProvider
     /// </summary>
     /// <remarks>
     /// The elements you can see in HTML code are explicit elements (e.g. span element in <span>text</span>). But in some cases we can use implicit elements.
-    /// E.g. we add span element in <p>text</p> code to emulate <p><span>text</span></p> code that we can process correctly. See also WORDSNET-8899
+    /// E.g. we add span element in <p>text</p> code to emulate <p><span>text</span></p> code that we can process correctly. See also WORDSNET-8899.
     /// </remarks>
     public boolean isImplicit();
 }

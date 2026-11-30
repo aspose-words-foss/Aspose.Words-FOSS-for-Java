@@ -8,21 +8,19 @@ package com.aspose.words;
 import java.util.Set;
 
 
-/// <summary>
-/// Specifies how table style is applied to a table.
-/// </summary>
-/// <seealso cref="Table.StyleOptions"/>
-/// <dev>
-/// 2.4.51 tblLook (Table Style Conditional Formatting Settings)
-/// The DOC spec defines more values here, but it says they are ignored by Word 2007 so we ignore them too.
-/// </dev>
+/**
+ * Specifies how table style is applied to a table.
+ *
+ * @see com.aspose.words.Table#getStyleOptions()
+ * @see com.aspose.words.Table#setStyleOptions(int)
+ */
 public /*enum*/ final class TableStyleOptions
 {
     private TableStyleOptions(){}
     
-    /// <summary>
-    /// No table style formatting is applied.
-    /// </summary>
+    /**
+     * No table style formatting is applied.
+     */
     public static final int NONE = 0x0000;
 
     // Borders - they only from auto-format
@@ -31,40 +29,40 @@ public /*enum*/ final class TableStyleOptions
     // Color - only from auto-format
     // BestFit - only from auto-format
 
-    /// <summary>
-    /// Apply first row conditional formatting.
-    /// </summary>
+    /**
+     * Apply first row conditional formatting.
+     */
     public static final int FIRST_ROW = 0x0020;
-    /// <summary>
-    /// Apply last row conditional formatting.
-    /// </summary>
+    /**
+     * Apply last row conditional formatting.
+     */
     public static final int LAST_ROW = 0x0040;
-    /// <summary>
-    /// Apply 1 first column conditional formatting.
-    /// </summary>
+    /**
+     * Apply 1 first column conditional formatting.
+     */
     public static final int FIRST_COLUMN = 0x0080;
-    /// <summary>
-    /// Apply last column conditional formatting.
-    /// </summary>
+    /**
+     * Apply last column conditional formatting.
+     */
     public static final int LAST_COLUMN = 0x0100;
-    /// <summary>
-    /// Apply row banding conditional formatting.
-    /// </summary>
+    /**
+     * Apply row banding conditional formatting.
+     */
     public static final int ROW_BANDS = 0x0200;
-    /// <summary>
-    /// Apply column banding conditional formatting.
-    /// </summary>
+    /**
+     * Apply column banding conditional formatting.
+     */
     public static final int COLUMN_BANDS = 0x0400;
 
     //JAVA: moved here to remove illegal forward reference error.
-    /// <summary>
-    /// Row and column banding is applied. This is Microsoft Word default for old formats such as DOC, WML and RTF.
-    /// </summary>
+    /**
+     * Row and column banding is applied. This is Microsoft Word default for old formats such as DOC, WML and RTF.
+     */
     public static final int DEFAULT_2003 = ROW_BANDS | COLUMN_BANDS;
 
-    /// <summary>
-    /// This is Microsoft Word defaults.
-    /// </summary>
+    /**
+     * This is Microsoft Word defaults.
+     */
     public static final int DEFAULT = FIRST_ROW | FIRST_COLUMN | ROW_BANDS;
     
     /// <summary>

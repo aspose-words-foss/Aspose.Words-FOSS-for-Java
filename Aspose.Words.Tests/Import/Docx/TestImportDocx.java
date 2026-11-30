@@ -62,7 +62,7 @@ public class TestImportDocx
     // fixed page format (Pdf), which is a removed format.
 
     /// <summary>
-    /// WORDSNET-6350 BaseJustification.Bottom is lost after open/save in OfficeMath.
+    /// WORDSNET-6350 (fixed) BaseJustification.Bottom is lost after open/save in OfficeMath.
     /// Added "bot" for ECMA376 MathJustification, whereas it was "bottom" for ISO29500 docs.
     /// </summary>
     @Test
@@ -86,7 +86,7 @@ public class TestImportDocx
 
 
     /// <summary>
-    /// WORDSNET-3932 Unknown color type encountered during WordML import - #9bbb59 [3206].
+    /// Defect 3932 (fixed) - Unknown color type encountered during WordML import - #9bbb59 [3206].
     /// RK Updated the regular expression to parse such colors safely.
     /// </summary>
     @Test
@@ -97,7 +97,7 @@ public class TestImportDocx
 
 
     /// <summary>
-    /// WORDSNET-5530 Images are not displayed when opening docx file from website.
+    /// Defect 5530 (fixed) - Images are not displayed when opening docx file from website.
     /// RK The weird problem was due to missing o:title="" attribute. Made to write it always.
     /// </summary>
     @Test
@@ -155,7 +155,7 @@ public class TestImportDocx
 
 
     /// <summary>
-    /// WORDSNET-7946 DrawAspect of an OLE object was changed during Open/Save.
+    /// Defect 7946 (fixed) - DrawAspect of an OLE object was changed during Open/Save.
     /// The problem was that the XML had "icon" whereas it had to be "Icon". Made resilient.
     /// </summary>
     @Test
@@ -169,7 +169,7 @@ public class TestImportDocx
 
 
     /// <summary>
-    /// WORDSNET-15791 FileCorruptedException occurs during loading.
+    /// Defect 15791 (fixed) - FileCorruptedException occurs during loading.
     /// The problem was caused by the missing styleId in the document. Made resilient.
     /// </summary>
     @Test
@@ -180,7 +180,7 @@ public class TestImportDocx
     }
 
     /// <summary>
-    /// WORDSNET-15335 FileCorruptedException occurs during loading.
+    /// Defect 15335 (fixed) - FileCorruptedException occurs during loading.
     /// The problem was we had a ThemeColor attribute in a run properties revision, but no default in the RunPr class.
     /// </summary>
     @Test
@@ -193,7 +193,7 @@ public class TestImportDocx
 
 
     /// <summary>
-    /// WORDSNET-20828 Numbering is wrong after open/save document.
+    /// Defect 20828 (fixed) - Numbering is wrong after open/save document.
     /// The problem occurred because nsid of abstractNum was omitted. In this case we used default listDefId that cause incorrect numbering.
     /// Fixed by using abstractNumId in case if nsid is omitted.
     /// </summary>
@@ -274,7 +274,7 @@ public class TestImportDocx
 
 
     /// <summary>
-    /// WORDSNET-26279 Extra space appears at bottom of table cells in HTML output.
+    /// WORDSNET-26279. Extra space appears at bottom of table cells in HTML output.
     /// DocumentValidator.ExpandsDocumentDefault modifies styles so next save produces incorrect document because
     /// DocumentValidator.TableFormattingExpander uses modified styles.
     /// </summary>
@@ -654,7 +654,7 @@ public class TestImportDocx
 
     /// <summary>
     /// WORDSNET-6173 Incorrect font problem occurs after loading Word docx format.
-    /// Additional test for WORDSNET-3312
+    /// Additional test for WORDSNET-3312.
     /// </summary>
     @Test
     public void testJira6173() throws Exception
@@ -785,7 +785,7 @@ public class TestImportDocx
 
     /// <summary>
     /// WORDSNET-4115 List numbering is lost after open/save document using AW.
-    /// Numbering definition completely missed in document. Fixed per WORDSNET-9065
+    /// Numbering definition completely missed in document. Fixed per WORDSNET-9065.
     /// </summary>
     @Test
     public void testJira4115() throws Exception
@@ -802,7 +802,7 @@ public class TestImportDocx
 
 
     /// <summary>
-    /// Relates to WORDSNET-9188
+    /// Relates to WORDSNET-9188.
     /// Displays the different behavior for Headings styles.
     /// In case ANY Heading style is instantiated Words uses style from template.
     /// </summary>
@@ -1069,7 +1069,7 @@ public class TestImportDocx
 
 
     /// <summary>
-    /// Related with WORDSNET-13442
+    /// Related with WORDSNET-13442.
     /// Checks expected preferred width type which has to be returned by the reader.
     /// </summary>
     @Test
@@ -1293,7 +1293,7 @@ public class TestImportDocx
     }
 
     /// <summary>
-    /// This test checks functionality which was added while solving the issue WORDSNET-13866
+    /// This test checks functionality which was added while solving the issue WORDSNET-13866.
     /// Linked textbox can hold identifier of the source textbox or index of the shape
     /// in the textboxes sequence inside document. MSW try to relates textboxes by index if
     /// can not find related textbox by textbox identifier.
@@ -1407,7 +1407,7 @@ public class TestImportDocx
 
 
     /// <summary>
-    /// Relates to WORDSNET-15583
+    /// Relates to WORDSNET-15583.
     /// Shows that we need to collapse attributes (at least direct formatting) in case of parent paragraph Istd revision.
     /// </summary>
     @Test
@@ -1645,7 +1645,7 @@ public class TestImportDocx
     }
 
     /// <summary>
-    /// Related to WORDSNET-14953
+    /// Related to WORDSNET-14953.
     /// Checks condition related to length of the footnote reference mark.
     /// </summary>
     @Test
@@ -1666,7 +1666,7 @@ public class TestImportDocx
     }
 
     /// <summary>
-    /// Related to WORDSNET-14953
+    /// Related to WORDSNET-14953.
     /// Checks that symbols are not appended to reference mark when formatted with style differ from "FootnoteReference".
     /// </summary>
     @Test
@@ -1681,7 +1681,7 @@ public class TestImportDocx
 
 
     /// <summary>
-    /// Related to WORDSNET-18265
+    /// Related to WORDSNET-18265.
     /// Checks whether the SysDirectAttrsBackup attribute is ignored when it is collapsed.
     /// </summary>
     /// <remarks>
@@ -1702,7 +1702,7 @@ public class TestImportDocx
 
 
     /// <summary>
-    /// Related to WORDSNET-18361
+    /// Related to WORDSNET-18361.
     /// Checks that child nodes of an unsupported element in the run also are read by the AW.
     /// </summary>
     @Test
@@ -1802,7 +1802,7 @@ public class TestImportDocx
 
 
     /// <summary>
-    /// Related to WORDSNET-19542
+    /// Related to WORDSNET-19542.
     /// Word updates outline level specified in a "Heading" style to a corresponding value between 1 and 9.
     /// </summary>
     @Test
@@ -1867,7 +1867,7 @@ public class TestImportDocx
 
 
     /// <summary>
-    /// Relates to WORDSNET-19768
+    /// Relates to WORDSNET-19768.
     /// Tests that OOXML format updated similar to WML format.
     /// </summary>
     @Test
@@ -2006,7 +2006,7 @@ public class TestImportDocx
     }
 
     /// <summary>
-    /// Related with WORDSNET-22087
+    /// Related with WORDSNET-22087.
     /// Checks the case when hyperlink content ends with nested hyperlink.
     /// </summary>
     /// <param name="fileName"></param>
@@ -2030,7 +2030,7 @@ public class TestImportDocx
     }
 
     /// <summary>
-    /// Related with WORDSNET-22087
+    /// Related with WORDSNET-22087.
     /// Checks the case when hyperlink contains two nested hyperlinks.
     /// </summary>
     /// <param name="fileName"></param>
@@ -2167,7 +2167,7 @@ public class TestImportDocx
     }
 
     /// <summary>
-    /// Related with WORDSNET-22982
+    /// Related with WORDSNET-22982.
     /// Checks how preferred width of tables converted to short int.
     /// </summary>
     @Test
@@ -2418,7 +2418,7 @@ public class TestImportDocx
     }
 
     /// <summary>
-    /// Additional test for WORDSNET-23747
+    /// Additional test for WORDSNET-23747.
     /// Checks the case with "DOCX" input file.
     /// </summary>
     @Test
@@ -3316,7 +3316,7 @@ public class TestImportDocx
     /// <remarks>
     /// Actually <see cref="NodeCollection"/> can be used to calculate child nodes count
     /// with specified type. However, for SDT container can be returned invalid count of
-    /// child nodes. See, WORDSNET-15251
+    /// child nodes. See, WORDSNET-15251.
     /// </remarks>
     /// <param name="container">Ancestor node.</param>
     /// <param name="nodeType">Type of child nodes.</param>

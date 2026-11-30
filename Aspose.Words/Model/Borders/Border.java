@@ -19,17 +19,26 @@ import com.aspose.IntToObjDictionary;
 import com.aspose.words.ref.RefBoolean;
 
 
-/// <summary>
-/// Represents a border of an object.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/programming-with-documents/">Programming with Documents</a> documentation article.</para>
-/// </summary>
-///    <remarks>
-///    <p>Borders can be applied to various document elements including paragraph,
-///    run of text inside a paragraph or a table cell.</p>
-///    </remarks>
-/// <dev>
-/// This is a model and also presentation class that allows to see and modify border attributes.
-/// </dev>
+/**
+ * Represents a border of an object.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/programming-with-documents/">
+ * Programming with Documents
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Borders can be applied to various document elements including paragraph, run of text inside a paragraph or a table cell.
+ * </p>
+ * </p>
+ */
 public class Border extends InternableComplexAttr implements IComplexAttr, Cloneable
 {
     /// <summary>
@@ -63,12 +72,17 @@ public class Border extends InternableComplexAttr implements IComplexAttr, Clone
         mKey = key;
     }
 
-    /// <summary>
-    /// Resets border properties to default values.
-    /// </summary>
-    /// <remarks>
-    /// When border properties are reset to default values, the border is invisible.
-    /// </remarks>
+    /**
+     * Resets border properties to default values.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * When border properties are reset to default values, the border is invisible.
+     * </p>
+     */
     public void clearFormatting()
     {
         beforeChange();
@@ -85,19 +99,37 @@ public class Border extends InternableComplexAttr implements IComplexAttr, Clone
         mThemeTint = null;
     }
 
-    /// <summary>
-    /// Gets or sets the border style.
-    /// </summary>
-    /// <remarks>
-    /// <para>If you set line style to none, then line width is automatically changed to zero.</para>
-    /// </remarks>
-    /// <dev>
-    /// Currently AW distinguish Nil and None borders.
-    /// This public setter is used by customer and always creates Nil border for <see cref="LineStyle.None"/>
-    /// Readers and internal code should use <see cref="LineStyleInternal" /> setter with <see cref="LineStyle.None"/> to create None.Border and
-    /// <see cref="CreateNilBorder()" /> method to create Nil border.
-    /// </dev>
+    /**
+     * Gets the border style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If you set line style to none, then line width is automatically changed to zero.
+     * </p>
+     * </p>
+     *
+     * @return The border style. The returned value is one of {@link com.aspose.words.LineStyle} constants.
+     */
     public /*LineStyle*/int getLineStyle() { return (isInherited()) ? getInherited().getLineStyle() : mLineStyle; }
+    /**
+     * Sets the border style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If you set line style to none, then line width is automatically changed to zero.
+     * </p>
+     * </p>
+     *
+     * @param value The border style. The value must be one of {@link com.aspose.words.LineStyle} constants.
+     */
     public void setLineStyle(/*LineStyle*/int value)
     {
         setLineStyleInternal(value);
@@ -118,7 +150,7 @@ public class Border extends InternableComplexAttr implements IComplexAttr, Clone
     {
         beforeChange();
         mLineStyle = value;
-        // WORDSNET-1133 Setting Border.LineStyle to LineStyle.None without explicitly setting
+        // FIX 1133 - Setting Border.LineStyle to LineStyle.None without explicitly setting
         // Border.LineWidth to 0 creates documents that crash MS Word 2000 and MS Word 2002.
         if (value == LineStyle.NONE)
             setLineWidth(0.0);
@@ -126,13 +158,21 @@ public class Border extends InternableComplexAttr implements IComplexAttr, Clone
         mIsNil = false;
     }
 
-    /// <summary>
-    /// Gets or sets the border width in points.
-    /// </summary>
-    /// <remarks>
-    /// <p>If you set line width greater than zero when line style is none, the line style is
-    /// automatically changed to single line.</p>
-    /// </remarks>
+    /**
+     * Gets the border width in points.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If you set line width greater than zero when line style is none, the line style is automatically changed to single line.
+     * </p>
+     * </p>
+     *
+     * @return The border width in points.
+     */
     public double getLineWidth()
     {
         if (isInherited())
@@ -142,6 +182,21 @@ public class Border extends InternableComplexAttr implements IComplexAttr, Clone
         // I don't like such logic, but have no better ideas at this stage.
         return (isPageBorderArt()) ? mRawLineWidth : ConvertUtilCore.eightsPointToPoint(mRawLineWidth);
     }
+    /**
+     * Sets the border width in points.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If you set line width greater than zero when line style is none, the line style is automatically changed to single line.
+     * </p>
+     * </p>
+     *
+     * @param value The border width in points.
+     */
     public void setLineWidth(double value)
     {
         setLineWidthCore(value, true);
@@ -162,7 +217,7 @@ public class Border extends InternableComplexAttr implements IComplexAttr, Clone
     /// </dev>
     void validateNoneBorder()
     {
-        // WORDSNET-1133 Creating a border with non zero width but line style none crashes MS Word 2000.
+        // FIX 1133 - Creating a border with non zero width but line style none crashes MS Word 2000.
         if ((getLineWidth() > 0) && (getLineStyle() == LineStyle.NONE))
             setLineStyleInternal(LineStyle.SINGLE);
     }
@@ -188,9 +243,11 @@ public class Border extends InternableComplexAttr implements IComplexAttr, Clone
     /// </summary>
     boolean isPageBorderArt() { return (int)getLineStyle() >= (int)PageBorderArt.APPLES; }
 
-    /// <summary>
-    /// Returns <c>true</c> if the <see cref="LineStyle"/> is not <see cref="LineStyle.None"/>.
-    /// </summary>
+    /**
+     * Returns {@code true} if the {@link com.aspose.words.Border#getLineStyle()} / {@link com.aspose.words.Border#setLineStyle(int)} is not {@link com.aspose.words.LineStyle#NONE}.
+     *
+     * @return {@code true} if the {@link com.aspose.words.Border#getLineStyle()} / {@link com.aspose.words.Border#setLineStyle(int)} is not {@link com.aspose.words.LineStyle#NONE}.
+     */
     public boolean isVisible() { return (getLineStyle() != LineStyle.NONE); }
 
     /// <summary>
@@ -239,15 +296,22 @@ public class Border extends InternableComplexAttr implements IComplexAttr, Clone
         return 0f;
     }
 
-    /// <summary>
-    ///  Gets or sets the border color.
-    /// </summary>
+    /**
+     * Gets the border color.
+     *
+     * @return The border color.
+     */
     public Color getColor() { return getColorInternal().toNativeColor(); }
+    /**
+     * Sets the border color.
+     *
+     * @param value The border color.
+     */
     public void setColor(Color value)
     {
         setColorInternal(DrColor.fromNativeColor(value));
 
-        // WORDSNET-15143 Reset theme color when RGB color is set.
+        // FIX 15143. Reset theme color when RGB color is set.
         mThemeColor = null;
         mThemeShade = null;
         mThemeTint = null;
@@ -261,55 +325,114 @@ public class Border extends InternableComplexAttr implements IComplexAttr, Clone
         mColor = value;
     }
 
-    /// <summary>
-    /// Gets or sets distance of the border from text or from the page edge in points.
-    /// </summary>
-    /// <remarks>
-    /// Has no effect and will be automatically reset to zero for borders of table cells.
-    ///
-    /// <seealso cref="PageSetup.BorderDistanceFrom"/>
-    /// </remarks>
+    /**
+     * Gets distance of the border from text or from the page edge in points.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Has no effect and will be automatically reset to zero for borders of table cells.
+     * </p>
+     *
+     * @see com.aspose.words.PageSetup#getBorderDistanceFrom()
+     * @see com.aspose.words.PageSetup#setBorderDistanceFrom(int)
+     * @return Distance of the border from text or from the page edge in points.
+     */
     public double getDistanceFromText() { return (isInherited()) ? getInherited().getDistanceFromText() : mRawDistanceFromText; }
+    /**
+     * Sets distance of the border from text or from the page edge in points.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Has no effect and will be automatically reset to zero for borders of table cells.
+     * </p>
+     *
+     * @see com.aspose.words.PageSetup#getBorderDistanceFrom()
+     * @see com.aspose.words.PageSetup#setBorderDistanceFrom(int)
+     * @param value Distance of the border from text or from the page edge in points.
+     */
     public void setDistanceFromText(double value) { setDistanceFromTextCore(value, true); }
 
-    /// <summary>
-    /// Gets or sets a value indicating whether the border has a shadow.
-    /// </summary>
-    /// <remarks>
-    /// <p>In Microsoft Word, for a border to have a shadow, the borders on all four sides
-    /// (left, top, right and bottom) should be of the same type, width, color and all should have
-    /// the Shadow property set to <c>true</c>.</p>
-    /// </remarks>
+    /**
+     * Gets a value indicating whether the border has a shadow.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * In Microsoft Word, for a border to have a shadow, the borders on all four sides (left, top, right and bottom) should be of the same type, width, color and all should have the Shadow property set to {@code true}.
+     * </p>
+     * </p>
+     *
+     * @return A value indicating whether the border has a shadow.
+     */
     public boolean getShadow() { return (isInherited()) ? getInherited().getShadow() : mShadow; }
+    /**
+     * Sets a value indicating whether the border has a shadow.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * In Microsoft Word, for a border to have a shadow, the borders on all four sides (left, top, right and bottom) should be of the same type, width, color and all should have the Shadow property set to {@code true}.
+     * </p>
+     * </p>
+     *
+     * @param value A value indicating whether the border has a shadow.
+     */
     public void setShadow(boolean value)
     {
         beforeChange();
         mShadow = value;
     }
 
-    /// <summary>
-    /// Gets or sets the theme color in the applied color scheme that is associated with this Border object.
-    /// </summary>
+    /**
+     * Gets the theme color in the applied color scheme that is associated with this Border object.
+     *
+     * @return The theme color in the applied color scheme that is associated with this Border object. The returned value is one of {@link com.aspose.words.ThemeColor} constants.
+     */
     public /*ThemeColor*/int getThemeColor()
     {
         return ThemeColorConverter.fromString(mThemeColor);
     }
+    /**
+     * Sets the theme color in the applied color scheme that is associated with this Border object.
+     *
+     * @param value The theme color in the applied color scheme that is associated with this Border object. The value must be one of {@link com.aspose.words.ThemeColor} constants.
+     */
     public void setThemeColor(/*ThemeColor*/int value)
     {
         mThemeColor = ThemeColorConverter.toString(value);
-        // WORDSNET-24325 Reset RGB color when theme color is set.
+        // FIX 24325. Reset RGB color when theme color is set.
         mColor = DrColor.EMPTY;
     }
 
-    /// <summary>
-    /// Gets or sets a double value that lightens or darkens a color.
-    /// </summary>
-    /// <remarks>
-    /// <para> The allowed values are in the range from -1 (the darkest) to 1 (the lightest) for this property.
-    /// Zero (0) is neutral.</para>
-    /// </remarks>
-    /// <exception cref="ArgumentOutOfRangeException">Throws if you attempt to set this property to a value less than -1 or more than 1.</exception>
-    /// <exception cref="InvalidOperationException">Throws if setting this property for Border object with non-theme colors.</exception>
+    /**
+     * Gets a double value that lightens or darkens a color.
+     *
+     * @throws java.lang.IllegalArgumentException Throws if you attempt to set this property to a value less than -1 or more than 1.
+     * @throws java.lang.IllegalStateException Throws if setting this property for Border object with non-theme colors.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     *  The allowed values are in the range from -1 (the darkest) to 1 (the lightest) for this property. Zero (0) is neutral.
+     * </p>
+     * </p>
+     * @return A double value that lightens or darkens a color.
+     */
     public double getTintAndShade()
     {
         // Note, Word stores inverted values (1 - tint) and (1 + shade) in the document.
@@ -319,6 +442,23 @@ public class Border extends InternableComplexAttr implements IComplexAttr, Clone
                 ? -1.0d - ((double)FormatterPal.parseHex(mThemeShade) / -255)
                 : 0.0d;
     }
+    /**
+     * Sets a double value that lightens or darkens a color.
+     *
+     * @throws java.lang.IllegalArgumentException Throws if you attempt to set this property to a value less than -1 or more than 1.
+     * @throws java.lang.IllegalStateException Throws if setting this property for Border object with non-theme colors.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     *  The allowed values are in the range from -1 (the darkest) to 1 (the lightest) for this property. Zero (0) is neutral.
+     * </p>
+     * </p>
+     * @param value A double value that lightens or darkens a color.
+     */
     public void setTintAndShade(double value)
     {
         // Despite https://docs.microsoft.com/en-us/office/vba/api/excel.font.tintandshade
@@ -452,9 +592,9 @@ public class Border extends InternableComplexAttr implements IComplexAttr, Clone
         setRawDistanceFromText((int)distanceFromText);
     }
 
-    /// <summary>
-    /// Determines whether the specified border is equal in value to the current border.
-    /// </summary>
+    /**
+     * Determines whether the specified border is equal in value to the current border.
+     */
     public boolean equals(Border rhs)
     {
     	/*JAVA-added try/catch to wrap a checked exception into unchecked one*/
@@ -484,9 +624,9 @@ public class Border extends InternableComplexAttr implements IComplexAttr, Clone
     	}
     }
 
-    /// <summary>
-    /// Determines whether the specified object is equal in value to the current object.
-    /// </summary>
+    /**
+     * Determines whether the specified object is equal in value to the current object.
+     */
     public /*override*/ boolean equals(Object obj)
     {
         // Generated by ReSharper.
@@ -499,10 +639,9 @@ public class Border extends InternableComplexAttr implements IComplexAttr, Clone
         return equals((Border)obj);
     }
 
-    /// <summary>
-    /// Serves as a hash function for this type.
-    /// </summary>
-    /// <javaName>int hashCode()</javaName>
+    /**
+     * Serves as a hash function for this type.
+     */
     public /*override*/ int hashCode()
     {
         /*unchecked*/
@@ -608,16 +747,18 @@ public class Border extends InternableComplexAttr implements IComplexAttr, Clone
     /// </summary>
     private Border getInherited() { return (Border)mParent.fetchInheritedBorderAttr(mKey); }
 
-    /// <summary>
-    /// Reserved for system use. IComplexAttr.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public 
     boolean /*IComplexAttr.*/isInheritedComplexAttr() { return isInherited(); }
 
-    /// <summary>
-    /// Reserved for system use. IComplexAttr.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     
     public IComplexAttr /*IComplexAttr.*/deepCloneComplexAttr()

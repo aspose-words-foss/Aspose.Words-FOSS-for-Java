@@ -6,19 +6,29 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Implement this interface if you want to have your own custom method called during saving a document.
-/// </summary>
+/**
+ * Implement this interface if you want to have your own custom method called during saving a document.
+ */
 public interface IDocumentSavingCallback
 {
-    /// <summary>
-    /// This is called to notify of document saving progress.
-    /// </summary>
-    /// <param name="args">An argument of the event.</param>
-    /// <remarks>
-    /// The primary uses for this interface is to allow application code to obtain progress status and abort saving process.<para/>
-    /// An exception should be threw from the progress callback for abortion and it should be caught in the consumer code.<para/>
-    /// </remarks>
+    /**
+     * This is called to notify of document saving progress.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The primary uses for this interface is to allow application code to obtain progress status and abort saving process.
+     * <p>
+     * </p>
+     * An exception should be threw from the progress callback for abortion and it should be caught in the consumer code.
+     * <p>
+     * </p>
+     * </p>
+     *
+     * @param args An argument of the event.
+     */
     public void notify(DocumentSavingArgs args);
 }
 

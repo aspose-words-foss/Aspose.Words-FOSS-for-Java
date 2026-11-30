@@ -50,7 +50,7 @@ class NrxSectPrWriter
             if (writer.isDocx())
                 builder.writeAttribute("w:rsidSect", NrxXmlUtil.intToHex(sectPr.get(SectAttr.RSID)));
 
-            // WORDSNET-25040 Check if we need to additional handling for certain revised attributes.
+            // FIX 25040. Check if we need to additional handling for certain revised attributes.
             SectPr deltaSectPr = calculateBeforeChangesDelta(sectPr, afterChanges);
             if (deltaSectPr.getCount() > 0)
             {
@@ -100,7 +100,7 @@ class NrxSectPrWriter
     /// </summary>
     /// <remarks>
     /// This methods calculates "compensation" delta to properly handle section revision reading logic
-    /// found per WORDSNET-25040
+    /// found per WORDSNET-25040.
     ///
     /// Actually this methods acts very similar to beforeChanges.Collapse(afterChanges) performed for
     /// certain attributes only.
@@ -211,7 +211,7 @@ class NrxSectPrWriter
                     titlePg = value;
                     break;
                 case SectAttr.UNLOCKED:
-                    // WORDSNET-20831 Value that should be written to DOCX should be !SectAttr.Unlocked.
+                    // FIX 20831. Value that should be written to DOCX should be !SectAttr.Unlocked.
                     formProt = !((/*boolean*/Boolean)value);
                     break;
                 case SectAttr.SUPPRESS_ENDNOTES:
@@ -463,7 +463,7 @@ class NrxSectPrWriter
                     builder.writeElementWithAttributes(
                         "w:col",
                         "w:w", (columns.get(i).getRawWidth() > 0) ? (Object)columns.get(i).getRawWidth() : null,
-                        // WORDSNET-24120 Google Docs cannot open a document in the edit mode, if the space attribute
+                        // FIX 24120. Google Docs cannot open a document in the edit mode, if the space attribute
                         // is not defined when cols/equalWidth is false. Let's always write the attribute.
                         // ISO/IEC 29500 doesn't specify a default value of the attribute; 0 is the default value
                         // in MS Word ([MS-OI29500]).

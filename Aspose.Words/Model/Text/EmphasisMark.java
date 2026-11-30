@@ -6,39 +6,36 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies possible types of emphasis mark.
-/// </summary>
-/// <dev>
-/// Names borrowed from https://docs.microsoft.com/en-us/dotnet/api/microsoft.office.interop.word.wdemphasismark?view=word-pia
-/// </dev>
+/**
+ * Specifies possible types of emphasis mark.
+ */
 public /*enum*/ final class EmphasisMark
 {
     private EmphasisMark(){}
     
-    /// <summary>
-    /// No emphasis mark.
-    /// </summary>
+    /**
+     * No emphasis mark.
+     */
     public static final int NONE = 0x00;
 
-    /// <summary>
-    /// Emphasis mark is a solid black circle displayed above text.
-    /// </summary>
+    /**
+     * Emphasis mark is a solid black circle displayed above text.
+     */
     public static final int OVER_SOLID_CIRCLE = 0x01;
 
-    /// <summary>
-    /// Emphasis mark is a comma character displayed above text.
-    /// </summary>
+    /**
+     * Emphasis mark is a comma character displayed above text.
+     */
     public static final int OVER_COMMA = 0x02;
 
-    /// <summary>
-    /// Emphasis mark is an empty white circle displayed above text.
-    /// </summary>
+    /**
+     * Emphasis mark is an empty white circle displayed above text.
+     */
     public static final int OVER_WHITE_CIRCLE = 0x03;
 
-    /// <summary>
-    /// Emphasis mark is a solid black circle displayed below text.
-    /// </summary>
+    /**
+     * Emphasis mark is a solid black circle displayed below text.
+     */
     public static final int UNDER_SOLID_CIRCLE = 0x04;
     
     /// <summary>

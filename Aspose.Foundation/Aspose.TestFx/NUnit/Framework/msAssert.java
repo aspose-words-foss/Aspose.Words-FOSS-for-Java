@@ -705,6 +705,10 @@ public class msAssert
 		{
 			msCollectionAssert.areEqual((int[])expected, (Collection<Integer>)actual, message);
 		}
+		else if (expected instanceof ArrayList && actual instanceof ArrayList)
+		{
+			msCollectionAssert.areEqual(((ArrayList<?>) expected).toArray(), ((ArrayList<?>) actual).toArray(), message);
+		}
         else
         {
             Assert.assertEquals(actual, expected, message);

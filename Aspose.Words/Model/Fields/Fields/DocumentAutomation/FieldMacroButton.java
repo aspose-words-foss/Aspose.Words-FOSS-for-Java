@@ -6,14 +6,29 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Implements the MACROBUTTON field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>Allows a macro or command to be run.</p>
-/// <p>In Aspose.Words this field can also act as a merge field.</p>
-/// </remarks>
+/**
+ * Implements the MACROBUTTON field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Allows a macro or command to be run.
+ * </p>
+ * <p>
+ * In Aspose.Words this field can also act as a merge field.
+ * </p>
+ * </p>
+ */
 public class FieldMacroButton extends Field implements IMergeFieldSurrogate
 {
     /*override*/ NodeRange getFakeResult() throws Exception
@@ -23,34 +38,60 @@ public class FieldMacroButton extends Field implements IMergeFieldSurrogate
         return FieldButtonFakeResultBuilder.buildFieldButtonFakeResult(text);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public String /*IMergeFieldSurrogate.*/getMergeFieldName()
     {
         return getDisplayText();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IMergeFieldSurrogate.*/canWorkAsMergeField()
     {
         return false;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IMergeFieldSurrogate.*/isMergeValueRequired()
     {
         return false;
     }
 
-    /// <summary>
-    /// Gets or sets the name of the macro or command to run.
-    /// </summary>
+    /**
+     * Gets the name of the macro or command to run.
+     *
+     * @return The name of the macro or command to run.
+     */
     public String getMacroName() { return getFieldCodeCache().getArgumentAsString(MACRO_NAME_ARGUMENT_INDEX); }
+    /**
+     * Sets the name of the macro or command to run.
+     *
+     * @param value The name of the macro or command to run.
+     */
     public void setMacroName(String value) throws Exception { getFieldCodeCache().setArgument(MACRO_NAME_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets the text to appear as the "button" that is selected to run the macro or command.
-    /// </summary>
+    /**
+     * Gets the text to appear as the "button" that is selected to run the macro or command.
+     *
+     * @return The text to appear as the "button" that is selected to run the macro or command.
+     */
     public String getDisplayText() { return getFieldCodeCache().getArgumentAsString(DISPLAY_TEXT_ARGUMENT_INDEX); }
+    /**
+     * Sets the text to appear as the "button" that is selected to run the macro or command.
+     *
+     * @param value The text to appear as the "button" that is selected to run the macro or command.
+     */
     public void setDisplayText(String value) throws Exception { getFieldCodeCache().setArgument(DISPLAY_TEXT_ARGUMENT_INDEX, value);}
 
     private static final int MACRO_NAME_ARGUMENT_INDEX = 0;

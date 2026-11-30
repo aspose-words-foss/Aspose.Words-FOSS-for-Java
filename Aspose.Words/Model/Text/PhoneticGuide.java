@@ -7,9 +7,9 @@ package com.aspose.words;
 
 import com.aspose.ms.System.ms;
 
-/// <summary>
-/// Represents Phonetic Guide.
-/// </summary>
+/**
+ * Represents Phonetic Guide.
+ */
 public class PhoneticGuide
 {
     /// <summary>
@@ -20,9 +20,11 @@ public class PhoneticGuide
         mParent = parent;
     }
 
-    /// <summary>
-    /// Gets base text of the phonetic guide.
-    /// </summary>
+    /**
+     * Gets base text of the phonetic guide.
+     *
+     * @return Base text of the phonetic guide.
+     */
     public String getBaseText()
     {
         Ruby ruby = getRuby();
@@ -32,9 +34,11 @@ public class PhoneticGuide
         return ruby.getBase().getText();
     }
 
-    /// <summary>
-    /// Gets ruby text of the phonetic guide.
-    /// </summary>
+    /**
+     * Gets ruby text of the phonetic guide.
+     *
+     * @return Ruby text of the phonetic guide.
+     */
     public String getRubyText()
     {
         Ruby ruby = getRuby();

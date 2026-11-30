@@ -8,68 +8,104 @@ package com.aspose.words;
 import java.util.Iterator;
 
 
-/// <summary>
-/// Describes a random set of pages.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/programming-with-documents/">Programming with Documents</a> documentation article.</para>
-/// </summary>
+/**
+ * Describes a random set of pages.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/programming-with-documents/">
+ * Programming with Documents
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public final class PageSet implements Iterable<Integer>
 {
-    /// <summary>
-    /// Gets a set with all the pages of the document in their original order.
-    /// </summary>
+    /**
+     * Gets a set with all the pages of the document in their original order.
+     *
+     * @return A set with all the pages of the document in their original order.
+     */
     public static PageSet getAll() { return new PageSet(PageParity.ANY, new PageRange(0, Integer.MAX_VALUE)); }
 
-    /// <summary>
-    /// Gets a set with all the even pages of the document in their original order.
-    /// </summary>
-    /// <remarks>
-    /// Even pages have odd indices since page indices are zero-based.
-    /// </remarks>
+    /**
+     * Gets a set with all the even pages of the document in their original order.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Even pages have odd indices since page indices are zero-based.
+     * </p>
+     *
+     * @return A set with all the even pages of the document in their original order.
+     */
     public static PageSet getEven() { return new PageSet(PageParity.EVEN, new PageRange(0, Integer.MAX_VALUE)); }
 
-    /// <summary>
-    /// Gets a set with all the odd pages of the document in their original order.
-    /// </summary>
-    /// <remarks>
-    /// Odd pages have even indices since page indices are zero-based.
-    /// </remarks>
+    /**
+     * Gets a set with all the odd pages of the document in their original order.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Odd pages have even indices since page indices are zero-based.
+     * </p>
+     *
+     * @return A set with all the odd pages of the document in their original order.
+     */
     public static PageSet getOdd() { return new PageSet(PageParity.ODD, new PageRange(0, Integer.MAX_VALUE)); }
 
-    /// <summary>
-    /// Creates an one-page set based on exact page index.
-    /// </summary>
-    /// <param name="page">Zero-based index of the page.</param>
-    /// <remarks>
-    /// If a page is encountered that is not in the document, an exception will be thrown during rendering.
-    /// <ms><see cref="int.MaxValue"/></ms><java><b>Integer.MAX_VALUE</b></java><cpp><see cref="int.MaxValue"/></cpp> means the last page in the document.
-    /// </remarks>
+    /**
+     * Creates an one-page set based on exact page index.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If a page is encountered that is not in the document, an exception will be thrown during rendering. <b>Integer.MAX_VALUE</b> means the last page in the document.
+     * </p>
+     *
+     * @param page Zero-based index of the page.
+     */
     public PageSet(int page)
     {
         mSet = new PageSetOnPages(new int[] { page });
     }
 
-    /// <summary>
-    /// Creates a page set based on exact page indices.
-    /// </summary>
-    /// <param name="pages">Zero-based indices of pages.</param>
-    /// <remarks>
-    /// If a page is encountered that is not in the document, an exception will be thrown during rendering.
-    /// <ms><see cref="int.MaxValue"/></ms><java><b>Integer.MAX_VALUE</b></java><cpp><see cref="int.MaxValue"/></cpp> means the last page in the document.
-    /// </remarks>
+    /**
+     * Creates a page set based on exact page indices.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If a page is encountered that is not in the document, an exception will be thrown during rendering. <b>Integer.MAX_VALUE</b> means the last page in the document.
+     * </p>
+     *
+     * @param pages Zero-based indices of pages.
+     */
     public PageSet(/*params*/ int... pages)
     {
         mSet = new PageSetOnPages(pages);
     }
 
-    /// <summary>
-    /// Creates a page set based on ranges.
-    /// </summary>
-    /// <param name="ranges">Array of page ranges.</param>
-    /// <remarks>
-    /// If a range is encountered that starts after the last page in the document, 
-    /// an exception will be thrown during rendering.
-    /// All ranges that end after the last page are truncated to fit in the document.
-    /// </remarks>
+    /**
+     * Creates a page set based on ranges.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If a range is encountered that starts after the last page in the document, an exception will be thrown during rendering. All ranges that end after the last page are truncated to fit in the document.
+     * </p>
+     *
+     * @param ranges Array of page ranges.
+     */
     public PageSet(/*params*/ PageRange... ranges)
     {
     	this(PageParity.ANY, ranges);

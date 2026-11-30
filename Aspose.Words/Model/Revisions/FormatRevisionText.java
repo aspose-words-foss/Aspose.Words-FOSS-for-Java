@@ -19,7 +19,7 @@ import com.aspose.ms.System.msMath;
 import com.aspose.ConvertUtilCore;
 import com.aspose.Debug;
 import com.aspose.ms.System.Collections.msDictionary;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -739,7 +739,7 @@ import java.util.HashMap;
         }
     }
 
-    private static /*final*/ HashMap<DrColor, String> G_KNOWN_COLORS = new HashMap<DrColor, String>();
+    private static /*final*/ LinkedHashMap<DrColor, String> G_KNOWN_COLORS = new LinkedHashMap<DrColor, String>();
 
     static/* FormatRevisionText()*/
     {

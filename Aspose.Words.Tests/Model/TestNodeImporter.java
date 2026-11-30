@@ -16,7 +16,7 @@ import com.aspose.ms.System.msString;
 import com.aspose.ms.System.IO.MemoryStream;
 import com.aspose.XmlUtilPal;
 import java.util.Map;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.Language;
 import com.aspose.ms.System.IO.Path;
 import com.aspose.DrColor;
@@ -64,7 +64,7 @@ public class TestNodeImporter
 
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that ALL nodes are expanded, even if attributes are different only in a some single node.
     /// </summary>
     @Test
@@ -88,7 +88,7 @@ public class TestNodeImporter
 
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that styles are not expanded inside header when import whole document.
     /// </summary>
     @Test
@@ -105,7 +105,7 @@ public class TestNodeImporter
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that styles are expanded inside header when import not whole document.
     /// </summary>
     @Test
@@ -125,7 +125,7 @@ public class TestNodeImporter
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that styles are not expanded inside footnote when import whole document.
     /// </summary>
     @Test
@@ -143,7 +143,7 @@ public class TestNodeImporter
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that styles are expanded inside footnote when import some single node.
     /// </summary>
     @Test
@@ -168,7 +168,7 @@ public class TestNodeImporter
 
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that styles are not expanded inside comment when import whole document.
     /// </summary>
     @Test
@@ -186,7 +186,7 @@ public class TestNodeImporter
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that styles are expanded inside comment when import not whole document.
     /// </summary>
     @Test
@@ -213,7 +213,7 @@ public class TestNodeImporter
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that styles are not expanded inside shape when import whole document.
     /// </summary>
     @Test
@@ -231,7 +231,7 @@ public class TestNodeImporter
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that styles are expanded inside shape when import not whole document.
     /// </summary>
     @Test
@@ -252,7 +252,7 @@ public class TestNodeImporter
 
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that paragraph with BuiltIn style in original revision is not expanded.
     /// </summary>
     @Test
@@ -271,7 +271,7 @@ public class TestNodeImporter
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that paragraph with custom style in original revision is not expanded.
     /// </summary>
     @Test
@@ -291,7 +291,7 @@ public class TestNodeImporter
 
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Source document has paragraph with custom style, which does not exist inside destination document.
     /// In that case Word does not calculate difference for direct paragraph attributes.
     /// Instead, it imports style with calculated difference and does not remove this style from the paragraph.
@@ -330,7 +330,7 @@ public class TestNodeImporter
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that equal to parent table style attributes are removed.
     /// </summary>
     @Test
@@ -361,7 +361,7 @@ public class TestNodeImporter
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that styles are preserved at the nodes,
     /// when they are the same in destination and source documents
     /// </summary>
@@ -396,7 +396,7 @@ public class TestNodeImporter
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that styles are preserved at the nodes, when they are equal,
     /// despite documents contain other styles that are different, but were not used in imported nodes.
     /// </summary>
@@ -418,7 +418,7 @@ public class TestNodeImporter
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that if one of the used source styles is different from the style with the same name in destination,
     /// then source styles must be expanded.
     /// </summary>
@@ -446,7 +446,7 @@ public class TestNodeImporter
 	}
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that if used source BuiltIn linked style is missed in destination,
     /// then source styles must be expanded.
     /// </summary>
@@ -462,7 +462,7 @@ public class TestNodeImporter
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that when any other than BuiltIn linked style, which is used in source document is missed in destination,
     /// then source styles can be preserved.
     /// </summary>
@@ -489,7 +489,7 @@ public class TestNodeImporter
 	}
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// It checks that styles are expanded when there are different defaults in documents
     /// and there is an imported node with the custom character style.
     /// </summary>
@@ -505,7 +505,7 @@ public class TestNodeImporter
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that styles are preserved even when defaults are different.
     /// </summary>
     @Test
@@ -521,7 +521,7 @@ public class TestNodeImporter
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that styles are not expanded in revisions
     /// and style in revision is created instead of been imported.
     /// </summary>
@@ -541,7 +541,7 @@ public class TestNodeImporter
     }
 
     /// <summary>
-    /// Relates to WORDSNET-14587
+    /// Relates to WORDSNET-14587.
     /// Checks that UpdateFields() with INCLUDETEXT uses UseDestinationStyles mode.
     /// </summary>
     @Test
@@ -573,7 +573,7 @@ public class TestNodeImporter
     /// <summary>
     /// WORDSNET-15561 List numbers missing in subsequent section.
     /// We should preserve style when expanding attributes.
-    /// This is a duplicate part of WORDSNET-14587
+    /// This is a duplicate part of WORDSNET-14587.
     /// </summary>
     @Test
     public void testJira15561() throws Exception
@@ -592,7 +592,7 @@ public class TestNodeImporter
 
 
     /// <summary>
-    /// Relates to WORDSNET-18541 Checks that missed Normal style should be imported from the
+    /// Relates to WORDSNET-18541. Checks that missed Normal style should be imported from the
     /// source document as well as any other missed style.
     /// </summary>
     @Test
@@ -630,7 +630,7 @@ public class TestNodeImporter
 
 
     /// <summary>
-    /// Related to WORDSNET-18958
+    /// Related to WORDSNET-18958.
     /// Checks case when effective override values are equal however overrides are not identical(one of overrides is empty).
     /// </summary>
     @Test
@@ -771,7 +771,7 @@ public class TestNodeImporter
 
     /// <summary>
     /// WORDSNET-20912 KeepDifferentStyles behavior changed for Normal style.
-    /// The issue duplicates WORDSNET-21101
+    /// The issue duplicates WORDSNET-21101.
     /// </summary>
     @Test
     public void test20912() throws Exception
@@ -1044,7 +1044,7 @@ public class TestNodeImporter
         try /*JAVA: was using*/
         {
             org.w3c.dom.Document xmlDoc = XmlUtilPal.loadXml(stream, true);
-            Map<String, String> xmlNames = new HashMap<String, String>();
+            Map<String, String> xmlNames = new LinkedHashMap<String, String>();
             {
                 xmlNames.put( "b", "http://schemas.openxmlformats.org/officeDocument/2006/bibliography");
             }
@@ -1058,7 +1058,7 @@ public class TestNodeImporter
     /// </summary>
     private static String getCitationTitle(org.w3c.dom.Node citation)
     {
-        Map<String, String> xmlNames = new HashMap<String, String>();
+        Map<String, String> xmlNames = new LinkedHashMap<String, String>();
         {
             xmlNames.put( "b", "http://schemas.openxmlformats.org/officeDocument/2006/bibliography");
         }

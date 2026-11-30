@@ -6,46 +6,46 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the style for a gradient fill.
-/// </summary>
+/**
+ * Specifies the style for a gradient fill.
+ */
 public /*enum*/ final class GradientStyle
 {
     private GradientStyle(){}
     
-    /// <summary>
-    /// No gradient.
-    /// </summary>
+    /**
+     * No gradient.
+     */
     public static final int NONE = -1;
 
-    /// <summary>
-    /// Gradient running horizontally across an object.
-    /// </summary>
+    /**
+     * Gradient running horizontally across an object.
+     */
     public static final int HORIZONTAL = 1;
 
-    /// <summary>
-    /// Gradient running vertically down an object.
-    /// </summary>
+    /**
+     * Gradient running vertically down an object.
+     */
     public static final int VERTICAL = 2;
 
-    /// <summary>
-    /// Diagonal gradient moving from a bottom corner up to the opposite corner.
-    /// </summary>
+    /**
+     * Diagonal gradient moving from a bottom corner up to the opposite corner.
+     */
     public static final int DIAGONAL_UP = 3;
 
-    /// <summary>
-    /// Diagonal gradient moving from a top corner down to the opposite corner.
-    /// </summary>
+    /**
+     * Diagonal gradient moving from a top corner down to the opposite corner.
+     */
     public static final int DIAGONAL_DOWN = 4;
 
-    /// <summary>
-    /// Gradient running from a corner to the other three corners.
-    /// </summary>
+    /**
+     * Gradient running from a corner to the other three corners.
+     */
     public static final int FROM_CORNER = 5;
 
-    /// <summary>
-    /// Gradient running from the center out to the corners.
-    /// </summary>
+    /**
+     * Gradient running from the center out to the corners.
+     */
     public static final int FROM_CENTER = 6;
     
     /// <summary>

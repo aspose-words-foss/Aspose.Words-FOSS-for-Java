@@ -11,16 +11,28 @@ import com.aspose.ArgumentUtil;
 import com.aspose.StringUtil;
 
 
-/// <summary>
-/// Defines attributes that specify how a text is displayed inside a shape.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-shapes/">Working with Shapes</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>Use the <see cref="Shape.TextBox"/> property to access text properties of a shape.
-/// You do not create instances of the <see cref="TextBox"/> class directly.</p>
-///
-/// <seealso cref="Shape.TextBox"/>
-/// </remarks>
+/**
+ * Defines attributes that specify how a text is displayed inside a shape.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-shapes/">
+ * Working with Shapes
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Use the {@link com.aspose.words.Shape#getTextBox()} property to access text properties of a shape. You do not create instances of the {@link com.aspose.words.TextBox} class directly.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.Shape#getTextBox()
+ */
 public class TextBox
 {
     TextBox(Shape parent)
@@ -28,89 +40,305 @@ public class TextBox
         mParent = parent;
     }
 
-    /// <summary>
-    /// Specifies the inner left margin in points for a shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is 1/10 inch.</p>
-    /// </remarks>
+    /**
+     * Specifies the inner left margin in points for a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 1/10 inch.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getInternalMarginLeft() { return mParent.getGraphicData().getInternalMarginLeft(); }
+    /**
+     * Specifies the inner left margin in points for a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 1/10 inch.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code double} value.
+     */
     public void setInternalMarginLeft(double value) { mParent.getGraphicData().setInternalMarginLeft(value); }
 
-    /// <summary>
-    /// Specifies the inner right margin in points for a shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is 1/10 inch.</p>
-    /// </remarks>
+    /**
+     * Specifies the inner right margin in points for a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 1/10 inch.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getInternalMarginRight() { return mParent.getGraphicData().getInternalMarginRight(); }
+    /**
+     * Specifies the inner right margin in points for a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 1/10 inch.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code double} value.
+     */
     public void setInternalMarginRight(double value) { mParent.getGraphicData().setInternalMarginRight(value); }
 
-    /// <summary>
-    /// Specifies the inner top margin in points for a shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is 1/20 inch.</p>
-    /// </remarks>
+    /**
+     * Specifies the inner top margin in points for a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 1/20 inch.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getInternalMarginTop() { return mParent.getGraphicData().getInternalMarginTop(); }
+    /**
+     * Specifies the inner top margin in points for a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 1/20 inch.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code double} value.
+     */
     public void setInternalMarginTop(double value) { mParent.getGraphicData().setInternalMarginTop(value); }
 
-    /// <summary>
-    /// Specifies the inner bottom margin in points for a shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is 1/20 inch.</p>
-    /// </remarks>
+    /**
+     * Specifies the inner bottom margin in points for a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 1/20 inch.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getInternalMarginBottom() { return mParent.getGraphicData().getInternalMarginBottom(); }
+    /**
+     * Specifies the inner bottom margin in points for a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 1/20 inch.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code double} value.
+     */
     public void setInternalMarginBottom(double value) { mParent.getGraphicData().setInternalMarginBottom(value); }
 
-    /// <summary>
-    /// Determines whether Microsoft Word will grow the shape to fit text.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <c>false</c>.</p>
-    /// </remarks>
+    /**
+     * Determines whether Microsoft Word will grow the shape to fit text.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getFitShapeToText() { return mParent.getGraphicData().getFitShapeToText(); }
+    /**
+     * Determines whether Microsoft Word will grow the shape to fit text.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setFitShapeToText(boolean value) { mParent.getGraphicData().setFitShapeToText(value); }
 
-    /// <summary>
-    /// Determines the flow of the text layout in a shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="Aspose.Words.Drawing.LayoutFlow.Horizontal"/>.</p>
-    /// </remarks>
+    /**
+     * Determines the flow of the text layout in a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.LayoutFlow#HORIZONTAL}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.LayoutFlow} constants.
+     */
     public /*LayoutFlow*/int getLayoutFlow() { return mParent.getGraphicData().getLayoutFlow(); }
+    /**
+     * Determines the flow of the text layout in a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.LayoutFlow#HORIZONTAL}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.LayoutFlow} constants.
+     */
     public void setLayoutFlow(/*LayoutFlow*/int value) { mParent.getGraphicData().setLayoutFlow(value); }
 
-    /// <summary>
-    /// Determines how text wraps inside a shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="Words.Drawing.TextBoxWrapMode.Square"/>.</p>
-    /// </remarks>
+    /**
+     * Determines how text wraps inside a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.TextBoxWrapMode#SQUARE}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.TextBoxWrapMode} constants.
+     */
     public /*TextBoxWrapMode*/int getTextBoxWrapMode() { return mParent.getGraphicData().getTextBoxWrapMode(); }
+    /**
+     * Determines how text wraps inside a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.TextBoxWrapMode#SQUARE}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.TextBoxWrapMode} constants.
+     */
     public void setTextBoxWrapMode(/*TextBoxWrapMode*/int value) { mParent.getGraphicData().setTextBoxWrapMode(value); }
 
-    /// <summary>
-    /// Gets or sets a boolean value indicating either text of the TextBox should not rotate when the shape is rotated.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <c>false</c></p>
-    /// </remarks>
+    /**
+     * Gets a boolean value indicating either text of the TextBox should not rotate when the shape is rotated.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code false}
+     * </p>
+     * </p>
+     *
+     * @return A boolean value indicating either text of the TextBox should not rotate when the shape is rotated.
+     */
     public boolean getNoTextRotation() { return mParent.getGraphicData().getTextBoxNoTextRotation(); }
+    /**
+     * Sets a boolean value indicating either text of the TextBox should not rotate when the shape is rotated.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code false}
+     * </p>
+     * </p>
+     *
+     * @param value A boolean value indicating either text of the TextBox should not rotate when the shape is rotated.
+     */
     public void setNoTextRotation(boolean value) { mParent.getGraphicData().setTextBoxNoTextRotation(value); }
 
-    /// <summary>
-    /// Specifies the vertical alignment of the text within a shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="Aspose.Words.Drawing.TextBoxAnchor.Top"/>.</p>
-    /// </remarks>
+    /**
+     * Specifies the vertical alignment of the text within a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.TextBoxAnchor#TOP}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.TextBoxAnchor} constants.
+     */
     public /*TextBoxAnchor*/int getVerticalAnchor()
     {
         return getTextBoxAnchor();
     }
 
+    /**
+     * Specifies the vertical alignment of the text within a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.TextBoxAnchor#TOP}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.TextBoxAnchor} constants.
+     */
     public void setVerticalAnchor(/*TextBoxAnchor*/int value)
     {
         switch (value)
@@ -126,17 +354,19 @@ public class TextBox
         }
     }
 
-    /// <summary>
-    /// Determines whether this <see cref="TextBox"/> can be linked to the target <see cref="TextBox"/>.
-    /// </summary>
+    /**
+     * Determines whether this {@link com.aspose.words.TextBox} can be linked to the target {@link com.aspose.words.TextBox}.
+     */
     public boolean isValidLinkTarget(TextBox target)
     {
         return msString.isNullOrEmpty(validateLinkTarget(target));
     }
 
-    /// <summary>
-    /// Returns or sets a <see cref="TextBox"/> that represents the next <see cref="TextBox"/> in a sequence of shapes.
-    /// </summary>
+    /**
+     * Gets a {@link com.aspose.words.TextBox} that represents the next {@link com.aspose.words.TextBox} in a sequence of shapes.
+     *
+     * @return A {@link com.aspose.words.TextBox} that represents the next {@link com.aspose.words.TextBox} in a sequence of shapes.
+     */
     public TextBox getNext()
     {
         // Check cached value is valid (shape can be removed, for example).
@@ -156,6 +386,11 @@ public class TextBox
 
         return mNext;
     }
+    /**
+     * Sets a {@link com.aspose.words.TextBox} that represents the next {@link com.aspose.words.TextBox} in a sequence of shapes.
+     *
+     * @param value A {@link com.aspose.words.TextBox} that represents the next {@link com.aspose.words.TextBox} in a sequence of shapes.
+     */
     public void setNext(TextBox value)
     {
         if (value == null)
@@ -168,9 +403,11 @@ public class TextBox
         }
     }
 
-    /// <summary>
-    /// Returns a <see cref="TextBox"/> that represents the previous <see cref="TextBox"/> in a sequence of shapes.
-    /// </summary>
+    /**
+     * Returns a {@link com.aspose.words.TextBox} that represents the previous {@link com.aspose.words.TextBox} in a sequence of shapes.
+     *
+     * @return A {@link com.aspose.words.TextBox} that represents the previous {@link com.aspose.words.TextBox} in a sequence of shapes.
+     */
     public TextBox getPrevious()
     {
         // Check cached value is valid (shape can be removed, for example).
@@ -191,14 +428,17 @@ public class TextBox
         return mPrevious;
     }
 
-    /// <summary>
-    /// Breaks the link to the next <see cref="TextBox"/>.
-    /// </summary>
-    /// <remarks>
-    /// <see cref="BreakForwardLink"/> doesn't break all other links in the current sequence of shapes.
-    /// For example: 1-2-3-4 sequence and <see cref="BreakForwardLink"/> at the 2-nd textbox will create
-    /// two sequences 1-2, 3-4.
-    /// </remarks>
+    /**
+     * Breaks the link to the next {@link com.aspose.words.TextBox}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * {@link com.aspose.words.TextBox#breakForwardLink()} doesn't break all other links in the current sequence of shapes. For example: 1-2-3-4 sequence and {@link com.aspose.words.TextBox#breakForwardLink()} at the 2-nd textbox will create two sequences 1-2, 3-4.
+     * </p>
+     */
     public void breakForwardLink()
     {
         if (mParent.getMarkupLanguage() == ShapeMarkupLanguage.DML)
@@ -240,9 +480,11 @@ public class TextBox
         }
     }
 
-    /// <summary>
-    /// Gets a parent shape for the <see cref="TextBox"/>.
-    /// </summary>
+    /**
+     * Gets a parent shape for the {@link com.aspose.words.TextBox}.
+     *
+     * @return A parent shape for the {@link com.aspose.words.TextBox}.
+     */
     public Shape getParent() { return mParent; }
 
     /// <summary>

@@ -8,46 +8,52 @@ package com.aspose.words;
 import com.aspose.ArgumentUtil;
 
 
-/// <summary>
-/// This element specifies the presence of a smart tag around one or more inline structures
-/// (runs, images, fields,etc.) within a paragraph.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-content-control-sdt/">Structured Document Tags or Content Control</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>Smart tags is a kind of custom XML markup. Smart tags provide a facility for embedding
-/// customer-defined semantics into the document via the ability to provide a basic namespace/name
-/// for a run or set of runs within a document.</para>
-///
-/// <p><see cref="SmartTag"/> can be a child of a <see cref="Paragraph"/> or
-/// another <see cref="SmartTag"/> node.</p>
-///
-/// <p>The complete list of child nodes that can occur inside a smart tag consists of
-/// <see cref="BookmarkStart"/>, <see cref="BookmarkEnd"/>,
-/// <see cref="FieldStart"/>, <see cref="FieldSeparator"/>, <see cref="FieldEnd"/>, <see cref="FormField"/>,
-/// <see cref="Comment"/>, <see cref="Footnote"/>,
-/// <see cref="Run"/>, <see cref="SpecialChar"/>,
-/// <see cref="Aspose.Words.Drawing.Shape"/>, <see cref="Aspose.Words.Drawing.GroupShape"/>,
-/// <see cref="CommentRangeStart"/>,
-/// <see cref="CommentRangeEnd"/>,
-/// <see cref="SmartTag"/>.</p>
-/// </remarks>
+/**
+ * This element specifies the presence of a smart tag around one or more inline structures (runs, images, fields,etc.) within a paragraph.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-content-control-sdt/">
+ * Structured Document Tags or Content Control
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Smart tags is a kind of custom XML markup. Smart tags provide a facility for embedding customer-defined semantics into the document via the ability to provide a basic namespace/name for a run or set of runs within a document.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.SmartTag} can be a child of a {@link com.aspose.words.Paragraph} or another {@link com.aspose.words.SmartTag} node.
+ * </p>
+ * <p>
+ * The complete list of child nodes that can occur inside a smart tag consists of {@link com.aspose.words.BookmarkStart}, {@link com.aspose.words.BookmarkEnd}, {@link com.aspose.words.FieldStart}, {@link com.aspose.words.FieldSeparator}, {@link com.aspose.words.FieldEnd}, {@link com.aspose.words.FormField}, {@link com.aspose.words.Comment}, {@link com.aspose.words.Footnote}, {@link com.aspose.words.Run}, {@link com.aspose.words.SpecialChar}, {@link com.aspose.words.Shape}, {@link com.aspose.words.GroupShape}, {@link com.aspose.words.CommentRangeStart}, {@link com.aspose.words.CommentRangeEnd}, {@link com.aspose.words.SmartTag}.
+ * </p>
+ * </p>
+ */
 public class SmartTag extends CompositeNode<Node> implements IMarkupNode
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="SmartTag"/> class.
-    /// </summary>
-    /// <remarks>
-    /// <para>When you create a new node, you need to specify a document to which the node belongs.
-    /// A node cannot exist without a document because it depends on the document-wide structures
-    /// such as lists and styles. Although a node always belongs to a document, a node might or might
-    /// not be a part of the document tree.</para>
-    ///
-    /// <para>When a node is created, it belongs to a document, but is not yet part of the document tree
-    /// and <see cref="Node.ParentNode"/> is null. To insert a node into the document, use the
-    /// <see cref="CompositeNode.InsertAfter{T}(T, Node)"/> or <see cref="CompositeNode.InsertBefore{T}(T, Node)"/>
-    /// methods on the parent node.</para>
-    /// </remarks>
-    /// <param name="doc">The owner document.</param>
+    /**
+     * Initializes a new instance of the {@link com.aspose.words.SmartTag} class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When you create a new node, you need to specify a document to which the node belongs. A node cannot exist without a document because it depends on the document-wide structures such as lists and styles. Although a node always belongs to a document, a node might or might not be a part of the document tree.
+     * </p>
+     * <p>
+     * When a node is created, it belongs to a document, but is not yet part of the document tree and {@link com.aspose.words.Node#getParentNode()} is null. To insert a node into the document, use the {@link com.aspose.words.CompositeNode#insertAfter(com.aspose.words.Node, com.aspose.words.Node)} or {@link com.aspose.words.CompositeNode#insertBefore(com.aspose.words.Node, com.aspose.words.Node)} methods on the parent node.
+     * </p>
+     * </p>
+     *
+     * @param doc The owner document.
+     */
     public SmartTag(DocumentBase doc)
     {
     	super(doc);
@@ -55,9 +61,11 @@ public class SmartTag extends CompositeNode<Node> implements IMarkupNode
         mProperties = new CustomXmlPropertyCollection();
     }
 
-    /// <summary>
-    /// Returns <see cref="NodeType.SmartTag"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#SMART_TAG}.
+     *
+     * @return {@link com.aspose.words.NodeType#SMART_TAG}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.SMART_TAG; }
 
     /// <summary>
@@ -88,31 +96,50 @@ public class SmartTag extends CompositeNode<Node> implements IMarkupNode
         return lhs;
     }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Node.Accept"]/*'/>
-    /// <remarks>
-    /// Calls <see cref="DocumentVisitor.VisitSmartTagStart"/>, then calls <see cref="Node.Accept"/> for all
-    /// child nodes of the smart tag and calls <see cref="DocumentVisitor.VisitSmartTagEnd"/> at the end.
-    /// </remarks>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Enumerates over this node and all of its children. Each node calls a corresponding method on {@link com.aspose.words.DocumentVisitor}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitSmartTagStart(com.aspose.words.SmartTag)}, then calls {@link com.aspose.words.Node#accept(com.aspose.words.DocumentVisitor)} for all child nodes of the smart tag and calls {@link com.aspose.words.DocumentVisitor#visitSmartTagEnd(com.aspose.words.SmartTag)} at the end.
+     * </p>
+     *
+     * @param visitor The visitor that will visit the nodes.
+     * @return True if all nodes were visited; false if {@link com.aspose.words.DocumentVisitor} stopped the operation before visiting all nodes.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return acceptCore(visitor);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the start of the SmartTag.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the start of the SmartTag.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptStart(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitSmartTagStart(this);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the end of the SmartTag.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the end of the SmartTag.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptEnd(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitSmartTagEnd(this);
@@ -126,42 +153,113 @@ public class SmartTag extends CompositeNode<Node> implements IMarkupNode
         return NodeUtil.isInlineLevelNode(newChild);
     }
 
-    /// <summary>
-    /// Specifies the name of the smart tag within the document.
-    /// </summary>
-    /// <remarks>
-    /// <para>Cannot be <c>null</c>.</para>
-    /// <para>Default is empty string.</para>
-    /// </remarks>
+    /**
+     * Specifies the name of the smart tag within the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getElement() { return mElement; }
+    /**
+     * Specifies the name of the smart tag within the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setElement(String value)
     {
         ArgumentUtil.checkNotNull(value, "Element");
         mElement = value;
     }
 
-    /// <summary>
-    /// Specifies the namespace URI of the smart tag.
-    /// </summary>
-    /// <remarks>
-    /// <para>Cannot be <c>null</c>.</para>
-    /// <para>Default is empty string.</para>
-    /// </remarks>
+    /**
+     * Specifies the namespace URI of the smart tag.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getUri() { return mUri; }
+    /**
+     * Specifies the namespace URI of the smart tag.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setUri(String value)
     {
         ArgumentUtil.checkNotNull(value, "Uri");
         mUri = value;
     }
 
-    /// <summary>
-    /// A collection of the smart tag properties.
-    /// </summary>
-    /// <remarks>
-    /// <para>Cannot be <c>null</c>.</para>
-    /// </remarks>
+    /**
+     * A collection of the smart tag properties.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link com.aspose.words.CustomXmlPropertyCollection} value.
+     */
     public CustomXmlPropertyCollection getProperties() { return mProperties; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*MarkupLevel*/int /*IMarkupNode.*/getLevel_IMarkupNode() { return MarkupLevel.INLINE; }
 

@@ -18,26 +18,35 @@ import com.aspose.ms.System.msString;
 import com.aspose.ConvertUtilCore;
 
 
-/// <summary>
-/// Represents a single form field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-form-fields/">Working with Form Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>Microsoft Word provides the following form fields: checkbox, text input and dropdown (combobox).</p>
-///
-/// <p><see cref="FormField"/> is an inline-node and can only be a child of <see cref="Paragraph"/>.</p>
-///
-/// <p><see cref="FormField"/> is represented in a document by a special character and
-/// positioned as a character within a line of text.</p>
-///
-/// <p>A complete form field in a Word document is a complex structure represented by several
-/// nodes: field start, field code such as FORMTEXT, form field data, field separator,
-/// field result, field end and a bookmark. To programmatically create form fields in a Word document use
-/// <see cref="DocumentBuilder.InsertCheckBox(string,bool,int)"/>,
-/// <see cref="DocumentBuilder.InsertTextInput"/> and
-/// <see cref="DocumentBuilder.InsertComboBox"/> which
-/// make sure all of the form field nodes are created in a correct order and in a suitable state.</p>
-/// </remarks>
+/**
+ * Represents a single form field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-form-fields/">
+ * Working with Form Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Microsoft Word provides the following form fields: checkbox, text input and dropdown (combobox).
+ * </p>
+ * <p>
+ * {@link com.aspose.words.FormField} is an inline-node and can only be a child of {@link com.aspose.words.Paragraph}.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.FormField} is represented in a document by a special character and positioned as a character within a line of text.
+ * </p>
+ * <p>
+ * A complete form field in a Word document is a complex structure represented by several nodes: field start, field code such as FORMTEXT, form field data, field separator, field result, field end and a bookmark. To programmatically create form fields in a Word document use {@link com.aspose.words.DocumentBuilder#insertCheckBox(java.lang.String, boolean, int)}, {@link com.aspose.words.DocumentBuilder#insertTextInput(java.lang.String, int, java.lang.String, java.lang.String, int)} and {@link com.aspose.words.DocumentBuilder#insertComboBox(java.lang.String, java.lang.String[], int)} which make sure all of the form field nodes are created in a correct order and in a suitable state.
+ * </p>
+ * </p>
+ */
 public class FormField extends SpecialChar implements IRunAttrSource
 {
     /// <summary>
@@ -83,13 +92,10 @@ public class FormField extends SpecialChar implements IRunAttrSource
         setFormFieldPr(formFieldPr);
     }
 
-    /// <summary>
-    /// Sets run attribute.
-    /// </summary>
-    /// <remarks>
-    /// WORDSNET-522 We re-declare the <see cref="IRunAttrSource.SetRunAttr"/> method to provide the ability
-    /// to set the same properties for the FormField, as well as for all field value Inlines.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/setRunAttr(int key, Object value)
     {
@@ -121,26 +127,41 @@ public class FormField extends SpecialChar implements IRunAttrSource
         return lhs;
     }
 
-    /// <summary>
-    /// Accepts a visitor.
-    /// </summary>
-    /// <remarks>
-    /// <p>Calls <see cref="DocumentVisitor.VisitFormField"/>.</p>
-    /// <p>For more info see the Visitor design pattern.</p>
-    /// </remarks>
-    /// <param name="visitor">The visitor that will visit the node.</param>
-    /// <returns><c>false</c> if the visitor requested the enumeration to stop.</returns>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitFormField(com.aspose.words.FormField)}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     *
+     * @param visitor The visitor that will visit the node.
+     * @return {@code false} if the visitor requested the enumeration to stop.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return visitorActionToBool(visitor.visitFormField(this));
     }
 
-    /// <summary>
-    /// Removes the complete form field, not just the form field special character.
-    /// </summary>
-    /// <remarks>
-    /// If there is a bookmark associated with the form field, the bookmark is not removed.
-    /// </remarks>
+    /**
+     * Removes the complete form field, not just the form field special character.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If there is a bookmark associated with the form field, the bookmark is not removed.
+     * </p>
+     */
     public void removeField() throws Exception
     {
         // If bookmark start is after the field start, then move the bookmark start to be before
@@ -159,11 +180,19 @@ public class FormField extends SpecialChar implements IRunAttrSource
         getField().remove();
     }
 
-    /// <summary>
-    /// Applies the text format specified in <see cref="TextInputFormat"/> and stores the value in <see cref="Result"/>.
-    /// </summary>
-    /// <param name="newValue">Can be a string, number or a <b>DateTime</b> object.</param>
-    /// <remarks>The <see cref="TextInputDefault"/> value is applied if <paramref name="newValue"/> is <c>null</c>.</remarks>
+    /**
+     * Applies the text format specified in {@link com.aspose.words.FormField#getTextInputFormat()} / {@link com.aspose.words.FormField#setTextInputFormat(java.lang.String)} and stores the value in {@link com.aspose.words.FormField#getResult()} / {@link com.aspose.words.FormField#setResult(java.lang.String)}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The {@link com.aspose.words.FormField#getTextInputDefault()} / {@link com.aspose.words.FormField#setTextInputDefault(java.lang.String)} value is applied if {@code newValue} is {@code null}.
+     * </p>
+     *
+     * @param newValue Can be a string, number or a <b>DateTime</b> object.
+     */
     public void setTextInputValue(Object newValue) throws Exception
     {
         if (getType() != FieldType.FIELD_FORM_TEXT_INPUT)
@@ -284,7 +313,7 @@ public class FormField extends SpecialChar implements IRunAttrSource
     /// Copies the properties from the old field value <see cref="Inline"/> to the <see cref="FormField"/> and to the all field value Inlines.
     /// </summary>
     /// <remarks>
-    /// WORDSNET-522 We need to copy the properties from the old field value <see cref="Inline"/> to the <see cref="FormField"/>
+    /// FIX 522. We need to copy the properties from the old field value <see cref="Inline"/> to the <see cref="FormField"/>
     /// and to the new field value Inlines, because the old field value Inlines was excluded from the node tree.
     /// </remarks>
     private void copyPropertiesToFormField(Inline oldFieldValueInline)
@@ -312,18 +341,40 @@ public class FormField extends SpecialChar implements IRunAttrSource
         }
     }
 
-    /// <summary>
-    /// Returns <see cref="NodeType.FormField"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#FORM_FIELD}.
+     *
+     * @return {@link com.aspose.words.NodeType#FORM_FIELD}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.FORM_FIELD; }
 
-    /// <summary>
-    /// Gets or sets the form field name.
-    /// </summary>
-    /// <remarks>
-    /// Microsoft Word allows strings with at most 20 characters.
-    /// </remarks>
+    /**
+     * Gets the form field name.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Microsoft Word allows strings with at most 20 characters.
+     * </p>
+     *
+     * @return The form field name.
+     */
     public String getName() { return getFormFieldPr().getName(); }
+    /**
+     * Sets the form field name.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Microsoft Word allows strings with at most 20 characters.
+     * </p>
+     *
+     * @param value The form field name.
+     */
     public void setName(String value) throws Exception
     {
         ArgumentUtil.checkNotNull(value, "value");
@@ -340,9 +391,11 @@ public class FormField extends SpecialChar implements IRunAttrSource
         }
     }
 
-    /// <summary>
-    /// Returns the form field type.
-    /// </summary>
+    /**
+     * Returns the form field type.
+     *
+     * @return The form field type. The returned value is one of {@link com.aspose.words.FieldType} constants.
+     */
     
     public /*FieldType*/int getType()
     {
@@ -382,20 +435,33 @@ public class FormField extends SpecialChar implements IRunAttrSource
         return mFieldCache;
     }
 
-    /// <summary>
-    /// Gets or sets a string that represents the result of this form field.
-    /// </summary>
-    /// <remarks>
-    /// <p>For a text form field the result is the text that is in the field.</p>
-    /// <p>For a checkbox form field the result can be "1" or "0" to indicate checked or unchecked.</p>
-    /// <p>For a dropdown form field the result is the string selected in the dropdown.</p>
-    ///
-    /// <p>Setting <see cref="Result"/> for a text form field does not apply the text format
-    /// specified in <see cref="TextInputFormat"/>. If you want to set a value and apply the
-    /// format, use the <see cref="SetTextInputValue"/> method.</p>
-    /// <p>For a text form field the <see cref="TextInputDefault"/> value is applied
-    /// if <paramref name="value"/> is <c>null</c>.</p>
-    /// </remarks>
+    /**
+     * Gets a string that represents the result of this form field.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For a text form field the result is the text that is in the field.
+     * </p>
+     * <p>
+     * For a checkbox form field the result can be "1" or "0" to indicate checked or unchecked.
+     * </p>
+     * <p>
+     * For a dropdown form field the result is the string selected in the dropdown.
+     * </p>
+     * <p>
+     * Setting {@link com.aspose.words.FormField#getResult()} / {@link com.aspose.words.FormField#setResult(java.lang.String)} for a text form field does not apply the text format specified in {@link com.aspose.words.FormField#getTextInputFormat()} / {@link com.aspose.words.FormField#setTextInputFormat(java.lang.String)}. If you want to set a value and apply the format, use the {@link com.aspose.words.FormField#setTextInputValue(java.lang.Object)} method.
+     * </p>
+     * <p>
+     * For a text form field the {@link com.aspose.words.FormField#getTextInputDefault()} / {@link com.aspose.words.FormField#setTextInputDefault(java.lang.String)} value is applied if {@code value} is {@code null}.
+     * </p>
+     * </p>
+     *
+     * @return A string that represents the result of this form field.
+     */
     public String getResult()
     {
         // Must do different things depending on the form field type.
@@ -417,19 +483,46 @@ public class FormField extends SpecialChar implements IRunAttrSource
                 throw new IllegalStateException(UNKNOWN_FORM_FIELD_TYPE);
         }
     }
+    /**
+     * Sets a string that represents the result of this form field.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For a text form field the result is the text that is in the field.
+     * </p>
+     * <p>
+     * For a checkbox form field the result can be "1" or "0" to indicate checked or unchecked.
+     * </p>
+     * <p>
+     * For a dropdown form field the result is the string selected in the dropdown.
+     * </p>
+     * <p>
+     * Setting {@link com.aspose.words.FormField#getResult()} / {@link com.aspose.words.FormField#setResult(java.lang.String)} for a text form field does not apply the text format specified in {@link com.aspose.words.FormField#getTextInputFormat()} / {@link com.aspose.words.FormField#setTextInputFormat(java.lang.String)}. If you want to set a value and apply the format, use the {@link com.aspose.words.FormField#setTextInputValue(java.lang.Object)} method.
+     * </p>
+     * <p>
+     * For a text form field the {@link com.aspose.words.FormField#getTextInputDefault()} / {@link com.aspose.words.FormField#setTextInputDefault(java.lang.String)} value is applied if {@code value} is {@code null}.
+     * </p>
+     * </p>
+     *
+     * @param value A string that represents the result of this form field.
+     */
     public void setResult(String value) throws Exception
     {
         switch (getType())
         {
             case FieldType.FIELD_FORM_TEXT_INPUT:
             {
-                // WORDSNET-522 We need to remember the old field value first Inline, because it will be excluded
+                // FIX 522. We need to remember the old field value first Inline, because it will be excluded
                 // from the node tree and the new field value Inlines will be inserted.
                 Inline oldFieldValueFirstInline = getFieldValueFirstInline();
 
                 getField().setResult((value != null ? value : getTextInputDefault()));
 
-                // WORDSNET-522 We need to copy the properties from the old field value first Inline
+                // FIX 522. We need to copy the properties from the old field value first Inline
                 // to the FormField and to the new field value Inlines.
                 if (oldFieldValueFirstInline != null)
                     copyPropertiesToFormField(oldFieldValueFirstInline);
@@ -452,129 +545,401 @@ public class FormField extends SpecialChar implements IRunAttrSource
         }
     }
 
-    /// <summary>
-    /// Returns or sets the text that's displayed in the status bar when a form field has the focus.
-    /// </summary>
-    /// <remarks>
-    /// <p>If the <see cref="OwnStatus"/> property is set to <c>true</c>, the <see cref="StatusText"/> property specifies the status bar text.
-    /// If the <see cref="OwnStatus"/> property is set to <c>false</c>, the <see cref="StatusText"/> property specifies the name of an AutoText
-    /// entry that contains status bar text for the form field.</p>
-    /// <p> Microsoft Word allows strings with at most 138 characters.</p>
-    /// </remarks>
+    /**
+     * Gets the text that's displayed in the status bar when a form field has the focus.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If the {@link com.aspose.words.FormField#getOwnStatus()} / {@link com.aspose.words.FormField#setOwnStatus(boolean)} property is set to {@code true}, the {@link com.aspose.words.FormField#getStatusText()} / {@link com.aspose.words.FormField#setStatusText(java.lang.String)} property specifies the status bar text. If the {@link com.aspose.words.FormField#getOwnStatus()} / {@link com.aspose.words.FormField#setOwnStatus(boolean)} property is set to {@code false}, the {@link com.aspose.words.FormField#getStatusText()} / {@link com.aspose.words.FormField#setStatusText(java.lang.String)} property specifies the name of an AutoText entry that contains status bar text for the form field.
+     * </p>
+     * <p>
+     *  Microsoft Word allows strings with at most 138 characters.
+     * </p>
+     * </p>
+     *
+     * @return The text that's displayed in the status bar when a form field has the focus.
+     */
     public String getStatusText() { return getFormFieldPr().getStatusText(); }
+    /**
+     * Sets the text that's displayed in the status bar when a form field has the focus.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If the {@link com.aspose.words.FormField#getOwnStatus()} / {@link com.aspose.words.FormField#setOwnStatus(boolean)} property is set to {@code true}, the {@link com.aspose.words.FormField#getStatusText()} / {@link com.aspose.words.FormField#setStatusText(java.lang.String)} property specifies the status bar text. If the {@link com.aspose.words.FormField#getOwnStatus()} / {@link com.aspose.words.FormField#setOwnStatus(boolean)} property is set to {@code false}, the {@link com.aspose.words.FormField#getStatusText()} / {@link com.aspose.words.FormField#setStatusText(java.lang.String)} property specifies the name of an AutoText entry that contains status bar text for the form field.
+     * </p>
+     * <p>
+     *  Microsoft Word allows strings with at most 138 characters.
+     * </p>
+     * </p>
+     *
+     * @param value The text that's displayed in the status bar when a form field has the focus.
+     */
     public void setStatusText(String value) { getFormFieldPr().setStatusText(value); }
 
-    /// <summary>
-    /// Specifies the source of the text that's displayed in the status bar when a form field has the focus.
-    /// </summary>
-    /// <remarks>
-    /// <p>If <c>true</c>, the text specified by the <see cref="StatusText"/> property is displayed.
-    /// If <c>false</c>, the text of the AutoText entry specified by the <see cref="StatusText"/> property is displayed.</p>
-    /// </remarks>
+    /**
+     * Specifies the source of the text that's displayed in the status bar when a form field has the focus.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If {@code true}, the text specified by the {@link com.aspose.words.FormField#getStatusText()} / {@link com.aspose.words.FormField#setStatusText(java.lang.String)} property is displayed. If {@code false}, the text of the AutoText entry specified by the {@link com.aspose.words.FormField#getStatusText()} / {@link com.aspose.words.FormField#setStatusText(java.lang.String)} property is displayed.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getOwnStatus() { return getFormFieldPr().getOwnStatusText(); }
+    /**
+     * Specifies the source of the text that's displayed in the status bar when a form field has the focus.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If {@code true}, the text specified by the {@link com.aspose.words.FormField#getStatusText()} / {@link com.aspose.words.FormField#setStatusText(java.lang.String)} property is displayed. If {@code false}, the text of the AutoText entry specified by the {@link com.aspose.words.FormField#getStatusText()} / {@link com.aspose.words.FormField#setStatusText(java.lang.String)} property is displayed.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setOwnStatus(boolean value) { getFormFieldPr().setOwnStatusText(value); }
 
-    /// <summary>
-    /// Returns or sets the text that's displayed in a message box when the form field has the focus and the user presses F1.
-    /// </summary>
-    /// <remarks>
-    /// <p>If the <see cref="OwnHelp"/> property is set to <c>true</c>, <see cref="HelpText"/> specifies the text string value.
-    /// If <see cref="OwnHelp"/> is set to <c>false</c>, <see cref="HelpText"/> specifies the name of an AutoText entry that contains help
-    /// text for the form field.</p>
-    /// <p>Microsoft Word allows strings with at most 255 characters.</p>
-    /// </remarks>
+    /**
+     * Gets the text that's displayed in a message box when the form field has the focus and the user presses F1.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If the {@link com.aspose.words.FormField#getOwnHelp()} / {@link com.aspose.words.FormField#setOwnHelp(boolean)} property is set to {@code true}, {@link com.aspose.words.FormField#getHelpText()} / {@link com.aspose.words.FormField#setHelpText(java.lang.String)} specifies the text string value. If {@link com.aspose.words.FormField#getOwnHelp()} / {@link com.aspose.words.FormField#setOwnHelp(boolean)} is set to {@code false}, {@link com.aspose.words.FormField#getHelpText()} / {@link com.aspose.words.FormField#setHelpText(java.lang.String)} specifies the name of an AutoText entry that contains help text for the form field.
+     * </p>
+     * <p>
+     * Microsoft Word allows strings with at most 255 characters.
+     * </p>
+     * </p>
+     *
+     * @return The text that's displayed in a message box when the form field has the focus and the user presses F1.
+     */
     public String getHelpText() { return getFormFieldPr().getHelpText(); }
+    /**
+     * Sets the text that's displayed in a message box when the form field has the focus and the user presses F1.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If the {@link com.aspose.words.FormField#getOwnHelp()} / {@link com.aspose.words.FormField#setOwnHelp(boolean)} property is set to {@code true}, {@link com.aspose.words.FormField#getHelpText()} / {@link com.aspose.words.FormField#setHelpText(java.lang.String)} specifies the text string value. If {@link com.aspose.words.FormField#getOwnHelp()} / {@link com.aspose.words.FormField#setOwnHelp(boolean)} is set to {@code false}, {@link com.aspose.words.FormField#getHelpText()} / {@link com.aspose.words.FormField#setHelpText(java.lang.String)} specifies the name of an AutoText entry that contains help text for the form field.
+     * </p>
+     * <p>
+     * Microsoft Word allows strings with at most 255 characters.
+     * </p>
+     * </p>
+     *
+     * @param value The text that's displayed in a message box when the form field has the focus and the user presses F1.
+     */
     public void setHelpText(String value) { getFormFieldPr().setHelpText(value); }
 
-    /// <summary>
-    /// Specifies the source of the text that's displayed in a message box when a form field has the focus and the user presses F1.
-    /// </summary>
-    /// <remarks>
-    /// <p>If <c>true</c>, the text specified by the <see cref="HelpText"/> property is displayed.
-    /// If <c>false</c>, the text in the AutoText entry specified by the <see cref="HelpText"/> property is displayed.</p>
-    /// </remarks>
+    /**
+     * Specifies the source of the text that's displayed in a message box when a form field has the focus and the user presses F1.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If {@code true}, the text specified by the {@link com.aspose.words.FormField#getHelpText()} / {@link com.aspose.words.FormField#setHelpText(java.lang.String)} property is displayed. If {@code false}, the text in the AutoText entry specified by the {@link com.aspose.words.FormField#getHelpText()} / {@link com.aspose.words.FormField#setHelpText(java.lang.String)} property is displayed.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getOwnHelp() { return getFormFieldPr().getOwnHelpText(); }
+    /**
+     * Specifies the source of the text that's displayed in a message box when a form field has the focus and the user presses F1.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If {@code true}, the text specified by the {@link com.aspose.words.FormField#getHelpText()} / {@link com.aspose.words.FormField#setHelpText(java.lang.String)} property is displayed. If {@code false}, the text in the AutoText entry specified by the {@link com.aspose.words.FormField#getHelpText()} / {@link com.aspose.words.FormField#setHelpText(java.lang.String)} property is displayed.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setOwnHelp(boolean value) { getFormFieldPr().setOwnHelpText(value); }
 
-    /// <summary>
-    /// True if references to the specified form field are automatically updated whenever the field is exited.
-    /// </summary>
-    /// <remarks>
-    /// <p>Setting <see cref="CalculateOnExit"/> only affects the behavior of the form field when
-    /// the document is opened in Microsoft Word. Aspose.Words never updates references
-    /// to the form field.</p>
-    /// </remarks>
+    /**
+     * True if references to the specified form field are automatically updated whenever the field is exited.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Setting {@link com.aspose.words.FormField#getCalculateOnExit()} / {@link com.aspose.words.FormField#setCalculateOnExit(boolean)} only affects the behavior of the form field when the document is opened in Microsoft Word. Aspose.Words never updates references to the form field.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getCalculateOnExit() { return getFormFieldPr().getCalcOnExit(); }
+    /**
+     * True if references to the specified form field are automatically updated whenever the field is exited.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Setting {@link com.aspose.words.FormField#getCalculateOnExit()} / {@link com.aspose.words.FormField#setCalculateOnExit(boolean)} only affects the behavior of the form field when the document is opened in Microsoft Word. Aspose.Words never updates references to the form field.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setCalculateOnExit(boolean value) { getFormFieldPr().setCalcOnExit(value); }
 
-    /// <summary>
-    /// Returns or sets an entry macro name for the form field.
-    /// </summary>
-    /// <remarks>
-    /// <p>The entry macro runs when the form field gets the focus in Microsoft Word.</p>
-    /// <p>Microsoft Word allows strings with at most 32 characters.</p>
-    /// </remarks>
+    /**
+     * Gets an entry macro name for the form field.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The entry macro runs when the form field gets the focus in Microsoft Word.
+     * </p>
+     * <p>
+     * Microsoft Word allows strings with at most 32 characters.
+     * </p>
+     * </p>
+     *
+     * @return An entry macro name for the form field.
+     */
     public String getEntryMacro() { return getFormFieldPr().getEntryMacro(); }
+    /**
+     * Sets an entry macro name for the form field.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The entry macro runs when the form field gets the focus in Microsoft Word.
+     * </p>
+     * <p>
+     * Microsoft Word allows strings with at most 32 characters.
+     * </p>
+     * </p>
+     *
+     * @param value An entry macro name for the form field.
+     */
     public void setEntryMacro(String value) { getFormFieldPr().setEntryMacro(value); }
 
-    /// <summary>
-    /// Returns or sets an exit macro name for the form field.
-    /// </summary>
-    /// <remarks>
-    /// <p>The exit macro runs when the form field loses the focus in Microsoft Word.</p>
-    /// <p>Microsoft Word allows strings with at most 32 characters.</p>
-    /// </remarks>
+    /**
+     * Gets an exit macro name for the form field.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The exit macro runs when the form field loses the focus in Microsoft Word.
+     * </p>
+     * <p>
+     * Microsoft Word allows strings with at most 32 characters.
+     * </p>
+     * </p>
+     *
+     * @return An exit macro name for the form field.
+     */
     public String getExitMacro() { return getFormFieldPr().getExitMacro(); }
+    /**
+     * Sets an exit macro name for the form field.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The exit macro runs when the form field loses the focus in Microsoft Word.
+     * </p>
+     * <p>
+     * Microsoft Word allows strings with at most 32 characters.
+     * </p>
+     * </p>
+     *
+     * @param value An exit macro name for the form field.
+     */
     public void setExitMacro(String value) { getFormFieldPr().setExitMacro(value); }
 
-    /// <summary>
-    /// True if a form field is enabled.
-    /// </summary>
-    /// <remarks>
-    /// <p>If a form field is enabled, its contents can be changed as the form is filled in.</p>
-    /// </remarks>
+    /**
+     * True if a form field is enabled.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If a form field is enabled, its contents can be changed as the form is filled in.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getEnabled() { return getFormFieldPr().getEnabled(); }
+    /**
+     * True if a form field is enabled.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If a form field is enabled, its contents can be changed as the form is filled in.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setEnabled(boolean value) { getFormFieldPr().setEnabled(value); }
 
-    /// <summary>
-    /// Returns or sets the text formatting for a text form field.
-    /// </summary>
-    /// <remarks>
-    /// <p>If the text form field contains regular text, then valid format strings are
-    /// "", "UPPERCASE", "LOWERCASE", "FIRST CAPITAL" and "TITLE CASE". The strings
-    /// are case-insensitive.</p>
-    /// <p>If the text form field contains a number or a date/time value, then valid
-    /// format strings are number or date and time format strings.</p>
-    /// <p>Microsoft Word allows strings with at most 64 characters.</p>
-    /// </remarks>
+    /**
+     * Gets the text formatting for a text form field.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If the text form field contains regular text, then valid format strings are "", "UPPERCASE", "LOWERCASE", "FIRST CAPITAL" and "TITLE CASE". The strings are case-insensitive.
+     * </p>
+     * <p>
+     * If the text form field contains a number or a date/time value, then valid format strings are number or date and time format strings.
+     * </p>
+     * <p>
+     * Microsoft Word allows strings with at most 64 characters.
+     * </p>
+     * </p>
+     *
+     * @return The text formatting for a text form field.
+     */
     public String getTextInputFormat() { return getFormFieldPr().getTextInputFormat(); }
+    /**
+     * Sets the text formatting for a text form field.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If the text form field contains regular text, then valid format strings are "", "UPPERCASE", "LOWERCASE", "FIRST CAPITAL" and "TITLE CASE". The strings are case-insensitive.
+     * </p>
+     * <p>
+     * If the text form field contains a number or a date/time value, then valid format strings are number or date and time format strings.
+     * </p>
+     * <p>
+     * Microsoft Word allows strings with at most 64 characters.
+     * </p>
+     * </p>
+     *
+     * @param value The text formatting for a text form field.
+     */
     public void setTextInputFormat(String value) { getFormFieldPr().setTextInputFormat(value); }
 
-    /// <summary>
-    /// Gets or sets the type of a text form field.
-    /// </summary>
+    /**
+     * Gets the type of a text form field.
+     *
+     * @return The type of a text form field. The returned value is one of {@link com.aspose.words.TextFormFieldType} constants.
+     */
     public /*TextFormFieldType*/int getTextInputType() { return getFormFieldPr().getTextInputType(); }
+    /**
+     * Sets the type of a text form field.
+     *
+     * @param value The type of a text form field. The value must be one of {@link com.aspose.words.TextFormFieldType} constants.
+     */
     public void setTextInputType(/*TextFormFieldType*/int value) { getFormFieldPr().setTextInputType(value); }
 
-    /// <summary>
-    /// Gets or sets the default string or a calculation expression of a text form field.
-    /// </summary>
-    /// <remarks>
-    ///
-    /// <para>The meaning of this property depends on the value of the <see cref="TextInputType"/> property.</para>
-    ///
-    /// <para>When <see cref="TextInputType"/> is <see cref="TextFormFieldType.Regular"/> or
-    /// <see cref="TextFormFieldType.Number"/>, this string specifies the default string for the text form field.
-    /// This string is the content that Microsoft Word will display in the document when the form field is empty.</para>
-    ///
-    /// <para>When <see cref="TextInputType"/> is <see cref="TextFormFieldType.Calculated"/>, then this string holds
-    /// the expression to be calculated. The expression needs to be a formula valid according to Microsoft Word formula field
-    /// requirements. When you set a new expression using this property, Aspose.Words calculates the formula result
-    /// automatically and inserts it into the form field.</para>
-    ///
-    /// <para>Microsoft Word allows strings with at most 255 characters.</para>
-    /// </remarks>
+    /**
+     * Gets the default string or a calculation expression of a text form field.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The meaning of this property depends on the value of the {@link com.aspose.words.FormField#getTextInputType()} / {@link com.aspose.words.FormField#setTextInputType(int)} property.
+     * </p>
+     * <p>
+     * When {@link com.aspose.words.FormField#getTextInputType()} / {@link com.aspose.words.FormField#setTextInputType(int)} is {@link com.aspose.words.TextFormFieldType#REGULAR} or {@link com.aspose.words.TextFormFieldType#NUMBER}, this string specifies the default string for the text form field. This string is the content that Microsoft Word will display in the document when the form field is empty.
+     * </p>
+     * <p>
+     * When {@link com.aspose.words.FormField#getTextInputType()} / {@link com.aspose.words.FormField#setTextInputType(int)} is {@link com.aspose.words.TextFormFieldType#CALCULATED}, then this string holds the expression to be calculated. The expression needs to be a formula valid according to Microsoft Word formula field requirements. When you set a new expression using this property, Aspose.Words calculates the formula result automatically and inserts it into the form field.
+     * </p>
+     * <p>
+     * Microsoft Word allows strings with at most 255 characters.
+     * </p>
+     * </p>
+     *
+     * @return The default string or a calculation expression of a text form field.
+     */
     public String getTextInputDefault() { return getFormFieldPr().getTextInputDefault(); }
+    /**
+     * Sets the default string or a calculation expression of a text form field.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The meaning of this property depends on the value of the {@link com.aspose.words.FormField#getTextInputType()} / {@link com.aspose.words.FormField#setTextInputType(int)} property.
+     * </p>
+     * <p>
+     * When {@link com.aspose.words.FormField#getTextInputType()} / {@link com.aspose.words.FormField#setTextInputType(int)} is {@link com.aspose.words.TextFormFieldType#REGULAR} or {@link com.aspose.words.TextFormFieldType#NUMBER}, this string specifies the default string for the text form field. This string is the content that Microsoft Word will display in the document when the form field is empty.
+     * </p>
+     * <p>
+     * When {@link com.aspose.words.FormField#getTextInputType()} / {@link com.aspose.words.FormField#setTextInputType(int)} is {@link com.aspose.words.TextFormFieldType#CALCULATED}, then this string holds the expression to be calculated. The expression needs to be a formula valid according to Microsoft Word formula field requirements. When you set a new expression using this property, Aspose.Words calculates the formula result automatically and inserts it into the form field.
+     * </p>
+     * <p>
+     * Microsoft Word allows strings with at most 255 characters.
+     * </p>
+     * </p>
+     *
+     * @param value The default string or a calculation expression of a text form field.
+     */
     public void setTextInputDefault(String value) throws Exception
     {
         getFormFieldPr().setTextInputDefault(value);
@@ -610,23 +975,41 @@ public class FormField extends SpecialChar implements IRunAttrSource
         }
     }
 
-    /// <summary>
-    /// Maximum length for the text field. Zero when the length is not limited.
-    /// </summary>
+    /**
+     * Maximum length for the text field. Zero when the length is not limited.
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getMaxLength() { return getFormFieldPr().getTextInputMaxLength(); }
+    /**
+     * Maximum length for the text field. Zero when the length is not limited.
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setMaxLength(int value) { getFormFieldPr().setTextInputMaxLength(value); }
 
-    /// <summary>
-    /// Provides access to the items of a dropdown form field.
-    /// </summary>
-    /// <remarks>
-    /// <p>Microsoft Word allows maximum 25 items in a dropdown form field.</p>
-    /// </remarks>
+    /**
+     * Provides access to the items of a dropdown form field.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Microsoft Word allows maximum 25 items in a dropdown form field.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link com.aspose.words.DropDownItemCollection} value.
+     */
     public DropDownItemCollection getDropDownItems() { return getFormFieldPr().getDropDownItems(); }
 
-    /// <summary>
-    /// Gets or sets the index specifying the currently selected item in a dropdown form field.
-    /// </summary>
+    /**
+     * Gets the index specifying the currently selected item in a dropdown form field.
+     *
+     * @return The index specifying the currently selected item in a dropdown form field.
+     */
     public int getDropDownSelectedIndex()
     {
         // RK This resolves to default value if needed.
@@ -635,6 +1018,11 @@ public class FormField extends SpecialChar implements IRunAttrSource
         else
             return getFormFieldPr().getDropDownDefault();
     }
+    /**
+     * Sets the index specifying the currently selected item in a dropdown form field.
+     *
+     * @param value The index specifying the currently selected item in a dropdown form field.
+     */
     public void setDropDownSelectedIndex(int value)
     {
         getFormFieldPr().setDropDownResult(value);
@@ -665,13 +1053,21 @@ public class FormField extends SpecialChar implements IRunAttrSource
         }
     }
 
-    /// <summary>
-    /// Gets or sets the checked status of the check box form field.
-    /// Default value for this property is <c>false</c>.
-    /// </summary>
-    /// <remarks>
-    /// <p>Applicable for a check box form field only.</p>
-    /// </remarks>
+    /**
+     * Gets the checked status of the check box form field. Default value for this property is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applicable for a check box form field only.
+     * </p>
+     * </p>
+     *
+     * @return The checked status of the check box form field.
+     */
     public boolean getChecked()
     {
         // RK This resolves to default value if needed.
@@ -680,45 +1076,137 @@ public class FormField extends SpecialChar implements IRunAttrSource
         else
             return getFormFieldPr().getCheckBoxDefault();
     }
+    /**
+     * Sets the checked status of the check box form field. Default value for this property is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applicable for a check box form field only.
+     * </p>
+     * </p>
+     *
+     * @param value The checked status of the check box form field.
+     */
     public void setChecked(boolean value)
     {
         getFormFieldPr().setCheckBoxChecked(value);
     }
 
-    /// <summary>
-    /// Gets or sets the default value of the check box form field.
-    /// Default value for this property is <c>false</c>.
-    /// </summary>
-    /// <remarks>
-    /// <p>Applicable for a check box form field only.</p>
-    /// </remarks>
+    /**
+     * Gets the default value of the check box form field. Default value for this property is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applicable for a check box form field only.
+     * </p>
+     * </p>
+     *
+     * @return The default value of the check box form field.
+     */
     public boolean getDefault()
     {
         return getFormFieldPr().getCheckBoxDefault();
     }
+    /**
+     * Sets the default value of the check box form field. Default value for this property is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applicable for a check box form field only.
+     * </p>
+     * </p>
+     *
+     * @param value The default value of the check box form field.
+     */
     public void setDefault(boolean value)
     {
         getFormFieldPr().setCheckBoxDefault(value);
     }
 
-    /// <summary>
-    /// Gets or sets the boolean value that indicates whether the size of the textbox is automatic or specified explicitly.
-    /// </summary>
-    /// <remarks>
-    /// <p>Applicable for a check box form field only.</p>
-    /// <seealso cref="CheckBoxSize"/>
-    /// </remarks>
+    /**
+     * Gets the boolean value that indicates whether the size of the textbox is automatic or specified explicitly.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applicable for a check box form field only.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.FormField#getCheckBoxSize()
+     * @see com.aspose.words.FormField#setCheckBoxSize(double)
+     * @return The boolean value that indicates whether the size of the textbox is automatic or specified explicitly.
+     */
     public boolean isCheckBoxExactSize() { return !getFormFieldPr().getCheckBoxSizeAuto(); }
+    /**
+     * Sets the boolean value that indicates whether the size of the textbox is automatic or specified explicitly.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applicable for a check box form field only.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.FormField#getCheckBoxSize()
+     * @see com.aspose.words.FormField#setCheckBoxSize(double)
+     * @param value The boolean value that indicates whether the size of the textbox is automatic or specified explicitly.
+     */
     public void isCheckBoxExactSize(boolean value) { getFormFieldPr().setCheckBoxSizeAuto(!value); }
 
-    /// <summary>
-    /// Gets or sets the size of the checkbox in points. Has effect only when <see cref="IsCheckBoxExactSize"/> is <c>true</c>.
-    /// </summary>
-    /// <remarks>
-    /// <p>Applicable for a check box form field only.</p>
-    /// <seealso cref="IsCheckBoxExactSize"/>
-    /// </remarks>
+    /**
+     * Gets the size of the checkbox in points. Has effect only when {@link com.aspose.words.FormField#isCheckBoxExactSize()} / {@link com.aspose.words.FormField#isCheckBoxExactSize(boolean)} is {@code true}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applicable for a check box form field only.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.FormField#isCheckBoxExactSize()
+     * @see com.aspose.words.FormField#isCheckBoxExactSize(boolean)
+     * @return The size of the checkbox in points.
+     */
     public double getCheckBoxSize() { return ConvertUtilCore.halfPointToPoint(getFormFieldPr().getCheckBoxSizeHalfPoints()); }
+    /**
+     * Sets the size of the checkbox in points. Has effect only when {@link com.aspose.words.FormField#isCheckBoxExactSize()} / {@link com.aspose.words.FormField#isCheckBoxExactSize(boolean)} is {@code true}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Applicable for a check box form field only.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.FormField#isCheckBoxExactSize()
+     * @see com.aspose.words.FormField#isCheckBoxExactSize(boolean)
+     * @param value The size of the checkbox in points.
+     */
     public void setCheckBoxSize(double value) { getFormFieldPr().setCheckBoxSizeHalfPoints(ConvertUtilCore.pointToHalfPoint(value)); }
 
     /// <summary>

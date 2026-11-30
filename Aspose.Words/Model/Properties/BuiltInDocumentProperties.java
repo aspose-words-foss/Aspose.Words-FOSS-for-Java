@@ -11,18 +11,38 @@ import com.aspose.ms.System.msString;
 import com.aspose.StringToStringDictionary;
 
 
-/// <summary>
-/// A collection of built-in document properties.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/work-with-document-properties/">Work with Document Properties</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>Provides access to <see cref="DocumentProperty"/> objects by their names (using an indexer) and
-/// via a set of typed properties that return values of appropriate types.</para>
-/// </remarks>
-/// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentProperties.Common"]/*'/>
-/// <seealso cref="Document"/>
-/// <seealso cref="Document.BuiltInDocumentProperties"/>
-/// <seealso cref="Document.CustomDocumentProperties"/>
+/**
+ * A collection of built-in document properties.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/work-with-document-properties/">
+ * Work with Document Properties
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Provides access to {@link com.aspose.words.DocumentProperty} objects by their names (using an indexer) and via a set of typed properties that return values of appropriate types.
+ * </p>
+ * </p>
+ * <p>
+ * <p>
+ * The names of the properties are case-insensitive.
+ * </p>
+ * <p>
+ * The properties in the collection are sorted alphabetically by name.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.Document
+ * @see com.aspose.words.Document#getBuiltInDocumentProperties()
+ * @see com.aspose.words.Document#getCustomDocumentProperties()
+ */
 public class BuiltInDocumentProperties extends DocumentPropertyCollection
 {
     /// <summary>
@@ -32,24 +52,31 @@ public class BuiltInDocumentProperties extends DocumentPropertyCollection
     {
     }
 
-    /// <overloads>Returns a <see cref="DocumentProperty"/> object.</overloads>
-    /// <summary>
-    /// Returns a <see cref="DocumentProperty"/> object by the name of the property.
-    /// </summary>
-    /// <remarks>
-    /// <para>The string names of the properties correspond to the names of the typed
-    /// properties available from <see cref="BuiltInDocumentProperties"/>.</para>
-    ///
-    /// <para>If you request a property that is not present in the document, but the name
-    /// of the property is recognized as a valid built-in name, a new <see cref="DocumentProperty"/>
-    /// is created, added to the collection and returned. The newly created property is assigned
-    /// a default value (empty string, zero, <c>false</c> or DateTime.MinValue depending on the type
-    /// of the built-in property).</para>
-    ///
-    /// <para>If you request a property that is not present in the document and the name
-    /// is not recognized as a built-in name, a <c>null</c> is returned.</para>
-    /// </remarks>
-    /// <param name="name">The case-insensitive name of the property to retrieve.</param>
+    /**
+     * <overloads>
+     * Returns a {@link com.aspose.words.DocumentProperty} object.
+     * </overloads>
+     * Returns a {@link com.aspose.words.DocumentProperty} object by the name of the property.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The string names of the properties correspond to the names of the typed properties available from {@link com.aspose.words.BuiltInDocumentProperties}.
+     * </p>
+     * <p>
+     * If you request a property that is not present in the document, but the name of the property is recognized as a valid built-in name, a new {@link com.aspose.words.DocumentProperty} is created, added to the collection and returned. The newly created property is assigned a default value (empty string, zero, {@code false} or DateTime.MinValue depending on the type of the built-in property).
+     * </p>
+     * <p>
+     * If you request a property that is not present in the document and the name is not recognized as a built-in name, a {@code null} is returned.
+     * </p>
+     * </p>
+     *
+     * @param name The case-insensitive name of the property to retrieve.
+     * @return The corresponding {@link com.aspose.words.DocumentProperty} value.
+     */
     public /*override*/ DocumentProperty get(String name)
     {
         ArgumentUtil.checkHasChars(name, "name");
@@ -78,55 +105,149 @@ public class BuiltInDocumentProperties extends DocumentPropertyCollection
         return prop;
     }
 
-    /// <summary>
-    /// Gets or sets the name of the document's author.
-    /// </summary>
+    /**
+     * Gets the name of the document's author.
+     *
+     * @return The name of the document's author.
+     */
     public String getAuthor() { return this.get(PropertyName.AUTHOR).toString(); }
+    /**
+     * Sets the name of the document's author.
+     *
+     * @param value The name of the document's author.
+     */
     public void setAuthor(String value) { this.get(PropertyName.AUTHOR).fromString(value); }
 
-    /// <summary>
-    /// Represents an estimate of the number of bytes in the document.
-    /// </summary>
-    /// <remarks>
-    /// <para>Microsoft Word does not always set this property.</para>
-    ///
-    /// <para>Aspose.Words does not update this property.</para>
-    /// </remarks>
+    /**
+     * Represents an estimate of the number of bytes in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Microsoft Word does not always set this property.
+     * </p>
+     * <p>
+     * Aspose.Words does not update this property.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getBytes() { return this.get(PropertyName.BYTES).toInt(); }
+    /**
+     * Represents an estimate of the number of bytes in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Microsoft Word does not always set this property.
+     * </p>
+     * <p>
+     * Aspose.Words does not update this property.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setBytes(int value) { this.get(PropertyName.BYTES).fromInt(value); }
 
-    /// <summary>
-    /// Represents an estimate of the number of characters in the document.
-    /// </summary>
-    /// <remarks>
-    /// </remarks>
+    /**
+     * Represents an estimate of the number of characters in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getCharacters() { return this.get(PropertyName.CHARACTERS).toInt(); }
+    /**
+     * Represents an estimate of the number of characters in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setCharacters(int value) { this.get(PropertyName.CHARACTERS).fromInt(value); }
 
-    /// <summary>
-    /// Represents an estimate of the number of characters (including spaces) in the document.
-    /// </summary>
-    /// <remarks>
-    /// </remarks>
+    /**
+     * Represents an estimate of the number of characters (including spaces) in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getCharactersWithSpaces() { return this.get(PropertyName.CHARACTERS_WITH_SPACES).toInt(); }
+    /**
+     * Represents an estimate of the number of characters (including spaces) in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setCharactersWithSpaces(int value) { this.get(PropertyName.CHARACTERS_WITH_SPACES).fromInt(value); }
 
-    /// <summary>
-    /// Gets or sets the document comments.
-    /// </summary>
+    /**
+     * Gets the document comments.
+     *
+     * @return The document comments.
+     */
     public String getComments() { return this.get(PropertyName.COMMENTS).toString(); }
+    /**
+     * Sets the document comments.
+     *
+     * @param value The document comments.
+     */
     public void setComments(String value) { this.get(PropertyName.COMMENTS).fromString(value); }
 
-    /// <summary>
-    /// Gets or sets the category of the document.
-    /// </summary>
+    /**
+     * Gets the category of the document.
+     *
+     * @return The category of the document.
+     */
     public String getCategory() { return this.get(PropertyName.CATEGORY).toString(); }
+    /**
+     * Sets the category of the document.
+     *
+     * @param value The category of the document.
+     */
     public void setCategory(String value) { this.get(PropertyName.CATEGORY).fromString(value); }
 
-    /// <summary>
-    /// Gets or sets the company property.
-    /// </summary>
+    /**
+     * Gets the company property.
+     *
+     * @return The company property.
+     */
     public String getCompany() { return this.get(PropertyName.COMPANY).toString(); }
+    /**
+     * Sets the company property.
+     *
+     * @param value The company property.
+     */
     public void setCompany(String value) { this.get(PropertyName.COMPANY).fromString(value); }
 
     /// <summary>
@@ -139,25 +260,92 @@ public class BuiltInDocumentProperties extends DocumentPropertyCollection
     //JAVA: property accessor is internalized
 	DateTime getCreatedTimeInternal() { return this.get(PropertyName.CREATE_TIME).toDateTimeInternal(); }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets date of the document creation in UTC.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * For documents originated from RTF format this property returns local time of the author's machine at the moment of document creation.
+	 * </p>
+	 * <p>
+	 * Aspose.Words does not update this property.
+	 * </p>
+	 * </p>
+	 *
+	 * @return Date of the document creation in UTC.
+	 */
 	public java.util.Date getCreatedTime() { return DateTime.toJava(getCreatedTimeInternal()); }
     //JAVA: property accessor is internalized
 	void setCreatedTimeInternal(DateTime value) { this.get(PropertyName.CREATE_TIME).fromDateTime(value); }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Sets date of the document creation in UTC.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * For documents originated from RTF format this property returns local time of the author's machine at the moment of document creation.
+	 * </p>
+	 * <p>
+	 * Aspose.Words does not update this property.
+	 * </p>
+	 * </p>
+	 *
+	 * @param value Date of the document creation in UTC.
+	 */
 	public void setCreatedTime(java.util.Date value) { setCreatedTimeInternal(DateTime.fromJava(value)); }
 
-    /// <summary>
-    /// Specifies the base string used for evaluating relative hyperlinks in this document.
-    /// </summary>
-    /// <remarks>
-    /// <para>Aspose.Words does not use this property.</para>
-    /// </remarks>
+    /**
+     * Specifies the base string used for evaluating relative hyperlinks in this document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words does not use this property.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getHyperlinkBase() { return this.get(PropertyName.HYPERLINK_BASE).toString(); }
+    /**
+     * Specifies the base string used for evaluating relative hyperlinks in this document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words does not use this property.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setHyperlinkBase(String value) { this.get(PropertyName.HYPERLINK_BASE).fromString(value); }
 
-    /// <summary>
-    /// Gets or sets the document keywords.
-    /// </summary>
+    /**
+     * Gets the document keywords.
+     *
+     * @return The document keywords.
+     */
     public String getKeywords() { return this.get(PropertyName.KEYWORDS).toString(); }
+    /**
+     * Sets the document keywords.
+     *
+     * @param value The document keywords.
+     */
     public void setKeywords(String value) { this.get(PropertyName.KEYWORDS).fromString(value); }
 
     /// <summary>
@@ -172,19 +360,85 @@ public class BuiltInDocumentProperties extends DocumentPropertyCollection
     //JAVA: property accessor is internalized
 	DateTime getLastPrintedInternal() { return this.get(PropertyName.LAST_PRINTED).toDateTimeInternal(); }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets the date when the document was last printed in UTC.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * For documents originated from RTF format this property returns the local time of last print operation.
+	 * </p>
+	 * <p>
+	 * If the document was never printed, this property will return DateTime.MinValue.
+	 * </p>
+	 * <p>
+	 * Aspose.Words does not update this property.
+	 * </p>
+	 * </p>
+	 *
+	 * @return The date when the document was last printed in UTC.
+	 */
 	public java.util.Date getLastPrinted() { return DateTime.toJava(getLastPrintedInternal()); }
     //JAVA: property accessor is internalized
 	void setLastPrintedInternal(DateTime value) { this.get(PropertyName.LAST_PRINTED).fromDateTime(value); }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Sets the date when the document was last printed in UTC.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * For documents originated from RTF format this property returns the local time of last print operation.
+	 * </p>
+	 * <p>
+	 * If the document was never printed, this property will return DateTime.MinValue.
+	 * </p>
+	 * <p>
+	 * Aspose.Words does not update this property.
+	 * </p>
+	 * </p>
+	 *
+	 * @param value The date when the document was last printed in UTC.
+	 */
 	public void setLastPrinted(java.util.Date value) { setLastPrintedInternal(DateTime.fromJava(value)); }
 
-    /// <summary>
-    /// Gets or sets the name of the last author.
-    /// </summary>
-    /// <remarks>
-    /// <para>Aspose.Words does not update this property.</para>
-    /// </remarks>
+    /**
+     * Gets the name of the last author.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words does not update this property.
+     * </p>
+     * </p>
+     *
+     * @return The name of the last author.
+     */
     public String getLastSavedBy() { return this.get(PropertyName.LAST_SAVED_BY).toString(); }
+    /**
+     * Sets the name of the last author.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words does not update this property.
+     * </p>
+     * </p>
+     *
+     * @param value The name of the last author.
+     */
     public void setLastSavedBy(String value) { this.get(PropertyName.LAST_SAVED_BY).fromString(value); }
 
     /// <summary>
@@ -197,168 +451,488 @@ public class BuiltInDocumentProperties extends DocumentPropertyCollection
     //JAVA: property accessor is internalized
 	DateTime getLastSavedTimeInternal() { return this.get(PropertyName.LAST_SAVED_TIME).toDateTimeInternal(); }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets the time of the last save in UTC.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * For documents originated from RTF format this property returns the local time of last save operation.
+	 * </p>
+	 * <p>
+	 * Aspose.Words does not update this property.
+	 * </p>
+	 * </p>
+	 *
+	 * @return The time of the last save in UTC.
+	 */
 	public java.util.Date getLastSavedTime() { return DateTime.toJava(getLastSavedTimeInternal()); }
     //JAVA: property accessor is internalized
 	void setLastSavedTimeInternal(DateTime value) { this.get(PropertyName.LAST_SAVED_TIME).fromDateTime(value); }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Sets the time of the last save in UTC.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * For documents originated from RTF format this property returns the local time of last save operation.
+	 * </p>
+	 * <p>
+	 * Aspose.Words does not update this property.
+	 * </p>
+	 * </p>
+	 *
+	 * @param value The time of the last save in UTC.
+	 */
 	public void setLastSavedTime(java.util.Date value) { setLastSavedTimeInternal(DateTime.fromJava(value)); }
 
-    /// <summary>
-    /// Represents an estimate of the number of lines in the document.
-    /// </summary>
-    /// <remarks>
-    /// </remarks>
+    /**
+     * Represents an estimate of the number of lines in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getLines() { return this.get(PropertyName.LINES).toInt(); }
+    /**
+     * Represents an estimate of the number of lines in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setLines(int value) { this.get(PropertyName.LINES).fromInt(value); }
 
-    /// <summary>
-    /// Indicates whether hyperlinks in a document are up-to-date.
-    /// </summary>
-    /// <remarks>
-    /// <para>Aspose.Words does not update this property.</para>
-    /// </remarks>
+    /**
+     * Indicates whether hyperlinks in a document are up-to-date.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words does not update this property.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getLinksUpToDate() { return this.get(PropertyName.LINKS_UP_TO_DATE).toBool(); }
+    /**
+     * Indicates whether hyperlinks in a document are up-to-date.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words does not update this property.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setLinksUpToDate(boolean value) { this.get(PropertyName.LINKS_UP_TO_DATE).fromBool(value); }
 
-    /// <summary>
-    /// Indicates whether document thumbnail is cropped or scaled to fit the display.
-    /// </summary>
-    /// <remarks>
-    /// <para>Aspose.Words does not update this property.</para>
-    /// </remarks>
+    /**
+     * Indicates whether document thumbnail is cropped or scaled to fit the display.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words does not update this property.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getScaleCrop() { return this.get(PropertyName.SCALE_CROP).toBool(); }
 
-    /// <summary>
-    /// Indicates whether the document is a shared document.
-    /// </summary>
-    /// <remarks>
-    /// <para>Aspose.Words does not update this property.</para>
-    /// </remarks>
+    /**
+     * Indicates whether the document is a shared document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words does not update this property.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getSharedDocument() { return this.get(PropertyName.SHARED_DOC).toBool(); }
 
-    /// <summary>
-    /// Indicates whether hyperlinks in a document were changed.
-    /// </summary>
-    /// <remarks>
-    /// <para>Aspose.Words does not update this property.</para>
-    /// </remarks>
+    /**
+     * Indicates whether hyperlinks in a document were changed.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words does not update this property.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getHyperlinksChanged() { return this.get(PropertyName.HYPERLINKS_CHANGED).toBool(); }
 
-    /// <summary>
-    /// Gets or sets the manager property.
-    /// </summary>
+    /**
+     * Gets the manager property.
+     *
+     * @return The manager property.
+     */
     public String getManager() { return this.get(PropertyName.MANAGER).toString(); }
+    /**
+     * Sets the manager property.
+     *
+     * @param value The manager property.
+     */
     public void setManager(String value) { this.get(PropertyName.MANAGER).fromString(value); }
 
-    /// <summary>
-    /// Gets or sets the name of the application.
-    /// </summary>
+    /**
+     * Gets the name of the application.
+     *
+     * @return The name of the application.
+     */
     public String getNameOfApplication() { return this.get(PropertyName.NAME_OF_APPLICATION).toString(); }
+    /**
+     * Sets the name of the application.
+     *
+     * @param value The name of the application.
+     */
     public void setNameOfApplication(String value) { this.get(PropertyName.NAME_OF_APPLICATION).fromString(value); }
 
-    /// <summary>
-    /// Represents an estimate of the number of pages in the document.
-    /// </summary>
-    /// <remarks>
-    /// <para>Aspose.Words FOSS never updates this property.</para>
-    /// </remarks>
+    /**
+     * Represents an estimate of the number of pages in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words FOSS never updates this property.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getPages() { return this.get(PropertyName.PAGES).toInt(); }
+    /**
+     * Represents an estimate of the number of pages in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words FOSS never updates this property.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setPages(int value) { this.get(PropertyName.PAGES).fromInt(value); }
 
-    /// <summary>
-    /// Represents an estimate of the number of paragraphs in the document.
-    /// </summary>
-    /// <remarks>
-    /// </remarks>
+    /**
+     * Represents an estimate of the number of paragraphs in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getParagraphs() { return this.get(PropertyName.PARAGRAPHS).toInt(); }
+    /**
+     * Represents an estimate of the number of paragraphs in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setParagraphs(int value) { this.get(PropertyName.PARAGRAPHS).fromInt(value); }
 
-    /// <summary>
-    /// Gets or sets the document revision number.
-    /// </summary>
-    /// <remarks>
-    /// <para>Aspose.Words does not update this property.</para>
-    /// </remarks>
+    /**
+     * Gets the document revision number.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words does not update this property.
+     * </p>
+     * </p>
+     *
+     * @return The document revision number.
+     */
     public int getRevisionNumber() { return this.get(PropertyName.REVISION_NUMBER).toInt(); }
+    /**
+     * Sets the document revision number.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words does not update this property.
+     * </p>
+     * </p>
+     *
+     * @param value The document revision number.
+     */
     public void setRevisionNumber(int value) { this.get(PropertyName.REVISION_NUMBER).fromInt(value); }
 
-    /// <summary>
-    /// Specifies the security level of a document as a numeric value.
-    /// </summary>
-    /// <remarks>
-    /// <para>Use this property for informational purposes only because Microsoft Word does not always
-    /// set this property. This property is available in DOC and OOXML documents only.</para>
-    ///
-    /// <para>To protect or unprotect a document use the
-    /// <see cref="Document.Protect(ProtectionType, string)"/> and <see cref="Document.Unprotect()"/> methods.</para>
-    ///
-    /// <para>Aspose.Words updates this property to a correct value before saving a document.</para>
-    /// </remarks>
+    /**
+     * Specifies the security level of a document as a numeric value.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Use this property for informational purposes only because Microsoft Word does not always set this property. This property is available in DOC and OOXML documents only.
+     * </p>
+     * <p>
+     * To protect or unprotect a document use the {@link com.aspose.words.Document#protect(int, java.lang.String)} and {@link com.aspose.words.Document#unprotect()} methods.
+     * </p>
+     * <p>
+     * Aspose.Words updates this property to a correct value before saving a document.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is a bitwise combination of {@link com.aspose.words.DocumentSecurity} constants.
+     */
     public /*DocumentSecurity*/int getSecurity() { return (/*DocumentSecurity*/int)this.get(PropertyName.SECURITY).toInt(); }
+    /**
+     * Specifies the security level of a document as a numeric value.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Use this property for informational purposes only because Microsoft Word does not always set this property. This property is available in DOC and OOXML documents only.
+     * </p>
+     * <p>
+     * To protect or unprotect a document use the {@link com.aspose.words.Document#protect(int, java.lang.String)} and {@link com.aspose.words.Document#unprotect()} methods.
+     * </p>
+     * <p>
+     * Aspose.Words updates this property to a correct value before saving a document.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be a bitwise combination of {@link com.aspose.words.DocumentSecurity} constants.
+     */
     public void setSecurity(/*DocumentSecurity*/int value) { this.get(PropertyName.SECURITY).fromInt((int)value); }
 
-    /// <summary>
-    /// Gets or sets the subject of the document.
-    /// </summary>
+    /**
+     * Gets the subject of the document.
+     *
+     * @return The subject of the document.
+     */
     public String getSubject() { return this.get(PropertyName.SUBJECT).toString(); }
+    /**
+     * Sets the subject of the document.
+     *
+     * @param value The subject of the document.
+     */
     public void setSubject(String value) { this.get(PropertyName.SUBJECT).fromString(value); }
 
-    /// <summary>
-    /// Gets or sets the informational name of the document template.
-    /// </summary>
-    /// <remarks>
-    /// <para>In Microsoft Word, this property is for informational purposes only and
-    /// usually contains only the file name of the template without the path.</para>
-    ///
-    /// <para>Empty string means the document is attached to the Normal template.</para>
-    ///
-    /// <para>To get or set the actual name of the attached template, use the
-    /// <see cref="Document.AttachedTemplate"/> property.</para>
-    ///
-    /// <seealso cref="Document.AttachedTemplate"/>
-    /// </remarks>
+    /**
+     * Gets the informational name of the document template.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * In Microsoft Word, this property is for informational purposes only and usually contains only the file name of the template without the path.
+     * </p>
+     * <p>
+     * Empty string means the document is attached to the Normal template.
+     * </p>
+     * <p>
+     * To get or set the actual name of the attached template, use the {@link com.aspose.words.Document#getAttachedTemplate()} / {@link com.aspose.words.Document#setAttachedTemplate(java.lang.String)} property.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.Document#getAttachedTemplate()
+     * @see com.aspose.words.Document#setAttachedTemplate(java.lang.String)
+     * @return The informational name of the document template.
+     */
     public String getTemplate() { return this.get(PropertyName.TEMPLATE).toString(); }
+    /**
+     * Sets the informational name of the document template.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * In Microsoft Word, this property is for informational purposes only and usually contains only the file name of the template without the path.
+     * </p>
+     * <p>
+     * Empty string means the document is attached to the Normal template.
+     * </p>
+     * <p>
+     * To get or set the actual name of the attached template, use the {@link com.aspose.words.Document#getAttachedTemplate()} / {@link com.aspose.words.Document#setAttachedTemplate(java.lang.String)} property.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.Document#getAttachedTemplate()
+     * @see com.aspose.words.Document#setAttachedTemplate(java.lang.String)
+     * @param value The informational name of the document template.
+     */
     public void setTemplate(String value) { this.get(PropertyName.TEMPLATE).fromString(value); }
 
-    /// <summary>
-    /// <para>Gets or sets the thumbnail of the document.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>For now this property is used only when a document is being exported to ePub,
-    /// it's not read from and written to other document formats.</para>
-    ///
-    /// <para>Image of arbitrary format can be set to this property, but the format is checked during export.</para>
-    ///
-    /// <para>Only gif, jpeg and png images can be used for ePub publication.</para>
-    /// </remarks>
-    /// <exception cref="InvalidOperationException"> Thrown if the image is invalid or its format is unsupported for specific format of document.</exception>
+    /**
+     * <p>
+     * Gets or sets the thumbnail of the document.
+     * </p>
+     *
+     * @throws java.lang.IllegalStateException Thrown if the image is invalid or its format is unsupported for specific format of document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For now this property is used only when a document is being exported to ePub, it's not read from and written to other document formats.
+     * </p>
+     * <p>
+     * Image of arbitrary format can be set to this property, but the format is checked during export.
+     * </p>
+     * <p>
+     * Only gif, jpeg and png images can be used for ePub publication.
+     * </p>
+     * </p>
+     * @return The corresponding {@link byte[]} value.
+     */
     
     public byte[] getThumbnail() { return this.get(PropertyName.THUMBNAIL).toByteArray(); }
     
+    /**
+     * <p>
+     * Gets or sets the thumbnail of the document.
+     * </p>
+     *
+     * @throws java.lang.IllegalStateException Thrown if the image is invalid or its format is unsupported for specific format of document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For now this property is used only when a document is being exported to ePub, it's not read from and written to other document formats.
+     * </p>
+     * <p>
+     * Image of arbitrary format can be set to this property, but the format is checked during export.
+     * </p>
+     * <p>
+     * Only gif, jpeg and png images can be used for ePub publication.
+     * </p>
+     * </p>
+     * @param value The corresponding {@link byte[]} value.
+     */
     public void setThumbnail(byte[] value) { this.get(PropertyName.THUMBNAIL).fromByteArray(value); }
 
-    /// <summary>
-    /// Gets or sets the title of the document.
-    /// </summary>
+    /**
+     * Gets the title of the document.
+     *
+     * @return The title of the document.
+     */
     public String getTitle() { return this.get(PropertyName.TITLE).toString(); }
+    /**
+     * Sets the title of the document.
+     *
+     * @param value The title of the document.
+     */
     public void setTitle(String value) { this.get(PropertyName.TITLE).fromString(value); }
 
-    /// <summary>
-    /// Gets or sets the total editing time in minutes.
-    /// </summary>
+    /**
+     * Gets the total editing time in minutes.
+     *
+     * @return The total editing time in minutes.
+     */
     public int getTotalEditingTime() { return this.get(PropertyName.TOTAL_EDITING_TIME).toInt(); }
+    /**
+     * Sets the total editing time in minutes.
+     *
+     * @param value The total editing time in minutes.
+     */
     public void setTotalEditingTime(int value) { this.get(PropertyName.TOTAL_EDITING_TIME).fromInt(value); }
 
-    /// <summary>
-    /// Gets or sets the content type of the document.
-    /// </summary>
+    /**
+     * Gets the content type of the document.
+     *
+     * @return The content type of the document.
+     */
     public String getContentType() { return this.get(PropertyName.CONTENT_TYPE).toString(); }
+    /**
+     * Sets the content type of the document.
+     *
+     * @param value The content type of the document.
+     */
     public void setContentType(String value) { this.get(PropertyName.CONTENT_TYPE).fromString(value); }
 
-    /// <summary>
-    /// Gets or sets the content status of the document.
-    /// </summary>
+    /**
+     * Gets the content status of the document.
+     *
+     * @return The content status of the document.
+     */
     public String getContentStatus() { return this.get(PropertyName.CONTENT_STATUS).toString(); }
+    /**
+     * Sets the content status of the document.
+     *
+     * @param value The content status of the document.
+     */
     public void setContentStatus(String value) { this.get(PropertyName.CONTENT_STATUS).fromString(value); }
 
     /// <summary>
@@ -369,57 +943,160 @@ public class BuiltInDocumentProperties extends DocumentPropertyCollection
         setTotalEditingTime(((value > 0) && (value < Integer.MAX_VALUE)) ? value : 0);
     }
 
-    /// <summary>
-    /// Represents the version number of the application that created the document.
-    /// </summary>
-    /// <remarks>
-    /// <para>When a document was created by Microsoft Word, then high 16 bit represent
-    /// the major version and low 16 bit represent the build number.</para>
-    /// </remarks>
+    /**
+     * Represents the version number of the application that created the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When a document was created by Microsoft Word, then high 16 bit represent the major version and low 16 bit represent the build number.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getVersion() { return this.get(PropertyName.VERSION).toInt(); }
+    /**
+     * Represents the version number of the application that created the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When a document was created by Microsoft Word, then high 16 bit represent the major version and low 16 bit represent the build number.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setVersion(int value) { this.get(PropertyName.VERSION).fromInt(value); }
 
-    /// <summary>
-    /// Represents an estimate of the number of words in the document.
-    /// </summary>
-    /// <remarks>
-    /// </remarks>
+    /**
+     * Represents an estimate of the number of words in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getWords() { return this.get(PropertyName.WORDS).toInt(); }
+    /**
+     * Represents an estimate of the number of words in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setWords(int value) { this.get(PropertyName.WORDS).fromInt(value); }
 
-    /// <summary>
-    /// Specifies document headings and their names.
-    /// </summary>
-    /// <remarks>
-    /// <para>Every heading pair occupies two elements in this array.</para>
-    ///
-    /// <para>The first element of the pair is a <see cref="string"/> and specifies the heading name.
-    /// The second element of the pair is an <see cref="int"/> and specifies the count of document
-    /// parts for this heading in the <see cref="TitlesOfParts"/> property.</para>
-    ///
-    /// <para>The total sum of counts for all heading pairs in this property must be equal to the
-    /// number of elements in the <see cref="TitlesOfParts"/> property.</para>
-    ///
-    /// <para>Aspose.Words does not update this property.</para>
-    ///
-    /// <seealso cref="TitlesOfParts"/>
-    /// </remarks>
+    /**
+     * Specifies document headings and their names.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Every heading pair occupies two elements in this array.
+     * </p>
+     * <p>
+     * The first element of the pair is a {@link java.lang.String} and specifies the heading name. The second element of the pair is an {@link int} and specifies the count of document parts for this heading in the {@link com.aspose.words.BuiltInDocumentProperties#getTitlesOfParts()} / {@link com.aspose.words.BuiltInDocumentProperties#setTitlesOfParts(java.lang.String[])} property.
+     * </p>
+     * <p>
+     * The total sum of counts for all heading pairs in this property must be equal to the number of elements in the {@link com.aspose.words.BuiltInDocumentProperties#getTitlesOfParts()} / {@link com.aspose.words.BuiltInDocumentProperties#setTitlesOfParts(java.lang.String[])} property.
+     * </p>
+     * <p>
+     * Aspose.Words does not update this property.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.BuiltInDocumentProperties#getTitlesOfParts()
+     * @see com.aspose.words.BuiltInDocumentProperties#setTitlesOfParts(java.lang.String[])
+     * @return The corresponding {@link java.lang.Object[]} value.
+     */
     
     public Object[] getHeadingPairs() { return (Object[])this.get(PropertyName.HEADING_PAIRS).getValueInternal(); }
     
+    /**
+     * Specifies document headings and their names.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Every heading pair occupies two elements in this array.
+     * </p>
+     * <p>
+     * The first element of the pair is a {@link java.lang.String} and specifies the heading name. The second element of the pair is an {@link int} and specifies the count of document parts for this heading in the {@link com.aspose.words.BuiltInDocumentProperties#getTitlesOfParts()} / {@link com.aspose.words.BuiltInDocumentProperties#setTitlesOfParts(java.lang.String[])} property.
+     * </p>
+     * <p>
+     * The total sum of counts for all heading pairs in this property must be equal to the number of elements in the {@link com.aspose.words.BuiltInDocumentProperties#getTitlesOfParts()} / {@link com.aspose.words.BuiltInDocumentProperties#setTitlesOfParts(java.lang.String[])} property.
+     * </p>
+     * <p>
+     * Aspose.Words does not update this property.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.BuiltInDocumentProperties#getTitlesOfParts()
+     * @see com.aspose.words.BuiltInDocumentProperties#setTitlesOfParts(java.lang.String[])
+     * @param value The corresponding {@link java.lang.Object[]} value.
+     */
     public void setHeadingPairs(Object[] value) { this.get(PropertyName.HEADING_PAIRS).setValueInternal(value); }
 
-    /// <summary>
-    /// Each string in the array specifies the name of a part in the document.
-    /// </summary>
-    /// <remarks>
-    /// <para>Aspose.Words does not update this property.</para>
-    ///
-    /// <seealso cref="HeadingPairs"/>
-    /// </remarks>
+    /**
+     * Each string in the array specifies the name of a part in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words does not update this property.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.BuiltInDocumentProperties#getHeadingPairs()
+     * @see com.aspose.words.BuiltInDocumentProperties#setHeadingPairs(java.lang.Object[])
+     * @return The corresponding {@link java.lang.String[]} value.
+     */
     
     public String[] getTitlesOfParts() { return (String[])this.get(PropertyName.TITLES_OF_PARTS).getValueInternal(); }
     
+    /**
+     * Each string in the array specifies the name of a part in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words does not update this property.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.BuiltInDocumentProperties#getHeadingPairs()
+     * @see com.aspose.words.BuiltInDocumentProperties#setHeadingPairs(java.lang.Object[])
+     * @param value The corresponding {@link java.lang.String[]} value.
+     */
     public void setTitlesOfParts(String[] value) { this.get(PropertyName.TITLES_OF_PARTS).setValueInternal(value); }
 
     /// <summary>

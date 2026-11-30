@@ -13,10 +13,16 @@ import com.aspose.ms.System.Collections.msArrayList;
 import com.aspose.ms.System.Drawing.RectangleF;
 
 
-/// <summary>
-/// Represents the axis options of the chart.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents the axis options of the chart.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource, INumberFormatProvider, IChartFormatSource, Cloneable
 {
     ChartAxis(/*ChartAxisType*/int axisType, DmlChart chart, DocumentBase document, boolean isChartEx)
@@ -28,21 +34,26 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
 
     //>>>>>>>> #region  Public API.
 
-    /// <summary>
-    /// Returns type of the axis.
-    /// </summary>
+    /**
+     * Returns type of the axis.
+     *
+     * @return Type of the axis. The returned value is one of {@link com.aspose.words.ChartAxisType} constants.
+     */
     public /*ChartAxisType*/int getType() { return mAxisType; }
 
-    /// <summary>
-    /// Gets or sets type of the category axis.
-    /// </summary>
-    /// <remarks>
-    /// Only text categories (<see cref="AxisCategoryType.Category"/>) are allowed in MS Office 2016 new charts.
-    /// </remarks>
-    /// <dev>
-    /// The property is internally represented as two bool attributes since the <see cref="AxisCategoryType"/> type
-    /// provides no enough information that is needed to store the property in document file.
-    /// </dev>
+    /**
+     * Gets type of the category axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Only text categories ( {@link com.aspose.words.AxisCategoryType#CATEGORY}) are allowed in MS Office 2016 new charts.
+     * </p>
+     *
+     * @return Type of the category axis. The returned value is one of {@link com.aspose.words.AxisCategoryType} constants.
+     */
     public /*AxisCategoryType*/int getCategoryType()
     {
         if ((/*boolean*/Boolean)getChartAxisPr().getProperty(DmlChartAxisAttrs.IS_AUTO_CATEGORY_TYPE))
@@ -52,6 +63,19 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
         else
             return AxisCategoryType.CATEGORY;
     }
+    /**
+     * Sets type of the category axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Only text categories ( {@link com.aspose.words.AxisCategoryType#CATEGORY}) are allowed in MS Office 2016 new charts.
+     * </p>
+     *
+     * @param value Type of the category axis. The value must be one of {@link com.aspose.words.AxisCategoryType} constants.
+     */
     public void setCategoryType(/*AxisCategoryType*/int value)
     {
         switch (value)
@@ -76,130 +100,375 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
         }
     }
 
-    /// <summary>
-    /// Specifies how this axis crosses the perpendicular axis.
-    /// </summary>
-    /// <remarks>
-    /// <para>Default value is <see cref="AxisCrosses.Automatic"/>.</para>
-    /// <para>The property is not supported by MS Office 2016 new charts.</para>
-    /// </remarks>
+    /**
+     * Specifies how this axis crosses the perpendicular axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Default value is {@link com.aspose.words.AxisCrosses#AUTOMATIC}.
+     * </p>
+     * <p>
+     * The property is not supported by MS Office 2016 new charts.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.AxisCrosses} constants.
+     */
     public /*AxisCrosses*/int getCrosses() { return (/*AxisCrosses*/Integer)getChartAxisPr().getProperty(DmlChartAxisAttrs.CROSSES); }
+    /**
+     * Specifies how this axis crosses the perpendicular axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Default value is {@link com.aspose.words.AxisCrosses#AUTOMATIC}.
+     * </p>
+     * <p>
+     * The property is not supported by MS Office 2016 new charts.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.AxisCrosses} constants.
+     */
     public void setCrosses(/*AxisCrosses*/int value) { getChartAxisPr().setProperty(DmlChartAxisAttrs.CROSSES, value); }
 
-    /// <summary>
-    /// Specifies where on the perpendicular axis the axis crosses.
-    /// </summary>
-    /// <remarks>
-    /// <para>The property has effect only if <see cref="Crosses"/> are set to <see cref="AxisCrosses.Custom"/>.
-    /// It is not supported by MS Office 2016 new charts.</para>
-    /// <para>The units are determined by the type of axis. When the axis is a value axis, the value of the property
-    /// is a decimal number on the value axis. When the axis is a time category axis, the value is defined as
-    /// an integer number of days relative to the base date (30/12/1899). For a text category axis, the value is
-    /// an integer category number, starting with 1 as the first category.</para>
-    /// </remarks>
+    /**
+     * Specifies where on the perpendicular axis the axis crosses.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The property has effect only if {@link com.aspose.words.ChartAxis#getCrosses()} / {@link com.aspose.words.ChartAxis#setCrosses(int)} are set to {@link com.aspose.words.AxisCrosses#CUSTOM}. It is not supported by MS Office 2016 new charts.
+     * </p>
+     * <p>
+     * The units are determined by the type of axis. When the axis is a value axis, the value of the property is a decimal number on the value axis. When the axis is a time category axis, the value is defined as an integer number of days relative to the base date (30/12/1899). For a text category axis, the value is an integer category number, starting with 1 as the first category.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getCrossesAt() { return (/*double*/Double)getChartAxisPr().getProperty(DmlChartAxisAttrs.CROSSES_AT); }
+    /**
+     * Specifies where on the perpendicular axis the axis crosses.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The property has effect only if {@link com.aspose.words.ChartAxis#getCrosses()} / {@link com.aspose.words.ChartAxis#setCrosses(int)} are set to {@link com.aspose.words.AxisCrosses#CUSTOM}. It is not supported by MS Office 2016 new charts.
+     * </p>
+     * <p>
+     * The units are determined by the type of axis. When the axis is a value axis, the value of the property is a decimal number on the value axis. When the axis is a time category axis, the value is defined as an integer number of days relative to the base date (30/12/1899). For a text category axis, the value is an integer category number, starting with 1 as the first category.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code double} value.
+     */
     public void setCrossesAt(double value) { getChartAxisPr().setProperty(DmlChartAxisAttrs.CROSSES_AT, value); }
 
-    /// <summary>
-    /// Returns or sets a flag indicating whether values of axis should be displayed in reverse order, i.e.
-    /// from max to min.
-    /// </summary>
-    /// <remarks>
-    /// The property is not supported by MS Office 2016 new charts. Default value is <c>false</c>.
-    /// </remarks>
+    /**
+     * Gets a flag indicating whether values of axis should be displayed in reverse order, i.e. from max to min.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The property is not supported by MS Office 2016 new charts. Default value is {@code false}.
+     * </p>
+     *
+     * @return A flag indicating whether values of axis should be displayed in reverse order, i.e.
+     */
     public boolean getReverseOrder() { return (getScaling().getOrientation() == AxisOrientation.MAX_MIN); }
+    /**
+     * Sets a flag indicating whether values of axis should be displayed in reverse order, i.e. from max to min.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The property is not supported by MS Office 2016 new charts. Default value is {@code false}.
+     * </p>
+     *
+     * @param value A flag indicating whether values of axis should be displayed in reverse order, i.e.
+     */
     public void setReverseOrder(boolean value) { getScaling().setOrientation((value ? AxisOrientation.MAX_MIN : AxisOrientation.MIN_MAX)); }
 
-    /// <summary>
-    /// Returns or sets the major tick marks.
-    /// </summary>
+    /**
+     * Gets the major tick marks.
+     *
+     * @return The major tick marks. The returned value is one of {@link com.aspose.words.AxisTickMark} constants.
+     */
     public /*AxisTickMark*/int getMajorTickMark() { return (/*AxisTickMark*/Integer)getChartAxisPr().getProperty(DmlChartAxisAttrs.MAJOR_TICK_MARK); }
+    /**
+     * Sets the major tick marks.
+     *
+     * @param value The major tick marks. The value must be one of {@link com.aspose.words.AxisTickMark} constants.
+     */
     public void setMajorTickMark(/*AxisTickMark*/int value) { getChartAxisPr().setProperty(DmlChartAxisAttrs.MAJOR_TICK_MARK, value); }
 
-    /// <summary>
-    /// Returns or sets the minor tick marks for the axis.
-    /// </summary>
+    /**
+     * Gets the minor tick marks for the axis.
+     *
+     * @return The minor tick marks for the axis. The returned value is one of {@link com.aspose.words.AxisTickMark} constants.
+     */
     public /*AxisTickMark*/int getMinorTickMark() { return (/*AxisTickMark*/Integer)getChartAxisPr().getProperty(DmlChartAxisAttrs.MINOR_TICK_MARK); }
+    /**
+     * Sets the minor tick marks for the axis.
+     *
+     * @param value The minor tick marks for the axis. The value must be one of {@link com.aspose.words.AxisTickMark} constants.
+     */
     public void setMinorTickMark(/*AxisTickMark*/int value) { getChartAxisPr().setProperty(DmlChartAxisAttrs.MINOR_TICK_MARK, value); }
 
-    /// <summary>
-    /// Returns or sets the distance between major tick marks.
-    /// </summary>
-    /// <remarks>
-    /// <para>Valid range of a value is greater than zero. The property has effect for time category and
-    /// value axes.</para>
-    /// <para>Setting this property sets the <see cref="MajorUnitIsAuto"/> property to <c>false</c>.</para>
-    /// </remarks>
+    /**
+     * Gets the distance between major tick marks.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Valid range of a value is greater than zero. The property has effect for time category and value axes.
+     * </p>
+     * <p>
+     * Setting this property sets the {@link com.aspose.words.ChartAxis#getMajorUnitIsAuto()} / {@link com.aspose.words.ChartAxis#setMajorUnitIsAuto(boolean)} property to {@code false}.
+     * </p>
+     * </p>
+     *
+     * @return The distance between major tick marks.
+     */
     public double getMajorUnit() { return getMajorUnitPr().getValue(); }
+    /**
+     * Sets the distance between major tick marks.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Valid range of a value is greater than zero. The property has effect for time category and value axes.
+     * </p>
+     * <p>
+     * Setting this property sets the {@link com.aspose.words.ChartAxis#getMajorUnitIsAuto()} / {@link com.aspose.words.ChartAxis#setMajorUnitIsAuto(boolean)} property to {@code false}.
+     * </p>
+     * </p>
+     *
+     * @param value The distance between major tick marks.
+     */
     public void setMajorUnit(double value)
     {
         ArgumentUtil.checkPositive(value, "value");
         getMajorUnitPr().setValue(value);
     }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether default distance between major tick marks shall be used.
-    /// </summary>
-    /// <remarks>
-    /// The property has effect for time category and value axes.
-    /// </remarks>
+    /**
+     * Gets a flag indicating whether default distance between major tick marks shall be used.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The property has effect for time category and value axes.
+     * </p>
+     *
+     * @return A flag indicating whether default distance between major tick marks shall be used.
+     */
     public boolean getMajorUnitIsAuto() { return getMajorUnitPr().isNullOrAuto(); }
+    /**
+     * Sets a flag indicating whether default distance between major tick marks shall be used.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The property has effect for time category and value axes.
+     * </p>
+     *
+     * @param value A flag indicating whether default distance between major tick marks shall be used.
+     */
     public void setMajorUnitIsAuto(boolean value) { getMajorUnitPr().isAuto(value); }
 
-    /// <summary>
-    /// Returns or sets the scale value for major tick marks on the time category axis.
-    /// </summary>
-    /// <remarks>
-    /// The property has effect only for time category axes.
-    /// </remarks>
+    /**
+     * Gets the scale value for major tick marks on the time category axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The property has effect only for time category axes.
+     * </p>
+     *
+     * @return The scale value for major tick marks on the time category axis. The returned value is one of {@link com.aspose.words.AxisTimeUnit} constants.
+     */
     public /*AxisTimeUnit*/int getMajorUnitScale() { return (/*AxisTimeUnit*/Integer)getChartAxisPr().getProperty(DmlChartAxisAttrs.MAJOR_UNIT_SCALE); }
+    /**
+     * Sets the scale value for major tick marks on the time category axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The property has effect only for time category axes.
+     * </p>
+     *
+     * @param value The scale value for major tick marks on the time category axis. The value must be one of {@link com.aspose.words.AxisTimeUnit} constants.
+     */
     public void setMajorUnitScale(/*AxisTimeUnit*/int value) { getChartAxisPr().setProperty(DmlChartAxisAttrs.MAJOR_UNIT_SCALE, value); }
 
-    /// <summary>
-    /// Returns or sets the distance between minor tick marks.
-    /// </summary>
-    /// <remarks>
-    /// <para>Valid range of a value is greater than zero. The property has effect for time category and
-    /// value axes.</para>
-    /// <para>Setting this property sets the <see cref="MinorUnitIsAuto"/> property to <c>false</c>.</para>
-    /// </remarks>
+    /**
+     * Gets the distance between minor tick marks.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Valid range of a value is greater than zero. The property has effect for time category and value axes.
+     * </p>
+     * <p>
+     * Setting this property sets the {@link com.aspose.words.ChartAxis#getMinorUnitIsAuto()} / {@link com.aspose.words.ChartAxis#setMinorUnitIsAuto(boolean)} property to {@code false}.
+     * </p>
+     * </p>
+     *
+     * @return The distance between minor tick marks.
+     */
     public double getMinorUnit() { return getMinorUnitPr().getValue(); }
+    /**
+     * Sets the distance between minor tick marks.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Valid range of a value is greater than zero. The property has effect for time category and value axes.
+     * </p>
+     * <p>
+     * Setting this property sets the {@link com.aspose.words.ChartAxis#getMinorUnitIsAuto()} / {@link com.aspose.words.ChartAxis#setMinorUnitIsAuto(boolean)} property to {@code false}.
+     * </p>
+     * </p>
+     *
+     * @param value The distance between minor tick marks.
+     */
     public void setMinorUnit(double value)
     {
         ArgumentUtil.checkPositive(value, "value");
         getMinorUnitPr().setValue(value);
     }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether default distance between minor tick marks shall be used.
-    /// </summary>
-    /// <remarks>
-    /// The property has effect for time category and value axes.
-    /// </remarks>
+    /**
+     * Gets a flag indicating whether default distance between minor tick marks shall be used.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The property has effect for time category and value axes.
+     * </p>
+     *
+     * @return A flag indicating whether default distance between minor tick marks shall be used.
+     */
     public boolean getMinorUnitIsAuto() { return getMinorUnitPr().isNullOrAuto(); }
+    /**
+     * Sets a flag indicating whether default distance between minor tick marks shall be used.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The property has effect for time category and value axes.
+     * </p>
+     *
+     * @param value A flag indicating whether default distance between minor tick marks shall be used.
+     */
     public void setMinorUnitIsAuto(boolean value) { getMinorUnitPr().isAuto(value); }
 
-    /// <summary>
-    /// Returns or sets the scale value for minor tick marks on the time category axis.
-    /// </summary>
-    /// <remarks>
-    /// The property has effect only for time category axes.
-    /// </remarks>
+    /**
+     * Gets the scale value for minor tick marks on the time category axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The property has effect only for time category axes.
+     * </p>
+     *
+     * @return The scale value for minor tick marks on the time category axis. The returned value is one of {@link com.aspose.words.AxisTimeUnit} constants.
+     */
     public /*AxisTimeUnit*/int getMinorUnitScale() { return (/*AxisTimeUnit*/Integer)getChartAxisPr().getProperty(DmlChartAxisAttrs.MINOR_UNIT_SCALE); }
+    /**
+     * Sets the scale value for minor tick marks on the time category axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The property has effect only for time category axes.
+     * </p>
+     *
+     * @param value The scale value for minor tick marks on the time category axis. The value must be one of {@link com.aspose.words.AxisTimeUnit} constants.
+     */
     public void setMinorUnitScale(/*AxisTimeUnit*/int value) { getChartAxisPr().setProperty(DmlChartAxisAttrs.MINOR_UNIT_SCALE, value); }
 
-    /// <summary>
-    /// Returns or sets the smallest time unit that is represented on the time category axis.
-    /// </summary>
-    /// <remarks>
-    /// The property has effect only for time category axes.
-    /// </remarks>
+    /**
+     * Gets the smallest time unit that is represented on the time category axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The property has effect only for time category axes.
+     * </p>
+     *
+     * @return The smallest time unit that is represented on the time category axis. The returned value is one of {@link com.aspose.words.AxisTimeUnit} constants.
+     */
     public /*AxisTimeUnit*/int getBaseTimeUnit() { return (/*AxisTimeUnit*/Integer)getChartAxisPr().getProperty(DmlChartAxisAttrs.BASE_TIME_UNIT); }
+    /**
+     * Sets the smallest time unit that is represented on the time category axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The property has effect only for time category axes.
+     * </p>
+     *
+     * @param value The smallest time unit that is represented on the time category axis. The value must be one of {@link com.aspose.words.AxisTimeUnit} constants.
+     */
     public void setBaseTimeUnit(/*AxisTimeUnit*/int value) { getChartAxisPr().setProperty(DmlChartAxisAttrs.BASE_TIME_UNIT, value); }
 
-    /// <summary>
-    /// Returns a <see cref="ChartNumberFormat"/> object that allows defining number formats for the axis.
-    /// </summary>
+    /**
+     * Returns a {@link com.aspose.words.ChartNumberFormat} object that allows defining number formats for the axis.
+     *
+     * @return A {@link com.aspose.words.ChartNumberFormat} object that allows defining number formats for the axis.
+     */
     public ChartNumberFormat getNumberFormat()
     {
         if (mNumberFormat == null)
@@ -208,12 +477,19 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
         return mNumberFormat;
     }
 
-    /// <summary>
-    /// Specifies the scaling value of the display units for the value axis.
-    /// </summary>
-    /// <remarks>
-    /// The property has effect only for value axes.
-    /// </remarks>
+    /**
+     * Specifies the scaling value of the display units for the value axis.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The property has effect only for value axes.
+     * </p>
+     *
+     * @return The corresponding {@link com.aspose.words.AxisDisplayUnit} value.
+     */
     public AxisDisplayUnit getDisplayUnit()
     {
         AxisDisplayUnit dispUnitObj = (AxisDisplayUnit)getChartAxisPr().getProperty(DmlChartAxisAttrs.DISPLAY_UNIT);
@@ -226,51 +502,112 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
         return dispUnitObj;
     }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether the value axis crosses the category axis between categories.
-    /// </summary>
-    /// <remarks>
-    /// The property has effect only for value axes. It is not supported by MS Office 2016 new charts.
-    /// </remarks>
+    /**
+     * Gets a flag indicating whether the value axis crosses the category axis between categories.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The property has effect only for value axes. It is not supported by MS Office 2016 new charts.
+     * </p>
+     *
+     * @return A flag indicating whether the value axis crosses the category axis between categories.
+     */
     public boolean getAxisBetweenCategories() { return getCrossBetween() == CrossBetween.BETWEEN; }
+    /**
+     * Sets a flag indicating whether the value axis crosses the category axis between categories.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The property has effect only for value axes. It is not supported by MS Office 2016 new charts.
+     * </p>
+     *
+     * @param value A flag indicating whether the value axis crosses the category axis between categories.
+     */
     public void setAxisBetweenCategories(boolean value) { setCrossBetween(value ? CrossBetween.BETWEEN : CrossBetween.MIDPOINT_OF_CATEGORY); }
 
-    /// <summary>
-    /// Provides access to the scaling options of the axis.
-    /// </summary>
+    /**
+     * Provides access to the scaling options of the axis.
+     *
+     * @return The corresponding {@link com.aspose.words.AxisScaling} value.
+     */
     public AxisScaling getScaling() { return (AxisScaling)getChartAxisPr().getProperty(DmlChartAxisAttrs.SCALING); }
 
-    /// <summary>
-    /// Gets or sets the interval, at which tick marks are drawn.
-    /// </summary>
-    /// <remarks>
-    /// <para>The property has effect for text category and series axes. It is not supported by MS Office 2016
-    /// new charts.</para>
-    /// <para>Valid range of a value is greater than or equal to 1.</para>
-    /// </remarks>
-    /// <dev>
-    /// The ISO standard states that this element specifies how many tick marks shall be skipped before the next
-    /// one shall be drawn.
-    /// In MS Office, this element specifies the interval at which tick marks are drawn.
-    /// </dev>
+    /**
+     * Gets the interval, at which tick marks are drawn.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The property has effect for text category and series axes. It is not supported by MS Office 2016 new charts.
+     * </p>
+     * <p>
+     * Valid range of a value is greater than or equal to 1.
+     * </p>
+     * </p>
+     *
+     * @return The interval, at which tick marks are drawn.
+     */
     public int getTickMarkSpacing() { return (/*int*/Integer)getChartAxisPr().getProperty(DmlChartAxisAttrs.TICK_MARK_SPACING); }
+    /**
+     * Sets the interval, at which tick marks are drawn.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The property has effect for text category and series axes. It is not supported by MS Office 2016 new charts.
+     * </p>
+     * <p>
+     * Valid range of a value is greater than or equal to 1.
+     * </p>
+     * </p>
+     *
+     * @param value The interval, at which tick marks are drawn.
+     */
     public void setTickMarkSpacing(int value)
     {
         ArgumentUtil.checkPositive(value, "value");
         getChartAxisPr().setProperty(DmlChartAxisAttrs.TICK_MARK_SPACING, value);
     }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether this axis is hidden or not.
-    /// </summary>
-    /// <remarks>
-    /// Default value is <c>false</c>.
-    /// </remarks>
-    /// <dev>
-    /// Corresponds to the 21.2.2.40 delete element [ISO/IEC 29500] and to the hidden attribute of the 2.24.3.3
-    /// CT_Axis complex type [MS-ODRAWXML].
-    /// </dev>
+    /**
+     * Gets a flag indicating whether this axis is hidden or not.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Default value is {@code false}.
+     * </p>
+     *
+     * @return A flag indicating whether this axis is hidden or not.
+     */
     public boolean getHidden() { return (/*boolean*/Boolean)getChartAxisPr().getProperty(DmlChartAxisAttrs.HIDDEN); }
+    /**
+     * Sets a flag indicating whether this axis is hidden or not.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Default value is {@code false}.
+     * </p>
+     *
+     * @param value A flag indicating whether this axis is hidden or not.
+     */
     public void setHidden(boolean value)
     {
         boolean isChanged = (getHidden() != value);
@@ -279,10 +616,17 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
             mPlotArea.getParentChartFormat().getDmlChartSpace().applyChartStyle(this);
     }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether the axis has major gridlines.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether the axis has major gridlines.
+     *
+     * @return A flag indicating whether the axis has major gridlines.
+     */
     public boolean hasMajorGridlines() { return (getMajorGridlines() != null); }
+    /**
+     * Sets a flag indicating whether the axis has major gridlines.
+     *
+     * @param value A flag indicating whether the axis has major gridlines.
+     */
     public void hasMajorGridlines(boolean value)
     {
         if (hasMajorGridlines() == value)
@@ -291,10 +635,17 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
         setMajorGridlines(value ? getDefaultGridLines(GridlineType.MAJOR) : null);
     }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether the axis has minor gridlines.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether the axis has minor gridlines.
+     *
+     * @return A flag indicating whether the axis has minor gridlines.
+     */
     public boolean hasMinorGridlines() { return (getMinorGridlines() != null); }
+    /**
+     * Sets a flag indicating whether the axis has minor gridlines.
+     *
+     * @param value A flag indicating whether the axis has minor gridlines.
+     */
     public void hasMinorGridlines(boolean value)
     {
         if (hasMinorGridlines() == value)
@@ -303,9 +654,11 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
         setMinorGridlines(value ? getDefaultGridLines(GridlineType.MINOR) : null);
     }
 
-    /// <summary>
-    /// Provides access to the axis title properties.
-    /// </summary>
+    /**
+     * Provides access to the axis title properties.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartAxisTitle} value.
+     */
     public ChartAxisTitle getTitle()
     {
         if (mTitle == null)
@@ -314,9 +667,11 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
         return mTitle;
     }
 
-    /// <summary>
-    /// Provides access to the properties of the axis tick mark labels.
-    /// </summary>
+    /**
+     * Provides access to the properties of the axis tick mark labels.
+     *
+     * @return The corresponding {@link com.aspose.words.AxisTickLabels} value.
+     */
     public AxisTickLabels getTickLabels()
     {
         if (mTickLabels == null)
@@ -325,12 +680,19 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
         return mTickLabels;
     }
 
-    /// <summary>
-    /// Provides access to line formatting of the axis and fill of the tick labels.
-    /// </summary>
-    /// <remarks>
-    /// Fill of chart tick marks can be changed only for pre Word 2016 charts. Word 2016 charts do not support this.
-    /// </remarks>
+    /**
+     * Provides access to line formatting of the axis and fill of the tick labels.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Fill of chart tick marks can be changed only for pre Word 2016 charts. Word 2016 charts do not support this.
+     * </p>
+     *
+     * @return The corresponding {@link com.aspose.words.ChartFormat} value.
+     */
     public ChartFormat getFormat()
     {
         if (mFormat == null)
@@ -525,23 +887,33 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
 
     //>>>>>>>> #region  IDmlChartTitleHolder members
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public int /*IDmlChartTitleHolder.*/getRelativeFontSize(int chartFontSize)
     {
         return chartFontSize; // An axis title uses font size defined on the chart without changes.
     }
 
-    /// <summary>
-    /// Gets or sets title.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlChartTitle /*IDmlChartTitleHolder.*/getDCTitle() { return getTitleInternal(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IDmlChartTitleHolder.*/setDCTitle(DmlChartTitle value) { setTitleInternal(value); }
 
-    /// <summary>
-    /// Returns the position of the title.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*TitlePosition*/int /*IDmlChartTitleHolder.*/getTitlePosition()
     {
@@ -560,16 +932,23 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
         }
     }
 
-    /// <summary>
-    /// Returns the document containing the parent chart.
-    /// </summary>
+    /**
+     * Returns the document containing the parent chart.
+     *
+     * @return The document containing the parent chart.
+     */
     public DocumentBase getDocument() { return getChart().getChartSpace().getDml().getDocument(); }
 
-    /// <summary>
-    /// Returns <c>true</c> if tile should not be displayed even if it exists.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IDmlChartTitleHolder.*/getTitleDeleted() { return !mHasTitle || (getTitleInternal() == null); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IDmlChartTitleHolder.*/setTitleDeleted(boolean value)
     {
@@ -581,36 +960,45 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
             mPlotArea.getParentChartFormat().getDmlChartSpace().applyChartStyleToAxisTitle(this);
     }
 
-    /// <summary>
-    /// Gets the default title text.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public String /*IDmlChartTitleHolder.*/getDefaultTitleText() { return DefaultAxisTitles.getTitle(); }
 
-    /// <summary>
-    /// Gets the default font size in points.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IDmlChartTitleHolder.*/getDefaultFontSize() { return getDefaultFontSizeInternal(); }
 
-    /// <summary>
-    /// Gets the title font size in points that MS Word sets for created charts.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IDmlChartTitleHolder.*/getDefaultDisplayedFontSize() { return getDefaultFontSizeInternal(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*DmlChartStyleItem*/int /*IDmlChartTitleHolder.*/getStyleItem() { return DmlChartStyleItem.AXIS_TITLE; }
 
-    /// <summary>
-    /// Gets the parent chart space.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlChartSpace /*IDmlChartTitleHolder.*/getChartSpace() { return getChart().getChartSpace(); }
 
-    /// <summary>
-    /// Indicates whether the axis title is visible.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IDmlChartTitleHolder.*/isVisible() { return !((IDmlChartTitleHolder)this).getTitleDeleted(); }
 
@@ -618,11 +1006,23 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
 
     //>>>>>>>> #region  INumberFormatProvider members
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlChartNumFormat /*INumberFormatProvider.*/getNumFmt_INumberFormatProvider() { return getNumFmt(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*INumberFormatProvider.*/setNumFmt_INumberFormatProvider(DmlChartNumFormat value) { setNumFmt(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*INumberFormatProvider.*/isInherited() { return false; }
 
@@ -630,6 +1030,10 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
 
     //>>>>>>>> #region  IChartFormatSource implementation
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/materializeSpPr()
     {
@@ -640,34 +1044,70 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
         getChartAxisPr().setProperty(DmlChartAxisAttrs.SP_PR, spPr);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IChartFormatSource.*/isFillSupported() { return !getChart().getChartSpace().isChartEx(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlFill /*IChartFormatSource.*/getFill() { return getSpPr().getFill(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setFill(DmlFill value) { getSpPr().setFill(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlOutline /*IChartFormatSource.*/getOutline() { return getSpPr().getOutline(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setOutline(DmlOutline value) { getSpPr().setOutline(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ChartShapeType*/int /*IChartFormatSource.*/getShapeType()
     {
         // Not supported by axis.
         return ChartShapeType.DEFAULT;
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setShapeType(/*ChartShapeType*/int value)
     {
         // Not supported by axis.
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public IThemeProvider /*IChartFormatSource.*/getThemeProvider() { return getDocument().getThemeInternal(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IChartFormatSource.*/isFormatDefined() { return getChartAxisPr().isPropertySpecified(DmlChartAxisAttrs.SP_PR) && !getSpPr().isEmpty(); }
 
@@ -945,15 +1385,16 @@ public class ChartAxis implements IDmlChartTitleHolder, IDmlExtensionListSource,
     /// </summary>
     DmlChart getChart() { return mChart; }
 
-    /// <summary>
-    /// Represents extLst: a CT_OfficeArtExtensionList ([ISO/IEC29500-1:2012] section A.4.1) element that specifies
-    /// the extension list in which all future extensions of element type ext is defined.
-    ///  </summary>
-    /// <remarks>
-    /// Explicit implementation hides this from public.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public StringToObjDictionary<DmlExtension> /*IDmlExtensionListSource.*/getExtensions() { return mExtensions; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IDmlExtensionListSource.*/setExtensions(StringToObjDictionary<DmlExtension> value) { mExtensions = value; }
 

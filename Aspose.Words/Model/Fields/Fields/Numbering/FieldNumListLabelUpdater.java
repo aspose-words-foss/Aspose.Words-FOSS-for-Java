@@ -8,7 +8,7 @@ package com.aspose.words;
 import com.aspose.ms.System.ms;
 import com.aspose.DictionaryExtension;
 import com.aspose.ms.System.msArray;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.Debug;
 import com.aspose.StringUtil;
 import com.aspose.StringToObjDictionary;
@@ -360,7 +360,7 @@ class FieldNumListLabelUpdater
 
         // Create on the first demand.
         if (mAutoNumLists == null)
-            mAutoNumLists = new HashMap<FieldNumListLabelUpdater.AutoNumListKey, List>();
+            mAutoNumLists = new LinkedHashMap<FieldNumListLabelUpdater.AutoNumListKey, List>();
 
         // Remember and return created list.
         mAutoNumLists.put(key, list);
@@ -809,10 +809,10 @@ class FieldNumListLabelUpdater
 
     private StringToObjDictionary<List> mListNumNamedLists;
 
-    private /*final*/ HashMap<ListNumberGenerator, FieldNumListLabelUpdater.ListNumContext> mListNumContexts =
-        new HashMap<ListNumberGenerator, FieldNumListLabelUpdater.ListNumContext>();
+    private /*final*/ LinkedHashMap<ListNumberGenerator, FieldNumListLabelUpdater.ListNumContext> mListNumContexts =
+        new LinkedHashMap<ListNumberGenerator, FieldNumListLabelUpdater.ListNumContext>();
 
-    private HashMap<FieldNumListLabelUpdater.AutoNumListKey, List> mAutoNumLists;
+    private LinkedHashMap<FieldNumListLabelUpdater.AutoNumListKey, List> mAutoNumLists;
     private int[] mAutoNumListNumbers;
     private int mLastAutoNumHeadingListLevel = INVALID_LIST_LEVEL;
 
@@ -832,7 +832,7 @@ class FieldNumListLabelUpdater
     /*JAVA-added private static Initializer*/
     private static Map<Integer, String[]> G_FIELD_NUM_LIST_DEF_NAMESInitializer()
     {
-        Map<Integer, String[]> G_FIELD_NUM_LIST_DEF_NAMES = new HashMap<Integer, String[]>();
+        Map<Integer, String[]> G_FIELD_NUM_LIST_DEF_NAMES = new LinkedHashMap<Integer, String[]>();
     	{
         	G_FIELD_NUM_LIST_DEF_NAMES.put( LanguageOnly.FRENCH, new String[] { "NuméroDéfaut", "PlanDéfaut", "LégalDéfaut" });
         	G_FIELD_NUM_LIST_DEF_NAMES.put( LanguageOnly.GERMAN, new String[] { "NummerStandard", "GliederungStandard", "DezimalStandard" });

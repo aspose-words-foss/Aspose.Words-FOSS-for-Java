@@ -6,28 +6,33 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the mode of resource loading.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/specify-load-options/">Specify Load Options</a> documentation article.</para>
-/// </summary>
+/**
+ * Specifies the mode of resource loading.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/specify-load-options/">
+ * Specify Load Options
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public /*enum*/ final class ResourceLoadingAction
 {
     private ResourceLoadingAction(){}
     
-    /// <summary>
-    /// Aspose.Words will load this resource as usual.
-    /// </summary>
+    /**
+     * Aspose.Words will load this resource as usual.
+     */
     public static final int DEFAULT = 0; 
 
-    /// <summary>
-    /// Aspose.Words will skip loading of this resource.
-    /// Only link without data will be stored for an image, CSS style sheet will be ignored for HTML format.
-    /// </summary>
+    /**
+     * Aspose.Words will skip loading of this resource. Only link without data will be stored for an image, CSS style sheet will be ignored for HTML format.
+     */
     public static final int SKIP = 1;
 
-    /// <summary>
-    /// Aspose.Words will use byte array provided by user in <see cref="ResourceLoadingArgs.SetData"/> as resource data.
-    /// </summary>
+    /**
+     * Aspose.Words will use byte array provided by user in {@link com.aspose.words.ResourceLoadingArgs#setData(byte[])} as resource data.
+     */
     public static final int USER_PROVIDED = 2;
     
     /// <summary>

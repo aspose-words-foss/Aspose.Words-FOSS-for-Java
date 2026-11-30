@@ -6,32 +6,32 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies fonts vertical position on a line.
-/// </summary>
+/**
+ * Specifies fonts vertical position on a line.
+ */
 public /*enum*/ final class BaselineAlignment
 {
     private BaselineAlignment(){}
     
-    /// <summary>
-    /// Aligns along the top of each font.
-    /// </summary>
+    /**
+     * Aligns along the top of each font.
+     */
     public static final int TOP = 0;
-    /// <summary>
-    /// Aligns the center points of each font.
-    /// </summary>
+    /**
+     * Aligns the center points of each font.
+     */
     public static final int CENTER = 1;
-    /// <summary>
-    /// Aligns to the baseline of the paragraph.
-    /// </summary>
+    /**
+     * Aligns to the baseline of the paragraph.
+     */
     public static final int BASELINE = 2;
-    /// <summary>
-    /// Aligns to the bottom of each font.
-    /// </summary>
+    /**
+     * Aligns to the bottom of each font.
+     */
     public static final int BOTTOM = 3;
-    /// <summary>
-    /// Baseline is adjusted automatically.
-    /// </summary>
+    /**
+     * Baseline is adjusted automatically.
+     */
     public static final int AUTO = 4;
     
     /// <summary>

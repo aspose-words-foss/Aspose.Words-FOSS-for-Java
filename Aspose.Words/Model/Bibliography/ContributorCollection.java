@@ -8,13 +8,13 @@ package com.aspose.words;
 import com.aspose.ms.System.Collections.msDictionary;
 import java.util.Iterator;
 import java.util.Map;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.words.ref.Ref;
 
 
-/// <summary>
-/// Represents bibliography source contributors.
-/// </summary>
+/**
+ * Represents bibliography source contributors.
+ */
 public final class ContributorCollection implements Iterable<Contributor>
 {
     ContributorCollection()
@@ -29,100 +29,212 @@ public final class ContributorCollection implements Iterable<Contributor>
             msDictionary.remove(mContributors, type);
     }
 
-    /// <summary>
-    /// Gets or sets the artist of a source.
-    /// </summary>
+    /**
+     * Gets the artist of a source.
+     *
+     * @return The artist of a source.
+     */
     public Contributor getArtist() { return tryGetContributor(ContributorType.ARTIST); }
+    /**
+     * Sets the artist of a source.
+     *
+     * @param value The artist of a source.
+     */
     public void setArtist(Contributor value) { setContributor(ContributorType.ARTIST, value); }
 
-    /// <summary>
-    /// Gets or sets the author of a source.
-    /// </summary>
+    /**
+     * Gets the author of a source.
+     *
+     * @return The author of a source.
+     */
     public Contributor getAuthor() { return tryGetContributor(ContributorType.AUTHOR); }
+    /**
+     * Sets the author of a source.
+     *
+     * @param value The author of a source.
+     */
     public void setAuthor(Contributor value) { setContributor(ContributorType.AUTHOR, value); }
 
-    /// <summary>
-    /// Gets or sets the book author of a source.
-    /// </summary>
+    /**
+     * Gets the book author of a source.
+     *
+     * @return The book author of a source.
+     */
     public Contributor getBookAuthor() { return tryGetContributor(ContributorType.BOOK_AUTHOR); }
+    /**
+     * Sets the book author of a source.
+     *
+     * @param value The book author of a source.
+     */
     public void setBookAuthor(Contributor value) { setContributor(ContributorType.BOOK_AUTHOR, value); }
 
-    /// <summary>
-    /// Gets or sets the compiler of a source.
-    /// </summary>
+    /**
+     * Gets the compiler of a source.
+     *
+     * @return The compiler of a source.
+     */
     public Contributor getCompiler() { return tryGetContributor(ContributorType.COMPILER); }
+    /**
+     * Sets the compiler of a source.
+     *
+     * @param value The compiler of a source.
+     */
     public void setCompiler(Contributor value) { setContributor(ContributorType.COMPILER, value); }
 
-    /// <summary>
-    /// Gets or sets the composer of a source.
-    /// </summary>
+    /**
+     * Gets the composer of a source.
+     *
+     * @return The composer of a source.
+     */
     public Contributor getComposer() { return tryGetContributor(ContributorType.COMPOSER); }
+    /**
+     * Sets the composer of a source.
+     *
+     * @param value The composer of a source.
+     */
     public void setComposer(Contributor value) { setContributor(ContributorType.COMPOSER, value); }
 
-    /// <summary>
-    /// Gets or sets the conductor of a source.
-    /// </summary>
+    /**
+     * Gets the conductor of a source.
+     *
+     * @return The conductor of a source.
+     */
     public Contributor getConductor() { return tryGetContributor(ContributorType.CONDUCTOR); }
+    /**
+     * Sets the conductor of a source.
+     *
+     * @param value The conductor of a source.
+     */
     public void setConductor(Contributor value) { setContributor(ContributorType.CONDUCTOR, value); }
 
-    /// <summary>
-    /// Gets or sets the counsel of a source.
-    /// </summary>
+    /**
+     * Gets the counsel of a source.
+     *
+     * @return The counsel of a source.
+     */
     public Contributor getCounsel() { return tryGetContributor(ContributorType.COUNSEL); }
+    /**
+     * Sets the counsel of a source.
+     *
+     * @param value The counsel of a source.
+     */
     public void setCounsel(Contributor value) { setContributor(ContributorType.COUNSEL, value); }
 
-    /// <summary>
-    /// Gets or sets the director of a source.
-    /// </summary>
+    /**
+     * Gets the director of a source.
+     *
+     * @return The director of a source.
+     */
     public Contributor getDirector() { return tryGetContributor(ContributorType.DIRECTOR); }
+    /**
+     * Sets the director of a source.
+     *
+     * @param value The director of a source.
+     */
     public void setDirector(Contributor value) { setContributor(ContributorType.DIRECTOR, value); }
 
-    /// <summary>
-    /// Gets or sets the editor of a source.
-    /// </summary>
+    /**
+     * Gets the editor of a source.
+     *
+     * @return The editor of a source.
+     */
     public Contributor getEditor() { return tryGetContributor(ContributorType.EDITOR); }
+    /**
+     * Sets the editor of a source.
+     *
+     * @param value The editor of a source.
+     */
     public void setEditor(Contributor value) { setContributor(ContributorType.EDITOR, value); }
 
-    /// <summary>
-    /// Gets or sets the interviewee of a source.
-    /// </summary>
+    /**
+     * Gets the interviewee of a source.
+     *
+     * @return The interviewee of a source.
+     */
     public Contributor getInterviewee() { return tryGetContributor(ContributorType.INTERVIEWEE); }
+    /**
+     * Sets the interviewee of a source.
+     *
+     * @param value The interviewee of a source.
+     */
     public void setInterviewee(Contributor value) { setContributor(ContributorType.INTERVIEWEE, value); }
 
-    /// <summary>
-    /// Gets or sets the interviewer of a source.
-    /// </summary>
+    /**
+     * Gets the interviewer of a source.
+     *
+     * @return The interviewer of a source.
+     */
     public Contributor getInterviewer() { return tryGetContributor(ContributorType.INTERVIEWER); }
+    /**
+     * Sets the interviewer of a source.
+     *
+     * @param value The interviewer of a source.
+     */
     public void setInterviewer(Contributor value) { setContributor(ContributorType.INTERVIEWER, value); }
 
-    /// <summary>
-    /// Gets or sets the inventor of a source.
-    /// </summary>
+    /**
+     * Gets the inventor of a source.
+     *
+     * @return The inventor of a source.
+     */
     public Contributor getInventor() { return tryGetContributor(ContributorType.INVENTOR); }
+    /**
+     * Sets the inventor of a source.
+     *
+     * @param value The inventor of a source.
+     */
     public void setInventor(Contributor value) { setContributor(ContributorType.INVENTOR, value); }
 
-    /// <summary>
-    /// Gets or sets the performer of a source.
-    /// </summary>
+    /**
+     * Gets the performer of a source.
+     *
+     * @return The performer of a source.
+     */
     public Contributor getPerformer() { return tryGetContributor(ContributorType.PERFORMER); }
+    /**
+     * Sets the performer of a source.
+     *
+     * @param value The performer of a source.
+     */
     public void setPerformer(Contributor value) { setContributor(ContributorType.PERFORMER, value); }
 
-    /// <summary>
-    /// Gets or sets the producer of a source.
-    /// </summary>
+    /**
+     * Gets the producer of a source.
+     *
+     * @return The producer of a source.
+     */
     public Contributor getProducer() { return tryGetContributor(ContributorType.PRODUCER); }
+    /**
+     * Sets the producer of a source.
+     *
+     * @param value The producer of a source.
+     */
     public void setProducer(Contributor value) { setContributor(ContributorType.PRODUCER, value); }
 
-    /// <summary>
-    /// Gets or sets the translator of a source.
-    /// </summary>
+    /**
+     * Gets the translator of a source.
+     *
+     * @return The translator of a source.
+     */
     public Contributor getTranslator() { return tryGetContributor(ContributorType.TRANSLATOR); }
+    /**
+     * Sets the translator of a source.
+     *
+     * @param value The translator of a source.
+     */
     public void setTranslator(Contributor value) { setContributor(ContributorType.TRANSLATOR, value); }
 
-    /// <summary>
-    /// Gets or sets the writer of a source.
-    /// </summary>
+    /**
+     * Gets the writer of a source.
+     *
+     * @return The writer of a source.
+     */
     public Contributor getWriter() { return tryGetContributor(ContributorType.WRITER); }
+    /**
+     * Sets the writer of a source.
+     *
+     * @param value The writer of a source.
+     */
     public void setWriter(Contributor value) { setContributor(ContributorType.WRITER, value); }
 
     Contributor getContributor(/*ContributorType*/int type)
@@ -153,6 +265,10 @@ public final class ContributorCollection implements Iterable<Contributor>
 
     Iterable<Integer> getContributorTypes() { return mContributors.keySet(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Iterator<Contributor> /*IEnumerable<Contributor>.*/iterator()
     {
@@ -162,6 +278,6 @@ public final class ContributorCollection implements Iterable<Contributor>
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    private /*final*/ Map<Integer, Contributor> mContributors = new HashMap<Integer, Contributor>();
+    private /*final*/ Map<Integer, Contributor> mContributors = new LinkedHashMap<Integer, Contributor>();
 }
 

@@ -6,24 +6,24 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how a cell in a table is merged with other cells.
-/// </summary>
+/**
+ * Specifies how a cell in a table is merged with other cells.
+ */
 public /*enum*/ final class CellMerge
 {
     private CellMerge(){}
     
-    /// <summary>
-    /// The cell is not merged.
-    /// </summary>
+    /**
+     * The cell is not merged.
+     */
     public static final int NONE = 0;
-    /// <summary>
-    /// The cell is the first cell in a range of merged cells.
-    /// </summary>
+    /**
+     * The cell is the first cell in a range of merged cells.
+     */
     public static final int FIRST = 1;
-    /// <summary>
-    /// The cell is merged to the previous cell horizontally or vertically.
-    /// </summary>
+    /**
+     * The cell is merged to the previous cell horizontally or vertically.
+     */
     public static final int PREVIOUS = 2;
     
     /// <summary>

@@ -7,44 +7,43 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies horizontal alignment of a floating shape, text frame or floating table.
-/// </summary>
-/// <seealso cref="ShapeBase.HorizontalAlignment"/>
-/// <dev>
-/// Do not renumber. The values are taken from the RTF specification.
-/// </dev>
+/**
+ * Specifies horizontal alignment of a floating shape, text frame or floating table.
+ *
+ * @see com.aspose.words.ShapeBase#getHorizontalAlignment()
+ * @see com.aspose.words.ShapeBase#setHorizontalAlignment(int)
+ */
 public /*enum*/ final class HorizontalAlignment
 {
     private HorizontalAlignment(){}
     
-    /// <summary>
-    /// The object is explicitly positioned, usually using its <b>Left</b> property.
-    /// </summary>
+    /**
+     * The object is explicitly positioned, usually using its <b>Left</b> property.
+     */
     public static final int NONE = 0;
-    /// <summary>
-    /// Same as <see cref="None"/>.
-    /// </summary>
+    /**
+     * Same as {@link com.aspose.words.HorizontalAlignment#NONE}.
+     */
     public static final int DEFAULT = NONE;
-    /// <summary>
-    /// Specifies that the object shall be left aligned to the horizontal alignment base.
-    /// </summary>
+    /**
+     * Specifies that the object shall be left aligned to the horizontal alignment base.
+     */
     public static final int LEFT = 1;
-    /// <summary>
-    /// Specifies that the object shall be centered with respect to the horizontal alignment base.
-    /// </summary>
+    /**
+     * Specifies that the object shall be centered with respect to the horizontal alignment base.
+     */
     public static final int CENTER = 2;
-    /// <summary>
-    /// Specifies that the object shall be right aligned to the horizontal alignment base.
-    /// </summary>
+    /**
+     * Specifies that the object shall be right aligned to the horizontal alignment base.
+     */
     public static final int RIGHT = 3;
-    /// <summary>
-    /// Specifies that the object shall be inside of the horizontal alignment base.
-    /// </summary>
+    /**
+     * Specifies that the object shall be inside of the horizontal alignment base.
+     */
     public static final int INSIDE = 4;
-    /// <summary>
-    /// Specifies that the object shall be outside of the horizontal alignment base.
-    /// </summary>
+    /**
+     * Specifies that the object shall be outside of the horizontal alignment base.
+     */
     public static final int OUTSIDE = 5;
     
     /// <summary>

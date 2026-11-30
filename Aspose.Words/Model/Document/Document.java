@@ -30,50 +30,64 @@ import com.aspose.ms.System.Convert;
 import com.aspose.StringToObjDictionary;
 import com.aspose.MemoryStorage;
 import com.aspose.DictionaryExtension;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
-/// <summary>
-/// Represents a Word document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-document/">Working with Document</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>The <see cref="Document"/> is a central object in the Aspose.Words library.</p>
-///
-/// <p>To load an existing document in any of the <see cref="LoadFormat"/> formats, pass a file name
-/// or a stream into one of the <see cref="Document"/> constructors. To create a blank document, call the
-/// constructor without parameters.</p>
-///
-/// <p>Use one of the Save method overloads to save the document in any of the
-/// <see cref="SaveFormat"/> formats.</p>
-///
-/// <p><see cref="Document"/> stores document-wide information such as <see cref="DocumentBase.Styles"/>,
-/// <see cref="BuiltInDocumentProperties"/>, <see cref="CustomDocumentProperties"/>, lists and macros.
-/// Most of these objects are accessible via the corresponding properties of the <see cref="Document"/>.</p>
-///
-/// <p>The <see cref="Document"/> is a root node of a tree that contains all other nodes of the document.
-/// The tree is a Composite design pattern and in many ways similar to XmlDocument.
-/// The content of the document can be manipulated freely programmatically:</p>
-/// <list type="bullet">
-/// <item>The nodes of the document can be accessed via typed collections, for example <see cref="Sections"/>,
-/// <see cref="ParagraphCollection"/> etc.</item>
-/// <item>The nodes of the document can be selected by their node type using
-/// <see cref="CompositeNode.GetChildNodes(Words.NodeType, bool)"/>
-/// or using an XPath query with <see cref="CompositeNode.SelectNodes"/> or <see cref="CompositeNode.SelectSingleNode"/>.</item>
-/// <item>Content nodes can be added or removed from anywhere in the document using
-/// <see cref="CompositeNode.InsertBefore{T}(T, Node)"/>, <see cref="CompositeNode.InsertAfter{T}(T, Node)"/>,
-/// <see cref="CompositeNode.RemoveChild{T}"/> and other
-/// methods provided by the base class <see cref="CompositeNode"/>.</item>
-/// <item>The formatting attributes of each node can be changed via the properties of that node.</item>
-/// </list>
-///
-/// <p>Consider using <see cref="DocumentBuilder"/> that simplifies the task of programmatically creating
-/// or populating the document tree.</p>
-///
-/// <p>The <see cref="Document"/> can contain only <see cref="Section"/> objects.</p>
-///
-/// <p>In Microsoft Word, a valid document needs to have at least one section.</p>
-/// </remarks>
+/**
+ * Represents a Word document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-document/">
+ * Working with Document
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * The {@link com.aspose.words.Document} is a central object in the Aspose.Words library.
+ * </p>
+ * <p>
+ * To load an existing document in any of the {@link com.aspose.words.LoadFormat} formats, pass a file name or a stream into one of the {@link com.aspose.words.Document} constructors. To create a blank document, call the constructor without parameters.
+ * </p>
+ * <p>
+ * Use one of the Save method overloads to save the document in any of the {@link com.aspose.words.SaveFormat} formats.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.Document} stores document-wide information such as {@link com.aspose.words.DocumentBase#getStyles()}, {@link com.aspose.words.Document#getBuiltInDocumentProperties()}, {@link com.aspose.words.Document#getCustomDocumentProperties()}, lists and macros. Most of these objects are accessible via the corresponding properties of the {@link com.aspose.words.Document}.
+ * </p>
+ * <p>
+ * The {@link com.aspose.words.Document} is a root node of a tree that contains all other nodes of the document. The tree is a Composite design pattern and in many ways similar to XmlDocument. The content of the document can be manipulated freely programmatically:
+ * </p>
+ * <ul>
+ * <li>
+ * The nodes of the document can be accessed via typed collections, for example {@link com.aspose.words.Document#getSections()}, {@link com.aspose.words.ParagraphCollection} etc.
+ * </li>
+ * <li>
+ * The nodes of the document can be selected by their node type using {@link com.aspose.words.CompositeNode#getChildNodes(int, boolean)} or using an XPath query with {@link com.aspose.words.CompositeNode#selectNodes(java.lang.String)} or {@link com.aspose.words.CompositeNode#selectSingleNode(java.lang.String)}.
+ * </li>
+ * <li>
+ * Content nodes can be added or removed from anywhere in the document using {@link com.aspose.words.CompositeNode#insertBefore(com.aspose.words.Node, com.aspose.words.Node)}, {@link com.aspose.words.CompositeNode#insertAfter(com.aspose.words.Node, com.aspose.words.Node)}, {@link com.aspose.words.CompositeNode#removeChild(com.aspose.words.Node)} and other methods provided by the base class {@link com.aspose.words.CompositeNode}.
+ * </li>
+ * <li>
+ * The formatting attributes of each node can be changed via the properties of that node.
+ * </li>
+ * </ul>
+ * <p>
+ * Consider using {@link com.aspose.words.DocumentBuilder} that simplifies the task of programmatically creating or populating the document tree.
+ * </p>
+ * <p>
+ * The {@link com.aspose.words.Document} can contain only {@link com.aspose.words.Section} objects.
+ * </p>
+ * <p>
+ * In Microsoft Word, a valid document needs to have at least one section.
+ * </p>
+ * </p>
+ */
 public class Document extends DocumentBase<Node> implements ISectionAttrSource, IWatermarkProvider
 {
 
@@ -133,18 +147,31 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         // FOSS
     }
 
-    /// <overloads>Creates or loads a document.</overloads>
-    /// <summary>
-    /// Creates a blank Word document.
-    /// </summary>
-    /// <remarks>
-    /// <p>A blank document is retrieved from resources, and by default, the resulting document looks more like created by <see cref="MsWordVersion.Word2007"/>.
-    /// This blank document contains a default fonts table, minimal default styles, and latent styles.</p>
-    /// <p><see cref="CompatibilityOptions.OptimizeFor"/> method can be used to optimize the document contents as well as default Aspose.Words behavior to a particular version of MS Word.</p>
-    /// <p>The document paper size is Letter by default. If you want to change page setup, use
-    /// <see cref="Section.PageSetup"/>.</p>
-    /// <p>After creation, you can use <see cref="DocumentBuilder"/> to add document content easily.</p>
-    /// </remarks>
+    /**
+     * <overloads>
+     * Creates or loads a document.
+     * </overloads>
+     * Creates a blank Word document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * A blank document is retrieved from resources, and by default, the resulting document looks more like created by {@link com.aspose.words.MsWordVersion#WORD_2007}. This blank document contains a default fonts table, minimal default styles, and latent styles.
+     * </p>
+     * <p>
+     * {@link com.aspose.words.CompatibilityOptions#optimizeFor(int)} method can be used to optimize the document contents as well as default Aspose.Words behavior to a particular version of MS Word.
+     * </p>
+     * <p>
+     * The document paper size is Letter by default. If you want to change page setup, use {@link com.aspose.words.Section#getPageSetup()}.
+     * </p>
+     * <p>
+     * After creation, you can use {@link com.aspose.words.DocumentBuilder} to add document content easily.
+     * </p>
+     * </p>
+     */
     public Document() throws Exception
     {
     	this(DocumentCtorMode.BLANK_DOCUMENT_NODE);
@@ -155,11 +182,17 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         // FOSS
     }
 
-    /// <summary>
-    /// Opens an existing document from a file. Automatically detects the file format.
-    /// </summary>
-    /// <param name="fileName">File name of the document to open.</param>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Document.LoadFileExceptions"]/*'/>
+    /**
+     * Opens an existing document from a file. Automatically detects the file format.
+     *
+     * @throws com.aspose.words.UnsupportedFileFormatException The document format is not recognized or not supported.
+     * @throws com.aspose.words.FileCorruptedException The document appears to be corrupted and cannot be loaded.
+     * @throws java.lang.RuntimeException There is a problem with the document and it should be reported to Aspose.Words developers.
+     * @throws java.io.IOException There is an input/output exception.
+     * @throws com.aspose.words.IncorrectPasswordException The document is encrypted and requires a password to open, but you supplied an incorrect password.
+     * @throws java.lang.IllegalArgumentException The name of the file cannot be null or empty string.
+     * @param fileName File name of the document to open.
+     */
     public Document( String fileName) throws Exception
     {
     	this(fileName, null);
@@ -168,12 +201,18 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         // Use internal Document ctors instead.
     }
 
-    /// <summary>
-    /// Opens an existing document from a file. Allows to specify additional options such as an encryption password.
-    /// </summary>
-    /// <param name="fileName">File name of the document to open.</param>
-    /// <param name="loadOptions">Additional options to use when loading a document. Can be <c>null</c>.</param>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Document.LoadFileExceptions"]/*'/>
+    /**
+     * Opens an existing document from a file. Allows to specify additional options such as an encryption password.
+     *
+     * @throws com.aspose.words.UnsupportedFileFormatException The document format is not recognized or not supported.
+     * @throws com.aspose.words.FileCorruptedException The document appears to be corrupted and cannot be loaded.
+     * @throws java.lang.RuntimeException There is a problem with the document and it should be reported to Aspose.Words developers.
+     * @throws java.io.IOException There is an input/output exception.
+     * @throws com.aspose.words.IncorrectPasswordException The document is encrypted and requires a password to open, but you supplied an incorrect password.
+     * @throws java.lang.IllegalArgumentException The name of the file cannot be null or empty string.
+     * @param fileName File name of the document to open.
+     * @param loadOptions Additional options to use when loading a document. Can be {@code null}.
+     */
     public Document(String fileName, LoadOptions loadOptions) throws Exception
     {
     	this(DocumentCtorMode.EMPTY_DOCUMENT_NODE);
@@ -275,6 +314,29 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
     }
 
 	//JAVA-added public wrapper for internalized ctor
+	/**
+	 * Opens an existing document from a stream. Automatically detects the file format.
+	 *
+	 * @throws com.aspose.words.UnsupportedFileFormatException The document format is not recognized or not supported.
+	 * @throws com.aspose.words.FileCorruptedException The document appears to be corrupted and cannot be loaded.
+	 * @throws java.lang.RuntimeException There is a problem with the document and it should be reported to Aspose.Words developers.
+	 * @throws java.io.IOException There is an input/output exception.
+	 * @throws com.aspose.words.IncorrectPasswordException The document is encrypted and requires a password to open, but you supplied an incorrect password.
+	 * @throws com.aspose.words.net.System.ArgumentNullException The stream cannot be null.
+	 * @throws com.aspose.words.net.System.NotSupportedException The stream does not support reading or seeking.
+	 * @throws com.aspose.words.net.System.ObjectDisposedException The stream is a disposed object.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 *  The document must be stored at the beginning of the stream.
+	 * </p>
+	 * </p>
+	 * @param stream Stream where to load the document from.
+	 */
 	public Document( java.io.InputStream stream) throws Exception
 	{
 		this(Stream.fromJavaInputStream(stream));
@@ -309,71 +371,196 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
     }
 
 	//JAVA-added public wrapper for internalized ctor
+	/**
+	 * Opens an existing document from a stream. Allows to specify additional options such as an encryption password.
+	 *
+	 * @throws com.aspose.words.UnsupportedFileFormatException The document format is not recognized or not supported.
+	 * @throws com.aspose.words.FileCorruptedException The document appears to be corrupted and cannot be loaded.
+	 * @throws java.lang.RuntimeException There is a problem with the document and it should be reported to Aspose.Words developers.
+	 * @throws java.io.IOException There is an input/output exception.
+	 * @throws com.aspose.words.IncorrectPasswordException The document is encrypted and requires a password to open, but you supplied an incorrect password.
+	 * @throws com.aspose.words.net.System.ArgumentNullException The stream cannot be null.
+	 * @throws com.aspose.words.net.System.NotSupportedException The stream does not support reading or seeking.
+	 * @throws com.aspose.words.net.System.ObjectDisposedException The stream is a disposed object.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 *  The document must be stored at the beginning of the stream.
+	 * </p>
+	 * </p>
+	 * @param stream The stream where to load the document from.
+	 * @param loadOptions Additional options to use when loading a document. Can be {@code null}.
+	 */
 	public Document( java.io.InputStream stream,LoadOptions loadOptions) throws Exception
 	{
 		this(Stream.fromJavaInputStream(stream), loadOptions);
 	}
 
-    /// <summary>
-    /// Gets or sets the full path of the template attached to the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>Empty string means the document is attached to the Normal template.</p>
-    /// <seealso cref="Properties.BuiltInDocumentProperties.Template"/>
-    /// </remarks>
-    /// <exception cref="ArgumentNullException">Throws if you attempt to set to a <c>null</c> value.</exception>
+    /**
+     * Gets the full path of the template attached to the document.
+     *
+     * @throws com.aspose.words.net.System.ArgumentNullException Throws if you attempt to set to a {@code null} value.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Empty string means the document is attached to the Normal template.
+     * </p>
+     * </p>
+     * @see com.aspose.words.BuiltInDocumentProperties#getTemplate()
+     * @see com.aspose.words.BuiltInDocumentProperties#setTemplate(java.lang.String)
+     * @return The full path of the template attached to the document.
+     */
     public String getAttachedTemplate() { return getDocPr().AttachedTemplate; }
+    /**
+     * Sets the full path of the template attached to the document.
+     *
+     * @throws com.aspose.words.net.System.ArgumentNullException Throws if you attempt to set to a {@code null} value.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Empty string means the document is attached to the Normal template.
+     * </p>
+     * </p>
+     * @see com.aspose.words.BuiltInDocumentProperties#getTemplate()
+     * @see com.aspose.words.BuiltInDocumentProperties#setTemplate(java.lang.String)
+     * @param value The full path of the template attached to the document.
+     */
     public void setAttachedTemplate(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
         getDocPr().AttachedTemplate = value;
     }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether the styles in the document are updated to match the styles in the
-    /// attached template each time the document is opened in MS Word.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether the styles in the document are updated to match the styles in the attached template each time the document is opened in MS Word.
+     *
+     * @return A flag indicating whether the styles in the document are updated to match the styles in the attached template each time the document is opened in MS Word.
+     */
     public boolean getAutomaticallyUpdateStyles() { return getDocPr().LinkStyles; }
+    /**
+     * Sets a flag indicating whether the styles in the document are updated to match the styles in the attached template each time the document is opened in MS Word.
+     *
+     * @param value A flag indicating whether the styles in the document are updated to match the styles in the attached template each time the document is opened in MS Word.
+     */
     public void setAutomaticallyUpdateStyles(boolean value) { getDocPr().LinkStyles = value; }
 
-    /// <summary>
-    /// Specifies whether to turn on the gray shading on form fields.
-    /// </summary>
+    /**
+     * Specifies whether to turn on the gray shading on form fields.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getShadeFormData() { return !getDocPr().DoNotShadeFormData; }
+    /**
+     * Specifies whether to turn on the gray shading on form fields.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setShadeFormData(boolean value) { getDocPr().DoNotShadeFormData = !value; }
 
-    /// <summary>
-    /// True if changes are tracked when this document is edited in Microsoft Word.
-    /// </summary>
-    /// <remarks>
-    /// <p>Setting this option only instructs Microsoft Word whether the track changes
-    /// is turned on or off. This property has no effect on changes to the document that you make
-    /// programmatically via Aspose.Words.</p>
-    /// <p>If you want to automatically track changes as they are made programmatically by Aspose.Words
-    /// to this document use the <see cref="Document.StartTrackRevisions(string, DateTime)" /> method.</p>
-    /// </remarks>
+    /**
+     * True if changes are tracked when this document is edited in Microsoft Word.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Setting this option only instructs Microsoft Word whether the track changes is turned on or off. This property has no effect on changes to the document that you make programmatically via Aspose.Words.
+     * </p>
+     * <p>
+     * If you want to automatically track changes as they are made programmatically by Aspose.Words to this document use the {@link com.aspose.words.Document#startTrackRevisions(java.lang.String, java.util.Date)} method.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getTrackRevisions() { return getDocPr().TrackRevisions; }
+    /**
+     * True if changes are tracked when this document is edited in Microsoft Word.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Setting this option only instructs Microsoft Word whether the track changes is turned on or off. This property has no effect on changes to the document that you make programmatically via Aspose.Words.
+     * </p>
+     * <p>
+     * If you want to automatically track changes as they are made programmatically by Aspose.Words to this document use the {@link com.aspose.words.Document#startTrackRevisions(java.lang.String, java.util.Date)} method.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setTrackRevisions(boolean value) { getDocPr().TrackRevisions = value; }
 
-    /// <summary>
-    /// Specifies whether to display grammar errors in this document.
-    /// </summary>
+    /**
+     * Specifies whether to display grammar errors in this document.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getShowGrammaticalErrors() { return !getDocPr().HideGrammaticalErrors; }
+    /**
+     * Specifies whether to display grammar errors in this document.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setShowGrammaticalErrors(boolean value) { getDocPr().HideGrammaticalErrors = !value; }
 
-    /// <summary>
-    /// Specifies whether to display spelling errors in this document.
-    /// </summary>
+    /**
+     * Specifies whether to display spelling errors in this document.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getShowSpellingErrors() { return !getDocPr().HideSpellingErrors; }
+    /**
+     * Specifies whether to display spelling errors in this document.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setShowSpellingErrors(boolean value) { getDocPr().HideSpellingErrors = !value; }
 
-    /// <summary>
-    /// Returns <c>true</c> if the document has been checked for spelling.
-    /// </summary>
-    /// <remarks>
-    /// To recheck the spelling in the document, set this property to <c>false</c>.
-    /// </remarks>
+    /**
+     * Returns {@code true} if the document has been checked for spelling.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * To recheck the spelling in the document, set this property to {@code false}.
+     * </p>
+     *
+     * @return {@code true} if the document has been checked for spelling.
+     */
     public boolean getSpellingChecked() { return getDocPr().ProofStateSpelling != ProofState.NONE; }
+    /**
+     * Returns {@code true} if the document has been checked for spelling.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * To recheck the spelling in the document, set this property to {@code false}.
+     * </p>
+     *
+     * @param value {@code true} if the document has been checked for spelling.
+     */
     public void setSpellingChecked(boolean value)
     {
         getDocPr().ProofStateSpelling = value
@@ -381,13 +568,33 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
             : ProofState.NONE;
     }
 
-    /// <summary>
-    /// Returns <c>true</c> if the document has been checked for grammar.
-    /// </summary>
-    /// <remarks>
-    /// To recheck the grammar in the document, set this property to <c>false</c>.
-    /// </remarks>
+    /**
+     * Returns {@code true} if the document has been checked for grammar.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * To recheck the grammar in the document, set this property to {@code false}.
+     * </p>
+     *
+     * @return {@code true} if the document has been checked for grammar.
+     */
     public boolean getGrammarChecked() { return getDocPr().ProofStateGrammar != ProofState.NONE; }
+    /**
+     * Returns {@code true} if the document has been checked for grammar.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * To recheck the grammar in the document, set this property to {@code false}.
+     * </p>
+     *
+     * @param value {@code true} if the document has been checked for grammar.
+     */
     public void setGrammarChecked(boolean value)
     {
         getDocPr().ProofStateGrammar = value
@@ -395,30 +602,45 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
             : ProofState.NONE;
     }
 
-    /// <summary>
-    /// Specifies whether kerning applies to both Latin text and punctuation.
-    /// </summary>
+    /**
+     * Specifies whether kerning applies to both Latin text and punctuation.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getPunctuationKerning() { return getDocPr().PunctuationKerning; }
+    /**
+     * Specifies whether kerning applies to both Latin text and punctuation.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setPunctuationKerning(boolean value) { getDocPr().PunctuationKerning = value; }
 
-    /// <summary>
-    /// Returns <see cref="NodeType.Document"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#DOCUMENT}.
+     *
+     * @return {@link com.aspose.words.NodeType#DOCUMENT}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.DOCUMENT; }
 
-    /// <summary>
-    /// Returns a collection that represents all the built-in document properties of the document.
-    /// </summary>
+    /**
+     * Returns a collection that represents all the built-in document properties of the document.
+     *
+     * @return A collection that represents all the built-in document properties of the document.
+     */
     public BuiltInDocumentProperties getBuiltInDocumentProperties() { return mBuiltInDocumentProperties; }
 
-    /// <summary>
-    /// Returns a collection that represents a list of task pane add-ins.
-    /// </summary>
+    /**
+     * Returns a collection that represents a list of task pane add-ins.
+     *
+     * @return A collection that represents a list of task pane add-ins.
+     */
     public TaskPaneCollection getWebExtensionTaskPanes() { return mWebExtensionTaskPanes; }
 
-    /// <summary>
-    /// Returns a collection that represents all the custom document properties of the document.
-    /// </summary>
+    /**
+     * Returns a collection that represents all the custom document properties of the document.
+     *
+     * @return A collection that represents all the custom document properties of the document.
+     */
     public CustomDocumentProperties getCustomDocumentProperties()
     {
         if (mCustomDocumentProperties == null)
@@ -427,24 +649,30 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         return mCustomDocumentProperties;
     }
 
-    /// <summary>
-    /// Gets the currently active document protection type.
-    /// </summary>
-    /// <remarks>
-    /// <p>This property allows to retrieve the currently set document protection type.
-    /// To change the document protection type use the <see cref="Protect(Aspose.Words.ProtectionType,string)"/>
-    /// and <see cref="Unprotect()"/> methods.</p>
-    ///
-    /// <p>When a document is protected, the user can make only limited changes,
-    /// such as adding annotations, making revisions, or completing a form.</p>
-    ///
-    /// <para>Note that document protection is different from write protection.
-    /// Write protection is specified using the <see cref="WriteProtection"/></para>
-    ///
-    /// <seealso cref="Protect(Aspose.Words.ProtectionType,string)"/>
-    /// <seealso cref="Unprotect()"/>
-    /// <seealso cref="WriteProtection"/>
-    /// </remarks>
+    /**
+     * Gets the currently active document protection type.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property allows to retrieve the currently set document protection type. To change the document protection type use the {@link com.aspose.words.Document#protect(int, java.lang.String)} and {@link com.aspose.words.Document#unprotect()} methods.
+     * </p>
+     * <p>
+     * When a document is protected, the user can make only limited changes, such as adding annotations, making revisions, or completing a form.
+     * </p>
+     * <p>
+     * Note that document protection is different from write protection. Write protection is specified using the {@link com.aspose.words.Document#getWriteProtection()}
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.Document#protect(int, java.lang.String)
+     * @see com.aspose.words.Document#unprotect()
+     * @see com.aspose.words.Document#getWriteProtection()
+     * @return The currently active document protection type. The returned value is one of {@link com.aspose.words.ProtectionType} constants.
+     */
     public /*ProtectionType*/int getProtectionType() { return getDocPr().DocumentProtection.getEnforcedProtectionType(); }
 
     /// <summary>
@@ -452,9 +680,11 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
     /// </summary>
     DocumentProtection getDocumentProtection() { return getDocPr().DocumentProtection; }
 
-    /// <summary>
-    /// Returns a collection that represents all sections in the document.
-    /// </summary>
+    /**
+     * Returns a collection that represents all sections in the document.
+     *
+     * @return A collection that represents all sections in the document.
+     */
     public SectionCollection getSections()
     {
         if (mSectionsCache == null)
@@ -462,78 +692,135 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         return mSectionsCache;
     }
 
-    /// <summary>
-    /// Gets the first section in the document.
-    /// </summary>
-    /// <remarks>
-    /// Returns <c>null</c> if there are no sections.
-    /// </remarks>
+    /**
+     * Gets the first section in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Returns {@code null} if there are no sections.
+     * </p>
+     *
+     * @return The first section in the document.
+     */
     public Section getFirstSection() { return (Section)getChild(NodeType.SECTION, 0, false); }
 
-    /// <summary>
-    /// Gets the last section in the document.
-    /// </summary>
-    /// <remarks>
-    /// Returns <c>null</c> if there are no sections.
-    /// </remarks>
+    /**
+     * Gets the last section in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Returns {@code null} if there are no sections.
+     * </p>
+     *
+     * @return The last section in the document.
+     */
     public Section getLastSection() { return (Section)getChild(NodeType.SECTION, -1, false); }
 
-    /// <summary>
-    /// Provides options to control how the document is displayed in Microsoft Word.
-    /// </summary>
+    /**
+     * Provides options to control how the document is displayed in Microsoft Word.
+     *
+     * @return The corresponding {@link com.aspose.words.ViewOptions} value.
+     */
     public ViewOptions getViewOptions() { return getDocPr().ViewOptions; }
 
-    /// <summary>
-    /// Provides access to the document write protection options.
-    /// </summary>
+    /**
+     * Provides access to the document write protection options.
+     *
+     * @return The corresponding {@link com.aspose.words.WriteProtection} value.
+     */
     public WriteProtection getWriteProtection() { return getDocPr().WriteProtection; }
 
-    /// <summary>
-    /// Provides access to document compatibility options (that is, the user preferences entered on the <b>Compatibility</b>
-    /// tab of the <b>Options</b> dialog in Word).
-    /// </summary>
+    /**
+     * Provides access to document compatibility options (that is, the user preferences entered on the <b>Compatibility</b> tab of the <b>Options</b> dialog in Word).
+     *
+     * @return The corresponding {@link com.aspose.words.CompatibilityOptions} value.
+     */
     public CompatibilityOptions getCompatibilityOptions() { return getDocPr().CompatibilityOptions; }
 
-    /// <summary>
-    /// Gets or sets the object that contains all of the mail merge information for a document.
-    /// </summary>
-    /// <remarks>
-    /// <para>You can use this object to specify a mail merge data source for a document and this information
-    /// (along with the available data fields) will appear in Microsoft Word when the user opens this document.
-    /// Or you can use this object to query mail merge settings that the user has specified in Microsoft Word
-    /// for this document.</para>
-    ///
-    /// <para>This object is never <c>null</c>.</para>
-    /// </remarks>
+    /**
+     * Gets the object that contains all of the mail merge information for a document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can use this object to specify a mail merge data source for a document and this information (along with the available data fields) will appear in Microsoft Word when the user opens this document. Or you can use this object to query mail merge settings that the user has specified in Microsoft Word for this document.
+     * </p>
+     * <p>
+     * This object is never {@code null}.
+     * </p>
+     * </p>
+     *
+     * @return The object that contains all of the mail merge information for a document.
+     */
     public MailMergeSettings getMailMergeSettings() { return getDocPr().MailMergeSettings; }
+    /**
+     * Sets the object that contains all of the mail merge information for a document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You can use this object to specify a mail merge data source for a document and this information (along with the available data fields) will appear in Microsoft Word when the user opens this document. Or you can use this object to query mail merge settings that the user has specified in Microsoft Word for this document.
+     * </p>
+     * <p>
+     * This object is never {@code null}.
+     * </p>
+     * </p>
+     *
+     * @param value The object that contains all of the mail merge information for a document.
+     */
     public void setMailMergeSettings(MailMergeSettings value)
     {
         ArgumentUtil.checkNotNull(value, "value");
         getDocPr().MailMergeSettings = value;
     }
 
-    /// <summary>
-    /// Provides access to document hyphenation options.
-    /// </summary>
+    /**
+     * Provides access to document hyphenation options.
+     *
+     * @return The corresponding {@link com.aspose.words.HyphenationOptions} value.
+     */
     public HyphenationOptions getHyphenationOptions() { return getDocPr().HyphenationOptions; }
 
-    /// <summary>
-    /// Returns <c>true</c> if the document has any tracked changes.
-    /// </summary>
-    /// <remarks>
-    /// This property is a shortcut for comparing <see cref="RevisionCollection.Count"/> to zero.
-    /// </remarks>
+    /**
+     * Returns {@code true} if the document has any tracked changes.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This property is a shortcut for comparing {@link com.aspose.words.RevisionCollection#getCount()} to zero.
+     * </p>
+     *
+     * @return {@code true} if the document has any tracked changes.
+     */
     public boolean hasRevisions() { return getRevisions().getCount() != 0; }
 
-    /// <summary>
-    /// Returns <c>true</c> if the document has a VBA project (macros).
-    /// </summary>
-    /// <seealso cref="RemoveMacros"/>
+    /**
+     * Returns {@code true} if the document has a VBA project (macros).
+     *
+     * @see com.aspose.words.Document#removeMacros()
+     * @return {@code true} if the document has a VBA project (macros).
+     */
     public boolean hasMacros() { return (mVbaProject != null); }
 
-    /// <summary>
-    /// Provides access to the document watermark.
-    /// </summary>
+    /**
+     * Provides access to the document watermark.
+     *
+     * @return The corresponding {@link com.aspose.words.Watermark} value.
+     */
     public Watermark getWatermark()
     {
         if (mWatermark == null)
@@ -553,24 +840,41 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
 
     boolean hasKeyMaps() { return (mKeyMaps != null) && (mKeyMaps.size() > 0); }
 
-    /// <summary>
-    /// Gets the number of document versions that was stored in the DOC document.
-    /// </summary>
-    /// <remarks>
-    /// <p>Versions in Microsoft Word are accessed via the File/Versions menu. Microsoft Word supports
-    /// versions only for DOC files.</p>
-    ///
-    /// <p>This property allows to detect if there were document versions stored in this document
-    /// before it was opened in Aspose.Words. Aspose.Words provides no other support for document versions.
-    /// If you save this document using Aspose.Words, the document will be saved without versions.</p>
-    /// </remarks>
+    /**
+     * Gets the number of document versions that was stored in the DOC document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Versions in Microsoft Word are accessed via the File/Versions menu. Microsoft Word supports versions only for DOC files.
+     * </p>
+     * <p>
+     * This property allows to detect if there were document versions stored in this document before it was opened in Aspose.Words. Aspose.Words provides no other support for document versions. If you save this document using Aspose.Words, the document will be saved without versions.
+     * </p>
+     * </p>
+     *
+     * @return The number of document versions that was stored in the DOC document.
+     */
     public int getVersionsCount() { return getDocPr().VersionsCount; }
 
-    /// <summary>
-    /// Gets or sets the interval (in points) between the default tab stops.
-    /// </summary>
-    /// <seealso cref="TabStopCollection"/><seealso cref="TabStop"/>
+    /**
+     * Gets the interval (in points) between the default tab stops.
+     *
+     * @see com.aspose.words.TabStopCollection
+     * @see com.aspose.words.TabStop
+     * @return The interval (in points) between the default tab stops.
+     */
     public double getDefaultTabStop() { return ConvertUtilCore.twipToPoint(getDocPr().DefaultTabStop); }
+    /**
+     * Sets the interval (in points) between the default tab stops.
+     *
+     * @see com.aspose.words.TabStopCollection
+     * @see com.aspose.words.TabStop
+     * @param value The interval (in points) between the default tab stops.
+     */
     public void setDefaultTabStop(double value)
     {
         // According to 2.15.1.24 (defaultTabStop) of the specification, the default tab stop should be a positive
@@ -581,9 +885,11 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         getDocPr().DefaultTabStop = ConvertUtilCore.pointToTwip(value);
     }
 
-    /// <summary>
-    /// Gets the <see cref="Theme"/> object for this document.
-    /// </summary>
+    /**
+     * Gets the {@link com.aspose.words.Document#getTheme()} object for this document.
+     *
+     * @return The {@link com.aspose.words.Document#getTheme()} object for this document.
+     */
     public Theme getTheme()
     {
         initializeThemeIfNeeded();
@@ -604,45 +910,107 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
     void setThemeInternal(Theme theme)
     {
         mTheme = theme;
-        // WORDSNET-15915 Attach document to update colors when theme is changed.
+        // FIX 15915 Attach document to update colors when theme is changed.
         if (mTheme != null)
             mTheme.attach(this);
     }
 
-    /// <summary>
-    /// Gets or sets the collection of Custom XML Data Storage Parts.
-    /// </summary>
-    /// <remarks>
-    /// <para>Aspose.Words loads and saves Custom XML Parts into OOXML and DOC documents only.</para>
-    ///
-    /// <para>This property cannot be <c>null</c>.</para>
-    ///
-    /// <seealso cref="CustomXmlPart"/>
-    /// </remarks>
+    /**
+     * Gets the collection of Custom XML Data Storage Parts.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words loads and saves Custom XML Parts into OOXML and DOC documents only.
+     * </p>
+     * <p>
+     * This property cannot be {@code null}.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.CustomXmlPart
+     * @return The collection of Custom XML Data Storage Parts.
+     */
     public CustomXmlPartCollection getCustomXmlParts() { return mCustomXmlParts; }
+    /**
+     * Sets the collection of Custom XML Data Storage Parts.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Aspose.Words loads and saves Custom XML Parts into OOXML and DOC documents only.
+     * </p>
+     * <p>
+     * This property cannot be {@code null}.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.CustomXmlPart
+     * @param value The collection of Custom XML Data Storage Parts.
+     */
     public void setCustomXmlParts(CustomXmlPartCollection value)
     {
         ArgumentUtil.checkNotNull(value, "customXmlParts");
         mCustomXmlParts = value;
     }
 
-    /// <summary>
-    /// Gets or sets the collection of custom parts (arbitrary content) that are linked to the OOXML package using "unknown relationships".
-    /// </summary>
-    /// <remarks>
-    /// <para>Do not confuse these custom parts with Custom XML Data. If you need to access Custom XML parts,
-    /// use the <see cref="CustomXmlParts"/> property.</para>
-    ///
-    /// <para>This collection contains OOXML parts whose parent is the OOXML package and they targets are of an "unknown relationship".
-    /// For more information see <see cref="CustomPart"/>.</para>
-    ///
-    /// <para>Aspose.Words loads and saves custom parts into OOXML documents only.</para>
-    ///
-    /// <para>This property cannot be <c>null</c>.</para>
-    ///
-    /// <seealso cref="CustomPart"/>
-    /// </remarks>
+    /**
+     * Gets the collection of custom parts (arbitrary content) that are linked to the OOXML package using "unknown relationships".
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Do not confuse these custom parts with Custom XML Data. If you need to access Custom XML parts, use the {@link com.aspose.words.Document#getCustomXmlParts()} / {@link com.aspose.words.Document#setCustomXmlParts(com.aspose.words.CustomXmlPartCollection)} property.
+     * </p>
+     * <p>
+     * This collection contains OOXML parts whose parent is the OOXML package and they targets are of an "unknown relationship". For more information see {@link com.aspose.words.CustomPart}.
+     * </p>
+     * <p>
+     * Aspose.Words loads and saves custom parts into OOXML documents only.
+     * </p>
+     * <p>
+     * This property cannot be {@code null}.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.CustomPart
+     * @return The collection of custom parts (arbitrary content) that are linked to the OOXML package using "unknown relationships".
+     */
     public CustomPartCollection getPackageCustomParts() { return mPackageCustomParts; }
+    /**
+     * Sets the collection of custom parts (arbitrary content) that are linked to the OOXML package using "unknown relationships".
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Do not confuse these custom parts with Custom XML Data. If you need to access Custom XML parts, use the {@link com.aspose.words.Document#getCustomXmlParts()} / {@link com.aspose.words.Document#setCustomXmlParts(com.aspose.words.CustomXmlPartCollection)} property.
+     * </p>
+     * <p>
+     * This collection contains OOXML parts whose parent is the OOXML package and they targets are of an "unknown relationship". For more information see {@link com.aspose.words.CustomPart}.
+     * </p>
+     * <p>
+     * Aspose.Words loads and saves custom parts into OOXML documents only.
+     * </p>
+     * <p>
+     * This property cannot be {@code null}.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.CustomPart
+     * @param value The collection of custom parts (arbitrary content) that are linked to the OOXML package using "unknown relationships".
+     */
     public void setPackageCustomParts(CustomPartCollection value)
     {
         ArgumentUtil.checkNotNull(value, "packageCustomParts");
@@ -697,23 +1065,52 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
     /*VbaDocumentEvents*/int getVbaDocumentEvents() { return mVbaDocumentEvents; }
     void setVbaDocumentEvents(/*VbaDocumentEvents*/int value) { mVbaDocumentEvents = value; }
 
-    /// <summary>
-    /// Returns the collection of variables added to a document or template.
-    /// </summary>
+    /**
+     * Returns the collection of variables added to a document or template.
+     *
+     * @return The collection of variables added to a document or template.
+     */
     public /*new*/ VariableCollection getVariables() { return super.getVariables(); }
 
-    /// <summary>
-    /// Gets or sets the glossary document within this document or template. A glossary document is a storage
-    /// for AutoText, AutoCorrect and Building Block entries defined in a document.
-    /// </summary>
-    /// <remarks>
-    /// <para>This property returns <c>null</c> if the document does not have a glossary document.</para>
-    /// <para>You can add a glossary document to a document by creating a
-    /// <see cref="Aspose.Words.BuildingBlocks.GlossaryDocument"/> object and assigning to this property.</para>
-    ///
-    /// <seealso cref="Aspose.Words.BuildingBlocks.GlossaryDocument"/>
-    /// </remarks>
+    /**
+     * Gets the glossary document within this document or template. A glossary document is a storage for AutoText, AutoCorrect and Building Block entries defined in a document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property returns {@code null} if the document does not have a glossary document.
+     * </p>
+     * <p>
+     * You can add a glossary document to a document by creating a {@link com.aspose.words.GlossaryDocument} object and assigning to this property.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.GlossaryDocument
+     * @return The glossary document within this document or template.
+     */
     public GlossaryDocument getGlossaryDocument() { return mGlossary; }
+    /**
+     * Sets the glossary document within this document or template. A glossary document is a storage for AutoText, AutoCorrect and Building Block entries defined in a document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property returns {@code null} if the document does not have a glossary document.
+     * </p>
+     * <p>
+     * You can add a glossary document to a document by creating a {@link com.aspose.words.GlossaryDocument} object and assigning to this property.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.GlossaryDocument
+     * @param value The glossary document within this document or template.
+     */
     public void setGlossaryDocument(GlossaryDocument value)
     {
         mGlossary = value;
@@ -736,32 +1133,57 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
     String getBaseUri() { return mBaseUri; }
     void setBaseUri(String value) { mBaseUri = value; }
 
-    /// <summary>
-    /// Gets the original file name of the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>Returns <c>null</c> if the document was loaded from a stream or created blank.</p>
-    /// </remarks>
+    /**
+     * Gets the original file name of the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Returns {@code null} if the document was loaded from a stream or created blank.
+     * </p>
+     * </p>
+     *
+     * @return The original file name of the document.
+     */
     public String getOriginalFileName() { return mOriginalFileName; }
 
     String getSavedFileName() { return mSavedFileName; }
 
-    /// <summary>
-    /// Gets the format of the original document that was loaded into this object.
-    /// </summary>
-    /// <remarks>
-    /// <para>If you created a new blank document, returns the <see cref="LoadFormat.Doc"/> value.</para>
-    /// </remarks>
+    /**
+     * Gets the format of the original document that was loaded into this object.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If you created a new blank document, returns the {@link com.aspose.words.LoadFormat#DOC} value.
+     * </p>
+     * </p>
+     *
+     * @return The format of the original document that was loaded into this object. The returned value is one of {@link com.aspose.words.LoadFormat} constants.
+     */
     public /*LoadFormat*/int getOriginalLoadFormat() { return mOriginalLoadFormat; }
 
-    /// <summary>
-    /// Gets the OOXML compliance version determined from the loaded document content.
-    /// Makes sense only for OOXML documents.
-    /// </summary>
-    /// <remarks>
-    /// <para>If you created a new blank document or load non OOXML document
-    /// returns the <see cref="OoxmlCompliance.Ecma376_2006"/> value.</para>
-    /// </remarks>
+    /**
+     * Gets the OOXML compliance version determined from the loaded document content. Makes sense only for OOXML documents.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If you created a new blank document or load non OOXML document returns the {@link com.aspose.words.OoxmlCompliance#ECMA_376_2006} value.
+     * </p>
+     * </p>
+     *
+     * @return The OOXML compliance version determined from the loaded document content. The returned value is one of {@link com.aspose.words.OoxmlCompliance} constants.
+     */
     public /*OoxmlCompliance*/int getCompliance()
     {
         if (getComplianceInfo() == null)
@@ -780,29 +1202,63 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         }
     }
 
-    /// <summary>
-    /// Gets the collection of digital signatures for this document and their validation results.
-    /// </summary>
-    /// <remarks>
-    /// <para>This collection contains digital signatures that were loaded from the original document.
-    /// These digital signatures will not be saved when you save this <see cref="Aspose.Words.Document"/> object
-    /// into a file or stream because saving or converting will produce a document that is different from the
-    /// original and the original digital signatures will no longer be valid.</para>
-    ///
-    /// <para>This collection is never <c>null</c>. If the document is not signed, it will contain zero elements.</para>
-    /// </remarks>
+    /**
+     * Gets the collection of digital signatures for this document and their validation results.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This collection contains digital signatures that were loaded from the original document. These digital signatures will not be saved when you save this {@link com.aspose.words.Document} object into a file or stream because saving or converting will produce a document that is different from the original and the original digital signatures will no longer be valid.
+     * </p>
+     * <p>
+     * This collection is never {@code null}. If the document is not signed, it will contain zero elements.
+     * </p>
+     * </p>
+     *
+     * @return The collection of digital signatures for this document and their validation results.
+     */
     public DigitalSignatureCollection getDigitalSignatures() { return mDigitalSignatures; }
 
-    /// <summary>
-    /// Gets or sets document font settings.
-    /// </summary>
-    /// <remarks>
-    /// <para>This property allows to specify font settings per document. If set to <c>null</c>, default static font settings
-    /// <see cref="Aspose.Words.Fonts.FontSettings.DefaultInstance"/> will be used.</para>
-    ///
-    /// <para>The default value is <c>null</c>.</para>
-    /// </remarks>
+    /**
+     * Gets document font settings.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property allows to specify font settings per document. If set to {@code null}, default static font settings {@link com.aspose.words.FontSettings#getDefaultInstance()} will be used.
+     * </p>
+     * <p>
+     * The default value is {@code null}.
+     * </p>
+     * </p>
+     *
+     * @return Document font settings.
+     */
     public FontSettings getFontSettings() { return mFontSettings; }
+    /**
+     * Sets document font settings.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property allows to specify font settings per document. If set to {@code null}, default static font settings {@link com.aspose.words.FontSettings#getDefaultInstance()} will be used.
+     * </p>
+     * <p>
+     * The default value is {@code null}.
+     * </p>
+     * </p>
+     *
+     * @param value Document font settings.
+     */
     public void setFontSettings(FontSettings value) { mFontSettings = value; }
 
     /// <summary>
@@ -820,37 +1276,43 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         return mFontProvider;
     }
 
-    /// <summary>
-    /// Gets the <see cref="Bibliography"/> object that represents the list of sources available in the document.
-    /// </summary>
+    /**
+     * Gets the {@link com.aspose.words.Document#getBibliography()} object that represents the list of sources available in the document.
+     *
+     * @return The {@link com.aspose.words.Document#getBibliography()} object that represents the list of sources available in the document.
+     */
     public Bibliography getBibliography() throws Exception
     {
         return (mBibliography != null ? mBibliography : (mBibliography = new Bibliography(this)));
     }
 
-    /// <summary>
-    /// Returns a <see cref="Frameset"/> instance if this document represents a frames page.
-    /// </summary>
-    /// <remarks>
-    /// If the document is not framed, the property has the <c>null</c> value.
-    /// </remarks>
-    /// <dev>
-    /// Not sure that it is good decision. The main idea that this Frame object represents outermost frame i.e document itself and it
-    /// implements proposed public API method Frame.NewAt(NewAtType) which splits this frame into two frames vertically or horizontally.
-    /// In details, this frame becomes frameset and two new child frames are created, one is clone of this frameset and second is new one.
-    /// Next, each frame can be split again and so on. This behavior is close to MS Word (it has buttons "New frame at top", "New frame at left", etc).
-    /// This API guarantees that we will have correct frames tree before saving document. In contrary, if user will has ordinal API like new Frameset, new Frame, AddFrame
-    /// we should check that frames tree is correct (there is no frameset with less than two child for example and so on) upon saving.
-    ///
-    /// This idea has several disadvantages though. For example, Document.Frame members is meaningless if document is not framed document and it can confuse user.
-    /// </dev>
+    /**
+     * Returns a {@link com.aspose.words.Document#getFrameset()} instance if this document represents a frames page.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If the document is not framed, the property has the {@code null} value.
+     * </p>
+     *
+     * @return A {@link com.aspose.words.Document#getFrameset()} instance if this document represents a frames page.
+     */
     public Frameset getFrameset() { return mFrame; }
     void setFrameset(Frameset value) { mFrame = value; }
 
-    /// <summary>
-    /// Specifies whether to include textboxes, footnotes and endnotes in word count statistics.
-    /// </summary>
+    /**
+     * Specifies whether to include textboxes, footnotes and endnotes in word count statistics.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getIncludeTextboxesFootnotesEndnotesInStat() { return !getDocPr().DoNotIncludeSubDocsInStats; }
+    /**
+     * Specifies whether to include textboxes, footnotes and endnotes in word count statistics.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setIncludeTextboxesFootnotesEndnotesInStat(boolean value) { getDocPr().DoNotIncludeSubDocsInStats = !value; }
 
     int getNextTocEntryBookmarkIndex()
@@ -941,11 +1403,11 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
     	}
     }
 
-    /// <summary>
-    /// Performs a deep copy of the <see cref="Document"/>.
-    /// </summary>
-    /// <returns>The cloned document.</returns>
-    /// <dev>Kept to remain compatible with the old API.</dev>
+    /**
+     * Performs a deep copy of the {@link com.aspose.words.Document}.
+     *
+     * @return The cloned document.
+     */
     public Document deepClone()
     {
         Document newDoc = (Document)deepClone(true);
@@ -962,55 +1424,76 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
             sdt.getXmlMapping().resolveCustomXmlPart();
     }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Node.Accept"]/*'/>
-    /// <remarks>
-    /// Calls <see cref="DocumentVisitor.VisitDocumentStart"/>, then calls <see cref="Node.Accept"/> for all child nodes of the document
-    /// and calls <see cref="DocumentVisitor.VisitDocumentEnd"/> at the end.
-    /// </remarks>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Enumerates over this node and all of its children. Each node calls a corresponding method on {@link com.aspose.words.DocumentVisitor}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitDocumentStart(com.aspose.words.Document)}, then calls {@link com.aspose.words.Node#accept(com.aspose.words.DocumentVisitor)} for all child nodes of the document and calls {@link com.aspose.words.DocumentVisitor#visitDocumentEnd(com.aspose.words.Document)} at the end.
+     * </p>
+     *
+     * @param visitor The visitor that will visit the nodes.
+     * @return True if all nodes were visited; false if {@link com.aspose.words.DocumentVisitor} stopped the operation before visiting all nodes.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return acceptCore(visitor);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the start of the document.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the start of the document.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptStart(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitDocumentStart(this);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the end of the document.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the end of the document.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptEnd(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitDocumentEnd(this);
     }
 
-    /// <summary>
-    /// Appends the specified document to the end of this document.
-    /// </summary>
-    /// <param name="srcDoc">The document to append.</param>
-    /// <param name="importFormatMode">Specifies how to merge style formatting that clashes.</param>
+    /**
+     * Appends the specified document to the end of this document.
+     *
+     * @param srcDoc The document to append.
+     * @param importFormatMode Specifies how to merge style formatting that clashes. The value must be one of {@link com.aspose.words.ImportFormatMode} constants.
+     */
     public void appendDocument(Document srcDoc, /*ImportFormatMode*/int importFormatMode)
     {
         appendDocument(srcDoc, importFormatMode, null);
     }
 
-    /// <summary>
-    /// Appends the specified document to the end of this document.
-    /// </summary>
-    /// <param name="srcDoc">The document to append.</param>
-    /// <param name="importFormatMode">Specifies how to merge style formatting that clashes.</param>
-    /// <param name="importFormatOptions">Allows to specify options that affect formatting of a result document.</param>
+    /**
+     * Appends the specified document to the end of this document.
+     *
+     * @param srcDoc The document to append.
+     * @param importFormatMode Specifies how to merge style formatting that clashes. The value must be one of {@link com.aspose.words.ImportFormatMode} constants.
+     * @param importFormatOptions Allows to specify options that affect formatting of a result document.
+     */
     public void appendDocument(Document srcDoc, /*ImportFormatMode*/int importFormatMode, ImportFormatOptions importFormatOptions)
     {
-        // WORDSNET-22103 Reworked to use DocumentInserter instead of pure NodeImporter for appending documents.
+        // FIX 22103. Reworked to use DocumentInserter instead of pure NodeImporter for appending documents.
         DocumentInserter documentInserter = new DocumentInserter(this);
         documentInserter.appendDocument(srcDoc, importFormatMode, importFormatOptions);
     }
@@ -1026,37 +1509,39 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         DocumentMerger.mergeDocuments(this, srcDocs);
     }
 
-    /// <overloads>Saves the document.</overloads>
-    /// <summary>
-    /// Saves the document to a file. Automatically determines the save format from the extension.
-    /// </summary>
-    /// <param name="fileName">The name for the document. If a document with the
-    /// specified file name already exists, the existing document is overwritten.</param>
-    /// <returns>Additional information that you can optionally use.</returns>
+    /**
+     * <overloads>
+     * Saves the document.
+     * </overloads>
+     * Saves the document to a file. Automatically determines the save format from the extension.
+     *
+     * @param fileName The name for the document. If a document with the specified file name already exists, the existing document is overwritten.
+     * @return Additional information that you can optionally use.
+     */
     public SaveOutputParameters save(String fileName) throws Exception
     {
         return save(fileName, null);
     }
 
-    /// <summary>
-    /// Saves the document to a file in the specified format.
-    /// </summary>
-    /// <param name="fileName">The name for the document. If a document with the
-    /// specified file name already exists, the existing document is overwritten.</param>
-    /// <param name="saveFormat">The format in which to save the document.</param>
-    /// <returns>Additional information that you can optionally use.</returns>
+    /**
+     * Saves the document to a file in the specified format.
+     *
+     * @param fileName The name for the document. If a document with the specified file name already exists, the existing document is overwritten.
+     * @param saveFormat The format in which to save the document. The value must be one of {@link com.aspose.words.SaveFormat} constants.
+     * @return Additional information that you can optionally use.
+     */
     public SaveOutputParameters save(String fileName, /*SaveFormat*/int saveFormat) throws Exception
     {
         return save(fileName, SaveOptions.createSaveOptions(saveFormat));
     }
 
-    /// <summary>
-    /// Saves the document to a file using the specified save options.
-    /// </summary>
-    /// <param name="fileName">The name for the document. If a document with the
-    /// specified file name already exists, the existing document is overwritten.</param>
-    /// <param name="saveOptions">Specifies the options that control how the document is saved. Can be <c>null</c>.</param>
-    /// <returns>Additional information that you can optionally use.</returns>
+    /**
+     * Saves the document to a file using the specified save options.
+     *
+     * @param fileName The name for the document. If a document with the specified file name already exists, the existing document is overwritten.
+     * @param saveOptions Specifies the options that control how the document is saved. Can be {@code null}.
+     * @return Additional information that you can optionally use.
+     */
     public SaveOutputParameters save(String fileName, SaveOptions saveOptions) throws Exception
     {
         if (saveOptions != null && !saveOptions.isMultipleMainPartsAllowed())
@@ -1153,13 +1638,13 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
             loadOptions.setWarningCallback(getWarningCallback());
     }
 
-    /// <summary>
-    /// Saves the document to a stream using the specified format.
-    /// </summary>
-    /// <param name="stream">Stream where to save the document.</param>
-    /// <param name="saveFormat">The format in which to save the document.</param>
-    /// <returns>Additional information that you can optionally use.</returns>
-    /// <javaName>void save(java.io.OutputStream outputStream, int saveFormat)</javaName>
+    /**
+     * Saves the document to a stream using the specified format.
+     *
+     * @param stream Stream where to save the document.
+     * @param saveFormat The format in which to save the document. The value must be one of {@link com.aspose.words.SaveFormat} constants.
+     * @return Additional information that you can optionally use.
+     */
     //JAVA-added public wrapper for internalized member
     public SaveOutputParameters save(java.io.OutputStream stream, /*SaveFormat*/int saveFormat) throws Exception
     {
@@ -1174,14 +1659,13 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         return save(stream, SaveOptions.createSaveOptions(saveFormat));
     }
 
-    /// <summary>
-    /// Saves the document to a stream using the specified save options.
-    /// </summary>
-    /// <param name="stream">Stream where to save the document.</param>
-    /// <param name="saveOptions">Specifies the options that control how the document is saved. Can be <c>null</c>.
-    /// If this is <c>null</c>, the document will be saved in the binary DOC format.</param>
-    /// <returns>Additional information that you can optionally use.</returns>
-    /// <javaName>void save(java.io.OutputStream outputStream, com.aspose.words.SaveOptions saveOptions)</javaName>
+    /**
+     * Saves the document to a stream using the specified save options.
+     *
+     * @param stream Stream where to save the document.
+     * @param saveOptions Specifies the options that control how the document is saved. Can be {@code null}. If this is {@code null}, the document will be saved in the binary DOC format.
+     * @return Additional information that you can optionally use.
+     */
     //JAVA-added public wrapper for internalized member
     public SaveOutputParameters save(java.io.OutputStream stream, SaveOptions saveOptions) throws Exception
     {
@@ -1201,9 +1685,9 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
 
     // RK There is no HttpResponse in .NET Framework Client Profile.
 
-    /// <summary>
-    /// If the document contains no sections, creates one section with one paragraph.
-    /// </summary>
+    /**
+     * If the document contains no sections, creates one section with one paragraph.
+     */
     public void ensureMinimum()
     {
         getStyles().ensureMinimum();
@@ -1216,32 +1700,46 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         section.ensureMinimum();
     }
 
-    /// <summary>
-    /// Accepts all tracked changes in the document.
-    /// </summary>
-    /// <remarks>This method is a shortcut for <see cref="RevisionCollection.AcceptAll"/>.</remarks>
+    /**
+     * Accepts all tracked changes in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This method is a shortcut for {@link com.aspose.words.RevisionCollection#acceptAll()}.
+     * </p>
+     */
     public void acceptAllRevisions() throws Exception
     {
         getRevisions().acceptAll();
     }
 
-    /// <overloads>Protects the document from changes.</overloads>
-    /// <summary>
-    /// Protects the document from changes without changing the existing password or assigns a random password.
-    /// </summary>
-    /// <remarks>
-    /// <p>When a document is protected, the user can make only limited changes,
-    /// such as adding annotations, making revisions, or completing a form.</p>
-    ///
-    /// <p>When you protect a document, and the document already has a protection password,
-    /// the existing protection password is not changed.</p>
-    ///
-    /// <p>When you protect a document, and the document does not have a protection password,
-    /// this method assigns a random password that makes it impossible to unprotect the document
-    /// in Microsoft Word, but you still can unprotect the document in Aspose.Words as it does not
-    /// require a password when unprotecting.</p>
-    /// </remarks>
-    /// <param name="type">Specifies the protection type for the document.</param>
+    /**
+     * <overloads>
+     * Protects the document from changes.
+     * </overloads>
+     * Protects the document from changes without changing the existing password or assigns a random password.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When a document is protected, the user can make only limited changes, such as adding annotations, making revisions, or completing a form.
+     * </p>
+     * <p>
+     * When you protect a document, and the document already has a protection password, the existing protection password is not changed.
+     * </p>
+     * <p>
+     * When you protect a document, and the document does not have a protection password, this method assigns a random password that makes it impossible to unprotect the document in Microsoft Word, but you still can unprotect the document in Aspose.Words as it does not require a password when unprotecting.
+     * </p>
+     * </p>
+     *
+     * @param type Specifies the protection type for the document. The value must be one of {@link com.aspose.words.ProtectionType} constants.
+     */
     public void protect(/*ProtectionType*/int type)
     {
         getDocPr().DocumentProtection.protectOld(type);
@@ -1249,19 +1747,25 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         autoUpdateTrackRevisions();
     }
 
-    /// <summary>
-    /// Protects the document from changes and optionally sets a protection password.
-    /// </summary>
-    /// <remarks>
-    /// <p>When a document is protected, the user can make only limited changes,
-    /// such as adding annotations, making revisions, or completing a form.</p>
-    ///
-    /// <para>Note that document protection is different from write protection.
-    /// Write protection is specified using the <see cref="WriteProtection"/>.</para>
-    /// </remarks>
-    /// <param name="type">Specifies the protection type for the document.</param>
-    /// <param name="password">The password to protect the document with.
-    /// Specify <c>null</c> or empty string if you want to protect the document without a password.</param>
+    /**
+     * Protects the document from changes and optionally sets a protection password.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When a document is protected, the user can make only limited changes, such as adding annotations, making revisions, or completing a form.
+     * </p>
+     * <p>
+     * Note that document protection is different from write protection. Write protection is specified using the {@link com.aspose.words.Document#getWriteProtection()}.
+     * </p>
+     * </p>
+     *
+     * @param type Specifies the protection type for the document. The value must be one of {@link com.aspose.words.ProtectionType} constants.
+     * @param password The password to protect the document with. Specify {@code null} or empty string if you want to protect the document without a password.
+     */
     public void protect(/*ProtectionType*/int type, String password)
     {
         getDocPr().DocumentProtection.protect(type, password);
@@ -1269,33 +1773,50 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         autoUpdateTrackRevisions();
     }
 
-    /// <overloads>Removes protection from the document.</overloads>
-    /// <summary>
-    /// Removes protection from the document regardless of the password.
-    /// </summary>
-    /// <remarks>
-    /// <para>This method unprotects the document even if it has a protection password.</para>
-    ///
-    /// <para>Note that document protection is different from write protection.
-    /// Write protection is specified using the <see cref="WriteProtection"/>.</para>
-    /// </remarks>
+    /**
+     * <overloads>
+     * Removes protection from the document.
+     * </overloads>
+     * Removes protection from the document regardless of the password.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method unprotects the document even if it has a protection password.
+     * </p>
+     * <p>
+     * Note that document protection is different from write protection. Write protection is specified using the {@link com.aspose.words.Document#getWriteProtection()}.
+     * </p>
+     * </p>
+     */
     public void unprotect()
     {
         getDocPr().DocumentProtection.unprotect();
         autoUpdateTrackRevisions();
     }
 
-    /// <summary>
-    /// Removes protection from the document if a correct password is specified.
-    /// </summary>
-    /// <remarks>
-    /// <para>This method unprotects the document only if a correct password is specified.</para>
-    ///
-    /// <para>Note that document protection is different from write protection.
-    /// Write protection is specified using the <see cref="WriteProtection"/>.</para>
-    /// </remarks>
-    /// <param name="password">The password to unprotect the document with.</param>
-    /// <returns><c>true</c> if a correct password was specified and the document was unprotected.</returns>
+    /**
+     * Removes protection from the document if a correct password is specified.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method unprotects the document only if a correct password is specified.
+     * </p>
+     * <p>
+     * Note that document protection is different from write protection. Write protection is specified using the {@link com.aspose.words.Document#getWriteProtection()}.
+     * </p>
+     * </p>
+     *
+     * @param password The password to unprotect the document with.
+     * @return {@code true} if a correct password was specified and the document was unprotected.
+     */
     public boolean unprotect(String password)
     {
         boolean isPasswordValid = getDocPr().DocumentProtection.validatePassword(password);
@@ -1305,7 +1826,7 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
     }
 
     /// <summary>
-    /// WORDSNET-5515 When turning on revisions only protection, MS Word also automatically turns on track revisions,
+    /// FIX 5515 When turning on revisions only protection, MS Word also automatically turns on track revisions,
     /// so do we now. Otherwise it was possible to freely edit the document.
     /// </summary>
     private void autoUpdateTrackRevisions()
@@ -1315,16 +1836,21 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
             setTrackRevisions((getProtectionType() == ProtectionType.ALLOW_ONLY_REVISIONS));
     }
 
-    /// <summary>
-    /// Implements an earlier approach to table column widths re-calculation that has known issues.
-    /// </summary>
-    /// <remarks>
-    /// The method is deprecated and it will be removed in a few releases.
-    /// </remarks>
-    @Deprecated () // 2022-03-11 WORDSNET-23539
+    /**
+     * Implements an earlier approach to table column widths re-calculation that has known issues.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The method is deprecated and it will be removed in a few releases.
+     * </p>
+     */
+    @Deprecated () // 2022-03-11 WORDSNET-23539.
     public void updateTableLayout()
     {
-        // WORDSNET-749 Word seems to store incorrect width values if the preferred widths
+        // FIX 749 - Word seems to store incorrect width values if the preferred widths
         // of the cells are percents. In this case, we should recalculate the widths.
         NodeCollection tables = new NodeCollection(this, NodeType.TABLE, true);
         for (Table table : (Iterable<Table>) tables)
@@ -1335,37 +1861,56 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         }
     }
 
-    /// <summary>
-    /// Updates list labels for all list items in the document.
-    /// </summary>
-    /// <remarks>
-    /// <para>This method updates list label properties such as <see cref="ListLabel.LabelValue"/> and
-    /// <see cref="ListLabel.LabelString"/> for each <see cref="Paragraph.ListLabel"/> object in the document.</para>
-    /// <para>Also, this method is sometimes implicitly called when updating fields in the document. This is required
-    /// because some fields that may reference list numbers (such as TOC or REF) need them be up-to-date.</para>
-    /// </remarks>
+    /**
+     * Updates list labels for all list items in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method updates list label properties such as {@link com.aspose.words.ListLabel#getLabelValue()} and {@link com.aspose.words.ListLabel#getLabelString()} for each {@link com.aspose.words.Paragraph#getListLabel()} object in the document.
+     * </p>
+     * <p>
+     * Also, this method is sometimes implicitly called when updating fields in the document. This is required because some fields that may reference list numbers (such as TOC or REF) need them be up-to-date.
+     * </p>
+     * </p>
+     */
     public void updateListLabels() throws Exception
     {
         ListLabelUpdater.updateListLabels(this);
     }
 
-    /// <summary>
-    /// Updates the <see cref="Footnote.ActualReferenceMark"/> property of all footnotes and endnotes in the document.
-    /// </summary>
-    /// <remarks>
-    /// Updating fields (<see cref="Document.UpdateFields"/>) may be necessary to get the correct result.
-    /// </remarks>
+    /**
+     * Updates the {@link com.aspose.words.Footnote#getActualReferenceMark()} property of all footnotes and endnotes in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Updating fields ( {@link com.aspose.words.Document#updateFields()}) may be necessary to get the correct result.
+     * </p>
+     */
     public void updateActualReferenceMarks() throws Exception
     {
         FootnoteIndexUpdater.execute(this);
     }
 
-    /// <summary>
-    /// Removes all macros (the VBA project) as well as toolbars and command customizations from the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>By removing all macros from a document you can ensure the document contains no macro viruses.</p>
-    /// </remarks>
+    /**
+     * Removes all macros (the VBA project) as well as toolbars and command customizations from the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * By removing all macros from a document you can ensure the document contains no macro viruses.
+     * </p>
+     * </p>
+     */
     public void removeMacros()
     {
         // RK We always had this behavior for removing toolbar and command customizations too,
@@ -1378,15 +1923,34 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         mVbaDocumentEvents = 0;
     }
 
-    /// <summary>
-    /// Updates the values of fields in the whole document.
-    /// </summary>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="UpdateFields"]/*'/>
-    ///
-    /// <para>Use the <see cref="NormalizeFieldTypes"/> method before fields updating if there were document changes that affected field types.</para>
-    /// <para>To update fields in a specific part of the document use <see cref="Range.UpdateFields"/>.</para>
-    /// </remarks>
+    /**
+     * Updates the values of fields in the whole document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When you open, modify and then save a document, Aspose.Words does not update fields automatically, it keeps them intact. Therefore, you would usually want to call this method before saving if you have modified the document programmatically and want to make sure the proper (calculated) field values appear in the saved document.
+     * </p>
+     * <p>
+     * There is no need to update fields after executing a mail merge because mail merge is a kind of field update and automatically updates all fields in the document.
+     * </p>
+     * <p>
+     * This method does not update all field types. For the detailed list of supported field types, see the Programmers Guide.
+     * </p>
+     * <p>
+     * This method does not update fields that are related to the page layout algorithms (e.g. PAGE, PAGES, PAGEREF). In the Aspose.Words FOSS version these fields are never updated.
+     * </p>
+     * <p>
+     * Use the {@link com.aspose.words.Document#normalizeFieldTypes()} method before fields updating if there were document changes that affected field types.
+     * </p>
+     * <p>
+     * To update fields in a specific part of the document use {@link com.aspose.words.Range#updateFields()}.
+     * </p>
+     * </p>
+     */
     public void updateFields() throws Exception
     {
         // Field engine tracking is quite complex task so postpone it till later and
@@ -1404,13 +1968,22 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         finally { if (suspendTrackRevisionsDocumentResource != null) suspendTrackRevisionsDocumentResource.dispose(); }
     }
 
-    /// <summary>
-    /// Unlinks fields in the whole document.
-    /// </summary>
-    /// <remarks>
-    /// <para>Replaces all the fields in the whole document with their most recent results.</para>
-    /// <para>To unlink fields in a specific part of the document use <see cref="Range.UnlinkFields"/>.</para>
-    /// </remarks>
+    /**
+     * Unlinks fields in the whole document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Replaces all the fields in the whole document with their most recent results.
+     * </p>
+     * <p>
+     * To unlink fields in a specific part of the document use {@link com.aspose.words.Range#unlinkFields()}.
+     * </p>
+     * </p>
+     */
     public void unlinkFields() throws Exception
     {
         SuspendTrackRevisionsDocument suspendTrackRevisionsDocumentResource = new SuspendTrackRevisionsDocument(this);
@@ -1421,33 +1994,45 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         finally { if (suspendTrackRevisionsDocumentResource != null) suspendTrackRevisionsDocumentResource.dispose(); }
     }
 
-    /// <summary>
-    /// Changes field type values <see cref="FieldChar.FieldType"/> of <see cref="FieldStart"/>, <see cref="FieldSeparator"/>, <see cref="FieldEnd"/>
-    /// in the whole document so that they correspond to the field types contained in the field codes.
-    /// </summary>
-    /// <remarks>
-    /// <para>Use this method after document changes that affect field types.</para>
-    /// <para>To change field type values in a specific part of the document use <see cref="Range.NormalizeFieldTypes"/>.</para>
-    /// </remarks>
+    /**
+     * Changes field type values {@link com.aspose.words.FieldChar#getFieldType()} of {@link com.aspose.words.FieldStart}, {@link com.aspose.words.FieldSeparator}, {@link com.aspose.words.FieldEnd} in the whole document so that they correspond to the field types contained in the field codes.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Use this method after document changes that affect field types.
+     * </p>
+     * <p>
+     * To change field type values in a specific part of the document use {@link com.aspose.words.Range#normalizeFieldTypes()}.
+     * </p>
+     * </p>
+     */
     public void normalizeFieldTypes()
     {
         getRange().normalizeFieldTypes();
     }
 
-    /// <summary>
-    /// Joins runs with same formatting in all paragraphs of the document.
-    /// </summary>
-    /// <remarks>
-    /// <p>This is an optimization method. Some documents contain adjacent runs with same formatting.
-    /// Usually this occurs if a document was intensively edited manually.
-    /// You can reduce the document size and speed up further processing by joining these runs.</p>
-    ///
-    /// <p>The operation checks every <see cref="Paragraph"/> node in the document for adjacent <see cref="Run"/>
-    /// nodes having identical properties. It ignores unique identifiers used to track editing sessions of run
-    /// creation and modification. First run in every joining sequence accumulates all text. Remaining
-    /// runs are deleted from the document.</p>
-    /// </remarks>
-    /// <returns>Number of joins performed. When <b>N</b> adjacent runs are being joined they count as <b>N - 1</b> joins.</returns>
+    /**
+     * Joins runs with same formatting in all paragraphs of the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This is an optimization method. Some documents contain adjacent runs with same formatting. Usually this occurs if a document was intensively edited manually. You can reduce the document size and speed up further processing by joining these runs.
+     * </p>
+     * <p>
+     * The operation checks every {@link com.aspose.words.Paragraph} node in the document for adjacent {@link com.aspose.words.Run} nodes having identical properties. It ignores unique identifiers used to track editing sessions of run creation and modification. First run in every joining sequence accumulates all text. Remaining runs are deleted from the document.
+     * </p>
+     * </p>
+     *
+     * @return Number of joins performed. When <b>N</b> adjacent runs are being joined they count as <b>N - 1</b> joins.
+     */
     public int joinRunsWithSameFormatting()
     {
         // WORDSNET-27660 Suspend XML update during this run join.
@@ -1466,29 +2051,33 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         finally { if (suspendMappedCustomXmlUpdateDocumentResource != null) suspendMappedCustomXmlUpdateDocumentResource.dispose(); }
     }
 
-    /// <summary>
-    /// Converts formatting specified in table styles into direct formatting on tables in the document.
-    /// </summary>
-    /// <remarks>
-    /// <para>This method exists because this version of Aspose.Words provides only limited support for
-    /// table styles (see below). This method might be useful when you load a DOCX or WordprocessingML
-    /// document that contains tables formatted with table styles and you need to query formatting of
-    /// tables, cells, paragraphs or text.</para>
-    ///
-    /// <para>This version of Aspose.Words provides limited support for table styles as follows:</para>
-    /// <list type="bullet">
-    ///
-    /// <item>Table styles defined in DOCX or WordprocessingML documents are preserved as table styles
-    /// when saving the document as DOCX or WordprocessingML.</item>
-    ///
-    /// <item>Table styles defined in DOCX or WordprocessingML documents are automatically converted
-    /// to direct formatting on tables when saving the document into any other format,
-    /// rendering or printing.</item>
-    ///
-    /// <item>Table styles defined in DOC documents are preserved as table styles when
-    /// saving the document as DOC only.</item>
-    /// </list>
-    /// </remarks>
+    /**
+     * Converts formatting specified in table styles into direct formatting on tables in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method exists because this version of Aspose.Words provides only limited support for table styles (see below). This method might be useful when you load a DOCX or WordprocessingML document that contains tables formatted with table styles and you need to query formatting of tables, cells, paragraphs or text.
+     * </p>
+     * <p>
+     * This version of Aspose.Words provides limited support for table styles as follows:
+     * </p>
+     * <ul>
+     * <li>
+     * Table styles defined in DOCX or WordprocessingML documents are preserved as table styles when saving the document as DOCX or WordprocessingML.
+     * </li>
+     * <li>
+     * Table styles defined in DOCX or WordprocessingML documents are automatically converted to direct formatting on tables when saving the document into any other format, rendering or printing.
+     * </li>
+     * <li>
+     * Table styles defined in DOC documents are preserved as table styles when saving the document as DOC only.
+     * </li>
+     * </ul>
+     * </p>
+     */
     public void expandTableStylesToDirectFormatting() throws Exception
     {
         TableFormattingExpander expander = new TableFormattingExpander();
@@ -1496,18 +2085,18 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
             expander.expand(table);
     }
 
-    /// <summary>
-    /// Cleans unused styles and lists from the document.
-    /// </summary>
+    /**
+     * Cleans unused styles and lists from the document.
+     */
     public void cleanup() throws Exception
     {
         CleanupOptions options = new CleanupOptions();
         cleanup(options);
     }
 
-    /// <summary>
-    /// Cleans unused styles and lists from the document depending on given <see cref="CleanupOptions" />.
-    /// </summary>
+    /**
+     * Cleans unused styles and lists from the document depending on given {@link com.aspose.words.CleanupOptions}.
+     */
     public void cleanup(CleanupOptions options) throws Exception
     {
         DocumentCleaner.execute(this, options);
@@ -1516,9 +2105,9 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
             DocumentCleaner.execute(getGlossaryDocument(), options);
     }
 
-    /// <summary>
-    /// Removes external XML schema references from this document.
-    /// </summary>
+    /**
+     * Removes external XML schema references from this document.
+     */
     public void removeExternalSchemaReferences()
     {
         getXmlNamespaces().clear();
@@ -1552,58 +2141,88 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Starts automatically marking all further changes you make to the document programmatically as revision changes.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * If you call this method and then make some changes to the document programmatically, save the document and later open the document in MS Word you will see these changes as revisions.
+	 * </p>
+	 * <p>
+	 * Currently Aspose.Words supports tracking of node insertions and deletions only. Formatting changes are not recorded as revisions.
+	 * </p>
+	 * <p>
+	 * Automatic tracking of changes is supported both when modifying this document through node manipulations as well as when using {@link com.aspose.words.DocumentBuilder}
+	 * </p>
+	 * <p>
+	 * This method does not change the {@link com.aspose.words.Document#getTrackRevisions()} / {@link com.aspose.words.Document#setTrackRevisions(boolean)} option and does not use its value for the purposes of revision tracking.
+	 * </p>
+	 * </p>
+	 *
+	 * @see com.aspose.words.Document#stopTrackRevisions()
+	 * @param author Initials of the author to use for revisions.
+	 * @param dateTime The date and time to use for revisions.
+	 */
 	public void startTrackRevisions(String author, java.util.Date dateTime)
 	{
 		startTrackRevisionsInternal(author, DateTime.fromJava(dateTime));
 	}
 
-    /// <summary>
-    /// Starts automatically marking all further changes you make to the document programmatically as revision changes.
-    /// </summary>
-    /// <remarks>
-    /// <p>If you call this method and then make some changes to the document programmatically,
-    /// save the document and later open the document in MS Word you will see these changes as revisions.</p>
-    ///
-    /// <p>Currently Aspose.Words supports tracking of node insertions and deletions only. Formatting changes are not
-    /// recorded as revisions.</p>
-    ///
-    /// <p>Automatic tracking of changes is supported both when modifying this document through node manipulations
-    ///  as well as when using <see cref="DocumentBuilder" /></p>
-    ///
-    /// <p>This method does not change the <see cref="Document.TrackRevisions" /> option and does not use its value
-    /// for the purposes of revision tracking.</p>
-    /// </remarks>
-    /// <param name="author">Initials of the author to use for revisions.</param>
-    /// <seealso cref="StopTrackRevisions"/>
+    /**
+     * Starts automatically marking all further changes you make to the document programmatically as revision changes.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If you call this method and then make some changes to the document programmatically, save the document and later open the document in MS Word you will see these changes as revisions.
+     * </p>
+     * <p>
+     * Currently Aspose.Words supports tracking of node insertions and deletions only. Formatting changes are not recorded as revisions.
+     * </p>
+     * <p>
+     * Automatic tracking of changes is supported both when modifying this document through node manipulations as well as when using {@link com.aspose.words.DocumentBuilder}
+     * </p>
+     * <p>
+     * This method does not change the {@link com.aspose.words.Document#getTrackRevisions()} / {@link com.aspose.words.Document#setTrackRevisions(boolean)} option and does not use its value for the purposes of revision tracking.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.Document#stopTrackRevisions()
+     * @param author Initials of the author to use for revisions.
+     */
     public void startTrackRevisions(String author)
     {
         startTrackRevisionsInternal(author, DateTime.getNow());
     }
 
-    /// <summary>
-    /// Stops automatic marking of document changes as revisions.
-    /// </summary>
-    /// <seealso cref="StartTrackRevisions(string,DateTime)"/>
+    /**
+     * Stops automatic marking of document changes as revisions.
+     *
+     * @see com.aspose.words.Document#startTrackRevisions(java.lang.String, java.util.Date)
+     */
     public void stopTrackRevisions()
     {
         mTrackRevisionsEnabled = false;
     }
 
-    /// <summary>
-    /// Copies styles from the specified template to a document.
-    /// </summary>
-    /// <remarks>
-    /// When styles are copied from a template to a document,
-    /// like-named styles in the document are redefined to match the style descriptions in the template.
-    /// Unique styles from the template are copied to the document. Unique styles in the document remain intact.
-    /// </remarks>
-    /// <dev>
-    /// AM. This is experimental method for WORDSNET-16783
-    /// Customer trying to copy all styles but we don't fully understand his requirements.
-    /// He wants preserve style hierarchy and this is not possible if copy styles one by one as
-    /// we resolve style in destination collection and update links to based and linked styles
-    /// accordingly.
-    /// </dev>
+    /**
+     * Copies styles from the specified template to a document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * When styles are copied from a template to a document, like-named styles in the document are redefined to match the style descriptions in the template. Unique styles from the template are copied to the document. Unique styles in the document remain intact.
+     * </p>
+     */
     public void copyStylesFromTemplate(String template) throws Exception
     {
         // WORDSNET-20391 This resource is defined by user, there is no need to use IResourceLoadingCallback.
@@ -1616,14 +2235,17 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         finally { if (stream != null) stream.close(); }
     }
 
-    /// <summary>
-    /// Copies styles from the specified template to a document.
-    /// </summary>
-    /// <remarks>
-    /// When styles are copied from a template to a document,
-    /// like-named styles in the document are redefined to match the style descriptions in the template.
-    /// Unique styles from the template are copied to the document. Unique styles in the document remain intact.
-    /// </remarks>
+    /**
+     * Copies styles from the specified template to a document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * When styles are copied from a template to a document, like-named styles in the document are redefined to match the style descriptions in the template. Unique styles from the template are copied to the document. Unique styles in the document remain intact.
+     * </p>
+     */
     public void copyStylesFromTemplate(Document template)
     {
         getStyles().copyStylesFromTemplate(template.getStyles());
@@ -1713,7 +2335,7 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
                 loadOptions.setLoadFormat(LoadFormat.AUTO);
                 stream.setPosition(savedPos);
 
-                // WORDSNET-22014 Remove loaded nodes to avoid content duplication.
+                // FIX 22014 - Remove loaded nodes to avoid content duplication.
                 resetState();
             }
         }
@@ -1763,13 +2385,13 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
                     stream = (Stream)fs.getRoot().get("WordDocument");
                 }
 
-                // WORDSNET-24408 Fallback unknown format to TXT depending on input file extension.
-                // WORDSNET-24982, 25109. Word does not fallback to TXT for ZIP-archives.
+                // FIX 24408 Fallback unknown format to TXT depending on input file extension.
+                // FIX 24982, 25109. Word does not fallback to TXT for ZIP-archives.
                 // WORDSNET-27211 Don't fallback to TXT when load format specified explicitly.
                 if ((fileFormatInfo.getLoadFormat() == LoadFormat.UNKNOWN) && !ZipUtilPal.isZipFile(stream) &&
                     (mOriginalLoadFormat == LoadFormat.AUTO))
                 {
-                    // WORDSNET-24603, 24609. Fallback unknown format to TXT for all streams, but not only FileStream.
+                    // FIX 24603, 24609. Fallback unknown format to TXT for all streams, but not only FileStream.
                     FileStream fileStream = ms.as(stream, FileStream.class);
                     String ext = (fileStream != null)
                         ? Path.getExtension(fileStream.getName()).toLowerCase()
@@ -1923,7 +2545,7 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
             blankDocLoadOptions.setLoadFormat(LoadFormat.DOCX);
             blankDocLoadOptions.isLoadingBlankDocument(true);
 
-            // WORDSNET-23836 Notify about progress when blank document is loading.
+            // FIX 23836. Notify about progress when blank document is loading.
             blankDocLoadOptions.setProgressCallback((origLoadOptions != null) ? origLoadOptions.getProgressCallback() : null);
 
             load(stream, blankDocLoadOptions);
@@ -1936,17 +2558,17 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         getBuiltInDocumentProperties().setCreatedTimeInternal(DateTime.MinValue);
         getBuiltInDocumentProperties().setLastSavedBy("");
         getBuiltInDocumentProperties().setLastSavedTimeInternal(DateTime.MinValue);
-        // WORDSNET-969 Platform-specific Creator tag in PDF tests causes separate golds for Java. Use Family instead of Product.
+        // FIX J969. Platform-specific Creator tag in PDF tests causes separate golds for Java. Use Family instead of Product.
         getBuiltInDocumentProperties().setNameOfApplication(AssemblyConstants.FAMILY);
         getBuiltInDocumentProperties().setRevisionNumber(1);
 
         // Blank.docx contains some locale identifiers assigned to the styles that we don't want, remove them.
         getStyles().removeLocaleIdsFromStyles();
 
-        // WORDSNET-6478 We should set this props to false, because we load Doc file, where this prop is true.
+        // FIX 6478. We should set this props to false, because we load Doc file, where this prop is true.
         getDocPr().CompatibilityOptions.setUICompat97To2003(false);
 
-        // WORDSNET-16234 Resource file blank.doc has this property set to true, so reset it to false by design.
+        // FIX 16234. Resource file blank.doc has this property set to true, so reset it to false by design.
         // Note, we should reset it in two places so they are synchronized.
         getFontInfos().setEmbedSystemFonts(false);
         getDocPr().EmbedSystemFonts = false;
@@ -1968,7 +2590,7 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
 
         mSavedFileName = saveInfo.getFileName();
 
-        // WORDSNET-19842 Use UTC time to update properties.
+        // FIX 19842. Use UTC time to update properties.
         if (saveOptions.getUpdateLastSavedTimeProperty())
             getBuiltInDocumentProperties().setLastSavedTimeInternal(DateTimeUtil.toUniversalTime(DateTimeUtil.getNow()));
 
@@ -1980,7 +2602,7 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
 
         if (saveOptions.getSetBuiltInThemeIfNull())
         {
-            // WORDSNET-6886 Use built-in theme if theme is null.
+            // FIX 6886. Use built-in theme if theme is null.
             initializeThemeIfNeeded();
         }
 
@@ -2183,13 +2805,21 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         return mOpenGLGraphicsContextCache;
     }
 
-    /// <summary>
-    /// Gets a collection of revisions (tracked changes) that exist in this document.
-    /// </summary>
-    /// <remarks>
-    /// <para>The returned collection is a "live" collection, which means if you remove parts of a document that contain
-    /// revisions, the deleted revisions will automatically disappear from this collection.</para>
-    /// </remarks>
+    /**
+     * Gets a collection of revisions (tracked changes) that exist in this document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The returned collection is a "live" collection, which means if you remove parts of a document that contain revisions, the deleted revisions will automatically disappear from this collection.
+     * </p>
+     * </p>
+     *
+     * @return A collection of revisions (tracked changes) that exist in this document.
+     */
     public RevisionCollection getRevisions()
     {
         if (mRevisionsCache == null)
@@ -2198,26 +2828,52 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         return mRevisionsCache;
     }
 
-    /// <summary>
-    /// Gets or sets a value indicating whether to work with the original or revised version of a document.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <b><see cref="Aspose.Words.RevisionsView.Original"/></b>.
-    /// </remarks>
-    /// <dev>
-    /// Currently this option is supported for <see cref="ListLabel.LabelString"/>,
-    /// <see cref="ListFormat.ListLevel"/> and <see cref="ListFormat.ListLevelNumber"/> only.
-    /// </dev>
+    /**
+     * Gets a value indicating whether to work with the original or revised version of a document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is <b> {@link com.aspose.words.RevisionsView#ORIGINAL} </b>.
+     * </p>
+     *
+     * @return A value indicating whether to work with the original or revised version of a document. The returned value is one of {@link com.aspose.words.RevisionsView} constants.
+     */
     public /*RevisionsView*/int getRevisionsView() { return mRevisionsView; }
+    /**
+     * Sets a value indicating whether to work with the original or revised version of a document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is <b> {@link com.aspose.words.RevisionsView#ORIGINAL} </b>.
+     * </p>
+     *
+     * @param value A value indicating whether to work with the original or revised version of a document. The value must be one of {@link com.aspose.words.RevisionsView} constants.
+     */
     public void setRevisionsView(/*RevisionsView*/int value) { mRevisionsView = value; }
 
-    /// <summary>
-    /// Gets or sets the character spacing adjustment of a document.
-    /// </summary>
+    /**
+     * Gets the character spacing adjustment of a document.
+     *
+     * @return The character spacing adjustment of a document. The returned value is one of {@link com.aspose.words.JustificationMode} constants.
+     */
     public /*JustificationMode*/int getJustificationMode() { return getDocPr().CharacterSpacingType; }
+    /**
+     * Sets the character spacing adjustment of a document.
+     *
+     * @param value The character spacing adjustment of a document. The value must be one of {@link com.aspose.words.JustificationMode} constants.
+     */
     public void setJustificationMode(/*JustificationMode*/int value) { getDocPr().CharacterSpacingType = value; }
 
-    /// <inheritdoc />
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IWatermarkProvider.*/add(Shape watermark) throws Exception
     {
@@ -2230,7 +2886,10 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         // FOSS
     }
 
-    /// <inheritdoc />
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Shape /*IWatermarkProvider.*/get()
     {
@@ -2238,7 +2897,7 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         if (getFirstSection() == null)
             return null;
 
-        // WORDSNET-24516 Resilience when primary header is missing.
+        // FIX 24516 Resilience when primary header is missing.
         HeaderFooter headerPrimary = getFirstSection().getHeadersFooters().getByHeaderFooterType(HeaderFooterType.HEADER_PRIMARY);
         if (headerPrimary == null)
             return null;
@@ -2253,7 +2912,10 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         return null;
     }
 
-    /// <inheritdoc />
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IWatermarkProvider.*/remove()
     {
@@ -2277,9 +2939,11 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
 
     //>>>>>>>> #region  Footnote and Endnote Options
 
-    /// <summary>
-    /// Provides options that control numbering and positioning of footnotes in this document.
-    /// </summary>
+    /**
+     * Provides options that control numbering and positioning of footnotes in this document.
+     *
+     * @return The corresponding {@link com.aspose.words.FootnoteOptions} value.
+     */
     public FootnoteOptions getFootnoteOptions()
     {
         if (mFootnoteOptionsCache == null)
@@ -2287,9 +2951,11 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         return mFootnoteOptionsCache;
     }
 
-    /// <summary>
-    /// Provides options that control numbering and positioning of endnotes in this document.
-    /// </summary>
+    /**
+     * Provides options that control numbering and positioning of endnotes in this document.
+     *
+     * @return The corresponding {@link com.aspose.words.EndnoteOptions} value.
+     */
     public EndnoteOptions getEndnoteOptions()
     {
         if (mEndnoteOptionsCache == null)
@@ -2297,38 +2963,40 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         return mEndnoteOptionsCache;
     }
 
-    /// <summary>
-    /// We implement ISectionAttrSource to expose footnote and endnote options in the public API nicely.
-    /// These options are ugly in MS Word because global options in docpr are for Word97 documents only.
-    /// Options for newer documents are in properties of each section.
-    ///
-    /// The scenarios we want are as follows:
-    ///
-    /// 1. Opening and saving without modification preserves all document-wide and section-wide
-    /// footnote and endnote options always.
-    ///
-    /// 2. Opening a document and quering document-wide properties returns document-wide properties.
-    /// Modifying document-wide properties modifies both document-wide and properties in each section.
-    /// At least this seems to be what MS Word is doing.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*ISectionAttrSource.*/getDirectSectionAttr(int key)
     {
         return getDocPr().FootnotePr.getDirectSectionAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*ISectionAttrSource.*/getDirectSectionAttr(int key, /*RevisionsView*/int revisionsView)
     {
         return getDocPr().FootnotePr.getDirectSectionAttr(key, revisionsView);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*ISectionAttrSource.*/fetchInheritedSectionAttr(int key)
     {
         return SectPr.fetchDefaultAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*ISectionAttrSource.*/fetchSectionAttr(int key)
     {
@@ -2336,6 +3004,10 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         return (value != null) ? value : ((ISectionAttrSource)this).fetchInheritedSectionAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*ISectionAttrSource.*/fetchSectionAttr(int key, /*RevisionsView*/int revisionsView)
     {
@@ -2343,6 +3015,10 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         return (value != null) ? value : ((ISectionAttrSource)this).fetchInheritedSectionAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ISectionAttrSource.*/setSectionAttr(int key, Object value)
     {
@@ -2352,6 +3028,10 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
             ((ISectionAttrSource)section).setSectionAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ISectionAttrSource.*/setSectionAttr(int key, Object value, /*RevisionsView*/int revisionsView)
     {
@@ -2361,6 +3041,10 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
             ((ISectionAttrSource)section).setSectionAttr(key, value, revisionsView);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ISectionAttrSource.*/clearSectionAttrs()
     {
@@ -2374,9 +3058,11 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
 
     //>>>>>>>> #region  Fields
 
-    /// <summary>
-    /// Gets a <see cref="Fields.FieldOptions"/> object that represents options to control field handling in the document.
-    /// </summary>
+    /**
+     * Gets a {@link com.aspose.words.FieldOptions} object that represents options to control field handling in the document.
+     *
+     * @return A {@link com.aspose.words.FieldOptions} object that represents options to control field handling in the document.
+     */
     public FieldOptions getFieldOptions()
     {
         if (mFieldOptionsCache == null)
@@ -2384,17 +3070,30 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
         return mFieldOptionsCache;
     }
 
-    /// <summary>
-    /// Gets or sets a flag indicating that Microsoft Word will remove all user information from comments, revisions and
-    /// document properties upon saving the document.
-    /// </summary>
+    /**
+     * Gets a flag indicating that Microsoft Word will remove all user information from comments, revisions and document properties upon saving the document.
+     *
+     * @return A flag indicating that Microsoft Word will remove all user information from comments, revisions and document properties upon saving the document.
+     */
     public boolean getRemovePersonalInformation() { return getDocPr().RemovePersonalInformation; }
+    /**
+     * Sets a flag indicating that Microsoft Word will remove all user information from comments, revisions and document properties upon saving the document.
+     *
+     * @param value A flag indicating that Microsoft Word will remove all user information from comments, revisions and document properties upon saving the document.
+     */
     public void setRemovePersonalInformation(boolean value) { getDocPr().RemovePersonalInformation = value; }
 
-    /// <summary>
-    /// Gets or sets a <see cref="VbaProject" />.
-    /// </summary>
+    /**
+     * Gets a {@link com.aspose.words.Document#getVbaProject()} / {@link com.aspose.words.Document#setVbaProject(com.aspose.words.VbaProject)}.
+     *
+     * @return A {@link com.aspose.words.Document#getVbaProject()} / {@link com.aspose.words.Document#setVbaProject(com.aspose.words.VbaProject)}.
+     */
     public VbaProject getVbaProject() { return mVbaProject; }
+    /**
+     * Sets a {@link com.aspose.words.Document#getVbaProject()} / {@link com.aspose.words.Document#setVbaProject(com.aspose.words.VbaProject)}.
+     *
+     * @param value A {@link com.aspose.words.Document#getVbaProject()} / {@link com.aspose.words.Document#setVbaProject(com.aspose.words.VbaProject)}.
+     */
     public void setVbaProject(VbaProject value) { mVbaProject = value; }
 
     void readVbaProject(MemoryStorage storage, byte[] signature) throws Exception
@@ -2429,7 +3128,7 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
     {
         // Create on the first demand.
         if (mFieldNumListLabels == null)
-            mFieldNumListLabels = new HashMap<FieldStart, FieldNumListLabel>();
+            mFieldNumListLabels = new LinkedHashMap<FieldStart, FieldNumListLabel>();
 
         mFieldNumListLabels.put(fieldStart, label);
     }
@@ -2518,7 +3217,7 @@ public class Document extends DocumentBase<Node> implements ISectionAttrSource, 
     private FootnoteOptions mFootnoteOptionsCache;
     private EndnoteOptions mEndnoteOptionsCache;
     private RevisionCollection mRevisionsCache;
-    private HashMap<FieldStart, FieldNumListLabel> mFieldNumListLabels;
+    private LinkedHashMap<FieldStart, FieldNumListLabel> mFieldNumListLabels;
     private int mTocEntryBookmarkIndex = 256000000;
     private FieldOptions mFieldOptionsCache;
 

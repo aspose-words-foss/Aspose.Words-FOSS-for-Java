@@ -7,17 +7,29 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Base class for inline-level nodes that can contain paragraphs and tables.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/logical-levels-of-nodes-in-a-document/">Logical Levels of Nodes in a Document</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p><see cref="InlineStory"/> is a container for block-level nodes <see cref="Paragraph"/> and <see cref="Table"/>.</p>
-///
-/// <p>The classes that derive from <see cref="InlineStory"/> are inline-level nodes that can contain
-/// their own text (paragraphs and tables). For example, a <see cref="Comment"/> node contains text of a comment
-/// and a <see cref="Aspose.Words.Notes.Footnote"/> contains text of a footnote.</p>
-/// </remarks>
+/**
+ * Base class for inline-level nodes that can contain paragraphs and tables.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/logical-levels-of-nodes-in-a-document/">
+ * Logical Levels of Nodes in a Document
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * {@link com.aspose.words.InlineStory} is a container for block-level nodes {@link com.aspose.words.Paragraph} and {@link com.aspose.words.Table}.
+ * </p>
+ * <p>
+ * The classes that derive from {@link com.aspose.words.InlineStory} are inline-level nodes that can contain their own text (paragraphs and tables). For example, a {@link com.aspose.words.Comment} node contains text of a comment and a {@link com.aspose.words.Footnote} contains text of a footnote.
+ * </p>
+ * </p>
+ */
 public abstract class InlineStory extends CompositeNode<Node> implements IInline, IStory
 {
     InlineStory(DocumentBase doc, RunPr runPr)
@@ -30,59 +42,97 @@ public abstract class InlineStory extends CompositeNode<Node> implements IInline
         setRunPr(runPr);
     }
 
-    /// <summary>
-    /// Returns the type of the story.
-    /// </summary>
+    /**
+     * Returns the type of the story.
+     *
+     * @return The type of the story. The returned value is one of {@link com.aspose.words.StoryType} constants.
+     */
     public abstract /*StoryType*/int getStoryType();
 
-    /// <summary>
-    /// Retrieves the parent <see cref="Paragraph"/> of this node.
-    /// </summary>
+    /**
+     * Retrieves the parent {@link com.aspose.words.Paragraph} of this node.
+     *
+     * @return The corresponding {@link com.aspose.words.Paragraph} value.
+     */
     public Paragraph getParentParagraph() { return (Paragraph)getAncestor(NodeType.PARAGRAPH); }
 
-    /// <summary>
-    /// Gets the first paragraph in the story.
-    /// </summary>
+    /**
+     * Gets the first paragraph in the story.
+     *
+     * @return The first paragraph in the story.
+     */
     public Paragraph getFirstParagraph() { return (Paragraph)getChild(NodeType.PARAGRAPH, 0, false); }
 
-    /// <summary>
-    /// Gets the last paragraph in the story.
-    /// </summary>
+    /**
+     * Gets the last paragraph in the story.
+     *
+     * @return The last paragraph in the story.
+     */
     public Paragraph getLastParagraph() { return (Paragraph)getChild(NodeType.PARAGRAPH, -1, false); }
 
-    /// <summary>
-    /// Gets a collection of paragraphs that are immediate children of the story.
-    /// </summary>
+    /**
+     * Gets a collection of paragraphs that are immediate children of the story.
+     *
+     * @return A collection of paragraphs that are immediate children of the story.
+     */
     public ParagraphCollection getParagraphs() { return (mParagraphs != null ? mParagraphs : (mParagraphs = new ParagraphCollection(this))); }
 
-    /// <summary>
-    /// Gets a collection of tables that are immediate children of the story.
-    /// </summary>
+    /**
+     * Gets a collection of tables that are immediate children of the story.
+     *
+     * @return A collection of tables that are immediate children of the story.
+     */
     public TableCollection getTables() { return (mTables != null ? mTables : (mTables = new TableCollection(this))); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsInsertRevision"]/*'/>
+    /**
+     * Returns true if this object was inserted in Microsoft Word while change tracking was enabled.
+     *
+     * @return True if this object was inserted in Microsoft Word while change tracking was enabled.
+     */
     public boolean isInsertRevision() { return InlineHelper.isInsertRevision(this); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsDeleteRevision"]/*'/>
+    /**
+     * Returns true if this object was deleted in Microsoft Word while change tracking was enabled.
+     *
+     * @return True if this object was deleted in Microsoft Word while change tracking was enabled.
+     */
     public boolean isDeleteRevision() { return InlineHelper.isDeleteRevision(this); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsMoveFromRevision"]/*'/>
+    /**
+     * Returns {@code true} if this object was moved (deleted) in Microsoft Word while change tracking was enabled.
+     *
+     * @return {@code true} if this object was moved (deleted) in Microsoft Word while change tracking was enabled.
+     */
     public boolean isMoveFromRevision() { return InlineHelper.isMoveFromRevision(this); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsMoveToRevision"]/*'/>
+    /**
+     * Returns {@code true} if this object was moved (inserted) in Microsoft Word while change tracking was enabled.
+     *
+     * @return {@code true} if this object was moved (inserted) in Microsoft Word while change tracking was enabled.
+     */
     public boolean isMoveToRevision() { return InlineHelper.isMoveToRevision(this); }
 
-    /// <summary>
-    /// Provides access to the font formatting of the anchor character of this object.
-    /// </summary>
+    /**
+     * Provides access to the font formatting of the anchor character of this object.
+     *
+     * @return The corresponding {@link com.aspose.words.Font} value.
+     */
     public Font getFont() { return (mFont != null ? mFont : (mFont = new Font(this, getDocument()))); }
 
     RunPr getRunPr() { return mRunPr; }; void setRunPr(RunPr value) { mRunPr = value; };
 
     private RunPr mRunPr;
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public RunPr /*IInline.*/getRunPr_IInline() { return getRunPr(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IInline.*/setRunPr_IInline(RunPr value) { setRunPr(value); }
 
@@ -104,9 +154,9 @@ public abstract class InlineStory extends CompositeNode<Node> implements IInline
         return lhs;
     }
 
-    /// <summary>
-    /// If the last child is not a paragraph, creates and appends one empty paragraph.
-    /// </summary>
+    /**
+     * If the last child is not a paragraph, creates and appends one empty paragraph.
+     */
     public void ensureMinimum()
     {
         WordUtil.ensureNonEmptyStory(this);
@@ -128,15 +178,24 @@ public abstract class InlineStory extends CompositeNode<Node> implements IInline
         return InlineHelper.getExpandedRunPr(this, flags);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Paragraph /*IInline.*/getParentParagraph_IInline() { return this.getParentParagraph(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DocumentBase /*IInline.*/getDocument_IInline() { return this.getDocument(); }
 
-    /// <summary>
-    /// Creates a fully expanded version of the RunPr object.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public RunPr /*IInline.*/getExpandedRunPr_IInline(/*RunPrExpandFlags*/int flags)
     {
@@ -145,36 +204,60 @@ public abstract class InlineStory extends CompositeNode<Node> implements IInline
 
     //>>>>>>>> #region  IRunAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key)
     {
         return getRunPr().getDirectAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key, /*RevisionsView*/int revisionsView)
     {
         return getRunPr().getDirectAttr(key, revisionsView);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/fetchInheritedRunAttr(int fontAttr)
     {
         return InlineHelper.fetchInheritedAttr(this, fontAttr);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/setRunAttr(int fontAttr, Object value)
     {
         getRunPr().setAttr(fontAttr, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/removeRunAttr(int key)
     {
         getRunPr().remove(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/clearRunAttrs()
     {

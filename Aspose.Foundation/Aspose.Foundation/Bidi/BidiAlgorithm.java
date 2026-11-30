@@ -186,7 +186,7 @@ public class BidiAlgorithm
         mIsRtlParagraph = isRtlParagraph;
 
         // Set the paragraph embedding level.
-        // WORDSNET-7347 Visually ordered text is an RTL text which includes some LTR fragments,
+        // WORDSNET-7347 : Visually ordered text is an RTL text which includes some LTR fragments,
         // so it should be processed as an RTL text by the bidirectional algorithm.
         mParagraphEmbeddingLevel = (isRtlParagraph || mConvertVisualToLogicalOrder) ? 1 : 0;
 

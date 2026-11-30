@@ -14,16 +14,28 @@ import com.aspose.ms.System.Collections.msArrayList;
 import com.aspose.ms.System.Drawing.msColor;
 
 
-/// <summary>
-/// Defines a stroke for a shape.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-shapes/">Working with Shapes</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>Use the <see cref="Shape.Stroke"/> property to access stroke properties of a shape.
-/// You do not create instances of the <see cref="Stroke"/> class directly.</p>
-///
-/// <seealso cref="Shape.Stroke"/>
-/// </remarks>
+/**
+ * Defines a stroke for a shape.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-shapes/">
+ * Working with Shapes
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Use the {@link com.aspose.words.Shape#getStroke()} property to access stroke properties of a shape. You do not create instances of the {@link com.aspose.words.Stroke} class directly.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.Shape#getStroke()
+ */
 public class Stroke implements IFillable
 {
     /// <summary>
@@ -36,246 +48,747 @@ public class Stroke implements IFillable
 
     //>>>>>>>> #region  Properties of the old Stroke API for compatibility.
 
-    /// <summary>
-    /// Defines whether the path will be stroked.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value for a <see cref="Shape"/> is <c>true</c>.</p>
-    /// </remarks>
+    /**
+     * Defines whether the path will be stroked.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value for a {@link com.aspose.words.Shape} is {@code true}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getOn() { return getVisible(); }
+    /**
+     * Defines whether the path will be stroked.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value for a {@link com.aspose.words.Shape} is {@code true}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setOn(boolean value) { setVisible(value); }
 
-    /// <summary>
-    /// Defines the color of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value for a <see cref="Shape"/> is
-    /// <see cref="System.Drawing.Color.Black"/>.
-    /// </p>
-    /// </remarks>
+    /**
+     * Defines the color of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value for a {@link com.aspose.words.Shape} is {@link java.awt.Color#getBlack()}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getColor() { return getForeColor(); }
+    /**
+     * Defines the color of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value for a {@link com.aspose.words.Shape} is {@link java.awt.Color#getBlack()}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setColor(Color value) { setForeColor(value); }
 
-    /// <summary>
-    /// Defines a second color for a stroke.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value for a <see cref="Shape"/> is
-    /// <see cref="System.Drawing.Color.White"/>.
-    /// </p>
-    /// </remarks>
+    /**
+     * Defines a second color for a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value for a {@link com.aspose.words.Shape} is {@link java.awt.Color#getWhite()}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getColor2() { return getBackColor(); }
+    /**
+     * Defines a second color for a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value for a {@link com.aspose.words.Shape} is {@link java.awt.Color#getWhite()}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setColor2(Color value) { setBackColor(value); }
 
     //<<<<<<<< #endregion 
 
-    /// <summary>
-    /// Gets or sets the foreground color of the stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value for a <see cref="Shape"/> is
-    /// <see cref="System.Drawing.Color.Black"/>.
-    /// </remarks>
+    /**
+     * Gets the foreground color of the stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value for a {@link com.aspose.words.Shape} is {@link java.awt.Color#getBlack()}.
+     * </p>
+     *
+     * @return The foreground color of the stroke.
+     */
     public Color getForeColor() { return getColorInternal().toNativeColor(); }
+    /**
+     * Sets the foreground color of the stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value for a {@link com.aspose.words.Shape} is {@link java.awt.Color#getBlack()}.
+     * </p>
+     *
+     * @param value The foreground color of the stroke.
+     */
     public void setForeColor(Color value) { setColorInternal(DrColor.fromNativeColor(value)); }
 
-    /// <summary>
-    /// Gets the base foreground color of the stroke without any modifiers.
-    /// </summary>
-    /// <remarks>
-    /// The default value for a <see cref="Shape"/> is
-    /// <see cref="System.Drawing.Color.Black"/>.
-    /// </remarks>
+    /**
+     * Gets the base foreground color of the stroke without any modifiers.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value for a {@link com.aspose.words.Shape} is {@link java.awt.Color#getBlack()}.
+     * </p>
+     *
+     * @return The base foreground color of the stroke without any modifiers.
+     */
     public Color getBaseForeColor() { return mParent.getStrokeBaseForeColor().toNativeColor(); }
 
-    /// <summary>
-    /// Gets or sets the background color of the stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value for a <see cref="Shape"/> is
-    /// <see cref="System.Drawing.Color.White"/>.
-    /// </remarks>
+    /**
+     * Gets the background color of the stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value for a {@link com.aspose.words.Shape} is {@link java.awt.Color#getWhite()}.
+     * </p>
+     *
+     * @return The background color of the stroke.
+     */
     public Color getBackColor() { return getColor2Internal().toNativeColor(); }
+    /**
+     * Sets the background color of the stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value for a {@link com.aspose.words.Shape} is {@link java.awt.Color#getWhite()}.
+     * </p>
+     *
+     * @param value The background color of the stroke.
+     */
     public void setBackColor(Color value) { setColor2Internal(DrColor.fromNativeColor(value)); }
 
-    /// <summary>
-    /// Gets or sets a ThemeColor object that represents the stroke foreground color.
-    /// </summary>
+    /**
+     * Gets a ThemeColor object that represents the stroke foreground color.
+     *
+     * @return A ThemeColor object that represents the stroke foreground color. The returned value is one of {@link com.aspose.words.ThemeColor} constants.
+     */
     public /*ThemeColor*/int getForeThemeColor() throws Exception { return ((IFillable)this).getFillableForeThemeColor(); }
+    /**
+     * Sets a ThemeColor object that represents the stroke foreground color.
+     *
+     * @param value A ThemeColor object that represents the stroke foreground color. The value must be one of {@link com.aspose.words.ThemeColor} constants.
+     */
     public void setForeThemeColor(/*ThemeColor*/int value) throws Exception { ((IFillable)this).setFillableForeThemeColor(value); }
 
-    /// <summary>
-    /// Gets or sets a ThemeColor object that represents the stroke background color.
-    /// </summary>
+    /**
+     * Gets a ThemeColor object that represents the stroke background color.
+     *
+     * @return A ThemeColor object that represents the stroke background color. The returned value is one of {@link com.aspose.words.ThemeColor} constants.
+     */
     public /*ThemeColor*/int getBackThemeColor() throws Exception { return ((IFillable)this).getFillableBackThemeColor(); }
+    /**
+     * Sets a ThemeColor object that represents the stroke background color.
+     *
+     * @param value A ThemeColor object that represents the stroke background color. The value must be one of {@link com.aspose.words.ThemeColor} constants.
+     */
     public void setBackThemeColor(/*ThemeColor*/int value) throws Exception { ((IFillable)this).setFillableBackThemeColor(value); }
 
-    /// <summary>
-    /// Gets or sets a double value that lightens or darkens the stroke foreground color.
-    /// </summary>
-    /// <remarks>
-    /// <para> The allowed values are within the range from -1 (the darkest) to 1 (the lightest) for this property.
-    /// Zero (0) is neutral. Attempting to set this property to a value less than -1 or more than 1
-    /// results in <see cref="ArgumentOutOfRangeException"/>.</para>
-    /// </remarks>
+    /**
+     * Gets a double value that lightens or darkens the stroke foreground color.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     *  The allowed values are within the range from -1 (the darkest) to 1 (the lightest) for this property. Zero (0) is neutral. Attempting to set this property to a value less than -1 or more than 1 results in {@link java.lang.IllegalArgumentException}.
+     * </p>
+     * </p>
+     *
+     * @return A double value that lightens or darkens the stroke foreground color.
+     */
     public double getForeTintAndShade() { return ((IFillable)this).getFillableForeTintAndShade(); }
+    /**
+     * Sets a double value that lightens or darkens the stroke foreground color.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     *  The allowed values are within the range from -1 (the darkest) to 1 (the lightest) for this property. Zero (0) is neutral. Attempting to set this property to a value less than -1 or more than 1 results in {@link java.lang.IllegalArgumentException}.
+     * </p>
+     * </p>
+     *
+     * @param value A double value that lightens or darkens the stroke foreground color.
+     */
     public void setForeTintAndShade(double value) { ((IFillable)this).setFillableForeTintAndShade(value); }
 
-    /// <summary>
-    /// Gets or sets a double value that lightens or darkens the stroke background color.
-    /// </summary>
-    /// <remarks>
-    /// <para> The allowed values are within the range from -1 (the darkest) to 1 (the lightest) for this property.
-    /// Zero (0) is neutral. Attempting to set this property to a value less than -1 or more than 1
-    /// results in <see cref="ArgumentOutOfRangeException"/>.</para>
-    /// </remarks>
+    /**
+     * Gets a double value that lightens or darkens the stroke background color.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     *  The allowed values are within the range from -1 (the darkest) to 1 (the lightest) for this property. Zero (0) is neutral. Attempting to set this property to a value less than -1 or more than 1 results in {@link java.lang.IllegalArgumentException}.
+     * </p>
+     * </p>
+     *
+     * @return A double value that lightens or darkens the stroke background color.
+     */
     public double getBackTintAndShade() { return ((IFillable)this).getFillableBackTintAndShade(); }
+    /**
+     * Sets a double value that lightens or darkens the stroke background color.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     *  The allowed values are within the range from -1 (the darkest) to 1 (the lightest) for this property. Zero (0) is neutral. Attempting to set this property to a value less than -1 or more than 1 results in {@link java.lang.IllegalArgumentException}.
+     * </p>
+     * </p>
+     *
+     * @param value A double value that lightens or darkens the stroke background color.
+     */
     public void setBackTintAndShade(double value) { ((IFillable)this).setFillableBackTintAndShade(value); }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether the stroke is visible.
-    /// </summary>
-    /// <remarks>
-    /// The default value for a <see cref="Shape"/> is <c>true</c>.
-    /// </remarks>
+    /**
+     * Gets a flag indicating whether the stroke is visible.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value for a {@link com.aspose.words.Shape} is {@code true}.
+     * </p>
+     *
+     * @return A flag indicating whether the stroke is visible.
+     */
     public boolean getVisible() { return mParent.getStrokeVisible(); }
+    /**
+     * Sets a flag indicating whether the stroke is visible.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value for a {@link com.aspose.words.Shape} is {@code true}.
+     * </p>
+     *
+     * @param value A flag indicating whether the stroke is visible.
+     */
     public void setVisible(boolean value) { mParent.setStrokeVisible(value); }
 
-    /// <summary>
-    /// Gets or sets a value between 0.0 (opaque) and 1.0 (clear) representing the degree of transparency
-    /// of the stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is 0.
-    /// </remarks>
+    /**
+     * Gets a value between 0.0 (opaque) and 1.0 (clear) representing the degree of transparency of the stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     *
+     * @return A value between 0.0 (opaque) and 1.0 (clear) representing the degree of transparency of the stroke.
+     */
     public double getTransparency() { return mParent.getStrokeTransparency(); }
+    /**
+     * Sets a value between 0.0 (opaque) and 1.0 (clear) representing the degree of transparency of the stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     *
+     * @param value A value between 0.0 (opaque) and 1.0 (clear) representing the degree of transparency of the stroke.
+     */
     public void setTransparency(double value)
     {
         ArgumentUtil.checkRangeInclusive(value, 0.0, 1.0, "Transparency");
         mParent.setStrokeTransparency(value);
     }
 
-    /// <summary>
-    /// Defines the brush thickness that strokes the path of a shape in points.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value for a <see cref="Shape"/> is 0.75.</p>
-    /// </remarks>
+    /**
+     * Defines the brush thickness that strokes the path of a shape in points.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value for a {@link com.aspose.words.Shape} is 0.75.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getWeight() { return mParent.getWeight(); }
+    /**
+     * Defines the brush thickness that strokes the path of a shape in points.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value for a {@link com.aspose.words.Shape} is 0.75.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code double} value.
+     */
     public void setWeight(double value) { mParent.setWeight(value); }
 
-    /// <summary>
-    /// Specifies the dot and dash pattern for a stroke.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="Aspose.Words.Drawing.DashStyle.Solid"/>.</p>
-    /// </remarks>
+    /**
+     * Specifies the dot and dash pattern for a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.DashStyle#SOLID}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.DashStyle} constants.
+     */
     public /*DashStyle*/int getDashStyle() { return mParent.getDashStyle(); }
+    /**
+     * Specifies the dot and dash pattern for a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.DashStyle#SOLID}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.DashStyle} constants.
+     */
     public void setDashStyle(/*DashStyle*/int value) { mParent.setDashStyle(value); }
 
-    /// <summary>
-    /// Defines the join style of a polyline.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="Aspose.Words.Drawing.JoinStyle.Round"/>.</p>
-    /// </remarks>
+    /**
+     * Defines the join style of a polyline.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.JoinStyle#ROUND}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.JoinStyle} constants.
+     */
     public /*JoinStyle*/int getJoinStyle() { return mParent.getJoinStyle(); }
+    /**
+     * Defines the join style of a polyline.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.JoinStyle#ROUND}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.JoinStyle} constants.
+     */
     public void setJoinStyle(/*JoinStyle*/int value) { mParent.setJoinStyle(value); }
 
-    /// <summary>
-    /// Defines the cap style for the end of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="Aspose.Words.Drawing.EndCap.Flat"/>.</p>
-    /// </remarks>
+    /**
+     * Defines the cap style for the end of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.EndCap#FLAT}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.EndCap} constants.
+     */
     public /*EndCap*/int getEndCap() { return mParent.getEndCap(); }
+    /**
+     * Defines the cap style for the end of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.EndCap#FLAT}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.EndCap} constants.
+     */
     public void setEndCap(/*EndCap*/int value) { mParent.setEndCap(value); }
 
-    /// <summary>
-    /// Defines the line style of the stroke.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="ShapeLineStyle.Single"/>.</p>
-    /// </remarks>
+    /**
+     * Defines the line style of the stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.ShapeLineStyle#SINGLE}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.ShapeLineStyle} constants.
+     */
     public /*ShapeLineStyle*/int getLineStyle() { return mParent.getLineStyle(); }
+    /**
+     * Defines the line style of the stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.ShapeLineStyle#SINGLE}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.ShapeLineStyle} constants.
+     */
     public void setLineStyle(/*ShapeLineStyle*/int value) { mParent.setLineStyle(value); }
 
-    /// <summary>
-    /// Defines the arrowhead for the start of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="ArrowType.None"/>.</p>
-    /// </remarks>
+    /**
+     * Defines the arrowhead for the start of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.ArrowType#NONE}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.ArrowType} constants.
+     */
     public /*ArrowType*/int getStartArrowType() { return mParent.getStartArrowType(); }
+    /**
+     * Defines the arrowhead for the start of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.ArrowType#NONE}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.ArrowType} constants.
+     */
     public void setStartArrowType(/*ArrowType*/int value) { mParent.setStartArrowType(value); }
 
-    /// <summary>
-    /// Defines the arrowhead for the end of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="ArrowType.None"/>.</p>
-    /// </remarks>
+    /**
+     * Defines the arrowhead for the end of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.ArrowType#NONE}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.ArrowType} constants.
+     */
     public /*ArrowType*/int getEndArrowType() { return mParent.getEndArrowType(); }
+    /**
+     * Defines the arrowhead for the end of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.ArrowType#NONE}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.ArrowType} constants.
+     */
     public void setEndArrowType(/*ArrowType*/int value) { mParent.setEndArrowType(value); }
 
-    /// <summary>
-    /// Defines the arrowhead width for the start of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="ArrowWidth.Medium"/>.</p>
-    /// </remarks>
+    /**
+     * Defines the arrowhead width for the start of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.ArrowWidth#MEDIUM}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.ArrowWidth} constants.
+     */
     public /*ArrowWidth*/int getStartArrowWidth() { return mParent.getStartArrowWidth(); }
+    /**
+     * Defines the arrowhead width for the start of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.ArrowWidth#MEDIUM}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.ArrowWidth} constants.
+     */
     public void setStartArrowWidth(/*ArrowWidth*/int value) { mParent.setStartArrowWidth(value); }
 
-    /// <summary>
-    /// Defines the arrowhead length for the start of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="ArrowLength.Medium"/>.</p>
-    /// </remarks>
+    /**
+     * Defines the arrowhead length for the start of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.ArrowLength#MEDIUM}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.ArrowLength} constants.
+     */
     public /*ArrowLength*/int getStartArrowLength() { return mParent.getStartArrowLength(); }
+    /**
+     * Defines the arrowhead length for the start of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.ArrowLength#MEDIUM}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.ArrowLength} constants.
+     */
     public void setStartArrowLength(/*ArrowLength*/int value) { mParent.setStartArrowLength(value); }
 
-    /// <summary>
-    /// Defines the arrowhead width for the end of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="ArrowWidth.Medium"/>.</p>
-    /// </remarks>
+    /**
+     * Defines the arrowhead width for the end of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.ArrowWidth#MEDIUM}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.ArrowWidth} constants.
+     */
     public /*ArrowWidth*/int getEndArrowWidth() { return mParent.getEndArrowWidth(); }
+    /**
+     * Defines the arrowhead width for the end of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.ArrowWidth#MEDIUM}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.ArrowWidth} constants.
+     */
     public void setEndArrowWidth(/*ArrowWidth*/int value) { mParent.setEndArrowWidth(value); }
 
-    /// <summary>
-    /// Defines the arrowhead length for the end of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="ArrowLength.Medium"/>.</p>
-    /// </remarks>
+    /**
+     * Defines the arrowhead length for the end of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.ArrowLength#MEDIUM}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.ArrowLength} constants.
+     */
     public /*ArrowLength*/int getEndArrowLength() { return mParent.getEndArrowLength(); }
+    /**
+     * Defines the arrowhead length for the end of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.ArrowLength#MEDIUM}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.ArrowLength} constants.
+     */
     public void setEndArrowLength(/*ArrowLength*/int value) { mParent.setEndArrowLength(value); }
 
-    /// <summary>
-    /// Defines the amount of transparency of a stroke. Valid range is from 0 to 1.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is 1.</p>
-    /// </remarks>
+    /**
+     * Defines the amount of transparency of a stroke. Valid range is from 0 to 1.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 1.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getOpacity() { return 1.0 - getTransparency(); }
+    /**
+     * Defines the amount of transparency of a stroke. Valid range is from 0 to 1.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 1.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code double} value.
+     */
     public void setOpacity(double value)
     {
         ArgumentUtil.checkRangeInclusive(value, 0.0, 1.0, "Opacity");
         setTransparency(1.0 - value);
     }
 
-    /// <summary>
-    /// Defines the image for a stroke image or pattern fill.
-    /// </summary>
+    /**
+     * Defines the image for a stroke image or pattern fill.
+     *
+     * @return The corresponding {@link byte[]} value.
+     */
     
     public byte[] getImageBytes() throws Exception { return mParent.getStrokeImageBytes(); }
 
-    /// <summary>
-    /// Gets fill formatting for the <see cref="Stroke"/>.
-    /// </summary>
+    /**
+     * Gets fill formatting for the {@link com.aspose.words.Stroke}.
+     *
+     * @return Fill formatting for the {@link com.aspose.words.Stroke}.
+     */
     public Fill getFill()
     {
         if (mFill == null)
@@ -286,9 +799,10 @@ public class Stroke implements IFillable
 
     //>>>>>>>> #region  IFillable implementation
 
-    /// <summary>
-    /// Changes type of the fill to Solid.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/solid()
     {
@@ -306,45 +820,50 @@ public class Stroke implements IFillable
         createSolidFill();
     }
 
-    /// <summary>
-    /// Gets a PresetTexture for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*PresetTexture*/int /*IFillable.*/getPresetTexture()
     {
         throw new IllegalStateException(ERROR_PRESET_TEXTURED);
     }
 
-    /// <summary>
-    /// Gets a PatternType for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*PatternType*/int /*IFillable.*/getPatternType()
     {
         throw new IllegalStateException(ERROR_PATTERNED);
     }
 
-    /// <summary>
-    /// Changes type of the fill to preset texture.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/presetTextured(/*PresetTexture*/int presetTexture)
     {
         throw new IllegalStateException(ERROR_PRESET_TEXTURED);
     }
 
-    /// <summary>
-    /// Changes type of the fill to a pattern.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/patterned(/*PatternType*/int patternType)
     {
         throw new IllegalStateException(ERROR_PATTERNED);
     }
 
-    /// <summary>
-    /// Changes type of the fill to gradient.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/twoColorGradient(/*GradientStyle*/int style, /*GradientVariant*/int variant)
     {
@@ -361,9 +880,10 @@ public class Stroke implements IFillable
         ((IFillable)this).setFill(gradientFill);
     }
 
-    /// <summary>
-    /// Changes type of the fill to gradient.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/oneColorGradient(/*GradientStyle*/int style, /*GradientVariant*/int variant, double degree)
     {
@@ -398,18 +918,20 @@ public class Stroke implements IFillable
         ((IFillable)this).setFill(gradientFill);
     }
 
-    /// <summary>
-    /// Changes the fill type to single image.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setImage(byte[] imageBytes)
     {
         throw new IllegalStateException("SetImage cannot be applied to a fill of the Stroke.");
     }
 
-    /// <summary>
-    /// Sets specified fill to this object.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFill(IFill fill)
     {
@@ -424,9 +946,10 @@ public class Stroke implements IFillable
         mParent.setStrokeFill(dmlFill);
     }
 
-    /// <summary>
-    /// Returns a double value representing transparency of a specified color.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getTransparency(DmlColor color)
     {
@@ -436,9 +959,10 @@ public class Stroke implements IFillable
         return (1.0 - color.getAlpha().getValue());
     }
 
-    /// <summary>
-    /// Sets a specified value to a transparency of specified color .
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setTransparency(DmlColor color, double value)
     {
@@ -447,53 +971,71 @@ public class Stroke implements IFillable
 
     //>>>>>>>> #region  The public properties of old Fill object for compatibility.
 
-    /// <summary>
-    /// Gets or sets a Color object that represents the foreground color for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Color /*IFillable.*/getFilledColor() { return ((IFillable)this).getFillableForeColor(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFilledColor(Color value) { ((IFillable)this).setFillableForeColor(value); }
 
-    /// <summary>
-    /// Gets or sets a boolean value indicating whether a Fill applied to an object is visible.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IFillable.*/getOldOn() { return ((IFillable)this).getFillableVisible(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setOldOn(boolean value) { ((IFillable)this).setFillableVisible(value); }
 
-    /// <summary>
-    /// Gets or sets a double value between 0.0 (clear) and 1.0 (opaque) representing the degree
-    /// of opacity of the specified fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getOldOpacity() { return 1.0 - ((IFillable)this).getFillableTransparency(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setOldOpacity(double value) { ((IFillable)this).setFillableTransparency(1.0 - value); }
 
-    /// <summary>
-    /// Gets the raw bytes of the fill texture or pattern.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <c>null</c>.</p>
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public byte[] /*IFillable.*/getFillableImageBytes() { return null; }
 
     //<<<<<<<< #endregion 
 
-    /// <summary>
-    /// Gets or sets the alignment for tile texture fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*TextureAlignment*/int /*IFillable.*/getTextureAlignment() { return TextureAlignment.NONE; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setTextureAlignment(/*TextureAlignment*/int value) { throw new IllegalStateException(ERROR_TEXTURE_ALIGNMENT); }
 
-    /// <summary>
-    /// Gets or sets the angle of the gradient fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getGradientAngle()
     {
@@ -503,6 +1045,10 @@ public class Stroke implements IFillable
 
         return fill.getAngle();
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setGradientAngle(double value)
     {
@@ -511,9 +1057,10 @@ public class Stroke implements IFillable
             fill.setAngle(value);
     }
 
-    /// <summary>
-    /// Gets the gradient variant for the fill as an integer value from 1 to 4 for most gradient fills.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*GradientVariant*/int /*IFillable.*/getGradientVariant()
     {
@@ -524,9 +1071,10 @@ public class Stroke implements IFillable
         return fill.getGradientVariant();
     }
 
-    /// <summary>
-    /// Gets the gradient style for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*GradientStyle*/int /*IFillable.*/getGradientStyle()
     {
@@ -537,9 +1085,10 @@ public class Stroke implements IFillable
         return fill.getGradientStyle();
     }
 
-    /// <summary>
-    /// Gets the gradient stops collection for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public GradientStopCollection /*IFillable.*/getGradientStops()
     {
@@ -550,9 +1099,10 @@ public class Stroke implements IFillable
         return fill.getGradientStopCollection();
     }
 
-    /// <summary>
-    /// Gets or sets a Color object that represents the foreground color for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Color /*IFillable.*/getFillableForeColor()
     {
@@ -560,12 +1110,17 @@ public class Stroke implements IFillable
             ? mParent.getStrokeForeColor().toColorFixAlpha().toNativeColor()
             : msColor.Empty;
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableForeColor(Color value) { mParent.setStrokeForeColor(DrColor.fromNativeColor(value)); }
 
-    /// <summary>
-    /// Gets a Color object that represents the base foreground color for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Color /*IFillable.*/getFillableBaseForeColor()
     {
@@ -574,9 +1129,10 @@ public class Stroke implements IFillable
             : msColor.Empty;
     }
 
-    /// <summary>
-    /// Gets or sets a Color object that represents the background color for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Color /*IFillable.*/getFillableBackColor()
     {
@@ -584,12 +1140,17 @@ public class Stroke implements IFillable
             ? mParent.getStrokeBackColor().toColorFixAlpha().toNativeColor()
             : msColor.Empty;
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableBackColor(Color value) { mParent.setStrokeBackColor(DrColor.fromNativeColor(value)); }
 
-    /// <summary>
-    /// Gets or sets a ThemeColor object that represents the foreground color for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ThemeColor*/int /*IFillable.*/getFillableForeThemeColor() throws Exception
     {
@@ -597,12 +1158,17 @@ public class Stroke implements IFillable
             ? mParent.getStrokeForeThemeColor()
             : ThemeColor.NONE;
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableForeThemeColor(/*ThemeColor*/int value) throws Exception { mParent.setStrokeForeThemeColor(value); }
 
-    /// <summary>
-    /// Gets or sets a ThemeColor object that represents the background color for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ThemeColor*/int /*IFillable.*/getFillableBackThemeColor() throws Exception
     {
@@ -610,12 +1176,17 @@ public class Stroke implements IFillable
             ? mParent.getStrokeBackThemeColor()
             : ThemeColor.NONE;
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableBackThemeColor(/*ThemeColor*/int value) throws Exception { mParent.setStrokeBackThemeColor(value); }
 
-    /// <summary>
-    /// Gets or sets a double value that lightens or darkens the foreground color.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getFillableForeTintAndShade()
     {
@@ -623,12 +1194,17 @@ public class Stroke implements IFillable
             ? mParent.getStrokeForeTintAndShade()
             : 0.0;
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableForeTintAndShade(double value) { mParent.setStrokeForeTintAndShade(value); }
 
-    /// <summary>
-    /// Gets or sets a double value that lightens or darkens the background color.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getFillableBackTintAndShade()
     {
@@ -636,37 +1212,56 @@ public class Stroke implements IFillable
             ? mParent.getStrokeBackTintAndShade()
             : 0.0;
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableBackTintAndShade(double value) { mParent.setStrokeBackTintAndShade(value); }
 
-    /// <summary>
-    /// Gets or sets a boolean value indicating whether a Fill applied to an object is visible.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IFillable.*/getFillableVisible() { return mParent.getStrokeVisible(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableVisible(boolean value) { mParent.setStrokeVisible(value); }
 
-    /// <summary>
-    /// Gets or sets a double value between 0.0 (opaque) and 1.0 (clear) representing the degree
-    /// of transparency of the specified fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getFillableTransparency() { return mParent.getStrokeTransparency(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableTransparency(double value) { mParent.setStrokeTransparency(value); }
 
-    /// <summary>
-    /// Gets or sets a boolean value indicating whether the fill rotates with the specified object.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IFillable.*/getRotateWithObject() { throw new IllegalStateException(DmlFill.MSG_INVALID_ACTION); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setRotateWithObject(boolean value) { throw new IllegalStateException(DmlFill.MSG_INVALID_ACTION); }
 
-    /// <summary>
-    /// Gets fill type.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FillTypeCore*/int /*IFillable.*/getFillType()
     {
@@ -677,9 +1272,10 @@ public class Stroke implements IFillable
         return fill.getFillType();
     }
 
-    /// <summary>
-    /// Gets IThemeProvider object.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public IThemeProvider /*IFillable.*/getFillableThemeProvider() { return mParent.getStrokeThemeProvider(); }
 

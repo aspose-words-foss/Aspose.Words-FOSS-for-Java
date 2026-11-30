@@ -8,13 +8,16 @@ package com.aspose.words;
 import com.aspose.StringToObjDictionary;
 
 
-/// <summary>
-/// Represents chart legend properties.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a> documentation article.</para>
-/// </summary>
-/// <dev>
-/// 5.7.2.94 legend (Legend) element.
-/// </dev>
+/**
+ * Represents chart legend properties.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ChartLegend implements IDmlExtensionListSource, IChartFormatSource, Cloneable
 {
     /// <summary>
@@ -102,18 +105,26 @@ public class ChartLegend implements IDmlExtensionListSource, IChartFormatSource,
         }
     }
 
-    /// <summary>
-    /// Returns a collection of legend entries for all series and trendlines of the parent chart.
-    /// </summary>
+    /**
+     * Returns a collection of legend entries for all series and trendlines of the parent chart.
+     *
+     * @return A collection of legend entries for all series and trendlines of the parent chart.
+     */
     public ChartLegendEntryCollection getLegendEntries() { return mLegendEntries; }
 
-    /// <summary>
-    /// Specifies the position of the legend on a chart.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="LegendPosition.Right"/> for pre-Word 2016 charts and
-    /// <see cref="LegendPosition.Top"/> for Word 2016 charts.
-    /// </remarks>
+    /**
+     * Specifies the position of the legend on a chart.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is {@link com.aspose.words.LegendPosition#RIGHT} for pre-Word 2016 charts and {@link com.aspose.words.LegendPosition#TOP} for Word 2016 charts.
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.LegendPosition} constants.
+     */
     public /*LegendPosition*/int getPosition()
     {
         if (!mIsVisible)
@@ -135,6 +146,19 @@ public class ChartLegend implements IDmlExtensionListSource, IChartFormatSource,
                 return DEFAULT_POSITION;
         }
     }
+    /**
+     * Specifies the position of the legend on a chart.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is {@link com.aspose.words.LegendPosition#RIGHT} for pre-Word 2016 charts and {@link com.aspose.words.LegendPosition#TOP} for Word 2016 charts.
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.LegendPosition} constants.
+     */
     public void setPosition(/*LegendPosition*/int value)
     {
         if (getPosition() == value)
@@ -148,10 +172,11 @@ public class ChartLegend implements IDmlExtensionListSource, IChartFormatSource,
             mChartFormat.getDmlChartSpace().applyChartStyle(this);
     }
 
-    /// <summary>
-    /// Provides access to the default font formatting of legend entries. To override the font formatting for
-    /// a specific legend entry, use the<see cref="ChartLegendEntry.Font"/> property.
-    /// </summary>
+    /**
+     * Provides access to the default font formatting of legend entries. To override the font formatting for a specific legend entry, use the {@link com.aspose.words.ChartLegendEntry#getFont()} property.
+     *
+     * @return The corresponding {@link com.aspose.words.Font} value.
+     */
     public Font getFont()
     {
         if (mFont == null)
@@ -164,9 +189,11 @@ public class ChartLegend implements IDmlExtensionListSource, IChartFormatSource,
         return mFont;
     }
 
-    /// <summary>
-    /// Provides access to fill and line formatting of the legend.
-    /// </summary>
+    /**
+     * Provides access to fill and line formatting of the legend.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartFormat} value.
+     */
     public ChartFormat getFormat()
     {
         if (mFormat == null)
@@ -196,11 +223,17 @@ public class ChartLegend implements IDmlExtensionListSource, IChartFormatSource,
     /*PositionAlignment*/int getPositionAlignment() { return mPositionAlignment; }
     void setPositionAlignment(/*PositionAlignment*/int value) { mPositionAlignment = value; }
 
-    /// <summary>
-    /// Determines whether other chart elements shall be allowed to overlap legend.
-    /// Default value is <c>false</c>.
-    /// </summary>
+    /**
+     * Determines whether other chart elements shall be allowed to overlap legend. Default value is {@code false}.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getOverlay() { return mOverlay; }
+    /**
+     * Determines whether other chart elements shall be allowed to overlap legend. Default value is {@code false}.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setOverlay(boolean value) { mOverlay = value; }
 
     DmlChartManualLayout getLayout() { return mLayout; }
@@ -228,54 +261,95 @@ public class ChartLegend implements IDmlExtensionListSource, IChartFormatSource,
     boolean isVisible() { return mIsVisible; }
     void isVisible(boolean value) { mIsVisible = value; }
 
-    /// <summary>
-    /// Represents extLst: a CT_OfficeArtExtensionList ([ISO/IEC29500-1:2012] section A.4.1) element that specifies
-    /// the extension list in which all future extensions of element type ext is defined.
-    ///  </summary>
-    /// <remarks>
-    /// Explicit implementation hides this from public.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public StringToObjDictionary<DmlExtension> /*IDmlExtensionListSource.*/getExtensions() { return mExtensions; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IDmlExtensionListSource.*/setExtensions(StringToObjDictionary<DmlExtension> value) { mExtensions = value; }
 
     //>>>>>>>> #region  IChartFormatSource implementation
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/materializeSpPr()
     {
         // Do nothing for a legend.
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IChartFormatSource.*/isFillSupported() { return true; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlFill /*IChartFormatSource.*/getFill() { return getSpPr().getFill(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setFill(DmlFill value) { getSpPr().setFill(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlOutline /*IChartFormatSource.*/getOutline() { return getSpPr().getOutline(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setOutline(DmlOutline value) { getSpPr().setOutline(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ChartShapeType*/int /*IChartFormatSource.*/getShapeType()
     {
         // Not supported by a legend.
         return ChartShapeType.DEFAULT;
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setShapeType(/*ChartShapeType*/int value)
     {
         // Not supported by a legend.
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public IThemeProvider /*IChartFormatSource.*/getThemeProvider() { return mChartFormat.getDocument().getThemeInternal(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IChartFormatSource.*/isFormatDefined() { return !getSpPr().isEmpty(); }
 

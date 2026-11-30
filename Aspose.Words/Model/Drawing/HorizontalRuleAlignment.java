@@ -6,26 +6,26 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Represents the alignment for the specified horizontal rule. 
-/// </summary>
+/**
+ * Represents the alignment for the specified horizontal rule.
+ */
 public /*enum*/ final class HorizontalRuleAlignment
 {
     private HorizontalRuleAlignment(){}
     
-    /// <summary>
-    /// Aligned to the left.
-    /// </summary>
+    /**
+     * Aligned to the left.
+     */
     public static final int LEFT = 0;
 
-    /// <summary>
-    /// Aligned to the center.
-    /// </summary>
+    /**
+     * Aligned to the center.
+     */
     public static final int CENTER = 1;
 
-    /// <summary>
-    /// Aligned to the right.
-    /// </summary>
+    /**
+     * Aligned to the right.
+     */
     public static final int RIGHT = 2;
     
     /// <summary>

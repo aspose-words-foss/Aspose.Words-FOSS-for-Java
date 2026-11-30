@@ -87,7 +87,7 @@ public class TestFootnotes extends UnifiedTestsBase
 
 
     /// <summary>
-    /// WORDSNET-4993 Footnotes and endnotes with custom marks are not supported.
+    /// Defect 4993 - Footnotes and endnotes with custom marks are not supported.
     /// Added support for footnotes with custom reference mark.
     /// </summary>
     //JAVA: method is internalized

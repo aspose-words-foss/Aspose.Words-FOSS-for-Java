@@ -17,7 +17,7 @@ class DmlSystemColor extends DmlColor
 {
     protected /*override*/ DrColor createUnmodifiedColor(IThemeProvider themeProvider)
     {
-        // WORDSNET-6840 Word uses actual system color value if possible.
+        // FIX 6840 - Word uses actual system color value if possible.
         DrColor resultColor = DrColor.getSystemColor(getValue());
 
         if (DrColor.equals(resultColor, DrColor.EMPTY))

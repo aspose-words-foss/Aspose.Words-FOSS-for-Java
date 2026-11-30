@@ -9,7 +9,7 @@ import org.testng.annotations.Test;
 import org.testng.Assert;
 import com.aspose.ms.NUnit.Framework.msAssert;
 import com.aspose.ms.System.Text.msStringBuilder;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.DictionaryExtension;
 import java.util.Map;
 
@@ -115,7 +115,7 @@ class TestNodeCountingVisitor extends DocumentVisitor
         return getNodeTypeCounter(mNodeTypeCounters, nodeType);
     }
 
-    static int getNodeTypeCounter(HashMap<Integer, Integer> nodeTypeCounters, /*NodeType*/int nodeType)
+    static int getNodeTypeCounter(LinkedHashMap<Integer, Integer> nodeTypeCounters, /*NodeType*/int nodeType)
     {
         return DictionaryExtension.getValueOrDefault(nodeTypeCounters, nodeType, 0);
     }
@@ -131,7 +131,7 @@ class TestNodeCountingVisitor extends DocumentVisitor
         nodeTypeCounters.put(nodeType, counter + 1);
     }
 
-    private /*final*/ HashMap<Integer, Integer> mNodeTypeCounters = new HashMap<Integer, Integer>();
+    private /*final*/ LinkedHashMap<Integer, Integer> mNodeTypeCounters = new LinkedHashMap<Integer, Integer>();
 }
 
 

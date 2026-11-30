@@ -40,7 +40,7 @@ class MarkdownHyperlinkWriter extends MarkdownFieldWriter
         // The screen tip is cut at the first unescaped double quote.
         mFieldCodeHyperlink = FieldCodeHyperlink.parse(text);
 
-        // WORDSNET-25816 The trick with replacing FieldCodeHyperlink SubAddress by FieldRef Address
+        // FIX 25816. The trick with replacing FieldCodeHyperlink SubAddress by FieldRef Address
         // allows us to implement FieldRef support without introducing a new separate field writer.
         // WORDSNET-28104 Added the same trick for FieldPageRef.
         if ((mFieldType == FieldType.FIELD_REF) || (mFieldType == FieldType.FIELD_PAGE_REF))
@@ -75,7 +75,7 @@ class MarkdownHyperlinkWriter extends MarkdownFieldWriter
             : "";
 
         if (StringUtil.hasChars(target) && msString.startsWith(target, "#", StringComparison.INVARIANT_CULTURE))
-            // WORDSNET-24954 ToLowerInvariant() is a workaround for html import of mixed case links.
+            // FIX 24954. ToLowerInvariant() is a workaround for html import of mixed case links.
             // See TestExportMixedCaseLinks() for more details.
             target = msString.toLowerInvariant(target);
 

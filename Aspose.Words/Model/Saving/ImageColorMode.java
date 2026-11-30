@@ -6,24 +6,24 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the color mode for the generated images of document pages.
-/// </summary>
+/**
+ * Specifies the color mode for the generated images of document pages.
+ */
 public /*enum*/ final class ImageColorMode
 {
     private ImageColorMode(){}
     
-    /// <summary>
-    /// The pages of the document will be rendered as color images.
-    /// </summary>
+    /**
+     * The pages of the document will be rendered as color images.
+     */
     public static final int NONE = 0;
-    /// <summary>
-    /// The pages of the document will be rendered as grayscale images.
-    /// </summary>
+    /**
+     * The pages of the document will be rendered as grayscale images.
+     */
     public static final int GRAYSCALE = 1;
-    /// <summary>
-    /// The pages of the document will be rendered as black and white images.
-    /// </summary>
+    /**
+     * The pages of the document will be rendered as black and white images.
+     */
     public static final int BLACK_AND_WHITE = 2;
     
     /// <summary>

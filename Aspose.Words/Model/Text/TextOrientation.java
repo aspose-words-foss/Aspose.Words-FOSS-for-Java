@@ -7,44 +7,41 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies orientation of text on a page, in a table cell or a text frame.
-/// </summary>
+/**
+ * Specifies orientation of text on a page, in a table cell or a text frame.
+ */
 public /*enum*/ final class TextOrientation
 {
     private TextOrientation(){}
     
-    /// <summary>
-    /// Text is arranged horizontally (lr-tb).
-    /// </summary>
+    /**
+     * Text is arranged horizontally (lr-tb).
+     */
     public static final int HORIZONTAL = 0;
 
-    /// <summary>
-    /// Text is rotated 90 degrees to the right to appear from top to bottom (tb-rl).
-    /// </summary>
+    /**
+     * Text is rotated 90 degrees to the right to appear from top to bottom (tb-rl).
+     */
     public static final int DOWNWARD = 1;
 
-    /// <summary>
-    /// Text is rotated 90 degrees to the left to appear from bottom to top (bt-lr).
-    /// </summary>
+    /**
+     * Text is rotated 90 degrees to the left to appear from bottom to top (bt-lr).
+     */
     public static final int UPWARD = 3;
 
-    /// <summary>
-    /// Text is arranged horizontally, but Far East characters are rotated 90 degrees to the left (lr-tb-v).
-    /// </summary>
+    /**
+     * Text is arranged horizontally, but Far East characters are rotated 90 degrees to the left (lr-tb-v).
+     */
     public static final int HORIZONTAL_ROTATED_FAR_EAST = 4;
 
-    /// <summary>
-    /// Far East characters appear vertical, other text is rotated 90 degrees
-    /// to the right to appear from top to bottom (tb-rl-v).
-    /// </summary>
+    /**
+     * Far East characters appear vertical, other text is rotated 90 degrees to the right to appear from top to bottom (tb-rl-v).
+     */
     public static final int VERTICAL_FAR_EAST = 5;
 
-    /// <summary>
-    /// Far East characters appear vertical, other text is rotated 90 degrees
-    /// to the right to appear from top to bottom vertically, then left to right horizontally  (tb-lr-v).
-    /// </summary>
-    /// <dev> IN: Set this value to 7 because MS Word uses this value in DOC format. </dev>
+    /**
+     * Far East characters appear vertical, other text is rotated 90 degrees to the right to appear from top to bottom vertically, then left to right horizontally (tb-lr-v).
+     */
     public static final int VERTICAL_ROTATED_FAR_EAST = 7;
     
     /// <summary>

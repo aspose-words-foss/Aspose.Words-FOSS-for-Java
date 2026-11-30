@@ -6,16 +6,21 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Base class for internable complex attribute.
-/// Internable complex attribute should notify parent collection when going to be changed.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/aspose-words-document-object-model/">Aspose.Words Document Object Model (DOM)</a> documentation article.</para>
-/// </summary>
+/**
+ * Base class for internable complex attribute. Internable complex attribute should notify parent collection when going to be changed.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/aspose-words-document-object-model/">
+ * Aspose.Words Document Object Model (DOM)
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public abstract class InternableComplexAttr
 {
-    /// <summary>
-    /// Notifies parent attribute collection that attribute is going to be changed.
-    /// </summary>
+    /**
+     * Notifies parent attribute collection that attribute is going to be changed.
+     */
     protected void notifyChanging()
     {
         if (mPr != null)

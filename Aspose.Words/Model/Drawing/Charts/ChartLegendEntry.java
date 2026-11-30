@@ -8,19 +8,31 @@ package com.aspose.words;
 import com.aspose.StringToObjDictionary;
 
 
-/// <summary>
-/// Represents a chart legend entry.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>A legend entry corresponds to a specific chart series or trendline.</p>
-/// <p>The text of the entry is the name of the series or trendline. The text cannot be changed.</p>
-///
-/// <seealso cref="ChartSeries.LegendEntry"/>
-/// </remarks>
-/// <dev>
-/// Represents 5.7.2.95 legendEntry (Legend Entry) element.
-/// </dev>
+/**
+ * Represents a chart legend entry.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * A legend entry corresponds to a specific chart series or trendline.
+ * </p>
+ * <p>
+ * The text of the entry is the name of the series or trendline. The text cannot be changed.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.ChartSeries#getLegendEntry()
+ */
 public class ChartLegendEntry implements IDmlExtensionListSource, IChartItemTextProperties, Cloneable
 {
     /// <summary>
@@ -52,20 +64,40 @@ public class ChartLegendEntry implements IDmlExtensionListSource, IChartItemText
         mChartFormat = chartFormat;
     }
 
-    /// <summary>
-    /// Gets or sets a value indicating whether this entry is hidden in the chart legend.
-    /// The default value is <b>false</b>.
-    /// </summary>
-    /// <remarks>
-    /// When a chart legend entry is hidden, it does not affect the corresponding chart series or trendline that
-    /// is still displayed on the chart.
-    /// </remarks>
+    /**
+     * Gets a value indicating whether this entry is hidden in the chart legend. The default value is <b>false</b>.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * When a chart legend entry is hidden, it does not affect the corresponding chart series or trendline that is still displayed on the chart.
+     * </p>
+     *
+     * @return A value indicating whether this entry is hidden in the chart legend.
+     */
     public boolean isHidden() { return mIsHidden; }
+    /**
+     * Sets a value indicating whether this entry is hidden in the chart legend. The default value is <b>false</b>.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * When a chart legend entry is hidden, it does not affect the corresponding chart series or trendline that is still displayed on the chart.
+     * </p>
+     *
+     * @param value A value indicating whether this entry is hidden in the chart legend.
+     */
     public void isHidden(boolean value) { mIsHidden = value; }
 
-    /// <summary>
-    /// Provides access to the font formatting of this legend entry.
-    /// </summary>
+    /**
+     * Provides access to the font formatting of this legend entry.
+     *
+     * @return The corresponding {@link com.aspose.words.Font} value.
+     */
     public Font getFont()
     {
         if (mFont == null)
@@ -100,49 +132,82 @@ public class ChartLegendEntry implements IDmlExtensionListSource, IChartItemText
             ((mExtensions != null) && (mExtensions.getCount() > 0));
     }
 
-    /// <summary>
-    /// Represents extLst: a CT_OfficeArtExtensionList ([ISO/IEC29500-1:2012] section A.4.1) element that specifies
-    /// the extension list in which all future extensions of element type ext is defined.
-    ///  </summary>
-    /// <dev>
-    /// Explicit implementation hides this from public.
-    /// </dev>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public StringToObjDictionary<DmlExtension> /*IDmlExtensionListSource.*/getExtensions() { return mExtensions; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IDmlExtensionListSource.*/setExtensions(StringToObjDictionary<DmlExtension> value) { mExtensions = value; }
 
     //>>>>>>>> #region  IChartItemTextProperties members
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public String /*IChartItemTextProperties.*/generateItemText()
     {
         return null; // Not used for a legend entry.
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IChartItemTextProperties.*/fetchSpecialDefaultRunPropertyValue(int key)
     {
         return null; // No special default values.
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IChartItemTextProperties.*/getRelativePropertyValue(int key, Object value)
     {
         return value;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlChartTx /*IChartItemTextProperties.*/getItemTx() { return null; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlChartTxPr /*IChartItemTextProperties.*/getItemTxPr() { return getTxPr(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartItemTextProperties.*/setItemTxPr(DmlChartTxPr value) { mTxPr = value; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlChartSpPr /*IChartItemTextProperties.*/getItemSpPr() { return null; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlChartTxPr /*IChartItemTextProperties.*/getCollectionTxPr() { return mChartFormat.getLegend().getTxPr(); }
 

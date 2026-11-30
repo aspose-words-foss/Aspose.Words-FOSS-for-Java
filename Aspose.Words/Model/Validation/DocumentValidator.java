@@ -7,7 +7,7 @@ package com.aspose.words;
 
 import com.aspose.ms.System.ms;
 import com.aspose.Debug;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.ArrayList;
 import com.aspose.ms.System.Collections.msArrayList;
 import java.util.Map;
@@ -62,7 +62,7 @@ class DocumentValidator extends DocumentVisitor
                 mUnitConverter = new UnitConverter();
                 mOfficeMathToShapeConverter = WriterFactory.createOfficeMathToShapeConverter(mSaveInfo.Document,
                     mSaveInfo.SaveOptions);
-                mTableFormattingExpanders = new HashMap<DocumentBase, TableFormattingExpander>();
+                mTableFormattingExpanders = new LinkedHashMap<DocumentBase, TableFormattingExpander>();
 
                 mRubyConverter = new RubyConverter(this, saveInfo);
 
@@ -74,7 +74,7 @@ class DocumentValidator extends DocumentVisitor
                 mXmlMappingContext.CustomTimeZone = saveInfo.SaveOptions.getCustomTimeZoneInfo();
                 mProgressProcessor = new SavingProgressProcessor(doc, mSaveInfo.SaveOptions, SavingStageType.PROCESSING);
 
-                // WORDSNET-23153 Sets the required Compliance if compatibilityMode is "15".
+                // FIX 23153. Sets the required Compliance if compatibilityMode is "15".
                 CustomCompatibilitySetting compatMode = doc.getCompatibilityOptions().getCustomCompatibilitySettings().get("compatibilityMode");
                 if ((compatMode != null) && ("15".equals(compatMode.getValue())) && (saveInfo.getOoxmlCompliance() == OoxmlComplianceCore.ECMA_376))
                 {
@@ -157,7 +157,7 @@ class DocumentValidator extends DocumentVisitor
                 ? ((StructuredDocumentTagRangeStart)sdtNode).getInternalSdt()
                 : (StructuredDocumentTag)sdtNode;
 
-            // WORDSNET-16209 Do not update deleted SDTs.
+            // FIX 16209. Do not update deleted SDTs.
             if (((ITrackableNode)sdt).getDeleteRevision() != null)
                 continue;
 
@@ -488,7 +488,7 @@ class DocumentValidator extends DocumentVisitor
         mListValidator.visitDocumentEnd();
         mShapeValidator.documentEnd(doc);
 
-        // WORDSNET-21167 Word adds default footnote separators if it missing and
+        // FIX 21167. Word adds default footnote separators if it's missing and
         // there any footnote in the document.
         if (mSaveInfo.HasFootnotes)
         {
@@ -627,7 +627,7 @@ class DocumentValidator extends DocumentVisitor
             }
         }
 
-        // WORDSNET-17459 The paragraph graphic extensions for ODT are located in extra namespace 'xmlns:loext'.
+        // FIX 17459. The paragraph graphic extensions for ODT are located in extra namespace 'xmlns:loext'.
         // We should add this, if there are any paragraphs with such feature.
         mSaveInfo.hasParagraphGraphicsExtension(mSaveInfo.hasParagraphGraphicsExtension() | paragraph.getParagraphBreakRunPr().contains(FontAttr.EFFECT_FILL));
 
@@ -640,8 +640,8 @@ class DocumentValidator extends DocumentVisitor
 
         mUnitConverter.visitParagraphStart(paragraph);
 
-        // WORDSNET-7015 Word removes floating attributes for paragraphs inside text boxes.
-        // WORDSNET-12216 It does so even if the paragraph is inside a table.
+        // FIX 7015. Word removes floating attributes for paragraphs inside text boxes.
+        // FIX 12216 It does so even if the paragraph is inside a table.
         // Frames simply cannot be inside text boxes.
         boolean isNestedInsideShape = (paragraph.getAncestor(NodeType.SHAPE) != null);
         if (isNestedInsideShape)
@@ -660,7 +660,7 @@ class DocumentValidator extends DocumentVisitor
         for (int key : ParaPr.BORDER_ATTRS)
             validateBorder((Border)paragraph.getParaPr().get(key));
 
-        // WORDSNET-20040 Don't merge paragraphs in header/footer.
+        // FIX-20040. Don't merge paragraphs in header/footer.
         if (!mStoryTypeStack.isInHeaderOrFooter())
             validateDropCapPosition(paragraph);
 
@@ -780,7 +780,7 @@ class DocumentValidator extends DocumentVisitor
 
         TabStopCollection tabStops = paragraph.getParaPr().getTabStops();
 
-        // WORDSNET-11458 Document.Save generates huge size html for Odt
+        //WORDSNET-11458 Document.Save generates huge size html for Odt
         //Prepare position of TabStop. Position value is 16bit.
         if (tabStops != null)
         {
@@ -970,17 +970,17 @@ class DocumentValidator extends DocumentVisitor
         Table combinedTable = mTableMerger.joinAdjacentTablesDiscardGrids(table);
         if (combinedTable != null)
         {
-            // WORDSNET-21630 Update table layout before direct attributes will be saved to "SysDirectAttrs".
+            // FIX 21630. Update table layout before direct attributes will be saved to "SysDirectAttrs".
             DocumentPostLoader.updateNestedTableGrids(combinedTable, getNestedTables(), false);
 
-            // WORDSNET-5262 Expander should be invoked at table end to preserve any resilience corrections made (for example WORDSNET-905).
+            // #5262. AM Expander should be invoked at table end to preserve any resilience corrections made (for example FIX905).
             TableFormattingExpander tableFormattingExpander =
                 DictionaryExtension.getValueOrNull(mTableFormattingExpanders, combinedTable.getDocument());
 
             if (tableFormattingExpander != null)
                 tableFormattingExpander.expand(combinedTable);
 
-            // WORDSNET-20640 Validate vertical position of the table.
+            // FIX 20640. Validate vertical position of the table.
             // Note, Word does this for all legacy formats, except of RTF.
             if (mSaveInfo.isLegacyFormat() && (mSaveInfo.getSaveFormat() != SaveFormat.RTF))
                 validateTableVerticalPosition(combinedTable);
@@ -997,7 +997,7 @@ class DocumentValidator extends DocumentVisitor
         {
             forceShowingPlaceholderIfNeeded();
 
-            // WORDSNET-24308 Update compliance to properly write required namespaces.
+            // FIX 24308. Update compliance to properly write required namespaces.
             if (mSaveInfo.isOoxmlFormat())
             {
                 if (shape.getRunPr().getAlternateContent() != null)
@@ -1136,7 +1136,7 @@ class DocumentValidator extends DocumentVisitor
 
     public /*override*/ /*VisitorAction*/int visitBookmarkStart(BookmarkStart bookmarkStart)
     {
-        // WORDSNET-25159 Bookmark part might be removed during table validation.
+        // FIX 25159 Bookmark part might be removed during table validation.
         if (isInsideEmptyTable(bookmarkStart))
             return VisitorAction.CONTINUE;
 
@@ -1148,7 +1148,7 @@ class DocumentValidator extends DocumentVisitor
 
     public /*override*/ /*VisitorAction*/int visitBookmarkEnd(BookmarkEnd bookmarkEnd)
     {
-        // WORDSNET-25159 Bookmark part might be removed during table validation.
+        // FIX 25159 Bookmark part might be removed during table validation.
         if (isInsideEmptyTable(bookmarkEnd))
             return VisitorAction.CONTINUE;
 
@@ -1168,7 +1168,7 @@ class DocumentValidator extends DocumentVisitor
 
     public /*override*/ /*VisitorAction*/int visitSmartTagStart(SmartTag smartTag)
     {
-        // WORDSNET-7105 An RTF document has smart tags without namespaces, opening it in Word is okay.
+        // FIX 7105 - An RTF document has smart tags without namespaces, opening it in Word is okay.
         // But when we convert to DOC or DOCX, then the it cannot be opened in MS Word.
         // It seems uri is required, so let's provide default one.
         if (!StringUtil.hasChars(smartTag.getUri()))
@@ -1234,10 +1234,10 @@ class DocumentValidator extends DocumentVisitor
                 warnOfUnsupportedByFormat(WarningType.MINOR_FORMATTING_LOSS, WarningStrings.NOT_SUPPORTED_SDT_APPEARANCE);
         }
 
-        // WORDSNET-25482 Update placeholder reference regardless of edit revisions.
+        // FIX 25482. Update placeholder reference regardless of edit revisions.
         sdt.updatePlaceholderReference(false);
 
-        // WORDSNET-16209 Do not update deleted SDTs.
+        // FIX 16209. Do not update deleted SDTs.
         if (((ITrackableNode)sdt).getDeleteRevision() == null)
         {
             // WORDSNET-23287, WORDSNET-23487 Add required namespaces when checksum should be written.
@@ -1254,7 +1254,7 @@ class DocumentValidator extends DocumentVisitor
     /// </summary>
     private static void validateSdtContent(StructuredDocumentTag sdt)
     {
-        // WORDSNET-23826 If an SDT ends with a table, all the cells of the last row of which are merged vertically,
+        // FIX 23826. If an SDT ends with a table, all the cells of the last row of which are merged vertically,
         // MS Word gives an error when opening the document. Append an empty paragraph in this case.
 
         Table table = ms.as(sdt.getLastChild(), Table.class);
@@ -1554,7 +1554,7 @@ class DocumentValidator extends DocumentVisitor
     /// Forces ShowingPlaceholder property for parent SDT.
     /// </summary>
     /// <remarks>
-    /// WORDSNET-17319 For unknown reason Word is unable to open document if plain text SDT contains some nodes and
+    /// FIX 17319. For unknown reason Word is unable to open document if plain text SDT contains some nodes and
     /// seems this can be fixed by writing ShowingPlaceholder property.
     /// </remarks>
     private void forceShowingPlaceholderIfNeeded()
@@ -1590,7 +1590,7 @@ class DocumentValidator extends DocumentVisitor
     /// Removes Nil border from run.
     /// </summary>
     /// <remarks>
-    /// This is hack solution for WORDSNET-22140 and WORDSNET-23785
+    /// This is hack solution for WORDSNET-22140 and WORDSNET-23785.
     /// Actually seems we need to make Nil border public eventually.
     /// </remarks>
     private void nilBorderHack(Run run)
@@ -1662,13 +1662,13 @@ class DocumentValidator extends DocumentVisitor
     /// </summary>
     private boolean isUpdateFontInfos()
     {
-        // WORDSNET-14322 In addition, let's update font infos when embed fonts into DOCX formats.
+        // FIX 14322. In addition, let's update font infos when embed fonts into DOCX formats.
         // It looks like MS Word behaves similarly.
         return isSaveAction(DocumentValidatorActions.UPDATE_FONT_INFO) ||
             (mSaveInfo.isDocxFormat() && mSaveInfo.Document.getDocPr().EmbedTrueTypeFonts);
     }
 
-    private static void ensureFootnoteSeparator(DocumentBase doc, /*FootnoteSeparatorType*/int footnoteSeparatorType)
+    static void ensureFootnoteSeparator(DocumentBase doc, /*FootnoteSeparatorType*/int footnoteSeparatorType)
     {
         if (doc.getFootnoteSeparators().getByFootnoteSeparatorType(footnoteSeparatorType) != null)
             return;
@@ -1680,7 +1680,7 @@ class DocumentValidator extends DocumentVisitor
             ? ControlChar.FOOTNOTE_CONTINUATION_CHAR
             : ControlChar.FOOTNOTE_SEPARATOR_CHAR;
 
-        // The SpaceAfter/LineSpacing values are taken from the Word then it adds the missing footnotes.
+        // The SpaceAfter/LineSpacing values are taken from the Word how it adds the missing footnotes.
         Paragraph para = footnoteSeparator.appendChild(new Paragraph(doc));
 
         para.getParaPr().setSpaceAfter(0);
@@ -1739,7 +1739,7 @@ class DocumentValidator extends DocumentVisitor
     /// <summary>
     /// Collection of TableFormattingExpander objects used to expand/revert in the main document and glossary document.
     /// </summary>
-    private HashMap<DocumentBase, TableFormattingExpander> mTableFormattingExpanders;
+    private LinkedHashMap<DocumentBase, TableFormattingExpander> mTableFormattingExpanders;
 
     /// <summary>
     /// Converts units spacing/indents into twips spacing/indents.
@@ -1811,8 +1811,8 @@ class DocumentValidator extends DocumentVisitor
     /// <summary>
     /// Key is <see cref="SaveFormat"/>, value is <see cref="DocumentValidatorActions"/>.
     /// </summary>
-    private static /*final*/ HashMap<Integer, Integer> G_SAVE_ACTIONS =
-        new HashMap<Integer, Integer>();
+    private static /*final*/ LinkedHashMap<Integer, Integer> G_SAVE_ACTIONS =
+        new LinkedHashMap<Integer, Integer>();
 
     static/* DocumentValidator()*/
     {

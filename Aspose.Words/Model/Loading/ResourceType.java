@@ -6,31 +6,31 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Type of loaded resource.
-/// </summary>
+/**
+ * Type of loaded resource.
+ */
 public /*enum*/ final class ResourceType
 {
     private ResourceType(){}
     
-    /// <summary>
-    /// Image.
-    /// </summary>
+    /**
+     * Image.
+     */
     public static final int IMAGE = 0;
 
-    /// <summary>
-    /// Font.
-    /// </summary>
+    /**
+     * Font.
+     */
     public static final int FONT = 1;
 
-    /// <summary>
-    /// CSS style sheet.
-    /// </summary>
+    /**
+     * CSS style sheet.
+     */
     public static final int CSS_STYLE_SHEET = 2;
 
-    /// <summary>
-    /// Document.
-    /// </summary>
+    /**
+     * Document.
+     */
     public static final int DOCUMENT = 3;
     
     /// <summary>

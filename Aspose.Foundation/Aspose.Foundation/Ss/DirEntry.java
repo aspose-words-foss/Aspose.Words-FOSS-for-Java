@@ -68,7 +68,7 @@ class DirEntry
 
         byte[] nameBuf = reader.readBytes(NAME_BUF_LENGTH);
 
-        // WORDSNET-19404 The problem occurred because there is a corrupted directory entry.
+        // FIX 19404 The problem occurred because there is a corrupted directory entry.
         // Its length is only 46 bytes, so we cannot continue reading.
         if (nameBuf.length < NAME_BUF_LENGTH)
             return;
@@ -77,7 +77,7 @@ class DirEntry
 
         if(nameByteCount > NAME_BUF_LENGTH)
         {
-            // WORDSNET-6361 Resilience. Sector is filled with 0xff so nameByteCount is 0xffff.
+            // FIX 6361. Resilience. Sector is filled with 0xff so nameByteCount is 0xffff.
             // WARN. "The structured storage seems to be corrupt."
             // WORDSNET-28023 Do safe exit on 0xffff entry.
             reader.getBaseStream().setPosition(startPos + STRUCTURE_SIZE);
@@ -98,7 +98,7 @@ class DirEntry
 
         EntryType = (/*DirEntryType*/int)(reader.readByte() & 0xFF);
 
-        // WORDSNET-1048 Opening document in Aspose.Words fails with 'Unable to read beyond the end of the stream.' exception.
+        // FIX 1048 - Opening document in Aspose.Words fails with 'Unable to read beyond the end of the stream.' exception.
         // The directory's last entry is set to be Invalid (not used) and the file is 1 byte short.
         // If I read that directory entry to the end, an exception is thrown.
         // So I'd rather read nothing for invalid (unused) directory entries.
@@ -115,7 +115,7 @@ class DirEntry
         Clsid = new Guid(reader.readBytes(CLSID_LENGTH));
         UserFlags = reader.readUInt32();
         CreateTime = reader.readInt64();
-        // WORDSNET-4012 Resilience. DirEntry truncated but WordXP still able to open defect file.
+        // JIRA 4012. Resilience. DirEntry truncated but WordXP still able to open defect file.
         if (StreamUtil.hasEnoughBytesToRead(reader, JIRA_4012_CHUNK_SIZE))
         {
             ModifyTime = reader.readInt64();

@@ -28,9 +28,9 @@ class TocEntryNodeModifier implements INodeModifier
 
     public Node /*INodeModifier.*/modify(Node referenceNode, Node nodeToModify, boolean modifyChildren, INodeCloningListener cloningListener)
     {
-        // WORDSNET-26724 Skip deleted nodes.
-        // WORDSNET-20677 Skip hidden nodes.
-        // WORDSNET-8839 Use referenceNode instead of nodeToModify in this fix, because nodeToModify have no parent,
+        // FIX 26724 - Skip deleted nodes.
+        // FIX 20677 - Skip hidden nodes.
+        // FIX 8839 - Use referenceNode instead of nodeToModify in this fix, because nodeToModify have no parent,
         // which leads to incorrect determining of toggle attributes.
         Inline inline = ms.as(referenceNode, Inline.class);
         if ((inline != null) && inline.isHiddenOrDeleted())
@@ -44,7 +44,7 @@ class TocEntryNodeModifier implements INodeModifier
                 modifyRunText(run);
                 return run;
 
-            // WORDSNET-26724 Skip comment ranges and comments.
+            // FIX 26724 - Skip comment ranges and comments.
             case NodeType.COMMENT_RANGE_START:
             case NodeType.COMMENT:
             case NodeType.COMMENT_RANGE_END:
@@ -115,8 +115,8 @@ class TocEntryNodeModifier implements INodeModifier
         for (int i = 0; i < run.getText().length(); i++)
         {
         	char c = run.getText().charAt(i);
-            // WORDSNET-15774 Do not copy page breaks to the TOC.
-            // WORDSNET-24890 Do not copy column breaks either.
+            // FIX 15774 - Do not copy page breaks to the TOC.
+            // FIX 24890 - Do not copy column breaks either.
             if ((c == ControlChar.PAGE_BREAK_CHAR) || (c == ControlChar.COLUMN_BREAK_CHAR))
                 continue;
 

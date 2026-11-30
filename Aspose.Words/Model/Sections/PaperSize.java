@@ -6,97 +6,92 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies paper size.
-/// </summary>
+/**
+ * Specifies paper size.
+ */
 public /*enum*/ final class PaperSize
 {
     private PaperSize(){}
     
-    /// <summary>
-    /// 297 x 420 mm.
-    /// </summary>
-    /// <javaName>A3</javaName>
+    /**
+     * 297 x 420 mm.
+     */
     public static final int A3 = 0;
-    /// <summary>
-    /// 210 x 297 mm.
-    /// </summary>
-    /// <javaName>A4</javaName>
+    /**
+     * 210 x 297 mm.
+     */
     public static final int A4 = 1;
-    /// <summary>
-    /// 148 x 210 mm.
-    /// </summary>
-    /// <javaName>A5</javaName>
+    /**
+     * 148 x 210 mm.
+     */
     public static final int A5 = 2;
-    /// <summary>
-    /// 250 x 353 mm.
-    /// </summary>
-    /// <javaName>B4</javaName>
+    /**
+     * 250 x 353 mm.
+     */
     public static final int B4 = 3;
-    /// <summary>
-    /// 176 x 250 mm.
-    /// </summary>
-    /// <javaName>B5</javaName>
+    /**
+     * 176 x 250 mm.
+     */
     public static final int B5 = 4;
-    /// <summary>
-    /// 7.25 x 10.5 inches.
-    /// </summary>
+    /**
+     * 7.25 x 10.5 inches.
+     */
     public static final int EXECUTIVE = 5;
-    /// <summary>
-    /// 8.5 x 13 inches.
-    /// </summary>
+    /**
+     * 8.5 x 13 inches.
+     */
     public static final int FOLIO = 6;
-    /// <summary>
-    /// 17 x 11 inches.
-    /// </summary>
+    /**
+     * 17 x 11 inches.
+     */
     public static final int LEDGER = 7;
-    /// <summary>
-    /// 8.5 x 14 inches.
-    /// </summary>
+    /**
+     * 8.5 x 14 inches.
+     */
     public static final int LEGAL = 8;
-    /// <summary>
-    /// 8.5 x 11 inches.
-    /// </summary>
+    /**
+     * 8.5 x 11 inches.
+     */
     public static final int LETTER = 9;
-    /// <summary>
-    /// 110 x 220 mm.
-    /// </summary>
+    /**
+     * 110 x 220 mm.
+     */
     public static final int ENVELOPE_DL = 10;
-    /// <summary>
-    /// 8.47 x 10.83 inches.
-    /// </summary>
+    /**
+     * 8.47 x 10.83 inches.
+     */
     public static final int QUARTO = 11;
-    /// <summary>
-    /// 8.5 x 5.5 inches.
-    /// </summary>
+    /**
+     * 8.5 x 5.5 inches.
+     */
     public static final int STATEMENT = 12;
-    /// <summary>
-    /// 11 x 17 inches.
-    /// </summary>
+    /**
+     * 11 x 17 inches.
+     */
     public static final int TABLOID = 13;
-    /// <summary>
-    /// 10 x 14 inches.
-    /// </summary>
+    /**
+     * 10 x 14 inches.
+     */
     public static final int PAPER_10_X_14 = 14;
-    /// <summary>
-    /// 11 x 17 inches.
-    /// </summary>
+    /**
+     * 11 x 17 inches.
+     */
     public static final int PAPER_11_X_17 = 15;
-    /// <summary>
-    /// 4.125 x 9.5 inches.
-    /// </summary>
+    /**
+     * 4.125 x 9.5 inches.
+     */
     public static final int NUMBER_10_ENVELOPE = 16;
-    /// <summary>
-    /// 257 x 364 mm.
-    /// </summary>
+    /**
+     * 257 x 364 mm.
+     */
     public static final int JIS_B_4 = 17;
-    /// <summary>
-    /// 182 x 257 mm.
-    /// </summary>
+    /**
+     * 182 x 257 mm.
+     */
     public static final int JIS_B_5 = 18;
-    /// <summary>
-    /// Custom paper size.
-    /// </summary>
+    /**
+     * Custom paper size.
+     */
     public static final int CUSTOM = 19;
     
     /// <summary>

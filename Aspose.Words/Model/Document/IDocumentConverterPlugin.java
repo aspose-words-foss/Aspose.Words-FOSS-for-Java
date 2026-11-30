@@ -8,9 +8,9 @@ package com.aspose.words;
 import com.aspose.ms.System.IO.Stream;
 
 
-/// <summary>
-/// Defines an interface for external converter plugin.
-/// </summary>
+/**
+ * Defines an interface for external converter plugin.
+ */
 public interface IDocumentConverterPlugin
 {
     /// <summary>
@@ -22,13 +22,14 @@ public interface IDocumentConverterPlugin
     /// <param name="saveOptions">The save options.</param>
     public void convert(java.io.InputStream inputStream, LoadOptions loadOptions, java.io.OutputStream outputStream, SaveOptions saveOptions);
 
-    /// <summary>
-    /// Converts pages from document from input stream to array of images.
-    /// </summary>
-    /// <param name="inputStream">The input stream.</param>
-    /// <param name="loadOptions">The document load options.</param>
-    /// <param name="saveOptions">The save options.</param>
-    /// <returns>Array of page images streams.</returns>
+    /**
+     * Converts pages from document from input stream to array of images.
+     *
+     * @param inputStream The input stream.
+     * @param loadOptions The document load options.
+     * @param saveOptions The save options.
+     * @return Array of page images streams.
+     */
     public java.io.OutputStream[] convertToImages(java.io.InputStream inputStream, LoadOptions loadOptions, SaveOptions saveOptions);
 }
 

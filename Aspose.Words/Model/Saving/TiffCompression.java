@@ -6,33 +6,32 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies what type of compression to apply when saving page images into a TIFF file.
-/// </summary>
+/**
+ * Specifies what type of compression to apply when saving page images into a TIFF file.
+ */
 public /*enum*/ final class TiffCompression
 {
     private TiffCompression(){}
     
-    /// <summary>
-    /// Specifies no compression.
-    /// </summary>
+    /**
+     * Specifies no compression.
+     */
     public static final int NONE = 0;
-    /// <summary>
-    /// Specifies the RLE compression scheme.
-    /// </summary>
+    /**
+     * Specifies the RLE compression scheme.
+     */
     public static final int RLE = 1;
-    /// <summary>
-    /// Specifies the LZW compression scheme.
-    /// In Java emulated by Deflate (Zip) compression.
-    /// </summary>
+    /**
+     * Specifies the LZW compression scheme. In Java emulated by Deflate (Zip) compression.
+     */
     public static final int LZW = 2;
-    /// <summary>
-    /// Specifies the CCITT3 compression scheme.
-    /// </summary>
+    /**
+     * Specifies the CCITT3 compression scheme.
+     */
     public static final int CCITT_3 = 3;
-    /// <summary>
-    /// Specifies the CCITT4 compression scheme.
-    /// </summary>
+    /**
+     * Specifies the CCITT4 compression scheme.
+     */
     public static final int CCITT_4 = 4;
     
     /// <summary>

@@ -136,7 +136,7 @@ class ListNumberState
             mNumbers[i] += delta;
         }
 
-        // WORDSNET-22207 Switch current numbers to new starting value from overridden formatting.
+        // FIX 22207 - Switch current numbers to new starting value from overridden formatting.
         if ((getUsedLevels() != 0) && (newLevel != getCurrentLevel()) && (list.getOverrides().getCount() > 0))
             mNumberOverridesState.updateNumbers(list, getCurrentLevel(), newLevel);
 
@@ -144,7 +144,7 @@ class ListNumberState
         {
             for (int i = newLevel + 1; i < mNumbers.length; i++)
             {
-                // WORDSNET-16207 It seems Word gets RestartAfterLevel value from ListLevel
+                // FIX 16207. It seems Word gets RestartAfterLevel value from ListLevel
                 // but not from override settings for a list level.
                 if (getRestartAfterLevel(i) < newLevel)
                     continue;
@@ -168,7 +168,7 @@ class ListNumberState
 
     private int getNumberDeltaForMissingLabels(int restartAfterLevel, int currentLevel)
     {
-        // WORDSNET-6402 MS Word applies sequential numeration when level has 'RestartAfter' property explicitly set 'off'
+        // FIX 6402. MS Word applies sequential numeration when level has 'RestartAfter' property explicitly set 'off'
         // or no any levels of this list were used.
         if (getUsedLevels() == 0)
             return 1;
@@ -178,7 +178,7 @@ class ListNumberState
 
         for (int j = restartAfterLevel + 1; j < currentLevel; j++)
         {
-            // WORDSNET-24444 Skip counter increment when there is a label with level between "lvlRestart" and current level.
+            // FIX 24444. Skip counter increment when there is a label with level between "lvlRestart" and current level.
             if (BitUtil.isSetInt32(getUsedLevels(), 1 << j))
                 return 0;
         }

@@ -23,10 +23,16 @@ import com.aspose.ms.System.msString;
 // user selected signature DigitalSiagnture.ImageBytes in case signature line is valid or
 // some picture that indicates that signature line is invalid.
 
-/// <summary>
-/// Provides access to signature line properties.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-digital-signatures/">Work with Digital Signatures</a> documentation article.</para>
-/// </summary>
+/**
+ * Provides access to signature line properties.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-digital-signatures/">
+ * Work with Digital Signatures
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class SignatureLine
 {
     SignatureLine(Shape parent)
@@ -51,15 +57,21 @@ public class SignatureLine
     {
     }
 
-    /// <summary>
-    /// Gets or sets suggested signer of the signature line.
-    /// Default value for this property is <b>empty string</b><ms> (<see cref="string.Empty"/>)</ms>.
-    /// </summary>
+    /**
+     * Gets suggested signer of the signature line. Default value for this property is <b>empty string</b>.
+     *
+     * @return Suggested signer of the signature line.
+     */
     public String getSigner()
     {
         String result = (String)mParent.getDirectShapeAttrInternal(ShapeAttr.SIG_SETUP_SUGG_SIGNER);
         return (result != null) ? result : "";
     }
+    /**
+     * Sets suggested signer of the signature line. Default value for this property is <b>empty string</b>.
+     *
+     * @param value Suggested signer of the signature line.
+     */
     public void setSigner(String value)
     {
         if (!msString.equals(getSigner(), value))
@@ -72,15 +84,21 @@ public class SignatureLine
         }
     }
 
-    /// <summary>
-    /// Gets or sets suggested signer's title (for example, Manager).
-    /// Default value for this property is <b>empty string</b><ms> (<see cref="string.Empty"/>)</ms>.
-    /// </summary>
+    /**
+     * Gets suggested signer's title (for example, Manager). Default value for this property is <b>empty string</b>.
+     *
+     * @return Suggested signer's title (for example, Manager).
+     */
     public String getSignerTitle()
     {
         String result = (String)mParent.getDirectShapeAttrInternal(ShapeAttr.SIG_SETUP_SUGG_SIGNER_2);
         return (result != null) ? result : "";
     }
+    /**
+     * Sets suggested signer's title (for example, Manager). Default value for this property is <b>empty string</b>.
+     *
+     * @param value Suggested signer's title (for example, Manager).
+     */
     public void setSignerTitle(String value)
     {
         if (!msString.equals(getSignerTitle(), value))
@@ -93,15 +111,21 @@ public class SignatureLine
         }
     }
 
-    /// <summary>
-    /// Gets or sets suggested signer's e-mail address.
-    /// Default value for this property is <b>empty string</b><ms> (<see cref="string.Empty"/>)</ms>.
-    /// </summary>
+    /**
+     * Gets suggested signer's e-mail address. Default value for this property is <b>empty string</b>.
+     *
+     * @return Suggested signer's e-mail address.
+     */
     public String getEmail()
     {
         String result = (String)mParent.getDirectShapeAttrInternal(ShapeAttr.SIG_SETUP_SUGG_SIGNER_EMAIL);
         return (result != null) ? result : "";
     }
+    /**
+     * Sets suggested signer's e-mail address. Default value for this property is <b>empty string</b>.
+     *
+     * @param value Suggested signer's e-mail address.
+     */
     public void setEmail(String value)
     {
         if (StringUtil.hasChars(value))
@@ -110,11 +134,17 @@ public class SignatureLine
             mParent.removeShapeAttrInternal(ShapeAttr.SIG_SETUP_SUGG_SIGNER_EMAIL);
     }
 
-    /// <summary>
-    /// Gets or sets a value indicating that default instructions is shown in the Sign dialog.
-    /// Default value for this property is <c>true</c>.
-    /// </summary>
+    /**
+     * Gets a value indicating that default instructions is shown in the Sign dialog. Default value for this property is {@code true}.
+     *
+     * @return A value indicating that default instructions is shown in the Sign dialog.
+     */
     public boolean getDefaultInstructions() { return !(/*boolean*/Boolean)mParent.fetchShapeAttrInternal(ShapeAttr.SIG_SETUP_SIGN_INST_SET); }
+    /**
+     * Sets a value indicating that default instructions is shown in the Sign dialog. Default value for this property is {@code true}.
+     *
+     * @param value A value indicating that default instructions is shown in the Sign dialog.
+     */
     public void setDefaultInstructions(boolean value)
     {
         mParent.setShapeAttrInternal(ShapeAttr.SIG_SETUP_SIGN_INST_SET, !value);
@@ -122,16 +152,21 @@ public class SignatureLine
             mParent.removeShapeAttrInternal(ShapeAttr.SIG_SETUP_SIGN_INST);
     }
 
-    /// <summary>
-    /// Gets or sets instructions to the signer that are displayed on signing the signature line.
-    /// This property is ignored if <see cref="DefaultInstructions"/> is set.
-    /// Default value for this property is <b>empty string</b><ms> (<see cref="string.Empty"/>)</ms>.
-    /// </summary>
+    /**
+     * Gets instructions to the signer that are displayed on signing the signature line. This property is ignored if {@link com.aspose.words.SignatureLine#getDefaultInstructions()} / {@link com.aspose.words.SignatureLine#setDefaultInstructions(boolean)} is set. Default value for this property is <b>empty string</b>.
+     *
+     * @return Instructions to the signer that are displayed on signing the signature line.
+     */
     public String getInstructions()
     {
         String result = (String)mParent.getDirectShapeAttrInternal(ShapeAttr.SIG_SETUP_SIGN_INST);
         return (result != null) ? result : "";
     }
+    /**
+     * Sets instructions to the signer that are displayed on signing the signature line. This property is ignored if {@link com.aspose.words.SignatureLine#getDefaultInstructions()} / {@link com.aspose.words.SignatureLine#setDefaultInstructions(boolean)} is set. Default value for this property is <b>empty string</b>.
+     *
+     * @param value Instructions to the signer that are displayed on signing the signature line.
+     */
     public void setInstructions(String value)
     {
         if (StringUtil.hasChars(value))
@@ -140,18 +175,30 @@ public class SignatureLine
             mParent.removeShapeAttrInternal(ShapeAttr.SIG_SETUP_SIGN_INST);
     }
 
-    /// <summary>
-    /// Gets or sets a value indicating that the signer can add comments in the Sign dialog.
-    /// Default value for this property is <c>false</c>.
-    /// </summary>
+    /**
+     * Gets a value indicating that the signer can add comments in the Sign dialog. Default value for this property is {@code false}.
+     *
+     * @return A value indicating that the signer can add comments in the Sign dialog.
+     */
     public boolean getAllowComments() { return (/*boolean*/Boolean)mParent.fetchShapeAttrInternal(ShapeAttr.SIG_SETUP_ALLOW_COMMENTS); }
+    /**
+     * Sets a value indicating that the signer can add comments in the Sign dialog. Default value for this property is {@code false}.
+     *
+     * @param value A value indicating that the signer can add comments in the Sign dialog.
+     */
     public void setAllowComments(boolean value) { mParent.setShapeAttrInternal(ShapeAttr.SIG_SETUP_ALLOW_COMMENTS, value); }
 
-    /// <summary>
-    /// Gets or sets a value indicating that sign date is shown in the signature line.
-    /// Default value for this property is <c>true</c>.
-    /// </summary>
+    /**
+     * Gets a value indicating that sign date is shown in the signature line. Default value for this property is {@code true}.
+     *
+     * @return A value indicating that sign date is shown in the signature line.
+     */
     public boolean getShowDate() { return (/*boolean*/Boolean)mParent.fetchShapeAttrInternal(ShapeAttr.SIG_SETUP_SHOW_SIGN_DATE); }
+    /**
+     * Sets a value indicating that sign date is shown in the signature line. Default value for this property is {@code true}.
+     *
+     * @param value A value indicating that sign date is shown in the signature line.
+     */
     public void setShowDate(boolean value) { mParent.setShapeAttrInternal(ShapeAttr.SIG_SETUP_SHOW_SIGN_DATE, value); }
 
     /// <summary>
@@ -168,6 +215,14 @@ public class SignatureLine
         return new Guid(sigSetupId);
     }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets identifier for this signature line.
+	 * <p>
+	 * This identifier can be associated with a digital signature, when signing document using {@link com.aspose.words.DigitalSignatureUtil}. This value must be unique and by default it is randomly generated new Guid.
+	 * </p>
+	 *
+	 * @return Identifier for this signature line.
+	 */
 	public java.util.UUID getId() { return Guid.toJava(getIdInternal()); }
     //JAVA: property accessor is internalized
 	void setIdInternal(Guid value)
@@ -175,6 +230,14 @@ public class SignatureLine
         mParent.setShapeAttrInternal(ShapeAttr.SIG_SETUP_ID, value.toString("B").toUpperCase());
     }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Sets identifier for this signature line.
+	 * <p>
+	 * This identifier can be associated with a digital signature, when signing document using {@link com.aspose.words.DigitalSignatureUtil}. This value must be unique and by default it is randomly generated new Guid.
+	 * </p>
+	 *
+	 * @param value Identifier for this signature line.
+	 */
 	public void setId(java.util.UUID value) { setIdInternal(Guid.fromJava(value)); }
 
     /// <summary>
@@ -197,6 +260,27 @@ public class SignatureLine
         return new Guid(sigSetupProvId);
     }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets signature provider identifier for this signature line. Default value is "{00000000-0000-0000-0000-000000000000}".
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * The cryptographic service provider (CSP) is an independent software module that actually performs cryptography algorithms for authentication, encoding, and encryption. MS Office reserves the value of {00000000-0000-0000-0000-000000000000} for its default signature provider.
+	 * </p>
+	 * <p>
+	 * The GUID of the additionally installed provider should be obtained from the documentation shipped with the provider.
+	 * </p>
+	 * <p>
+	 * In addition, all the installed cryptographic providers are enumerated in windows registry. It can be found in the following path: HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider. There is a key name "CP Service UUID" which corresponds to a GUID of signature provider.
+	 * </p>
+	 * </p>
+	 *
+	 * @return Signature provider identifier for this signature line.
+	 */
 	public java.util.UUID getProviderId() { return Guid.toJava(getProviderIdInternal()); }
     //JAVA: property accessor is internalized
 	void setProviderIdInternal(Guid value)
@@ -204,6 +288,27 @@ public class SignatureLine
         mParent.setShapeAttrInternal(ShapeAttr.SIG_SETUP_PROV_ID, value.toString("B").toUpperCase());
     }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Sets signature provider identifier for this signature line. Default value is "{00000000-0000-0000-0000-000000000000}".
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * The cryptographic service provider (CSP) is an independent software module that actually performs cryptography algorithms for authentication, encoding, and encryption. MS Office reserves the value of {00000000-0000-0000-0000-000000000000} for its default signature provider.
+	 * </p>
+	 * <p>
+	 * The GUID of the additionally installed provider should be obtained from the documentation shipped with the provider.
+	 * </p>
+	 * <p>
+	 * In addition, all the installed cryptographic providers are enumerated in windows registry. It can be found in the following path: HKLM\SOFTWARE\Microsoft\Cryptography\Defaults\Provider. There is a key name "CP Service UUID" which corresponds to a GUID of signature provider.
+	 * </p>
+	 * </p>
+	 *
+	 * @param value Signature provider identifier for this signature line.
+	 */
 	public void setProviderId(java.util.UUID value) { setProviderIdInternal(Guid.fromJava(value)); }
 
     /// <summary>
@@ -224,14 +329,18 @@ public class SignatureLine
         return doc.getDigitalSignatures().getBySetupId(setupId);
     }
 
-    /// <summary>
-    /// Indicates that signature line is signed by digital signature.
-    /// </summary>
+    /**
+     * Indicates that signature line is signed by digital signature.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isSigned() { return getDigitalSignature() != null; }
 
-    /// <summary>
-    /// Indicates that signature line is signed by digital signature and this digital signature is valid.
-    /// </summary>
+    /**
+     * Indicates that signature line is signed by digital signature and this digital signature is valid.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isValid() { return isSigned() && getDigitalSignature().isValid(); }
 
     /// <summary>

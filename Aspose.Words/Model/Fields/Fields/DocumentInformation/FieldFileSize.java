@@ -10,15 +10,29 @@ import com.aspose.ms.System.IO.FileInfo;
 import com.aspose.MathUtil;
 
 
-/// <summary>
-/// Implements the FILESIZE field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>Retrieves the size of the current document's file or 0 if the size cannot be determined.</p>
-/// <p>In the current implementation, uses the <see cref="Document.OriginalFileName"/> property to retrieve
-/// the file name used to determine the file size.</p>
-/// </remarks>
+/**
+ * Implements the FILESIZE field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Retrieves the size of the current document's file or 0 if the size cannot be determined.
+ * </p>
+ * <p>
+ * In the current implementation, uses the {@link com.aspose.words.Document#getOriginalFileName()} property to retrieve the file name used to determine the file size.
+ * </p>
+ * </p>
+ */
 public class FieldFileSize extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ FieldUpdateAction updateCore()
@@ -55,18 +69,36 @@ public class FieldFileSize extends Field implements IFieldCodeTokenInfoProvider
         return new Int32Constant(fileSize);
     }
 
-    /// <summary>
-    /// Gets or sets whether to display the file size in kilobytes.
-    /// </summary>
+    /**
+     * Gets whether to display the file size in kilobytes.
+     *
+     * @return Whether to display the file size in kilobytes.
+     */
     public boolean isInKilobytes() { return getFieldCodeCache().hasSwitch(IS_IN_KILOBYTES_SWITCH); }
+    /**
+     * Sets whether to display the file size in kilobytes.
+     *
+     * @param value Whether to display the file size in kilobytes.
+     */
     public void isInKilobytes(boolean value) throws Exception { getFieldCodeCache().setSwitch(IS_IN_KILOBYTES_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to display the file size in megabytes.
-    /// </summary>
+    /**
+     * Gets whether to display the file size in megabytes.
+     *
+     * @return Whether to display the file size in megabytes.
+     */
     public boolean isInMegabytes() { return getFieldCodeCache().hasSwitch(IS_IN_MEGABYTES_SWITCH); }
+    /**
+     * Sets whether to display the file size in megabytes.
+     *
+     * @param value Whether to display the file size in megabytes.
+     */
     public void isInMegabytes(boolean value) throws Exception { getFieldCodeCache().setSwitch(IS_IN_MEGABYTES_SWITCH, value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

@@ -7,30 +7,32 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies how Microsoft Word will report errors detected during mail merge.
-/// </summary>
-/// <seealso cref="MailMergeSettings.CheckErrors"/>
+/**
+ * Specifies how Microsoft Word will report errors detected during mail merge.
+ *
+ * @see com.aspose.words.MailMergeSettings#getCheckErrors()
+ * @see com.aspose.words.MailMergeSettings#setCheckErrors(int)
+ */
 public /*enum*/ final class MailMergeCheckErrors
 {
     private MailMergeCheckErrors(){}
     
-    /// <summary>
-    /// Simulate the merge and report errors in a new document.
-    /// </summary>
+    /**
+     * Simulate the merge and report errors in a new document.
+     */
     public static final int SIMULATE = 1;
-    /// <summary>
-    /// Complete the merge and pause to report errors.
-    /// </summary>
+    /**
+     * Complete the merge and pause to report errors.
+     */
     public static final int PAUSE_ON_ERROR = 2;
-    /// <summary>
-    /// Complete the merge and report errors in a new document.
-    /// </summary>
+    /**
+     * Complete the merge and report errors in a new document.
+     */
     public static final int COLLECT_ERRORS = 3;
 
-    /// <summary>
-    /// Equals to the <see cref="PauseOnError"/> value.
-    /// </summary>
+    /**
+     * Equals to the {@link com.aspose.words.MailMergeCheckErrors#PAUSE_ON_ERROR} value.
+     */
     public static final int DEFAULT = PAUSE_ON_ERROR;
     
     /// <summary>

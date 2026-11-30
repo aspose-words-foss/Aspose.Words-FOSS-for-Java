@@ -99,7 +99,7 @@ class CustomXmlValidator
     /// </summary>
     private void validateCustomXmlContent(Document doc) throws Exception
     {
-        // WORDSNET-9970 Check, that specified XML is well formed (XML, which adheres to the XML standard). otherwise
+        // FIX 9970 - Check, that specified XML is well formed (XML, which adheres to the XML standard). otherwise
         // output document can not be opened by the Word.  
         for(int i = doc.getCustomXmlParts().getCount() - 1; i >= 0; --i)
         {

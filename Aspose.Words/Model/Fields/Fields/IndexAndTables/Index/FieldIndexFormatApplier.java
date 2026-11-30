@@ -7,7 +7,7 @@ package com.aspose.words;
 
 import java.util.Map;
 import com.aspose.ms.System.msArray;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /*static*/ class FieldIndexFormatApplier
@@ -260,7 +260,7 @@ import java.util.HashMap;
     /*JAVA-added private static Initializer*/
     private static Map<Integer, FieldIndexFormatApplier.FieldIndexFormatDefinition> G_DEFINITIONSInitializer()
     {
-        Map<Integer, FieldIndexFormatApplier.FieldIndexFormatDefinition> G_DEFINITIONS = new HashMap<Integer, FieldIndexFormatApplier.FieldIndexFormatDefinition>();
+        Map<Integer, FieldIndexFormatApplier.FieldIndexFormatDefinition> G_DEFINITIONS = new LinkedHashMap<Integer, FieldIndexFormatApplier.FieldIndexFormatDefinition>();
     	{
         	G_DEFINITIONS.put( FieldIndexFormat.CLASSIC, defineClassicFormat());
         	G_DEFINITIONS.put( FieldIndexFormat.FANCY, defineFancyFormat());
@@ -277,7 +277,7 @@ import java.util.HashMap;
     {
         FieldIndexFormatDefinition()
         {
-            mStyles = new HashMap<Integer, FieldIndexFormatApplier.FieldIndexFormatStyleDefinition>();
+            mStyles = new LinkedHashMap<Integer, FieldIndexFormatApplier.FieldIndexFormatStyleDefinition>();
             getStyles().put(StyleIdentifier.INDEX_HEADING, new FieldIndexFormatStyleDefinition());
             for (int i = (int)StyleIdentifier.INDEX_1; i <= (int)StyleIdentifier.INDEX_9; i++)
                 getStyles().put((/*StyleIdentifier*/int)i, new FieldIndexFormatStyleDefinition());

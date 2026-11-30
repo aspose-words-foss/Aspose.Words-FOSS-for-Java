@@ -242,7 +242,7 @@ class NodeCopier extends NodeTraverser
 
     /// <summary>
     /// Copies (clones and inserts) nodes from a source range to some point in the document, replacing fields with the field results.
-    /// WORDSNET-6913 Preserves field codes of FWR-fields if their removal is not forced.
+    /// FIX 6913: Preserves field codes of FWR-fields if their removal is not forced.
     /// </summary>
     /// <param name="sourceRange">A node range to copy nodes from.</param>
     /// <param name="referenceNode">A node in the document before which the cloned nodes will be inserted.</param>
@@ -299,7 +299,7 @@ class NodeCopier extends NodeTraverser
 
     /// <summary>
     /// Copies (clones and inserts) nodes from a source range to some point in the document, replacing fields with the field results.
-    /// WORDSNET-6913 Preserves field codes of FWR-fields if their removal is not forced.
+    /// FIX 6913: Preserves field codes of FWR-fields if their removal is not forced.
     /// </summary>
     /// <param name="sourceRange">A node range to copy nodes from.</param>
     /// <param name="referenceNode">A node in the document before which the cloned nodes will be inserted.</param>
@@ -774,7 +774,7 @@ class NodeCopier extends NodeTraverser
 
         mBuilder.moveTo(mReferenceNode);
 
-        // WORDSNET-16519 Workaround. The DocumentBuilder.InsertParagraph loses ParagraphBreakRunPr.
+        // WORDSNET-16519: Workaround. The DocumentBuilder.InsertParagraph loses ParagraphBreakRunPr.
         RunPr currentParaBreakPr = AttrCollectionExtension.deepClone(mBuilder.getCurrentParagraph().getParagraphBreakRunPr());
         mBuilder.insertParagraph();
         mBuilder.getCurrentParagraph().setParagraphBreakRunPr(currentParaBreakPr);
@@ -965,7 +965,7 @@ class NodeCopier extends NodeTraverser
     {
         while ((referenceNode != null) && (referenceNode.getNodeLevel() != sourceNode.getNodeLevel()))
         {
-            // WORDSNET-24236 Place SDT ranges to appropriate parent.
+            // FIX 24236. Place SDT ranges to appropriate parent.
             if ((sourceNode.getNodeLevel() == NodeLevel.OTHER) && referenceNode.getParentNode().canInsert(sourceNode))
                 return referenceNode;
 

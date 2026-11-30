@@ -24,7 +24,7 @@ import com.aspose.ms.System.msArray;
 public class TestStyleList extends UnifiedTestsBase
 {
     /// <summary>
-    /// WORDSNET-1568 The problem was that DOCX and WordML do not store copies of list formatting 
+    /// Defect 1568 (fixed) - The problem was that DOCX and WordML do not store copies of list formatting 
     /// in the list, which is a style reference. They only store list formatting in the list, which is a 
     /// list style definition. Modified attribute resolution so we retrieve the list which is a list style definition. 
     /// 
@@ -155,7 +155,7 @@ public class TestStyleList extends UnifiedTestsBase
         msAssert.areEqual(1, dstPara.getListFormat().getList().getListId());
         msAssert.areEqual(0x7C8F5509, dstPara.getListFormat().getList().getListDefId());
 
-        // WORDSNET-14587 Do not create new style, if such style already exists in destination.
+        // FIX 14587 Do not create new style, if such style already exists in destination.
         msAssert.isNull(dstDoc.getStyles().getByName("Normal_0", false));
         msAssert.isNull(dstDoc.getStyles().getByName("1 / a / i_0", false));
 

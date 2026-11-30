@@ -17,10 +17,16 @@ import java.util.Arrays;
 import com.aspose.StringToObjDictionary;
 
 
-/// <summary>
-/// Represents chart series properties.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents chart series properties.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cloneable
 {
     /// <summary>
@@ -40,19 +46,18 @@ public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cl
         mChart = chart;
     }
 
-    /// <summary>
-    /// Adds the specified X value to the chart series. If the series supports Y values and bubble sizes, they will
-    /// be empty for the X value.
-    /// </summary>
+    /**
+     * Adds the specified X value to the chart series. If the series supports Y values and bubble sizes, they will be empty for the X value.
+     */
     public void add(ChartXValue xValue)
     {
         ensureAddingValuesSupported();
         getDataProvider().addValue(xValue, null, DEFAULT_BUBBLE_SIZE);
     }
 
-    /// <summary>
-    /// Adds the specified X and Y values to the chart series.
-    /// </summary>
+    /**
+     * Adds the specified X and Y values to the chart series.
+     */
     public void add(ChartXValue xValue, ChartYValue yValue)
     {
         ensureAddingValuesSupported();
@@ -63,9 +68,9 @@ public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cl
         getDataProvider().addValue(xValue, yValue, DEFAULT_BUBBLE_SIZE);
     }
 
-    /// <summary>
-    /// Adds the specified X value, Y value and bubble size to the chart series.
-    /// </summary>
+    /**
+     * Adds the specified X value, Y value and bubble size to the chart series.
+     */
     public void add(ChartXValue xValue, ChartYValue yValue, double bubbleSize)
     {
         ensureAddingValuesSupported();
@@ -79,27 +84,34 @@ public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cl
         getDataProvider().addValue(xValue, yValue, bubbleSize);
     }
 
-    /// <summary>
-    /// Inserts the specified X value into the chart series at the specified index. If the series supports Y values
-    /// and bubble sizes, they will be empty for the X value.
-    /// </summary>
-    /// <remarks>
-    /// The corresponding data point with default formatting will be inserted into the data point collection. And,
-    /// if data labels are displayed, the corresponding data label with default formatting will be inserted too.
-    /// </remarks>
+    /**
+     * Inserts the specified X value into the chart series at the specified index. If the series supports Y values and bubble sizes, they will be empty for the X value.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The corresponding data point with default formatting will be inserted into the data point collection. And, if data labels are displayed, the corresponding data label with default formatting will be inserted too.
+     * </p>
+     */
     public void insert(int index, ChartXValue xValue)
     {
         ensureAddingValuesSupported();
         insertCore(index, xValue, null, DEFAULT_BUBBLE_SIZE);
     }
 
-    /// <summary>
-    /// Inserts the specified X and Y values into the chart series at the specified index.
-    /// </summary>
-    /// <remarks>
-    /// The corresponding data point with default formatting will be inserted into the data point collection. And,
-    /// if data labels are displayed, the corresponding data label with default formatting will be inserted too.
-    /// </remarks>
+    /**
+     * Inserts the specified X and Y values into the chart series at the specified index.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The corresponding data point with default formatting will be inserted into the data point collection. And, if data labels are displayed, the corresponding data label with default formatting will be inserted too.
+     * </p>
+     */
     public void insert(int index, ChartXValue xValue, ChartYValue yValue)
     {
         ensureAddingValuesSupported();
@@ -110,13 +122,17 @@ public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cl
         insertCore(index, xValue, yValue, DEFAULT_BUBBLE_SIZE);
     }
 
-    /// <summary>
-    /// Inserts the specified X value, Y value and bubble size into the chart series at the specified index.
-    /// </summary>
-    /// <remarks>
-    /// The corresponding data point with default formatting will be inserted into the data point collection. And,
-    /// if data labels are displayed, the corresponding data label with default formatting will be inserted too.
-    /// </remarks>
+    /**
+     * Inserts the specified X value, Y value and bubble size into the chart series at the specified index.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The corresponding data point with default formatting will be inserted into the data point collection. And, if data labels are displayed, the corresponding data label with default formatting will be inserted too.
+     * </p>
+     */
     public void insert(int index, ChartXValue xValue, ChartYValue yValue, double bubbleSize)
     {
         ensureAddingValuesSupported();
@@ -130,10 +146,9 @@ public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cl
         insertCore(index, xValue, yValue, bubbleSize);
     }
 
-    /// <summary>
-    /// Removes the X value, Y value, and bubble size, if supported, from the chart series at the specified index.
-    /// The corresponding data point and data label are also removed.
-    /// </summary>
+    /**
+     * Removes the X value, Y value, and bubble size, if supported, from the chart series at the specified index. The corresponding data point and data label are also removed.
+     */
     public void remove(int index)
     {
         if ((index < 0) || (index >= getDataProvider().getValueCount()))
@@ -142,9 +157,9 @@ public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cl
         getDataProvider().removeValue(index);
     }
 
-    /// <summary>
-    /// Removes all data values from the chart series. Format of all individual data points and data labels is cleared.
-    /// </summary>
+    /**
+     * Removes all data values from the chart series. Format of all individual data points and data labels is cleared.
+     */
     public void clear()
     {
         clearValues();
@@ -153,17 +168,17 @@ public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cl
         getDataLabels().clearFormat();
     }
 
-    /// <summary>
-    /// Removes all data values from the chart series with preserving the format of the data points and data labels.
-    /// </summary>
+    /**
+     * Removes all data values from the chart series with preserving the format of the data points and data labels.
+     */
     public void clearValues()
     {
         getDataProvider().removeAllValues();
     }
 
-    /// <summary>
-    /// Copies default data point format from the data point with the specified index.
-    /// </summary>
+    /**
+     * Copies default data point format from the data point with the specified index.
+     */
     public void copyFormatFrom(int dataPointIndex)
     {
         // The upper bound of the index is currently not checked because we cannot calculate DataPoints.Count
@@ -425,43 +440,72 @@ public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cl
     }
 
     //>>>>>>>> #region  IChartDataPoint implementation
-    /// <summary>
-    /// Specifies the amount the data point shall be moved from the center of the pie.
-    /// Can be negative, negative means that property is not set and no explosion should be applied.
-    /// Applies only to Pie charts.
-    /// </summary>
+    /**
+     * Specifies the amount the data point shall be moved from the center of the pie. Can be negative, negative means that property is not set and no explosion should be applied. Applies only to Pie charts.
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getExplosion() { return getDefaultDataPoint().getExplosion(); }
+    /**
+     * Specifies the amount the data point shall be moved from the center of the pie. Can be negative, negative means that property is not set and no explosion should be applied. Applies only to Pie charts.
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setExplosion(int value) { getDefaultDataPoint().setExplosion(value); }
 
-    /// <summary>
-    /// Specifies whether the parent element shall inverts its colors if the value is negative.
-    /// </summary>
+    /**
+     * Specifies whether the parent element shall inverts its colors if the value is negative.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getInvertIfNegative() { return getDefaultDataPoint().getInvertIfNegative(); }
+    /**
+     * Specifies whether the parent element shall inverts its colors if the value is negative.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setInvertIfNegative(boolean value) { getDefaultDataPoint().setInvertIfNegative(value); }
 
-    /// <summary>
-    /// Specifies a data marker. Marker is automatically created when requested.
-    /// </summary>
+    /**
+     * Specifies a data marker. Marker is automatically created when requested.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartMarker} value.
+     */
     public ChartMarker getMarker() { return getDefaultDataPoint().getMarker(); }
 
-    /// <summary>
-    /// Specifies whether the bubbles in Bubble chart should have a 3-D effect applied to them.
-    /// </summary>
+    /**
+     * Specifies whether the bubbles in Bubble chart should have a 3-D effect applied to them.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getBubble3D() { return getDefaultDataPoint().getBubble3D(); }
+    /**
+     * Specifies whether the bubbles in Bubble chart should have a 3-D effect applied to them.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setBubble3D(boolean value) { getDefaultDataPoint().setBubble3D(value); }
 
     //<<<<<<<< #endregion 
 
-    /// <summary>
-    /// Returns a collection of formatting objects for all data points in this series.
-    /// </summary>
+    /**
+     * Returns a collection of formatting objects for all data points in this series.
+     *
+     * @return A collection of formatting objects for all data points in this series.
+     */
     public ChartDataPointCollection getDataPoints() { return mDPtCollection; }
 
-    /// <summary>
-    /// Gets or sets the name of the series, if name is not set explicitly it is generated using index.
-    /// By default returns Series plus one based index.
-    /// </summary>
+    /**
+     * Gets the name of the series, if name is not set explicitly it is generated using index. By default returns Series plus one based index.
+     *
+     * @return The name of the series, if name is not set explicitly it is generated using index.
+     */
     public String getName() { return (getTx() == null) ? msString.format("Series{0}", (getIndex() + 1)) : getTx().getText(); }
+    /**
+     * Sets the name of the series, if name is not set explicitly it is generated using index. By default returns Series plus one based index.
+     *
+     * @param value The name of the series, if name is not set explicitly it is generated using index.
+     */
     public void setName(String value)
     {
         if (!StringUtil.hasChars(value))
@@ -478,20 +522,34 @@ public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cl
         getTx().setPlainText(value);
     }
 
-    /// <summary>
-    /// Allows to specify whether the line connecting the points on the chart shall be smoothed using Catmull-Rom splines.
-    /// </summary>
+    /**
+     * Allows to specify whether the line connecting the points on the chart shall be smoothed using Catmull-Rom splines.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getSmooth() { return mSmooth; }
+    /**
+     * Allows to specify whether the line connecting the points on the chart shall be smoothed using Catmull-Rom splines.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setSmooth(boolean value)
     {
         mSmooth = value;
         mSmoothExplicitlySet = true;
     }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether data labels are displayed for the series.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether data labels are displayed for the series.
+     *
+     * @return A flag indicating whether data labels are displayed for the series.
+     */
     public boolean hasDataLabels() { return mHasDataLabels; }
+    /**
+     * Sets a flag indicating whether data labels are displayed for the series.
+     *
+     * @param value A flag indicating whether data labels are displayed for the series.
+     */
     public void hasDataLabels(boolean value)
     {
         if (mHasDataLabels == value)
@@ -502,9 +560,11 @@ public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cl
             getChart().getChartSpace().applyChartStyle(getDataLabels());
     }
 
-    /// <summary>
-    /// Specifies the settings for the data labels for the entire series.
-    /// </summary>
+    /**
+     * Specifies the settings for the data labels for the entire series.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartDataLabelCollection} value.
+     */
     public ChartDataLabelCollection getDataLabels()
     {
         if (mDLbls == null)
@@ -514,14 +574,18 @@ public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cl
     }
     void setDataLabels(ChartDataLabelCollection value) { mDLbls = value; }
 
-    /// <summary>
-    /// Provides access to fill and line formatting of the series.
-    /// </summary>
+    /**
+     * Provides access to fill and line formatting of the series.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartFormat} value.
+     */
     public ChartFormat getFormat() { return getDefaultDataPoint().getFormat(); }
 
-    /// <summary>
-    /// Gets a legend entry for this chart series.
-    /// </summary>
+    /**
+     * Gets a legend entry for this chart series.
+     *
+     * @return A legend entry for this chart series.
+     */
     public ChartLegendEntry getLegendEntry()
     {
         DmlChartFormat dmlChartFormat = mChart.getPlotArea().getParentChartFormat();
@@ -531,9 +595,11 @@ public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cl
         return dmlChartFormat.getLegend().getLegendEntries().getSeriesLegendEntry(this);
     }
 
-    /// <summary>
-    /// Gets the type of this chart series.
-    /// </summary>
+    /**
+     * Gets the type of this chart series.
+     *
+     * @return The type of this chart series. The returned value is one of {@link com.aspose.words.ChartSeriesType} constants.
+     */
     public /*ChartSeriesType*/int getSeriesType()
     {
         switch (mChart.getChartType())
@@ -584,9 +650,11 @@ public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cl
         }
     }
 
-    /// <summary>
-    /// Gets a collection of X values for this chart series.
-    /// </summary>
+    /**
+     * Gets a collection of X values for this chart series.
+     *
+     * @return A collection of X values for this chart series.
+     */
     public ChartXValueCollection getXValues()
     {
         if (mXValues == null)
@@ -600,9 +668,11 @@ public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cl
         return mXValues;
     }
 
-    /// <summary>
-    /// Gets a collection of Y values for this chart series.
-    /// </summary>
+    /**
+     * Gets a collection of Y values for this chart series.
+     *
+     * @return A collection of Y values for this chart series.
+     */
     public ChartYValueCollection getYValues()
     {
         if (mYValues == null)
@@ -616,9 +686,11 @@ public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cl
         return mYValues;
     }
 
-    /// <summary>
-    /// Gets a collection of bubble sizes for this chart series.
-    /// </summary>
+    /**
+     * Gets a collection of bubble sizes for this chart series.
+     *
+     * @return A collection of bubble sizes for this chart series.
+     */
     public BubbleSizeCollection getBubbleSizes()
     {
         if (mBubbleSizes == null)
@@ -989,15 +1061,16 @@ public class ChartSeries implements IChartDataPoint, IDmlExtensionListSource, Cl
     DmlChartTx getTx() { return mTx; }
     void setTx(DmlChartTx value) { mTx = value; }
 
-    /// <summary>
-    /// Represents extLst: a CT_OfficeArtExtensionList ([ISO/IEC29500-1:2012] section A.4.1) element that specifies
-    /// the extension list in which all future extensions of element type ext is defined.
-    /// </summary>
-    /// <remarks>
-    /// Explicit implementation - do not need this in public.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public StringToObjDictionary<DmlExtension> /*IDmlExtensionListSource.*/getExtensions() { return mExtensions; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IDmlExtensionListSource.*/setExtensions(StringToObjDictionary<DmlExtension> value) { mExtensions = value; }
 

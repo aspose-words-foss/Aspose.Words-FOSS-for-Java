@@ -10,23 +10,32 @@ import java.util.ArrayList;
 import java.util.Iterator;
 
 
-/// <summary>
-/// Represents a contiguous area in a document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-ranges/">Working with Ranges</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>The document is represented by a tree of nodes and the nodes provide operations
-/// to work with the tree, but some operations are easier to perform if the document
-/// is treated as a contiguous sequence of text.</p>
-///
-/// <p><see cref="Range"/> is a "facade" interface that provide methods that treat the document
-/// or portions of the document as "flat" text regardless of the fact that the document
-/// nodes are stored in a tree-like object model.</p>
-///
-/// <p><see cref="Range"/> does not contain any text or nodes, it is merely a view or "window"
-/// over a fragment of a document.</p>
-///
-/// </remarks>
+/**
+ * Represents a contiguous area in a document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-ranges/">
+ * Working with Ranges
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * The document is represented by a tree of nodes and the nodes provide operations to work with the tree, but some operations are easier to perform if the document is treated as a contiguous sequence of text.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.Range} is a "facade" interface that provide methods that treat the document or portions of the document as "flat" text regardless of the fact that the document nodes are stored in a tree-like object model.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.Range} does not contain any text or nodes, it is merely a view or "window" over a fragment of a document.
+ * </p>
+ * </p>
+ */
 public class Range implements Iterable<Node>
 {
     /// <summary>
@@ -38,17 +47,28 @@ public class Range implements Iterable<Node>
         mNode = node;
     }
 
-    /// <summary>
-    /// Gets the text of the range.
-    /// </summary>
-    /// <remarks>
-    /// <p>The returned string includes all control and special characters as described in <see cref="ControlChar"/>.</p>
-    /// </remarks>
+    /**
+     * Gets the text of the range.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The returned string includes all control and special characters as described in {@link com.aspose.words.ControlChar}.
+     * </p>
+     * </p>
+     *
+     * @return The text of the range.
+     */
     public String getText() { return mNode.getText(); }
 
-    /// <summary>
-    /// Returns a <see cref="FormFields"/> collection that represents all form fields in the range.
-    /// </summary>
+    /**
+     * Returns a {@link com.aspose.words.Range#getFormFields()} collection that represents all form fields in the range.
+     *
+     * @return A {@link com.aspose.words.Range#getFormFields()} collection that represents all form fields in the range.
+     */
     public FormFieldCollection getFormFields()
     {
         if (mFormFields == null)
@@ -57,9 +77,11 @@ public class Range implements Iterable<Node>
         return mFormFields;
     }
 
-    /// <summary>
-    /// Returns a <see cref="Bookmarks"/> collection that represents all bookmarks in the range.
-    /// </summary>
+    /**
+     * Returns a {@link com.aspose.words.Range#getBookmarks()} collection that represents all bookmarks in the range.
+     *
+     * @return A {@link com.aspose.words.Range#getBookmarks()} collection that represents all bookmarks in the range.
+     */
     public BookmarkCollection getBookmarks()
     {
         if (mBookmarks == null)
@@ -68,9 +90,11 @@ public class Range implements Iterable<Node>
         return mBookmarks;
     }
 
-    /// <summary>
-    /// Returns a <see cref="Fields"/> collection that represents all fields in the range.
-    /// </summary>
+    /**
+     * Returns a {@link com.aspose.words.Range#getFields()} collection that represents all fields in the range.
+     *
+     * @return A {@link com.aspose.words.Range#getFields()} collection that represents all fields in the range.
+     */
     public FieldCollection getFields()
     {
         if (mFields == null)
@@ -79,9 +103,11 @@ public class Range implements Iterable<Node>
         return mFields;
     }
 
-    /// <summary>
-    /// Returns a <see cref="StructuredDocumentTags"/> collection that represents all structured document tags in the range.
-    /// </summary>
+    /**
+     * Returns a {@link com.aspose.words.Range#getStructuredDocumentTags()} collection that represents all structured document tags in the range.
+     *
+     * @return A {@link com.aspose.words.Range#getStructuredDocumentTags()} collection that represents all structured document tags in the range.
+     */
     public StructuredDocumentTagCollection getStructuredDocumentTags()
     {
         if (mStructuredDocumentTags == null)
@@ -90,9 +116,9 @@ public class Range implements Iterable<Node>
         return mStructuredDocumentTags;
     }
 
-    /// <summary>
-    /// Deletes all characters of the range.
-    /// </summary>
+    /**
+     * Deletes all characters of the range.
+     */
     public void delete()
     {
         // We do want to delete all content from the range.
@@ -104,36 +130,62 @@ public class Range implements Iterable<Node>
             mNode.getParentNode().removeChild(mNode);
     }
 
-    /// <summary>
-    /// Replaces all occurrences of a specified character string pattern with a replacement string.
-    /// </summary>
-    /// <remarks>
-    /// <p>The pattern will not be used as regular expression.
-    /// Please use <see cref="Replace(Regex, string)"/> if you need regular expressions.</p>
-    /// <p>Used case-insensitive comparison.</p>
-    /// <p>Method is able to process breaks in both pattern and replacement strings.</p>
-    /// You should use special meta-characters if you need to work with breaks:
-    /// <list type="bullet">
-    /// <item><b>&amp;p</b> - paragraph break</item>
-    /// <item><b>&amp;b</b> - section break</item>
-    /// <item><b>&amp;m</b> - page break</item>
-    /// <item><b>&amp;l</b> - manual line break</item>
-    /// </list>
-    /// Use method <see cref="Range.Replace(string, string, FindReplaceOptions)"/> to have more flexible customization.
-    /// </remarks>
-    /// <param name="pattern">A string to be replaced.</param>
-    /// <param name="replacement">A string to replace all occurrences of pattern.</param>
-    /// <returns>The number of replacements made.</returns>
-    /// <example>
-    /// <code>
-    /// Document doc = new Document();
-    /// DocumentBuilder builder = new DocumentBuilder(doc);
-    /// builder.Writeln("Numbers 1, 2, 3");
-    ///
-    /// // Inserts paragraph break after Numbers.
-    /// doc.Range.Replace("Numbers", "Numbers&amp;p", new FindReplaceOptions());
-    /// </code>
-    /// </example>
+    /**
+     * Replaces all occurrences of a specified character string pattern with a replacement string.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The pattern will not be used as regular expression. Please use {@link com.aspose.words.Range#replace(java.util.regex.Pattern, java.lang.String)} if you need regular expressions.
+     * </p>
+     * <p>
+     * Used case-insensitive comparison.
+     * </p>
+     * <p>
+     * Method is able to process breaks in both pattern and replacement strings.
+     * </p>
+     * You should use special meta-characters if you need to work with breaks:
+     * <ul>
+     * <li>
+     * <b>&p</b> - paragraph break
+     * </li>
+     * <li>
+     * <b>&b</b> - section break
+     * </li>
+     * <li>
+     * <b>&m</b> - page break
+     * </li>
+     * <li>
+     * <b>&l</b> - manual line break
+     * </li>
+     * </ul>
+     * Use method {@link com.aspose.words.Range#replace(java.lang.String, java.lang.String, com.aspose.words.FindReplaceOptions)} to have more flexible customization.
+     * </p>
+     * <p>
+     * <strong>
+     * Examples:
+     * </strong>
+     * </p>
+     * <p>
+     * <pre>
+     * {@code
+     * Document doc = new Document();
+     * DocumentBuilder builder = new DocumentBuilder(doc);
+     * builder.Writeln("Numbers 1, 2, 3");
+     *
+     * // Inserts paragraph break after Numbers.
+     * doc.Range.Replace("Numbers", "Numbers&p", new FindReplaceOptions());
+     * }
+     * </pre>
+     * </p>
+     *
+     * @param pattern A string to be replaced.
+     * @param replacement A string to replace all occurrences of pattern.
+     * @return The number of replacements made.
+     */
     public int replace(String pattern, String replacement) throws Exception
     {
         return replace(pattern, replacement, new FindReplaceOptions());
@@ -174,41 +226,120 @@ public class Range implements Iterable<Node>
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Replaces all occurrences of a character pattern specified by a regular expression with another string.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * Replaces the whole match captured by the regular expression.
+	 * </p>
+	 * <p>
+	 * Method is able to process breaks in both pattern and replacement strings.
+	 * </p>
+	 * You should use special meta-characters if you need to work with breaks:
+	 * <ul>
+	 * <li>
+	 * <b>&p</b> - paragraph break
+	 * </li>
+	 * <li>
+	 * <b>&b</b> - section break
+	 * </li>
+	 * <li>
+	 * <b>&m</b> - page break
+	 * </li>
+	 * <li>
+	 * <b>&l</b> - manual line break
+	 * </li>
+	 * </ul>
+	 * Use method {@link com.aspose.words.Range#replace(java.util.regex.Pattern, java.lang.String, com.aspose.words.FindReplaceOptions)} to have more flexible customization.
+	 * </p>
+	 * <p>
+	 * <strong>
+	 * Examples:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <pre>
+	 * {@code
+	 * Document doc = new Document();
+	 * DocumentBuilder builder = new DocumentBuilder(doc);
+	 * builder.Writeln("a1, b2, c3");
+	 *
+	 * // Replaces each number with paragraph break.
+	 * doc.Range.Replace(new Regex(@"\d+"), "&p");
+	 * }
+	 * </pre>
+	 * </p>
+	 *
+	 * @param pattern A regular expression pattern used to find matches.
+	 * @param replacement A string to replace all occurrences of pattern.
+	 * @return The number of replacements made.
+	 */
 	public int replace(java.util.regex.Pattern pattern, String replacement) throws Exception
 	{
 		return replaceInternal(Regex.fromJava(pattern), replacement);
 	}
 
-    /// <summary>
-    /// Replaces all occurrences of a specified character string pattern with a replacement string.
-    /// </summary>
-    /// <remarks>
-    /// <p>The pattern will not be used as regular expression.
-    /// Please use <see cref="Replace(Regex, string, FindReplaceOptions)"/> if you need regular expressions.</p>
-    /// <p>Method is able to process breaks in both pattern and replacement strings.</p>
-    /// You should use special meta-characters if you need to work with breaks:
-    /// <list type="bullet">
-    /// <item><b>&amp;p</b> - paragraph break</item>
-    /// <item><b>&amp;b</b> - section break</item>
-    /// <item><b>&amp;m</b> - page break</item>
-    /// <item><b>&amp;l</b> - manual line break</item>
-    /// <item><b>&amp;&amp;</b> - &amp; character</item>
-    /// </list>
-    /// </remarks>
-    /// <param name="pattern">A string to be replaced.</param>
-    /// <param name="replacement">A string to replace all occurrences of pattern.</param>
-    /// <param name="options"><see cref="FindReplaceOptions"/> object to specify additional options.</param>
-    /// <returns>The number of replacements made.</returns>
-    /// <example>
-    /// <code>
-    /// Document doc = new Document();
-    /// DocumentBuilder builder = new DocumentBuilder(doc);
-    /// builder.Writeln("Numbers 1, 2, 3");
-    ///
-    /// // Inserts paragraph break after Numbers.
-    /// doc.Range.Replace("Numbers", "Numbers&amp;p", new FindReplaceOptions());
-    /// </code>
-    /// </example>
+    /**
+     * Replaces all occurrences of a specified character string pattern with a replacement string.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The pattern will not be used as regular expression. Please use {@link com.aspose.words.Range#replace(java.util.regex.Pattern, java.lang.String, com.aspose.words.FindReplaceOptions)} if you need regular expressions.
+     * </p>
+     * <p>
+     * Method is able to process breaks in both pattern and replacement strings.
+     * </p>
+     * You should use special meta-characters if you need to work with breaks:
+     * <ul>
+     * <li>
+     * <b>&p</b> - paragraph break
+     * </li>
+     * <li>
+     * <b>&b</b> - section break
+     * </li>
+     * <li>
+     * <b>&m</b> - page break
+     * </li>
+     * <li>
+     * <b>&l</b> - manual line break
+     * </li>
+     * <li>
+     * <b>&&</b> - & character
+     * </li>
+     * </ul>
+     * </p>
+     * <p>
+     * <strong>
+     * Examples:
+     * </strong>
+     * </p>
+     * <p>
+     * <pre>
+     * {@code
+     * Document doc = new Document();
+     * DocumentBuilder builder = new DocumentBuilder(doc);
+     * builder.Writeln("Numbers 1, 2, 3");
+     *
+     * // Inserts paragraph break after Numbers.
+     * doc.Range.Replace("Numbers", "Numbers&p", new FindReplaceOptions());
+     * }
+     * </pre>
+     * </p>
+     *
+     * @param pattern A string to be replaced.
+     * @param replacement A string to replace all occurrences of pattern.
+     * @param options {@link com.aspose.words.FindReplaceOptions} object to specify additional options.
+     * @return The number of replacements made.
+     */
     public int replace(String pattern, String replacement, FindReplaceOptions options) throws Exception
     {
         if (options.getLegacyMode())
@@ -269,44 +400,134 @@ public class Range implements Iterable<Node>
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Replaces all occurrences of a character pattern specified by a regular expression with another string.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * Replaces the whole match captured by the regular expression.
+	 * </p>
+	 * <p>
+	 * Method is able to process breaks in both pattern and replacement strings.
+	 * </p>
+	 * You should use special meta-characters if you need to work with breaks:
+	 * <ul>
+	 * <li>
+	 * <b>&p</b> - paragraph break
+	 * </li>
+	 * <li>
+	 * <b>&b</b> - section break
+	 * </li>
+	 * <li>
+	 * <b>&m</b> - page break
+	 * </li>
+	 * <li>
+	 * <b>&l</b> - manual line break
+	 * </li>
+	 * <li>
+	 * <b>&&</b> - & character
+	 * </li>
+	 * </ul>
+	 * </p>
+	 * <p>
+	 * <strong>
+	 * Examples:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <pre>
+	 * {@code
+	 * Document doc = new Document();
+	 * DocumentBuilder builder = new DocumentBuilder(doc);
+	 * builder.Writeln("a1, b2, c3");
+	 *
+	 * // Replaces each number with paragraph break.
+	 * doc.Range.Replace(new Regex(@"\d+"), "&p", new FindReplaceOptions());
+	 * }
+	 * </pre>
+	 * </p>
+	 *
+	 * @param pattern A regular expression pattern used to find matches.
+	 * @param replacement A string to replace all occurrences of pattern.
+	 * @param options {@link com.aspose.words.FindReplaceOptions} object to specify additional options.
+	 * @return The number of replacements made.
+	 */
 	public int replace(java.util.regex.Pattern pattern, String replacement,FindReplaceOptions options) throws Exception
 	{
 		return replaceInternal(Regex.fromJava(pattern), replacement, options);
 	}
 
-    /// <summary>
-    /// Updates the values of document fields in this range.
-    /// </summary>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="UpdateFields"]/*'/>
-    ///
-    /// <para>To update fields in the whole document use <see cref="Document.UpdateFields"/>.</para>
-    /// </remarks>
+    /**
+     * Updates the values of document fields in this range.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When you open, modify and then save a document, Aspose.Words does not update fields automatically, it keeps them intact. Therefore, you would usually want to call this method before saving if you have modified the document programmatically and want to make sure the proper (calculated) field values appear in the saved document.
+     * </p>
+     * <p>
+     * There is no need to update fields after executing a mail merge because mail merge is a kind of field update and automatically updates all fields in the document.
+     * </p>
+     * <p>
+     * This method does not update all field types. For the detailed list of supported field types, see the Programmers Guide.
+     * </p>
+     * <p>
+     * This method does not update fields that are related to the page layout algorithms (e.g. PAGE, PAGES, PAGEREF). In the Aspose.Words FOSS version these fields are never updated.
+     * </p>
+     * <p>
+     * To update fields in the whole document use {@link com.aspose.words.Document#updateFields()}.
+     * </p>
+     * </p>
+     */
     public void updateFields() throws Exception
     {
         FieldUpdater.updateFields(mNode);
     }
 
-    /// <summary>
-    /// Unlinks fields in this range.
-    /// </summary>
-    /// <remarks>
-    /// <para>Replaces all the fields in this range with their most recent results.</para>
-    /// <para>To unlink fields in the whole document use <see cref="Range.UnlinkFields"/>.</para>
-    /// </remarks>
+    /**
+     * Unlinks fields in this range.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Replaces all the fields in this range with their most recent results.
+     * </p>
+     * <p>
+     * To unlink fields in the whole document use {@link com.aspose.words.Range#unlinkFields()}.
+     * </p>
+     * </p>
+     */
     public void unlinkFields() throws Exception
     {
         FieldUnlinker.unlinkFields(mNode);
     }
 
-    /// <summary>
-    /// Changes field type values <see cref="FieldChar.FieldType"/> of <see cref="FieldStart"/>, <see cref="FieldSeparator"/>, <see cref="FieldEnd"/>
-    /// in this range so that they correspond to the field types contained in the field codes.
-    /// </summary>
-    /// <remarks>
-    /// <para>Use this method after document changes that affect field types.</para>
-    /// <para>To change field type values in the whole document use <see cref="Document.NormalizeFieldTypes"/>.</para>
-    /// </remarks>
+    /**
+     * Changes field type values {@link com.aspose.words.FieldChar#getFieldType()} of {@link com.aspose.words.FieldStart}, {@link com.aspose.words.FieldSeparator}, {@link com.aspose.words.FieldEnd} in this range so that they correspond to the field types contained in the field codes.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Use this method after document changes that affect field types.
+     * </p>
+     * <p>
+     * To change field type values in the whole document use {@link com.aspose.words.Document#normalizeFieldTypes()}.
+     * </p>
+     * </p>
+     */
     public void normalizeFieldTypes()
     {
         ArrayList<Field> fieldCollection = FieldExtractor.extractToCollection(mNode);
@@ -315,9 +536,9 @@ public class Range implements Iterable<Node>
           field.determineFieldType();
     }
 
-    /// <summary>
-    /// Constructs a new fully formed document that contains the range.
-    /// </summary>
+    /**
+     * Constructs a new fully formed document that contains the range.
+     */
     public Document toDocument() throws Exception
     {
         return RangeDocumentBuilder.build(this);
@@ -351,13 +572,21 @@ public class Range implements Iterable<Node>
     /// </summary>
     Node getNode() { return mNode; }
 
-    /// <summary>
-    /// Gets a collection of revisions (tracked changes) that exist in this range.
-    /// </summary>
-    /// <remarks>
-    /// <para>The returned collection is a "live" collection, which means if you remove parts of a document that contain
-    /// revisions, the deleted revisions will automatically disappear from this collection.</para>
-    /// </remarks>
+    /**
+     * Gets a collection of revisions (tracked changes) that exist in this range.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The returned collection is a "live" collection, which means if you remove parts of a document that contain revisions, the deleted revisions will automatically disappear from this collection.
+     * </p>
+     * </p>
+     *
+     * @return A collection of revisions (tracked changes) that exist in this range.
+     */
     public RevisionCollection getRevisions()
     {
         if (mRevisionsCache == null)

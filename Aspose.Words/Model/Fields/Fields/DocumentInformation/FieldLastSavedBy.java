@@ -7,14 +7,24 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Implements the LASTSAVEDBY field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Retrieves the name of the user who last modified and saved the current document, as recorded in the <b>LastModifiedBy</b>
-/// property of the built-in document properties.
-/// </remarks>
+/**
+ * Implements the LASTSAVEDBY field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Retrieves the name of the user who last modified and saved the current document, as recorded in the <b>LastModifiedBy</b> property of the built-in document properties.
+ * </p>
+ */
 public class FieldLastSavedBy extends Field
 {
     /*override*/ FieldUpdateAction updateCore()

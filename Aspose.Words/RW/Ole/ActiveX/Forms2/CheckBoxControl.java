@@ -8,13 +8,17 @@ package com.aspose.words;
 import com.aspose.NullableBool;
 
 
-/// <summary>
-/// The CheckBox control toggles a value.
-/// </summary>
-/// <remarks>
-/// It has three possible states: selected, cleared, and neither selected nor cleared,
-/// meaning a combination of on and off states.
-/// </remarks>
+/**
+ * The CheckBox control toggles a value.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * It has three possible states: selected, cleared, and neither selected nor cleared, meaning a combination of on and off states.
+ * </p>
+ */
 public class CheckBoxControl extends MorphDataControl
 {
     /// <summary>
@@ -39,16 +43,24 @@ public class CheckBoxControl extends MorphDataControl
         setCheckedInternal(checkedState);
     }
 
-    /// <summary>
-    /// Gets type of Forms 2.0 control.
-    /// </summary>
+    /**
+     * Gets type of Forms 2.0 control.
+     *
+     * @return Type of Forms 2.0 control. The returned value is one of {@link com.aspose.words.Forms2OleControlType} constants.
+     */
     public /*override*/ /*Forms2OleControlType*/int getType() { return Forms2OleControlType.CHECK_BOX; }
 
-    /// <summary>
-    /// Gets or sets a boolean value indicating either this <see cref="CheckBoxControl"/> is checked or not.
-    /// The default value is <c>false</c>.
-    /// </summary>
+    /**
+     * Gets a boolean value indicating either this {@link com.aspose.words.CheckBoxControl} is checked or not. The default value is {@code false}.
+     *
+     * @return A boolean value indicating either this {@link com.aspose.words.CheckBoxControl} is checked or not.
+     */
     public boolean getChecked() { return (OleUtil.toNullableBool(getValue()) == NullableBool.TRUE); }
+    /**
+     * Sets a boolean value indicating either this {@link com.aspose.words.CheckBoxControl} is checked or not. The default value is {@code false}.
+     *
+     * @param value A boolean value indicating either this {@link com.aspose.words.CheckBoxControl} is checked or not.
+     */
     public void setChecked(boolean value) { setValue(OleUtil.toString(value ? NullableBool.TRUE : NullableBool.FALSE)); }
 
     /// <summary>
@@ -74,9 +86,11 @@ public class CheckBoxControl extends MorphDataControl
     /*ParagraphAlign*/int getParagraphAlign() { return (/*ParagraphAlign*/Integer)Pr.fetchAttr(Forms2Attr.PARAGRAPH_ALIGN); }
     void setParagraphAlign(/*ParagraphAlign*/int value) { Pr.setAttr(Forms2Attr.PARAGRAPH_ALIGN, value); }
 
-    /// <summary>
-    /// Gets a Clsid of the embedded object.
-    /// </summary>
+    /**
+     * Gets a Clsid of the embedded object.
+     *
+     * @return A Clsid of the embedded object.
+     */
     protected /*override*/ String getClsidVirtual() { return CHECK_BOX_CONTROL_CLSID; }
 
     private /*final*/ OleSize mDefaultSize = OleSize.fromPoints(108.0, 18.0);

@@ -6,25 +6,24 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how DrawingML effects are rendered to fixed page formats.
-/// </summary>
+/**
+ * Specifies how DrawingML effects are rendered to fixed page formats.
+ */
 public /*enum*/ final class DmlEffectsRenderingMode
 {
     private DmlEffectsRenderingMode(){}
     
-    /// <summary>
-    /// Rendering of DrawingML effects are simplified.
-    /// </summary>
+    /**
+     * Rendering of DrawingML effects are simplified.
+     */
     public static final int SIMPLIFIED = 0;
-    /// <summary>
-    /// No DrawingML effects are rendered.
-    /// </summary>
+    /**
+     * No DrawingML effects are rendered.
+     */
     public static final int NONE = 1;
-    /// <summary>
-    /// DrawingML effects are rendered in fine mode which involves advanced processing.
-    /// In this mode rendering of effects gives better results but at a higher performance cost than <see cref="Simplified"/> mode.
-    /// </summary>
+    /**
+     * DrawingML effects are rendered in fine mode which involves advanced processing. In this mode rendering of effects gives better results but at a higher performance cost than {@link com.aspose.words.DmlEffectsRenderingMode#SIMPLIFIED} mode.
+     */
     public static final int FINE = 2;
     
     /// <summary>

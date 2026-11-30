@@ -6,31 +6,32 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Determines when automatic footnote or endnote numbering restarts.
-/// </summary>
-/// <seealso cref="FootnoteOptions"/>
-/// <seealso cref="EndnoteOptions"/>
+/**
+ * Determines when automatic footnote or endnote numbering restarts.
+ *
+ * @see com.aspose.words.FootnoteOptions
+ * @see com.aspose.words.EndnoteOptions
+ */
 public /*enum*/ final class FootnoteNumberingRule
 {
     private FootnoteNumberingRule(){}
     
-    /// <summary>
-    /// Numbering continuous throughout the document.
-    /// </summary>
+    /**
+     * Numbering continuous throughout the document.
+     */
     public static final int CONTINUOUS = 0;
-    /// <summary>
-    /// Numbering restarts at each section.
-    /// </summary>
+    /**
+     * Numbering restarts at each section.
+     */
     public static final int RESTART_SECTION = 1;
-    /// <summary>
-    /// Numbering restarts at each page. Valid for footnotes only.
-    /// </summary>
+    /**
+     * Numbering restarts at each page. Valid for footnotes only.
+     */
     public static final int RESTART_PAGE = 2;
 
-    /// <summary>
-    /// Equals <see cref="Continuous"/>.
-    /// </summary>
+    /**
+     * Equals {@link com.aspose.words.FootnoteNumberingRule#CONTINUOUS}.
+     */
     public static final int DEFAULT = CONTINUOUS;
     
     /// <summary>

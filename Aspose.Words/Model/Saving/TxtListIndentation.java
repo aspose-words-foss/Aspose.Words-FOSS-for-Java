@@ -8,10 +8,16 @@ package com.aspose.words;
 import com.aspose.ms.System.msString;
 import com.aspose.ArgumentUtil;
 
-/// <summary>
-/// Specifies how list levels are indented when document is exporting to <see cref="SaveFormat.Text" /> format.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/save-a-document/">Save a Document</a> documentation article.</para>
-/// </summary>
+/**
+ * Specifies how list levels are indented when document is exporting to {@link com.aspose.words.SaveFormat#TEXT} format.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/save-a-document/">
+ * Save a Document
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class TxtListIndentation
 {
     /// <summary>
@@ -25,22 +31,34 @@ public class TxtListIndentation
         return msString.newString(mCharacter, mCount * levelNumber);
     }
 
-    /// <summary>
-    /// Gets or sets how many <see cref="Character"/> to use as indentation per one list level.
-    /// The default value is 0, that means no indentation.
-    /// </summary>
+    /**
+     * Gets how many {@link com.aspose.words.TxtListIndentation#getCharacter()} / {@link com.aspose.words.TxtListIndentation#setCharacter(char)} to use as indentation per one list level. The default value is 0, that means no indentation.
+     *
+     * @return How many {@link com.aspose.words.TxtListIndentation#getCharacter()} / {@link com.aspose.words.TxtListIndentation#setCharacter(char)} to use as indentation per one list level.
+     */
     public int getCount() { return mCount; }
+    /**
+     * Sets how many {@link com.aspose.words.TxtListIndentation#getCharacter()} / {@link com.aspose.words.TxtListIndentation#setCharacter(char)} to use as indentation per one list level. The default value is 0, that means no indentation.
+     *
+     * @param value How many {@link com.aspose.words.TxtListIndentation#getCharacter()} / {@link com.aspose.words.TxtListIndentation#setCharacter(char)} to use as indentation per one list level.
+     */
     public void setCount(int value)
     {
         ArgumentUtil.checkNonNegative(value, "Count");
         mCount = value;
     }
 
-    /// <summary>
-    /// Gets or sets which character to use for indenting list levels.
-    /// The default value is '\0', that means there is no indentation.
-    /// </summary>
+    /**
+     * Gets which character to use for indenting list levels. The default value is '\0', that means there is no indentation.
+     *
+     * @return Which character to use for indenting list levels.
+     */
     public char getCharacter() { return mCharacter; }
+    /**
+     * Sets which character to use for indenting list levels. The default value is '\0', that means there is no indentation.
+     *
+     * @param value Which character to use for indenting list levels.
+     */
     public void setCharacter(char value) { mCharacter = value; }
 
     /// <summary>

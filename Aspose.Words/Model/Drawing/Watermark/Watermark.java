@@ -18,13 +18,16 @@ import com.aspose.ms.System.Drawing.msSizeF;
 import com.aspose.ms.System.msString;
 
 
-/// <summary>
-/// Represents class to work with document watermark.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-watermark/">Working with Watermark</a> documentation article.</para>
-/// </summary>
-/// <dev>
-/// WORDSNET-4879 This class has been added to working with a watermark.
-/// </dev>
+/**
+ * Represents class to work with document watermark.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-watermark/">
+ * Working with Watermark
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public final class Watermark
 {
     Watermark(Document doc, IWatermarkProvider watermarkProvider)
@@ -33,41 +36,45 @@ public final class Watermark
         mWatermarkProvider = watermarkProvider;
     }
 
-    /// <summary>
-    /// Adds Text watermark into the document.
-    /// </summary>
-    /// <param name="text">Text that is displayed as a watermark.</param>
-    /// <remarks>
-    /// The text length must be in the range from 1 to 200 inclusive.
-    /// The text cannot be <c>null</c> or contain only whitespaces.
-    /// </remarks>
-    /// <exception cref="ArgumentOutOfRangeException">
-    /// Throws when the text length is out of range or the text contains only whitespaces.
-    /// </exception>
-    /// <exception cref="ArgumentNullException">
-    /// Throws when the text is <c>null</c>.
-    /// </exception>
+    /**
+     * Adds Text watermark into the document.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when the text length is out of range or the text contains only whitespaces.
+     * @throws com.aspose.words.net.System.ArgumentNullException Throws when the text is {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The text length must be in the range from 1 to 200 inclusive. The text cannot be {@code null} or contain only whitespaces.
+     * </p>
+     * @param text Text that is displayed as a watermark.
+     */
     public void setText(String text) throws Exception
     {
         setText(text, new TextWatermarkOptions());
     }
 
-    /// <summary>
-    /// Adds Text watermark into the document.
-    /// </summary>
-    /// <param name="text">Text that is displayed as a watermark.</param>
-    /// <param name="options">Defines additional options for the text watermark.</param>
-    /// <remarks>
-    /// The text length must be in the range from 1 to 200 inclusive.
-    /// The text cannot be <c>null</c> or contain only whitespaces.
-    /// </remarks>
-    /// <exception cref="ArgumentOutOfRangeException">
-    /// Throws when the text length is out of range or the text contain only whitespaces.
-    /// </exception>
-    /// <exception cref="ArgumentNullException">
-    /// Throws when the text is <c>null</c>.
-    /// </exception>
-    /// <remarks>If <see cref="TextWatermarkOptions"/> is <c>null</c>, the watermark will be set with default options.</remarks>
+    /**
+     * Adds Text watermark into the document.
+     *
+     * @throws java.lang.IllegalArgumentException Throws when the text length is out of range or the text contain only whitespaces.
+     * @throws com.aspose.words.net.System.ArgumentNullException Throws when the text is {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The text length must be in the range from 1 to 200 inclusive. The text cannot be {@code null} or contain only whitespaces.
+     * </p>
+     * <p>
+     * If {@link com.aspose.words.TextWatermarkOptions} is {@code null}, the watermark will be set with default options.
+     * </p>
+     * @param text Text that is displayed as a watermark.
+     * @param options Defines additional options for the text watermark.
+     */
     public void setText(String text, TextWatermarkOptions options) throws Exception
     {
         validateText(text);
@@ -77,27 +84,32 @@ public final class Watermark
         add(watermark);
     }
 
-    /// <summary>
-    /// Adds Image watermark into the document.
-    /// </summary>
-    /// <param name="image">Image that is displayed as a watermark.</param>
-    /// <exception cref="ArgumentNullException">
-    /// Throws when the image is <c>null</c>.
-    /// </exception>
+    /**
+     * Adds Image watermark into the document.
+     *
+     * @throws com.aspose.words.net.System.ArgumentNullException Throws when the image is {@code null}.
+     * @param image Image that is displayed as a watermark.
+     */
     public void setImage(BufferedImage image) throws Exception
     {
         setImage(image, new ImageWatermarkOptions());
     }
 
-    /// <summary>
-    /// Adds Image watermark into the document.
-    /// </summary>
-    /// <param name="image">Image that is displayed as a watermark.</param>
-    /// <param name="options">Defines additional options for the image watermark.</param>
-    /// <exception cref="ArgumentNullException">
-    /// Throws when the image is <c>null</c>.
-    /// </exception>
-    /// <remarks>If <see cref="ImageWatermarkOptions"/> is <c>null</c>, the watermark will be set with default options.</remarks>
+    /**
+     * Adds Image watermark into the document.
+     *
+     * @throws com.aspose.words.net.System.ArgumentNullException Throws when the image is {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If {@link com.aspose.words.ImageWatermarkOptions} is {@code null}, the watermark will be set with default options.
+     * </p>
+     * @param image Image that is displayed as a watermark.
+     * @param options Defines additional options for the image watermark.
+     */
     public void setImage(BufferedImage image, ImageWatermarkOptions options) throws Exception
     {
         ArgumentUtil.checkNotNull(image, "image");
@@ -108,15 +120,21 @@ public final class Watermark
         addWatermark(watermark, options, mDoc);
     }
 
-    /// <summary>
-    /// Adds Image watermark into the document.
-    /// </summary>
-    /// <param name="imagePath">Path to the image file that is displayed as a watermark.</param>
-    /// <param name="options">Defines additional options for the image watermark.</param>
-    /// <exception cref="ArgumentNullException">
-    /// Throws when the path is <c>null</c>.
-    /// </exception>
-    /// <remarks>If <see cref="ImageWatermarkOptions"/> is <c>null</c>, the watermark will be set with default options.</remarks>
+    /**
+     * Adds Image watermark into the document.
+     *
+     * @throws com.aspose.words.net.System.ArgumentNullException Throws when the path is {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If {@link com.aspose.words.ImageWatermarkOptions} is {@code null}, the watermark will be set with default options.
+     * </p>
+     * @param imagePath Path to the image file that is displayed as a watermark.
+     * @param options Defines additional options for the image watermark.
+     */
     public void setImage(String imagePath, ImageWatermarkOptions options) throws Exception
     {
         ArgumentUtil.checkNotNull(imagePath, "imagePath");
@@ -148,14 +166,31 @@ public final class Watermark
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Adds Image watermark into the document.
+	 *
+	 * @throws com.aspose.words.net.System.ArgumentNullException Throws when the path is {@code null}.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * If {@link com.aspose.words.ImageWatermarkOptions} is {@code null}, the watermark will be set with default options.
+	 * </p>
+	 * @param imageStream The stream containing the image data that is displayed as a watermark.
+	 * @param options Defines additional options for the image watermark.
+	 */
 	public void setImage(java.io.InputStream imageStream,ImageWatermarkOptions options) throws Exception
 	{
 		setImageInternal(Stream.fromJavaInputStream(imageStream), options);
 	}
 
-    /// <summary>
-    /// Gets the watermark type.
-    /// </summary>
+    /**
+     * Gets the watermark type.
+     *
+     * @return The watermark type. The returned value is one of {@link com.aspose.words.WatermarkType} constants.
+     */
     public /*WatermarkType*/int getType()
     {
         Shape watermark = mWatermarkProvider.get();
@@ -181,9 +216,9 @@ public final class Watermark
         mWatermarkProvider.add(shape);
     }
 
-    /// <summary>
-    /// Removes the watermark.
-    /// </summary>
+    /**
+     * Removes the watermark.
+     */
     public void remove()
     {
         mWatermarkProvider.remove();
@@ -303,7 +338,7 @@ public final class Watermark
         watermark.setWrapType(WrapType.NONE);
         watermark.setVerticalAlignment(VerticalAlignment.CENTER);
         watermark.setHorizontalAlignment(HorizontalAlignment.CENTER);
-        // WORDSNET-24431 MS Word sets this property for a watermark, otherwise the watermark is drawn over
+        // FIX 24431. MS Word sets this property for a watermark, otherwise the watermark is drawn over
         // header/footer text.
         watermark.setBehindText(true);
     }

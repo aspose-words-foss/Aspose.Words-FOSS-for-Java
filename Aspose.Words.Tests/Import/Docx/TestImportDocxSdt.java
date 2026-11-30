@@ -505,7 +505,7 @@ public class TestImportDocxSdt
 
 
     /// <summary>
-    /// Related with WORDSNET-24520
+    /// Related with WORDSNET-24520.
     /// Checks how AW reads and writes "storeItemChecksum" attribute for different SDT types.
     /// </summary>
     @Test
@@ -544,7 +544,7 @@ public class TestImportDocxSdt
     }
 
     /// <summary>
-    /// Related with WORDSNET-24520
+    /// Related with WORDSNET-24520.
     /// Checks that appropriate namespace is writing for the "storeItemChecksum" attribute.
     /// </summary>
     @Test

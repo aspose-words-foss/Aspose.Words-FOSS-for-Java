@@ -62,7 +62,7 @@ public class TestExportDocxWebExtensions
 
     /// <summary>
     /// WORDSNET-10593 Add support Web Extensions into the model.
-    /// Appropriate public interface added in scope of the WORDSNET-18681
+    /// Appropriate public interface added in scope of the WORDSNET-18681.
     /// </summary>
     @Test
     public void test10593() throws Exception
@@ -89,7 +89,7 @@ public class TestExportDocxWebExtensions
 
     /// <summary>
     /// WORDSNET-18634 Provide support for adding dynamic WebExtension element nodes in Word Document.
-    /// Appropriate public interface added in scope of the WORDSNET-18681
+    /// Appropriate public interface added in scope of the WORDSNET-18681.
     /// </summary>
     @Test
     public void test18634() throws Exception
@@ -113,7 +113,7 @@ public class TestExportDocxWebExtensions
     }
 
     /// <summary>
-    /// Related to WORDSNET-18681
+    /// Related to WORDSNET-18681.
     /// Checks export of extension without bindings, properties and etc.
     /// </summary>
     @Test
@@ -124,7 +124,7 @@ public class TestExportDocxWebExtensions
     }
 
     /// <summary>
-    /// Related to WORDSNET-18681
+    /// Related to WORDSNET-18681.
     /// Checks export of "snapshot" element.
     /// </summary>
     @Test
@@ -140,7 +140,7 @@ public class TestExportDocxWebExtensions
     }
 
     /// <summary>
-    /// Related to WORDSNET-18681
+    /// Related to WORDSNET-18681.
     /// Checks export of custom properties.
     /// </summary>
     @Test
@@ -162,7 +162,7 @@ public class TestExportDocxWebExtensions
 
 
     /// <summary>
-    /// Related to WORDSNET-18681
+    /// Related to WORDSNET-18681.
     /// Checks export to the strict DOCX.
     /// </summary>
     @Test
@@ -205,7 +205,7 @@ public class TestExportDocxWebExtensions
     }
 
     /// <summary>
-    /// Related to WORDSNET-18681
+    /// Related to WORDSNET-18681.
     /// Checks that just created web extension from the model does not produce corrupted document.
     /// </summary>
     @Test
@@ -228,7 +228,7 @@ public class TestExportDocxWebExtensions
     }
 
     /// <summary>
-    /// Related to WORDSNET-18681
+    /// Related to WORDSNET-18681.
     /// Checks that document can be opened after removing of the task pane add-ins.
     /// </summary>
     @Test
@@ -246,7 +246,7 @@ public class TestExportDocxWebExtensions
     }
 
     /// <summary>
-    /// Related to WORDSNET-18681
+    /// Related to WORDSNET-18681.
     /// Checks export of two task pane add-ins.
     /// </summary>
     @Test

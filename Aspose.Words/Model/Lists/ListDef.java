@@ -166,20 +166,13 @@ class ListDef implements Comparable<ListDef>, Cloneable
     /// <summary>
     /// Finds the terminal list definition in the chain of referencing.
     /// When ListDef is a reference the list levels should be accessed through
-    /// the referenced ListDef. WORDSNET-13530.
+    /// the referenced ListDef. See #13530.
     /// Maybe we can also refactor <see cref="IsListStyleDefinition" /> and <see cref="IsListStyleReference" />
     /// using this method but in the current implementation they both require Style != null.
     /// </summary>
     ListDef getTerminalListDef()
     {
-        // WORDSNET-17658 Restored recursion.
-        if (isListStyleReference())
-            return getStyle().getList().getListDef().getTerminalListDef();
-
-        // WORDSNET-20030 Return NoList when ListLevels is empty.
-        return (getLevels().getCount() > 0)
-            ? this
-            : mDocument.getStyles().getByIstd(StyleIndex.NO_LIST, false).getList().getListDef();
+        return getTerminalListDef(new HashSetGeneric<Integer>());
     }
 
     /// <summary>
@@ -207,6 +200,30 @@ class ListDef implements Comparable<ListDef>, Cloneable
         }
 
         return revision;
+    }
+
+
+    /// <summary>
+    /// Finds the terminal list definition with circular reference guard.
+    /// </summary>
+    private ListDef getTerminalListDef(HashSetGeneric<Integer>listDefs)
+    {
+        listDefs.add(getListDefId());
+
+        // WORDSNET-17658 Restored recursion.
+        if (isListStyleReference())
+        {
+            // WORDSNET-29114 Check for circular reference.
+            if (listDefs.contains(getStyle().getList().getListDef().getListDefId()))
+                return getStyle().getList().getListDef();
+
+            return getStyle().getList().getListDef().getTerminalListDef(listDefs);
+        }
+
+        // WORDSNET-20030 Return NoList when ListLevels is empty.
+        return (getLevels().getCount() > 0)
+            ? this
+            : mDocument.getStyles().getByIstd(StyleIndex.NO_LIST, false).getList().getListDef();
     }
 
     /// <summary>
@@ -245,7 +262,7 @@ class ListDef implements Comparable<ListDef>, Cloneable
     /// <summary>
     /// Defines levels in this list. This provides direct access to "raw" data defined for list definition.
     /// You normally want to use this when loading/saving to MS Word formats, but for other purposes,
-    /// such as rendering see <see cref="GetTerminalListDef"/>.
+    /// such as rendering see <see cref="GetTerminalListDef()"/>.
     /// </summary>
     ListLevelCollection getLevels() { return mLevels; }
 
@@ -278,7 +295,7 @@ class ListDef implements Comparable<ListDef>, Cloneable
     {
         mListStyleIstd = value;
 
-        // WORDSNET-1098 Version 3.7 creates documents that crash Word2002.
+        // FIX 1098 - Version 3.7 creates documents that crash Word2002.
         // We should never write StyleIndex.Nil as this crashes MS Word 2002.
         if (mListStyleIstd == StyleIndex.NIL)
             mListStyleIstd = StyleIndex.NO_LIST;

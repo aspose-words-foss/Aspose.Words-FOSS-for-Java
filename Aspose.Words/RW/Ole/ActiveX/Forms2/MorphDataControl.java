@@ -11,14 +11,14 @@ import com.aspose.ms.System.IO.BinaryWriter;
 import com.aspose.ms.System.IO.SeekOrigin;
 
 
-/// <summary>
-/// The MorphDataControl structure is an aggregate of six controls: CheckBox, ComboBox, ListBox, OptionButton, TextBox, and ToggleButton.
-/// </summary>
+/**
+ * The MorphDataControl structure is an aggregate of six controls: CheckBox, ComboBox, ListBox, OptionButton, TextBox, and ToggleButton.
+ */
 public abstract class MorphDataControl extends Forms2OleControl
 {
-    /// <summary>
-    /// Ctor.
-    /// </summary>
+    /**
+     * Ctor.
+     */
     protected MorphDataControl(String name)
     {
     	super(name, new MorphDataControlPr());

@@ -6,40 +6,39 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Identifies the type of header or footer found in a Word file.
-/// </summary>
-/// <rev>
-/// This is a per section header/footer.
-/// Do not renumber as the value of the enum used as an index into plcfhdd.
-/// </rev>
+/**
+ * Identifies the type of header or footer found in a Word file.
+ * <rev>
+ * This is a per section header/footer. Do not renumber as the value of the enum used as an index into plcfhdd.
+ * </rev>
+ */
 public /*enum*/ final class HeaderFooterType
 {
     private HeaderFooterType(){}
     
-    /// <summary>
-    /// Header for even numbered pages.
-    /// </summary>
+    /**
+     * Header for even numbered pages.
+     */
     public static final int HEADER_EVEN = 0;
-    /// <summary>
-    /// Primary header, also used for odd numbered pages.
-    /// </summary>
+    /**
+     * Primary header, also used for odd numbered pages.
+     */
     public static final int HEADER_PRIMARY = 1;
-    /// <summary>
-    /// Footer for even numbered pages.
-    /// </summary>
+    /**
+     * Footer for even numbered pages.
+     */
     public static final int FOOTER_EVEN = 2;
-    /// <summary>
-    /// Primary footer, also used for odd numbered pages.
-    /// </summary>
+    /**
+     * Primary footer, also used for odd numbered pages.
+     */
     public static final int FOOTER_PRIMARY = 3;
-    /// <summary>
-    /// Header for the first page of the section.
-    /// </summary>
+    /**
+     * Header for the first page of the section.
+     */
     public static final int HEADER_FIRST = 4;
-    /// <summary>
-    /// Footer for the first page of the section.
-    /// </summary>
+    /**
+     * Footer for the first page of the section.
+     */
     public static final int FOOTER_FIRST = 5;
     
     /// <summary>

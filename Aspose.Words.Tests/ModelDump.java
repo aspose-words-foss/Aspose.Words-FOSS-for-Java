@@ -33,7 +33,7 @@ import com.aspose.CompressedData;
 import com.aspose.FileFormat;
 import com.aspose.ImageUtil;
 import com.aspose.ImageSizeCore;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ArrayUtil;
 import com.aspose.BitUtil;
 import com.aspose.Language;
@@ -891,10 +891,10 @@ class ModelDump
         int cellPrCapacity = 0;
         int cellPrUsed = 0;
 
-        HashMap<String, Integer> uniqueParaPr = new HashMap<String, Integer>();
-        HashMap<String, Integer> uniqueRunPr = new HashMap<String, Integer>();
-        HashMap<String, Integer> uniqueTablePr = new HashMap<String, Integer>();
-        HashMap<String, Integer> uniqueCellPr = new HashMap<String, Integer>();
+        LinkedHashMap<String, Integer> uniqueParaPr = new LinkedHashMap<String, Integer>();
+        LinkedHashMap<String, Integer> uniqueRunPr = new LinkedHashMap<String, Integer>();
+        LinkedHashMap<String, Integer> uniqueTablePr = new LinkedHashMap<String, Integer>();
+        LinkedHashMap<String, Integer> uniqueCellPr = new LinkedHashMap<String, Integer>();
 
         for (Paragraph p : (Iterable<Paragraph>) doc.getChildNodes(NodeType.PARAGRAPH, true))
         {
@@ -3264,7 +3264,7 @@ class ModelDump
                     // Then collect texts in StringBuilder if properties are equal.
                     // Empty StringBuilder means that it is first join in the sequence.
 
-                    // WORDSNET-4544 We should expand all property of runPrs before comparison runPrs.
+                    // FIX 4544. We should expand all property of runPrs before comparison runPrs.
                     RunPr expPrevRunPr = new RunPr();
                     // AM. This is workaround to get global defaults. I don't want to make defaults internal for a while.
                     expPrevRunPr.expandTo(expPrevRunPr, true);

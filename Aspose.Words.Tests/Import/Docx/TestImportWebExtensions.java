@@ -34,7 +34,7 @@ public class TestImportWebExtensions
     }
 
     /// <summary>
-    /// Related to WORDSNET-18681
+    /// Related to WORDSNET-18681.
     /// Checks reading of task pane add-in without bindings, properties and etc.
     /// </summary>
     @Test
@@ -53,7 +53,7 @@ public class TestImportWebExtensions
     }
 
     /// <summary>
-    ///  Related to WORDSNET-18681
+    ///  Related to WORDSNET-18681.
     ///  Checks case when task pane add-in parts placed in non-standard path.
     /// </summary>
     @Test
@@ -74,7 +74,7 @@ public class TestImportWebExtensions
     }
 
     /// <summary>
-    /// Related to WORDSNET-18681
+    /// Related to WORDSNET-18681.
     /// Checks case when document contains two task pane add-ins.
     /// </summary>
     @Test
@@ -101,7 +101,7 @@ public class TestImportWebExtensions
     }
 
     /// <summary>
-    /// Related to WORDSNET-18681
+    /// Related to WORDSNET-18681.
     /// Checks reading of "snapshot" element.
     /// </summary>
     @Test
@@ -137,7 +137,7 @@ public class TestImportWebExtensions
 
 
     /// <summary>
-    /// Related to WORDSNET-18681
+    /// Related to WORDSNET-18681.
     /// Checks reading of "DockState" attribute.
     /// </summary>
     @Test

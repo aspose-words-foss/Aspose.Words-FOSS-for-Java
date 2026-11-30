@@ -7,28 +7,56 @@ package com.aspose.words;
 
 import com.aspose.ms.java.collections.StringSwitchMap;
 
-/// <summary>
-/// Implements the PRINT field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// An instruction to send the printer-specific control code characters to the selected printer
-/// when the document is printed.
-/// </remarks>
+/**
+ * Implements the PRINT field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * An instruction to send the printer-specific control code characters to the selected printer when the document is printed.
+ * </p>
+ */
 public class FieldPrint extends Field implements IFieldCodeTokenInfoProvider
 {
-    /// <summary>
-    /// Gets or sets the printer-specific control code characters or PostScript instructions.
-    /// </summary>
+    /**
+     * Gets the printer-specific control code characters or PostScript instructions.
+     *
+     * @return The printer-specific control code characters or PostScript instructions.
+     */
     public String getPrinterInstructions() { return getFieldCodeCache().getArgumentAsString(PRINTER_INSTRUCTIONS_ARGUMENT_INDEX); }
+    /**
+     * Sets the printer-specific control code characters or PostScript instructions.
+     *
+     * @param value The printer-specific control code characters or PostScript instructions.
+     */
     public void setPrinterInstructions(String value) throws Exception { getFieldCodeCache().setArgument(PRINTER_INSTRUCTIONS_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets the drawing rectangle that the PostScript instructions operate on.
-    /// </summary>
+    /**
+     * Gets the drawing rectangle that the PostScript instructions operate on.
+     *
+     * @return The drawing rectangle that the PostScript instructions operate on.
+     */
     public String getPostScriptGroup() { return getFieldCodeCache().getSwitchArgumentAsString(POST_SCRIPT_GROUP_SWITCH); }
+    /**
+     * Sets the drawing rectangle that the PostScript instructions operate on.
+     *
+     * @param value The drawing rectangle that the PostScript instructions operate on.
+     */
     public void setPostScriptGroup(String value) throws Exception { getFieldCodeCache().setSwitch(POST_SCRIPT_GROUP_SWITCH, value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

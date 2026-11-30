@@ -15,10 +15,16 @@ import com.aspose.words.ref.RefBoolean;
 import com.aspose.words.ref.RefDouble;
 
 
-/// <summary>
-/// Provides typed access to field's numeric, date and time, and general formatting.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
+/**
+ * Provides typed access to field's numeric, date and time, and general formatting.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class FieldFormat
 {
     /// <summary>
@@ -51,7 +57,7 @@ public class FieldFormat
             isFormattedAsDateTime = tryFormatDateTime(value, /*out*/ referenceToResult);
             result = referenceToResult.get();
 
-            // WORDSNET-7807 Try to applay numeric format to DateTime value.
+            // FIX 7807: Try to applay numeric format to DateTime value.
             if (isFormattedAsDateTime)
                 result = tryApplyNumericFormatToDateTime(result);
         }
@@ -331,7 +337,7 @@ public class FieldFormat
     {
         CompositeFieldResultFormatProvider provider = new CompositeFieldResultFormatProvider();
 
-        // WORDSNET-14698 MS Word applies result formats in order they are specified in the field code.
+        // WORDSNET-14698: MS Word applies result formats in order they are specified in the field code.
         // Applying particular format twice is redundant. That is why we iterate formats in backward direction
         // and use only latest instance of particular format.
         for (int i = getGeneralFormats().getCount() - 1; i >= 0; i--)
@@ -374,24 +380,39 @@ public class FieldFormat
 
     private FieldCode getFieldCode() { return mField.getFieldCodeCache(); }
 
-    /// <summary>
-    /// Gets or sets a formatting that is applied to a numeric field result. Corresponds to the \# switch.
-    /// </summary>
+    /**
+     * Gets a formatting that is applied to a numeric field result. Corresponds to the \# switch.
+     *
+     * @return A formatting that is applied to a numeric field result.
+     */
     public String getNumericFormat() { return getFieldCode().getSwitchArgumentAsString(NUMERIC_FORMAT_SWITCH); }
+    /**
+     * Sets a formatting that is applied to a numeric field result. Corresponds to the \# switch.
+     *
+     * @param value A formatting that is applied to a numeric field result.
+     */
     public void setNumericFormat(String value) throws Exception { getFieldCode().setSwitch(NUMERIC_FORMAT_SWITCH, value); }
 
     RichString getRichNumericFormat() { return getFieldCode().getSwitchArgumentAsRichString(NUMERIC_FORMAT_SWITCH); }
 
-    /// <summary>
-    /// Gets or sets a formatting that is applied to a date and time field result. Corresponds to the \@ switch.
-    /// </summary>
+    /**
+     * Gets a formatting that is applied to a date and time field result. Corresponds to the \@ switch.
+     *
+     * @return A formatting that is applied to a date and time field result.
+     */
     public String getDateTimeFormat() { return getFieldCode().getSwitchArgumentAsString(DATE_TIME_FORMAT_SWITCH); }
+    /**
+     * Sets a formatting that is applied to a date and time field result. Corresponds to the \@ switch.
+     *
+     * @param value A formatting that is applied to a date and time field result.
+     */
     public void setDateTimeFormat(String value) throws Exception { getFieldCode().setSwitch(DATE_TIME_FORMAT_SWITCH, value); }
 
-    /// <summary>
-    /// Gets a collection of general formats that are applied to a numeric, text or any field result.
-    /// Corresponds to the \* switches.
-    /// </summary>
+    /**
+     * Gets a collection of general formats that are applied to a numeric, text or any field result. Corresponds to the \* switches.
+     *
+     * @return A collection of general formats that are applied to a numeric, text or any field result.
+     */
     public GeneralFormatCollection getGeneralFormats() { return (mGeneralFormats != null ? mGeneralFormats : (mGeneralFormats = new GeneralFormatCollection(getFieldCode()))); }
 
     private /*final*/ Field mField;

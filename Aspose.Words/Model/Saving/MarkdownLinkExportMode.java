@@ -6,30 +6,26 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how links are exported into Markdown.
-/// </summary>
+/**
+ * Specifies how links are exported into Markdown.
+ */
 public /*enum*/ final class MarkdownLinkExportMode
 {
     private MarkdownLinkExportMode(){}
     
-    /// <summary>
-    /// Automatically detect export mode for each link.
-    /// </summary>
-    /// <dev>
-    /// Export link as a reference block if it has roundtrip information or is mentioned more than once
-    /// in a document. Otherwise, export link as an inline block.
-    /// </dev>
+    /**
+     * Automatically detect export mode for each link.
+     */
     public static final int AUTO = 0;
 
-    /// <summary>
-    /// Export all links as inline blocks.
-    /// </summary>
+    /**
+     * Export all links as inline blocks.
+     */
     public static final int INLINE = 1;
 
-    /// <summary>
-    /// Export all links as reference blocks.
-    /// </summary>
+    /**
+     * Export all links as reference blocks.
+     */
     public static final int REFERENCE = 2;
     
     /// <summary>

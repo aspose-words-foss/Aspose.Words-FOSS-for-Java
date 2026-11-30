@@ -7,15 +7,21 @@ package com.aspose.words;
 
 import com.aspose.ArgumentUtil;
 
-/// <summary>
-/// This element specifies a single list item within a parent <see cref="SdtType.ComboBox"/> or <see cref="SdtType.DropDownList"/> structured document tag.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-content-control-sdt/">Structured Document Tags or Content Control</a> documentation article.</para>
-/// </summary>
+/**
+ * This element specifies a single list item within a parent {@link com.aspose.words.SdtType#COMBO_BOX} or {@link com.aspose.words.SdtType#DROP_DOWN_LIST} structured document tag.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-content-control-sdt/">
+ * Structured Document Tags or Content Control
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class SdtListItem implements Cloneable
 {
-    /// <summary>
-    /// Initializes a new instance of this class.
-    /// </summary>
+    /**
+     * Initializes a new instance of this class.
+     */
     public SdtListItem(String displayText, String value)
     {
         mDisplayText = displayText;
@@ -24,9 +30,9 @@ public class SdtListItem implements Cloneable
         mValue = value;
     }
 
-    /// <summary>
-    /// Initializes a new instance of this class.
-    /// </summary>
+    /**
+     * Initializes a new instance of this class.
+     */
     public SdtListItem(String value)
     {
     	this(value, value);
@@ -37,7 +43,7 @@ public class SdtListItem implements Cloneable
     /// Initializes a new instance of this class.
     /// </summary>
     /// <remarks>
-    /// WORDSNET-24793 Allows to create list item with empty value string.
+    /// FIX 24793. Allows to create list item with empty value string.
     /// Don't want to make this public for a while, used for roundtrip only.
     /// </remarks>
     SdtListItem()
@@ -49,24 +55,39 @@ public class SdtListItem implements Cloneable
         return (SdtListItem)memberwiseClone();
     }
 
-    /// <summary>
-    /// Gets the text to display in the run content in place of the <see cref="Value"/> attribute contents for this list item.
-    /// </summary>
-    /// <remarks>
-    /// <para>Cannot be <c>null</c> and cannot be an empty string.</para>
-    /// </remarks>
-    /// <dev>
-    /// WORDSNET-24793 In conjunction with parameterless ctor internal setter allows to create empty value item.
-    /// </dev>
+    /**
+     * Gets the text to display in the run content in place of the {@link com.aspose.words.SdtListItem#getValue()} attribute contents for this list item.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null} and cannot be an empty string.
+     * </p>
+     * </p>
+     *
+     * @return The text to display in the run content in place of the {@link com.aspose.words.SdtListItem#getValue()} attribute contents for this list item.
+     */
     public String getDisplayText() { return mDisplayText; }
     void setDisplayText(String value) { mDisplayText = value; }
 
-    /// <summary>
-    /// Gets the value of this list item.
-    /// </summary>
-    /// <remarks>
-    /// <para>Cannot be <c>null</c> and cannot be an empty string.</para>
-    /// </remarks>
+    /**
+     * Gets the value of this list item.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null} and cannot be an empty string.
+     * </p>
+     * </p>
+     *
+     * @return The value of this list item.
+     */
     public String getValue() { return mValue; }
 
     private /*final*/ String mValue;

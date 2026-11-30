@@ -10,7 +10,7 @@ import com.aspose.ms.System.Guid;
 import com.aspose.ms.System.IO.BinaryReader;
 import java.util.ArrayList;
 import com.aspose.ms.System.Collections.msArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.IO.MemoryStream;
 import com.aspose.ms.System.IO.BinaryWriter;
 import com.aspose.ms.System.Collections.msDictionary;
@@ -86,13 +86,13 @@ public class PropertySetSection
         }
 
         // Read optional property names.
-        HashMap<Integer, String> propNames = new HashMap<Integer, String>();
+        LinkedHashMap<Integer, String> propNames = new LinkedHashMap<Integer, String>();
         int propNamesOffset = getPropOffset(propIdOffsets, DICTIONARY_PROP_ID);
         if (propNamesOffset != -1)
         {
             reader.getBaseStream().setPosition(sectionStart + propNamesOffset);
 
-            // WORDSNET-19571 Remove all custom properties if custom property name contain garbage.
+            // FIX 19571. Remove all custom properties if custom property name contain garbage.
             // ArgumentOutOfRangeException for .Net. IndexOutOfBoundsException for Java.
             try
             {
@@ -158,7 +158,7 @@ public class PropertySetSection
             PROP_ID_OFFSET_SIZE * mProperties.getCount();
         
         // Add one entry for dictionary of property names if we are writing it.
-        // WORDSNET-If we don't write it for user defined properties, MS Excel seems to lose the 
+        // FIX If we don't write it for user defined properties, MS Excel seems to lose the 
         // digital signature when you look at it in the VBA editor.
         // If we write it for built in properties, MS Excel does not show any properties at all.
         boolean isWritingPropNames = (mProperties.hasNames() || mFmtId.equals(FMTID_USER_DEFINED));
@@ -216,20 +216,20 @@ public class PropertySetSection
     /// <summary>
     /// Reads a map of prop ids to prop names (property name dictionary). Reader must be positioned properly.
     /// </summary>
-    private static void readPropNames(BinaryReader reader, HashMap<Integer, String> propNames, int codePage) throws Exception
+    private static void readPropNames(BinaryReader reader, LinkedHashMap<Integer, String> propNames, int codePage) throws Exception
     {
         int count = reader.readInt32();
 
         for (int i = 0; i < count; i++)
         {
-            // WORDSNET-13831 Resilience against truncated stream.
+            // FIX 13831. Resilience against truncated stream.
             if (!StreamUtil.hasEnoughBytesToRead(reader, 4 /* Int32 */))
                 break;
 
             int propId = reader.readInt32();
             String propName = readString(reader, codePage);
 
-            // WORDSNET-5247 Stop reading in case of error.
+            // FIX 5247. Stop reading in case of error.
             if (!StringUtil.hasChars(propName))
                 break;
 
@@ -319,7 +319,7 @@ public class PropertySetSection
             }
             case (VarEnum.VT_VECTOR | VarEnum.VT_LPSTR):
             {
-                // WORDSNET-3942 Aspose.Words.FileCorruptedException” exception occurs during opening the document.
+                // FIX 3942 - Aspose.Words.FileCorruptedException” exception occurs during opening the document.
                 // RK The property set specifies Unicode code page, but TitlesOfParts are stored as
                 // ASCII strings so we have to override the code page.
                 int realCodePage = (codePage != UNICODE_CODE_PAGE) ? codePage : DEFAULT_CODE_PAGE;
@@ -437,7 +437,7 @@ public class PropertySetSection
         else if (value instanceof String[])
         {
             // This code presumes we are writing TitlesofParts.
-            // WORDSNET-3393 Programmatically added custom properties are invisible in MSWord but visible.
+            // FIX 3393 - Programmatically added custom properties are invisible in MSWord but visible.
             // It took me some time to figure out how to properly write this property in Unicode.
             if (codePage == UNICODE_CODE_PAGE)
                 writer.writeInt32((int)VarEnum.VT_VECTOR | (int)VarEnum.VT_LPWSTR);   
@@ -480,7 +480,7 @@ public class PropertySetSection
 
         if (!StreamUtil.hasEnoughBytesToRead(reader, byteCount))
         {
-            // WORDSNET-5247 Stop reading if beyond of stream and return empty string.
+            // FIX 5247. Stop reading if beyond of stream and return empty string.
             byteCount = 0;
         }
 
@@ -519,7 +519,7 @@ public class PropertySetSection
         byte[] data = reader.readBytes(byteCount);
         String result = Encoding.getUnicode().getString(data, 0, byteCount - 2); //Do not need terminating null.
 
-        // WORDSNET-8605 If the number of meaningful characters is even, an extra terminator is added by MS Word,
+        // FIX 8605. If the number of meaningful characters is even, an extra terminator is added by MS Word,
         // since LPWSTR strings are padded to 32 bits. It should be trimmed either.
         if (StringUtil.hasChars(result))
             result = msString.trimEnd(result, '\u0000');

@@ -49,7 +49,7 @@ import com.aspose.ms.System.msArray;
 
         Debug.assertTrue(!msString.startsWith(text, " ", StringComparison.ORDINAL), "Leading spaces should be removed.");
 
-        // WORDSNET-10993 For ArabicDotTxtNumberingStyle it is allowed to control the way of lists recognition.
+        // FIX 10993. For ArabicDotTxtNumberingStyle it is allowed to control the way of lists recognition.
         G_NUMBERING_STYLES[0].setDetectNumberingWithWhitespaces(loadOptions.getDetectNumberingWithWhitespaces());
 
         for (TxtNumberingStyle numberingStyle : G_NUMBERING_STYLES)

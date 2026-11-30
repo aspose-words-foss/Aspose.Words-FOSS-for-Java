@@ -136,7 +136,7 @@ class DocumentInserter
     {
         Section dstSection = getCurrentParagraph().getParentSection();
 
-        // WORDSNET-14073 Word has special logic when inserting into the last empty section.
+        // FIX 14073. Word has special logic when inserting into the last empty section.
         // Note, we must calculate it here while destination document is not yet modified.
         boolean isDstSectionEmptyAndLast = (dstSection.isLastSection() && isEmpty(dstSection));
 
@@ -184,12 +184,12 @@ class DocumentInserter
                 // split destination paragraph into the inserted section (up to inclusive 'paraBefore').
                 if (mInfoCollector.isFirstSection())
                 {
-                    // WORDSNET-13652 If we insert document with multiple sections into SDT,
+                    // FIX 13652. If we insert document with multiple sections into SDT,
                     // then we need to convert destination SDT to ranged one.
                     if (parentSdt != null)
                         StructuredDocumentTag.convertOuterSdtsToRanges(parentSdt);
 
-                    // WORDSNET-23180 Word preserves SectionBreak of the destination section when importing first section.
+                    // FIX 23180. Word preserves SectionBreak of the destination section when importing first section.
                     if (importedSection.getPageSetup().getSectionStart() != dstSection.getPageSetup().getSectionStart())
                         importedSection.getSectPr().setSectionStart(dstSection.getSectPr().getSectionStart());
 
@@ -221,7 +221,7 @@ class DocumentInserter
         // Some formatting should be preserved from the destination section.
         for (int key : G_NON_REPLACING_ATTRS)
         {
-            // WORDSNET-23180 We shall not change SectionBreak if there is only one section.
+            // FIX 23180. We shall not change SectionBreak if there is only one section.
             if ((key == SectAttr.SECTION_START) && (getSrcDoc().getSections().getCount() > 1))
                 continue;
             dstSection.getSectPr().moveTo(importedSection.getSectPr(), key);
@@ -332,7 +332,7 @@ class DocumentInserter
             getDocumentBuilder().moveTo(getCurrentNode().getNextSibling());
         }
 
-        // WORDSNET-19667 Insert paragraph in Word manner.
+        // FIX 19667. Insert paragraph in Word manner.
         return getDocumentBuilder().insertParagraphAsWord();
     }
 
@@ -381,8 +381,8 @@ class DocumentInserter
                     insertNodesWithFormatting(composite, sdt, null);
                     continue;
                 }
-                // WORDSNET-18731 Word allows shapes inside inline level SDTs, so added the case to process them.
-                // WORDSNET-20413 The comments are also allowed inside inline level SDTs.
+                // FIX 18731. Word allows shapes inside inline level SDTs, so added the case to process them.
+                // FIX 20413. The comments are also allowed inside inline level SDTs.
                 case NodeType.SHAPE:
                 case NodeType.GROUP_SHAPE:
                 case NodeType.COMMENT_RANGE_START:
@@ -464,7 +464,7 @@ class DocumentInserter
 
         // By default, NodeImporter imports paragraphs as if SmartStyleBehavior option is enabled.
         // If the option is disabled, then we need to process it additionally.
-        // WORDSNET-22709 The option is not applicable if there is list defined in direct attributes of some paragraph
+        // FIX 22709. The option is not applicable if there is list defined in direct attributes of some paragraph
         // with the same ListDefId as in some style of this document.
         if (!getOptions().getSmartStyleBehavior() || mInfoCollector.hasStyleListInDirectAttrs())
         {
@@ -521,7 +521,7 @@ class DocumentInserter
             return;
 
         Node firstImportedNode = mParaBefore.getNextNonAnnotationSibling();
-        // WORDSNET-22103 If we append document, then there is no ParaAfter.
+        // FIX 22103. If we append document, then there is no ParaAfter.
         // In this case the last imported node is just last node of the destination document.
         Node lastImportedNode = (mParaAfter != null) ? mParaAfter.getPreviousNonAnnotationSibling() : getLastNonAnnotationDstChild();
         if ((lastImportedNode != null) && NodeUtil.isCrossStructureAnnotation(lastImportedNode))
@@ -530,7 +530,7 @@ class DocumentInserter
         if ((firstImportedNode == null) || (lastImportedNode == null))
             return;
 
-        // WORDSNET-24960 Actually, the behavior in Word slightly more complex.
+        // FIX 24960. Actually, the behavior in Word slightly more complex.
         // It analyses the character before and after inserted content and behaves appropriately.
         // But for a moment (till real customers requests) let's leave it as is.
         if (getOptions().getAdjustSentenceAndWordSpacing())
@@ -556,7 +556,7 @@ class DocumentInserter
             if ((mParaBefore.getNextSibling() != null) && (mParaBefore.getNextSibling() instanceof IBookmarkNode) &&
                 (mParaBefore.getParentNode() == firstImportedNode.getParentNode()))
             {
-                // WORDSNET-23299 Interrupt the insertion when SDT range node  occur among annotations.
+                // FIX 23299. Interrupt the insertion when SDT range node  occur among annotations.
                 firstImportedPara.insertBefore(mParaBefore.getNextSibling(), firstImportedNode, firstImportedPara.getFirstChild(), true);
             }
             // Inline-level.
@@ -581,7 +581,7 @@ class DocumentInserter
         if (!mParaBefore.hasChildNodes())
             mParaBefore.remove();
 
-        // WORDSNET-25505 Implemented a new option to insert document as inline for new method InsertDocumentInline().
+        // FIX 25505. Implemented a new option to insert document as inline for new method InsertDocumentInline().
         if (getOptions().getInlineMode() && (mParaAfter != null))
         {
             Paragraph dstLastPara = ms.as(mParaAfter.getPreviousSibling(), Paragraph.class);
@@ -644,7 +644,7 @@ class DocumentInserter
     /// </remarks>
     private void concatenateParagraphs(Paragraph paraBeforeImportedContent, Paragraph firstImportedPara)
     {
-        // WORDSNET-19532 A concatenated paragraph should have a style name,
+        // FIX 19532. A concatenated paragraph should have a style name,
         // that first imported paragraph had in a source document.
         Style styleFirstImportedParaOriginal = getSrcDoc().getFirstSection().getBody().getFirstParagraph().getParagraphStyle();
 
@@ -817,7 +817,7 @@ class DocumentInserter
 
         int srcStyleListId = (/*int*/Integer)((IParaAttrSource)srcStyle).fetchParaAttr(ParaAttr.LIST_ID);
         // If style is not numbered, then exit.
-        // WORDSNET-22149 Also do not expand source style, if paragraph is explicitly not a list item to mimic Word.
+        // FIX 22149. Also do not expand source style, if paragraph is explicitly not a list item to mimic Word.
         if ((srcStyleListId == 0) || dstParaPr.isExplicitlyNotListItem())
             return;
 
@@ -865,8 +865,8 @@ class DocumentInserter
         // Preserve direct paragraph attributes.
         dstParaPr.expandTo(srcStyleExpandedParaPr);
 
-        // WORDSNET-22709 Word also collapses it over inherited attributes in destination document.
-        // WORDSNET-23909 Don't collapse direct formatting in KeepDifferentStyles mode (by design).
+        // FIX 22709. Word also collapses it over inherited attributes in destination document.
+        // FIX 23909. Don't collapse direct formatting in KeepDifferentStyles mode (by design).
         int[] keysToIgnore = (mNodeImporter.getContext().getImportFormatMode() == ImportFormatMode.KEEP_DIFFERENT_STYLES)
             ? dstParaPr.getKeys()
             : new int[] { ParaAttr.ISTD };

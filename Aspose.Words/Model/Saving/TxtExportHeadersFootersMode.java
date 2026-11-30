@@ -6,31 +6,45 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the way headers and footers are exported to plain text format.
-/// </summary>
+/**
+ * Specifies the way headers and footers are exported to plain text format.
+ */
 public /*enum*/ final class TxtExportHeadersFootersMode
 {
     private TxtExportHeadersFootersMode(){}
     
-    /// <summary>
-    /// No headers and footers are exported.
-    /// </summary>
+    /**
+     * No headers and footers are exported.
+     */
     public static final int NONE = 0;
-    /// <summary>
-    /// Only primary headers and footers are exported at the beginning and end of each section.
-    /// </summary>
-    /// <remarks>
-    /// <para>It is hard to meaningfully output headers and footers to plain text because it is not paginated.</para> 
-    /// <para>When this mode is used, only primary headers and footers are exported at the beginning and end of each section.</para>
-    /// </remarks>
+    /**
+     * Only primary headers and footers are exported at the beginning and end of each section.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * It is hard to meaningfully output headers and footers to plain text because it is not paginated.
+     * </p>
+     * <p>
+     * When this mode is used, only primary headers and footers are exported at the beginning and end of each section.
+     * </p>
+     * </p>
+     */
     public static final int PRIMARY_ONLY = 1;
-    /// <summary>
-    /// All headers and footers are placed after all section bodies at the very end of a document.
-    /// </summary>
-    /// <remarks>
-    /// This mode is similar to Word.
-    /// </remarks>
+    /**
+     * All headers and footers are placed after all section bodies at the very end of a document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This mode is similar to Word.
+     * </p>
+     */
     public static final int ALL_AT_END = 2;
     
     /// <summary>

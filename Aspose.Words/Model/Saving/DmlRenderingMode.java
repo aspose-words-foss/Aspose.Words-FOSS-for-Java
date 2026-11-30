@@ -6,26 +6,28 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how DrawingML shapes are rendered to fixed page formats.
-/// </summary>
+/**
+ * Specifies how DrawingML shapes are rendered to fixed page formats.
+ */
 public /*enum*/ final class DmlRenderingMode
 {
     private DmlRenderingMode(){}
     
-    /// <summary>
-    /// If fall-back shape is available for DrawingML, Aspose.Words renders fall-back shape instead of the DrawingML.
-    /// </summary>
-    /// <remarks>
-    /// Please note that after saving a document to a fixed page format with fall-back DML rendering mode,
-    /// DML shapes in the AW document model are permanently replaced with their fall-back counterparts.
-    /// As a result, saving the same document again will always use fall-back shapes, even if <see cref="DmlRenderingMode"/> is set to <see cref="DrawingML"/>.
-    /// </remarks>
+    /**
+     * If fall-back shape is available for DrawingML, Aspose.Words renders fall-back shape instead of the DrawingML.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Please note that after saving a document to a fixed page format with fall-back DML rendering mode, DML shapes in the AW document model are permanently replaced with their fall-back counterparts. As a result, saving the same document again will always use fall-back shapes, even if {@link com.aspose.words.DmlRenderingMode} is set to {@link com.aspose.words.DmlRenderingMode#DRAWING_ML}.
+     * </p>
+     */
     public static final int FALLBACK = 0;
-    /// <summary>
-    /// Aspose.Words ignores fall-back shape of DrawingML and renders DrawingML itself.
-    /// This is the default mode.
-    /// </summary>
+    /**
+     * Aspose.Words ignores fall-back shape of DrawingML and renders DrawingML itself. This is the default mode.
+     */
     public static final int DRAWING_ML = 1;
     
     /// <summary>

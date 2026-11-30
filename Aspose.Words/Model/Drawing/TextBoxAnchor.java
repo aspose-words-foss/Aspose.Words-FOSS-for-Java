@@ -6,65 +6,62 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies values used for shape text vertical alignment.
-/// </summary>
-/// <dev>
-/// Do not renumber. The values are from the RTF spec.
-/// </dev>
+/**
+ * Specifies values used for shape text vertical alignment.
+ */
 public /*enum*/ final class TextBoxAnchor
 {
     private TextBoxAnchor(){}
     
 
-    /// <summary>
-    /// Text is aligned to the top of the textbox.
-    /// </summary>
+    /**
+     * Text is aligned to the top of the textbox.
+     */
     public static final int TOP = 0;
     
-    /// <summary>
-    /// Text is aligned to the middle of the textbox.
-    /// </summary>
+    /**
+     * Text is aligned to the middle of the textbox.
+     */
     public static final int MIDDLE = 1;
 
-    /// <summary>
-    /// Text is aligned to the bottom of the textbox.
-    /// </summary>
+    /**
+     * Text is aligned to the bottom of the textbox.
+     */
     public static final int BOTTOM = 2;
 
-    /// <summary>
-    /// Text is aligned to the top centered of the textbox.
-    /// </summary>
+    /**
+     * Text is aligned to the top centered of the textbox.
+     */
     public static final int TOP_CENTERED = 3;
 
-    /// <summary>
-    /// Text is aligned to the middle centered of the textbox.
-    /// </summary>
+    /**
+     * Text is aligned to the middle centered of the textbox.
+     */
     public static final int MIDDLE_CENTERED = 4;
 
-    /// <summary>
-    /// Text is aligned to the bottom centered of the textbox.
-    /// </summary>
+    /**
+     * Text is aligned to the bottom centered of the textbox.
+     */
     public static final int BOTTOM_CENTERED = 5;
 
-    /// <summary>
-    /// Text is aligned to the top baseline of the textbox.
-    /// </summary>
+    /**
+     * Text is aligned to the top baseline of the textbox.
+     */
     public static final int TOP_BASELINE = 6;
 
-    /// <summary>
-    /// Text is aligned to the bottom baseline of the textbox.
-    /// </summary>
+    /**
+     * Text is aligned to the bottom baseline of the textbox.
+     */
     public static final int BOTTOM_BASELINE = 7;
 
-    /// <summary>
-    /// Text is aligned to the top centered baseline of the textbox.
-    /// </summary>
+    /**
+     * Text is aligned to the top centered baseline of the textbox.
+     */
     public static final int TOP_CENTERED_BASELINE = 8;
 
-    /// <summary>
-    /// Text is aligned to the bottom centered baseline of the textbox.
-    /// </summary>
+    /**
+     * Text is aligned to the bottom centered baseline of the textbox.
+     */
     public static final int BOTTOM_CENTERED_BASELINE = 9;
     
     /// <summary>

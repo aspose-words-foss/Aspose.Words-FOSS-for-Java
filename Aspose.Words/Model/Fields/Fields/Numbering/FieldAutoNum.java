@@ -7,13 +7,24 @@ package com.aspose.words;
 
 import com.aspose.ms.java.collections.StringSwitchMap;
 
-/// <summary>
-/// Implements the AUTONUM field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Inserts an automatic number.
-/// </remarks>
+/**
+ * Implements the AUTONUM field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Inserts an automatic number.
+ * </p>
+ */
 public class FieldAutoNum extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ NodeRange getFakeResult() throws Exception
@@ -21,10 +32,17 @@ public class FieldAutoNum extends Field implements IFieldCodeTokenInfoProvider
         return FieldNumUtil.getFakeResultNodeRange(this);
     }
 
-    /// <summary>
-    /// Gets or sets the separator character to be used.
-    /// </summary>
+    /**
+     * Gets the separator character to be used.
+     *
+     * @return The separator character to be used.
+     */
     public String getSeparatorCharacter() { return getFieldCodeCache().getSwitchArgumentAsString(SEPARATOR_CHARACTER_SWITCH); }
+    /**
+     * Sets the separator character to be used.
+     *
+     * @param value The separator character to be used.
+     */
     public void setSeparatorCharacter(String value) throws Exception { getFieldCodeCache().setSwitch(SEPARATOR_CHARACTER_SWITCH, value); }
 
     /// <summary>
@@ -32,6 +50,10 @@ public class FieldAutoNum extends Field implements IFieldCodeTokenInfoProvider
     /// </summary>
     char getSeparatorCharacterCore() { return FieldNumUtil.getSeparatorCharacterCore(getSeparatorCharacter()); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

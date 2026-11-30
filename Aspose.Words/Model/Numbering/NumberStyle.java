@@ -8,324 +8,321 @@ package com.aspose.words;
 
 // Most of the members are taken from Microsoft Office 2003 Edition XML Schema References: Schema References | Word | Concepts | Using WordprocessingML (look in the end of article).
 // Names are made similar to VBA ( referenced in http://msdn.microsoft.com/library/default.asp?url=/library/en-us/vbawd11/html/wohowConstants_HV01049731.asp ).
-/// <summary>
-/// Specifies the number style for a list, footnotes and endnotes, page numbers.
-/// </summary>
-/// <dev>
-/// Should keep members of this enum in sync with <see cref="Aspose.Numbering.NumberStyleCore"/>.
-/// </dev>
+/**
+ * Specifies the number style for a list, footnotes and endnotes, page numbers.
+ */
 public /*enum*/ final class NumberStyle
 {
     private NumberStyle(){}
     
-    /// <summary>
-    /// Arabic numbering (1, 2, 3, ...)
-    /// </summary>
+    /**
+     * Arabic numbering (1, 2, 3, ...)
+     */
     public static final int ARABIC = 0;
 
-    /// <summary>
-    /// Upper case Roman (I, II, III, ...)
-    /// </summary>
+    /**
+     * Upper case Roman (I, II, III, ...)
+     */
     public static final int UPPERCASE_ROMAN = 1;
 
-    /// <summary>
-    /// Lower case Roman (i, ii, iii, ...)
-    /// </summary>
+    /**
+     * Lower case Roman (i, ii, iii, ...)
+     */
     public static final int LOWERCASE_ROMAN = 2;
 
-    /// <summary>
-    /// Upper case Letter (A, B, C, ...)
-    /// </summary>
+    /**
+     * Upper case Letter (A, B, C, ...)
+     */
     public static final int UPPERCASE_LETTER = 3;
 
-    /// <summary>
-    /// Lower case letter (a, b, c, ...)
-    /// </summary>
+    /**
+     * Lower case letter (a, b, c, ...)
+     */
     public static final int LOWERCASE_LETTER = 4;
 
-    /// <summary>
-    /// Ordinal (1st, 2nd, 3rd, ...)
-    /// </summary>
+    /**
+     * Ordinal (1st, 2nd, 3rd, ...)
+     */
     public static final int ORDINAL = 5;
 
-    /// <summary>
-    /// Numbered (One, Two, Three, ...)
-    /// </summary>
+    /**
+     * Numbered (One, Two, Three, ...)
+     */
     public static final int NUMBER = 6;
 
-    /// <summary>
-    /// Ordinal (text) (First, Second, Third, ...)
-    /// </summary>
+    /**
+     * Ordinal (text) (First, Second, Third, ...)
+     */
     public static final int ORDINAL_TEXT = 7;
 
-    /// <summary>
-    /// Hexadecimal: 8, 9, A, B, C, D, E, F, 10, 11, 12
-    /// </summary>
+    /**
+     * Hexadecimal: 8, 9, A, B, C, D, E, F, 10, 11, 12
+     */
     public static final int HEX = 8;
 
-    /// <summary>
-    /// Chicago Manual of Style: *, †, †
-    /// </summary>
+    /**
+     * Chicago Manual of Style: *, †, †
+     */
     public static final int CHICAGO_MANUAL = 9;
 
-    /// <summary>
-    /// Ideograph-digital
-    /// </summary>
+    /**
+     * Ideograph-digital
+     */
     public static final int KANJI = 10;
 
-    /// <summary>
-    /// Japanese counting
-    /// </summary>
+    /**
+     * Japanese counting
+     */
     public static final int KANJI_DIGIT = 11;
 
-    /// <summary>
-    /// Aiueo
-    /// </summary>
+    /**
+     * Aiueo
+     */
     public static final int AIUEO_HALF_WIDTH = 12;
 
-    /// <summary>
-    /// Iroha
-    /// </summary>
+    /**
+     * Iroha
+     */
     public static final int IROHA_HALF_WIDTH = 13;
 
-    /// <summary>
-    /// Full-width Arabic: 1, 2, 3, 4
-    /// </summary>
+    /**
+     * Full-width Arabic: 1, 2, 3, 4
+     */
     public static final int ARABIC_FULL_WIDTH = 14;
 
-    /// <summary>
-    /// Half-width Arabic: 1, 2, 3, 4
-    /// </summary>
+    /**
+     * Half-width Arabic: 1, 2, 3, 4
+     */
     public static final int ARABIC_HALF_WIDTH = 15;
 
-    /// <summary>
-    /// Japanese legal
-    /// </summary>
+    /**
+     * Japanese legal
+     */
     public static final int KANJI_TRADITIONAL = 16;
 
-    /// <summary>
-    /// Japanese digital ten thousand
-    /// </summary>
+    /**
+     * Japanese digital ten thousand
+     */
     public static final int KANJI_TRADITIONAL_2 = 17;
 
-    /// <summary>
-    /// Enclosed circles
-    /// </summary>
+    /**
+     * Enclosed circles
+     */
     public static final int NUMBER_IN_CIRCLE = 18;
 
-    /// <summary>
-    /// Decimal full width: 1, 2, 3, 4
-    /// </summary>
+    /**
+     * Decimal full width: 1, 2, 3, 4
+     */
     public static final int DECIMAL_FULL_WIDTH = 19;
 
-    /// <summary>
-    /// Aiueo full width
-    /// </summary>
+    /**
+     * Aiueo full width
+     */
     public static final int AIUEO = 20;
 
-    /// <summary>
-    /// Iroha full width
-    /// </summary>
+    /**
+     * Iroha full width
+     */
     public static final int IROHA = 21;
 
-    /// <summary>
-    /// Leading Zero (01, 02,..., 09, 10, 11,..., 99, 100, 101,...)
-    /// </summary>
+    /**
+     * Leading Zero (01, 02,..., 09, 10, 11,..., 99, 100, 101,...)
+     */
     public static final int LEADING_ZERO = 22;
 
-    /// <summary>
-    /// Bullet (check the character code in the text)
-    /// </summary>
+    /**
+     * Bullet (check the character code in the text)
+     */
     public static final int BULLET = 23;
 
-    /// <summary>
-    /// Korean Ganada
-    /// </summary>
+    /**
+     * Korean Ganada
+     */
     public static final int GANADA = 24;
 
-    /// <summary>
-    /// Korea Chosung
-    /// </summary>
+    /**
+     * Korea Chosung
+     */
     public static final int CHOSUNG = 25;
 
-    /// <summary>
-    /// Enclosed full stop
-    /// </summary>
+    /**
+     * Enclosed full stop
+     */
     public static final int GB_1 = 26;
 
-    /// <summary>
-    /// Enclosed parenthesis
-    /// </summary>
+    /**
+     * Enclosed parenthesis
+     */
     public static final int GB_2 = 27;
 
-    /// <summary>
-    /// Enclosed circle Chinese
-    /// </summary>
+    /**
+     * Enclosed circle Chinese
+     */
     public static final int GB_3 = 28;
 
-    /// <summary>
-    /// Ideograph enclosed circle
-    /// </summary>
+    /**
+     * Ideograph enclosed circle
+     */
     public static final int GB_4 = 29;
 
-    /// <summary>
-    /// Ideograph traditional
-    /// </summary>
+    /**
+     * Ideograph traditional
+     */
     public static final int ZODIAC_1 = 30;
 
-    /// <summary>
-    /// Ideograph Zodiac
-    /// </summary>
+    /**
+     * Ideograph Zodiac
+     */
     public static final int ZODIAC_2 = 31;
 
-    /// <summary>
-    /// Ideograph Zodiac traditional
-    /// </summary>
+    /**
+     * Ideograph Zodiac traditional
+     */
     public static final int ZODIAC_3 = 32;
 
-    /// <summary>
-    /// Taiwanese counting
-    /// </summary>
+    /**
+     * Taiwanese counting
+     */
     public static final int TRAD_CHIN_NUM_1 = 33;
 
-    /// <summary>
-    /// Ideograph legal traditional
-    /// </summary>
+    /**
+     * Ideograph legal traditional
+     */
     public static final int TRAD_CHIN_NUM_2 = 34;
 
-    /// <summary>
-    /// Taiwanese counting thousand
-    /// </summary>
+    /**
+     * Taiwanese counting thousand
+     */
     public static final int TRAD_CHIN_NUM_3 = 35;
 
-    /// <summary>
-    /// Taiwanese digital
-    /// </summary>
+    /**
+     * Taiwanese digital
+     */
     public static final int TRAD_CHIN_NUM_4 = 36;
 
-    /// <summary>
-    /// Chinese counting
-    /// </summary>
+    /**
+     * Chinese counting
+     */
     public static final int SIMP_CHIN_NUM_1 = 37;
 
-    /// <summary>
-    /// Chinese legal simplified
-    /// </summary>
+    /**
+     * Chinese legal simplified
+     */
     public static final int SIMP_CHIN_NUM_2 = 38;
 
-    /// <summary>
-    /// Chinese counting thousand
-    /// </summary>
+    /**
+     * Chinese counting thousand
+     */
     public static final int SIMP_CHIN_NUM_3 = 39;
 
-    /// <summary>
-    /// Chinese (not implemented)
-    /// </summary>
+    /**
+     * Chinese (not implemented)
+     */
     public static final int SIMP_CHIN_NUM_4 = 40;
 
-    /// <summary>
-    /// Korean digital
-    /// </summary>
+    /**
+     * Korean digital
+     */
     public static final int HANJA_READ = 41;
 
-    /// <summary>
-    /// Korean counting
-    /// </summary>
+    /**
+     * Korean counting
+     */
     public static final int HANJA_READ_DIGIT = 42;
 
-    /// <summary>
-    /// Korea legal
-    /// </summary>
+    /**
+     * Korea legal
+     */
     public static final int HANGUL = 43;
 
-    /// <summary>
-    /// Korea digital2
-    /// </summary>
+    /**
+     * Korea digital2
+     */
     public static final int HANJA = 44;
 
-    /// <summary>
-    /// Hebrew-1
-    /// </summary>
+    /**
+     * Hebrew-1
+     */
     public static final int HEBREW_1 = 45;
 
-    /// <summary>
-    /// Arabic alpha
-    /// </summary>
+    /**
+     * Arabic alpha
+     */
     public static final int ARABIC_1 = 46;
 
-    /// <summary>
-    /// Hebrew-2
-    /// </summary>
+    /**
+     * Hebrew-2
+     */
     public static final int HEBREW_2 = 47;
 
-    /// <summary>
-    /// Arabic abjad
-    /// </summary>
+    /**
+     * Arabic abjad
+     */
     public static final int ARABIC_2 = 48;
 
-    /// <summary>
-    /// Hindi vowels
-    /// </summary>
+    /**
+     * Hindi vowels
+     */
     public static final int HINDI_LETTER_1 = 49;
 
-    /// <summary>
-    /// Hindi consonants
-    /// </summary>
+    /**
+     * Hindi consonants
+     */
     public static final int HINDI_LETTER_2 = 50;
 
-    /// <summary>
-    /// Hindi numbers
-    /// </summary>
+    /**
+     * Hindi numbers
+     */
     public static final int HINDI_ARABIC = 51;
 
-    /// <summary>
-    /// Hindi descriptive (cardinals)
-    /// </summary>
+    /**
+     * Hindi descriptive (cardinals)
+     */
     public static final int HINDI_CARDINAL_TEXT = 52;
 
-    /// <summary>
-    /// Thai letters
-    /// </summary>
+    /**
+     * Thai letters
+     */
     public static final int THAI_LETTER = 53;
 
-    /// <summary>
-    /// Thai numbers
-    /// </summary>
+    /**
+     * Thai numbers
+     */
     public static final int THAI_ARABIC = 54;
 
-    /// <summary>
-    /// Thai descriptive (cardinals)
-    /// </summary>
+    /**
+     * Thai descriptive (cardinals)
+     */
     public static final int THAI_CARDINAL_TEXT = 55;
 
-    /// <summary>
-    /// Vietnamese descriptive (cardinals)
-    /// </summary>
+    /**
+     * Vietnamese descriptive (cardinals)
+     */
     public static final int VIET_CARDINAL_TEXT = 56;
 
-    /// <summary>
-    /// Page number format: - 1 -, - 2 -, - 3 -, - 4 -
-    /// </summary>
+    /**
+     * Page number format: - 1 -, - 2 -, - 3 -, - 4 -
+     */
     public static final int NUMBER_IN_DASH = 57;
 
-    /// <summary>
-    /// Lowercase Russian alphabet
-    /// </summary>
+    /**
+     * Lowercase Russian alphabet
+     */
     public static final int LOWERCASE_RUSSIAN = 58;
 
-    /// <summary>
-    /// Uppercase Russian alphabet
-    /// </summary>
+    /**
+     * Uppercase Russian alphabet
+     */
     public static final int UPPERCASE_RUSSIAN = 59;
 
-    /// <summary>
-    /// No bullet or number.
-    /// </summary>
+    /**
+     * No bullet or number.
+     */
     public static final int NONE = 255;
 
-    /// <summary>
-    /// Custom number format. It is supported by DOCX format only.
-    /// </summary>
+    /**
+     * Custom number format. It is supported by DOCX format only.
+     */
     public static final int CUSTOM = 0xFF00;
 
     // The following NumberStyle members are additionally described in http://msdn.microsoft.com/library/default.asp?url=/library/en-us/vbawd11/html/wohowConstants_HV01049731.asp

@@ -821,7 +821,7 @@ public class TestDop extends UnifiedTestsBase
 	}
 
     /// <summary>
-    /// Generates a test document with settings, which support is added on implementing WORDSNET-14109
+    /// Generates a test document with settings, which support is added on implementing WORDSNET-14109.
     /// </summary>
     private static Document generateTestDocForJira14109() throws Exception
     {

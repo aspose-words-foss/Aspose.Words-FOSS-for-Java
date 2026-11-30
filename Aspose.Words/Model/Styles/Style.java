@@ -16,10 +16,16 @@ import com.aspose.Pair;
 import com.aspose.ms.System.msObject;
 
 
-/// <summary>
-/// Represents a single built-in or user-defined style.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-styles-and-themes/">Working with Styles and Themes</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents a single built-in or user-defined style.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-styles-and-themes/">
+ * Working with Styles and Themes
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
 {
     /// <summary>
@@ -53,22 +59,51 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
         return style;
     }
 
-    /// <summary>
-    /// Ctor.
-    /// </summary>
+    /**
+     * Ctor.
+     */
     protected Style(/*StyleType*/int styleType)
     {
         mType = styleType;
     }
 
-    /// <summary>
-    /// Gets or sets the name of the style.
-    /// </summary>
-    /// <remarks>
-    /// <p>Can not be empty string.</p>
-    /// <p>If there already is a style with such name in the collection, then this style will override it. All affected nodes will reference new style.</p>
-    /// </remarks>
+    /**
+     * Gets the name of the style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Can not be empty string.
+     * </p>
+     * <p>
+     * If there already is a style with such name in the collection, then this style will override it. All affected nodes will reference new style.
+     * </p>
+     * </p>
+     *
+     * @return The name of the style.
+     */
     public String getName() { return mName; }
+    /**
+     * Sets the name of the style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Can not be empty string.
+     * </p>
+     * <p>
+     * If there already is a style with such name in the collection, then this style will override it. All affected nodes will reference new style.
+     * </p>
+     * </p>
+     *
+     * @param value The name of the style.
+     */
     public void setName(String value)
     {
         if (!StringUtil.hasChars(value))
@@ -161,58 +196,89 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
         mStyles.addAlias(this, alias);
     }
 
-    /// <summary>
-    /// Gets the locale independent style identifier for a built-in style.
-    /// </summary>
-    /// <remarks>
-    /// <para>For user defined (custom) styles, this property returns <see cref="Words.StyleIdentifier.User"/>.</para>
-    /// <seealso cref="Name"/>
-    /// </remarks>
+    /**
+     * Gets the locale independent style identifier for a built-in style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For user defined (custom) styles, this property returns {@link com.aspose.words.StyleIdentifier#USER}.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.Style#getName()
+     * @see com.aspose.words.Style#setName(java.lang.String)
+     * @return The locale independent style identifier for a built-in style. The returned value is one of {@link com.aspose.words.StyleIdentifier} constants.
+     */
     public /*StyleIdentifier*/int getStyleIdentifier() { return mSti; }
 
     /// <summary>
     /// Gets the ID of the style from which this style is cloned.
-    /// It is used in WORDSNET-21097, to revert Hyperlink style to the default ID inside TOC.
+    /// It is used to FIX 21097, to revert Hyperlink style to the default ID inside TOC.
     /// </summary>
     /*StyleIdentifier*/int getClonedFromStyleIdentifier() { return mClonedFromSti; }
 
-    /// <summary>
-    /// Gets all aliases of this style. If style has no aliases then empty array of string is returned.
-    /// </summary>
+    /**
+     * Gets all aliases of this style. If style has no aliases then empty array of string is returned.
+     *
+     * @return All aliases of this style.
+     */
     
     public String[] getAliases()
     {
         return getAliasesInternal();
     }
 
-    /// <summary>
-    /// True when the style is one of the built-in Heading styles.
-    /// </summary>
+    /**
+     * True when the style is one of the built-in Heading styles.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isHeading()
     {
         return ((getStyleIdentifier() >= StyleIdentifier.HEADING_1) &&
             (getStyleIdentifier() <= StyleIdentifier.HEADING_9));
     }
 
-    /// <summary>
-    /// Gets the style type (paragraph or character).
-    /// </summary>
+    /**
+     * Gets the style type (paragraph or character).
+     *
+     * @return The style type (paragraph or character). The returned value is one of {@link com.aspose.words.StyleType} constants.
+     */
     
     public /*StyleType*/int getType() { return mType; }
 
-    /// <summary>
-    /// Gets the owner document.
-    /// </summary>
+    /**
+     * Gets the owner document.
+     *
+     * @return The owner document.
+     */
     public DocumentBase getDocument() { return (mStyles != null) ? mStyles.getDocument() : null; }
 
-    /// <summary>
-    /// Gets/sets the name of the <see cref="Style"/> linked to this one. Returns empty string if no styles are linked.
-    /// </summary>
-    /// <remarks>
-    /// <para>It is only allowed to link the paragraph style to the character style and vice versa.</para>
-    /// <para>Setting LinkedStyleName for the current style automatically leads to setting LinkedStyleName for the linked style.</para>
-    /// <para>Assigning the empty string is equivalent to unlinking the previously linked style.</para>
-    /// </remarks>
+    /**
+     * Gets/sets the name of the {@link com.aspose.words.Style} linked to this one. Returns empty string if no styles are linked.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * It is only allowed to link the paragraph style to the character style and vice versa.
+     * </p>
+     * <p>
+     * Setting LinkedStyleName for the current style automatically leads to setting LinkedStyleName for the linked style.
+     * </p>
+     * <p>
+     * Assigning the empty string is equivalent to unlinking the previously linked style.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getLinkedStyleName()
     {
         String result = "";
@@ -226,6 +292,27 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
 
         return result;
     }
+    /**
+     * Gets/sets the name of the {@link com.aspose.words.Style} linked to this one. Returns empty string if no styles are linked.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * It is only allowed to link the paragraph style to the character style and vice versa.
+     * </p>
+     * <p>
+     * Setting LinkedStyleName for the current style automatically leads to setting LinkedStyleName for the linked style.
+     * </p>
+     * <p>
+     * Assigning the empty string is equivalent to unlinking the previously linked style.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setLinkedStyleName(String value)
     {
         if (value == null)
@@ -253,18 +340,37 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
         }
     }
 
-    /// <summary>
-    /// Gets/sets the name of the style this style is based on.
-    /// </summary>
-    /// <remarks>
-    /// This will be an empty string if the style is not based on any other style and it can be set
-    /// to an empty string.
-    /// </remarks>
+    /**
+     * Gets/sets the name of the style this style is based on.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This will be an empty string if the style is not based on any other style and it can be set to an empty string.
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getBaseStyleName()
     {
         Style baseStyle = getBaseStyle();
         return (baseStyle != null) ? baseStyle.getName() : "";
     }
+    /**
+     * Gets/sets the name of the style this style is based on.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This will be an empty string if the style is not based on any other style and it can be set to an empty string.
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setBaseStyleName(String value)
     {
         if (value == null)
@@ -289,19 +395,37 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
         }
     }
 
-    /// <summary>
-    /// Gets/sets the name of the style to be applied automatically to a new paragraph inserted after a
-    /// paragraph formatted with the specified style.
-    /// </summary>
-    /// <remarks>
-    /// This property is not used by Aspose.Words. The next paragraph style will only
-    /// be applied automatically when you edit the document in MS Word.
-    /// </remarks>
+    /**
+     * Gets/sets the name of the style to be applied automatically to a new paragraph inserted after a paragraph formatted with the specified style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This property is not used by Aspose.Words. The next paragraph style will only be applied automatically when you edit the document in MS Word.
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getNextParagraphStyleName()
     {
         Style nextStyle = getNextStyle();
         return (nextStyle != null) ? nextStyle.getName() : "";
     }
+    /**
+     * Gets/sets the name of the style to be applied automatically to a new paragraph inserted after a paragraph formatted with the specified style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This property is not used by Aspose.Words. The next paragraph style will only be applied automatically when you edit the document in MS Word.
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setNextParagraphStyleName(String value)
     {
         if (mType != StyleType.PARAGRAPH)
@@ -313,17 +437,28 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
         mNextIstd = style.getIstd();
     }
 
-    /// <summary>
-    /// True if this style is one of the built-in styles in MS Word.
-    /// </summary>
+    /**
+     * True if this style is one of the built-in styles in MS Word.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getBuiltIn() { return (mSti != StyleIdentifier.USER); }
 
-    /// <summary>
-    /// Gets the character formatting of the style.
-    /// </summary>
-    /// <remarks>
-    /// <para>For list styles this property returns <c>null</c>.</para>
-    /// </remarks>
+    /**
+     * Gets the character formatting of the style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For list styles this property returns {@code null}.
+     * </p>
+     * </p>
+     *
+     * @return The character formatting of the style.
+     */
     public Font getFont()
     {
         if (mType == StyleType.LIST)
@@ -334,12 +469,21 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
         return mFontCache;
     }
 
-    /// <summary>
-    /// Gets the paragraph formatting of the style.
-    /// </summary>
-    /// <remarks>
-    /// <para>For character and list styles this property returns <c>null</c>.</para>
-    /// </remarks>
+    /**
+     * Gets the paragraph formatting of the style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For character and list styles this property returns {@code null}.
+     * </p>
+     * </p>
+     *
+     * @return The paragraph formatting of the style.
+     */
     public ParagraphFormat getParagraphFormat()
     {
         if ((mType == StyleType.CHARACTER) || (mType == StyleType.LIST))
@@ -350,23 +494,43 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
         return mParagraphFormatCache;
     }
 
-    /// <summary>
-    /// Gets/sets whether the style hides from the Styles gallery and from the Styles task pane.
-    /// </summary>
+    /**
+     * Gets/sets whether the style hides from the Styles gallery and from the Styles task pane.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getSemiHidden() { return mSemiHidden; }
+    /**
+     * Gets/sets whether the style hides from the Styles gallery and from the Styles task pane.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setSemiHidden(boolean value) { mSemiHidden = value; }
 
-    /// <summary>
-    /// Gets/sets whether the style used in the current document unhides from the Styles gallery and from the Styles task pane.
-    /// True when the used style should be shown in the Styles gallery.
-    /// </summary>
+    /**
+     * Gets/sets whether the style used in the current document unhides from the Styles gallery and from the Styles task pane. True when the used style should be shown in the Styles gallery.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getUnhideWhenUsed() { return mUnhideWhenUsed; }
+    /**
+     * Gets/sets whether the style used in the current document unhides from the Styles gallery and from the Styles task pane. True when the used style should be shown in the Styles gallery.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setUnhideWhenUsed(boolean value) { mUnhideWhenUsed = value; }
 
-    /// <summary>
-    /// Gets/sets the integer value that represents the priority for sorting the styles in the Styles task pane.
-    /// </summary>
+    /**
+     * Gets/sets the integer value that represents the priority for sorting the styles in the Styles task pane.
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getPriority() { return mUIPriority; }
+    /**
+     * Gets/sets the integer value that represents the priority for sorting the styles in the Styles task pane.
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setPriority(int value) { mUIPriority = value; }
 
     /// <summary>
@@ -387,13 +551,21 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
         return mFrameFormatCache;
     }
 
-    /// <summary>
-    /// Gets the list that defines formatting of this list style.
-    /// </summary>
-    /// <remarks>
-    /// <para>This property is only valid for list styles.
-    /// For other style types this property returns <c>null</c>.</para>
-    /// </remarks>
+    /**
+     * Gets the list that defines formatting of this list style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property is only valid for list styles. For other style types this property returns {@code null}.
+     * </p>
+     * </p>
+     *
+     * @return The list that defines formatting of this list style.
+     */
     public List getList()
     {
         if (mType != StyleType.LIST)
@@ -402,13 +574,21 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
         return (getDocument() != null) ? getDocument().getLists().fetchListByListId(mParaPr.getListId()) : null;
     }
 
-    /// <summary>
-    /// Provides access to the list formatting properties of a paragraph style.
-    /// </summary>
-    /// <remarks>
-    /// <para>This property is only valid for paragraph styles.
-    /// For other style types this property returns <c>null</c>.</para>
-    /// </remarks>
+    /**
+     * Provides access to the list formatting properties of a paragraph style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property is only valid for paragraph styles. For other style types this property returns {@code null}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link com.aspose.words.ListFormat} value.
+     */
     public ListFormat getListFormat()
     {
         if (mType != StyleType.PARAGRAPH)
@@ -423,28 +603,75 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
         return mListFormatCache;
     }
 
-    /// <summary>
-    /// Specifies whether this style is shown in the Quick Style gallery inside MS Word UI.
-    /// </summary>
+    /**
+     * Specifies whether this style is shown in the Quick Style gallery inside MS Word UI.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isQuickStyle() { return mIsQuickStyle; }
+    /**
+     * Specifies whether this style is shown in the Quick Style gallery inside MS Word UI.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void isQuickStyle(boolean value) { mIsQuickStyle = value; }
 
-    /// <summary>
-    /// Specifies whether this style is automatically redefined based on the appropriate value.
-    /// </summary>
-    /// <remarks>
-    /// <para>If the property value is set to true, MS Word automatically redefines the current style when
-    /// the appropriate paragraph formatting has been changed.</para>
-    /// <para>AutomaticallyUpdate property is applicable to paragraph styles only.</para>
-    /// <para>The default value is <c>false</c>.</para>
-    /// </remarks>
+    /**
+     * Specifies whether this style is automatically redefined based on the appropriate value.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If the property value is set to true, MS Word automatically redefines the current style when the appropriate paragraph formatting has been changed.
+     * </p>
+     * <p>
+     * AutomaticallyUpdate property is applicable to paragraph styles only.
+     * </p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getAutomaticallyUpdate() { return mAutomaticallyUpdate; }
+    /**
+     * Specifies whether this style is automatically redefined based on the appropriate value.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If the property value is set to true, MS Word automatically redefines the current style when the appropriate paragraph formatting has been changed.
+     * </p>
+     * <p>
+     * AutomaticallyUpdate property is applicable to paragraph styles only.
+     * </p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setAutomaticallyUpdate(boolean value) { mAutomaticallyUpdate = value; }
 
-    /// <summary>
-    /// Specifies whether this style is locked.
-    /// </summary>
+    /**
+     * Specifies whether this style is locked.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getLocked() { return mLocked; }
+    /**
+     * Specifies whether this style is locked.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setLocked(boolean value) { mLocked = value; }
 
     /// <summary>
@@ -461,7 +688,7 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
     /// </summary>
     int getBasedOnIstd()
     {
-        // WORDSNET-23283 DefaultParagraphFont style cannot be based on another style.
+        // FIX 23283. DefaultParagraphFont style cannot be based on another style.
         return (getIstd() == StyleIndex.DEFAULT_PARAGRAPH_FONT)
             ? StyleIndex.NIL
             : mBasedOnIstd;
@@ -534,22 +761,35 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
     /// </summary>
     boolean isTopLevelParaStyle() { return (getType() == StyleType.PARAGRAPH) && (getBasedOnIstd() == StyleIndex.NIL); }
 
-    /// <summary>
-    /// Gets the collection of styles this style belongs to.
-    /// </summary>
+    /**
+     * Gets the collection of styles this style belongs to.
+     *
+     * @return The collection of styles this style belongs to.
+     */
     public StyleCollection getStyles() { return mStyles; }
 
-    /// <summary>
-    /// Removes the specified style from the document.
-    /// </summary>
-    /// <remarks>
-    /// Style removal has following effects on the document model:
-    /// <list type="bullet">
-    /// <item>All references to the style are removed from corresponding paragraphs, runs and tables.</item>
-    /// <item>If base style is removed its formatting is moved to child styles.</item>
-    /// <item>If style to be deleted has a linked style, then both of these are deleted.</item>
-    /// </list>
-    /// </remarks>
+    /**
+     * Removes the specified style from the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Style removal has following effects on the document model:
+     * <ul>
+     * <li>
+     * All references to the style are removed from corresponding paragraphs, runs and tables.
+     * </li>
+     * <li>
+     * If base style is removed its formatting is moved to child styles.
+     * </li>
+     * <li>
+     * If style to be deleted has a linked style, then both of these are deleted.
+     * </li>
+     * </ul>
+     * </p>
+     */
     public void remove()
     {
         getStyles().remove(getName());
@@ -593,7 +833,7 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
 
         lhs.clearCaches();
 
-        // WORDSNET-21097 Keep track of the source style ID. It is used to revert Hyperlink style to the default ID inside TOC.
+        // FIX 21097 Keep track of the source style ID. It is used to revert Hyperlink style to the default ID inside TOC.
         lhs.mClonedFromSti = this.mSti;
 
         return lhs;
@@ -610,12 +850,9 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
         mListFormatCache = null;
     }
 
-    /// <summary>
-    /// Compares with the specified style.
-    /// Styles Istds are compared for built-in styles only.
-    /// Styles defaults are not included in comparison.
-    /// Base style, linked style and next paragraph style are recursively compared.
-    /// </summary>
+    /**
+     * Compares with the specified style. Styles Istds are compared for built-in styles only. Styles defaults are not included in comparison. Base style, linked style and next paragraph style are recursively compared.
+     */
     public boolean equals(Style style)
     {
         return equals(style, new HashSetGeneric<Pair>());
@@ -745,7 +982,7 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
     {
         fixUpShallowCircularReferences();
 
-        // WORDSNET-23283 DefaultParagraphFont style cannot be based on another style.
+        // FIX 23283. DefaultParagraphFont style cannot be based on another style.
         if (getIstd() == StyleIndex.DEFAULT_PARAGRAPH_FONT)
             return null;
 
@@ -807,7 +1044,7 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
     }
 
     /// <summary>
-    /// WORDSNET-16077 Verifies that the based on style exists, otherwise set it to nil.
+    /// FIX 16077 - Verifies that the based on style exists, otherwise set it to nil.
     /// Call this from <see cref="StyleCollection.FixUpBasedOnStyles"/>.
     /// Do not call this directly when iterating over the styles collection because this method might auto create more styles and invalidate iteration.
     /// </summary>
@@ -834,6 +1071,8 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
     /// </summary>
     private boolean verifySuitableAsBaseStyle(Style proposedBaseStyle, boolean isThrow)
     {
+        HashSetGeneric<Integer> alreadyVisited = new HashSetGeneric<Integer>();
+
         while (proposedBaseStyle != null)
         {
             // Verify that we are basing on the style of the same type.
@@ -853,6 +1092,17 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
 
                 return false;
             }
+
+            // WORDSNET-29179 Detect circular reference in base style.
+            if (alreadyVisited.contains(proposedBaseStyle.getIstd()))
+            {
+                if (isThrow)
+                    throw new IllegalStateException("This operation will create a circular reference between styles.");
+
+                return false;
+            }
+
+            alreadyVisited.add(proposedBaseStyle.getIstd());
 
             proposedBaseStyle = proposedBaseStyle.getBaseStyle();
         }
@@ -903,7 +1153,7 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
 
         if ((flags & ParaPrExpandFlags.NO_DIRECT_FORMATTING) == 0)
         {
-            // WORDSNET-18079 It looks like list id and list level need to be expanded "out of band" because in some
+            // FIX 18079 It looks like list id and list level need to be expanded "out of band" because in some
             // cases list id can be specified in the based on style and list level in the derived style.
             // If we don't do that, then we will not be able to find the correct list formatting to apply.
             //
@@ -915,7 +1165,7 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
             dstParaPr.setAttrIfNotNull(ParaAttr.LIST_ID, thisStyleListId);
             dstParaPr.setAttrIfNotNull(ParaAttr.LIST_LEVEL, thisStyleListLevel);
 
-            // WORDSNET-28427 In this test we have a derived style that does not specify list formatting
+            // FIX 28427 In this test we have a derived style that does not specify list formatting
             // and had to add this check to make sure we don't expand list formatting again in the derived style.
             if ((thisStyleListId != null) || (thisStyleListLevel != null))
             {
@@ -960,7 +1210,7 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
             expandRunPrDefaults(dstRunPr, flags);
         }
 
-        // WORDSNET-10695 Word ignores any formatting in "Default Paragraph Font" style.
+        // FIX 10695. Word ignores any formatting in "Default Paragraph Font" style.
         if (getStyleIdentifier() == StyleIdentifier.DEFAULT_PARAGRAPH_FONT)
         {
             // AM. Since this style has no base style we can return immediately.
@@ -990,7 +1240,7 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
             {
                 sourceRunPr = AttrCollectionExtension.deepClone(sourceRunPr);
 
-                // WORDSNET-16374 Word does not ignore font size specified in the "Normal" style, when actual attributes
+                // FIX 16374 - Word does not ignore font size specified in the "Normal" style, when actual attributes
                 // contain size equals to 10 pt.
                 if ((sourceRunPr.getSize() == 24) && (dstRunPr.getSize() != 20))
                     sourceRunPr.remove(FontAttr.SIZE);
@@ -1059,7 +1309,7 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
         checkReservedStyleIndex(warningCallback);
         validateTableNormal();
 
-        // WORDSNET-9944 If OutlineLevel was not read for style IDs from Heading1 through Heading9,
+        // FIX 9944. If OutlineLevel was not read for style IDs from Heading1 through Heading9,
         // then sets it to a corresponding value between 1 and 9, as MS Word behaves.
         fixUpOutlineLevel();
         validateOutlineLevel(warningCallback);
@@ -1143,7 +1393,7 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
     /// </summary>
     private void validateOutlineLevel(IWarningCallback warningCallback)
     {
-        // WORDSNET-10141 According to MSW behavior, all incorrect values of OutlineLevel just removed from document.
+        // FIX 10141. According to MSW behavior, all incorrect values of OutlineLevel just removed from document.
         /*OutlineLevel*/int outlineLevel = getParaPr().getOutlineLevel();
         if ((outlineLevel < OutlineLevel.LEVEL_1) || (OutlineLevel.BODY_TEXT < outlineLevel))
         {
@@ -1170,7 +1420,7 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
         if (getLinkedIstd() != StyleIndex.NIL)
             if (getStyles().getByIstd(getLinkedIstd(), false) == null)
             {
-                // WORDSNET-4382 Style.LinkedIstd points to non existent style. This makes MS Word 2007 crash on open.
+                // FIX 4382 Style.LinkedIstd points to non existent style. This makes MS Word 2007 crash on open.
                 warnUnexpected(warningCallback, WarningStrings.STYLE_INVALID_REFERENCE, getName());
                 setLinkedIstd(StyleIndex.NIL);
             }
@@ -1334,13 +1584,13 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
     /// </summary>
     Object getAttrFromReferredList(int key)
     {
-        // WORDSNET-11258 Obviously, the following attributes cannot be defined in ListLevel.
+        // FIX 11258. Obviously, the following attributes cannot be defined in ListLevel.
         // So, let's exit if one of them is requested to prevent from infinite loop
         // when this method is involved in recursion.
         if ((key == ParaAttr.LIST_ID) || (key == ParaAttr.LIST_LEVEL))
             return null;
 
-        // WORDSNET-14454 Should get attribute from the list only if this style has it in a direct attribute collection.
+        // FIX 14454. Should get attribute from the list only if this style has it in a direct attribute collection.
         // We try to get List and corresponding ListLevel from the chain of the base styles,
         // because ListId and ListLevel can be defined in a different base styles (see more details in GetInheritedParaAttr()).
         // Otherwise, there can be a situation when the requested attribute in direct attributes of some base style
@@ -1360,7 +1610,7 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
             }
             else if (mParaPr.isExplicitlyNotListItem())
             {
-                // WORDSNET-5623 Consider explicitly no list attribute.
+                // FIX 5623. Consider explicitly no list attribute.
                 if (ParaPr.isNoListAttr(key))
                     return 0;
             }
@@ -1387,18 +1637,30 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
 
     //>>>>>>>> #region  IParaAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IParaAttrSource.*/getDirectParaAttr(int key)
     {
         return mParaPr.getDirectAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IParaAttrSource.*/getDirectParaAttr(int key, /*RevisionsView*/int revisionsView)
     {
         return mParaPr.getDirectAttr(key, revisionsView);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IParaAttrSource.*/fetchParaAttr(int key)
     {
@@ -1406,6 +1668,10 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
         return (value != null) ? value : ((IParaAttrSource)this).fetchInheritedParaAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IParaAttrSource.*/fetchInheritedParaAttr(int key)
     {
@@ -1413,18 +1679,30 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
         return (value != null) ? value : getStyles().getDefaultParaPr().fetchAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IParaAttrSource.*/setParaAttr(int key, Object value)
     {
         mParaPr.setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IParaAttrSource.*/removeParaAttr(int key)
     {
         mParaPr.remove(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IParaAttrSource.*/clearParaAttrs()
     {
@@ -1435,36 +1713,60 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
 
     //>>>>>>>> #region  IRunAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key)
     {
         return mRunPr.getDirectAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key, /*RevisionsView*/int revisionsView)
     {
         return mRunPr.getDirectAttr(key, revisionsView);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/fetchInheritedRunAttr(int key)
     {
         return getInheritedFontAttr(key, true);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/setRunAttr(int key, Object value)
     {
         mRunPr.setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/removeRunAttr(int key)
     {
         mRunPr.remove(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/clearRunAttrs()
     {
@@ -1614,7 +1916,7 @@ public class Style implements IParaAttrSource, IRunAttrSource, Cloneable
     static /*final*/ int[] COMPARISON_IGNORABLE_KEYS = new int[]
     {
         FontAttr.RSID_R_PR, FontAttr.RSID_R, FontAttr.ISTD, ParaAttr.ISTD, ParaAttr.LIST_ID, ParaAttr.RSID_P,
-        // WORDSNET-17538 These unwanted attributes appears in the imported style while copying source formatting to
+        // FIX 17538 - These unwanted attributes appears in the imported style while copying source formatting to
         // destination. Process of copying formatting is complex and uses expand and collapse operations. As the result,
         // initially equal source and destination styles become different during comparison.
         ParaAttr.SYS_ALIGNMENT_97, ParaAttr.SYS_LEFT_INDENT_97,  ParaAttr.SYS_RIGHT_INDENT_97, ParaAttr.SYS_FIRST_LINE_INDENT_97,

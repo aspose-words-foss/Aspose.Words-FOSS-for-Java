@@ -1197,7 +1197,7 @@ public /*static*/ class StringUtil
     /// <param name="c"></param>
     public static boolean isWordBreakChar(char c)
     {
-        // WORDSNET-7593 MS Word treats punctuation characters as word breaks.
+        // Jira 7593. MS Word treats punctuation characters as word breaks.
         // It seems like the right way here is to return Char.IsWhiteSpace(c) || Char.IsPunctuation(c) || Char.IsSymbol(c)
         // but (!Char.IsLetterOrDigit(c)) is more perfomant although it might be not right in some rare cases.
         return !Character.isLetterOrDigit(c);

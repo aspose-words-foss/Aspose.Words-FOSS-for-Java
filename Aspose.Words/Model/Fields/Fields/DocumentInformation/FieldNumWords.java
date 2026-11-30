@@ -7,14 +7,24 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Implements the NUMWORDS field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Retrieves the number of words in the current document, as recorded in the <b>Words</b> property of the
-/// built-in document properties.
-/// </remarks>
+/**
+ * Implements the NUMWORDS field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Retrieves the number of words in the current document, as recorded in the <b>Words</b> property of the built-in document properties.
+ * </p>
+ */
 public class FieldNumWords extends Field
 {
     /*override*/ FieldUpdateAction updateCore()

@@ -8,10 +8,16 @@ package com.aspose.words;
 import com.aspose.DoublePal;
 
 
-/// <summary>
-/// An argument passed into <see cref="IDocumentSavingCallback.Notify(DocumentSavingArgs)"/>.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/save-a-document/">Save a Document</a> documentation article.</para>
-/// </summary>
+/**
+ * An argument passed into {@link com.aspose.words.IDocumentSavingCallback#notify(com.aspose.words.DocumentSavingArgs)}.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/save-a-document/">
+ * Save a Document
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public final class DocumentSavingArgs
 {
     // Hide default ctr.
@@ -30,9 +36,11 @@ public final class DocumentSavingArgs
             DoublePal.trim(progressCalculator.getEstimatedProgress(stageData), SavingProgressCalculator.PRECISION);
     }
 
-    /// <summary>
-    /// Overall estimated percentage progress.
-    /// </summary>
+    /**
+     * Overall estimated percentage progress.
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getEstimatedProgress() { return mEstimatedProgress; };
 
     private  double mEstimatedProgress;

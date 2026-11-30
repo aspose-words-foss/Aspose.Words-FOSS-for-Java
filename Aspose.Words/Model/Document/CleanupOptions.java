@@ -6,37 +6,68 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Allows to specify options for document cleaning.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/clean-up-a-document/">Clean Up a Document</a> documentation article.</para>
-/// </summary>
+/**
+ * Allows to specify options for document cleaning.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/clean-up-a-document/">
+ * Clean Up a Document
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class CleanupOptions
 {
-    /// <summary>
-    /// Specifies whether unused styles should be removed from document.
-    /// Default value is <c>true</c>.
-    /// </summary>
+    /**
+     * Specifies whether unused styles should be removed from document. Default value is {@code true}.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getUnusedStyles() { return mUnusedStyles; }
+    /**
+     * Specifies whether unused styles should be removed from document. Default value is {@code true}.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setUnusedStyles(boolean value) { mUnusedStyles = value; }
 
-    /// <summary>
-    /// Specifies whether unused list and list definitions should be removed from document.
-    /// Default value is <c>true</c>.
-    /// </summary>
+    /**
+     * Specifies whether unused list and list definitions should be removed from document. Default value is {@code true}.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getUnusedLists() { return mUnusedLists; }
+    /**
+     * Specifies whether unused list and list definitions should be removed from document. Default value is {@code true}.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setUnusedLists(boolean value) { mUnusedLists = value; }
 
-    /// <summary>
-    /// Gets/sets a flag indicating whether duplicate styles should be removed from document.
-    /// Default value is <c>false</c>.
-    /// </summary>
+    /**
+     * Gets/sets a flag indicating whether duplicate styles should be removed from document. Default value is {@code false}.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getDuplicateStyle() { return mDuplicateStyle; }
+    /**
+     * Gets/sets a flag indicating whether duplicate styles should be removed from document. Default value is {@code false}.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setDuplicateStyle(boolean value) { mDuplicateStyle = value; }
 
-    /// <summary>
-    /// Specifies that unused <see cref="Style.BuiltIn"/> styles should be removed from document.
-    /// </summary>
+    /**
+     * Specifies that unused {@link com.aspose.words.Style#getBuiltIn()} styles should be removed from document.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getUnusedBuiltinStyles() { return mUnusedBuiltinStyles; }
+    /**
+     * Specifies that unused {@link com.aspose.words.Style#getBuiltIn()} styles should be removed from document.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setUnusedBuiltinStyles(boolean value) { mUnusedBuiltinStyles = value; }
 
     private boolean mUnusedLists = true;

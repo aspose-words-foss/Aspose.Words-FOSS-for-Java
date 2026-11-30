@@ -6,27 +6,46 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// <para>Specifies format of particular embedded font inside <see cref="FontInfo"/> object.</para>
-/// <para>When saving a document to a file, only embedded fonts of corresponding format are written down.</para>
-/// </summary>
+/**
+ * <p>
+ * Specifies format of particular embedded font inside {@link com.aspose.words.FontInfo} object.
+ * </p>
+ * <p>
+ * When saving a document to a file, only embedded fonts of corresponding format are written down.
+ * </p>
+ */
 public /*enum*/ final class EmbeddedFontFormat
 {
     private EmbeddedFontFormat(){}
     
-    /// <summary>
-    /// <para>Specifies Embedded OpenType (EOT) File Format.</para>
-    /// <para>This format of embedded fonts used in DOC files.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para>See http://www.w3.org/Submission/EOT for description of the format.</para>
-    /// </remarks>
+    /**
+     * <p>
+     * Specifies Embedded OpenType (EOT) File Format.
+     * </p>
+     * <p>
+     * This format of embedded fonts used in DOC files.
+     * </p>
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * See http://www.w3.org/Submission/EOT for description of the format.
+     * </p>
+     * </p>
+     */
     public static final int EMBEDDED_OPEN_TYPE = 0;
 
-    /// <summary>
-    /// <para>Specifies font, embedded as plain copy of OpenType (TrueType) font file.</para>
-    /// <para>This format of embedded fonts used in Open Office XML format, including DOCX files.</para>
-    /// </summary>
+    /**
+     * <p>
+     * Specifies font, embedded as plain copy of OpenType (TrueType) font file.
+     * </p>
+     * <p>
+     * This format of embedded fonts used in Open Office XML format, including DOCX files.
+     * </p>
+     */
     public static final int OPEN_TYPE = 1;
     
     /// <summary>

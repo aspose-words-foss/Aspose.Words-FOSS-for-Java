@@ -8,9 +8,9 @@ package com.aspose.words;
 import com.aspose.ms.System.Collections.msArrayList;
 
 
-/// <summary>
-/// Allows to specify properties of a chart data table.
-/// </summary>
+/**
+ * Allows to specify properties of a chart data table.
+ */
 public class ChartDataTable implements IChartItemTextProperties, IChartFormatSource, Cloneable
 {
     /// <summary>
@@ -124,17 +124,33 @@ public class ChartDataTable implements IChartItemTextProperties, IChartFormatSou
         mShow = value;
     }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether the data table will be shown for the chart.
-    /// Default value is <c>false</c>.
-    /// </summary>
-    /// <remarks>
-    /// The following chart types do not support data tables: Scatter, Pie, Doughnut, Surface, Radar, Treemap,
-    /// Sunburst, Histogram, Pareto, Box and Whisker, Waterfall, Funnel, Combo charts that include series of
-    /// these types. Showing a data table for the chart types throws a <see cref="InvalidOperationException"/>
-    /// exception.
-    /// </remarks>
+    /**
+     * Gets a flag indicating whether the data table will be shown for the chart. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The following chart types do not support data tables: Scatter, Pie, Doughnut, Surface, Radar, Treemap, Sunburst, Histogram, Pareto, Box and Whisker, Waterfall, Funnel, Combo charts that include series of these types. Showing a data table for the chart types throws a {@link java.lang.IllegalStateException} exception.
+     * </p>
+     *
+     * @return A flag indicating whether the data table will be shown for the chart.
+     */
     public boolean getShow() { return mShow; }
+    /**
+     * Sets a flag indicating whether the data table will be shown for the chart. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The following chart types do not support data tables: Scatter, Pie, Doughnut, Surface, Radar, Treemap, Sunburst, Histogram, Pareto, Box and Whisker, Waterfall, Funnel, Combo charts that include series of these types. Showing a data table for the chart types throws a {@link java.lang.IllegalStateException} exception.
+     * </p>
+     *
+     * @param value A flag indicating whether the data table will be shown for the chart.
+     */
     public void setShow(boolean value)
     {
         if (mShow == value)
@@ -148,38 +164,63 @@ public class ChartDataTable implements IChartItemTextProperties, IChartFormatSou
             mPlotArea.getParentChartFormat().getDmlChartSpace().applyChartStyle(this);
     }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether legend keys are displayed in the data table.
-    /// The default value is <c>true</c>.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether legend keys are displayed in the data table. The default value is {@code true}.
+     *
+     * @return A flag indicating whether legend keys are displayed in the data table.
+     */
     public boolean hasLegendKeys() { return mHasLegendKeys; }
+    /**
+     * Sets a flag indicating whether legend keys are displayed in the data table. The default value is {@code true}.
+     *
+     * @param value A flag indicating whether legend keys are displayed in the data table.
+     */
     public void hasLegendKeys(boolean value) { mHasLegendKeys = value; }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether a horizontal border of the data table is displayed.
-    /// The default value is <c>true</c>.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether a horizontal border of the data table is displayed. The default value is {@code true}.
+     *
+     * @return A flag indicating whether a horizontal border of the data table is displayed.
+     */
     public boolean hasHorizontalBorder() { return mHasHorizontalBorder; }
+    /**
+     * Sets a flag indicating whether a horizontal border of the data table is displayed. The default value is {@code true}.
+     *
+     * @param value A flag indicating whether a horizontal border of the data table is displayed.
+     */
     public void hasHorizontalBorder(boolean value) { mHasHorizontalBorder = value; }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether a vertical border of the data table is displayed.
-    /// The default value is <c>true</c>.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether a vertical border of the data table is displayed. The default value is {@code true}.
+     *
+     * @return A flag indicating whether a vertical border of the data table is displayed.
+     */
     public boolean hasVerticalBorder() { return mHasVerticalBorder; }
+    /**
+     * Sets a flag indicating whether a vertical border of the data table is displayed. The default value is {@code true}.
+     *
+     * @param value A flag indicating whether a vertical border of the data table is displayed.
+     */
     public void hasVerticalBorder(boolean value) { mHasVerticalBorder = value; }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether an outline border, that is, a border around series and category names,
-    /// is displayed.
-    /// The default value is <c>true</c>.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether an outline border, that is, a border around series and category names, is displayed. The default value is {@code true}.
+     *
+     * @return A flag indicating whether an outline border, that is, a border around series and category names, is displayed.
+     */
     public boolean hasOutlineBorder() { return mHasOutlineBorder; }
+    /**
+     * Sets a flag indicating whether an outline border, that is, a border around series and category names, is displayed. The default value is {@code true}.
+     *
+     * @param value A flag indicating whether an outline border, that is, a border around series and category names, is displayed.
+     */
     public void hasOutlineBorder(boolean value) { mHasOutlineBorder = value; }
 
-    /// <summary>
-    /// Provides access to font formatting of the data table.
-    /// </summary>
+    /**
+     * Provides access to font formatting of the data table.
+     *
+     * @return The corresponding {@link com.aspose.words.Font} value.
+     */
     public Font getFont()
     {
         if (mFont == null)
@@ -188,9 +229,11 @@ public class ChartDataTable implements IChartItemTextProperties, IChartFormatSou
         return mFont;
     }
 
-    /// <summary>
-    /// Provides access to fill of text background and border formatting of the data table.
-    /// </summary>
+    /**
+     * Provides access to fill of text background and border formatting of the data table.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartFormat} value.
+     */
     public ChartFormat getFormat()
     {
         if (mFormat == null)
@@ -238,35 +281,67 @@ public class ChartDataTable implements IChartItemTextProperties, IChartFormatSou
 
     //>>>>>>>> #region  IChartItemTextProperties members
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public String /*IChartItemTextProperties.*/generateItemText()
     {
         return null; // Not used for data table.
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IChartItemTextProperties.*/fetchSpecialDefaultRunPropertyValue(int key)
     {
         return null; // Not used for data table.
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IChartItemTextProperties.*/getRelativePropertyValue(int key, Object value)
     {
         return value;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlChartTx /*IChartItemTextProperties.*/getItemTx() { return null; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlChartTxPr /*IChartItemTextProperties.*/getItemTxPr() { return getTxPr(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartItemTextProperties.*/setItemTxPr(DmlChartTxPr value) { mTxPr = value; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlChartSpPr /*IChartItemTextProperties.*/getItemSpPr() { return getSpPr(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlChartTxPr /*IChartItemTextProperties.*/getCollectionTxPr() { return null; }
 
@@ -274,40 +349,80 @@ public class ChartDataTable implements IChartItemTextProperties, IChartFormatSou
 
     //>>>>>>>> #region  IChartFormatSource implementation
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/materializeSpPr()
     {
         // Do nothing for a data table.
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IChartFormatSource.*/isFillSupported() { return true; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlFill /*IChartFormatSource.*/getFill() { return getSpPr().getFill(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setFill(DmlFill value) { getSpPr().setFill(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlOutline /*IChartFormatSource.*/getOutline() { return getSpPr().getOutline(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setOutline(DmlOutline value) { getSpPr().setOutline(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ChartShapeType*/int /*IChartFormatSource.*/getShapeType()
     {
         // Not supported by axis.
         return ChartShapeType.DEFAULT;
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IChartFormatSource.*/setShapeType(/*ChartShapeType*/int value)
     {
         // Not supported by axis.
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public IThemeProvider /*IChartFormatSource.*/getThemeProvider() { return mPlotArea.getParentChartFormat().getDocument().getThemeInternal(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IChartFormatSource.*/isFormatDefined() { return !getSpPr().isEmpty(); }
 

@@ -308,7 +308,7 @@ class RubyConverter
         RunPr runPr;
         String text;
 
-        // WORDSNET-21509 ruby.Top ('w:rt' tag - Phonetic Guide Text) can be empty, just exit.
+        // FIX 21509 ruby.Top ('w:rt' tag - Phonetic Guide Text) can be empty, just exit.
         // WORDSNET-25876 rubyBase can be empty as well
         if ((top && (ruby.getTop().getCount() == 0)) || (!top && (ruby.getBase().getCount() == 0)))
             return;
@@ -460,7 +460,7 @@ class RubyConverter
     /// </summary>
     private /*final*/ ArrayList<Node> mTempNodes = new ArrayList<Node>();
 
-    // WORDSNET-23839 The switches in EQ field ("jc", "Font" and "hps") are optional. The regex is adjusted accordingly.
+    // FIX 23839. The switches in EQ field ("jc", "Font" and "hps") are optional. The regex is adjusted accordingly.
     private static /*final*/ Regex G_EQ_FIELD_REGEX = new Regex(
         "EQ\\s*" +
         "(?:\\\\\\*\\s*jc([0-5]{1}))?\\s*" + // Optional "\* jc" switch.

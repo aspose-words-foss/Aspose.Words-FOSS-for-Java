@@ -6,13 +6,24 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Implements the AUTONUMOUT field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Inserts an automatic number in outline format.
-/// </remarks>
+/**
+ * Implements the AUTONUMOUT field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Inserts an automatic number in outline format.
+ * </p>
+ */
 public class FieldAutoNumOut extends Field
 {
     /*override*/ NodeRange getFakeResult() throws Exception

@@ -14,8 +14,8 @@ import com.aspose.Debug;
 
 
 /// <summary>
-/// Base CSS value class. 
-/// This class is immutable. All derived classes should be immutable also. 
+/// Base CSS value class.
+/// This class is immutable. All derived classes should be immutable also.
 /// </summary>
 abstract class CssValue
 {
@@ -91,7 +91,7 @@ abstract class CssValue
     /// </returns>
     /// <remarks>
     /// The algorithm is taken from https://html.spec.whatwg.org/multipage/rendering.html#maps-to-the-dimension-property
-    /// </remarks> 
+    /// </remarks>
     static CssValue parseLegacyDimension(String s)
     {
         if (s == null)
@@ -137,7 +137,7 @@ abstract class CssValue
             return null;
         }
 
-        // 9. Collect a sequence of characters in the range ASCII digits, and interpret the resulting sequence 
+        // 9. Collect a sequence of characters in the range ASCII digits, and interpret the resulting sequence
         // as a base-ten integer. Let value be that number.
         double value = 0.0;
         while ((i < s.length()) && StringUtil.isDigit(s.charAt(i)))
@@ -160,7 +160,7 @@ abstract class CssValue
             // 11.1. Advance position to the next character.
             ++i;
 
-            // 11.2. If position is past the end of input, or if the character indicated by position 
+            // 11.2. If position is past the end of input, or if the character indicated by position
             // is not one of ASCII digits, then return value as a length.
             if ((i >= s.length()) || !StringUtil.isDigit(s.charAt(i)))
             {
@@ -194,7 +194,7 @@ abstract class CssValue
                     return new CssLengthValue(value, CssUnit.PX);
                 }
 
-                // 11.8. If the character indicated by position is one of ASCII digits, 
+                // 11.8. If the character indicated by position is one of ASCII digits,
                 //return to the step labeled fraction loop in these substeps.
             } while (StringUtil.isDigit(s.charAt(i)));
 
@@ -268,9 +268,9 @@ abstract class CssValue
             return new CssIdentifierValue(StringUtil.asciiLowerCase(s));
         }
 
-        // 6. If input is four characters long, and the first character in input is a "#" (U+0023) character, 
-        // and the last three characters of input are all in the range ASCII digits, U+0041 LATIN CAPITAL LETTER A 
-        // to U+0046 LATIN CAPITAL LETTER F, and U+0061 LATIN SMALL LETTER A to U+0066 LATIN SMALL LETTER F, 
+        // 6. If input is four characters long, and the first character in input is a "#" (U+0023) character,
+        // and the last three characters of input are all in the range ASCII digits, U+0041 LATIN CAPITAL LETTER A
+        // to U+0046 LATIN CAPITAL LETTER F, and U+0061 LATIN SMALL LETTER A to U+0066 LATIN SMALL LETTER F,
         // then run these substeps:
         boolean isHexColorCode =
             (s.length() == 4) &&
@@ -285,11 +285,11 @@ abstract class CssValue
             // Let the red component of result be the resulting number multiplied by 17.
             int r = StringUtil.hexCharToDigit(s.charAt(1)) * 17;
 
-            // 3. Interpret the third character of input as a hexadecimal digit. 
+            // 3. Interpret the third character of input as a hexadecimal digit.
             // Let the green component of result be the resulting number multiplied by 17.
             int g = StringUtil.hexCharToDigit(s.charAt(2)) * 17;
 
-            // 4. Interpret the fourth character of input as a hexadecimal digit. 
+            // 4. Interpret the fourth character of input as a hexadecimal digit.
             // let the blue component of result be the resulting number multiplied by 17.
             int b = StringUtil.hexCharToDigit(s.charAt(3)) * 17;
 
@@ -297,7 +297,7 @@ abstract class CssValue
             return CssHashValue.fromColor(r, g, b);
         }
 
-        // 7. Replace any characters in input that have a Unicode code point greater than U+FFFF 
+        // 7. Replace any characters in input that have a Unicode code point greater than U+FFFF
         // (i.e. any characters that are not in the basic multilingual plane) with the two-character string "00".
 
         // Characters from supplementary Unicode planes are not supported at the moment.
@@ -316,8 +316,8 @@ abstract class CssValue
             sb.delete((0), (0) + (1));
         }
 
-        // 10. Replace any character in input that is not in the range ASCII digits, 
-        // U+0041 LATIN CAPITAL LETTER A to U+0046 LATIN CAPITAL LETTER F, 
+        // 10. Replace any character in input that is not in the range ASCII digits,
+        // U+0041 LATIN CAPITAL LETTER A to U+0046 LATIN CAPITAL LETTER F,
         // and U+0061 LATIN SMALL LETTER A to U+0066 LATIN SMALL LETTER F with the character "0" (U+0030).
         for (int i = 0; i < sb.length(); i++)
         {
@@ -333,11 +333,11 @@ abstract class CssValue
             sb.append('\u0030');
         }
 
-        // 12. Split input into three strings of equal length, to obtain three components. Let length be the length 
+        // 12. Split input into three strings of equal length, to obtain three components. Let length be the length
         // of those components (one third the length of input).
         int length = sb.length() / 3;
 
-        // 13. If length is greater than 8, then remove the leading length-8 characters in each component, 
+        // 13. If length is greater than 8, then remove the leading length-8 characters in each component,
         // and let length be 8.
         if (length > 8)
         {
@@ -375,7 +375,7 @@ abstract class CssValue
         {
             // 16. Let result be a simple color.
             // For red, green, and blue component:
-            // 17-19. Interpret the component as a hexadecimal number. 
+            // 17-19. Interpret the component as a hexadecimal number.
             // Let the corresponding component of result be the resulting number.
             int offset = sb.length() / 3 * (i + 1) - length;
             if (length == 1)
@@ -473,7 +473,7 @@ abstract class CssValue
             return null;
         }
 
-        // 9. If mode is relative-plus, then increment value by 3. 
+        // 9. If mode is relative-plus, then increment value by 3.
         // If mode is relative-minus, then let value be the result of subtracting value from 3.
         if (mode > 0)
         {
@@ -661,14 +661,15 @@ abstract class CssValue
     static CssIdentifierValue Transparent = new CssIdentifierValue("transparent");
     static CssIdentifierValue None = new CssIdentifierValue("none");
     static CssIdentifierValue Nil = new CssIdentifierValue("nil");
+    static CssIdentifierValue Null = new CssIdentifierValue("null");
     /// <summary>
-    /// The 'inherit' value can be used to enforce inheritance of values, and it can also be used on properties that 
+    /// The 'inherit' value can be used to enforce inheritance of values, and it can also be used on properties that
     /// are not normally inherited.
     /// </summary>
     static CssIdentifierValue Inherit = new CssIdentifierValue("inherit");
     /// <summary>
-    /// The initial CSS keyword applies the initial value of a property to an element. 
-    /// It is allowed on every CSS property and causes the element for which it is specified 
+    /// The initial CSS keyword applies the initial value of a property to an element.
+    /// It is allowed on every CSS property and causes the element for which it is specified
     /// to use the initial value of the property.
     /// </summary>
     static CssValue Initial = new CssIdentifierValue("initial");
@@ -729,7 +730,7 @@ abstract class CssValue
     static CssIdentifierValue AwStart = new CssIdentifierValue("-aw-start");
     // This value behaves the same as 'inherit' except that an inherited '-aw-start' is interpreted against the parent's
     // 'direction' value and results in a computed value of either 'left' or 'right'.
-    // See http://www.w3.org/TR/css-text-3/#text-align-property 
+    // See http://www.w3.org/TR/css-text-3/#text-align-property
     static CssIdentifierValue AwMatchParent = new CssIdentifierValue("-aw-match-parent");
     // The following three custom alignment values are similar to the standard ones, except that they affect not only
     // inline-level but also block-level descendant elements. They represent values of the 'align' attribute in CSS.
@@ -788,6 +789,10 @@ abstract class CssValue
     static CssIdentifierValue XxxLarge = new CssIdentifierValue("xxx-large");
     static CssIdentifierValue Both = new CssIdentifierValue("both");
     static CssIdentifierValue TextTop = new CssIdentifierValue("text-top");
+    static CssIdentifierValue TextBeforeEdge = new CssIdentifierValue("text-before-edge");
+    static CssIdentifierValue TextAfterEdge = new CssIdentifierValue("text-after-edge");
+    static CssIdentifierValue BeforeEdge = new CssIdentifierValue("before-edge");
+    static CssIdentifierValue AfterEdge = new CssIdentifierValue("after-edge");
     static CssIdentifierValue Pre = new CssIdentifierValue("pre");
     // Relative size
     static CssIdentifierValue Smaller = new CssIdentifierValue("smaller");

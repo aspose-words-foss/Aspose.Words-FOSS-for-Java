@@ -9,31 +9,52 @@ import com.aspose.ms.System.ms;
 import com.aspose.Debug;
 
 
-/// <summary>
-/// Represents a group of shapes in a document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/how-to-add-group-shape-into-a-word-document/">How to Add Group Shape into a Word Document</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>A <see cref="GroupShape"/> is a composite node and can have <see cref="Shape"/> and
-/// <see cref="GroupShape"/> nodes as children.</p>
-/// 
-/// <p>Each <see cref="GroupShape"/> defines a new coordinate system for its child shapes.
-/// The coordinate system is defined using the <see cref="ShapeBase.CoordSize"/> and 
-/// <see cref="ShapeBase.CoordOrigin"/> properties.</p>
-/// 
-/// <seealso cref="ShapeBase"/>
-/// <seealso cref="Shape"/>
-/// </remarks>
+/**
+ * Represents a group of shapes in a document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/how-to-add-group-shape-into-a-word-document/">
+ * How to Add Group Shape into a Word Document
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * A {@link com.aspose.words.GroupShape} is a composite node and can have {@link com.aspose.words.Shape} and {@link com.aspose.words.GroupShape} nodes as children.
+ * </p>
+ * <p>
+ * Each {@link com.aspose.words.GroupShape} defines a new coordinate system for its child shapes. The coordinate system is defined using the {@link com.aspose.words.ShapeBase#getCoordSize()} / {@link com.aspose.words.ShapeBase#setCoordSize(java.awt.Dimension)} and {@link com.aspose.words.ShapeBase#getCoordOrigin()} / {@link com.aspose.words.ShapeBase#setCoordOrigin(java.awt.Point)} properties.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.ShapeBase
+ * @see com.aspose.words.Shape
+ */
 public class GroupShape extends ShapeBase
 {
-    /// <summary>
-    /// Creates a new group shape.
-    /// </summary>
-    /// <param name="doc">The owner document.</param>
-    /// <remarks>
-    /// <p>By default, the shape is floating and has default location and size.</p>
-    /// <p>You should specify desired shape properties after you created a shape.</p>
-    /// </remarks>
+    /**
+     * Creates a new group shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * By default, the shape is floating and has default location and size.
+     * </p>
+     * <p>
+     * You should specify desired shape properties after you created a shape.
+     * </p>
+     * </p>
+     *
+     * @param doc The owner document.
+     */
     public GroupShape(DocumentBase doc)
     {
     	this(doc, ShapeMarkupLanguage.VML);
@@ -56,31 +77,50 @@ public class GroupShape extends ShapeBase
         setShapeType(ShapeType.GROUP);
     }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Node.Accept"]/*'/>
-    /// <remarks>
-    /// Calls <see cref="DocumentVisitor.VisitGroupShapeStart"/>, then calls <see cref="Node.Accept"/> for all 
-    /// child shapes of this group shape and calls <see cref="DocumentVisitor.VisitGroupShapeEnd"/> at the end.
-    /// </remarks>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Enumerates over this node and all of its children. Each node calls a corresponding method on {@link com.aspose.words.DocumentVisitor}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitGroupShapeStart(com.aspose.words.GroupShape)}, then calls {@link com.aspose.words.Node#accept(com.aspose.words.DocumentVisitor)} for all child shapes of this group shape and calls {@link com.aspose.words.DocumentVisitor#visitGroupShapeEnd(com.aspose.words.GroupShape)} at the end.
+     * </p>
+     *
+     * @param visitor The visitor that will visit the nodes.
+     * @return True if all nodes were visited; false if {@link com.aspose.words.DocumentVisitor} stopped the operation before visiting all nodes.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return acceptCore(visitor);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the start of the GroupShape.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the start of the GroupShape.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptStart(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitGroupShapeStart(this);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the end of the GroupShape.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the end of the GroupShape.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptEnd(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitGroupShapeEnd(this);
@@ -151,9 +191,11 @@ public class GroupShape extends ShapeBase
         }
     }
 
-    /// <summary>
-    /// Returns <see cref="Aspose.Words.NodeType.GroupShape"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#GROUP_SHAPE}.
+     *
+     * @return {@link com.aspose.words.NodeType#GROUP_SHAPE}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.GROUP_SHAPE; }
 
     /// <summary>

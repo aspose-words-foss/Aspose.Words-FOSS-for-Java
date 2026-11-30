@@ -15,36 +15,71 @@ import com.aspose.HashSetGeneric;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// Represents a start of <b>ranged</b> structured document tag which accepts multi-sections content.
-/// See also <see cref="StructuredDocumentTagRangeEnd"/>.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-content-control-sdt/">Structured Document Tags or Content Control</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Can be immediate child of <see cref="Body" /> node <b>only</b>.
-/// </remarks>
-/// <dev>Implements public facade for encapsulated <see cref="StructuredDocumentTag"/> node.</dev>
+/**
+ * Represents a start of <b>ranged</b> structured document tag which accepts multi-sections content. See also {@link com.aspose.words.StructuredDocumentTagRangeEnd}.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-content-control-sdt/">
+ * Structured Document Tags or Content Control
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Can be immediate child of {@link com.aspose.words.Body} node <b>only</b>.
+ * </p>
+ */
 public class StructuredDocumentTagRangeStart extends Node implements Iterable<Node>, IStructuredDocumentTag
 {
-    /// <summary>
-    /// Initializes a new instance of the <b>Structured document tag range start</b> class.
-    /// </summary>
-    /// <remarks>
-    /// <para>The following types of SDT can be created:</para>
-    /// <list type="bullet">
-    /// <item><see cref="Markup.SdtType.Checkbox"/></item>
-    /// <item><see cref="Markup.SdtType.DropDownList"/></item>
-    /// <item><see cref="Markup.SdtType.ComboBox"/></item>
-    /// <item><see cref="Markup.SdtType.Date"/></item>
-    /// <item><see cref="Markup.SdtType.BuildingBlockGallery"/></item>
-    /// <item><see cref="Markup.SdtType.Group"/></item>
-    /// <item><see cref="Markup.SdtType.Picture"/></item>
-    /// <item><see cref="Markup.SdtType.RichText"/></item>
-    /// <item><see cref="Markup.SdtType.PlainText"/></item>
-    /// </list>
-    /// </remarks>
-    /// <param name="doc">The owner document.</param>
-    /// <param name="type">Type of SDT node.</param>
+    /**
+     * Initializes a new instance of the <b>Structured document tag range start</b> class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The following types of SDT can be created:
+     * </p>
+     * <ul>
+     * <li>
+     * {@link com.aspose.words.SdtType#CHECKBOX}
+     * </li>
+     * <li>
+     * {@link com.aspose.words.SdtType#DROP_DOWN_LIST}
+     * </li>
+     * <li>
+     * {@link com.aspose.words.SdtType#COMBO_BOX}
+     * </li>
+     * <li>
+     * {@link com.aspose.words.SdtType#DATE}
+     * </li>
+     * <li>
+     * {@link com.aspose.words.SdtType#BUILDING_BLOCK_GALLERY}
+     * </li>
+     * <li>
+     * {@link com.aspose.words.SdtType#GROUP}
+     * </li>
+     * <li>
+     * {@link com.aspose.words.SdtType#PICTURE}
+     * </li>
+     * <li>
+     * {@link com.aspose.words.SdtType#RICH_TEXT}
+     * </li>
+     * <li>
+     * {@link com.aspose.words.SdtType#PLAIN_TEXT}
+     * </li>
+     * </ul>
+     * </p>
+     *
+     * @param doc The owner document.
+     * @param type Type of SDT node. The value must be one of {@link com.aspose.words.SdtType} constants.
+     */
     public StructuredDocumentTagRangeStart(DocumentBase doc, /*SdtType*/int type)
     {
     	this(doc, new StructuredDocumentTag(doc, type, MarkupLevel.BLOCK));
@@ -58,9 +93,9 @@ public class StructuredDocumentTagRangeStart extends Node implements Iterable<No
         setInternalSdt(sdt);
     }
 
-    /// <summary>
-    /// Returns a live collection of child nodes that match the specified types.
-    /// </summary>
+    /**
+     * Returns a live collection of child nodes that match the specified types.
+     */
     public NodeCollection getChildNodes(/*NodeType*/int nodeType, boolean isDeep)
     {
         return new NodeCollection(getDocument(), new StructuredDocumentTagRangeMatcher(nodeType, this, isDeep), true);
@@ -79,15 +114,25 @@ public class StructuredDocumentTagRangeStart extends Node implements Iterable<No
         return lhs;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IStructuredDocumentTag.*/isMultiSection() { return true; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Node /*IStructuredDocumentTag.*/getNode() { return this; }
 
-    /// <summary>
-    /// Returns <see cref="NodeType.StructuredDocumentTagRangeStart"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#STRUCTURED_DOCUMENT_TAG_RANGE_START}.
+     *
+     * @return {@link com.aspose.words.NodeType#STRUCTURED_DOCUMENT_TAG_RANGE_START}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.STRUCTURED_DOCUMENT_TAG_RANGE_START; }
 
     /// <summary>
@@ -95,12 +140,19 @@ public class StructuredDocumentTagRangeStart extends Node implements Iterable<No
     /// </summary>
     NodeCollection getChildNodes() { return getChildNodes(NodeType.ANY, false); }
 
-    /// <summary>
-    /// Gets the last child in the stdContent range.
-    /// </summary>
-    /// <remarks>
-    /// If there is no last child node, a <c>null</c> is returned.
-    /// </remarks>
+    /**
+     * Gets the last child in the stdContent range.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If there is no last child node, a {@code null} is returned.
+     * </p>
+     *
+     * @return The last child in the stdContent range.
+     */
     public Node getLastChild()
     {
         if (getRangeEnd() != null)
@@ -109,134 +161,227 @@ public class StructuredDocumentTagRangeStart extends Node implements Iterable<No
         return null;
     }
 
-    /// <summary>
-    /// Gets the level at which this structured document tag range start occurs in the document tree.
-    /// </summary>
+    /**
+     * Gets the level at which this structured document tag range start occurs in the document tree.
+     *
+     * @return The level at which this structured document tag range start occurs in the document tree. The returned value is one of {@link com.aspose.words.MarkupLevel} constants.
+     */
     public /*MarkupLevel*/int getLevel() { return MarkupLevel.BLOCK; }
 
-    /// <summary>
-    /// Gets type of this structured document tag.
-    /// </summary>
+    /**
+     * Gets type of this structured document tag.
+     *
+     * @return Type of this structured document tag. The returned value is one of {@link com.aspose.words.SdtType} constants.
+     */
     public /*SdtType*/int getSdtType() { return getInternalSdt().getControlProperties().getType(); }
 
-    /// <summary>
-    /// Gets or sets the color of the structured document tag.
-    /// </summary>
+    /**
+     * Gets the color of the structured document tag.
+     *
+     * @return The color of the structured document tag.
+     */
     public Color getColor() { return getInternalSdt().getColor(); }
+    /**
+     * Sets the color of the structured document tag.
+     *
+     * @param value The color of the structured document tag.
+     */
     public void setColor(Color value) { getInternalSdt().setColor(value); }
 
-    /// <summary>
-    /// <para>Specifies a unique read-only persistent numerical Id for this structured document tag.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para> Id attribute shall follow these rules:
-    /// <list type="bullet">
-    /// <item>The document shall retain structured document tag ids only if the whole document
-    /// is cloned <see cref="Document.Clone()"/>.</item>
-    /// <item>During <see cref="DocumentBase.ImportNode(Aspose.Words.Node,bool)"/>
-    /// Id shall be retained if import does not cause conflicts with other structured document tag Ids in
-    /// the target document.</item>
-    /// <item>
-    /// If multiple structured document tag nodes specify the same decimal number value for the Id attribute,
-    /// then the first structured document tag in the document shall maintain this original Id,
-    /// and all subsequent structured document tag nodes shall have new identifiers assigned to them when the document is loaded.
-    /// </item>
-    /// <item>During standalone structured document tag <see cref="StructuredDocumentTag.Clone"/> operation new unique ID will be
-    /// generated for the cloned structured document tag node.</item>
-    /// <item>
-    /// If Id is not specified in the source document, then the structured document tag node shall have a new unique identifier assigned
-    /// to it when the document is loaded.
-    /// </item>
-    /// </list>
-    /// </para>
-    /// </remarks>
+    /**
+     * <p>
+     * Specifies a unique read-only persistent numerical Id for this structured document tag.
+     * </p>
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     *  Id attribute shall follow these rules:
+     * <ul>
+     * <li>
+     * The document shall retain structured document tag ids only if the whole document is cloned {@link com.aspose.words.Document#deepClone()}.
+     * </li>
+     * <li>
+     * During {@link com.aspose.words.DocumentBase#importNode(com.aspose.words.Node, boolean)} Id shall be retained if import does not cause conflicts with other structured document tag Ids in the target document.
+     * </li>
+     * <li>
+     * If multiple structured document tag nodes specify the same decimal number value for the Id attribute, then the first structured document tag in the document shall maintain this original Id, and all subsequent structured document tag nodes shall have new identifiers assigned to them when the document is loaded.
+     * </li>
+     * <li>
+     * During standalone structured document tag <b>M:Aspose.Words.Markup.StructuredDocumentTag.Clone(System.Boolean,Aspose.Words.INodeCloningListener)</b> operation new unique ID will be generated for the cloned structured document tag node.
+     * </li>
+     * <li>
+     * If Id is not specified in the source document, then the structured document tag node shall have a new unique identifier assigned to it when the document is loaded.
+     * </li>
+     * </ul>
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getId() { return getInternalSdt().getId(); }
 
-    /// <summary>
-    /// When set to <c>true</c>, this property will prohibit a user from deleting this structured document tag.
-    /// </summary>
+    /**
+     * When set to {@code true}, this property will prohibit a user from deleting this structured document tag.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getLockContentControl() { return getInternalSdt().getLockContentControl(); }
+    /**
+     * When set to {@code true}, this property will prohibit a user from deleting this structured document tag.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setLockContentControl(boolean value) { getInternalSdt().setLockContentControl(value); }
 
-    /// <summary>
-    /// When set to <c>true</c>, this property will prohibit a user from editing the contents of this structured document tag.
-    /// </summary>
+    /**
+     * When set to {@code true}, this property will prohibit a user from editing the contents of this structured document tag.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getLockContents() { return getInternalSdt().getLockContents(); }
+    /**
+     * When set to {@code true}, this property will prohibit a user from editing the contents of this structured document tag.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setLockContents(boolean value) { getInternalSdt().setLockContents(value); }
 
-    /// <summary>
-    /// <para>
-    /// Specifies whether the content of this structured document tag shall be interpreted to contain
-    /// placeholder text (as opposed to regular text contents within the structured document tag).
-    /// </para>
-    /// <para>
-    /// if set to <c>true</c>, this state shall be resumed (showing placeholder text) upon opening this document.
-    /// </para>
-    /// </summary>
+    /**
+     * <p>
+     * Specifies whether the content of this structured document tag shall be interpreted to contain placeholder text (as opposed to regular text contents within the structured document tag).
+     * </p>
+     * <p>
+     * if set to {@code true}, this state shall be resumed (showing placeholder text) upon opening this document.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isShowingPlaceholderText() { return getInternalSdt().isShowingPlaceholderText(); }
+    /**
+     * <p>
+     * Specifies whether the content of this structured document tag shall be interpreted to contain placeholder text (as opposed to regular text contents within the structured document tag).
+     * </p>
+     * <p>
+     * if set to {@code true}, this state shall be resumed (showing placeholder text) upon opening this document.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void isShowingPlaceholderText(boolean value) { getInternalSdt().isShowingPlaceholderText(value); }
 
-    /// <summary>
-    /// Gets the <see cref="BuildingBlock"/> containing placeholder text which should be displayed when
-    /// this structured document tag run contents are empty, the associated mapped XML element is empty as specified
-    /// via the <see cref="XmlMapping"/> element or the <see cref="IsShowingPlaceholderText"/> element is <c>true</c>.
-    /// </summary>
-    /// <remarks>Can be <c>null</c>, meaning that the placeholder is not applicable for this structured document tag.</remarks>
+    /**
+     * Gets the {@link com.aspose.words.BuildingBlock} containing placeholder text which should be displayed when this structured document tag run contents are empty, the associated mapped XML element is empty as specified via the {@link com.aspose.words.StructuredDocumentTagRangeStart#getXmlMapping()} element or the {@link com.aspose.words.StructuredDocumentTagRangeStart#isShowingPlaceholderText()} / {@link com.aspose.words.StructuredDocumentTagRangeStart#isShowingPlaceholderText(boolean)} element is {@code true}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Can be {@code null}, meaning that the placeholder is not applicable for this structured document tag.
+     * </p>
+     *
+     * @return The {@link com.aspose.words.BuildingBlock} containing placeholder text which should be displayed when this structured document tag run contents are empty, the associated mapped XML element is empty as specified via the {@link com.aspose.words.StructuredDocumentTagRangeStart#getXmlMapping()} element or the {@link com.aspose.words.StructuredDocumentTagRangeStart#isShowingPlaceholderText()} / {@link com.aspose.words.StructuredDocumentTagRangeStart#isShowingPlaceholderText(boolean)} element is {@code true}.
+     */
     public BuildingBlock getPlaceholder() { return getInternalSdt().getPlaceholder(); }
 
-    /// <summary>
-    /// <para>Gets or sets Name of the <see cref="BuildingBlock"/> containing placeholder text.</para>
-    /// </summary>
-    /// <exception cref="InvalidOperationException">Throw if BuildingBlock with this name <see cref="BuildingBlock.Name"/> is not present in <see cref="Document.GlossaryDocument"/>.</exception>
+    /**
+     * <p>
+     * Gets or sets Name of the {@link com.aspose.words.BuildingBlock} containing placeholder text.
+     * </p>
+     *
+     * @throws java.lang.IllegalStateException Throw if BuildingBlock with this name {@link com.aspose.words.BuildingBlock#getName()} / {@link com.aspose.words.BuildingBlock#setName(java.lang.String)} is not present in {@link com.aspose.words.Document#getGlossaryDocument()} / {@link com.aspose.words.Document#setGlossaryDocument(com.aspose.words.GlossaryDocument)}.
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getPlaceholderName() { return getInternalSdt().getPlaceholderName(); }
+    /**
+     * <p>
+     * Gets or sets Name of the {@link com.aspose.words.BuildingBlock} containing placeholder text.
+     * </p>
+     *
+     * @throws java.lang.IllegalStateException Throw if BuildingBlock with this name {@link com.aspose.words.BuildingBlock#getName()} / {@link com.aspose.words.BuildingBlock#setName(java.lang.String)} is not present in {@link com.aspose.words.Document#getGlossaryDocument()} / {@link com.aspose.words.Document#setGlossaryDocument(com.aspose.words.GlossaryDocument)}.
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setPlaceholderName(String value) { getInternalSdt().setPlaceholderName(value); }
 
-    /// <summary>
-    /// Specifies a tag associated with the current structured document tag node.
-    /// Can not be <c>null</c>.
-    /// </summary>
-    /// <remarks>
-    /// A tag is an arbitrary string which applications can associate with structured document
-    /// tag in order to identify it without providing a visible friendly name.
-    /// </remarks>
+    /**
+     * Specifies a tag associated with the current structured document tag node. Can not be {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * A tag is an arbitrary string which applications can associate with structured document tag in order to identify it without providing a visible friendly name.
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getTag() { return getInternalSdt().getTag(); }
+    /**
+     * Specifies a tag associated with the current structured document tag node. Can not be {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * A tag is an arbitrary string which applications can associate with structured document tag in order to identify it without providing a visible friendly name.
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setTag(String value) { getInternalSdt().setTag(value); }
 
-    /// <summary>
-    /// Specifies the friendly name associated with this structured document tag.
-    /// Can not be <c>null</c>.
-    /// </summary>
+    /**
+     * Specifies the friendly name associated with this structured document tag. Can not be {@code null}.
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getTitle() { return getInternalSdt().getTitle(); }
+    /**
+     * Specifies the friendly name associated with this structured document tag. Can not be {@code null}.
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setTitle(String value) { getInternalSdt().setTitle(value); }
 
-    /// <summary>
-    /// Gets a string that represents the XML contained within the node in the <see cref="SaveFormat.FlatOpc"/> format.
-    /// </summary>
+    /**
+     * Gets a string that represents the XML contained within the node in the {@link com.aspose.words.SaveFormat#FLAT_OPC} format.
+     *
+     * @return A string that represents the XML contained within the node in the {@link com.aspose.words.SaveFormat#FLAT_OPC} format.
+     */
     public String getWordOpenXML() throws Exception
     {
         OpcDocumentFragmentWriter writer = new OpcDocumentFragmentWriter();
         return writer.saveToString(this);
     }
 
-    /// <summary>
-    /// Gets a string that represents the XML contained within the node in the <see cref="SaveFormat.FlatOpc"/> format.
-    ///
-    /// Unlike the <see cref="WordOpenXML"/> property, this method generates a stripped-down document that excludes any non-content-related parts.
-    /// </summary>
-    /// <dev>
-    /// This is experimental API to understand uncertain needs of important customer.
-    /// Later we could try rework it using Node.ToString() pattern.
-    /// </dev>
+    /**
+     * Gets a string that represents the XML contained within the node in the {@link com.aspose.words.SaveFormat#FLAT_OPC} format. Unlike the {@link com.aspose.words.StructuredDocumentTagRangeStart#getWordOpenXML()} property, this method generates a stripped-down document that excludes any non-content-related parts.
+     *
+     * @return A string that represents the XML contained within the node in the {@link com.aspose.words.SaveFormat#FLAT_OPC} format.
+     */
     public String getWordOpenXMLMinimal() throws Exception
     {
         OpcDocumentFragmentWriter writer = new OpcDocumentFragmentWriter(true);
         return writer.saveToString(this);
     }
 
-    /// <summary>
-    /// Gets or sets the appearance of the structured document tag.
-    /// </summary>
+    /**
+     * Gets the appearance of the structured document tag.
+     *
+     * @return The appearance of the structured document tag. The returned value is one of {@link com.aspose.words.SdtAppearance} constants.
+     */
     public /*SdtAppearance*/int getAppearance() { return getInternalSdt().getAppearance(); }
+    /**
+     * Sets the appearance of the structured document tag.
+     *
+     * @param value The appearance of the structured document tag. The value must be one of {@link com.aspose.words.SdtAppearance} constants.
+     */
     public void setAppearance(/*SdtAppearance*/int value)
     {
         getInternalSdt().setAppearance(value);
@@ -244,26 +389,50 @@ public class StructuredDocumentTagRangeStart extends Node implements Iterable<No
         SdtContentUpdater.updateNonBoundDataContent(getInternalSdt());
     }
 
-    /// <summary>
-    /// Gets an object that represents the mapping of this structured document tag range to XML data
-    /// in a custom XML part of the current document.
-    /// </summary>
-    /// <remarks>
-    /// You can use the <see cref="Markup.XmlMapping.SetMapping(CustomXmlPart,string,string)"/> method of this
-    /// object to map a structured document tag range to XML data.
-    /// </remarks>
+    /**
+     * Gets an object that represents the mapping of this structured document tag range to XML data in a custom XML part of the current document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * You can use the {@link com.aspose.words.XmlMapping#setMapping(com.aspose.words.CustomXmlPart, java.lang.String, java.lang.String)} method of this object to map a structured document tag range to XML data.
+     * </p>
+     *
+     * @return An object that represents the mapping of this structured document tag range to XML data in a custom XML part of the current document.
+     */
     public XmlMapping getXmlMapping() { return getInternalSdt().getXmlMapping(); }
 
-    /// <include file='..\..\Docs\Text.xml' path='Topics/Topic[@name="Node.Accept"]/*'/>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Enumerates over this node and all of its children. Each node calls a corresponding method on {@link com.aspose.words.DocumentVisitor}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     *
+     * @param visitor The visitor that will visit the nodes.
+     * @return True if all nodes were visited; false if {@link com.aspose.words.DocumentVisitor} stopped the operation before visiting all nodes.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return visitorActionToBool(visitor.visitStructuredDocumentTagRangeStart(this));
     }
 
-    /// <summary>
-    /// Specifies end of range if the <see cref="StructuredDocumentTag"/> is a ranged structured document tag.
-    /// Otherwise returns <c>null</c>.
-    /// </summary>
+    /**
+     * Specifies end of range if the {@link com.aspose.words.StructuredDocumentTag} is a ranged structured document tag. Otherwise returns {@code null}.
+     *
+     * @return The corresponding {@link com.aspose.words.StructuredDocumentTagRangeEnd} value.
+     */
     public StructuredDocumentTagRangeEnd getRangeEnd()
     {
         if (getParentNode() == null)
@@ -279,9 +448,9 @@ public class StructuredDocumentTagRangeStart extends Node implements Iterable<No
         return RangeNodeFinder.findRangeEnd(new NodeRange(this, false, endRefNode, true), getId());
     }
 
-    /// <summary>
-    /// Provides support for the for each style iteration over the child nodes of this node.
-    /// </summary>
+    /**
+     * Provides support for the for each style iteration over the child nodes of this node.
+     */
     public Iterator<Node> iterator()
     {
         return new StructuredDocumentTagRangeEnumerator(this);
@@ -290,20 +459,21 @@ public class StructuredDocumentTagRangeStart extends Node implements Iterable<No
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    /// <summary>
-    /// Adds the specified node to the end of the stdContent range.
-    /// </summary>
-    /// <param name="newChild">The node to add.</param>
-    /// <returns>The node added.</returns>
+    /**
+     * Adds the specified node to the end of the stdContent range.
+     *
+     * @param newChild The node to add.
+     * @return The node added.
+     */
     public Node appendChild(Node newChild)
     {
         Node refNode = (getLastChild() != null) ? getLastChild() : this;
         return refNode.insertNext(newChild);
     }
 
-    /// <summary>
-    /// Removes all the nodes between this range start node and the range end node.
-    /// </summary>
+    /**
+     * Removes all the nodes between this range start node and the range end node.
+     */
     public void removeAllChildren()
     {
         // Do not start the removal process without making sure that we can totally complete it.
@@ -343,10 +513,9 @@ public class StructuredDocumentTagRangeStart extends Node implements Iterable<No
         }
     }
 
-    /// <summary>
-    /// Removes this range start and appropriate range end nodes of the structured document tag,
-    /// but keeps its content inside the document tree.
-    /// </summary>
+    /**
+     * Removes this range start and appropriate range end nodes of the structured document tag, but keeps its content inside the document tree.
+     */
     public void removeSelfOnly()
     {
         if (getRangeEnd() != null)

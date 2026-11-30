@@ -7,15 +7,14 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Implement this interface if you want to control how Aspose.Words saves images when 
-/// saving a document to HTML. May be used by other formats.
-/// </summary>
+/**
+ * Implement this interface if you want to control how Aspose.Words saves images when saving a document to HTML. May be used by other formats.
+ */
 public interface IImageSavingCallback
 {
-    /// <summary>
-    /// Called when Aspose.Words saves an image to HTML.
-    /// </summary>
+    /**
+     * Called when Aspose.Words saves an image to HTML.
+     */
     public void imageSaving(ImageSavingArgs args) throws Exception;
 }
 

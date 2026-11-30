@@ -27,7 +27,7 @@ public class TestTrueType
     }
 
     /// <summary>
-    /// WORDSNET-8260, 9334, 9423 "EndOfStreamException" exception occurs during converting document to PDF.
+    /// Defect 8260, 9334, 9423 (fixed) - "EndOfStreamException" exception occurs during converting document to PDF.
     /// The problem occurred because font is True Type Version 0 (1) and Font Metrics were read improperly.
     /// Changed code to read metrics properly from old versions of True Type.
     /// </summary>
@@ -41,7 +41,7 @@ public class TestTrueType
     }
 
     /// <summary>
-    /// WORDSNET-9205 "IndexOutOfRangeException" exception occurs during converting document to PDF.
+    /// Defect 9205 (fixed) - "IndexOutOfRangeException" exception occurs during converting document to PDF.
     /// The problem occurred because the latest character (65535) contains invalid mapping.
     /// Made code resilient.
     /// </summary>
@@ -64,7 +64,7 @@ public class TestTrueType
     }
 
     /// <summary>
-    /// WORDSNET-25211 Code39 font is not embedded into PDF.
+    /// Defect 25211 - Code39 font is not embedded into PDF.
     /// Code39 font doesn't contains postscript name and exception is thrown upon loading the font.
     /// </summary>
     @Test
@@ -75,7 +75,7 @@ public class TestTrueType
     }
 
     /// <summary>
-    /// WORDSNET-24711 Distance between text lines is too small during rendering.
+    /// Defect 24711 - Distance between text lines is too small during rendering.
     /// Font with incorrect hhea table returns wrong LineSpacing value.
     /// </summary>
     @Test

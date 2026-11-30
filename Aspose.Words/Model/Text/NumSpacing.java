@@ -6,26 +6,26 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies possible values in which numeral spacing can be displayed.
-/// </summary>
+/**
+ * Specifies possible values in which numeral spacing can be displayed.
+ */
 public /*enum*/ final class NumSpacing
 {
     private NumSpacing(){}
     
-    /// <summary>
-    /// Specifies that numerals are displayed in the font’s default form.
-    /// </summary>
+    /**
+     * Specifies that numerals are displayed in the font’s default form.
+     */
     public static final int DEFAULT = 0;
 
-    /// <summary>
-    /// Specifies that the forms of the numerals designed as proportionally spaced are displayed if supported by the font.
-    /// </summary>
+    /**
+     * Specifies that the forms of the numerals designed as proportionally spaced are displayed if supported by the font.
+     */
     public static final int PROPORTIONAL = 1;
 
-    /// <summary>
-    /// Specifies that the forms of the numerals designed as tabular are displayed if supported by the font.
-    /// </summary>
+    /**
+     * Specifies that the forms of the numerals designed as tabular are displayed if supported by the font.
+     */
     public static final int TABULAR = 2;
     
     /// <summary>

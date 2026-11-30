@@ -9,9 +9,9 @@ import com.aspose.ms.System.Collections.msArrayList;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// Represents a read-only collection of <see cref="Adjustment"/> adjust values that are applied to the specified shape.
-/// </summary>
+/**
+ * Represents a read-only collection of {@link com.aspose.words.Adjustment} adjust values that are applied to the specified shape.
+ */
 public class AdjustmentCollection
 {
     /// <summary>
@@ -29,15 +29,19 @@ public class AdjustmentCollection
         msArrayList.add(mAdjustments, adjustment);
     }
 
-    /// <summary>
-    /// Returns an adjustment at the specified index.
-    /// </summary>
-    /// <param name="index">An index into the collection.</param>
+    /**
+     * Returns an adjustment at the specified index.
+     *
+     * @param index An index into the collection.
+     * @return An adjustment at the specified index.
+     */
     public Adjustment get(int index) { return mAdjustments.get(index); }
 
-    /// <summary>
-    /// Gets the number of elements contained in the collection.
-    /// </summary>
+    /**
+     * Gets the number of elements contained in the collection.
+     *
+     * @return The number of elements contained in the collection.
+     */
     public int getCount() { return mAdjustments.size(); }
 
     private /*final*/ ArrayList<Adjustment> mAdjustments = new ArrayList<Adjustment>();

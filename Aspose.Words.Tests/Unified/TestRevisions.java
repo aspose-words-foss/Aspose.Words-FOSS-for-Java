@@ -740,7 +740,7 @@ public class TestRevisions extends UnifiedTestsBase
 	}
 
     /// <summary>
-    /// WORDSNET-2078 Accepted revisions still affect HasRevisions.
+    /// Defect 2078 (fixed) - Accepted revisions still affect HasRevisions.
     /// Same as TestRevisionNumberAccepted, but list is set in the style, not in the paragraph.
     /// </summary>
     //JAVA: method is internalized
@@ -798,7 +798,7 @@ public class TestRevisions extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// WORDSNET-5515 Enable "Track changes" automatically when protect document with AllowOnlyRevisions protection type.
+    /// Defect 5515 (fixed) - Enable "Track changes" automatically when protect document with AllowOnlyRevisions protection type.
     /// </summary>
     //JAVA: method is internalized
 	/*@Test*/
@@ -821,7 +821,7 @@ public class TestRevisions extends UnifiedTestsBase
         // When you open this document in MS Word, you should be able to edit it and the track changes will be on.
         TestUtil.saveOpen(doc, "Model\\Revision\\TestAutoUpdateTrackRevisions", lf, sf);
 
-        // WORDSNET-7715 Setting another protection type does not turn it off if tracking is on already.
+        // FIX 7715 Setting another protection type does not turn it off if tracking is on already.
         msAssert.isTrue(doc.getTrackRevisions());
         doc.protect(ProtectionType.READ_ONLY);
         msAssert.isTrue(doc.getTrackRevisions());
@@ -851,7 +851,7 @@ public class TestRevisions extends UnifiedTestsBase
 	}
 
     /// <summary>
-    /// WORDSNET-5483 Track change disappears after open/save document using Aspose.Words.
+    /// Defect 5483 (fixed) - Track change disappears after open/save document using Aspose.Words.
     /// RK Our DOC importer used to skip zero highlight color for unknown reason. Fixed.
     /// </summary>
     //JAVA: method is internalized
@@ -895,7 +895,7 @@ public class TestRevisions extends UnifiedTestsBase
 	}
 
     /// <summary>
-    /// WORDSNET-9012 When imported from RTF, TA fields are not deleted when revisions are accepted.
+    /// Defect 9012 - When imported from RTF, TA fields are not deleted when revisions are accepted.
     /// </summary>
     //JAVA: method is internalized
 	/*@Test*/
@@ -953,7 +953,7 @@ public class TestRevisions extends UnifiedTestsBase
 
 
     /// <summary>
-    /// WORDSNET-9525 SmartTags are not removed when accept all revisions.
+    /// Defect 9525 (fixed) - SmartTags are not removed when accept all revisions.
     /// Added deletion of smart tags when they become empty after deleting revisions.
     /// </summary>
     @Test
@@ -1027,7 +1027,7 @@ public class TestRevisions extends UnifiedTestsBase
 
 
     /// <summary>
-    /// Relates to WORDSNET-8423
+    /// Relates to WORDSNET-8423.
     /// Tests that PositiveDifference is calculated properly for runs.
     /// </summary>
     @Test
@@ -1053,7 +1053,7 @@ public class TestRevisions extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-8423
+    /// Relates to WORDSNET-8423.
     /// Deep test PositiveDifference calculation if both style and paragraph was revised.
     /// </summary>
     @Test
@@ -1079,7 +1079,7 @@ public class TestRevisions extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-8423
+    /// Relates to WORDSNET-8423.
     /// Tests style PositiveDifference calculation for attribute defined in base style.
     /// </summary>
     @Test
@@ -1114,7 +1114,7 @@ public class TestRevisions extends UnifiedTestsBase
 
 
     /// <summary>
-    /// Relates to WORDSNET-8423
+    /// Relates to WORDSNET-8423.
     /// Shows problem with style format revision and document defaults.
     /// </summary>
     @Test
@@ -1167,7 +1167,7 @@ public class TestRevisions extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-8423
+    /// Relates to WORDSNET-8423.
     /// Test PositiveDifference calculation for inherited styles.
     /// </summary>
     /// <remarks>
@@ -1441,7 +1441,7 @@ public class TestRevisions extends UnifiedTestsBase
 
 
     /// <summary>
-    /// Relates to WORDSNET-14309 Issue with cell revision accept/reject.
+    /// Relates to WORDSNET-14309. Issue with cell revision accept/reject.
     /// </summary>
     @Test
     public void testCellRevisionAccept() throws Exception
@@ -1535,7 +1535,7 @@ public class TestRevisions extends UnifiedTestsBase
     {
         Document doc = TestUtil.open("Model\\Revision\\TestDataBindingSdtRevision.docx");
 
-        // WORDSNET-16303 When track changes SDT content is updated even for DOCX. Reset this flag to pass this test.
+        // FIX 16303. When track changes SDT content is updated even for DOCX. Reset this flag to pass this test.
         doc.setTrackRevisions(false);
         doc = TestUtil.saveOpen(doc, "Model\\Revision\\TestDataBindingSdtRevision", UnifiedScenario.DOCX_2_DOCX_NO_GOLD);
         msAssert.areEqual(4, doc.getRevisions().getCount());
@@ -1891,7 +1891,7 @@ public class TestRevisions extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-24550
+    /// Relates to WORDSNET-24550.
     /// Test differs from <see cref="Test24550"/> in one missed attribute in direct "before" run properties.
     /// In this case this attribute should be also missed in revision "after" properties of the run.
     /// </summary>

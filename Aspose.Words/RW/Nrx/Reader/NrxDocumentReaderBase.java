@@ -8,7 +8,7 @@ package com.aspose.words;
 import com.aspose.ms.System.ms;
 import com.aspose.Debug;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msArrayList;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.HashSetGeneric;
@@ -90,7 +90,7 @@ abstract class NrxDocumentReaderBase implements INrxStyleIdToIstd, IVmlShapeRead
     /// </remarks>
     protected void resolveDuplicateShapeIds()
     {
-        HashMap<Integer, ShapeBase> idMap = new HashMap<Integer, ShapeBase>(mShapeOriginalIdsMap.size());
+        LinkedHashMap<Integer, ShapeBase> idMap = new LinkedHashMap<Integer, ShapeBase>(mShapeOriginalIdsMap.size());
         ArrayList<ShapeBase> duplicateIdShapes = new ArrayList<ShapeBase>();
 
         for (ShapeBase shape : mAllShapes)
@@ -111,7 +111,7 @@ abstract class NrxDocumentReaderBase implements INrxStyleIdToIstd, IVmlShapeRead
     /// <summary>
     /// Gets an unique shape ID using the specified shape ID map and assigns it to the shape.
     /// </summary>
-    private static void setShapeUniqueId(ShapeBase shape, HashMap<Integer, ShapeBase> idMap)
+    private static void setShapeUniqueId(ShapeBase shape, LinkedHashMap<Integer, ShapeBase> idMap)
     {
         // Shape ID should be in some particular range to be correctly processed in the document (see the method
         // DocumentBase.HaveSameIdMap).
@@ -279,7 +279,7 @@ abstract class NrxDocumentReaderBase implements INrxStyleIdToIstd, IVmlShapeRead
         if (mCurContainer.getNodeType() != expectedNodeType)
             throw new IllegalStateException(msString.format("End of node is out of sync. Expected {0} but got {1}.", expectedNodeType, mCurContainer.getNodeType()));
 
-        // WORDSNET-19626 the problem occurred because we lost inline content at the end of the document
+        // FIX 19626 - the problem occurred because we lost inline content at the end of the document
         // if inline content is direct child of body.
         // Fixed by adding this content to the last paragraph of Body once we finished reading Body.
         if ((mCurContainer.getNodeType() == NodeType.BODY) &&
@@ -332,7 +332,7 @@ abstract class NrxDocumentReaderBase implements INrxStyleIdToIstd, IVmlShapeRead
         }
         else
         {
-            // WORDSNET-16477 If the node is a bookmark that is displaced by a previous SDT, move it to real position
+            // FIX 16477. If the node is a bookmark that is displaced by a previous SDT, move it to real position
             // inside the SDT in disabled block bookmarks mode.
             if (!insertAnnotationDisplacedByPreviousSdt(node))
                 msArrayList.add(mPendingCrossStructureAnnotations, node);
@@ -478,7 +478,7 @@ abstract class NrxDocumentReaderBase implements INrxStyleIdToIstd, IVmlShapeRead
         if (story == null)
             return;
 
-        // WORDSNET-22783 Flush only inlines that can be inserted into current paragraph.
+        // FIX 22783. Flush only inlines that can be inserted into current paragraph.
         for (int i = 0; i < mPendingInlines.size(); /* updated within loop */)
         {
             Node node = mPendingInlines.get(i).getInline();
@@ -546,7 +546,7 @@ abstract class NrxDocumentReaderBase implements INrxStyleIdToIstd, IVmlShapeRead
             Paragraph paragraph = new Paragraph(existingHeaderFooter.getDocument());
             paragraph.getParaPr().set(ParaAttr.ISTD, section.getDocument().getStyles().getBySti(StyleIdentifier.NORMAL, true).getIstd());
 
-            // WORDSNET-24181 Insert empty paragraph before a first child (not a paragraph due to it may be null).
+            // FIX 24181. Insert empty paragraph before a first child (not a paragraph due to it may be null).
             existingHeaderFooter.insertBefore(paragraph, existingHeaderFooter.getFirstChild());
 
             // Insert nodes of current HeaderFooter, before nodes of the exiting HeaderFooter of the same type.
@@ -1057,7 +1057,7 @@ abstract class NrxDocumentReaderBase implements INrxStyleIdToIstd, IVmlShapeRead
         if (hasIndentation || styles.contains(StyleIdentifier.TABLE_NORMAL))
             return;
 
-        // WORDSNET-23747 Update table left indentation from cell padding.
+        // FIX 23747. Update table left indentation from cell padding.
         int leftPadding = (/*int*/Integer)((ICellAttrSource)cell).fetchCellAttr(CellAttr.LEFT_PADDING);
         if (leftPadding > 0)
            table.setLeftIndent(ConvertUtilCore.twipToPoint(leftPadding));
@@ -1376,7 +1376,7 @@ abstract class NrxDocumentReaderBase implements INrxStyleIdToIstd, IVmlShapeRead
     /// <summary>
     /// Collects information about connector rules. Keys are shape name and values are connector rules.
     /// </summary>
-    /*final*/ HashMap<String, ConnectorRule> ConnectorRules = new HashMap<String, ConnectorRule>();
+    /*final*/ LinkedHashMap<String, ConnectorRule> ConnectorRules = new LinkedHashMap<String, ConnectorRule>();
 
     /// <summary>
     /// Section properties read at document body level. See TestJira10940 for details.
@@ -1465,7 +1465,7 @@ abstract class NrxDocumentReaderBase implements INrxStyleIdToIstd, IVmlShapeRead
     /// Used to retrieve shapes by id to assign them OLE data.
     /// (OLE data is defined separately from shapes in WordML.)
     /// </summary>
-    private /*final*/ HashMap<String, ShapeBase> mShapeOriginalIdsMap = new HashMap<String, ShapeBase>();
+    private /*final*/ LinkedHashMap<String, ShapeBase> mShapeOriginalIdsMap = new LinkedHashMap<String, ShapeBase>();
 
     // Collects all shape in document.
     private /*final*/ ArrayList<ShapeBase> mAllShapes = new ArrayList<ShapeBase>();
@@ -1474,31 +1474,31 @@ abstract class NrxDocumentReaderBase implements INrxStyleIdToIstd, IVmlShapeRead
     private /*final*/ IntToObjDictionary<ShapeBase> mDmlTextBoxes = new IntToObjDictionary<ShapeBase>();
 
     // Collects all linked DrawingML textboxes in document.
-    private /*final*/ HashMap<Integer, SortedIntegerListGeneric<ShapeBase>> mDmlLinkedTextboxes =
-        new HashMap<Integer, SortedIntegerListGeneric<ShapeBase>>();
+    private /*final*/ LinkedHashMap<Integer, SortedIntegerListGeneric<ShapeBase>> mDmlLinkedTextboxes =
+        new LinkedHashMap<Integer, SortedIntegerListGeneric<ShapeBase>>();
 
     /// <summary>
     /// Collects linked textboxes drawingMls with preserved sequence of reading shapes.
     /// </summary>
-    private /*final*/ HashMap<Integer, Shape> mDmlTxbxByIndex = new HashMap<Integer, Shape>();
+    private /*final*/ LinkedHashMap<Integer, Shape> mDmlTxbxByIndex = new LinkedHashMap<Integer, Shape>();
 
     /// <summary>
     /// Key is style id string. Value is istd integer.
     /// </summary>
-    private /*final*/ HashMap<Object, Integer> mStyleIdToIstd = new HashMap<Object, Integer>();
+    private /*final*/ LinkedHashMap<Object, Integer> mStyleIdToIstd = new LinkedHashMap<Object, Integer>();
     /// <summary>
     /// Key is bookmark id integer from XML. Value is string bookmark name.
     /// </summary>
-    private /*final*/ HashMap<Integer, String> mIdToBookmarkName = new HashMap<Integer, String>();
+    private /*final*/ LinkedHashMap<Integer, String> mIdToBookmarkName = new LinkedHashMap<Integer, String>();
     /// <summary>
     /// Key is abstract num id. Value is a list definition object.
     /// </summary>
-    private /*final*/ HashMap<Integer, ListDef> mAbstractNumIdToListDef = new HashMap<Integer, ListDef>();
+    private /*final*/ LinkedHashMap<Integer, ListDef> mAbstractNumIdToListDef = new LinkedHashMap<Integer, ListDef>();
 
     /// <summary>
     /// Key is MD4 Guid hash of the image bytes. Value is the image bytes.
     /// </summary>
-    private /*final*/ HashMap<BytesHash, byte[]> mImageBytesByGuidTable = new HashMap<BytesHash, byte[]>();
+    private /*final*/ LinkedHashMap<BytesHash, byte[]> mImageBytesByGuidTable = new LinkedHashMap<BytesHash, byte[]>();
     private /*final*/ MarkupResolver mMarkupResolver;
     private boolean mPreserveSpace;
 
@@ -1506,7 +1506,7 @@ abstract class NrxDocumentReaderBase implements INrxStyleIdToIstd, IVmlShapeRead
     /// Key is string id of shape type. Value is ShapePr.
     /// See [ECMA-376] M.5.4 ShapeType Element.
     /// </summary>
-    private /*final*/ HashMap<String, ShapePr> mShapeTemplates = new HashMap<String, ShapePr>();
+    private /*final*/ LinkedHashMap<String, ShapePr> mShapeTemplates = new LinkedHashMap<String, ShapePr>();
     private /*final*/ OoxmlComplianceInfo mComplianceInfo;
     private /*final*/ NrxStoryReaderBase mStoryReader;
     private /*final*/ NrxSectPrReaderBase mSectPrReader;
@@ -1570,6 +1570,6 @@ abstract class NrxDocumentReaderBase implements INrxStyleIdToIstd, IVmlShapeRead
 
     private CompositeNode mPendingBlockDestination;
 
-    private /*final*/ HashMap<Shape, String> mMissingShapeSources = new HashMap<Shape, String>();
+    private /*final*/ LinkedHashMap<Shape, String> mMissingShapeSources = new LinkedHashMap<Shape, String>();
 }
 

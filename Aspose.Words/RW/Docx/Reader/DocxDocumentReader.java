@@ -38,7 +38,7 @@ class DocxDocumentReader extends DocxDocumentReaderBase
     {
         DocxCustomXmlPartReader.read(this, getLoadOptions().getWarningCallback());
 
-        // WORDSNET-14302 Theme should be loaded before main document since it is needed for font resolution that occurs
+        // FIX 14302. Theme should be loaded before main document since it is needed for font resolution that occurs
         // on accessing the Font property of a run. The Font property may be called on reading/parsing fields.
         DocxThemeReader.read(this);
 
@@ -57,7 +57,7 @@ class DocxDocumentReader extends DocxDocumentReaderBase
     /// </summary>
     private void readDocument() throws Exception
     {
-        // WORDSNET-6928 It will be needed to determine whether we should trim leading and trailing white-spaces from runs.
+        // FIX 6928. It will be needed to determine whether we should trim leading and trailing white-spaces from runs.
         setPreserveSpace(("preserve".equals(getXmlReader().readAttribute("space", ""))));
 
         while (getXmlReader().readChild("document"))
@@ -110,7 +110,7 @@ class DocxDocumentReader extends DocxDocumentReaderBase
     /// </summary>
     private void validatePageSize()
     {
-        // WORDSNET-20656 We need to truncate page size if it's too big.
+        // FIX 20656. We need to truncate page size if it's too big.
         // The spec says that the maximum page size is 31680 twips, but Word actually
         // truncates it to 61056 twips (3052.8 points), so do we.
 

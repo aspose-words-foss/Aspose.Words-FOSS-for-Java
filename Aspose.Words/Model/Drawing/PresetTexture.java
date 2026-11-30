@@ -6,136 +6,136 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies texture to be used to fill a shape.
-/// </summary>
+/**
+ * Specifies texture to be used to fill a shape.
+ */
 public /*enum*/ final class PresetTexture
 {
     private PresetTexture(){}
     
-    /// <summary>
-    /// No Texture.
-    /// </summary>
+    /**
+     * No Texture.
+     */
     public static final int NONE = -1;
 
-    /// <summary>
-    /// Blue tissue paper texture.
-    /// </summary>
+    /**
+     * Blue tissue paper texture.
+     */
     public static final int BLUE_TISSUE_PAPER = 1;
 
-    /// <summary>
-    /// Bouquet texture.
-    /// </summary>
+    /**
+     * Bouquet texture.
+     */
     public static final int BOUQUET = 2;
 
-    /// <summary>
-    /// Brown marble texture.
-    /// </summary>
+    /**
+     * Brown marble texture.
+     */
     public static final int BROWN_MARBLE = 3;
 
-    /// <summary>
-    /// Canvas texture.
-    /// </summary>
+    /**
+     * Canvas texture.
+     */
     public static final int CANVAS = 4;
 
-    /// <summary>
-    /// Cork texture.
-    /// </summary>
+    /**
+     * Cork texture.
+     */
     public static final int CORK = 5;
 
-    /// <summary>
-    /// Denim texture.
-    /// </summary>
+    /**
+     * Denim texture.
+     */
     public static final int DENIM = 6;
 
-    /// <summary>
-    /// Fish fossil texture.
-    /// </summary>
+    /**
+     * Fish fossil texture.
+     */
     public static final int FISH_FOSSIL = 7;
 
-    /// <summary>
-    /// Granite texture.
-    /// </summary>
+    /**
+     * Granite texture.
+     */
     public static final int GRANITE = 8;
 
-    /// <summary>
-    /// Green marble texture.
-    /// </summary>
+    /**
+     * Green marble texture.
+     */
     public static final int GREEN_MARBLE = 9;
 
-    /// <summary>
-    /// Medium wood texture.
-    /// </summary>
+    /**
+     * Medium wood texture.
+     */
     public static final int MEDIUM_WOOD = 10;
 
-    /// <summary>
-    /// Newsprint texture.
-    /// </summary>
+    /**
+     * Newsprint texture.
+     */
     public static final int NEWSPRINT = 11;
 
-    /// <summary>
-    /// Oak texture.
-    /// </summary>
+    /**
+     * Oak texture.
+     */
     public static final int OAK = 12;
 
-    /// <summary>
-    /// Paper bag texture.
-    /// </summary>
+    /**
+     * Paper bag texture.
+     */
     public static final int PAPER_BAG = 13;
 
-    /// <summary>
-    /// Papyrus texture.
-    /// </summary>
+    /**
+     * Papyrus texture.
+     */
     public static final int PAPYRUS = 14;
 
-    /// <summary>
-    /// Parchment texture.
-    /// </summary>
+    /**
+     * Parchment texture.
+     */
     public static final int PARCHMENT = 15;
 
-    /// <summary>
-    /// Pink tissue paper texture.
-    /// </summary>
+    /**
+     * Pink tissue paper texture.
+     */
     public static final int PINK_TISSUE_PAPER = 16;
 
-    /// <summary>
-    /// Purple mesh texture.
-    /// </summary>
+    /**
+     * Purple mesh texture.
+     */
     public static final int PURPLE_MESH = 17;
 
-    /// <summary>
-    /// Recycled paper texture.
-    /// </summary>
+    /**
+     * Recycled paper texture.
+     */
     public static final int RECYCLED_PAPER = 18;
 
-    /// <summary>
-    /// Sand texture.
-    /// </summary>
+    /**
+     * Sand texture.
+     */
     public static final int SAND = 19;
 
-    /// <summary>
-    /// Stationery texture.
-    /// </summary>
+    /**
+     * Stationery texture.
+     */
     public static final int STATIONERY = 20;
 
-    /// <summary>
-    /// Walnut texture.
-    /// </summary>
+    /**
+     * Walnut texture.
+     */
     public static final int WALNUT = 21;
 
-    /// <summary>
-    /// Water droplets texture.
-    /// </summary>
+    /**
+     * Water droplets texture.
+     */
     public static final int WATER_DROPLETS = 22;
 
-    /// <summary>
-    /// White marble texture.
-    /// </summary>
+    /**
+     * White marble texture.
+     */
     public static final int WHITE_MARBLE = 23;
 
-    /// <summary>
-    /// Woven mat texture.
-    /// </summary>
+    /**
+     * Woven mat texture.
+     */
     public static final int WOVEN_MAT = 24;
     
     /// <summary>

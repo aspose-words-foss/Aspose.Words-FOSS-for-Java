@@ -72,7 +72,7 @@ import com.aspose.OpcRelationshipType;
             customPart.setContentType(opcPart.getContentType());
             customPart.setData(StreamUtil.copyStreamToByteArray(opcPart.getStream()));
 
-            // WORDSNET-10389 Custom parts can has relationships with another parts recursively.
+            // FIX 10389. Custom parts can has relationships with another parts recursively.
             if (opcPart.getRels() != null)
                 for (OpcRelationship childRel : opcPart.getRels())
                 {

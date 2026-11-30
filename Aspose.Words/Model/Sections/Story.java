@@ -9,15 +9,26 @@ import com.aspose.ms.System.msString;
 import com.aspose.StringUtil;
 
 
-/// <summary>
-/// Base class for elements that contain block-level nodes <see cref="Paragraph"/> and <see cref="Table"/>.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/logical-levels-of-nodes-in-a-document/">Logical Levels of Nodes in a Document</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>Text of a Word document is said to consist of several stories.
-/// The main text is stored in the main text story represented by <see cref="Body"/>,
-/// each header and footer is stored in a separate story represented by <see cref="HeaderFooter"/>.</p>
-/// </remarks>
+/**
+ * Base class for elements that contain block-level nodes {@link com.aspose.words.Paragraph} and {@link com.aspose.words.Table}.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/logical-levels-of-nodes-in-a-document/">
+ * Logical Levels of Nodes in a Document
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Text of a Word document is said to consist of several stories. The main text is stored in the main text story represented by {@link com.aspose.words.Body}, each header and footer is stored in a separate story represented by {@link com.aspose.words.HeaderFooter}.
+ * </p>
+ * </p>
+ */
 public abstract class Story extends CompositeNode<Node> implements IStory
 {
     Story(DocumentBase doc, /*StoryType*/int storyType)
@@ -27,31 +38,41 @@ public abstract class Story extends CompositeNode<Node> implements IStory
         mStoryType = storyType;
     }
 
-    /// <summary>
-    /// Gets the type of this story.
-    /// </summary>
+    /**
+     * Gets the type of this story.
+     *
+     * @return The type of this story. The returned value is one of {@link com.aspose.words.StoryType} constants.
+     */
     public /*StoryType*/int getStoryType() { return mStoryType; };
 
     private /*StoryType*/int mStoryType;
 
-    /// <summary>
-    /// Gets the first paragraph in the story.
-    /// </summary>
+    /**
+     * Gets the first paragraph in the story.
+     *
+     * @return The first paragraph in the story.
+     */
     public Paragraph getFirstParagraph() { return (Paragraph)getChild(NodeType.PARAGRAPH, 0, false); }
 
-    /// <summary>
-    /// Gets the last paragraph in the story.
-    /// </summary>
+    /**
+     * Gets the last paragraph in the story.
+     *
+     * @return The last paragraph in the story.
+     */
     public Paragraph getLastParagraph() { return (Paragraph)getChild(NodeType.PARAGRAPH, -1, false); }
 
-    /// <summary>
-    /// Gets a collection of paragraphs that are immediate children of the story.
-    /// </summary>
+    /**
+     * Gets a collection of paragraphs that are immediate children of the story.
+     *
+     * @return A collection of paragraphs that are immediate children of the story.
+     */
     public ParagraphCollection getParagraphs() { return (mParagraphs != null ? mParagraphs : (mParagraphs = new ParagraphCollection(this))); }
 
-    /// <summary>
-    /// Gets a collection of tables that are immediate children of the story.
-    /// </summary>
+    /**
+     * Gets a collection of tables that are immediate children of the story.
+     *
+     * @return A collection of tables that are immediate children of the story.
+     */
     public TableCollection getTables() { return (mTables != null ? mTables : (mTables = new TableCollection(this))); }
 
     /// <summary>
@@ -81,9 +102,9 @@ public abstract class Story extends CompositeNode<Node> implements IStory
         return lhs;
     }
 
-    /// <summary>
-    /// Deletes all shapes from the text of this story.
-    /// </summary>
+    /**
+     * Deletes all shapes from the text of this story.
+     */
     public void deleteShapes()
     {
         NodeCollection groupShapes = getChildNodes(NodeType.GROUP_SHAPE, true);
@@ -101,11 +122,12 @@ public abstract class Story extends CompositeNode<Node> implements IStory
         return NodeUtil.isBlockLevelNode(newChild);
     }
 
-    /// <summary>
-    /// A shortcut method that creates a <see cref="Paragraph"/> object with optional text and appends it to the end of this object.
-    /// </summary>
-    /// <param name="text">The text for the paragraph. Can be <c>null</c> or empty string.</param>
-    /// <returns>The newly created and appended paragraph.</returns>
+    /**
+     * A shortcut method that creates a {@link com.aspose.words.Paragraph} object with optional text and appends it to the end of this object.
+     *
+     * @param text The text for the paragraph. Can be {@code null} or empty string.
+     * @return The newly created and appended paragraph.
+     */
     public Paragraph appendParagraph(String text)
     {
         Paragraph para = new Paragraph(getDocument());

@@ -11,38 +11,61 @@ import java.util.ArrayList;
 import com.aspose.ms.System.msString;
 
 
-/// <summary>
-/// Represents a single section in a document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-sections/">Working with Sections</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p><see cref="Section"/> can have one <see cref="Aspose.Words.Body"/> and maximum one <see cref="HeaderFooter"/>
-/// of each <see cref="HeaderFooterType"/>. <see cref="Aspose.Words.Body"/> and <see cref="HeaderFooter"/> nodes
-/// can be in any order inside <see cref="Section"/>.</p>
-///
-/// <p>A minimal valid section needs to have <see cref="Aspose.Words.Body"/> with one <see cref="Paragraph"/>.</p>
-///
-/// <p>Each section has its own set of properties that specify page size, orientation, margins etc.</p>
-/// <p>You can create a copy of a section using <see cref="Node.Clone(bool)"/>. The copy can be inserted into
-/// the same or different document.</p>
-/// <p>To add, insert or remove a whole section including section break and
-/// section properties use methods of the <see cref="Document.Sections"/> object.</p>
-/// <p>To copy and insert just content of the section excluding the section break
-/// and section properties use <see cref="AppendContent"/> and <see cref="PrependContent"/> methods.</p>
-/// </remarks>
+/**
+ * Represents a single section in a document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-sections/">
+ * Working with Sections
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * {@link com.aspose.words.Section} can have one {@link com.aspose.words.Body} and maximum one {@link com.aspose.words.HeaderFooter} of each {@link com.aspose.words.HeaderFooterType}. {@link com.aspose.words.Body} and {@link com.aspose.words.HeaderFooter} nodes can be in any order inside {@link com.aspose.words.Section}.
+ * </p>
+ * <p>
+ * A minimal valid section needs to have {@link com.aspose.words.Body} with one {@link com.aspose.words.Paragraph}.
+ * </p>
+ * <p>
+ * Each section has its own set of properties that specify page size, orientation, margins etc.
+ * </p>
+ * <p>
+ * You can create a copy of a section using {@link com.aspose.words.Node#deepClone(boolean)}. The copy can be inserted into the same or different document.
+ * </p>
+ * <p>
+ * To add, insert or remove a whole section including section break and section properties use methods of the {@link com.aspose.words.Document#getSections()} object.
+ * </p>
+ * <p>
+ * To copy and insert just content of the section excluding the section break and section properties use {@link com.aspose.words.Section#appendContent(com.aspose.words.Section)} and {@link com.aspose.words.Section#prependContent(com.aspose.words.Section)} methods.
+ * </p>
+ * </p>
+ */
 public final class Section extends CompositeNode<Node> implements ISectionAttrSource
 {
-    /// <summary>
-    /// Initializes a new instance of the Section class.
-    /// </summary>
-    /// <remarks>
-    /// <p>When the section is created, it belongs to the specified document, but is not
-    /// yet part of the document and <see cref="Node.ParentNode"/> is <c>null</c>.</p>
-    /// <p>To include <see cref="Section"/> into a document use <see cref="CompositeNode.InsertAfter{T}(T, Node)"/> and
-    /// <see cref="CompositeNode.InsertBefore{T}(T, Node)"/> methods of the <see cref="Document"/> OR
-    /// <see cref="NodeCollection.Add"/> and <see cref="NodeCollection.Insert"/> methods of the <see cref="Document.Sections"/> property.</p>
-    /// </remarks>
-    /// <param name="doc">The owner document.</param>
+    /**
+     * Initializes a new instance of the Section class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When the section is created, it belongs to the specified document, but is not yet part of the document and {@link com.aspose.words.Node#getParentNode()} is {@code null}.
+     * </p>
+     * <p>
+     * To include {@link com.aspose.words.Section} into a document use {@link com.aspose.words.CompositeNode#insertAfter(com.aspose.words.Node, com.aspose.words.Node)} and {@link com.aspose.words.CompositeNode#insertBefore(com.aspose.words.Node, com.aspose.words.Node)} methods of the {@link com.aspose.words.Document} OR {@link com.aspose.words.NodeCollection#add(com.aspose.words.Node)} and {@link com.aspose.words.NodeCollection#insert(int, com.aspose.words.Node)} methods of the {@link com.aspose.words.Document#getSections()} property.
+     * </p>
+     * </p>
+     *
+     * @param doc The owner document.
+     */
     public Section(DocumentBase doc)
     {
     	this(doc, new SectPr());
@@ -56,23 +79,38 @@ public final class Section extends CompositeNode<Node> implements ISectionAttrSo
         mSectPr = sectPr;
     }
 
-    /// <summary>
-    /// Returns <see cref="NodeType.Section"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#SECTION}.
+     *
+     * @return {@link com.aspose.words.NodeType#SECTION}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.SECTION; }
 
-    /// <summary>
-    /// Returns the <see cref="Aspose.Words.Body"/> child node of the section.
-    /// </summary>
-    /// <remarks>
-    /// <p><see cref="Aspose.Words.Body"/> contains main text of the section.</p>
-    /// <p>Returns <c>null</c> if the section does not have a <see cref="Aspose.Words.Body"/> node among its children.</p>
-    /// </remarks>
+    /**
+     * Returns the {@link com.aspose.words.Body} child node of the section.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * {@link com.aspose.words.Body} contains main text of the section.
+     * </p>
+     * <p>
+     * Returns {@code null} if the section does not have a {@link com.aspose.words.Body} node among its children.
+     * </p>
+     * </p>
+     *
+     * @return The {@link com.aspose.words.Body} child node of the section.
+     */
     public Body getBody() { return (Body)getChild(NodeType.BODY, 0, false); }
 
-    /// <summary>
-    /// Provides access to the headers and footers nodes of the section.
-    /// </summary>
+    /**
+     * Provides access to the headers and footers nodes of the section.
+     *
+     * @return The corresponding {@link com.aspose.words.HeaderFooterCollection} value.
+     */
     public HeaderFooterCollection getHeadersFooters()
     {
         if (mHeadersFooters == null)
@@ -80,9 +118,11 @@ public final class Section extends CompositeNode<Node> implements ISectionAttrSo
         return mHeadersFooters;
     }
 
-    /// <summary>
-    /// Returns an object that represents page setup and section properties.
-    /// </summary>
+    /**
+     * Returns an object that represents page setup and section properties.
+     *
+     * @return An object that represents page setup and section properties.
+     */
     public PageSetup getPageSetup()
     {
         if (mPageSetup == null)
@@ -90,11 +130,17 @@ public final class Section extends CompositeNode<Node> implements ISectionAttrSo
         return mPageSetup;
     }
 
-    /// <summary>
-    /// True if the section is protected for forms. When a section is protected for forms,
-    /// users can select and modify text only in form fields in Microsoft Word.
-    /// </summary>
+    /**
+     * True if the section is protected for forms. When a section is protected for forms, users can select and modify text only in form fields in Microsoft Word.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getProtectedForForms() { return !getPageSetup().getUnlocked(); }
+    /**
+     * True if the section is protected for forms. When a section is protected for forms, users can select and modify text only in form fields in Microsoft Word.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setProtectedForForms(boolean value) { getPageSetup().setUnlocked(!value); }
 
     /// <summary>
@@ -108,10 +154,9 @@ public final class Section extends CompositeNode<Node> implements ISectionAttrSo
         mSectPr = value;
     }
 
-    /// <summary>
-    /// Creates a duplicate of this section.
-    /// </summary>
-    /// <dev>Kept to remain compatible with the old API.</dev>
+    /**
+     * Creates a duplicate of this section.
+     */
     public Section deepClone()
     {
         return (Section)deepClone(true);
@@ -130,11 +175,28 @@ public final class Section extends CompositeNode<Node> implements ISectionAttrSo
         return lhs;
     }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Node.Accept"]/*'/>
-    /// <remarks>
-    /// Calls <see cref="DocumentVisitor.VisitSectionStart"/>, then calls <see cref="Node.Accept"/> for all child nodes of the section
-    /// and calls <see cref="DocumentVisitor.VisitSectionEnd"/> at the end.
-    /// </remarks>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Enumerates over this node and all of its children. Each node calls a corresponding method on {@link com.aspose.words.DocumentVisitor}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitSectionStart(com.aspose.words.Section)}, then calls {@link com.aspose.words.Node#accept(com.aspose.words.DocumentVisitor)} for all child nodes of the section and calls {@link com.aspose.words.DocumentVisitor#visitSectionEnd(com.aspose.words.Section)} at the end.
+     * </p>
+     *
+     * @param visitor The visitor that will visit the nodes.
+     * @return True if all nodes were visited; false if {@link com.aspose.words.DocumentVisitor} stopped the operation before visiting all nodes.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return acceptCore(visitor);
@@ -150,43 +212,74 @@ public final class Section extends CompositeNode<Node> implements ISectionAttrSo
         return visitor.visitSectionEnd(this);
     }
 
-    /// <summary>
-    /// Inserts a copy of content of the source section at the beginning of this section.
-    /// </summary>
-    /// <remarks>
-    /// <p>Only content of <see cref="Body"/> of the source section is copied, page setup,
-    /// headers and footers are not copied.</p>
-    /// <p>The nodes are automatically imported if the source section belongs to a different document.</p>
-    /// <p>No new section is created in the destination document.</p>
-    /// </remarks>
-    /// <param name="sourceSection">The section to copy content from.</param>
+    /**
+     * Inserts a copy of content of the source section at the beginning of this section.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Only content of {@link com.aspose.words.Section#getBody()} of the source section is copied, page setup, headers and footers are not copied.
+     * </p>
+     * <p>
+     * The nodes are automatically imported if the source section belongs to a different document.
+     * </p>
+     * <p>
+     * No new section is created in the destination document.
+     * </p>
+     * </p>
+     *
+     * @param sourceSection The section to copy content from.
+     */
     public void prependContent(Section sourceSection)
     {
         insertContent(sourceSection, false);
     }
 
-    /// <summary>
-    /// Inserts a copy of content of the source section at the end of this section.
-    /// </summary>
-    /// <remarks>
-    /// <p>Only content of <see cref="Body"/> of the source section is copied, page setup,
-    /// headers and footers are not copied.</p>
-    /// <p>The nodes are automatically imported if the source section belongs to a different document.</p>
-    /// <p>No new section is created in the destination document.</p>
-    /// </remarks>
-    /// <param name="sourceSection">The section to copy content from.</param>
+    /**
+     * Inserts a copy of content of the source section at the end of this section.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Only content of {@link com.aspose.words.Section#getBody()} of the source section is copied, page setup, headers and footers are not copied.
+     * </p>
+     * <p>
+     * The nodes are automatically imported if the source section belongs to a different document.
+     * </p>
+     * <p>
+     * No new section is created in the destination document.
+     * </p>
+     * </p>
+     *
+     * @param sourceSection The section to copy content from.
+     */
     public void appendContent(Section sourceSection)
     {
         insertContent(sourceSection, true);
     }
 
-    /// <summary>
-    /// Clears the section.
-    /// </summary>
-    /// <remarks>
-    /// <p>The text of <see cref="Body"/> is cleared, only one empty paragraph is left that represents the section break.</p>
-    /// <p>The text of all headers and footers is cleared, but <see cref="HeaderFooter"/> objects themselves are not removed.</p>
-    /// </remarks>
+    /**
+     * Clears the section.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The text of {@link com.aspose.words.Section#getBody()} is cleared, only one empty paragraph is left that represents the section break.
+     * </p>
+     * <p>
+     * The text of all headers and footers is cleared, but {@link com.aspose.words.HeaderFooter} objects themselves are not removed.
+     * </p>
+     * </p>
+     */
     public void clearContent()
     {
         clearHeadersFooters();
@@ -194,26 +287,45 @@ public final class Section extends CompositeNode<Node> implements ISectionAttrSo
         getBody().ensureMinimum();
     }
 
-    /// <summary>
-    /// Clears the headers and footers of this section.
-    /// </summary>
-    /// <remarks>
-    /// <p>The text of all headers and footers is cleared, but <see cref="HeaderFooter"/> objects themselves are not removed.</p>
-    /// <p>This makes headers and footers of this section linked to headers and footers of the previous section.</p>
-    /// </remarks>
+    /**
+     * Clears the headers and footers of this section.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The text of all headers and footers is cleared, but {@link com.aspose.words.HeaderFooter} objects themselves are not removed.
+     * </p>
+     * <p>
+     * This makes headers and footers of this section linked to headers and footers of the previous section.
+     * </p>
+     * </p>
+     */
     public void clearHeadersFooters()
     {
         clearHeadersFooters(false);
     }
 
-    /// <summary>
-    /// Clears the headers and footers of this section.
-    /// </summary>
-    /// <remarks>
-    /// <p>The text of all headers and footers is cleared, but <see cref="HeaderFooter"/> objects themselves are not removed.</p>
-    /// <p>This makes headers and footers of this section linked to headers and footers of the previous section.</p>
-    /// </remarks>
-    /// <param name="preserveWatermarks">True if the watermarks shall not be removed.</param>
+    /**
+     * Clears the headers and footers of this section.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The text of all headers and footers is cleared, but {@link com.aspose.words.HeaderFooter} objects themselves are not removed.
+     * </p>
+     * <p>
+     * This makes headers and footers of this section linked to headers and footers of the previous section.
+     * </p>
+     * </p>
+     *
+     * @param preserveWatermarks True if the watermarks shall not be removed.
+     */
     public void clearHeadersFooters(boolean preserveWatermarks)
     {
         for (Node child = getFirstChild(); child != null; child = child.getNextSibling())
@@ -240,9 +352,9 @@ public final class Section extends CompositeNode<Node> implements ISectionAttrSo
         }
     }
 
-    /// <summary>
-    /// Deletes all shapes (drawing objects) from the headers and footers of this section.
-    /// </summary>
+    /**
+     * Deletes all shapes (drawing objects) from the headers and footers of this section.
+     */
     public void deleteHeaderFooterShapes()
     {
         for (Node child = getFirstChild(); child != null; child = child.getNextSibling())
@@ -252,9 +364,9 @@ public final class Section extends CompositeNode<Node> implements ISectionAttrSo
         }
     }
 
-    /// <summary>
-    /// Ensures that the section has <see cref="Body"/> with one <see cref="Paragraph"/>.
-    /// </summary>
+    /**
+     * Ensures that the section has {@link com.aspose.words.Section#getBody()} with one {@link com.aspose.words.Paragraph}.
+     */
     public void ensureMinimum()
     {
         Body body = this.getBody();
@@ -342,7 +454,7 @@ public final class Section extends CompositeNode<Node> implements ISectionAttrSo
             header.appendChild(new Paragraph(getDocument()));
 
         Shape shapeToInsert = (Shape)shape.deepClone(true);
-        // WORDSNET-23231 Update shape ids to avoid duplicates.
+        // FIX 23231. Update shape ids to avoid duplicates.
         shapeToInsert.setId(shapeToInsert.getDocument().getNextShapeId());
         shapeToInsert.setName(msString.format(
             "{0}{1}",
@@ -395,24 +507,36 @@ public final class Section extends CompositeNode<Node> implements ISectionAttrSo
 
         Node refNode = (isAfter) ? dstBody.getLastParagraph() : null;
 
-        // WORDSNET-22257 Reference node should be immediate child, update if needed.
+        // FIX 22257. Reference node should be immediate child, update if needed.
         while ((refNode != null) && (refNode.getParentNode() != dstBody))
             refNode = refNode.getParentNode();
 
         dstBody.insertAfter(srcBody.getFirstChild(), null, refNode);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*ISectionAttrSource.*/getDirectSectionAttr(int key)
     {
         return mSectPr.getDirectAttr(key);
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*ISectionAttrSource.*/getDirectSectionAttr(int key, /*RevisionsView*/int revisionsView)
     {
         return mSectPr.getDirectAttr(key, revisionsView);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*ISectionAttrSource.*/fetchInheritedSectionAttr(int key)
     {
@@ -423,6 +547,10 @@ public final class Section extends CompositeNode<Node> implements ISectionAttrSo
             return com.aspose.words.SectPr.fetchDefaultAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*ISectionAttrSource.*/fetchSectionAttr(int key)
     {
@@ -430,6 +558,10 @@ public final class Section extends CompositeNode<Node> implements ISectionAttrSo
         return (value != null) ? value : ((ISectionAttrSource)this).fetchInheritedSectionAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*ISectionAttrSource.*/fetchSectionAttr(int key, /*RevisionsView*/int revisionsView)
     {
@@ -437,6 +569,10 @@ public final class Section extends CompositeNode<Node> implements ISectionAttrSo
         return (value != null) ? value : ((ISectionAttrSource)this).fetchInheritedSectionAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     
     public void /*ISectionAttrSource.*/setSectionAttr(int key, Object value)
@@ -453,6 +589,10 @@ public final class Section extends CompositeNode<Node> implements ISectionAttrSo
             mSectPr.setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ISectionAttrSource.*/setSectionAttr(int key, Object value, /*RevisionsView*/int revisionsView)
     {
@@ -466,6 +606,10 @@ public final class Section extends CompositeNode<Node> implements ISectionAttrSo
             mSectPr.setAttr(key, value, revisionsView);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     
     public void /*ISectionAttrSource.*/clearSectionAttrs()

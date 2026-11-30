@@ -6,53 +6,104 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Represents a container for the main text of a section.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/aspose-words-document-object-model/">Aspose.Words Document Object Model (DOM)</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p><see cref="Body"/> can contain <see cref="Paragraph"/> and <see cref="Tables.Table">Table</see> child nodes.</p>
-/// <p><see cref="Body"/> is a section-level node and can only be a child of <see cref="Section"/>. 
-/// There can only be one <see cref="Body"/> in a <see cref="Section"/>.</p>
-/// <p>A minimal valid <see cref="Body"/> needs to contain at least one <see cref="Paragraph"/>.</p>
-/// </remarks>
+/**
+ * Represents a container for the main text of a section.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/aspose-words-document-object-model/">
+ * Aspose.Words Document Object Model (DOM)
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * {@link com.aspose.words.Body} can contain {@link com.aspose.words.Paragraph} and {@link com.aspose.words.Table} child nodes.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.Body} is a section-level node and can only be a child of {@link com.aspose.words.Section}. There can only be one {@link com.aspose.words.Body} in a {@link com.aspose.words.Section}.
+ * </p>
+ * <p>
+ * A minimal valid {@link com.aspose.words.Body} needs to contain at least one {@link com.aspose.words.Paragraph}.
+ * </p>
+ * </p>
+ */
 public class Body extends Story
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="Body"/> class.
-    /// </summary>
-    /// <remarks>
-    /// <p>When <see cref="Body"/> is created, it belongs to the specified document, but is not 
-    /// yet part of the document and <see cref="Node.ParentNode"/> is <c>null</c>.</p>
-    /// <p>To append <see cref="Body"/> to a <see cref="Section"/> use <see cref="CompositeNode.AppendChild">AppendChild</see>
-    /// <see cref="CompositeNode.InsertAfter{T}(T, Node)">InsertAfter</see> or <see cref="CompositeNode.InsertBefore{T}(T, Node)">InsertBefore</see>
-    /// methods.</p>
-    /// </remarks>
-    /// <param name="doc">The owner document.</param>
+    /**
+     * Initializes a new instance of the {@link com.aspose.words.Body} class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@link com.aspose.words.Body} is created, it belongs to the specified document, but is not yet part of the document and {@link com.aspose.words.Node#getParentNode()} is {@code null}.
+     * </p>
+     * <p>
+     * To append {@link com.aspose.words.Body} to a {@link com.aspose.words.Section} use {@link com.aspose.words.CompositeNode#appendChild(com.aspose.words.Node)} {@link com.aspose.words.CompositeNode#insertAfter(com.aspose.words.Node, com.aspose.words.Node)} or {@link com.aspose.words.CompositeNode#insertBefore(com.aspose.words.Node, com.aspose.words.Node)} methods.
+     * </p>
+     * </p>
+     *
+     * @param doc The owner document.
+     */
     public Body(DocumentBase doc)
     {
     	super(doc, StoryType.MAIN_TEXT);
 	
     }
 
-    /// <summary>
-    /// Returns <see cref="NodeType.Body"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#BODY}.
+     *
+     * @return {@link com.aspose.words.NodeType#BODY}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.BODY; }
 
-    /// <summary>
-    /// Gets the parent section of this story.
-    /// </summary>
-    /// <remarks>
-    /// <p><see cref="ParentSection"/> is equivalent to <see cref="Node.ParentNode"/> casted to <see cref="Section"/>.</p>
-    /// </remarks>
+    /**
+     * Gets the parent section of this story.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * {@link com.aspose.words.Body#getParentSection()} is equivalent to {@link com.aspose.words.Node#getParentNode()} casted to {@link com.aspose.words.Section}.
+     * </p>
+     * </p>
+     *
+     * @return The parent section of this story.
+     */
     public Section getParentSection() { return (Section)getParentNode(); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Node.Accept"]/*'/>
-    /// <remarks>
-    /// Calls <see cref="DocumentVisitor.VisitBodyStart"/>, then calls <see cref="Node.Accept"/> for all child nodes of the section
-    /// and calls <see cref="DocumentVisitor.VisitBodyEnd"/> at the end.
-    /// </remarks>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Enumerates over this node and all of its children. Each node calls a corresponding method on {@link com.aspose.words.DocumentVisitor}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitBodyStart(com.aspose.words.Body)}, then calls {@link com.aspose.words.Node#accept(com.aspose.words.DocumentVisitor)} for all child nodes of the section and calls {@link com.aspose.words.DocumentVisitor#visitBodyEnd(com.aspose.words.Body)} at the end.
+     * </p>
+     *
+     * @param visitor The visitor that will visit the nodes.
+     * @return True if all nodes were visited; false if {@link com.aspose.words.DocumentVisitor} stopped the operation before visiting all nodes.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return acceptCore(visitor);
@@ -70,32 +121,34 @@ public class Body extends Story
         return super.canInsert(newChild);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the start of the document's body.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the start of the document's body.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptStart(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitBodyStart(this);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the end of the document's body.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the end of the document's body.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptEnd(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitBodyEnd(this);
     }
 
-    /// <summary>
-    /// If the last child is not a paragraph, creates and appends one empty paragraph.
-    /// </summary>
+    /**
+     * If the last child is not a paragraph, creates and appends one empty paragraph.
+     */
     public void ensureMinimum()
     {
-        // WORDSNET-897 A table cannot be a last element in a body.
+        // FIX 897 - A table cannot be a last element in a body.
         WordUtil.ensureNonEmptyStory(this);
     }
 }

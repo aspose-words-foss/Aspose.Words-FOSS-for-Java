@@ -399,7 +399,7 @@ class DocumentPosition implements Cloneable
         // This will always calculate zero length for Zlns since in structs cannot initialize mLength to -1.
         if (mLength == NOT_INITIALIZED)
         {
-            // WORDSNET-15827 Set non-zero length for run with “Ruby" to avoid wrong positioning in the document.
+            // FIX 15827 - Set non-zero length for run with “Ruby" to avoid wrong positioning in the document.
             if ((NodeType.RUN == getNode().getNodeType()) && !((Run)getNode()).getRunPr().contains(FontAttr.RUBY))
                 mLength = getNode().getTextLength();
             else

@@ -29,7 +29,7 @@ class VmlFillReader extends VmlShapeReaderBase
                 case /*"id"*/0:  // r:id DOCX.
                 case /*"src"*/1: // WordML.
                 {
-                    // WORDSNET-22742 Some bindings are unavailable at the time the markup is parsed.
+                    // FIX 22742. Some bindings are unavailable at the time the markup is parsed.
                     // So memorize the fill source for deferred binding.
                     context.getXmlReader().getFillSourceMap().put(shape, value);
                     break;
@@ -42,7 +42,7 @@ class VmlFillReader extends VmlShapeReaderBase
                     setFixedAttribute(shape, ShapeAttr.FILL_OPACITY, value);
                     break;
                 case /*"color"*/4:
-                    // WORDSNET-11137 Seems, MS Word reads this attribute, but does not write this again to fill element upon resaving.
+                    // FIX 11137. Seems, MS Word reads this attribute, but does not write this again to fill element upon resaving.
                     // Instead, it overrides 'fillcolor' attribute with this color.
                     shape.setShapeAttrInternal(ShapeAttr.FILL_COLOR, VmlColor.vmlToColor(value));
                     break;

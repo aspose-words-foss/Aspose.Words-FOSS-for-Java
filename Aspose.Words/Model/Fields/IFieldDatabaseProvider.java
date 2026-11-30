@@ -6,19 +6,20 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Implement this interface to provide data for the <see cref="FieldDatabase"/> field when it's updated.
-/// </summary>
+/**
+ * Implement this interface to provide data for the {@link com.aspose.words.FieldDatabase} field when it's updated.
+ */
 public interface IFieldDatabaseProvider
 {
-    /// <summary>
-    /// Returns query result.
-    /// </summary>
-    /// <param name="fileName">The complete path and file name of the database specified in the \d field switch.</param>
-    /// <param name="connection">The connection to the data specified in the \c field switch.</param>
-    /// <param name="query">The set of SQL instructions that query the database specified in the \s field switch.</param>
-    /// <param name="field">The field being updated.</param>
-    /// <returns>The <see cref="FieldDatabaseDataTable"/> instance that should be used for the field's update.</returns>
+    /**
+     * Returns query result.
+     *
+     * @param fileName The complete path and file name of the database specified in the \d field switch.
+     * @param connection The connection to the data specified in the \c field switch.
+     * @param query The set of SQL instructions that query the database specified in the \s field switch.
+     * @param field The field being updated.
+     * @return The {@link com.aspose.words.FieldDatabaseDataTable} instance that should be used for the field's update.
+     */
     public FieldDatabaseDataTable getQueryResult(String fileName, String connection, String query, FieldDatabase field);
 }
 

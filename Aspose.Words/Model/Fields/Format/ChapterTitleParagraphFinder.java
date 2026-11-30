@@ -162,7 +162,7 @@ class ChapterTitleParagraphFinder extends FieldParagraphFinder
         if (paragraph.getListLabel().getListLevelFinal().getParaStyleIstd() != istd)
             return false;
 
-        // WORDSNET-11170
+        // FIX (WORDSNET-11170):
         // 7. List item should has numberstate. For example, in some cases numberstate can be null because paragraph contains only page break
         if (paragraph.getListLabel().getNumberStateFinal() == null)
             return false;

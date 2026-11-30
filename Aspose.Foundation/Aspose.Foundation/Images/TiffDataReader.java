@@ -88,7 +88,7 @@ public class TiffDataReader
             // Next 4 bytes is number of values.
             /*uint*/int numberOfValues = readTiffInt32(reader, isBigEndian);
 
-            // WORDSNET-20914 Skip empty tag reading.
+            // WORDSNET-20914. Skip empty tag reading.
             if (numberOfValues == 0)
                 continue;
 
@@ -241,7 +241,7 @@ public class TiffDataReader
         // Two LONGs: the first represents the numerator of a fraction; the second, the denominator.
         /*uint*/int numerator = readTiffInt32(reader, isBigEndian);
         /*uint*/int denominator = readTiffInt32(reader, isBigEndian);
-        // WORDSNET-11932 The problem occurred because denominator in the image is zero, so DivideByZeroException exception occurs.
+        // FIX 11932 - The problem occurred because denominator in the image is zero, so DivideByZeroException exception occurs.
         // Fixed by adding a condition to avoid dividing by zero.
         return denominator != 0 ? (numerator & 0xFFFFFFFFL) / (denominator & 0xFFFFFFFFL) : 0;
     }

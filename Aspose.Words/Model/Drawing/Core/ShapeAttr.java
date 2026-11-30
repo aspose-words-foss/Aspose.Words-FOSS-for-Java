@@ -2087,7 +2087,7 @@ package com.aspose.words;
     /// byte[] in the model. Not stored as a property in Escher.
     /// </summary>
     /// <remarks>
-    /// WORDSNET-16360 The key values for FillImageBytes and LineImageBytes is important for DOC writer.
+    /// FIX 16360. The key values for FillImageBytes and LineImageBytes is important for DOC writer.
     /// Interchanged, so FillImageBytes goes before LineImageBytes.
     /// </remarks>
     static final int FILL_IMAGE_BYTES = 4110;

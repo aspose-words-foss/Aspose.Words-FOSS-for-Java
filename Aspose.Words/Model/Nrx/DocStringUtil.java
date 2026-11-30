@@ -47,7 +47,7 @@ import com.aspose.ms.System.Text.Encoding;
 
     static/* DocStringUtil()*/
     {
-        // WORDSNET-20508 Incomplete surrogate character. Lets start with very simple replacement fallback. 
+        // FIX 20508. Incomplete surrogate character. Lets start with very simple replacement fallback. 
         G_UNICODE_ENCODING = Encoding.getEncoding(1200,//"Unicode" 
             new EncoderReplacementFallBack(), new DecoderReplacementFallBack("\u0001"));
     }

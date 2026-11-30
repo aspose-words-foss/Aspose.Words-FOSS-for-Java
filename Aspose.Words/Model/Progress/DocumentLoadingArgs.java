@@ -8,10 +8,16 @@ package com.aspose.words;
 import com.aspose.DoublePal;
 
 
-/// <summary>
-/// An argument passed into <see cref="IDocumentLoadingCallback.Notify(DocumentLoadingArgs)"/>.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/specify-load-options/">Specify Load Options</a> documentation article.</para>
-/// </summary>
+/**
+ * An argument passed into {@link com.aspose.words.IDocumentLoadingCallback#notify(com.aspose.words.DocumentLoadingArgs)}.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/specify-load-options/">
+ * Specify Load Options
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public final class DocumentLoadingArgs
 {
     // Hide default ctr.
@@ -42,9 +48,11 @@ public final class DocumentLoadingArgs
         setEstimatedProgress(DoublePal.trim(estimatedProgress, LoadingProgressCalculator.PRECISION));
     }
 
-    /// <summary>
-    /// Overall estimated percentage progress.
-    /// </summary>
+    /**
+     * Overall estimated percentage progress.
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getEstimatedProgress() { return mEstimatedProgress; }; private void setEstimatedProgress(double value) { mEstimatedProgress = value; };
 
     private double mEstimatedProgress;

@@ -72,11 +72,11 @@ class DocxFontTableWriter
 
         String fontName = fontInfo.getName();
 
-        // WORDSNET-13825 Try to fix font name if it is invalid.
+        // FIX 13825 Try to fix font name if it is invalid.
         if (mBuilder.hasInvalidChars(fontName) && (!mBuilder.hasInvalidChars(fontInfo.getAltName())))
             fontName = fontInfo.getAltName();
 
-        // WORDSNET-19382 Truncate font name to maximum allowed length.
+        // FIX 19382. Truncate font name to maximum allowed length.
         if (fontName.length() > FontInfo.MAX_FONT_NAME_LENGTH)
             fontName = fontName.substring((0), (0) + (FontInfo.MAX_FONT_NAME_LENGTH));
 

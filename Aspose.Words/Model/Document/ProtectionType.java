@@ -6,34 +6,32 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Protection type for a document.
-/// </summary>
-/// <dev>Keep in the Aspose.Words namespace (not in Aspose.Words.Settings) because many clients are using
-/// this enum and it will be a big and unnecessary breaking change.</dev>
+/**
+ * Protection type for a document.
+ */
 public /*enum*/ final class ProtectionType
 {
     private ProtectionType(){}
     
-    /// <summary>
-    /// User can only modify comments in the document.
-    /// </summary>
+    /**
+     * User can only modify comments in the document.
+     */
     public static final int ALLOW_ONLY_COMMENTS = 1;
-    /// <summary>
-    /// User can only enter data in the form fields in the document.
-    /// </summary>
+    /**
+     * User can only enter data in the form fields in the document.
+     */
     public static final int ALLOW_ONLY_FORM_FIELDS = 2;
-    /// <summary>
-    /// User can only add revision marks to the document.
-    /// </summary>
+    /**
+     * User can only add revision marks to the document.
+     */
     public static final int ALLOW_ONLY_REVISIONS = 0;
-    /// <summary>
-    /// No changes are allowed to the document. Available since Microsoft Word 2003.
-    /// </summary>
+    /**
+     * No changes are allowed to the document. Available since Microsoft Word 2003.
+     */
     public static final int READ_ONLY = 3;
-    /// <summary>
-    /// The document is not protected.
-    /// </summary>
+    /**
+     * The document is not protected.
+     */
     public static final int NO_PROTECTION = -1;
     
     /// <summary>

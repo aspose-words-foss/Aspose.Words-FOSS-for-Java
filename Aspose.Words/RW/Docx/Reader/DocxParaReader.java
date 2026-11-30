@@ -71,14 +71,14 @@ class  DocxParaReader extends NrxParaReaderBase
         Paragraph para = new Paragraph(reader.getDocument());
         reader.addAndPushContainer(para);
 
-        // WORDSNET-10436 "w:br" element might be read, so flush the run before reading paragraph content.
+        // FIX 10436. "w:br" element might be read, so flush the run before reading paragraph content.
         NrxRunReaderBase.flushRun(reader, new RunPr());
 
         reader.flushPendingInlines();
         reader.flushPendingCrossStructureAnnotations();
         reader.flushPendingMarkup(para);
 
-        // WORDSNET-10994 Flush formatting collected outside paragraph element.
+        // FIX 10994. Flush formatting collected outside paragraph element.
         if (reader.GlobalParaPr.getCount() > 0)
         {
             reader.GlobalParaPr.expandTo(para.getParaPr());
@@ -105,7 +105,7 @@ class  DocxParaReader extends NrxParaReaderBase
                     break;
                 case /*"rPr"*/1:
                 {
-                    // WORDSNET-22764 The document contains 'rPr' element in 'p'. MS Word reads it to
+                    // FIX 22764. The document contains 'rPr' element in 'p'. MS Word reads it to
                     // para.ParagraphBreakRunPr.
                     DocxReaderFactory.getRunReader().readTextLevelElement(reader, para.getParagraphBreakRunPr());
                     break;
@@ -116,7 +116,7 @@ class  DocxParaReader extends NrxParaReaderBase
             }
         }
 
-        // WORDSNET-22587 When Normal is not default paragraph style and there is no style defined at the paragraph,
+        // FIX 22587. When Normal is not default paragraph style and there is no style defined at the paragraph,
         // Word applies default style to this paragraph explicitly.
         reader.applyDefaultStyle(para.getParaPr(), StyleType.PARAGRAPH);
 
@@ -148,8 +148,8 @@ class  DocxParaReader extends NrxParaReaderBase
                 case /*"paraId"*/2:
                 {
                     int paraId = NrxXmlUtil.tryHexToInt(xmlReader.getValue());
-                    // WORDSNET-22313 Store ParaId and resolve the duplicate ParaIds used in comments if necessary.
-                    // WORDSNET-24100 Word ignores negative ParaId.
+                    // FIX 22313. Store ParaId and resolve the duplicate ParaIds used in comments if necessary.
+                    // FIX 24100. Word ignores negative ParaId.
                     if(paraId > 0)
                         (ms.as(reader, DocxDocumentReaderBase.class)).mapParaId(paraId, para);
                     break;

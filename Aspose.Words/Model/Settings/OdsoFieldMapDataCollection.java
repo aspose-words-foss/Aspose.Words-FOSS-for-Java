@@ -11,32 +11,49 @@ import com.aspose.ms.System.Collections.msArrayList;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// A typed collection of the <see cref="OdsoFieldMapData"/> objects.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/mail-merge-and-reporting/">Mail Merge and Reporting</a> documentation article.</para>
-/// </summary>
-/// <seealso cref="OdsoFieldMapData"/>
-/// <seealso cref="Odso.FieldMapDatas"/>
+/**
+ * A typed collection of the {@link com.aspose.words.OdsoFieldMapData} objects.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/mail-merge-and-reporting/">
+ * Mail Merge and Reporting
+ * </a>
+ *  documentation article.
+ * </p>
+ *
+ * @see com.aspose.words.OdsoFieldMapData
+ * @see com.aspose.words.Odso#getFieldMapDatas()
+ * @see com.aspose.words.Odso#setFieldMapDatas(com.aspose.words.OdsoFieldMapDataCollection)
+ */
 public class OdsoFieldMapDataCollection implements Iterable<OdsoFieldMapData>
 {
-    /// <summary>
-    /// Gets the number of elements contained in the collection.
-    /// </summary>
+    /**
+     * Gets the number of elements contained in the collection.
+     *
+     * @return The number of elements contained in the collection.
+     */
     public int getCount() { return mItems.size(); }
 
-    /// <summary>
-    /// Gets or sets an item in this collection.
-    /// </summary>
+    /**
+     * Gets an item in this collection.
+     *
+     * @return An item in this collection.
+     */
     public OdsoFieldMapData get(int index) { return mItems.get(index); }
+    /**
+     * Sets an item in this collection.
+     *
+     * @param value An item in this collection.
+     */
     public void set(int index, OdsoFieldMapData value)
     {
         ArgumentUtil.checkNotNull(value, "value");
         mItems.set(index, value);
     }
 
-    /// <summary>
-    /// Returns an <ms>enumerator</ms><java>iterator</java><cpp>enumerator</cpp> object that can be used to iterate over all items in the collection.
-    /// </summary>
+    /**
+     * Returns an iterator object that can be used to iterate over all items in the collection.
+     */
     public Iterator<OdsoFieldMapData> iterator()
     {
         return mItems.iterator();
@@ -45,10 +62,11 @@ public class OdsoFieldMapDataCollection implements Iterable<OdsoFieldMapData>
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    /// <summary>
-    /// Adds an object to the end of this collection.
-    /// </summary>
-    /// <param name="value">The object to add. Cannot be <c>null</c>.</param>
+    /**
+     * Adds an object to the end of this collection.
+     *
+     * @param value The object to add. Cannot be {@code null}.
+     */
     public int add(OdsoFieldMapData value)
     {
         ArgumentUtil.checkNotNull(value, "value");
@@ -56,18 +74,19 @@ public class OdsoFieldMapDataCollection implements Iterable<OdsoFieldMapData>
         return mItems.size() - 1;
     }
 
-    /// <summary>
-    /// Removes all elements from this collection.
-    /// </summary>
+    /**
+     * Removes all elements from this collection.
+     */
     public void clear()
     {
         mItems.clear();
     }
 
-    /// <summary>
-    /// Removes the element at the specified index.
-    /// </summary>
-    /// <param name="index">The zero-based index of the element.</param>
+    /**
+     * Removes the element at the specified index.
+     *
+     * @param index The zero-based index of the element.
+     */
     public void removeAt(int index)
     {
         mItems.remove(index);

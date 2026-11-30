@@ -6,26 +6,28 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Determines when automatic line numbering restarts.
-/// </summary>
-/// <seealso cref="PageSetup"/>
-/// <seealso cref="PageSetup.LineNumberRestartMode"/>
+/**
+ * Determines when automatic line numbering restarts.
+ *
+ * @see com.aspose.words.PageSetup
+ * @see com.aspose.words.PageSetup#getLineNumberRestartMode()
+ * @see com.aspose.words.PageSetup#setLineNumberRestartMode(int)
+ */
 public /*enum*/ final class LineNumberRestartMode
 {
     private LineNumberRestartMode(){}
     
-    /// <summary>
-    /// Line numbering restarts at the start of every page.
-    /// </summary>
+    /**
+     * Line numbering restarts at the start of every page.
+     */
     public static final int RESTART_PAGE = 0;
-    /// <summary>
-    /// Line numbering restarts at the section start.
-    /// </summary>
+    /**
+     * Line numbering restarts at the section start.
+     */
     public static final int RESTART_SECTION = 1;
-    /// <summary>
-    /// Line numbering continuous from the previous section.
-    /// </summary>
+    /**
+     * Line numbering continuous from the previous section.
+     */
     public static final int CONTINUOUS = 2;
     
     /// <summary>

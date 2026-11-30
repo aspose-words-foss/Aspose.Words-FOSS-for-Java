@@ -53,14 +53,14 @@ abstract class OneDimensionCellRangeEnumerator implements Iterator<Cell>
     public boolean hasNext()
     {
         boolean isMoveSuccessfull;
-        // WORDSNET-25839 Ignore merged cells.
+        // FIX 25839 Ignore merged cells.
         do
         {
             isMoveSuccessfull = moveToNextCell();
 
             setCurrent(isMoveSuccessfull ? CurrentPosition.getCell() : null);
 
-            // WORDSNET-25839 Ignore merged cells. Move on if the cell is merged.
+            // FIX 25839 Ignore merged cells. Move on if the cell is merged.
         } while (isMoveSuccessfull && isCellMerged(next()));
 
         return isMoveSuccessfull;

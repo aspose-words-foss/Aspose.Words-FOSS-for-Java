@@ -53,7 +53,7 @@ class NrxAnnotationReader
         runPr.clear();
         mRunPrReader.read(reader, runPr);
 
-        // WORDSNET-23778 Ignore a nested insertion revision.
+        // FIX 23778. Ignore a nested insertion revision.
         runPr.remove(RevisionAttr.INSERT_REVISION);
 
         revPr.moveTo(runPr, RevisionAttr.INSERT_REVISION);
@@ -91,7 +91,7 @@ class NrxAnnotationReader
             pos++;
 
             numFormatBuilder.append((char)(original.charAt(pos) - '1'));
-            // WORDSNET-5583 By storing number location after appending we solve the problem.
+            // FIX 5583 By storing number location after appending we solve the problem.
             // RK It is strange, but does it look like indexes in NumberLocations are 1-based?
             numberRevision.getNumberLocations()[index] = (byte)numFormatBuilder.length();
 

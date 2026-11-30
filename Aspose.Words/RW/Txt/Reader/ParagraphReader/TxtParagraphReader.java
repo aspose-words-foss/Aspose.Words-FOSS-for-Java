@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import com.aspose.ms.System.msString;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.ms.System.Collections.msArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.words.ref.Ref;
 
 
@@ -89,7 +89,7 @@ class TxtParagraphReader
 
         String textLine = mStreamReader.readLine();
 
-        // WORDSNET-22891 Implemented TXT loading progress notification.
+        // FIX 22891. Implemented TXT loading progress notification.
         if (progressProcessor != null)
             progressProcessor.execute(mStreamReader.getBaseStream());
 
@@ -331,8 +331,8 @@ class TxtParagraphReader
     /// Key: numbering style;
     /// Value: List of paragraphs with numbering style specified in Key.
     /// </summary>
-    private /*final*/ HashMap<TxtNumberingStyle, ArrayList<TxtParagraph>> mNumberedParagraphs =
-        new HashMap<TxtNumberingStyle, ArrayList<TxtParagraph>>();
+    private /*final*/ LinkedHashMap<TxtNumberingStyle, ArrayList<TxtParagraph>> mNumberedParagraphs =
+        new LinkedHashMap<TxtNumberingStyle, ArrayList<TxtParagraph>>();
 
     //<<<<<<<< #endregion 
 

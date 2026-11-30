@@ -16,7 +16,7 @@ import com.aspose.AnyXmlBuilder;
 import com.aspose.ms.System.msArray;
 import com.aspose.StringUtil;
 import com.aspose.AnyXmlReader;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.words.ref.Ref;
 
@@ -189,7 +189,7 @@ import com.aspose.words.ref.Ref;
         AnyXmlReader xmlMapping = new AnyXmlReader("<?xml version='1.0' encoding='utf-8' standalone='yes'?>" +
                                                    "<map " + prefixMappings + "/>", null);
 
-        HashMap<String, String> result = new HashMap<String, String>();
+        LinkedHashMap<String, String> result = new LinkedHashMap<String, String>();
         xmlMapping.moveToElement();
 
         // Do not ignore xmlns prefix.

@@ -27,7 +27,7 @@ import com.aspose.IntList;
         reader.addAndPushContainer(new Table(reader.getDocument()));
 
         TablePr tablePr = new TablePr();
-        // WORDSNET-9225 This property should be 'true' by default.
+        // WORDSNET-9225. This property should be 'true' by default.
         tablePr.setAllowAutoFit(true);
 
         Table table = (Table)reader.getCurContainer();
@@ -126,7 +126,7 @@ import com.aspose.IntList;
                 DocxCustomXmlMarkupReader customXmlReader = DocxReaderFactory.createRowLevelCustomXmlReader(tablePr);
                 customXmlReader.read(reader);
 
-                // WORDSNET-18395 If a table contains an empty customXml element on row level, MS Word divides the table
+                // FIX 18395. If a table contains an empty customXml element on row level, MS Word divides the table
                 // into two ones and inserts a paragraph between.
                 if ((container == reader.getCurContainer()) && (childCount == container.getCount()))
                 {

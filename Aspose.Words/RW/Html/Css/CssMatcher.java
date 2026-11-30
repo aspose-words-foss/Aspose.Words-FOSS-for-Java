@@ -11,7 +11,7 @@ import com.aspose.ms.System.Collections.msArrayList;
 import com.aspose.Debug;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.ms.System.msString;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.words.ref.Ref;
 
 
@@ -164,8 +164,8 @@ class CssMatcher
     /// Key - Value of a CSS ID selector (normalized to lower case if needed).
     /// Value - list of CSS rules matched by that selector.
     /// </remarks>
-    private /*final*/ HashMap<String, ArrayList<CssDeclarationCollection>> mRulesDeclarationsMatchedByIdSelector =
-        new HashMap<String, ArrayList<CssDeclarationCollection>>();
+    private /*final*/ LinkedHashMap<String, ArrayList<CssDeclarationCollection>> mRulesDeclarationsMatchedByIdSelector =
+        new LinkedHashMap<String, ArrayList<CssDeclarationCollection>>();
 
     private /*final*/ /*CssDocumentMode*/int mDocumentMode;
 

@@ -6,26 +6,28 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the possible types used to indicate if a given mail merge field has been mapped to a column in the given external data source.
-/// </summary>
-/// <seealso cref="OdsoFieldMapData.Type"/>
+/**
+ * Specifies the possible types used to indicate if a given mail merge field has been mapped to a column in the given external data source.
+ *
+ * @see com.aspose.words.OdsoFieldMapData#getType()
+ * @see com.aspose.words.OdsoFieldMapData#setType(int)
+ */
 public /*enum*/ final class OdsoFieldMappingType
 {
     private OdsoFieldMappingType(){}
     
-    /// <summary>
-    /// Specifies that the mail merge field has been mapped to a column in the given external data source.
-    /// </summary>
+    /**
+     * Specifies that the mail merge field has been mapped to a column in the given external data source.
+     */
     public static final int COLUMN = 0;
-    /// <summary>
-    /// Specifies that the mail merge field has not been mapped to a column in the given external data source.
-    /// </summary>
+    /**
+     * Specifies that the mail merge field has not been mapped to a column in the given external data source.
+     */
     public static final int NULL = 1;
 
-    /// <summary>
-    /// Equals to <see cref="OdsoFieldMappingType.Null"/>.
-    /// </summary>
+    /**
+     * Equals to {@link com.aspose.words.OdsoFieldMappingType#NULL}.
+     */
     public static final int DEFAULT = NULL;
     
     /// <summary>

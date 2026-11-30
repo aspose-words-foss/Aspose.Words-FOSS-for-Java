@@ -5,7 +5,7 @@ package com.aspose.words;
 
 // ********* THIS FILE IS AUTO PORTED *********
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.words.ref.RefInt;
 
@@ -28,7 +28,7 @@ class CommentIdsRegenerator
         INodeWithAnnotationId nodeWithAnnotationId = (INodeWithAnnotationId)node;
 
         if (mClonedCommentIdMap == null)
-            mClonedCommentIdMap = new HashMap<Integer, Integer>();
+            mClonedCommentIdMap = new LinkedHashMap<Integer, Integer>();
 
         int newId = 0;
         RefInt referenceToNewId = new RefInt(newId);
@@ -50,6 +50,6 @@ class CommentIdsRegenerator
             nodeWithAnnotationId.setParentIdInternal(parentNewId);
     }
 
-    private HashMap<Integer, Integer> mClonedCommentIdMap;
+    private LinkedHashMap<Integer, Integer> mClonedCommentIdMap;
 }
 

@@ -12,16 +12,16 @@ import com.aspose.ConvertUtilCore;
 import com.aspose.MathUtil;
 
 
-/// <summary>
-/// Represents a table style.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-tables/">Working with Tables</a> documentation article.</para>
-/// </summary>
-/// <dev>
-/// It is interesting to note that all attribute collections in the style are not supposed
-/// to contain attributes that reference another style. E.g. TablePr of the style should not
-/// contain Istd of a table style. It is actually a good thing. The only problem is that we
-/// do not validate it and maybe reading from some formats could leave Istd in these collections.
-/// </dev>
+/**
+ * Represents a table style.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-tables/">
+ * Working with Tables
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource, IBorderAttrSource, IShadingAttrSource
 {
     /// <summary>
@@ -247,6 +247,10 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
 
     //>>>>>>>> #region  ICellAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*ICellAttrSource.*/getDirectCellAttr(int key)
     {
@@ -257,6 +261,10 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
         return mCellPr.get(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*ICellAttrSource.*/fetchCellAttr(int key)
     {
@@ -264,6 +272,10 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
         return (value != null) ? value : ((ICellAttrSource)this).fetchInheritedCellAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*ICellAttrSource.*/fetchInheritedCellAttr(int key)
     {
@@ -272,12 +284,20 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
         return (baseStyle != null) ? ((ICellAttrSource)baseStyle).fetchCellAttr(key) : CellPr.fetchDefaultAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ICellAttrSource.*/setCellAttr(int key, Object value)
     {
         mCellPr.setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ICellAttrSource.*/clearCellAttrs()
     {
@@ -288,6 +308,10 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
 
     //>>>>>>>> #region  IRowAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRowAttrSource.*/getDirectRowAttr(int key)
     {
@@ -298,6 +322,10 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
         return (value != null) ? value : mTablePr.get(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRowAttrSource.*/fetchRowAttr(int key)
     {
@@ -305,6 +333,10 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
         return (value != null) ? value : ((IRowAttrSource)this).fetchInheritedRowAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRowAttrSource.*/fetchInheritedRowAttr(int key)
     {
@@ -312,12 +344,20 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
         return (baseStyle != null) ? ((IRowAttrSource)baseStyle).fetchRowAttr(key) : TablePr.fetchDefaultAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRowAttrSource.*/setRowAttr(int key, Object value)
     {
         mTablePr.set(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRowAttrSource.*/clearRowAttrs()
     {
@@ -327,6 +367,10 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
         mTablePr.clear();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRowAttrSource.*/resetToDefaultAttrs()
     {
@@ -340,12 +384,20 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
 
     //>>>>>>>> #region  IBorderAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IBorderAttrSource.*/getDirectBorderAttr(int key)
     {
         return mTablePr.get(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IBorderAttrSource.*/fetchInheritedBorderAttr(int key)
     {
@@ -362,12 +414,20 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
         return TablePr.fetchDefaultAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IBorderAttrSource.*/setBorderAttr(int key, Object value)
     {
         mTablePr.setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public SortedList<Integer, Integer> /*IBorderAttrSource.*/getPossibleBorderKeys() { return TablePr.POSSIBLE_BORDER_KEYS; }
 
@@ -375,6 +435,10 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
 
     //>>>>>>>> #region  IShadingAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IShadingAttrSource.*/fetchInheritedShadingAttr(int key)
     {
@@ -393,22 +457,44 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
 
     //<<<<<<<< #endregion 
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether text in a table row is allowed to split across a page break.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <c>true</c>.
-    /// </remarks>
+    /**
+     * Gets a flag indicating whether text in a table row is allowed to split across a page break.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is {@code true}.
+     * </p>
+     *
+     * @return A flag indicating whether text in a table row is allowed to split across a page break.
+     */
     public boolean getAllowBreakAcrossPages() { return (/*boolean*/Boolean)((IRowAttrSource)this).fetchRowAttr(TableAttr.ALLOW_BREAK_ACROSS_PAGES); }
+    /**
+     * Sets a flag indicating whether text in a table row is allowed to split across a page break.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is {@code true}.
+     * </p>
+     *
+     * @param value A flag indicating whether text in a table row is allowed to split across a page break.
+     */
     public void setAllowBreakAcrossPages(boolean value)
     {
         mRowPr.setAttr(TableAttr.ALLOW_BREAK_ACROSS_PAGES, value);
         mTablePr.remove(TableAttr.ALLOW_BREAK_ACROSS_PAGES); // Word stores the attribute in trPr.
     }
 
-    /// <summary>
-    /// Gets the collection of default cell borders for the style.
-    /// </summary>
+    /**
+     * Gets the collection of default cell borders for the style.
+     *
+     * @return The collection of default cell borders for the style.
+     */
     public BorderCollection getBorders()
     {
         if (mBorders == null)
@@ -416,28 +502,56 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
         return mBorders;
     }
 
-    /// <summary>
-    /// Gets or sets the amount of space (in points) to add to the left of the contents of table cells.
-    /// </summary>
+    /**
+     * Gets the amount of space (in points) to add to the left of the contents of table cells.
+     *
+     * @return The amount of space (in points) to add to the left of the contents of table cells.
+     */
     public double getLeftPadding() { return fetchPadding(TableAttr.LEFT_PADDING, CellAttr.LEFT_PADDING); }
+    /**
+     * Sets the amount of space (in points) to add to the left of the contents of table cells.
+     *
+     * @param value The amount of space (in points) to add to the left of the contents of table cells.
+     */
     public void setLeftPadding(double value) { mTablePr.setAttr(TableAttr.LEFT_PADDING, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Gets or sets the amount of space (in points) to add to the right of the contents of table cells.
-    /// </summary>
+    /**
+     * Gets the amount of space (in points) to add to the right of the contents of table cells.
+     *
+     * @return The amount of space (in points) to add to the right of the contents of table cells.
+     */
     public double getRightPadding() { return fetchPadding(TableAttr.RIGHT_PADDING, CellAttr.RIGHT_PADDING); }
+    /**
+     * Sets the amount of space (in points) to add to the right of the contents of table cells.
+     *
+     * @param value The amount of space (in points) to add to the right of the contents of table cells.
+     */
     public void setRightPadding(double value) { mTablePr.setAttr(TableAttr.RIGHT_PADDING, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Gets or sets the amount of space (in points) to add above the contents of table cells.
-    /// </summary>
+    /**
+     * Gets the amount of space (in points) to add above the contents of table cells.
+     *
+     * @return The amount of space (in points) to add above the contents of table cells.
+     */
     public double getTopPadding() { return fetchPadding(TableAttr.TOP_PADDING, CellAttr.TOP_PADDING); }
+    /**
+     * Sets the amount of space (in points) to add above the contents of table cells.
+     *
+     * @param value The amount of space (in points) to add above the contents of table cells.
+     */
     public void setTopPadding(double value) { mTablePr.setAttr(TableAttr.TOP_PADDING, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Gets or sets the amount of space (in points) to add below the contents of table cells.
-    /// </summary>
+    /**
+     * Gets the amount of space (in points) to add below the contents of table cells.
+     *
+     * @return The amount of space (in points) to add below the contents of table cells.
+     */
     public double getBottomPadding() { return fetchPadding(TableAttr.BOTTOM_PADDING, CellAttr.BOTTOM_PADDING); }
+    /**
+     * Sets the amount of space (in points) to add below the contents of table cells.
+     *
+     * @param value The amount of space (in points) to add below the contents of table cells.
+     */
     public void setBottomPadding(double value) { mTablePr.setAttr(TableAttr.BOTTOM_PADDING, ConvertUtilCore.pointToTwip(value)); }
 
     // WORDSJAVA-2491 check both the Table and Cell attributes to find Paddings.
@@ -449,13 +563,33 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
             return ConvertUtilCore.twipToPoint((/*int*/Integer)((ICellAttrSource)this).fetchCellAttr(cellPaddingAttr));
     }
 
-    /// <summary>
-    /// Specifies the alignment for the table style.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="TableAlignment.Left"/>.
-    /// </remarks>
+    /**
+     * Specifies the alignment for the table style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is {@link com.aspose.words.TableAlignment#LEFT}.
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.TableAlignment} constants.
+     */
     public /*TableAlignment*/int getAlignment() { return (/*TableAlignment*/Integer)((IRowAttrSource)this).fetchRowAttr(TableAttr.ALIGNMENT); }
+    /**
+     * Specifies the alignment for the table style.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is {@link com.aspose.words.TableAlignment#LEFT}.
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.TableAlignment} constants.
+     */
     public void setAlignment(/*TableAlignment*/int value)
     {
         // Word stores the attribute in tblPr and trPr.
@@ -463,14 +597,21 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
         mTablePr.setAttr(TableAttr.ALIGNMENT, value);
     }
 
-    /// <summary>
-    /// Gets or sets the amount of space (in points) between the cells.
-    /// </summary>
+    /**
+     * Gets the amount of space (in points) between the cells.
+     *
+     * @return The amount of space (in points) between the cells.
+     */
     public double getCellSpacing()
     {
         PreferredWidth cellSpacing = (PreferredWidth)((IRowAttrSource)this).fetchRowAttr(TableAttr.CELL_SPACING);
         return ConvertUtilCore.twipToPoint(cellSpacing.getValueRaw());
     }
+    /**
+     * Sets the amount of space (in points) between the cells.
+     *
+     * @param value The amount of space (in points) between the cells.
+     */
     public void setCellSpacing(double value)
     {
         // Word stores the attribute in tblPr and trPr.
@@ -478,19 +619,28 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
         mTablePr.setAttr(TableAttr.CELL_SPACING, PreferredWidth.fromPointsSafe(value));
     }
 
-    /// <summary>
-    /// Gets or sets the value that represents the left indent of a table.
-    /// </summary>
+    /**
+     * Gets the value that represents the left indent of a table.
+     *
+     * @return The value that represents the left indent of a table.
+     */
     public double getLeftIndent() { return ConvertUtilCore.twipToPoint((/*int*/Integer)((IRowAttrSource)this).fetchRowAttr(TableAttr.LEFT_INDENT)); }
+    /**
+     * Sets the value that represents the left indent of a table.
+     *
+     * @param value The value that represents the left indent of a table.
+     */
     public void setLeftIndent(double value)
     {
         mTablePr.setAttr(TableAttr.LEFT_INDENT, ConvertUtilCore.pointToTwip(value));
         mRowPr.remove(TableAttr.LEFT_INDENT); // Word stores the attribute in tblPr.
     }
 
-    /// <summary>
-    /// Gets a <see cref="Words.Shading"/> object that refers to the shading formatting for table cells.
-    /// </summary>
+    /**
+     * Gets a {@link com.aspose.words.Shading} object that refers to the shading formatting for table cells.
+     *
+     * @return A {@link com.aspose.words.Shading} object that refers to the shading formatting for table cells.
+     */
     public Shading getShading()
     {
         Shading shading = (Shading)mCellPr.get(CellAttr.SHADING);
@@ -504,43 +654,74 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
         return shading;
     }
 
-    /// <summary>
-    /// Specifies the vertical alignment for the cells.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="CellVerticalAlignment.Top"/>.
-    /// </remarks>
-    /// <dev>
-    /// AM. We copy Word VBA here and do not expose CellFormat object.
-    /// I think the reason is that CellFormat contains properties such as VerticalMerge which is not applicable
-    /// to table style.
-    /// </dev>
+    /**
+     * Specifies the vertical alignment for the cells.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is {@link com.aspose.words.CellVerticalAlignment#TOP}.
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.CellVerticalAlignment} constants.
+     */
     public /*CellVerticalAlignment*/int getVerticalAlignment() { return (/*CellVerticalAlignment*/Integer)((ICellAttrSource)this).fetchCellAttr(CellAttr.VERTICAL_ALIGNMENT); }
+    /**
+     * Specifies the vertical alignment for the cells.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is {@link com.aspose.words.CellVerticalAlignment#TOP}.
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.CellVerticalAlignment} constants.
+     */
     public void setVerticalAlignment(/*CellVerticalAlignment*/int value) { mCellPr.setAttr(CellAttr.VERTICAL_ALIGNMENT, value); }
 
-    /// <summary>
-    /// Gets or sets a number of rows to include in the banding when the style specifies odd/even row banding.
-    /// </summary>
+    /**
+     * Gets a number of rows to include in the banding when the style specifies odd/even row banding.
+     *
+     * @return A number of rows to include in the banding when the style specifies odd/even row banding.
+     */
     public int getRowStripe() { return (/*int*/Integer)((IRowAttrSource)this).fetchRowAttr(TableAttr.STYLE_ROW_BAND_SIZE); }
+    /**
+     * Sets a number of rows to include in the banding when the style specifies odd/even row banding.
+     *
+     * @param value A number of rows to include in the banding when the style specifies odd/even row banding.
+     */
     public void setRowStripe(int value)
     {
         mTablePr.setAttr(TableAttr.STYLE_ROW_BAND_SIZE, value);
         mRowPr.remove(TableAttr.STYLE_ROW_BAND_SIZE); // Word stores the attribute in tblPr.
     }
 
-    /// <summary>
-    /// Gets or sets a number of columns to include in the banding when the style specifies odd/even columns banding.
-    /// </summary>
+    /**
+     * Gets a number of columns to include in the banding when the style specifies odd/even columns banding.
+     *
+     * @return A number of columns to include in the banding when the style specifies odd/even columns banding.
+     */
     public int getColumnStripe() { return (/*int*/Integer)((IRowAttrSource)this).fetchRowAttr(TableAttr.STYLE_COL_BAND_SIZE); }
+    /**
+     * Sets a number of columns to include in the banding when the style specifies odd/even columns banding.
+     *
+     * @param value A number of columns to include in the banding when the style specifies odd/even columns banding.
+     */
     public void setColumnStripe(int value)
     {
         mTablePr.setAttr(TableAttr.STYLE_COL_BAND_SIZE, value);
         mRowPr.remove(TableAttr.STYLE_COL_BAND_SIZE); // Word stores the attribute in tblPr.
     }
 
-    /// <summary>
-    /// Collection of conditional styles that may be defined for this table style.
-    /// </summary>
+    /**
+     * Collection of conditional styles that may be defined for this table style.
+     *
+     * @return The corresponding {@link com.aspose.words.ConditionalStyleCollection} value.
+     */
     public ConditionalStyleCollection getConditionalStyles()
     {
         if (mConditionalStyles == null)
@@ -733,7 +914,7 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
         int colBandSize = (getTablePr().getStyleColBandSize() > 0) ? getTablePr().getStyleColBandSize() : 1;
 
         // Table has first row/column only if table style specifies conditional formatting for the first row.
-        // WORDSNET-20751, 21796. MS Word excludes rows marked as repeated on every new page (hasHeadingRow) from banding
+        // FIX 20751, 21796. MS Word excludes rows marked as repeated on every new page (hasHeadingRow) from banding
         // regardless of whether the First Row conditional style is enabled or not. Do the same.
         boolean hasFirstRow = (isApplyFirstRow || hasHeadingRow) &&
             getConditionalStyles().containsTableStyleOverride(TableStyleOverrideType.FIRST_ROW);
@@ -743,7 +924,7 @@ public class TableStyle extends Style implements ICellAttrSource, IRowAttrSource
         boolean isOddRowBand = false, isOddColBand = false;
         /*TableStyleOverrideType*/int conditionalStyleType = conditionalStyle.getOverrideType();
 
-        // WORDSNET-15746 Skip calculation of indexes of row and cell to avoid affect to performance.
+        // FIX 15746 - Skip calculation of indexes of row and cell to avoid affect to performance.
         switch (conditionalStyleType)
         {
             case TableStyleOverrideType.ODD_ROW_BANDING:

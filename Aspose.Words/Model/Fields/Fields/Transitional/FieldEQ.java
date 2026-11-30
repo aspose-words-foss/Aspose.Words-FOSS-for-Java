@@ -21,18 +21,23 @@ import com.aspose.ms.System.Text.RegularExpressions.RegexOptions;
 import com.aspose.ms.System.IDisposable;
 
 
-/// <summary>
-/// Implements the EQ field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
+/**
+ * Implements the EQ field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class FieldEQ extends Field
 {
-    /// <summary>
-    /// Returns Office Math object corresponded to the EQ field.
-    /// </summary>
-    /// <returns>
-    /// Returns <c>null</c> if field code is empty or invalid, otherwise an <see cref="OfficeMath"/> instance.
-    /// </returns>
+    /**
+     * Returns Office Math object corresponded to the EQ field.
+     *
+     * @return Returns {@code null} if field code is empty or invalid, otherwise an {@link com.aspose.words.OfficeMath} instance.
+     */
     public OfficeMath asOfficeMath() throws Exception
     {
         return ms.as(eqFieldCodeToOfficeMath(), OfficeMath.class);
@@ -995,7 +1000,7 @@ public class FieldEQ extends Field
                     processNodeRange(builder, fakeResult);
                     break;
                 case FieldType.FIELD_EQUATION:
-                    // WORDSNET-22098 Append any nested EQ field codes recursively and then convert them to OfficeMath as single field code.
+                    // WORDSNET-22098: Append any nested EQ field codes recursively and then convert them to OfficeMath as single field code.
                     builder.appendInternal(parse(fieldStart.getField()));
                     break;
                 default:

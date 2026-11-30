@@ -10,10 +10,16 @@ import java.util.Iterator;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// Represents a collection of <see cref="VbaReference"/> objects.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-vba-macros/">Working with VBA Macros</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents a collection of {@link com.aspose.words.VbaReference} objects.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-vba-macros/">
+ * Working with VBA Macros
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public final class VbaReferenceCollection implements Iterable<VbaReference>
 {
     /// <summary>
@@ -24,18 +30,18 @@ public final class VbaReferenceCollection implements Iterable<VbaReference>
         mVbaProject = vbaProject;
     }
 
-    /// <summary>
-    /// Removes the first occurrence of a specified <see cref="VbaReference"/> item from the collection. 
-    /// </summary>
+    /**
+     * Removes the first occurrence of a specified {@link com.aspose.words.VbaReference} item from the collection.
+     */
     public void remove(VbaReference item)
     {
         mReferences.remove(item);
         mVbaProject.markModified();
     }
 
-    /// <summary>
-    /// Removes the <see cref="VbaReference"/> element at the specified index of the collection.
-    /// </summary>
+    /**
+     * Removes the {@link com.aspose.words.VbaReference} element at the specified index of the collection.
+     */
     public void removeAt(int index)
     {
         mReferences.remove(index);
@@ -64,6 +70,10 @@ public final class VbaReferenceCollection implements Iterable<VbaReference>
         return lhs;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Iterator<VbaReference> /*IEnumerable<VbaReference>.*/iterator()
     {
@@ -73,15 +83,19 @@ public final class VbaReferenceCollection implements Iterable<VbaReference>
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    /// <summary>
-    /// Returns the number of VBA references in the collection.
-    /// </summary>
+    /**
+     * Returns the number of VBA references in the collection.
+     *
+     * @return The number of VBA references in the collection.
+     */
     public int getCount() { return mReferences.size(); }
 
-    /// <summary>
-    /// Gets <see cref="VbaReference"/> object at the specified index.
-    /// </summary>
-    /// <param name="index">The zero-based index of the reference to get.</param>
+    /**
+     * Gets {@link com.aspose.words.VbaReference} object at the specified index.
+     *
+     * @param index The zero-based index of the reference to get.
+     * @return {@link com.aspose.words.VbaReference} object at the specified index.
+     */
     public VbaReference get(int index) { return mReferences.get(index); }
 
     private /*final*/ ArrayList<VbaReference> mReferences = new ArrayList<VbaReference>();

@@ -2019,7 +2019,7 @@ public class TestExportMarkdown extends TestMarkdownBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-20165
+    /// Relates to WORDSNET-20165.
     /// Tests that leading whitespace characters does not wrap into InlineCode delimiters
     /// when they are already formatted as InlineCode.
     /// </summary>
@@ -2043,7 +2043,7 @@ public class TestExportMarkdown extends TestMarkdownBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-20165
+    /// Relates to WORDSNET-20165.
     /// Tests that leading whitespace characters formatted as InlineCode
     /// with more than one delimiter is exported correctly.
     /// </summary>
@@ -2058,7 +2058,7 @@ public class TestExportMarkdown extends TestMarkdownBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-20165
+    /// Relates to WORDSNET-20165.
     /// Tests that emphases in the middle of the text are moved correctly out of whitespace characters
     /// to make a correct flanking type.
     /// </summary>
@@ -2075,7 +2075,7 @@ public class TestExportMarkdown extends TestMarkdownBase
 
 
     /// <summary>
-    /// Relates to WORDSNET-20165
+    /// Relates to WORDSNET-20165.
     /// Tests that if character of text is InlineCode delimiter and it is adjacent to InlineCode delimiters,
     /// then this character should be escaped with space.
     /// </summary>
@@ -2108,7 +2108,7 @@ public class TestExportMarkdown extends TestMarkdownBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-20393
+    /// Relates to WORDSNET-20393.
     /// Tests complex tables nesting.
     /// </summary>
     @Test
@@ -2288,7 +2288,7 @@ public class TestExportMarkdown extends TestMarkdownBase
     }
 
     /// <summary>
-    /// Related to WORDSNET-20879
+    /// Related to WORDSNET-20879.
     /// Checks for an exception when saving a stream without the specified ImagesFolder.
     /// </summary>
     @Test
@@ -2521,7 +2521,7 @@ public class TestExportMarkdown extends TestMarkdownBase
 
 
     /// <summary>
-    /// Relates to WORDSNET-24968
+    /// Relates to WORDSNET-24968.
     /// Tests the export of superscript and subscript emphasis.
     /// </summary>
     @Test

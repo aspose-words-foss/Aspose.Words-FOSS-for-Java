@@ -6,46 +6,43 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies relatively to what the height of a shape or a text frame is calculated vertically.
-/// </summary>
-/// <seealso cref="ShapeBase.RelativeVerticalSize"/>
-/// <dev>
-/// Do not renumber. The values are taken from the RTF specification.
-/// </dev>
+/**
+ * Specifies relatively to what the height of a shape or a text frame is calculated vertically.
+ *
+ * @see com.aspose.words.ShapeBase#getRelativeVerticalSize()
+ * @see com.aspose.words.ShapeBase#setRelativeVerticalSize(int)
+ */
 public /*enum*/ final class RelativeVerticalSize
 {
     private RelativeVerticalSize(){}
     
-    /// <summary>
-    /// Specifies that the height is calculated relatively to the space between the top and the bottom margins.
-    /// </summary>
+    /**
+     * Specifies that the height is calculated relatively to the space between the top and the bottom margins.
+     */
     public static final int MARGIN = 0;
-    /// <summary>
-    /// Specifies that the height is calculated relatively to the page height.
-    /// </summary>
+    /**
+     * Specifies that the height is calculated relatively to the page height.
+     */
     public static final int PAGE = 1;
-    /// <summary>
-    /// Specifies that the height is calculated relatively to the top margin area size.
-    /// </summary>
+    /**
+     * Specifies that the height is calculated relatively to the top margin area size.
+     */
     public static final int TOP_MARGIN = 2;
-    /// <summary>
-    /// Specifies that the height is calculated relatively to the bottom margin area size.
-    /// </summary>
+    /**
+     * Specifies that the height is calculated relatively to the bottom margin area size.
+     */
     public static final int BOTTOM_MARGIN = 3;
-    /// <summary>
-    /// Specifies that the height is calculated relatively to the inside margin area size,
-    /// to the top margin area size for odd pages and to the bottom margin area size for even pages.
-    /// </summary>
+    /**
+     * Specifies that the height is calculated relatively to the inside margin area size, to the top margin area size for odd pages and to the bottom margin area size for even pages.
+     */
     public static final int INNER_MARGIN = 4;
-    /// <summary>
-    /// Specifies that the height is calculated relatively to the outside margin area size,
-    /// to the bottom margin area size for odd pages and to the top margin area size for even pages.
-    /// </summary>
+    /**
+     * Specifies that the height is calculated relatively to the outside margin area size, to the bottom margin area size for odd pages and to the top margin area size for even pages.
+     */
     public static final int OUTER_MARGIN = 5;
-    /// <summary>
-    /// Default value is <see cref="Margin"/>.
-    /// </summary>
+    /**
+     * Default value is {@link com.aspose.words.RelativeVerticalSize#MARGIN}.
+     */
     public static final int DEFAULT = PAGE;
     
     /// <summary>

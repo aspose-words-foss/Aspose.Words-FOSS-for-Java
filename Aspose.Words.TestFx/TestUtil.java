@@ -1114,7 +1114,7 @@ public /*static*/ class TestUtil
     /// <summary>
     /// Opens specified document and checks warning <see cref="WarningStrings.ViolationI4I"/> is issued.
     /// </summary>
-    /// <remarks>WORDSNET-10749 Violation of i4i's patent #5,787,449. Custom xml will no longer be supported.</remarks>
+    /// <remarks>FIX 10749. Violation of i4i's patent #5,787,449. Custom xml will no longer be supported.</remarks>
     public static Document openAndVerifyCustomXmlWarning(String fileName) throws Exception
     {
         LoadOptions lo = new LoadOptions();
@@ -1132,7 +1132,7 @@ public /*static*/ class TestUtil
     /// <summary>
     /// Opens specified document and checks warning <see cref="WarningStrings.ViolationI4I"/> is issued.
     /// </summary>
-    /// <remarks>WORDSNET-10749 Violation of i4i's patent #5,787,449. Custom xml will no longer be supported.</remarks>
+    /// <remarks>FIX 10749. Violation of i4i's patent #5,787,449. Custom xml will no longer be supported.</remarks>
     public static Document openAndVerifyCustomXmlWarning(String fileNameWithoutExtension, /*LoadFormat*/int lf) throws Exception
     {
         String fileName = buildSrcFileName(fileNameWithoutExtension, lf);

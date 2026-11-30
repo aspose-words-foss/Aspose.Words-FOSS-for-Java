@@ -161,7 +161,7 @@ public class TestRegex
     }
 
     /// <summary>
-    /// WORDSJAVA-1422
+    /// WORDSJAVA-1422.
     /// Tests if Java can handle not escaped {} in case they are not repetition expression.
     /// </summary>
     @Test (dataProvider = "testRepetitionDataProvider")

@@ -6,105 +6,111 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the theme colors for document themes.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-styles-and-themes/">Working with Styles and Themes</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// The specified theme color is a reference to one of the predefined theme colors, located in the
-/// document's Theme part, which allows color information to be set centrally in the document.
-/// </remarks>
-/// <dev>
-/// The Color Scheme Color elements appear in a sequence.
-/// See also https://docs.microsoft.com/en-us/office/vba/api/word.wdthemecolorindex
-/// </dev>
+/**
+ * Specifies the theme colors for document themes.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-styles-and-themes/">
+ * Working with Styles and Themes
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * The specified theme color is a reference to one of the predefined theme colors, located in the document's Theme part, which allows color information to be set centrally in the document.
+ * </p>
+ */
 public /*enum*/ final class ThemeColor
 {
     private ThemeColor(){}
     
-    /// <summary>
-    /// No color.
-    /// </summary>
+    /**
+     * No color.
+     */
     public static final int NONE = -1;
 
-    /// <summary>
-    /// Dark main color 1.
-    /// </summary>
+    /**
+     * Dark main color 1.
+     */
     public static final int DARK_1 = 0;
 
-    /// <summary>
-    /// Light main color 1.
-    /// </summary>
+    /**
+     * Light main color 1.
+     */
     public static final int LIGHT_1 = 1;
 
-    /// <summary>
-    /// Dark main color 2.
-    /// </summary>
+    /**
+     * Dark main color 2.
+     */
     public static final int DARK_2 = 2;
 
-    /// <summary>
-    /// Light main color 2.
-    /// </summary>
+    /**
+     * Light main color 2.
+     */
     public static final int LIGHT_2 = 3;
 
-    /// <summary>
-    /// Accent color 1.
-    /// </summary>
+    /**
+     * Accent color 1.
+     */
     public static final int ACCENT_1 = 4;
 
-    /// <summary>
-    /// Accent color 2.
-    /// </summary>
+    /**
+     * Accent color 2.
+     */
     public static final int ACCENT_2 = 5;
 
-    /// <summary>
-    /// Accent color 3.
-    /// </summary>
+    /**
+     * Accent color 3.
+     */
     public static final int ACCENT_3 = 6;
 
-    /// <summary>
-    /// Accent color 4.
-    /// </summary>
+    /**
+     * Accent color 4.
+     */
     public static final int ACCENT_4 = 7;
 
-    /// <summary>
-    /// Accent color 5.
-    /// </summary>
+    /**
+     * Accent color 5.
+     */
     public static final int ACCENT_5 = 8;
 
-    /// <summary>
-    /// Accent color 6.
-    /// </summary>
+    /**
+     * Accent color 6.
+     */
     public static final int ACCENT_6 = 9;
 
-    /// <summary>
-    /// Hyperlink color.
-    /// </summary>
+    /**
+     * Hyperlink color.
+     */
     public static final int HYPERLINK = 10;
 
-    /// <summary>
-    /// Followed hyperlink color.
-    /// </summary>
+    /**
+     * Followed hyperlink color.
+     */
     public static final int FOLLOWED_HYPERLINK = 11;
 
-    /// <summary>
-    /// Text color 1.
-    /// </summary>
+    /**
+     * Text color 1.
+     */
     public static final int TEXT_1 = 12;
 
-    /// <summary>
-    /// Text color 2.
-    /// </summary>
+    /**
+     * Text color 2.
+     */
     public static final int TEXT_2 = 13;
 
-    /// <summary>
-    /// Background color 1.
-    /// </summary>
+    /**
+     * Background color 1.
+     */
     public static final int BACKGROUND_1 = 14;
 
-    /// <summary>
-    /// Background color 2.
-    /// </summary>
+    /**
+     * Background color 2.
+     */
     public static final int BACKGROUND_2 = 15;
     
     /// <summary>

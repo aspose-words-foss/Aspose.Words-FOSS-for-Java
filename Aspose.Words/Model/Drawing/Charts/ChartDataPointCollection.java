@@ -14,10 +14,16 @@ import com.aspose.ms.System.Collections.msArrayList;
 import java.util.Collections;
 
 
-/// <summary>
-/// Represents collection of a <see cref="ChartDataPoint"/>.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents collection of a {@link com.aspose.words.ChartDataPoint}.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ChartDataPointCollection implements Iterable<ChartDataPoint>
 {
     ChartDataPointCollection(ChartSeries series)
@@ -25,9 +31,11 @@ public class ChartDataPointCollection implements Iterable<ChartDataPoint>
         mSeries = series;
     }
 
-    /// <summary>
-    /// Returns <see cref="ChartDataPoint"/> for the specified index.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.ChartDataPoint} for the specified index.
+     *
+     * @return {@link com.aspose.words.ChartDataPoint} for the specified index.
+     */
     public ChartDataPoint get(int index)
     {
         return materializeItem(index);
@@ -49,9 +57,9 @@ public class ChartDataPointCollection implements Iterable<ChartDataPoint>
         return lhs;
     }
 
-    /// <summary>
-    /// Returns an enumerator object.
-    /// </summary>
+    /**
+     * Returns an enumerator object.
+     */
     public Iterator<ChartDataPoint> iterator()
     {
         return new Enumerator(this);
@@ -63,9 +71,9 @@ public class ChartDataPointCollection implements Iterable<ChartDataPoint>
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    /// <summary>
-    /// Clears format of all <see cref="ChartDataPoint"/> in this collection.
-    /// </summary>
+    /**
+     * Clears format of all {@link com.aspose.words.ChartDataPoint} in this collection.
+     */
     public void clearFormat()
     {
         // Do not clear the collection: let's keep currently stored data point objects.
@@ -73,18 +81,18 @@ public class ChartDataPointCollection implements Iterable<ChartDataPoint>
             point.clearFormat();
     }
 
-    /// <summary>
-    /// Gets a flag indicating whether the data point at the specified index has default format.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether the data point at the specified index has default format.
+     */
     public boolean hasDefaultFormat(int dataPointIndex)
     {
         ChartDataPoint point = mDataPoints.get(dataPointIndex);
         return (point == null) || !point.hasNonDefaultFormatting();
     }
 
-    /// <summary>
-    /// Copies format from the source data point to the destination data point.
-    /// </summary>
+    /**
+     * Copies format from the source data point to the destination data point.
+     */
     public void copyFormat(int sourceIndex, int destinationIndex)
     {
         // The upper bounds of the indexes are currently not checked because we cannot calculate data point count
@@ -224,9 +232,11 @@ public class ChartDataPointCollection implements Iterable<ChartDataPoint>
         return list;
     }
 
-    /// <summary>
-    /// Returns the number of <see cref="ChartDataPoint"/> in this collection.
-    /// </summary>
+    /**
+     * Returns the number of {@link com.aspose.words.ChartDataPoint} in this collection.
+     *
+     * @return The number of {@link com.aspose.words.ChartDataPoint} in this collection.
+     */
     public int getCount()
     {
         ChartSeriesHelper helper = new ChartSeriesHelper(mSeries);

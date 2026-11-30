@@ -7,13 +7,24 @@ package com.aspose.words;
 
 import com.aspose.ms.java.collections.StringSwitchMap;
 
-/// <summary>
-/// Implements the BARCODE field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Inserts a postal barcode in a machine-readable form of address used by the U.S. Postal Service.
-/// </remarks>
+/**
+ * Implements the BARCODE field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Inserts a postal barcode in a machine-readable form of address used by the U.S. Postal Service.
+ * </p>
+ */
 public class FieldBarcode extends Field implements IFieldCodeTokenInfoProvider
 {
     private BarcodeParameters getBarcodeParameters()
@@ -31,30 +42,62 @@ public class FieldBarcode extends Field implements IFieldCodeTokenInfoProvider
         return FieldBarcodeUtil.getFakeResult(getType(), fetchDocument(), getBarcodeParameters());
     }
 
-    /// <summary>
-    /// Gets or sets the postal address used for generating a barcode or the name of the bookmark that refers to it.
-    /// </summary>
+    /**
+     * Gets the postal address used for generating a barcode or the name of the bookmark that refers to it.
+     *
+     * @return The postal address used for generating a barcode or the name of the bookmark that refers to it.
+     */
     public String getPostalAddress() { return getFieldCodeCache().getArgumentAsString(POSTAL_ADDRESS_ARGUMENT_INDEX); }
+    /**
+     * Sets the postal address used for generating a barcode or the name of the bookmark that refers to it.
+     *
+     * @param value The postal address used for generating a barcode or the name of the bookmark that refers to it.
+     */
     public void setPostalAddress(String value) throws Exception { getFieldCodeCache().setArgument(POSTAL_ADDRESS_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets whether <see cref="PostalAddress"/> is the name of a bookmark.
-    /// </summary>
+    /**
+     * Gets whether {@link com.aspose.words.FieldBarcode#getPostalAddress()} / {@link com.aspose.words.FieldBarcode#setPostalAddress(java.lang.String)} is the name of a bookmark.
+     *
+     * @return Whether {@link com.aspose.words.FieldBarcode#getPostalAddress()} / {@link com.aspose.words.FieldBarcode#setPostalAddress(java.lang.String)} is the name of a bookmark.
+     */
     public boolean isBookmark() { return getFieldCodeCache().hasSwitch(IS_BOOKMARK_SWITCH); }
+    /**
+     * Sets whether {@link com.aspose.words.FieldBarcode#getPostalAddress()} / {@link com.aspose.words.FieldBarcode#setPostalAddress(java.lang.String)} is the name of a bookmark.
+     *
+     * @param value Whether {@link com.aspose.words.FieldBarcode#getPostalAddress()} / {@link com.aspose.words.FieldBarcode#setPostalAddress(java.lang.String)} is the name of a bookmark.
+     */
     public void isBookmark(boolean value) throws Exception { getFieldCodeCache().setSwitch(IS_BOOKMARK_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the type of a Facing Identification Mark (FIM) to insert.
-    /// </summary>
+    /**
+     * Gets the type of a Facing Identification Mark (FIM) to insert.
+     *
+     * @return The type of a Facing Identification Mark (FIM) to insert.
+     */
     public String getFacingIdentificationMark() { return getFieldCodeCache().getSwitchArgumentAsString(FACING_IDENTIFICATION_MARK_SWITCH); }
+    /**
+     * Sets the type of a Facing Identification Mark (FIM) to insert.
+     *
+     * @param value The type of a Facing Identification Mark (FIM) to insert.
+     */
     public void setFacingIdentificationMark(String value) throws Exception { getFieldCodeCache().setSwitch(FACING_IDENTIFICATION_MARK_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether <see cref="PostalAddress"/> is a U.S. postal address.
-    /// </summary>
+    /**
+     * Gets whether {@link com.aspose.words.FieldBarcode#getPostalAddress()} / {@link com.aspose.words.FieldBarcode#setPostalAddress(java.lang.String)} is a U.S. postal address.
+     *
+     * @return Whether {@link com.aspose.words.FieldBarcode#getPostalAddress()} / {@link com.aspose.words.FieldBarcode#setPostalAddress(java.lang.String)} is a U.S.
+     */
     public boolean isUSPostalAddress() { return getFieldCodeCache().hasSwitch(IS_US_POSTAL_ADDRESS_SWITCH); }
+    /**
+     * Sets whether {@link com.aspose.words.FieldBarcode#getPostalAddress()} / {@link com.aspose.words.FieldBarcode#setPostalAddress(java.lang.String)} is a U.S. postal address.
+     *
+     * @param value Whether {@link com.aspose.words.FieldBarcode#getPostalAddress()} / {@link com.aspose.words.FieldBarcode#setPostalAddress(java.lang.String)} is a U.S.
+     */
     public void isUSPostalAddress(boolean value) throws Exception { getFieldCodeCache().setSwitch(IS_US_POSTAL_ADDRESS_SWITCH, value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

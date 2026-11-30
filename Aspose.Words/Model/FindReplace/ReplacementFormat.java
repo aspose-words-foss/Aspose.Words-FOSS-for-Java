@@ -6,26 +6,26 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the replacement format. 
-/// </summary>
+/**
+ * Specifies the replacement format.
+ */
 public /*enum*/ final class ReplacementFormat
 {
     private ReplacementFormat(){}
     
-    /// <summary>
-    /// Replacement is treated as simple text.
-    /// </summary>
+    /**
+     * Replacement is treated as simple text.
+     */
     public static final int TEXT = 0;
 
-    /// <summary>
-    /// Replacement is interpreted as Markdown text.
-    /// </summary>
+    /**
+     * Replacement is interpreted as Markdown text.
+     */
     public static final int MARKDOWN = 1;
 
-    /// <summary>
-    /// Replacement is interpreted as Html formatted string.
-    /// </summary>
+    /**
+     * Replacement is interpreted as Html formatted string.
+     */
     public static final int HTML = 2;
     
     /// <summary>

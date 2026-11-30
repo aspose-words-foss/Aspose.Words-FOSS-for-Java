@@ -6,60 +6,41 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the type of the footnote/endnote separator.
-/// </summary>
+/**
+ * Specifies the type of the footnote/endnote separator.
+ */
 public /*enum*/ final class FootnoteSeparatorType
 {
     private FootnoteSeparatorType(){}
     
-    /// <summary>
-    /// Separator between main text and footnote text.
-    /// </summary>
-    /// <dev>
-    /// In Word 2003 files this is \x03\r
-    /// Do not renumber! Values below are used by DOC import/export.
-    /// </dev>
+    /**
+     * Separator between main text and footnote text.
+     */
     public static final int FOOTNOTE_SEPARATOR = 0;
 
-    /// <summary>
-    /// Printed above footnote text on a page when the text must be continued from a previous page.
-    /// </summary>
-    /// <dev>
-    /// Usually \x04\r
-    /// </dev>
+    /**
+     * Printed above footnote text on a page when the text must be continued from a previous page.
+     */
     public static final int FOOTNOTE_CONTINUATION_SEPARATOR = 1;
 
-    /// <summary>
-    /// Printed below footnote text on a page when footnote text must be continued on a succeeding page.
-    /// </summary>
-    /// <dev>
-    /// Usually empty.
-    /// </dev>
+    /**
+     * Printed below footnote text on a page when footnote text must be continued on a succeeding page.
+     */
     public static final int FOOTNOTE_CONTINUATION_NOTICE = 2;
 
-    /// <summary>
-    /// Separator between main text and endnote text.
-    /// </summary>
-    /// <dev>
-    /// Usually \x03\r
-    /// </dev>
+    /**
+     * Separator between main text and endnote text.
+     */
     public static final int ENDNOTE_SEPARATOR = 3;
 
-    /// <summary>
-    /// Printed above endnote text on a page when the text must be continued from a previous page.
-    /// </summary>
-    /// <dev>
-    /// Usually \x04\r
-    /// </dev>
+    /**
+     * Printed above endnote text on a page when the text must be continued from a previous page.
+     */
     public static final int ENDNOTE_CONTINUATION_SEPARATOR = 4;
 
-    /// <summary>
-    /// Printed below endnote text on a page when endnote text must be continued on a succeeding page.
-    /// </summary>
-    /// <dev>
-    /// Usually empty.
-    /// </dev>
+    /**
+     * Printed below endnote text on a page when endnote text must be continued on a succeeding page.
+     */
     public static final int ENDNOTE_CONTINUATION_NOTICE = 5;
     
     /// <summary>

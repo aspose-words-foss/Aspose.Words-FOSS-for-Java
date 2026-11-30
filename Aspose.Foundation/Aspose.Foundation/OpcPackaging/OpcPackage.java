@@ -244,7 +244,7 @@ public class OpcPackage extends OpcPackageBase
     /// </summary>
     private StringToStringDictionary readContentTypes() throws Exception
     {
-        // WORDSNET-15883 and 17236. Content type has to be detected case insensitively.
+        // FIX 15883 and 17236. Content type has to be detected case insensitively.
         StringToStringDictionary contentTypes = new StringToStringDictionary(false);
 
         OpcPackagePart part = fetchPartByName(CONTENT_TYPES_PART_NAME);
@@ -357,7 +357,7 @@ public class OpcPackage extends OpcPackageBase
 
     private static String zipNameToPartName(String zipName)
     {
-        // WORDSNET-6582 The problem occurred because paths to parts are separated by back-slash.
+        // FIX 6582 - The problem occurred because paths to parts are separated by back-slash.
         // Fixed by replacing back-slash with slash during loading OPC package.
         return "/" + zipName.replace("\\", "/");
     }

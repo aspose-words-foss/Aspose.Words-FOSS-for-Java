@@ -15,7 +15,7 @@ import com.aspose.StringUtil;
 import com.aspose.DictionaryExtension;
 import java.util.Map;
 import com.aspose.ms.System.msString;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -377,13 +377,13 @@ class DocxCustomizationsReader
     /// Created during loading of wne:acds.
     /// Used together with <see cref="mAcdManifest"/> to build <see cref="Document.AllocatedCommands"/>.
     /// </summary>
-    private /*final*/ HashMap<String, AllocatedCommand> mAcds = new HashMap<String, AllocatedCommand>();
+    private /*final*/ LinkedHashMap<String, AllocatedCommand> mAcds = new LinkedHashMap<String, AllocatedCommand>();
     /// <summary>
     /// The key is a string acdName, the value is <see cref="KeyMap"/>.
     /// Created during loading of wne:keymaps for wne:keymap elements that contain wne:acd in them.
     /// Used to resolve <see cref="KeyMap.AllocatedCommandIndex"/> values.
     /// </summary>
-    private /*final*/ HashMap<String, KeyMap> mKeyMapsWithAcd = new HashMap<String, KeyMap>();
+    private /*final*/ LinkedHashMap<String, KeyMap> mKeyMapsWithAcd = new LinkedHashMap<String, KeyMap>();
 
 	//JAVA-added for string switch emulation
 	private static final StringSwitchMap gStringSwitchMap = new StringSwitchMap

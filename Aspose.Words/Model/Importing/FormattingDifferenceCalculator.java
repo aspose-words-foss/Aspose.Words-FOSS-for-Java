@@ -8,7 +8,7 @@ package com.aspose.words;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.Debug;
 import com.aspose.IntToIntDictionary;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.words.ref.RefInt;
 
 
@@ -29,7 +29,7 @@ class FormattingDifferenceCalculator
         if (styleNormal != null)
         {
             /*RunPrExpandFlags*/int runPrExpandFlags = RunPrExpandFlags.REVISED;
-            // WORDSNET-25741 As we do not collapse attributes in Merger mode,
+            // FIX 25741. As we do not collapse attributes in Merger mode,
             // we don't need to expand global defaults.
             if (!mContext.getImportFormatOptions().isMerger())
                 runPrExpandFlags |= RunPrExpandFlags.GLOBAL_DEFAULTS;
@@ -53,7 +53,7 @@ class FormattingDifferenceCalculator
             // WORDSNET-26869 As we do not collapse attributes in Merger mode, we don't need to expand global defaults.
             context.getSrcStyles().getDefaultRunPr().expandTo(mExpNormalWithDefaults.getRunPr(), !mContext.getImportFormatOptions().isMerger());
 
-            // WORDSNET-23865 Do not expand global defaults to avoid appearing text frame attributes in the direct formatting.
+            // FIX 23865 Do not expand global defaults to avoid appearing text frame attributes in the direct formatting.
             context.getSrcStyles().getDefaultParaPr().expandTo(mExpNormalWithDefaults.getParaPr(), false);
 
             // The Normal style does not exist in a destination document, so it will be either imported from the source
@@ -209,7 +209,7 @@ class FormattingDifferenceCalculator
         /*RunPrExpandFlags*/int expandFlags =  RunPrExpandFlags.NO_CHANGE_COMMENT_SIZE;
         // Expand with global defaults to get rid of extra global default properties
         // on collapsing with destination Normal style.
-        // WORDSNET-25741 We do not collapse attributes in Merger mode.
+        // FIX 25741. We do not collapse attributes in Merger mode.
         if (!mContext.getImportFormatOptions().isMerger())
             expandFlags |= RunPrExpandFlags.GLOBAL_DEFAULTS;
 
@@ -239,14 +239,14 @@ class FormattingDifferenceCalculator
 
         mContext.applyThemeDifference(diffRunPr);
 
-        // WORDSNET-17186 We should not apply Themes to a destination Normal attributes
+        // FIX 17186. We should not apply Themes to a destination Normal attributes
         // even Themes are different to mimic Word behavior.
         RunPr dstNormalRunPr = getNormalRunPr(expandFlags);
 
         // Mimic Word behavior and calculate difference with the destination Normal style.
         // It always will be Normal style, because after expanding source attributes,
         // Word removes style.
-        // WORDSNET-25741 If destination document has default value in some direct Normal attribute
+        // FIX 25741. If destination document has default value in some direct Normal attribute
         // and the same value is in corresponding direct attribute of the source Node and this Node
         // is inside a Table with some TableStyle that also has this attribute set, then this
         // attribute will be lost in destination document due to collapsing with Normal style,
@@ -302,7 +302,7 @@ class FormattingDifferenceCalculator
     /// </summary>
     private ParaPr getParaPrDiff(Paragraph srcPara, boolean isRevised)
     {
-        // WORDSNET-20066 Global defaults are excluded from the expanding.
+        // FIX 20066. Global defaults are excluded from the expanding.
         // The global default properties remain in the model, but so far there is no problem.
         /*ParaPrExpandFlags*/int expandFlags = ParaPrExpandFlags.NORMAL;
 
@@ -332,7 +332,7 @@ class FormattingDifferenceCalculator
         // It always will be Normal style, because after expanding source attributes,
         // Word removes paragraph style.
         ParaPr dstNormalParaPr = getNormalParaPr(expandFlags);
-        // WORDSNET-25741 We do not collapse in Merger, see details in GetRunPrDiff().
+        // FIX 25741. We do not collapse in Merger, see details in GetRunPrDiff().
         if (mContext.getImportFormatOptions().isMerger())
         {
             // WORDSNET-26603 We preserve some styles in Merger, so destination
@@ -350,7 +350,7 @@ class FormattingDifferenceCalculator
             for (int key : dstNormalParaPr.getKeys())
                 diffParaPr.setAttrNoOverride(key, ParaPr.fetchDefaultAttr(key));
 
-            // WORDSNET-25832 Despite we expand Style into direct attributes, Word displays differently
+            // FIX 25832. Despite we expand Style into direct attributes, Word displays differently
             // paragraphs depending on either the following styles are set explicitly, or not.
             if (!isNonRemovableMergerIstd(srcPara.getParaPr().getIstd()))
             {
@@ -399,7 +399,7 @@ class FormattingDifferenceCalculator
         // Expand with global defaults to get rid of extra global default properties
         // on collapsing with destination Normal style.
         /*RunPrExpandFlags*/int expandFlags = RunPrExpandFlags.DOCUMENT_DEFAULTS | RunPrExpandFlags.NO_CHANGE_COMMENT_SIZE;
-        // WORDSNET-25741 We do not collapse attributes in Merger mode.
+        // FIX 25741. We do not collapse attributes in Merger mode.
         if (!mContext.getImportFormatOptions().isMerger())
             expandFlags |= RunPrExpandFlags.GLOBAL_DEFAULTS;
 
@@ -418,14 +418,14 @@ class FormattingDifferenceCalculator
         if (mContext.isThemeFontsDifferent())
             Theme.apply(mContext.getSrcDoc().getThemeInternal(), diffRunPr);
 
-        // WORDSNET-17186 We should not apply Themes to a destination Normal attributes
+        // FIX 17186. We should not apply Themes to a destination Normal attributes
         // even Themes are different to mimic Word behavior.
         RunPr dstNormalRunPr = getNormalRunPr(expandFlags);
 
         // Mimic Word behavior and calculate difference with the destination Normal style.
         // It always will be Normal style, because after expanding source attributes,
         // Word removes style at the paragraph.
-        // WORDSNET-25741 We do not collapse in Merger, see details in GetRunPrDiff().
+        // FIX 25741. We do not collapse in Merger, see details in GetRunPrDiff().
         if (mContext.getImportFormatOptions().isMerger())
         {
             // WORDSNET-26603 We preserve some styles in Merger, so destination
@@ -564,9 +564,9 @@ class FormattingDifferenceCalculator
                 continue;
 
             Object normalVal = (normalAttrs != null) ? normalAttrs.get(key) : null;
-            // WORDSNET-19927 Process of removing equal attributes must consider compatibility
+            // FIX 19927. Process of removing equal attributes must consider compatibility
             // setting "overrideTableStyleFontSizeAndJustification".
-            // WORDSNET-23366 Remove equal to table style attribute only when this attribute is not overriden by
+            // FIX 23366. Remove equal to table style attribute only when this attribute is not overriden by
             // the Normal style (because paragraph style has obviously precedence over a table style in hierarchy).
             if ((normalVal == null) ||
                 (isIgnoreNormalSizeAndJustification && isIgnorableSizeAndJustification(key, normalVal)))
@@ -684,7 +684,7 @@ class FormattingDifferenceCalculator
     /// Key: field type.
     /// Value: count.
     /// </summary>
-    private /*final*/ HashMap<Integer, Integer> mFieldsCount = new HashMap<Integer, Integer>();
+    private /*final*/ LinkedHashMap<Integer, Integer> mFieldsCount = new LinkedHashMap<Integer, Integer>();
 
     /// <summary>
     /// Importing context.

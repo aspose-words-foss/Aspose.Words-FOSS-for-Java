@@ -103,7 +103,7 @@ import com.aspose.StringUtil;
             if (!StringUtil.hasChars(name))
                 continue;
 
-            // WORDSNET-19842 Used to avoid accepting lot of golds.
+            // FIX 19842. Used to avoid accepting lot of golds.
             if (!writer.getSaveOptions().getWrite2019LatentStyle() &&
                 ((latentStyle.getStyleIdentifier() == StyleIdentifier.MENTION) ||
                  (latentStyle.getStyleIdentifier() == StyleIdentifier.SMART_HYPERLINK) ||

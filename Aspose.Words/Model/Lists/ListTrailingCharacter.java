@@ -6,27 +6,34 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the character that separates the list label from the text of the paragraph.
-/// </summary>
-/// <remarks>
-/// <p>Used as a value for the <see cref="ListLevel.TrailingCharacter"/> property.</p>
-/// </remarks>
+/**
+ * Specifies the character that separates the list label from the text of the paragraph.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Used as a value for the {@link com.aspose.words.ListLevel#getTrailingCharacter()} / {@link com.aspose.words.ListLevel#setTrailingCharacter(int)} property.
+ * </p>
+ * </p>
+ */
 public /*enum*/ final class ListTrailingCharacter
 {
     private ListTrailingCharacter(){}
     
-    /// <summary>
-    /// A tab character is placed between the list label and text of the paragraph.
-    /// </summary>
+    /**
+     * A tab character is placed between the list label and text of the paragraph.
+     */
     public static final int TAB = 0;
-    /// <summary>
-    /// A space character is placed between the list label and text of the paragraph.
-    /// </summary>
+    /**
+     * A space character is placed between the list label and text of the paragraph.
+     */
     public static final int SPACE = 1;
-    /// <summary>
-    /// There is no separator character between the list label and text of the paragraph.
-    /// </summary>
+    /**
+     * There is no separator character between the list label and text of the paragraph.
+     */
     public static final int NOTHING = 2;
     
     /// <summary>

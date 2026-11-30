@@ -8,10 +8,16 @@ package com.aspose.words;
 import com.aspose.IntToObjDictionary;
 
 
-/// <summary>
-/// Represents a table of authorities categories.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents a table of authorities categories.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ToaCategories
 {
 
@@ -26,19 +32,28 @@ public class ToaCategories
         mCategoryNames.set(7, "Constitutional Provisions");
     }
 
-    /// <summary>
-    /// Gets the default table of authorities categories.
-    /// </summary>
-    /// <remarks>
-    /// Use the <see cref="FieldOptions.ToaCategories"/> property to specify table of authorities categories for a single document.
-    /// </remarks>
+    /**
+     * Gets the default table of authorities categories.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Use the {@link com.aspose.words.FieldOptions#getToaCategories()} / {@link com.aspose.words.FieldOptions#setToaCategories(com.aspose.words.ToaCategories)} property to specify table of authorities categories for a single document.
+     * </p>
+     *
+     * @return The default table of authorities categories.
+     */
     public static ToaCategories getDefaultCategories() { return mDefaultCategories; };
 
     private static ToaCategories mDefaultCategories;
 
-    /// <summary>
-    /// Gets or sets the category heading by category number.
-    /// </summary>
+    /**
+     * Gets the category heading by category number.
+     *
+     * @return The category heading by category number.
+     */
     public String get(int number)
     {
         String categoryName = mCategoryNames.get(number);
@@ -46,6 +61,11 @@ public class ToaCategories
             ? categoryName
             : Integer.toString(number);
     }
+    /**
+     * Sets the category heading by category number.
+     *
+     * @param value The category heading by category number.
+     */
     public void set(int number, String value) { mCategoryNames.set(number, value); }
 
     private /*final*/ IntToObjDictionary<String> mCategoryNames = new IntToObjDictionary<String>();

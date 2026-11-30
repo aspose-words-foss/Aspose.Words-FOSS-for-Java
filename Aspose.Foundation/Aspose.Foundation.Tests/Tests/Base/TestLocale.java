@@ -39,7 +39,7 @@ public class TestLocale
     }
 
     /// <summary>
-    /// Related with WORDSNET-22434
+    /// Related with WORDSNET-22434.
     /// Checks that we also support old tags for backward compatibility.
     /// </summary>
     @Test

@@ -278,7 +278,7 @@ public class TestDopMailMerge
         }
         else
         {
-            // WORDSNET-7853 LegacyDataFiledSeparator should be semicolon otherwise Word for Mac fails mail merge.
+            // FIX 7853 LegacyDataFiledSeparator should be semicolon otherwise Word for Mac fails mail merge.
             msAssert.areEqual(MailMergeLegacySeparator.SEMICOLON, mmSettings.getLegacyDataFieldSeparator());
             msAssert.areEqual(MailMergeLegacySeparator.ENTER, mmSettings.getLegacyDataRowSeparator());
             msAssert.areEqual(MailMergeLegacySeparator.TAB, mmSettings.getLegacyHeaderFieldSeparator());

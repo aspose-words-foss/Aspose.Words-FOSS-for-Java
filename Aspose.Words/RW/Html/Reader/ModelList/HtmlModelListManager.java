@@ -6,7 +6,7 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import com.aspose.Debug;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.ArrayList;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.ms.System.Collections.msArrayList;
@@ -23,7 +23,7 @@ class HtmlModelListManager
         Debug.assertTrue(document != null);
 
         mDocument = document;
-        mModelLists = new HashMap<Integer, ArrayList<HtmlModelList>>();
+        mModelLists = new LinkedHashMap<Integer, ArrayList<HtmlModelList>>();
     }
 
     /// <summary>
@@ -63,7 +63,7 @@ class HtmlModelListManager
             if ((listItem.getListLevelId().getListLevelNumber() >= modelList.getStartedAtListLevelNumber()) &&
                 listItem.canAddToList(modelList))
             {
-                // WORDSNET-27415 - Raise priority of the last used list.
+                // WORDSNET-27415 Raise priority of the last used list.
                 modelLists.remove(modelList);
                 msArrayList.add(modelLists, modelList);
 
@@ -83,6 +83,6 @@ class HtmlModelListManager
     /// <summary>
     /// Maps list nested level <see cref="HtmlListLevelId.ListNestedLevel"/> to list of model lists.
     /// </summary>
-    private /*final*/ HashMap<Integer, ArrayList<HtmlModelList>> mModelLists;
+    private /*final*/ LinkedHashMap<Integer, ArrayList<HtmlModelList>> mModelLists;
 }
 

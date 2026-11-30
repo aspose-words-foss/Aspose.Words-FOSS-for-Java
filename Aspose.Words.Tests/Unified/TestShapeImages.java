@@ -499,7 +499,7 @@ public class TestShapeImages extends UnifiedTestsBase
         if ((lf == LoadFormat.RTF) || (sf == SaveFormat.RTF))
             return;
 
-        // WORDSNET-18645 Disable this optimization for DOC format.
+        // FIX 18645. Disable this optimization for DOC format.
         if ((lf == LoadFormat.DOC) || (sf == SaveFormat.DOC))
             return;
 
@@ -574,7 +574,7 @@ public class TestShapeImages extends UnifiedTestsBase
         if ((lf == LoadFormat.RTF) || (sf == SaveFormat.RTF))
             return;
 
-        // WORDSNET-18645 Disable this optimization for DOC format.
+        // FIX 18645. Disable this optimization for DOC format.
         if ((lf == LoadFormat.DOC) || (sf == SaveFormat.DOC))
             return;
 
@@ -610,7 +610,7 @@ public class TestShapeImages extends UnifiedTestsBase
 
 
     /// <summary>
-    /// WORDSNET-3702 There is not enough memory or disk space to display or print the picture.
+    /// Defect 3702 (fixed) - There is not enough memory or disk space to display or print the picture.
     /// RK As I figured out MS Word seems to fail on 32 bit (and some other) BMP (DIB) images.
     /// I made our code to automatically convert BMP to PNG when a BMP image is inserted.
     ///
@@ -729,7 +729,7 @@ public class TestShapeImages extends UnifiedTestsBase
     // FOSS: TestJira775 removed - it sized zero-size shapes from a linked WMF; reading the WMF's dimensions needs metafile parsing that is degraded in FOSS (falls back to a 960pt default instead of 139.3).
 
     /// <summary>
-    /// WORDSNET-12462 Page size is set to be equal to size of the image.
+    /// WORDSNET-12462. Page size is set to be equal to size of the image.
     /// The image is placed to occupy the entire page. The image is scaled, but it should not.
     /// </summary>
     @Test
@@ -764,7 +764,7 @@ public class TestShapeImages extends UnifiedTestsBase
     }
 
 
-    // WORDSCPP-1177 C++ Porter doesn't support TestCase and TestCaseSource attribute at the same time
+    // FIX WORDSCPP-1177 - C++ Porter doesn't support TestCase and TestCaseSource attribute at the same time
     public static Iterable<TestCaseData> getShapeImagesTestScenarios()
     {
         // FOSS: only the OOXML load/save scenarios survive — Doc/Rtf/WordML were removed.
@@ -832,7 +832,7 @@ public class TestShapeImages extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-24967
+    /// Relates to WORDSNET-24967.
     /// Tests applying FitImageToShape() to Vml shape with the given ShapePr[ShapeAttr.FillImageBytes].
     /// </summary>
     @Test

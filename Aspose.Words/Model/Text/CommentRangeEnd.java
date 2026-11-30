@@ -7,36 +7,53 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Denotes the end of a region of text that has a comment associated with it.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-comments/">Working with Comments</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// 
-/// <para>To create a comment anchored to a region of text, you need to create a <see cref="Comment"/> and
-/// then create <see cref="CommentRangeStart"/> and <see cref="CommentRangeEnd"/> and set their identifiers 
-/// to the same <see cref="Comment.Id"/> value.</para>
-/// 
-/// <p><see cref="CommentRangeEnd"/> is an inline-level node and can only be a child of <see cref="Paragraph"/>.</p>
-/// 
-/// <seealso cref="Comment"/>
-/// <seealso cref="CommentRangeStart"/>
-/// </remarks>
+/**
+ * Denotes the end of a region of text that has a comment associated with it.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-comments/">
+ * Working with Comments
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * To create a comment anchored to a region of text, you need to create a {@link com.aspose.words.Comment} and then create {@link com.aspose.words.CommentRangeStart} and {@link com.aspose.words.CommentRangeEnd} and set their identifiers to the same {@link com.aspose.words.Comment#getId()} / {@link com.aspose.words.Comment#setId(int)} value.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.CommentRangeEnd} is an inline-level node and can only be a child of {@link com.aspose.words.Paragraph}.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.Comment
+ * @see com.aspose.words.CommentRangeStart
+ */
 public final class CommentRangeEnd extends Node implements IDisplaceableByCustomXml, INodeWithAnnotationId
 {
-    /// <summary>
-    /// Initializes a new instance of this class.
-    /// </summary>
-    /// <remarks>
-    /// <p>When <see cref="CommentRangeEnd"/> is created, it belongs to the specified document, but is not
-    /// yet part of the document and <see cref="Node.ParentNode"/> is <c>null</c>.</p>
-    ///
-    /// <p>To append a <see cref="CommentRangeEnd"/> to the document use InsertAfter or InsertBefore
-    /// on the paragraph where you want the comment inserted.</p>
-    ///
-    /// </remarks>
-    /// <param name="doc">The owner document.</param>
-    /// <param name="id">The comment identifier to which this object is linked.</param>
+    /**
+     * Initializes a new instance of this class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@link com.aspose.words.CommentRangeEnd} is created, it belongs to the specified document, but is not yet part of the document and {@link com.aspose.words.Node#getParentNode()} is {@code null}.
+     * </p>
+     * <p>
+     * To append a {@link com.aspose.words.CommentRangeEnd} to the document use InsertAfter or InsertBefore on the paragraph where you want the comment inserted.
+     * </p>
+     * </p>
+     *
+     * @param doc The owner document.
+     * @param id The comment identifier to which this object is linked.
+     */
     public CommentRangeEnd(DocumentBase doc, int id)
     {
     	super(doc);
@@ -44,10 +61,17 @@ public final class CommentRangeEnd extends Node implements IDisplaceableByCustom
         mId = id;
     }
 
-    /// <summary>
-    /// Specifies the identifier of the comment to which this region is linked to.
-    /// </summary>
+    /**
+     * Specifies the identifier of the comment to which this region is linked to.
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getId() { return mId; }
+    /**
+     * Specifies the identifier of the comment to which this region is linked to.
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setId(int value) { mId = value; }
 
     /// <summary>
@@ -57,44 +81,71 @@ public final class CommentRangeEnd extends Node implements IDisplaceableByCustom
     /*DisplacedByType*/int getDisplacedBy() { return mDisplacedBy; }
     void setDisplacedBy(/*DisplacedByType*/int value) { mDisplacedBy = value; }
 
-    /// <summary>
-    /// Specifies that placement of the comment range node is directly linked with the location of the physical
-    /// presentation of a custom XML element in the document.
-    /// </summary>
-    /// <dev>
-    /// The two same properties DisplacedBy and IDisplaceableByCustomXml.DisplacedByCustomXml have been implemented
-    /// for Java porter. The porter does not support a case when a class contains "internal" property and explicitly
-    /// defined interface property with same name.
-    /// </dev>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*DisplacedByType*/int /*IDisplaceableByCustomXml.*/getDisplacedByCustomXml() { return mDisplacedBy; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IDisplaceableByCustomXml.*/setDisplacedByCustomXml(/*DisplacedByType*/int value) { mDisplacedBy = value; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public int /*INodeWithAnnotationId.*/getIdInternal() { return getId(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*INodeWithAnnotationId.*/setIdInternal(int value) { mId = value; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public int /*INodeWithAnnotationId.*/getParentIdInternal() { return Comment.NO_PARENT; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*INodeWithAnnotationId.*/setParentIdInternal(int value) { }
 
-    /// <summary>
-    /// Returns <see cref="Words.NodeType.CommentRangeEnd"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#COMMENT_RANGE_END}.
+     *
+     * @return {@link com.aspose.words.NodeType#COMMENT_RANGE_END}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.COMMENT_RANGE_END; }
 
-    /// <summary>
-    /// Accepts a visitor.
-    /// </summary>
-    /// <remarks>
-    /// <p>Calls <see cref="DocumentVisitor.VisitCommentRangeEnd"/>.</p>
-    /// <p>For more info see the Visitor design pattern.</p>
-    /// </remarks>
-    /// <param name="visitor">The visitor that will visit the node.</param>
-    /// <returns><c>false</c> if the visitor requested the enumeration to stop.</returns>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitCommentRangeEnd(com.aspose.words.CommentRangeEnd)}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     *
+     * @param visitor The visitor that will visit the node.
+     * @return {@code false} if the visitor requested the enumeration to stop.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return visitorActionToBool(visitor.visitCommentRangeEnd(this));

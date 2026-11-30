@@ -6,96 +6,96 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Represents bibliography source types.
-/// </summary>
+/**
+ * Represents bibliography source types.
+ */
 public /*enum*/ final class SourceType
 {
     private SourceType(){}
     
-    /// <summary>
-    /// Specifies the article in a periodical source.
-    /// </summary>
+    /**
+     * Specifies the article in a periodical source.
+     */
     public static final int ARTICLE_IN_A_PERIODICAL = 0;
 
-    /// <summary>
-    /// Specifies the book source.
-    /// </summary>
+    /**
+     * Specifies the book source.
+     */
     public static final int BOOK = 1;
 
-    /// <summary>
-    /// Specifies the book section source.
-    /// </summary>
+    /**
+     * Specifies the book section source.
+     */
     public static final int BOOK_SECTION = 2;
 
-    /// <summary>
-    /// Specifies the journal article source.
-    /// </summary>
+    /**
+     * Specifies the journal article source.
+     */
     public static final int JOURNAL_ARTICLE = 3;
 
-    /// <summary>
-    /// Specifies the conference proceedings source.
-    /// </summary>
+    /**
+     * Specifies the conference proceedings source.
+     */
     public static final int CONFERENCE_PROCEEDINGS = 4;
 
-    /// <summary>
-    /// Specifies the reporter source.
-    /// </summary>
+    /**
+     * Specifies the reporter source.
+     */
     public static final int REPORT = 5;
 
-    /// <summary>
-    /// Specifies the sound recording source.
-    /// </summary>
+    /**
+     * Specifies the sound recording source.
+     */
     public static final int SOUND_RECORDING = 6;
 
-    /// <summary>
-    /// Specifies the performance source.
-    /// </summary>
+    /**
+     * Specifies the performance source.
+     */
     public static final int PERFORMANCE = 7;
 
-    /// <summary>
-    /// Specifies the art source.
-    /// </summary>
+    /**
+     * Specifies the art source.
+     */
     public static final int ART = 8;
 
-    /// <summary>
-    /// Specifies the document from internet site source.
-    /// </summary>
+    /**
+     * Specifies the document from internet site source.
+     */
     public static final int DOCUMENT_FROM_INTERNET_SITE = 9;
 
-    /// <summary>
-    /// Specifies the internet site source.
-    /// </summary>
+    /**
+     * Specifies the internet site source.
+     */
     public static final int INTERNET_SITE = 10;
 
-    /// <summary>
-    /// Specifies the film source.
-    /// </summary>
+    /**
+     * Specifies the film source.
+     */
     public static final int FILM = 11;
 
-    /// <summary>
-    /// Specifies the interview source.
-    /// </summary>
+    /**
+     * Specifies the interview source.
+     */
     public static final int INTERVIEW = 12;
 
-    /// <summary>
-    /// Specifies the patent source.
-    /// </summary>
+    /**
+     * Specifies the patent source.
+     */
     public static final int PATENT = 13;
 
-    /// <summary>
-    /// Specifies the electronic source.
-    /// </summary>
+    /**
+     * Specifies the electronic source.
+     */
     public static final int ELECTRONIC = 14;
 
-    /// <summary>
-    /// Specifies the case source.
-    /// </summary>
+    /**
+     * Specifies the case source.
+     */
     public static final int CASE = 15;
 
-    /// <summary>
-    /// Specifies the miscellaneous source.
-    /// </summary>
+    /**
+     * Specifies the miscellaneous source.
+     */
     public static final int MISC = 16;
     
     /// <summary>

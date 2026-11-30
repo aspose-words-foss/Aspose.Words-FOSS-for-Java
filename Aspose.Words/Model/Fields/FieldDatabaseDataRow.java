@@ -6,23 +6,31 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Provides data for the <see cref="FieldDatabase"/> field result.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
+/**
+ * Provides data for the {@link com.aspose.words.FieldDatabase} field result.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class FieldDatabaseDataRow
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="FieldDatabaseDataRow"/> class.
-    /// </summary>
+    /**
+     * Initializes a new instance of the {@link com.aspose.words.FieldDatabaseDataRow} class.
+     */
     public FieldDatabaseDataRow(/*params*/ String... values)
     {
         mValues = values;
     }
 
-    /// <summary>
-    /// Gets values that belong to this row.
-    /// </summary>
+    /**
+     * Gets values that belong to this row.
+     *
+     * @return Values that belong to this row.
+     */
     public String[] getValues() { return mValues; };
 
     private  String[] mValues;

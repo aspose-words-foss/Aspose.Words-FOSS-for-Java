@@ -7,14 +7,24 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Implements the TITLE field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Retrieves, and optionally sets, the document's title, as recorded in the <b>Title</b> property of the
-/// built-in document properties.
-/// </remarks>
+/**
+ * Implements the TITLE field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Retrieves, and optionally sets, the document's title, as recorded in the <b>Title</b> property of the built-in document properties.
+ * </p>
+ */
 public class FieldTitle extends Field
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -33,10 +43,17 @@ public class FieldTitle extends Field
         return properties.getTitle();
     }
 
-    /// <summary>
-    /// Gets or sets the text of the title.
-    /// </summary>
+    /**
+     * Gets the text of the title.
+     *
+     * @return The text of the title.
+     */
     public String getText() { return getFieldCodeCache().getArgumentAsString(TEXT_ARGUMENT_INDEX); }
+    /**
+     * Sets the text of the title.
+     *
+     * @param value The text of the title.
+     */
     public void setText(String value) throws Exception { getFieldCodeCache().setArgument(TEXT_ARGUMENT_INDEX, value); }
 
     private static final int TEXT_ARGUMENT_INDEX = 0;

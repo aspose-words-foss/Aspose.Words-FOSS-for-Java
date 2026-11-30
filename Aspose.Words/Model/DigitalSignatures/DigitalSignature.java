@@ -16,10 +16,16 @@ import com.aspose.CryptoUtilPal;
 import com.aspose.CryptoAlgorithm;
 
 
-/// <summary>
-/// Represents a digital signature on a document and the result of its verification.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-digital-signatures/">Work with Digital Signatures</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents a digital signature on a document and the result of its verification.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-digital-signatures/">
+ * Work with Digital Signatures
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class DigitalSignature
 {
     /// <summary>
@@ -49,9 +55,11 @@ public class DigitalSignature
         setXmlDsigLevel();
     }
 
-    /// <summary>
-    /// Gets the type of the digital signature.
-    /// </summary>
+    /**
+     * Gets the type of the digital signature.
+     *
+     * @return The type of the digital signature. The returned value is one of {@link com.aspose.words.DigitalSignatureType} constants.
+     */
     public /*DigitalSignatureType*/int getSignatureType() { return mSignatureType; }
 
     /// <summary>
@@ -60,6 +68,11 @@ public class DigitalSignature
     //JAVA: property accessor is internalized
 	DateTime getSignTimeInternal() { return mSignTime; }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets the time the document was signed.
+	 *
+	 * @return The time the document was signed.
+	 */
 	public java.util.Date getSignTime() { return DateTime.toJava(getSignTimeInternal()); }
     /// <summary>
     /// Internal setter for public property <see cref="SignTime" />.
@@ -69,9 +82,11 @@ public class DigitalSignature
         mSignTime = signTime;
     }
 
-    /// <summary>
-    /// Gets the signing purpose comment.
-    /// </summary>
+    /**
+     * Gets the signing purpose comment.
+     *
+     * @return The signing purpose comment.
+     */
     public String getComments() { return mComments; }
     /// <summary>
     /// Internal setter for public property <see cref="Comments" />.
@@ -81,19 +96,25 @@ public class DigitalSignature
         mComments = comments;
     }
 
-    /// <summary>
-    /// Returns the subject distinguished name of the certificate that was used to sign the document.
-    /// </summary>
+    /**
+     * Returns the subject distinguished name of the certificate that was used to sign the document.
+     *
+     * @return The subject distinguished name of the certificate that was used to sign the document.
+     */
     public String getSubjectName() { return mCertificateHolder.getCertificateInternal().getSubject(); }
 
-    /// <summary>
-    /// Returns the subject distinguished name of the certificate isuuer.
-    /// </summary>
+    /**
+     * Returns the subject distinguished name of the certificate isuuer.
+     *
+     * @return The subject distinguished name of the certificate isuuer.
+     */
     public String getIssuerName() { return mCertificateHolder.getCertificateInternal().getIssuer(); }
 
-    /// <summary>
-    /// Returns <c>true</c> if this digital signature is valid and the document has not been tampered with.
-    /// </summary>
+    /**
+     * Returns {@code true} if this digital signature is valid and the document has not been tampered with.
+     *
+     * @return {@code true} if this digital signature is valid and the document has not been tampered with.
+     */
     public boolean isValid() { return mIsValid; }
 
     /// <summary>
@@ -104,14 +125,18 @@ public class DigitalSignature
         mIsValid = result;
     }
 
-    /// <summary>
-    /// Returns the certificate holder object that contains the certificate was used to sign the document.
-    /// </summary>
+    /**
+     * Returns the certificate holder object that contains the certificate was used to sign the document.
+     *
+     * @return The certificate holder object that contains the certificate was used to sign the document.
+     */
     public CertificateHolder getCertificateHolder() { return mCertificateHolder; }
 
-    /// <summary>
-    /// Gets an array of bytes representing a signature value.
-    /// </summary>
+    /**
+     * Gets an array of bytes representing a signature value.
+     *
+     * @return An array of bytes representing a signature value.
+     */
     public byte[] getSignatureValue() { return mSignatureValue; }; void setSignatureValue(byte[] value) { mSignatureValue = value; };
 
     private byte[] mSignatureValue;
@@ -218,9 +243,9 @@ public class DigitalSignature
         return cn.substring((idx1 + 3), (idx1 + 3) + (idx2 - idx1 - 3));
     }
 
-    /// <summary>
-    /// Returns a user-friendly string that displays the value of this object.
-    /// </summary>
+    /**
+     * Returns a user-friendly string that displays the value of this object.
+     */
     public /*override*/ String toString()
     {
         X509CertificateHolder certificate = mCertificateHolderInternal.getCertificateBc();

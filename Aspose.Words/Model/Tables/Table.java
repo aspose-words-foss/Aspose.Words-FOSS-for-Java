@@ -20,42 +20,77 @@ import com.aspose.ArrayUtil;
 import com.aspose.ms.System.DateTime;
 
 
-/// <summary>
-/// Represents a table in a Word document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-tables/">Working with Tables</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p><see cref="Table"/> is a block-level node and can be a child of classes derived from <see cref="Story"/> or
-/// <see cref="InlineStory"/>.</p>
-/// <p><see cref="Table"/> can contain one or more <see cref="Row"/> nodes.</p>
-/// <p>A minimal valid table needs to have at least one <see cref="Row"/>.</p>
-/// </remarks>
+/**
+ * Represents a table in a Word document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-tables/">
+ * Working with Tables
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * {@link com.aspose.words.Table} is a block-level node and can be a child of classes derived from {@link com.aspose.words.Story} or {@link com.aspose.words.InlineStory}.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.Table} can contain one or more {@link com.aspose.words.Row} nodes.
+ * </p>
+ * <p>
+ * A minimal valid table needs to have at least one {@link com.aspose.words.Row}.
+ * </p>
+ * </p>
+ */
 public class Table extends CompositeNode<Row>
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="Table"/> class.
-    /// </summary>
-    /// <remarks>
-    /// <p>When <see cref="Table"/> is created, it belongs to the specified document, but is not
-    /// yet part of the document and <see cref="Node.ParentNode"/> is <c>null</c>.</p>
-    /// <p>To append <see cref="Table"/> to the document use <see cref="CompositeNode.InsertAfter{T}(T, Node)"/> or <see cref="CompositeNode.InsertBefore{T}(T, Node)"/>
-    /// on the story where you want the table inserted.</p>
-    /// </remarks>
-    /// <param name="doc">The owner document.</param>
+    /**
+     * Initializes a new instance of the {@link com.aspose.words.Table} class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@link com.aspose.words.Table} is created, it belongs to the specified document, but is not yet part of the document and {@link com.aspose.words.Node#getParentNode()} is {@code null}.
+     * </p>
+     * <p>
+     * To append {@link com.aspose.words.Table} to the document use {@link com.aspose.words.CompositeNode#insertAfter(com.aspose.words.Node, com.aspose.words.Node)} or {@link com.aspose.words.CompositeNode#insertBefore(com.aspose.words.Node, com.aspose.words.Node)} on the story where you want the table inserted.
+     * </p>
+     * </p>
+     *
+     * @param doc The owner document.
+     */
     public Table(DocumentBase doc)
     {
     	super(doc);
 	
     }
 
-    /// <summary>
-    /// Converts cells horizontally merged by width to cells merged by <see cref="CellFormat.HorizontalMerge" />.
-    /// </summary>
-    /// <remarks>
-    /// <p>Table cells can be horizontally merged either using merge flags <see cref="CellFormat.HorizontalMerge" /> or using cell width <see cref="CellFormat.Width" />.</p>
-    /// <p>When table cell is merged by width property <see cref="CellFormat.HorizontalMerge" /> is meaningless but sometimes having merge flags is more convenient way.</p>
-    /// <p>Use this method to transforms table cells horizontally merged by width to cells merged by merge flags.</p>
-    /// </remarks>
+    /**
+     * Converts cells horizontally merged by width to cells merged by {@link com.aspose.words.CellFormat#getHorizontalMerge()} / {@link com.aspose.words.CellFormat#setHorizontalMerge(int)}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Table cells can be horizontally merged either using merge flags {@link com.aspose.words.CellFormat#getHorizontalMerge()} / {@link com.aspose.words.CellFormat#setHorizontalMerge(int)} or using cell width {@link com.aspose.words.CellFormat#getWidth()} / {@link com.aspose.words.CellFormat#setWidth(double)}.
+     * </p>
+     * <p>
+     * When table cell is merged by width property {@link com.aspose.words.CellFormat#getHorizontalMerge()} / {@link com.aspose.words.CellFormat#setHorizontalMerge(int)} is meaningless but sometimes having merge flags is more convenient way.
+     * </p>
+     * <p>
+     * Use this method to transforms table cells horizontally merged by width to cells merged by merge flags.
+     * </p>
+     * </p>
+     */
     public void convertToHorizontallyMergedCells()
     {
         // Use CellerTable to build table grid.
@@ -127,24 +162,32 @@ public class Table extends CompositeNode<Row>
         }
     }
 
-    /// <summary>
-    /// Returns <see cref="NodeType.Table"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#TABLE}.
+     *
+     * @return {@link com.aspose.words.NodeType#TABLE}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.TABLE; }
 
-    /// <summary>
-    /// Returns the first <see cref="Row"/> node in the table.
-    /// </summary>
+    /**
+     * Returns the first {@link com.aspose.words.Row} node in the table.
+     *
+     * @return The first {@link com.aspose.words.Row} node in the table.
+     */
     public Row getFirstRow() { return (Row)getFirstNonMarkupCompositeDescendant(); }
 
-    /// <summary>
-    /// Returns the last <see cref="Row"/> node in the table.
-    /// </summary>
+    /**
+     * Returns the last {@link com.aspose.words.Row} node in the table.
+     *
+     * @return The last {@link com.aspose.words.Row} node in the table.
+     */
     public Row getLastRow() { return (Row)getLastNonMarkupCompositeDescendant(); }
 
-    /// <summary>
-    /// Provides typed access to the rows of the table.
-    /// </summary>
+    /**
+     * Provides typed access to the rows of the table.
+     *
+     * @return The corresponding {@link com.aspose.words.RowCollection} value.
+     */
     public RowCollection getRows()
     {
         if (mRowsCache == null)
@@ -176,39 +219,58 @@ public class Table extends CompositeNode<Row>
         return lhs;
     }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Node.Accept"]/*'/>
-    /// <remarks>
-    /// Calls <see cref="DocumentVisitor.VisitTableStart"/>, then calls <see cref="Node.Accept"/> for all child nodes of the section
-    /// and calls <see cref="DocumentVisitor.VisitTableEnd"/> at the end.
-    /// </remarks>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Enumerates over this node and all of its children. Each node calls a corresponding method on {@link com.aspose.words.DocumentVisitor}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitTableStart(com.aspose.words.Table)}, then calls {@link com.aspose.words.Node#accept(com.aspose.words.DocumentVisitor)} for all child nodes of the section and calls {@link com.aspose.words.DocumentVisitor#visitTableEnd(com.aspose.words.Table)} at the end.
+     * </p>
+     *
+     * @param visitor The visitor that will visit the nodes.
+     * @return True if all nodes were visited; false if {@link com.aspose.words.DocumentVisitor} stopped the operation before visiting all nodes.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return acceptCore(visitor);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the start of the table.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the start of the table.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptStart(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitTableStart(this);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the end of the table.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the end of the table.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptEnd(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitTableEnd(this);
     }
 
-    /// <summary>
-    /// If the table has no rows, creates and appends one <see cref="Row"/>.
-    /// </summary>
+    /**
+     * If the table has no rows, creates and appends one {@link com.aspose.words.Row}.
+     */
     public void ensureMinimum()
     {
         Row row = getFirstRow();
@@ -306,7 +368,7 @@ public class Table extends CompositeNode<Row>
                             firstMergedCell.getCellPr().setWidth(firstMergedCell.getCellPr().getWidth() + cell.getCellPr().getWidth());
                             firstMergedCell.getCellPr().setGridSpan(firstMergedCell.getCellPr().getGridSpan() + cell.getCellPr().getGridSpan());
 
-                            // WORDSNET-7089 Update fixed preferred width.
+                            // FIX 7089. Update fixed preferred width.
                             // AM Maybe we should try to add up cell preferred width for percents as well?
                             // andrnosk: WORDSNET-7654 Do not update preferred width if current cell width equals zero.
                             // This case is possible upon HTML import only.
@@ -319,7 +381,7 @@ public class Table extends CompositeNode<Row>
                                 firstMergedCell.getCellPr().setPreferredWidth(PreferredWidth.fromTwipsSafe(twips));
                             }
 
-                            // WORDSNET-7644 Move right border of the last cell in a merge to the result merged cell.
+                            // FIX 7644. Move right border of the last cell in a merge to the result merged cell.
                             if ((cell.getNextCell() == null) ||
                                 (cell.getNextCell().getCellPr().getHorizontalMerge() != CellMerge.PREVIOUS))
                             {
@@ -416,21 +478,21 @@ public class Table extends CompositeNode<Row>
                     if (IntToIntDictionary.isNullSubstitute(previousGridSpan))
                         previousGridSpan = cell.getCellPr().getGridSpan();
 
-                    // WORDSNET-19247 Use grid span of previous merged cell to compare with current cell "GridSpan" property.
+                    // FIX 19247 - Use grid span of previous merged cell to compare with current cell "GridSpan" property.
                     int prevMergedGridSpan = previousRowMergedCells.containsKey(currentGridPosition) ?
                         previousRowMergedCells.get(currentGridPosition).getCellPr().getGridSpan() : previousGridSpan;
 
                     // Merged regions should start at the same grid position and span the same number of grid columns.
                     // Otherwise consider the cell as the first in a vertically merged region.
-                    // WORDSNET-16216 gridSpan can be equal 0 if this cell is merged in previous cell,
+                    // FIX 16216. gridSpan can be equal 0 if this cell is merged in previous cell,
                     // in this case compare with cells GridSpan property, it has right value.
-                    // WORDSNET-23156 The Word allows vertical merge when the grid span of an upper cell greater than current one.
+                    // FIX 23156. The Word allows vertical merge when the grid span of an upper cell greater than current one.
                     if ((previousGridSpan < gridSpan) && (prevMergedGridSpan < cell.getCellPr().getGridSpan()))
                     {
                         cell.getCellPr().setAttrRevisionAware(CellAttr.VERTICAL_MERGE, CellMerge.FIRST, view);
                     }
 
-                    // WORDSNET-8818 If it is a one-column row without RowHeightRule, we should specify RowHeightRule.
+                    // FIX 8818 If it is a one-column row without RowHeightRule, we should specify RowHeightRule.
                     // WORDSNET-25744 The explicitly set HeightRule.Auto shall also be processed.
                     boolean heightRuleNeedsSpecifying = (row.getTablePr().getHeightRule() == HeightRule.AUTO) && (row.getCells().getCount() == 1);
                     if (heightRuleNeedsSpecifying)
@@ -491,7 +553,7 @@ public class Table extends CompositeNode<Row>
 
         fixNestedTableAutoFit();
 
-        // WORDSNET-19655 Nested tables cannot have negative indents.
+        // FIX 19655. Nested tables cannot have negative indents.
         fixNestedTableNegativeLefIndent();
     }
 
@@ -507,7 +569,7 @@ public class Table extends CompositeNode<Row>
         boolean parentAutoFit = containingTable.getAllowAutoFit();
         if (parentAutoFit != getAllowAutoFit())
         {
-            // Dmatv: An UpdateLayout() call that was added per 13636 but caused 19798 was removed when working on WORDSNET-23611
+            // Dmatv: An UpdateLayout() call that was added per 13636 but caused 19798 was removed when working on WORDSNET-23611.
             setAllowAutoFit(parentAutoFit);
         }
     }
@@ -617,7 +679,7 @@ public class Table extends CompositeNode<Row>
     /// </summary>
     boolean isNested()
     {
-        // WORDSNET-9691 If this table was created by node cloning, then it's parent is null
+        // WORDSNET-9691. If this table was created by node cloning, then it's parent is null
         // and access to its parent is not allowed.
         // Also, if table has no parent, then we should treat it as not nested.
         if (getFirstNonMarkupParentNode() == null)
@@ -633,7 +695,7 @@ public class Table extends CompositeNode<Row>
     {
         Debug.assertTrue(getParentNode() != null, "The table must already be added to the document.");
 
-        // WORDSNET-12534 Word ignores floating inside textbox.
+        // FIX 12534. Word ignores floating inside textbox.
         if (getAncestor(NodeType.SHAPE) != null)
             return null;
 
@@ -666,24 +728,72 @@ public class Table extends CompositeNode<Row>
         setAbsoluteVerticalDistance(0.0);
     }
 
-    /// <summary>
-    /// Specifies how an inline table is aligned in the document.
-    /// </summary>
-    /// <remarks>
-    /// <para>The default value is <see cref="TableAlignment.Left"/>.</para>
-    /// </remarks>
+    /**
+     * Specifies how an inline table is aligned in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.TableAlignment#LEFT}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.TableAlignment} constants.
+     */
     public /*TableAlignment*/int getAlignment() { return (/*TableAlignment*/Integer)fetchFirstRowAttr(TableAttr.ALIGNMENT); }
+    /**
+     * Specifies how an inline table is aligned in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.TableAlignment#LEFT}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.TableAlignment} constants.
+     */
     public void setAlignment(/*TableAlignment*/int value) throws Exception { setAttrOnAllRows(TableAttr.ALIGNMENT, value); }
 
-    /// <summary>
-    /// Allows Microsoft Word and Aspose.Words to automatically resize cells in a table to fit their contents.
-    /// </summary>
-    /// <remarks>
-    /// <para>The default value is <c>true</c>.</para>
-    ///
-    /// <seealso cref="AutoFit"/>
-    /// </remarks>
+    /**
+     * Allows Microsoft Word and Aspose.Words to automatically resize cells in a table to fit their contents.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code true}.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.Table#autoFit(int)
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getAllowAutoFit() { return (/*boolean*/Boolean)fetchFirstRowAttr(TableAttr.ALLOW_AUTO_FIT); }
+    /**
+     * Allows Microsoft Word and Aspose.Words to automatically resize cells in a table to fit their contents.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code true}.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.Table#autoFit(int)
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setAllowAutoFit(boolean value) throws Exception
     {
         if (value != getAllowAutoFit())
@@ -696,64 +806,159 @@ public class Table extends CompositeNode<Row>
     }
 
 
-    /// <summary>
-    /// Gets or sets the table preferred width.
-    /// </summary>
-    /// <remarks>
-    /// <para>The default value is <see cref="Aspose.Words.Tables.PreferredWidth.Auto"/>.</para>
-    /// </remarks>
+    /**
+     * Gets the table preferred width.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.PreferredWidth#AUTO}.
+     * </p>
+     * </p>
+     *
+     * @return The table preferred width.
+     */
     public PreferredWidth getPreferredWidth() { return (PreferredWidth)fetchFirstRowAttr(TableAttr.PREFERRED_WIDTH); }
+    /**
+     * Sets the table preferred width.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.PreferredWidth#AUTO}.
+     * </p>
+     * </p>
+     *
+     * @param value The table preferred width.
+     */
     public void setPreferredWidth(PreferredWidth value) throws Exception { setAttrOnAllRows(TableAttr.PREFERRED_WIDTH, value); }
 
-    /// <summary>
-    /// Gets or sets whether this is a right-to-left table.
-    /// </summary>
-    /// <remarks>
-    /// <p>When <c>true</c>, the cells in this row are laid out right to left.</p>
-    /// <para>The default value is <c>false</c>.</para>
-    /// </remarks>
+    /**
+     * Gets whether this is a right-to-left table.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@code true}, the cells in this row are laid out right to left.
+     * </p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @return Whether this is a right-to-left table.
+     */
     public boolean getBidi() { return (/*boolean*/Boolean)fetchFirstRowAttr(TableAttr.BIDI); }
+    /**
+     * Sets whether this is a right-to-left table.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@code true}, the cells in this row are laid out right to left.
+     * </p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @param value Whether this is a right-to-left table.
+     */
     public void setBidi(boolean value) throws Exception { setAttrOnAllRows(TableAttr.BIDI, value); }
 
-    /// <summary>
-    /// Gets or sets the amount of space (in points) to add to the left of the contents of cells.
-    /// </summary>
+    /**
+     * Gets the amount of space (in points) to add to the left of the contents of cells.
+     *
+     * @return The amount of space (in points) to add to the left of the contents of cells.
+     */
     public double getLeftPadding() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchFirstRowAttr(TableAttr.LEFT_PADDING)); }
+    /**
+     * Sets the amount of space (in points) to add to the left of the contents of cells.
+     *
+     * @param value The amount of space (in points) to add to the left of the contents of cells.
+     */
     public void setLeftPadding(double value) throws Exception { setAttrOnAllRows(TableAttr.LEFT_PADDING, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Gets or sets the amount of space (in points) to add to the right of the contents of cells.
-    /// </summary>
+    /**
+     * Gets the amount of space (in points) to add to the right of the contents of cells.
+     *
+     * @return The amount of space (in points) to add to the right of the contents of cells.
+     */
     public double getRightPadding() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchFirstRowAttr(TableAttr.RIGHT_PADDING)); }
+    /**
+     * Sets the amount of space (in points) to add to the right of the contents of cells.
+     *
+     * @param value The amount of space (in points) to add to the right of the contents of cells.
+     */
     public void setRightPadding(double value) throws Exception { setAttrOnAllRows(TableAttr.RIGHT_PADDING, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Gets or sets the amount of space (in points) to add above the contents of cells.
-    /// </summary>
+    /**
+     * Gets the amount of space (in points) to add above the contents of cells.
+     *
+     * @return The amount of space (in points) to add above the contents of cells.
+     */
     public double getTopPadding() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchFirstRowAttr(TableAttr.TOP_PADDING)); }
+    /**
+     * Sets the amount of space (in points) to add above the contents of cells.
+     *
+     * @param value The amount of space (in points) to add above the contents of cells.
+     */
     public void setTopPadding(double value) throws Exception { setAttrOnAllRows(TableAttr.TOP_PADDING, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Gets or sets the amount of space (in points) to add below the contents of cells.
-    /// </summary>
+    /**
+     * Gets the amount of space (in points) to add below the contents of cells.
+     *
+     * @return The amount of space (in points) to add below the contents of cells.
+     */
     public double getBottomPadding() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchFirstRowAttr(TableAttr.BOTTOM_PADDING)); }
+    /**
+     * Sets the amount of space (in points) to add below the contents of cells.
+     *
+     * @param value The amount of space (in points) to add below the contents of cells.
+     */
     public void setBottomPadding(double value) throws Exception { setAttrOnAllRows(TableAttr.BOTTOM_PADDING, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Gets or sets the amount of space (in points) between the cells.
-    /// </summary>
+    /**
+     * Gets the amount of space (in points) between the cells.
+     *
+     * @return The amount of space (in points) between the cells.
+     */
     public double getCellSpacing() { return ((PreferredWidth)fetchFirstRowAttr(TableAttr.CELL_SPACING)).getValue(); }
+    /**
+     * Sets the amount of space (in points) between the cells.
+     *
+     * @param value The amount of space (in points) between the cells.
+     */
     public void setCellSpacing(double value) throws Exception { setAttrOnAllRows(TableAttr.CELL_SPACING, PreferredWidth.fromPointsSafe(value)); }
 
-    /// <summary>
-    /// Gets or sets the "Allow spacing between cells" option.
-    /// </summary>
+    /**
+     * Gets the "Allow spacing between cells" option.
+     *
+     * @return The "Allow spacing between cells" option.
+     */
     public boolean getAllowCellSpacing()
     {
         // TODO it is actually not correct to define this at a table level
         // as different rows may have different spacing settings.
         return getFirstRow().hasCellSpacing();
     }
+    /**
+     * Sets the "Allow spacing between cells" option.
+     *
+     * @param value The "Allow spacing between cells" option.
+     */
     public void setAllowCellSpacing(boolean value) throws Exception
     {
         if (value)
@@ -769,29 +974,50 @@ public class Table extends CompositeNode<Row>
         }
     }
 
-    /// <summary>
-    /// Gets or sets the value that represents the left indent of the table.
-    /// </summary>
+    /**
+     * Gets the value that represents the left indent of the table.
+     *
+     * @return The value that represents the left indent of the table.
+     */
     public double getLeftIndent() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchFirstRowAttr(TableAttr.LEFT_INDENT)); }
+    /**
+     * Sets the value that represents the left indent of the table.
+     *
+     * @param value The value that represents the left indent of the table.
+     */
     public void setLeftIndent(double value) throws Exception
     {
-        // WORDSNET-19655 Nested tables cannot have negative indents.
+        // FIX 19655. Nested tables cannot have negative indents.
         if (isNested() && (value < 0))
             return;
 
         setAttrOnAllRows(TableAttr.LEFT_INDENT, ConvertUtilCore.pointToTwip(value));
     }
 
-    /// <summary>
-    /// Gets or sets bit flags that specify how a table style is applied to this table.
-    /// </summary>
+    /**
+     * Gets bit flags that specify how a table style is applied to this table.
+     *
+     * @return Bit flags that specify how a table style is applied to this table. The returned value is a bitwise combination of {@link com.aspose.words.TableStyleOptions} constants.
+     */
     public /*TableStyleOptions*/int getStyleOptions() { return (/*TableStyleOptions*/Integer)fetchFirstRowAttr(TableAttr.STYLE_OPTIONS); }
+    /**
+     * Sets bit flags that specify how a table style is applied to this table.
+     *
+     * @param value Bit flags that specify how a table style is applied to this table. The value must be a bitwise combination of {@link com.aspose.words.TableStyleOptions} constants.
+     */
     public void setStyleOptions(/*TableStyleOptions*/int value) throws Exception { setAttrOnAllRows(TableAttr.STYLE_OPTIONS, value); }
 
-    /// <summary>
-    /// Gets or sets the table style applied to this table.
-    /// </summary>
+    /**
+     * Gets the table style applied to this table.
+     *
+     * @return The table style applied to this table.
+     */
     public Style getStyle() { return getDocument().getStyles().fetchByIstd(getIstd(), StyleIndex.TABLE_NORMAL); }
+    /**
+     * Sets the table style applied to this table.
+     *
+     * @param value The table style applied to this table.
+     */
     public void setStyle(Style value) throws Exception
     {
         if (value == null)
@@ -806,27 +1032,48 @@ public class Table extends CompositeNode<Row>
         setIstd(value.getIstd());
     }
 
-    /// <summary>
-    /// Gets or sets the name of the table style applied to this table.
-    /// </summary>
+    /**
+     * Gets the name of the table style applied to this table.
+     *
+     * @return The name of the table style applied to this table.
+     */
     public String getStyleName() { return getStyle().getName(); }
+    /**
+     * Sets the name of the table style applied to this table.
+     *
+     * @param value The name of the table style applied to this table.
+     */
     public void setStyleName(String value) throws Exception { setStyle(getDocument().getStyles().fetchByName(value)); }
 
-    /// <summary>
-    /// Gets or sets the locale independent style identifier of the table style applied to this table.
-    /// </summary>
+    /**
+     * Gets the locale independent style identifier of the table style applied to this table.
+     *
+     * @return The locale independent style identifier of the table style applied to this table. The returned value is one of {@link com.aspose.words.StyleIdentifier} constants.
+     */
     public /*StyleIdentifier*/int getStyleIdentifier() { return getStyle().getStyleIdentifier(); }
+    /**
+     * Sets the locale independent style identifier of the table style applied to this table.
+     *
+     * @param value The locale independent style identifier of the table style applied to this table. The value must be one of {@link com.aspose.words.StyleIdentifier} constants.
+     */
     public void setStyleIdentifier(/*StyleIdentifier*/int value) throws Exception { setStyle(getDocument().getStyles().fetchBySti(value)); }
 
-    /// <summary>
-    /// Gets or sets <see cref="TextWrapping" /> for table.
-    /// </summary>
+    /**
+     * Gets {@link com.aspose.words.Table#getTextWrapping()} / {@link com.aspose.words.Table#setTextWrapping(int)} for table.
+     *
+     * @return {@link com.aspose.words.Table#getTextWrapping()} / {@link com.aspose.words.Table#setTextWrapping(int)} for table. The returned value is one of {@link com.aspose.words.TextWrapping} constants.
+     */
     public /*TextWrapping*/int getTextWrapping()
     {
         // AM. I think it enough to just check whether table floating or not.
         return isFloating() ? TextWrapping.AROUND : TextWrapping.NONE;
     }
 
+    /**
+     * Sets {@link com.aspose.words.Table#getTextWrapping()} / {@link com.aspose.words.Table#setTextWrapping(int)} for table.
+     *
+     * @param value {@link com.aspose.words.Table#getTextWrapping()} / {@link com.aspose.words.Table#setTextWrapping(int)} for table. The value must be one of {@link com.aspose.words.TextWrapping} constants.
+     */
     public void setTextWrapping(/*TextWrapping*/int value) throws Exception
     {
         if (value == TextWrapping.AROUND)
@@ -835,17 +1082,43 @@ public class Table extends CompositeNode<Row>
             removeTextWrapping();
     }
 
-    /// <summary>
-    /// Gets or sets title of this table.
-    /// It provides an alternative text representation of the information contained in the table.
-    /// </summary>
-    /// <remarks>
-    /// <para>The default value is an empty string.</para>
-    /// <para>This property is meaningful for ISO/IEC 29500 compliant DOCX documents
-    /// (<see cref="Saving.OoxmlCompliance"/>).
-    /// When saved to pre-ISO/IEC 29500 formats, the property is ignored.</para>
-    /// </remarks>
+    /**
+     * Gets title of this table. It provides an alternative text representation of the information contained in the table.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * <p>
+     * This property is meaningful for ISO/IEC 29500 compliant DOCX documents ( {@link com.aspose.words.OoxmlCompliance}). When saved to pre-ISO/IEC 29500 formats, the property is ignored.
+     * </p>
+     * </p>
+     *
+     * @return Title of this table.
+     */
     public String getTitle() { return (String)fetchFirstRowAttr(TableAttr.TITLE); }
+    /**
+     * Sets title of this table. It provides an alternative text representation of the information contained in the table.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * <p>
+     * This property is meaningful for ISO/IEC 29500 compliant DOCX documents ( {@link com.aspose.words.OoxmlCompliance}). When saved to pre-ISO/IEC 29500 formats, the property is ignored.
+     * </p>
+     * </p>
+     *
+     * @param value Title of this table.
+     */
     public void setTitle(String value) throws Exception
     {
         ArgumentUtil.checkNotNull(value, "value");
@@ -853,17 +1126,43 @@ public class Table extends CompositeNode<Row>
         setAttrOnAllRows(TableAttr.TITLE, value);
     }
 
-    /// <summary>
-    /// Gets or sets description of this table.
-    /// It provides an alternative text representation of the information contained in the table.
-    /// </summary>
-    /// <remarks>
-    /// <para>The default value is an empty string.</para>
-    /// <para>This property is meaningful for ISO/IEC 29500 compliant DOCX documents
-    /// (<see cref="Saving.OoxmlCompliance"/>).
-    /// When saved to pre-ISO/IEC 29500 formats, the property is ignored.</para>
-    /// </remarks>
+    /**
+     * Gets description of this table. It provides an alternative text representation of the information contained in the table.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * <p>
+     * This property is meaningful for ISO/IEC 29500 compliant DOCX documents ( {@link com.aspose.words.OoxmlCompliance}). When saved to pre-ISO/IEC 29500 formats, the property is ignored.
+     * </p>
+     * </p>
+     *
+     * @return Description of this table.
+     */
     public String getDescription() { return (String)fetchFirstRowAttr(TableAttr.DESCRIPTION); }
+    /**
+     * Sets description of this table. It provides an alternative text representation of the information contained in the table.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * <p>
+     * This property is meaningful for ISO/IEC 29500 compliant DOCX documents ( {@link com.aspose.words.OoxmlCompliance}). When saved to pre-ISO/IEC 29500 formats, the property is ignored.
+     * </p>
+     * </p>
+     *
+     * @param value Description of this table.
+     */
     public void setDescription(String value) throws Exception
     {
         ArgumentUtil.checkNotNull(value, "value");
@@ -871,10 +1170,17 @@ public class Table extends CompositeNode<Row>
         setAttrOnAllRows(TableAttr.DESCRIPTION, value);
     }
 
-    /// <summary>
-    /// Gets or sets distance between table left and the surrounding text, in points.
-    /// </summary>
+    /**
+     * Gets distance between table left and the surrounding text, in points.
+     *
+     * @return Distance between table left and the surrounding text, in points.
+     */
     public double getDistanceLeft() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchFirstRowAttr(TableAttr.FRAME_DISTANCE_FROM_LEFT)); }
+    /**
+     * Sets distance between table left and the surrounding text, in points.
+     *
+     * @param value Distance between table left and the surrounding text, in points.
+     */
     public void setDistanceLeft(double value) throws Exception
     {
         ArgumentUtil.checkNonNegative(value, "value");
@@ -884,10 +1190,17 @@ public class Table extends CompositeNode<Row>
         makeTableFloatingWhenSettingDistance();
     }
 
-    /// <summary>
-    /// Gets or sets distance between table right and the surrounding text, in points.
-    /// </summary>
+    /**
+     * Gets distance between table right and the surrounding text, in points.
+     *
+     * @return Distance between table right and the surrounding text, in points.
+     */
     public double getDistanceRight() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchFirstRowAttr(TableAttr.FRAME_DISTANCE_FROM_RIGHT)); }
+    /**
+     * Sets distance between table right and the surrounding text, in points.
+     *
+     * @param value Distance between table right and the surrounding text, in points.
+     */
     public void setDistanceRight(double value) throws Exception
     {
         ArgumentUtil.checkNonNegative(value, "value");
@@ -897,10 +1210,17 @@ public class Table extends CompositeNode<Row>
         makeTableFloatingWhenSettingDistance();
     }
 
-    /// <summary>
-    /// Gets or sets distance between table top and the surrounding text, in points.
-    /// </summary>
+    /**
+     * Gets distance between table top and the surrounding text, in points.
+     *
+     * @return Distance between table top and the surrounding text, in points.
+     */
     public double getDistanceTop() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchFirstRowAttr(TableAttr.FRAME_DISTANCE_FROM_TOP)); }
+    /**
+     * Sets distance between table top and the surrounding text, in points.
+     *
+     * @param value Distance between table top and the surrounding text, in points.
+     */
     public void setDistanceTop(double value) throws Exception
     {
         ArgumentUtil.checkNonNegative(value, "value");
@@ -910,10 +1230,17 @@ public class Table extends CompositeNode<Row>
         makeTableFloatingWhenSettingDistance();
     }
 
-    /// <summary>
-    /// Gets or sets distance between table bottom and the surrounding text, in points.
-    /// </summary>
+    /**
+     * Gets distance between table bottom and the surrounding text, in points.
+     *
+     * @return Distance between table bottom and the surrounding text, in points.
+     */
     public double getDistanceBottom() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchFirstRowAttr(TableAttr.FRAME_DISTANCE_FROM_BOTTOM)); }
+    /**
+     * Sets distance between table bottom and the surrounding text, in points.
+     *
+     * @param value Distance between table bottom and the surrounding text, in points.
+     */
     public void setDistanceBottom(double value) throws Exception
     {
         ArgumentUtil.checkNonNegative(value, "value");
@@ -923,31 +1250,51 @@ public class Table extends CompositeNode<Row>
         makeTableFloatingWhenSettingDistance();
     }
 
-    /// <summary>
-    /// Gets or sets floating table relative horizontal alignment.
-    /// </summary>
+    /**
+     * Gets floating table relative horizontal alignment.
+     *
+     * @return Floating table relative horizontal alignment. The returned value is one of {@link com.aspose.words.HorizontalAlignment} constants.
+     */
     public /*HorizontalAlignment*/int getRelativeHorizontalAlignment() { return (/*HorizontalAlignment*/Integer)fetchFirstRowAttr(TableAttr.HORIZONTAL_ALIGNMENT); }
+    /**
+     * Sets floating table relative horizontal alignment.
+     *
+     * @param value Floating table relative horizontal alignment. The value must be one of {@link com.aspose.words.HorizontalAlignment} constants.
+     */
     public void setRelativeHorizontalAlignment(/*HorizontalAlignment*/int value) throws Exception
     {
         removeAttrFromAllRows(TableAttr.FRAME_LEFT);
         setAttrOnAllRows(TableAttr.HORIZONTAL_ALIGNMENT, value);
     }
 
-    /// <summary>
-    /// Gets or sets floating table relative vertical alignment.
-    /// </summary>
+    /**
+     * Gets floating table relative vertical alignment.
+     *
+     * @return Floating table relative vertical alignment. The returned value is one of {@link com.aspose.words.VerticalAlignment} constants.
+     */
     public /*VerticalAlignment*/int getRelativeVerticalAlignment() { return (/*VerticalAlignment*/Integer)fetchFirstRowAttr(TableAttr.VERTICAL_ALIGNMENT); }
+    /**
+     * Sets floating table relative vertical alignment.
+     *
+     * @param value Floating table relative vertical alignment. The value must be one of {@link com.aspose.words.VerticalAlignment} constants.
+     */
     public void setRelativeVerticalAlignment(/*VerticalAlignment*/int value) throws Exception
     {
         removeAttrFromAllRows(TableAttr.FRAME_TOP);
         setAttrOnAllRows(TableAttr.VERTICAL_ALIGNMENT, value);
     }
 
-    /// <summary>
-    /// Gets the base object from which the horizontal positioning of floating table should be calculated.
-    /// Default value is <see cref="RelativeHorizontalPosition.Column"/>.
-    /// </summary>
+    /**
+     * Gets the base object from which the horizontal positioning of floating table should be calculated. Default value is {@link com.aspose.words.RelativeHorizontalPosition#COLUMN}.
+     *
+     * @return The base object from which the horizontal positioning of floating table should be calculated. The returned value is one of {@link com.aspose.words.RelativeHorizontalPosition} constants.
+     */
     public /*RelativeHorizontalPosition*/int getHorizontalAnchor() { return (/*RelativeHorizontalPosition*/Integer)fetchFirstRowAttr(TableAttr.RELATIVE_HORIZONTAL_POSITION); }
+    /**
+     * Gets the base object from which the horizontal positioning of floating table should be calculated. Default value is {@link com.aspose.words.RelativeHorizontalPosition#COLUMN}.
+     *
+     * @param value The base object from which the horizontal positioning of floating table should be calculated. The value must be one of {@link com.aspose.words.RelativeHorizontalPosition} constants.
+     */
     public void setHorizontalAnchor(/*RelativeHorizontalPosition*/int value) throws Exception
     {
         switch (value)
@@ -970,11 +1317,17 @@ public class Table extends CompositeNode<Row>
         setAttrOnAllRowsNoOverride(TableAttr.FRAME_DISTANCE_FROM_RIGHT, 180);
     }
 
-    /// <summary>
-    /// Gets the base object from which the vertical positioning of floating table should be calculated.
-    /// Default value is <see cref="RelativeVerticalPosition.Margin"/>.
-    /// </summary>
+    /**
+     * Gets the base object from which the vertical positioning of floating table should be calculated. Default value is {@link com.aspose.words.RelativeVerticalPosition#MARGIN}.
+     *
+     * @return The base object from which the vertical positioning of floating table should be calculated. The returned value is one of {@link com.aspose.words.RelativeVerticalPosition} constants.
+     */
     public /*RelativeVerticalPosition*/int getVerticalAnchor() { return (/*RelativeVerticalPosition*/Integer)fetchFirstRowAttr(TableAttr.RELATIVE_VERTICAL_POSITION); }
+    /**
+     * Gets the base object from which the vertical positioning of floating table should be calculated. Default value is {@link com.aspose.words.RelativeVerticalPosition#MARGIN}.
+     *
+     * @param value The base object from which the vertical positioning of floating table should be calculated. The value must be one of {@link com.aspose.words.RelativeVerticalPosition} constants.
+     */
     public void setVerticalAnchor(/*RelativeVerticalPosition*/int value) throws Exception
     {
         switch (value)
@@ -995,33 +1348,45 @@ public class Table extends CompositeNode<Row>
         setAttrOnAllRowsNoOverride(TableAttr.FRAME_DISTANCE_FROM_RIGHT, 180);
     }
 
-    /// <summary>
-    /// Gets or sets absolute horizontal floating table position specified by the table properties, in points.
-    /// Default value is 0.
-    /// </summary>
+    /**
+     * Gets absolute horizontal floating table position specified by the table properties, in points. Default value is 0.
+     *
+     * @return Absolute horizontal floating table position specified by the table properties, in points.
+     */
     public double getAbsoluteHorizontalDistance() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchFirstRowAttr(TableAttr.FRAME_LEFT)); }
+    /**
+     * Sets absolute horizontal floating table position specified by the table properties, in points. Default value is 0.
+     *
+     * @param value Absolute horizontal floating table position specified by the table properties, in points.
+     */
     public void setAbsoluteHorizontalDistance(double value) throws Exception
     {
         removeAttrFromAllRows(TableAttr.HORIZONTAL_ALIGNMENT);
         setAttrOnAllRows(TableAttr.FRAME_LEFT, ConvertUtilCore.pointToTwip(value));
     }
 
-    /// <summary>
-    /// Gets or sets absolute vertical floating table position specified by the table properties, in points.
-    /// Default value is 0.
-    /// </summary>
+    /**
+     * Gets absolute vertical floating table position specified by the table properties, in points. Default value is 0.
+     *
+     * @return Absolute vertical floating table position specified by the table properties, in points.
+     */
     public double getAbsoluteVerticalDistance() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchFirstRowAttr(TableAttr.FRAME_TOP)); }
+    /**
+     * Sets absolute vertical floating table position specified by the table properties, in points. Default value is 0.
+     *
+     * @param value Absolute vertical floating table position specified by the table properties, in points.
+     */
     public void setAbsoluteVerticalDistance(double value) throws Exception
     {
         removeAttrFromAllRows(TableAttr.VERTICAL_ALIGNMENT);
         setAttrOnAllRows(TableAttr.FRAME_TOP, ConvertUtilCore.pointToTwip(value));
     }
 
-    /// <summary>
-    /// Gets whether a floating table shall allow other floating objects in the document
-    /// to overlap its extents when displayed.
-    /// Default value is <c>true</c>.
-    /// </summary>
+    /**
+     * Gets whether a floating table shall allow other floating objects in the document to overlap its extents when displayed. Default value is {@code true}.
+     *
+     * @return Whether a floating table shall allow other floating objects in the document to overlap its extents when displayed.
+     */
     public boolean getAllowOverlap() { return (/*boolean*/Boolean)fetchFirstRowAttr(TableAttr.ALLOW_OVERLAP); }
 
     /// <summary>
@@ -1055,26 +1420,28 @@ public class Table extends CompositeNode<Row>
         return mTablePr;
     }
 
-    /// <summary>
-    /// Sets all table borders to the specified line style, width and color.
-    /// </summary>
-    /// <param name="lineStyle">The line style to apply.</param>
-    /// <param name="lineWidth">The line width to set (in points).</param>
-    /// <param name="color">The color to use for the border.</param>
+    /**
+     * Sets all table borders to the specified line style, width and color.
+     *
+     * @param lineStyle The line style to apply. The value must be one of {@link com.aspose.words.LineStyle} constants.
+     * @param lineWidth The line width to set (in points).
+     * @param color The color to use for the border.
+     */
     public void setBorders(/*LineStyle*/int lineStyle, double lineWidth, Color color) throws Exception
     {
         for (/*BorderType*/int borderType : (Iterable</*BorderType*/Integer>) TablePr.POSSIBLE_BORDER_KEYS.getKeys())
             setBorder(borderType, lineStyle, lineWidth, color, true);
     }
 
-    /// <summary>
-    /// Sets the specified table border to the specified line style, width and color.
-    /// </summary>
-    /// <param name="borderType">The table border to change.</param>
-    /// <param name="lineStyle">The line style to apply.</param>
-    /// <param name="lineWidth">The line width to set (in points).</param>
-    /// <param name="color">The color to use for the border.</param>
-    /// <param name="isOverrideCellBorders">When <c>true</c>, causes all existing explicit cell borders to be removed.</param>
+    /**
+     * Sets the specified table border to the specified line style, width and color.
+     *
+     * @param borderType The table border to change. The value must be one of {@link com.aspose.words.BorderType} constants.
+     * @param lineStyle The line style to apply. The value must be one of {@link com.aspose.words.LineStyle} constants.
+     * @param lineWidth The line width to set (in points).
+     * @param color The color to use for the border.
+     * @param isOverrideCellBorders When {@code true}, causes all existing explicit cell borders to be removed.
+     */
     public void setBorder(/*BorderType*/int borderType, /*LineStyle*/int lineStyle, double lineWidth, Color color, boolean isOverrideCellBorders) throws Exception
     {
         // Clear cell borders that are specified on cells explicitly because we want this method to "override" any cell borders.
@@ -1091,9 +1458,9 @@ public class Table extends CompositeNode<Row>
         }
     }
 
-    /// <summary>
-    /// Removes all table and cell borders on this table.
-    /// </summary>
+    /**
+     * Removes all table and cell borders on this table.
+     */
     public void clearBorders()
     {
         for (Row row = getFirstRow(); row != null; row = row.getNextRow())
@@ -1250,12 +1617,13 @@ public class Table extends CompositeNode<Row>
         }
     }
 
-    /// <summary>
-    /// Sets shading to the specified values on whole table.
-    /// </summary>
-    /// <param name="texture">The texture to apply.</param>
-    /// <param name="foregroundColor">The color of the texture.</param>
-    /// <param name="backgroundColor">The color of the background fill.</param>
+    /**
+     * Sets shading to the specified values on whole table.
+     *
+     * @param texture The texture to apply. The value must be one of {@link com.aspose.words.TextureIndex} constants.
+     * @param foregroundColor The color of the texture.
+     * @param backgroundColor The color of the background fill.
+     */
     public void setShading(/*TextureIndex*/int texture, Color foregroundColor, Color backgroundColor)
     {
         for (Row row = getFirstRow(); row != null; row = row.getNextRow())
@@ -1281,9 +1649,9 @@ public class Table extends CompositeNode<Row>
         }
     }
 
-    /// <summary>
-    /// Removes all shading on the table.
-    /// </summary>
+    /**
+     * Removes all shading on the table.
+     */
     public void clearShading()
     {
         for (Row row = getFirstRow(); row != null; row = row.getNextRow())
@@ -1295,15 +1663,21 @@ public class Table extends CompositeNode<Row>
         }
     }
 
-    /// <summary>
-    /// Resizes the table and cells according to the specified auto fit behavior.
-    /// </summary>
-    /// <remarks>
-    /// <para>This method mimics the commands available in the Auto Fit menu for a table in Microsoft Word.
-    /// The commands available are "Auto Fit to Contents", "Auto Fit to Window" and "Fixed Column Width". In Microsoft Word
-    /// these commands set relevant table properties and then update the table layout and Aspose.Words does the same for you.</para>
-    /// </remarks>
-    /// <param name="behavior">Specifies how to auto fit the table.</param>
+    /**
+     * Resizes the table and cells according to the specified auto fit behavior.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This method mimics the commands available in the Auto Fit menu for a table in Microsoft Word. The commands available are "Auto Fit to Contents", "Auto Fit to Window" and "Fixed Column Width". In Microsoft Word these commands set relevant table properties and then update the table layout and Aspose.Words does the same for you.
+     * </p>
+     * </p>
+     *
+     * @param behavior Specifies how to auto fit the table. The value must be one of {@link com.aspose.words.AutoFitBehavior} constants.
+     */
     public void autoFit(/*AutoFitBehavior*/int behavior) throws Exception
     {
         switch (behavior)

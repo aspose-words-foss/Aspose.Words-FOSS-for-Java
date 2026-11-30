@@ -68,7 +68,7 @@ class MoveRange
             return false;
 
         // Check that between move range start and end doesn't exist any node with corresponding move revision.
-        // WORDSNET-15479 Also we can accept only one revision, in this case we must keep move range.
+        // FIX 15479. Also we can accept only one revision, in this case we must keep move range.
         // Such complex check because in some cases(see TestJira14682) move range start
         // might be located at the end of the previous node.
         Node node = getStart().nextPreOrder(getEnd());

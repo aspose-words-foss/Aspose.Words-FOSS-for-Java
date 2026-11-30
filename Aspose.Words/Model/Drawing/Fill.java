@@ -12,18 +12,26 @@ import com.aspose.StreamUtil;
 import com.aspose.ArgumentUtil;
 
 
-/// <summary>
-/// Represents fill formatting for an object.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-graphic-elements/">Working with Graphic Elements</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>Use the <see cref="ShapeBase.Fill"/> or <see cref="Font.Fill"/> property to access fill properties of an object.
-/// You do not create instances of the <see cref="Fill"/> class directly.</p>
-/// </remarks>
-/// <dev>
-/// This class is proposed public facade for <see cref="IFillable"/>.
-/// https://docs.microsoft.com/en-us/office/vba/api/word.fillformat
-/// </dev>
+/**
+ * Represents fill formatting for an object.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-graphic-elements/">
+ * Working with Graphic Elements
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Use the {@link com.aspose.words.ShapeBase#getFill()} or {@link com.aspose.words.Font#getFill()} property to access fill properties of an object. You do not create instances of the {@link com.aspose.words.Fill} class directly.
+ * </p>
+ * </p>
+ */
 public class Fill
 {
     /// <summary>
@@ -34,33 +42,44 @@ public class Fill
         mParent = parent;
     }
 
-    /// <summary>
-    /// Sets the fill to a uniform color.
-    /// </summary>
-    /// <remarks>
-    /// Use this method to convert any of the fills back to solid fill.
-    /// </remarks>
+    /**
+     * Sets the fill to a uniform color.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Use this method to convert any of the fills back to solid fill.
+     * </p>
+     */
     public void solid()
     {
         mParent.solid();
     }
 
-    /// <summary>
-    /// Sets the fill to a specified uniform color.
-    /// </summary>
-    /// <remarks>
-    /// Use this method to convert any of the fills back to solid fill.
-    /// </remarks>
+    /**
+     * Sets the fill to a specified uniform color.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Use this method to convert any of the fills back to solid fill.
+     * </p>
+     */
     public void solid(Color color)
     {
         mParent.solid();
         mParent.setFillableForeColor(color);
     }
 
-    /// <summary>
-    /// Sets the fill to a preset texture.
-    /// </summary>
-    /// <param name="presetTexture"><see cref="Drawing.PresetTexture"/></param>
+    /**
+     * Sets the fill to a preset texture.
+     *
+     * @param presetTexture {@link com.aspose.words.PresetTexture} The value must be one of {@link com.aspose.words.PresetTexture} constants.
+     */
     public void presetTextured(/*PresetTexture*/int presetTexture)
     {
         if (presetTexture == PresetTexture.NONE)
@@ -68,10 +87,11 @@ public class Fill
         mParent.presetTextured(presetTexture);
     }
 
-    /// <summary>
-    /// Sets the specified fill to a pattern.
-    /// </summary>
-    /// <param name="patternType"><see cref="Drawing.PatternType"/></param>
+    /**
+     * Sets the specified fill to a pattern.
+     *
+     * @param patternType {@link com.aspose.words.PatternType} The value must be one of {@link com.aspose.words.PatternType} constants.
+     */
     public void patterned(/*PatternType*/int patternType)
     {
         if (patternType == PatternType.NONE)
@@ -80,12 +100,13 @@ public class Fill
         mParent.patterned(patternType);
     }
 
-    /// <summary>
-    /// Sets the specified fill to a pattern.
-    /// </summary>
-    /// <param name="patternType"><see cref="Drawing.PatternType"/></param>
-    /// <param name="foreColor">The color of the foreground fill.</param>
-    /// <param name="backColor">The color of the background fill.</param>
+    /**
+     * Sets the specified fill to a pattern.
+     *
+     * @param patternType {@link com.aspose.words.PatternType} The value must be one of {@link com.aspose.words.PatternType} constants.
+     * @param foreColor The color of the foreground fill.
+     * @param backColor The color of the background fill.
+     */
     public void patterned(/*PatternType*/int patternType, Color foreColor, Color backColor)
     {
         patterned(patternType);
@@ -93,24 +114,26 @@ public class Fill
         mParent.setFillableBackColor(backColor);
     }
 
-    /// <summary>
-    /// Sets the specified fill to a one-color gradient.
-    /// </summary>
-    /// <param name="style">The gradient style <see cref="Drawing.GradientStyle"/></param>
-    /// <param name="variant">The gradient variant <see cref="Drawing.GradientVariant"/></param>
-    /// <param name="degree">The gradient degree. Can be a value from 0.0 (dark) to 1.0 (light).</param>
+    /**
+     * Sets the specified fill to a one-color gradient.
+     *
+     * @param style The gradient style {@link com.aspose.words.GradientStyle} The value must be one of {@link com.aspose.words.GradientStyle} constants.
+     * @param variant The gradient variant {@link com.aspose.words.GradientVariant} The value must be one of {@link com.aspose.words.GradientVariant} constants.
+     * @param degree The gradient degree. Can be a value from 0.0 (dark) to 1.0 (light).
+     */
     public void oneColorGradient(/*GradientStyle*/int style, /*GradientVariant*/int variant, double degree)
     {
         mParent.oneColorGradient(style, variant, degree);
     }
 
-    /// <summary>
-    /// Sets the specified fill to a one-color gradient using the specified color.
-    /// </summary>
-    /// <param name="color">The color to build the gradient.</param>
-    /// <param name="style">The gradient style <see cref="Drawing.GradientStyle"/></param>
-    /// <param name="variant">The gradient variant <see cref="Drawing.GradientVariant"/></param>
-    /// <param name="degree">The gradient degree. Can be a value from 0.0 (dark) to 1.0 (light).</param>
+    /**
+     * Sets the specified fill to a one-color gradient using the specified color.
+     *
+     * @param color The color to build the gradient.
+     * @param style The gradient style {@link com.aspose.words.GradientStyle} The value must be one of {@link com.aspose.words.GradientStyle} constants.
+     * @param variant The gradient variant {@link com.aspose.words.GradientVariant} The value must be one of {@link com.aspose.words.GradientVariant} constants.
+     * @param degree The gradient degree. Can be a value from 0.0 (dark) to 1.0 (light).
+     */
     public void oneColorGradient(Color color, /*GradientStyle*/int style, /*GradientVariant*/int variant, double degree)
     {
         // Generate a simple gradient so that the mParent.FillableForeColor property can be set. Otherwise its value
@@ -123,23 +146,25 @@ public class Fill
         mParent.oneColorGradient(style, variant, degree);
     }
 
-    /// <summary>
-    /// Sets the specified fill to a two-color gradient.
-    /// </summary>
-    /// <param name="style">The gradient style <see cref="Drawing.GradientStyle"/>.</param>
-    /// <param name="variant">The gradient variant <see cref="Drawing.GradientVariant"/></param>
+    /**
+     * Sets the specified fill to a two-color gradient.
+     *
+     * @param style The gradient style {@link com.aspose.words.GradientStyle}. The value must be one of {@link com.aspose.words.GradientStyle} constants.
+     * @param variant The gradient variant {@link com.aspose.words.GradientVariant} The value must be one of {@link com.aspose.words.GradientVariant} constants.
+     */
     public void twoColorGradient(/*GradientStyle*/int style, /*GradientVariant*/int variant)
     {
         mParent.twoColorGradient(style, variant);
     }
 
-    /// <summary>
-    /// Sets the specified fill to a two-color gradient.
-    /// </summary>
-    /// <param name="color1">The first color to build the gradient.</param>
-    /// <param name="color2">The second color to build the gradient.</param>
-    /// <param name="style">The gradient style <see cref="Drawing.GradientStyle"/>.</param>
-    /// <param name="variant">The gradient variant <see cref="Drawing.GradientVariant"/></param>
+    /**
+     * Sets the specified fill to a two-color gradient.
+     *
+     * @param color1 The first color to build the gradient.
+     * @param color2 The second color to build the gradient.
+     * @param style The gradient style {@link com.aspose.words.GradientStyle}. The value must be one of {@link com.aspose.words.GradientStyle} constants.
+     * @param variant The gradient variant {@link com.aspose.words.GradientVariant} The value must be one of {@link com.aspose.words.GradientVariant} constants.
+     */
     public void twoColorGradient(Color color1, Color color2, /*GradientStyle*/int style, /*GradientVariant*/int variant)
     {
         // Generate a simple gradient so that the mParent.FillableForeColor and mParent.FillableBackColor properties
@@ -153,10 +178,11 @@ public class Fill
         mParent.twoColorGradient(style, variant);
     }
 
-    /// <summary>
-    /// Changes the fill type to single image.
-    /// </summary>
-    /// <param name="fileName">The path to the image file.</param>
+    /**
+     * Changes the fill type to single image.
+     *
+     * @param fileName The path to the image file.
+     */
     public void setImage(String fileName) throws Exception
     {
         byte[] imageBytes = File.readAllBytes(fileName);
@@ -177,157 +203,356 @@ public class Fill
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Changes the fill type to single image.
+	 *
+	 * @param stream The stream that contains the image bytes.
+	 */
 	public void setImage(java.io.InputStream stream) throws Exception
 	{
 		setImageInternal(Stream.fromJavaInputStream(stream));
 	}
 
-    /// <summary>
-    /// Changes the fill type to single image.
-    /// </summary>
-    /// <param name="imageBytes">The image bytes array.</param>
+    /**
+     * Changes the fill type to single image.
+     *
+     * @param imageBytes The image bytes array.
+     */
     public void setImage(byte[] imageBytes)
     {
         mParent.setImage(imageBytes);
     }
 
-    /// <summary>
-    /// Gets a <see cref="Drawing.PresetTexture"/> for the fill.
-    /// </summary>
+    /**
+     * Gets a {@link com.aspose.words.PresetTexture} for the fill.
+     *
+     * @return A {@link com.aspose.words.PresetTexture} for the fill. The returned value is one of {@link com.aspose.words.PresetTexture} constants.
+     */
     public /*PresetTexture*/int getPresetTexture() throws Exception { return mParent.getPresetTexture(); }
 
-    /// <summary>
-    /// Gets a <see cref="Drawing.PatternType"/> for the fill.
-    /// </summary>
+    /**
+     * Gets a {@link com.aspose.words.PatternType} for the fill.
+     *
+     * @return A {@link com.aspose.words.PatternType} for the fill. The returned value is one of {@link com.aspose.words.PatternType} constants.
+     */
     public /*PatternType*/int getPattern() throws Exception { return mParent.getPatternType(); }
 
-    /// <summary>
-    /// Gets or sets the alignment for tile texture fill.
-    /// </summary>
+    /**
+     * Gets the alignment for tile texture fill.
+     *
+     * @return The alignment for tile texture fill. The returned value is one of {@link com.aspose.words.TextureAlignment} constants.
+     */
     public /*TextureAlignment*/int getTextureAlignment() { return mParent.getTextureAlignment(); }
+    /**
+     * Sets the alignment for tile texture fill.
+     *
+     * @param value The alignment for tile texture fill. The value must be one of {@link com.aspose.words.TextureAlignment} constants.
+     */
     public void setTextureAlignment(/*TextureAlignment*/int value) { mParent.setTextureAlignment(value); }
 
     //>>>>>>>> #region  The public properties of old Fill object for compatibility.
-    /// <summary>
-    /// Gets or sets a Color object that represents the foreground color for the fill.
-    /// </summary>
-    /// <remarks>
-    /// This property preserves the alpha component of the <see cref="System.Drawing.Color"/>,
-    /// unlike the <see cref="ForeColor"/> property, which resets it to fully opaque color.
-    /// </remarks>
-    /// <dev> Word VBA gets and sets RGB color. </dev>
+    /**
+     * Gets a Color object that represents the foreground color for the fill.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This property preserves the alpha component of the {@link java.awt.Color}, unlike the {@link com.aspose.words.Fill#getForeColor()} / {@link com.aspose.words.Fill#setForeColor(java.awt.Color)} property, which resets it to fully opaque color.
+     * </p>
+     *
+     * @return A Color object that represents the foreground color for the fill.
+     */
     public Color getColor() { return mParent.getFilledColor(); }
+    /**
+     * Sets a Color object that represents the foreground color for the fill.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This property preserves the alpha component of the {@link java.awt.Color}, unlike the {@link com.aspose.words.Fill#getForeColor()} / {@link com.aspose.words.Fill#setForeColor(java.awt.Color)} property, which resets it to fully opaque color.
+     * </p>
+     *
+     * @param value A Color object that represents the foreground color for the fill.
+     */
     public void setColor(Color value) { mParent.setFilledColor(value); }
 
-    /// <summary>
-    /// Gets or sets the degree of opacity of the specified fill as a value between 0.0 (clear) and 1.0 (opaque).
-    /// </summary>
-    /// <remarks>This property is the opposite of property <see cref="Transparency"/>.</remarks>
+    /**
+     * Gets the degree of opacity of the specified fill as a value between 0.0 (clear) and 1.0 (opaque).
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This property is the opposite of property {@link com.aspose.words.Fill#getTransparency()} / {@link com.aspose.words.Fill#setTransparency(double)}.
+     * </p>
+     *
+     * @return The degree of opacity of the specified fill as a value between 0.0 (clear) and 1.0 (opaque).
+     */
     public double getOpacity() { return mParent.getOldOpacity(); }
+    /**
+     * Sets the degree of opacity of the specified fill as a value between 0.0 (clear) and 1.0 (opaque).
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This property is the opposite of property {@link com.aspose.words.Fill#getTransparency()} / {@link com.aspose.words.Fill#setTransparency(double)}.
+     * </p>
+     *
+     * @param value The degree of opacity of the specified fill as a value between 0.0 (clear) and 1.0 (opaque).
+     */
     public void setOpacity(double value)
     {
         ArgumentUtil.checkRangeInclusive(value, 0.0, 1.0, "Opacity");
         mParent.setOldOpacity(value);
     }
 
-    /// <summary>
-    /// Gets the raw bytes of the fill texture or pattern.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <c>null</c>.</p>
-    /// </remarks>
+    /**
+     * Gets the raw bytes of the fill texture or pattern.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code null}.
+     * </p>
+     * </p>
+     *
+     * @return The raw bytes of the fill texture or pattern.
+     */
     public byte[] getImageBytes() throws Exception { return mParent.getFillableImageBytes(); }
 
     //<<<<<<<< #endregion 
 
-    /// <summary>
-    /// Gets or sets a Color object that represents the foreground color for the fill.
-    /// </summary>
-    /// <remarks> This property resets the alpha component of the <see cref="System.Drawing.Color"/>
-    /// to fully opaque color unlike the <see cref="Color"/> property, which preserves it.
-    /// </remarks>
-    /// <dev> Word VBA gets and sets RGB color. </dev>
+    /**
+     * Gets a Color object that represents the foreground color for the fill.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     *  This property resets the alpha component of the {@link java.awt.Color} to fully opaque color unlike the {@link com.aspose.words.Fill#getColor()} / {@link com.aspose.words.Fill#setColor(java.awt.Color)} property, which preserves it.
+     * </p>
+     *
+     * @return A Color object that represents the foreground color for the fill.
+     */
     public Color getForeColor() { return mParent.getFillableForeColor(); }
+    /**
+     * Sets a Color object that represents the foreground color for the fill.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     *  This property resets the alpha component of the {@link java.awt.Color} to fully opaque color unlike the {@link com.aspose.words.Fill#getColor()} / {@link com.aspose.words.Fill#setColor(java.awt.Color)} property, which preserves it.
+     * </p>
+     *
+     * @param value A Color object that represents the foreground color for the fill.
+     */
     public void setForeColor(Color value) { mParent.setFillableForeColor(value); }
 
-    /// <summary>
-    /// Gets a Color object that represents the base foreground color for the fill
-    /// without any modifiers.
-    /// </summary>
+    /**
+     * Gets a Color object that represents the base foreground color for the fill without any modifiers.
+     *
+     * @return A Color object that represents the base foreground color for the fill without any modifiers.
+     */
     public Color getBaseForeColor() { return mParent.getFillableBaseForeColor(); }
 
-    /// <summary>
-    /// Gets or sets a Color object that represents the background color for the fill.
-    /// </summary>
-    /// <dev> Word VBA gets and sets RGB color. </dev>
+    /**
+     * Gets a Color object that represents the background color for the fill.
+     *
+     * @return A Color object that represents the background color for the fill.
+     */
     public Color getBackColor() { return mParent.getFillableBackColor(); }
+    /**
+     * Sets a Color object that represents the background color for the fill.
+     *
+     * @param value A Color object that represents the background color for the fill.
+     */
     public void setBackColor(Color value) { mParent.setFillableBackColor(value); }
 
-    /// <summary>
-    /// Gets or sets a ThemeColor object that represents the foreground color for the fill.
-    /// </summary>
+    /**
+     * Gets a ThemeColor object that represents the foreground color for the fill.
+     *
+     * @return A ThemeColor object that represents the foreground color for the fill. The returned value is one of {@link com.aspose.words.ThemeColor} constants.
+     */
     public /*ThemeColor*/int getForeThemeColor() throws Exception { return mParent.getFillableForeThemeColor(); }
+    /**
+     * Sets a ThemeColor object that represents the foreground color for the fill.
+     *
+     * @param value A ThemeColor object that represents the foreground color for the fill. The value must be one of {@link com.aspose.words.ThemeColor} constants.
+     */
     public void setForeThemeColor(/*ThemeColor*/int value) throws Exception { mParent.setFillableForeThemeColor(value); }
 
-    /// <summary>
-    /// Gets or sets a ThemeColor object that represents the background color for the fill.
-    /// </summary>
+    /**
+     * Gets a ThemeColor object that represents the background color for the fill.
+     *
+     * @return A ThemeColor object that represents the background color for the fill. The returned value is one of {@link com.aspose.words.ThemeColor} constants.
+     */
     public /*ThemeColor*/int getBackThemeColor() throws Exception { return mParent.getFillableBackThemeColor(); }
+    /**
+     * Sets a ThemeColor object that represents the background color for the fill.
+     *
+     * @param value A ThemeColor object that represents the background color for the fill. The value must be one of {@link com.aspose.words.ThemeColor} constants.
+     */
     public void setBackThemeColor(/*ThemeColor*/int value) throws Exception { mParent.setFillableBackThemeColor(value); }
 
-    /// <summary>
-    /// Gets or sets a double value that lightens or darkens the foreground color.
-    /// </summary>
-    /// <remarks>
-    /// <para>The allowed values are in the range from -1 (the darkest) to 1 (the lightest) for this property.</para>
-    /// <para>Zero (0) is neutral.</para>
-    /// </remarks>
-    /// <exception cref="ArgumentOutOfRangeException">Throw if set this property to a value less than -1 or more than 1.</exception>
+    /**
+     * Gets a double value that lightens or darkens the foreground color.
+     *
+     * @throws java.lang.IllegalArgumentException Throw if set this property to a value less than -1 or more than 1.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The allowed values are in the range from -1 (the darkest) to 1 (the lightest) for this property.
+     * </p>
+     * <p>
+     * Zero (0) is neutral.
+     * </p>
+     * </p>
+     * @return A double value that lightens or darkens the foreground color.
+     */
     public double getForeTintAndShade() { return mParent.getFillableForeTintAndShade(); }
+    /**
+     * Sets a double value that lightens or darkens the foreground color.
+     *
+     * @throws java.lang.IllegalArgumentException Throw if set this property to a value less than -1 or more than 1.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The allowed values are in the range from -1 (the darkest) to 1 (the lightest) for this property.
+     * </p>
+     * <p>
+     * Zero (0) is neutral.
+     * </p>
+     * </p>
+     * @param value A double value that lightens or darkens the foreground color.
+     */
     public void setForeTintAndShade(double value) { mParent.setFillableForeTintAndShade(value); }
 
-    /// <summary>
-    /// Gets or sets a double value that lightens or darkens the background color.
-    /// </summary>
-    /// <remarks>
-    /// <para>The allowed values are in the range from -1 (the darkest) to 1 (the lightest) for this property.</para>
-    /// <para>Zero (0) is neutral.</para>
-    /// </remarks>
-    /// <exception cref="ArgumentOutOfRangeException">Throw if set this property to a value less than -1 or more than 1.</exception>
+    /**
+     * Gets a double value that lightens or darkens the background color.
+     *
+     * @throws java.lang.IllegalArgumentException Throw if set this property to a value less than -1 or more than 1.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The allowed values are in the range from -1 (the darkest) to 1 (the lightest) for this property.
+     * </p>
+     * <p>
+     * Zero (0) is neutral.
+     * </p>
+     * </p>
+     * @return A double value that lightens or darkens the background color.
+     */
     public double getBackTintAndShade() { return mParent.getFillableBackTintAndShade(); }
+    /**
+     * Sets a double value that lightens or darkens the background color.
+     *
+     * @throws java.lang.IllegalArgumentException Throw if set this property to a value less than -1 or more than 1.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The allowed values are in the range from -1 (the darkest) to 1 (the lightest) for this property.
+     * </p>
+     * <p>
+     * Zero (0) is neutral.
+     * </p>
+     * </p>
+     * @param value A double value that lightens or darkens the background color.
+     */
     public void setBackTintAndShade(double value) { mParent.setFillableBackTintAndShade(value); }
 
-    /// <summary>
-    /// Gets or sets value that is <c>true</c> if the formatting applied to this instance, is visible.
-    /// </summary>
+    /**
+     * Gets value that is {@code true} if the formatting applied to this instance, is visible.
+     *
+     * @return Value that is {@code true} if the formatting applied to this instance, is visible.
+     */
     public boolean getVisible() { return mParent.getFillableVisible(); }
+    /**
+     * Sets value that is {@code true} if the formatting applied to this instance, is visible.
+     *
+     * @param value Value that is {@code true} if the formatting applied to this instance, is visible.
+     */
     public void setVisible(boolean value) { mParent.setFillableVisible(value); }
 
-    /// <summary>
-    /// Gets or sets the degree of transparency of the specified fill as a value between 0.0 (opaque) and 1.0 (clear).
-    /// </summary>
-    /// <remarks>This property is the opposite of property <see cref="Opacity"/>.</remarks>
-    /// <dev>See https://docs.microsoft.com/en-us/office/vba/api/word.fillformat for details.</dev>
+    /**
+     * Gets the degree of transparency of the specified fill as a value between 0.0 (opaque) and 1.0 (clear).
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This property is the opposite of property {@link com.aspose.words.Fill#getOpacity()} / {@link com.aspose.words.Fill#setOpacity(double)}.
+     * </p>
+     *
+     * @return The degree of transparency of the specified fill as a value between 0.0 (opaque) and 1.0 (clear).
+     */
     public double getTransparency() { return mParent.getFillableTransparency(); }
+    /**
+     * Sets the degree of transparency of the specified fill as a value between 0.0 (opaque) and 1.0 (clear).
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This property is the opposite of property {@link com.aspose.words.Fill#getOpacity()} / {@link com.aspose.words.Fill#setOpacity(double)}.
+     * </p>
+     *
+     * @param value The degree of transparency of the specified fill as a value between 0.0 (opaque) and 1.0 (clear).
+     */
     public void setTransparency(double value)
     {
         ArgumentUtil.checkRangeInclusive(value, 0.0, 1.0, "Transparency");
         mParent.setFillableTransparency(value);
     }
 
-    /// <summary>
-    /// Gets or sets whether the fill rotates with the specified object.
-    /// </summary>
-    /// <dev>
-    /// This property is applicable to shape objects only.
-    /// When accessing this property in VBA for text an exception is thrown.
-    /// </dev>
+    /**
+     * Gets whether the fill rotates with the specified object.
+     *
+     * @return Whether the fill rotates with the specified object.
+     */
     public boolean getRotateWithObject() { return mParent.getRotateWithObject(); }
+    /**
+     * Sets whether the fill rotates with the specified object.
+     *
+     * @param value Whether the fill rotates with the specified object.
+     */
     public void setRotateWithObject(boolean value) { mParent.setRotateWithObject(value); }
 
-    /// <summary>
-    /// Gets a fill type.
-    /// </summary>
+    /**
+     * Gets a fill type.
+     *
+     * @return A fill type. The returned value is one of {@link com.aspose.words.FillType} constants.
+     */
     public /*FillType*/int getFillType()
     {
         if (!mParent.getFillableVisible())
@@ -357,26 +582,39 @@ public class Fill
         }
     }
 
-    /// <summary>
-    /// Gets or sets the angle of the gradient fill.
-    /// </summary>
+    /**
+     * Gets the angle of the gradient fill.
+     *
+     * @return The angle of the gradient fill.
+     */
     public double getGradientAngle()
     { return mParent.getGradientAngle(); }
+    /**
+     * Sets the angle of the gradient fill.
+     *
+     * @param value The angle of the gradient fill.
+     */
     public void setGradientAngle(double value) { mParent.setGradientAngle(value); }
 
-    /// <summary>
-    /// Gets the gradient variant <see cref="Drawing.GradientVariant"/> for the fill.
-    /// </summary>
+    /**
+     * Gets the gradient variant {@link com.aspose.words.GradientVariant} for the fill.
+     *
+     * @return The gradient variant {@link com.aspose.words.GradientVariant} for the fill. The returned value is one of {@link com.aspose.words.GradientVariant} constants.
+     */
     public /*GradientVariant*/int getGradientVariant() { return mParent.getGradientVariant(); }
 
-    /// <summary>
-    /// Gets the gradient style <see cref="Drawing.GradientStyle"/> for the fill.
-    /// </summary>
+    /**
+     * Gets the gradient style {@link com.aspose.words.GradientStyle} for the fill.
+     *
+     * @return The gradient style {@link com.aspose.words.GradientStyle} for the fill. The returned value is one of {@link com.aspose.words.GradientStyle} constants.
+     */
     public /*GradientStyle*/int getGradientStyle() { return mParent.getGradientStyle(); }
 
-    /// <summary>
-    /// Gets a collection of <see cref="GradientStop"/> objects for the fill.
-    /// </summary>
+    /**
+     * Gets a collection of {@link com.aspose.words.GradientStop} objects for the fill.
+     *
+     * @return A collection of {@link com.aspose.words.GradientStop} objects for the fill.
+     */
     public GradientStopCollection getGradientStops() { return mParent.getGradientStops(); }
 
     /// <summary>

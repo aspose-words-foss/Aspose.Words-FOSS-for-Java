@@ -6,36 +6,36 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the unit of measurement.
-/// </summary>
+/**
+ * Specifies the unit of measurement.
+ */
 public /*enum*/ final class MeasurementUnits
 {
     private MeasurementUnits(){}
     
-    /// <summary>
-    /// Inches.
-    /// </summary>
+    /**
+     * Inches.
+     */
     public static final int INCHES = 0;
 
-    /// <summary>
-    /// Centimeters.
-    /// </summary>
+    /**
+     * Centimeters.
+     */
     public static final int CENTIMETERS = 1;
 
-    /// <summary>
-    /// Millimeters.
-    /// </summary>
+    /**
+     * Millimeters.
+     */
     public static final int MILLIMETERS = 2;
 
-    /// <summary>
-    /// Points.
-    /// </summary>
+    /**
+     * Points.
+     */
     public static final int POINTS = 3;
 
-    /// <summary>
-    /// Picas (commonly used in traditional typewriter font spacing).
-    /// </summary>
+    /**
+     * Picas (commonly used in traditional typewriter font spacing).
+     */
     public static final int PICAS = 4;
     
     /// <summary>

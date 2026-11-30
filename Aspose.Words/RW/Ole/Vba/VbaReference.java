@@ -9,10 +9,16 @@ import com.aspose.ms.System.Text.Encoding;
 import com.aspose.ms.System.msString;
 
 
-/// <summary>
-/// Implements a reference to an Automation type library or VBA project.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-vba-macros/">Working with VBA Macros</a> documentation article.</para>
-/// </summary>
+/**
+ * Implements a reference to an Automation type library or VBA project.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-vba-macros/">
+ * Working with VBA Macros
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public abstract class VbaReference implements Cloneable
 {
     /// <summary>
@@ -89,23 +95,34 @@ public abstract class VbaReference implements Cloneable
     }
 
 
-    /// <summary>
-    /// Gets <see cref="VbaReferenceType"/> object that indicates the type of reference that a <see cref="VbaReference"/> object represents.
-    /// </summary>
+    /**
+     * Gets {@link com.aspose.words.VbaReferenceType} object that indicates the type of reference that a {@link com.aspose.words.VbaReference} object represents.
+     *
+     * @return {@link com.aspose.words.VbaReferenceType} object that indicates the type of reference that a {@link com.aspose.words.VbaReference} object represents. The returned value is one of {@link com.aspose.words.VbaReferenceType} constants.
+     */
     public abstract /*VbaReferenceType*/int getType();
 
-    /// <summary>
-    /// Gets a string value containing the identifier of an Automation type library.
-    /// </summary>
-    /// <remarks>
-    /// Depending on reference type, the value of this property can be:
-    /// <list type="bullet">
-    /// <item>a LibidReference specified at 2.1.1.8 LibidReference of [MS-OVBA]:
-    /// https://docs.microsoft.com/en-us/openspecs/office_file_formats/ms-ovba/3737ef6e-d819-4186-a5f2-6e258ddf66a5</item>
-    /// <item>a ProjectReference specified at 2.1.1.12 ProjectReference of [MS-OVBA]:
-    /// https://docs.microsoft.com/en-us/openspecs/office_file_formats/ms-ovba/9a45ac1a-f1ff-4ebd-958e-537701aa8131</item>
-    /// </list>
-    ///  </remarks>
+    /**
+     * Gets a string value containing the identifier of an Automation type library.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Depending on reference type, the value of this property can be:
+     * <ul>
+     * <li>
+     * a LibidReference specified at 2.1.1.8 LibidReference of [MS-OVBA]: https://docs.microsoft.com/en-us/openspecs/office_file_formats/ms-ovba/3737ef6e-d819-4186-a5f2-6e258ddf66a5
+     * </li>
+     * <li>
+     * a ProjectReference specified at 2.1.1.12 ProjectReference of [MS-OVBA]: https://docs.microsoft.com/en-us/openspecs/office_file_formats/ms-ovba/9a45ac1a-f1ff-4ebd-958e-537701aa8131
+     * </li>
+     * </ul>
+     * </p>
+     *
+     * @return A string value containing the identifier of an Automation type library.
+     */
     public abstract String getLibId();
 
     /// <summary>

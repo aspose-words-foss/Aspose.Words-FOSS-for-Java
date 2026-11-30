@@ -73,7 +73,7 @@ class OoxmlObject implements IEmbeddedObject
     /// </summary>
     public String /*IEmbeddedObject.*/getFileNameForUser() throws Exception
     {
-        // WORDSNET-24632 Return file name from the package part.
+        // FIX 24632. Return file name from the package part.
         return Path.getFileNameWithoutExtension(mPartName);
     }
 

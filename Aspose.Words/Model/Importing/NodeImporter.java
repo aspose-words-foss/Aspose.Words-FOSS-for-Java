@@ -24,71 +24,71 @@ import com.aspose.ms.System.Text.Encoding;
 import com.aspose.XmlUtilPal;
 import com.aspose.StreamUtil;
 import com.aspose.CaseInsensitiveHashSet;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.IntToObjDictionary;
 
 
-/// <summary>
-/// Allows to efficiently perform repeated import of nodes from one document to another.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/aspose-words-document-object-model/">Aspose.Words Document Object Model (DOM)</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>Aspose.Words provides functionality for easy copying and moving fragments
-/// between Microsoft Word documents. This is known as "importing nodes".
-/// Before you can insert a fragment from one document into another, you need to "import" it.
-/// Importing creates a deep clone of the original node, ready to be inserted into the
-/// destination document.</p>
-///
-/// <p>The simplest way to import a node is to use the <see cref="DocumentBase.ImportNode(Node, bool)"/> method
-/// provided by the <see cref="Aspose.Words.DocumentBase"/> object.</p>
-///
-/// <p>However, when you need to import nodes from one document to another multiple times,
-/// it is better to use the <see cref="NodeImporter"/> class. The <see cref="NodeImporter"/>
-/// class allows to minimize the number of styles and lists created in the destination document.</p>
-///
-/// <p>Copying or moving fragments from one Microsoft Word document to another presents a number
-/// of technical challenges for Aspose.Words. In a Word document, styles and list formatting
-/// are stored centrally, separately from the text of the document. The paragraphs
-/// and runs of text merely reference the styles by internal unique identifiers.</p>
-///
-/// <p>The challenges arise from the fact that styles and lists are different in different documents.
-/// For example, to copy a paragraph formatted with the Heading 1 style from one document to another,
-/// a number of things must be taken into account: decide whether to copy the Heading 1 style from
-/// the source document to the destination document, clone the paragraph, update the cloned
-/// paragraph so it refers to the correct Heading 1 style in the destination document.
-/// If the style had to be copied, all the styles that it references (based on style
-/// and next paragraph style) should be analyzed and possibly copied too and so on.
-/// Similar issues exist when copying bulleted or numbered paragraphs because Microsoft Word
-/// stores list definitions separately from text.</p>
-///
-/// <p>The <see cref="NodeImporter"/> class is like a context, that holds the "translation tables"
-/// during the import. It correctly translates between styles and lists in the source and
-/// destination documents.</p>
-///
-/// <seealso cref="Document"/>
-/// <seealso cref="DocumentBase.ImportNode(Node, bool)"/>
-/// </remarks>
+/**
+ * Allows to efficiently perform repeated import of nodes from one document to another.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/aspose-words-document-object-model/">
+ * Aspose.Words Document Object Model (DOM)
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Aspose.Words provides functionality for easy copying and moving fragments between Microsoft Word documents. This is known as "importing nodes". Before you can insert a fragment from one document into another, you need to "import" it. Importing creates a deep clone of the original node, ready to be inserted into the destination document.
+ * </p>
+ * <p>
+ * The simplest way to import a node is to use the {@link com.aspose.words.DocumentBase#importNode(com.aspose.words.Node, boolean)} method provided by the {@link com.aspose.words.DocumentBase} object.
+ * </p>
+ * <p>
+ * However, when you need to import nodes from one document to another multiple times, it is better to use the {@link com.aspose.words.NodeImporter} class. The {@link com.aspose.words.NodeImporter} class allows to minimize the number of styles and lists created in the destination document.
+ * </p>
+ * <p>
+ * Copying or moving fragments from one Microsoft Word document to another presents a number of technical challenges for Aspose.Words. In a Word document, styles and list formatting are stored centrally, separately from the text of the document. The paragraphs and runs of text merely reference the styles by internal unique identifiers.
+ * </p>
+ * <p>
+ * The challenges arise from the fact that styles and lists are different in different documents. For example, to copy a paragraph formatted with the Heading 1 style from one document to another, a number of things must be taken into account: decide whether to copy the Heading 1 style from the source document to the destination document, clone the paragraph, update the cloned paragraph so it refers to the correct Heading 1 style in the destination document. If the style had to be copied, all the styles that it references (based on style and next paragraph style) should be analyzed and possibly copied too and so on. Similar issues exist when copying bulleted or numbered paragraphs because Microsoft Word stores list definitions separately from text.
+ * </p>
+ * <p>
+ * The {@link com.aspose.words.NodeImporter} class is like a context, that holds the "translation tables" during the import. It correctly translates between styles and lists in the source and destination documents.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.Document
+ * @see com.aspose.words.DocumentBase#importNode(com.aspose.words.Node, boolean)
+ */
 public class NodeImporter
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="NodeImporter"/> class.
-    /// </summary>
-    /// <param name="srcDoc">The source document.</param>
-    /// <param name="dstDoc">The destination document that will be the owner of imported nodes.</param>
-    /// <param name="importFormatMode">Specifies how to merge style formatting that clashes.</param>
+    /**
+     * Initializes a new instance of the {@link com.aspose.words.NodeImporter} class.
+     *
+     * @param srcDoc The source document.
+     * @param dstDoc The destination document that will be the owner of imported nodes.
+     * @param importFormatMode Specifies how to merge style formatting that clashes. The value must be one of {@link com.aspose.words.ImportFormatMode} constants.
+     */
     public NodeImporter(DocumentBase srcDoc, DocumentBase dstDoc, /*ImportFormatMode*/int importFormatMode)
     {
     	this (srcDoc, dstDoc, new ImportContext(srcDoc, dstDoc, importFormatMode));
 	
     }
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="NodeImporter"/> class.
-    /// </summary>
-    /// <param name="srcDoc">The source document.</param>
-    /// <param name="dstDoc">The destination document that will be the owner of imported nodes.</param>
-    /// <param name="importFormatMode">Specifies how to merge style formatting that clashes.</param>
-    /// <param name="importFormatOptions">Specifies various options to format imported node.</param>
+    /**
+     * Initializes a new instance of the {@link com.aspose.words.NodeImporter} class.
+     *
+     * @param srcDoc The source document.
+     * @param dstDoc The destination document that will be the owner of imported nodes.
+     * @param importFormatMode Specifies how to merge style formatting that clashes. The value must be one of {@link com.aspose.words.ImportFormatMode} constants.
+     * @param importFormatOptions Specifies various options to format imported node.
+     */
     public NodeImporter(DocumentBase srcDoc, DocumentBase dstDoc, /*ImportFormatMode*/int importFormatMode,
         ImportFormatOptions importFormatOptions)
     {
@@ -122,15 +122,31 @@ public class NodeImporter
         mFormattingDifferenceCalculator = new FormattingDifferenceCalculator(mContext);
     }
 
-    /// <summary>
-    /// <p>Imports a node from one document into another.</p>
-    /// </summary>
-    /// <remarks>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Document.ImportNodeCommon"]/*'/>
-    /// </remarks>
-    /// <param name="srcNode">The node to import.</param>
-    /// <param name="isImportChildren"><c>true</c> to import all child nodes recursively; otherwise, <c>false</c>.</param>
-    /// <returns>The cloned, imported node. The node belongs to the destination document, but has no parent.</returns>
+    /**
+     * <p>
+     * Imports a node from one document into another.
+     * </p>
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Importing a node creates a copy of the source node belonging to the importing document. The returned node has no parent. The source node is not altered or removed from the original document.
+     * </p>
+     * <p>
+     * Before a node from another document can be inserted into this document, it must be imported. During import, document-specific properties such as references to styles and lists are translated from the original to the importing document. After the node was imported, it can be inserted into the appropriate place in the document using {@link com.aspose.words.CompositeNode#insertBefore(com.aspose.words.Node, com.aspose.words.Node)} or {@link com.aspose.words.CompositeNode#insertAfter(com.aspose.words.Node, com.aspose.words.Node)}.
+     * </p>
+     * <p>
+     * If the source node already belongs to the destination document, then simply a deep clone of the source node is created.
+     * </p>
+     * </p>
+     *
+     * @param srcNode The node to import.
+     * @param isImportChildren {@code true} to import all child nodes recursively; otherwise, {@code false}.
+     * @return The cloned, imported node. The node belongs to the destination document, but has no parent.
+     */
     public Node importNode(Node srcNode, boolean isImportChildren)
     {
         return importNode(srcNode, isImportChildren, null);
@@ -420,7 +436,7 @@ public class NodeImporter
 
         if (srcListId == 0)
         {
-            // WORDSNET-24305 Check that when there is no list defined in direct paragraph`s attributes,
+            // FIX 24305. Check that when there is no list defined in direct paragraph`s attributes,
             // but its style is numbered, then corresponding style's list level refers to this style.
             // Otherwise, Word does not show numbering at all and thus forced to set numbering properties
             // into the direct paragraph's attributes.
@@ -432,7 +448,7 @@ public class NodeImporter
                 if (dstList == null)
                     return;
 
-                // WORDSNET-25249 Consider inherited listLevel.
+                // FIX 25249. Consider inherited listLevel.
                 Object levelObj = dstStyle.getParaAttr(ParaAttr.LIST_LEVEL, RevisionsView.FINAL);
                 if (levelObj == null)
                     return;
@@ -610,7 +626,7 @@ public class NodeImporter
 
             if (mImportedShapes.get(dstShapeId) != null)
             {
-                // WORDSNET-6171 Source document has non unique shape Ids.
+                // FIX 6171. Source document has non unique shape Ids.
                 // This is not a problem till it's not linked textbox. In this case textbox link can be lost.
                 // We should warn customer about this but I'm not sure about runtime warning.
 
@@ -623,7 +639,7 @@ public class NodeImporter
             }
         }
 
-        // WORDSNET-23458 Seems Word always makes imported ZOrders greater, than any of the destination ZOrders.
+        // FIX 23458. Seems Word always makes imported ZOrders greater, than any of the destination ZOrders.
         Object zOrder = dstShape.getShapePr().get(ShapeAttr.Z_ORDER);
         if (zOrder != null)
             dstShape.setZOrder(getMaxDstZOrder() + (/*int*/Integer)zOrder);
@@ -700,7 +716,7 @@ public class NodeImporter
                 }
         }
 
-        // WORDSNET-22479 Resolve theme colors. Actually, this should be done for all colors in shape,
+        // FIX 22479. Resolve theme colors. Actually, this should be done for all colors in shape,
         // but at the moment it is only done for colors of the shape fills.
         // WORDSNET-28610 Added resolving theme colors for shape Outline.
         if (mIsApplyFormattingDifference && (dstDml.getDmlShape() != null))
@@ -804,12 +820,12 @@ public class NodeImporter
             importStyleUseDestinationMode(srcRevPr, dstRevPr, FontAttr.ISTD);
         }
 
-        // WORDSNET-13302 Word removes paragraph break properties equal to its style
+        // FIX 13302. Word removes paragraph break properties equal to its style
         // properties upon importing with UseDestinationStyles option.
         if (mContext.getImportFormatMode() == ImportFormatMode.USE_DESTINATION_STYLES)
             dstBreakRunPr.removeEquals(srcPara.getParagraphStyle().getRunPr());
 
-        // WORDSNET-24437 Word always sets direct relative horizontal position into a non-empty Frame.
+        // FIX 24437. Word always sets direct relative horizontal position into a non-empty Frame.
         if (dstParaPr.hasFrameAttributes() && !dstParaPr.hasFrameRelativeHorizontalPosition())
         {
             dstParaPr.set(ParaAttr.FRAME_RELATIVE_HORIZONTAL_POSITION, srcPara.fetchInheritedParaAttr(ParaAttr.FRAME_RELATIVE_HORIZONTAL_POSITION, RevisionsView.ORIGINAL));
@@ -1144,7 +1160,7 @@ public class NodeImporter
         {
             /*ImportFormatMode*/int originalFormatMode = mContext.getImportFormatMode();
             // Force to import with UseDestinationStyles mode.
-            // WORDSNET-19268 The new option is introduced that allows to copy styles in KeepSourceFormatting mode.
+            // FIX 19268. The new option is introduced that allows to copy styles in KeepSourceFormatting mode.
             // In this case we should not force UseDestinationStyles mode.
             if ((mContext.getImportFormatMode() == ImportFormatMode.KEEP_SOURCE_FORMATTING) &&
                 !mContext.getImportFormatOptions().getForceCopyStyles())
@@ -1155,7 +1171,7 @@ public class NodeImporter
             Style dstStyle = mContext.getDstStyles().importStyle(mContext, srcStyle);
 
             // No need to set istd explicitly for Normal as it is topmost base style.
-            // WORDSNET-21101 Should check destination style identifier instead of source one.
+            // FIX 21101. Should check destination style identifier instead of source one.
             if (dstStyle.getStyleIdentifier() == StyleIdentifier.NORMAL)
                 dstAttrs.remove(istdKey);
             else
@@ -1319,10 +1335,10 @@ public class NodeImporter
         Story parentStory = para.getParentStory();
 
         // Paragraph is not inside Body (only when importing entire document),
-        // WORDSNET-19796 OR when importing entire sections as well.
+        // FIX 19796. OR when importing entire sections as well.
         boolean isDocumentLevelImport = (mContext.getTopmostNode().getNodeType() == NodeType.DOCUMENT) || (mContext.getTopmostNode().getNodeType() == NodeType.SECTION);
 
-        // WORDSNET-20376 Word behavior is different for header/footers and body.
+        // FIX 20376. Word behavior is different for header/footers and body.
         // Behavior is not to apply formatting difference for headers and footers
         // the IgnoreHeaderFooter option has been added to control that.
         // True is default, this mimics Word behavior and do not apply difference.
@@ -1347,7 +1363,7 @@ public class NodeImporter
                 return false;
 
             // Paragraph is inside Shape.
-            // WORDSNET-18202 Ignore text boxes on option.
+            // FIX 18202. Ignore text boxes on option.
             if (para.isInShape() && isIgnoreParaInTextBox(para))
                 return false;
         }
@@ -1393,7 +1409,7 @@ public class NodeImporter
 
         for (FontInfo fontInfo : fontInfos)
         {
-            // WORDSNET-25387 Check font alternative name is not empty.
+            // FIX 25387. Check font alternative name is not empty.
             if ((msString.equals(fontName.getName(), fontInfo.getName())) &&
                 (fontInfo.getAltName().length() != 0) && StringUtil.containsOnlyAscii(fontInfo.getAltName()))
             {
@@ -1425,11 +1441,11 @@ public class NodeImporter
         Theme srcTheme = mContext.getSrcDoc().getThemeInternal();
         Theme dstTheme = mContext.getDstDoc().getThemeInternal();
 
-        // WORDSNET-23703 Resolve themes in defaults before comparison.
+        // FIX 23703 Resolve themes in defaults before comparison.
         Theme.apply(srcTheme, srcStyles.getDefaultRunPr());
         Theme.apply(dstTheme, dstStyles.getDefaultRunPr());
 
-        // WORDSNET-25032 Bring font names to Ascii strings before comparison.
+        // FIX 25032 Bring font names to Ascii strings before comparison.
         replaceWithAsciiFontNames(srcStyles.getDefaultRunPr(), mContext.getSrcDoc().getFontInfos());
         replaceWithAsciiFontNames(dstStyles.getDefaultRunPr(), mContext.getDstDoc().getFontInfos());
 
@@ -1461,7 +1477,7 @@ public class NodeImporter
                     RunPr srcExpandedRunPr = srcStyle.getExpandedRunPr(runPrExpandFlags);
                     RunPr dstExpandedRunPr = dstStyle.getExpandedRunPr(runPrExpandFlags);
 
-                    // WORDSNET-23703 Apply themes before comparison.
+                    // FIX 23703 Apply themes before comparison.
                     Theme.apply(srcTheme, srcExpandedRunPr);
                     Theme.apply(dstTheme, dstExpandedRunPr);
                     if (!srcExpandedRunPr.equals(dstExpandedRunPr, Style.COMPARISON_IGNORABLE_KEYS))
@@ -1474,7 +1490,7 @@ public class NodeImporter
                         if (!srcExpandedParaPr.equals(dstExpandedParaPr, Style.COMPARISON_IGNORABLE_KEYS))
                             return false;
 
-                        // WORDSNET-19316 Check also lists formatting of the styles.
+                        // FIX 19316 Check also lists formatting of the styles.
                         List srcList = srcStyle.getListInternal();
                         List dstList = dstStyle.getListInternal();
 
@@ -1512,7 +1528,7 @@ public class NodeImporter
         if (ArgumentUtil.bothAreNull(srcList, dstList))
             return true;
 
-        // WORDSNET-19275 Compare list formatting only for list with the same ids.
+        // FIX 19275. Compare list formatting only for list with the same ids.
         if (srcList.getListId() != dstList.getListId() && !mContext.getImportFormatOptions().getKeepSourceNumbering())
            return true;
 
@@ -1704,8 +1720,8 @@ public class NodeImporter
             // WORDSNET-26114 Compare case insensitive.
             mBookmarkNamesCache = new CaseInsensitiveHashSet();
 
-            // WORDSNET-25817 Improved bookmark handling.
-            HashMap<String, BookmarkEnd> bookmarkEnds = new HashMap<String, BookmarkEnd>();
+            // FIX 25817. Improved bookmark handling.
+            LinkedHashMap<String, BookmarkEnd> bookmarkEnds = new LinkedHashMap<String, BookmarkEnd>();
             for(BookmarkEnd bookmarkEnd : (Iterable<BookmarkEnd>) mContext.getDstDoc().getChildNodes(NodeType.BOOKMARK_END, true))
                 bookmarkEnds.put(bookmarkEnd.getName(), bookmarkEnd);
 
@@ -1759,7 +1775,7 @@ public class NodeImporter
         new IntToObjDictionary<SortedIntegerListGeneric<ShapeBase>>();
 
     private CaseInsensitiveHashSet mBookmarkNamesCache;
-    private /*final*/ HashMap<String, String> mBookmarkNamesTranslationTable = new HashMap<String, String>();
+    private /*final*/ LinkedHashMap<String, String> mBookmarkNamesTranslationTable = new LinkedHashMap<String, String>();
     private /*final*/ ArrayList<BookmarkStart> mGoBackBookmarkStarts = new ArrayList<BookmarkStart>();
     private /*final*/ ArrayList<BookmarkEnd> mGoBackBookmarkEnds = new ArrayList<BookmarkEnd>();
     private boolean mIsTopmostNodeIncluded;

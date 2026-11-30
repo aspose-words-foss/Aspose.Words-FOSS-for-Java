@@ -96,7 +96,7 @@ import com.aspose.HSLColor;
         if (color.isEmpty())
             return (int) 0xff000000L;
 
-        // WORDSNET-13087 fAuto MUST be 0 at least for shading. Otherwise Word shows error message and unable to load complete document.
+        // FIX 13087. fAuto MUST be 0 at least for shading. Otherwise Word shows error message and unable to load complete document.
         return (/*uint*/int)(color.getR() | (color.getG() << 8) | (color.getB() << 16));
     }
 

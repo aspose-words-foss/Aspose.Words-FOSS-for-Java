@@ -6,25 +6,32 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Represents the font pitch. 
-/// </summary>
-/// <remarks>The pitch indicates if the font is fixed pitch, proportionally spaced, or relies on a default setting.</remarks>
+/**
+ * Represents the font pitch.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * The pitch indicates if the font is fixed pitch, proportionally spaced, or relies on a default setting.
+ * </p>
+ */
 public /*enum*/ final class FontPitch
 {
     private FontPitch(){}
     
-    /// <summary>
-    /// Specifies that no information is available about the pitch of a font.
-    /// </summary>
+    /**
+     * Specifies that no information is available about the pitch of a font.
+     */
     public static final int DEFAULT = 0;
-    /// <summary>
-    /// Specifies that this is a fixed width font.
-    /// </summary>
+    /**
+     * Specifies that this is a fixed width font.
+     */
     public static final int FIXED = 1;
-    /// <summary>
-    /// Specifies that this is a proportional width font.
-    /// </summary>
+    /**
+     * Specifies that this is a proportional width font.
+     */
     public static final int VARIABLE = 2;
     
     /// <summary>

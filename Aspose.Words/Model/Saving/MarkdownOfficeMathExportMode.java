@@ -6,37 +6,44 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how Aspose.Words exports OfficeMath to Markdown.
-/// </summary>
+/**
+ * Specifies how Aspose.Words exports OfficeMath to Markdown.
+ */
 public /*enum*/ final class MarkdownOfficeMathExportMode
 {
     private MarkdownOfficeMathExportMode(){}
     
-    /// <summary>
-    /// Export OfficeMath as plain text.
-    /// </summary>
+    /**
+     * Export OfficeMath as plain text.
+     */
     public static final int TEXT = 0;
 
-    /// <summary>
-    /// Export OfficeMath as image.
-    /// </summary>
+    /**
+     * Export OfficeMath as image.
+     */
     public static final int IMAGE = 1;
 
-    /// <summary>
-    /// Export OfficeMath as MathML.
-    /// </summary>
+    /**
+     * Export OfficeMath as MathML.
+     */
     public static final int MATH_ML = 2;
 
-    /// <summary>
-    /// Export OfficeMath as LaTeX.
-    /// </summary>
+    /**
+     * Export OfficeMath as LaTeX.
+     */
     public static final int LATEX = 3;
 
-    /// <summary>
-    /// Export OfficeMath as LaTeX that is compatible with MarkItDown.
-    /// </summary>
-    /// <remarks>Please see https://github.com/microsoft/markitdown for details on MarkItDown.</remarks>
+    /**
+     * Export OfficeMath as LaTeX that is compatible with MarkItDown.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Please see https://github.com/microsoft/markitdown for details on MarkItDown.
+     * </p>
+     */
     public static final int MARK_IT_DOWN = 4;
     
     /// <summary>

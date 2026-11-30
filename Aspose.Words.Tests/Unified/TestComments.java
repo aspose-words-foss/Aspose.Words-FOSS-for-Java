@@ -116,7 +116,7 @@ public class TestComments extends UnifiedTestsBase
 	}
 
     /// <summary>
-    /// WORDSNET-4346 “System.NullReferenceException” exception occurs during saving document after inserting comment.
+    /// Defect 4346 (fixed) - “System.NullReferenceException” exception occurs during saving document after inserting comment.
     /// RK The problem was caused by null author and initials. Changed defaults to empty strings.
     /// </summary>
     //JAVA: method is internalized
@@ -925,7 +925,7 @@ public class TestComments extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Additional test for WORDSNET-24100
+    /// Additional test for WORDSNET-24100.
     /// </summary>
     @Test
     public void test24100A() throws Exception

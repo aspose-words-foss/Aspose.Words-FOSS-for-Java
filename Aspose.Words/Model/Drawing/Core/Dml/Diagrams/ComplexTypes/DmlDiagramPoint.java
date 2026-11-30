@@ -6,7 +6,7 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import java.util.Map;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -38,14 +38,14 @@ class DmlDiagramPoint extends DmlExtensionListSource
     Map<String, String> getAlternateContentChoiceAttributes()
     {
         if(mChoiceAttributes == null)
-            mChoiceAttributes = new HashMap<String, String>();
+            mChoiceAttributes = new LinkedHashMap<String, String>();
         return mChoiceAttributes;
     }
 
     Map<String, String> getAlternateContentAttributes()
     {
         if (mAlternateContentAttributes == null)
-            mAlternateContentAttributes = new HashMap<String, String>();
+            mAlternateContentAttributes = new LinkedHashMap<String, String>();
         return mAlternateContentAttributes;
     }
 
@@ -56,7 +56,7 @@ class DmlDiagramPoint extends DmlExtensionListSource
     private DmlShapeProperties mShapeProperties;
     private DmlPropertySet mPropertySet;
     private DmlDiagramPoint mFallbackPoint;
-    private HashMap<String, String> mChoiceAttributes;
-    private HashMap<String, String> mAlternateContentAttributes;
+    private LinkedHashMap<String, String> mChoiceAttributes;
+    private LinkedHashMap<String, String> mAlternateContentAttributes;
 }
 

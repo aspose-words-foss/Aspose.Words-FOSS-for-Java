@@ -6,48 +6,48 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies type of a break inside a document.
-/// </summary>
+/**
+ * Specifies type of a break inside a document.
+ */
 public /*enum*/ final class BreakType
 {
     private BreakType(){}
     
-    /// <summary>
-    /// Break between paragraphs.
-    /// </summary>
+    /**
+     * Break between paragraphs.
+     */
     public static final int PARAGRAPH_BREAK = 0;
-    /// <summary>
-    /// Explicit page break.
-    /// </summary>
+    /**
+     * Explicit page break.
+     */
     public static final int PAGE_BREAK = 1;
-    /// <summary>
-    /// Explicit column break.
-    /// </summary>
+    /**
+     * Explicit column break.
+     */
     public static final int COLUMN_BREAK = 2;
-    /// <summary>
-    /// Specifies start of new section on the same page as the previous section.
-    /// </summary>
+    /**
+     * Specifies start of new section on the same page as the previous section.
+     */
     public static final int SECTION_BREAK_CONTINUOUS = 3;
-    /// <summary>
-    /// Specifies start of new section in the new column.
-    /// </summary>
+    /**
+     * Specifies start of new section in the new column.
+     */
     public static final int SECTION_BREAK_NEW_COLUMN = 4;
-    /// <summary>
-    /// Specifies start of new section on a new page.
-    /// </summary>
+    /**
+     * Specifies start of new section on a new page.
+     */
     public static final int SECTION_BREAK_NEW_PAGE = 5;
-    /// <summary>
-    /// Specifies start of new section on a new even page.
-    /// </summary>
+    /**
+     * Specifies start of new section on a new even page.
+     */
     public static final int SECTION_BREAK_EVEN_PAGE = 6;
-    /// <summary>
-    /// Specifies start of new section on a odd page.
-    /// </summary>
+    /**
+     * Specifies start of new section on a odd page.
+     */
     public static final int SECTION_BREAK_ODD_PAGE = 7;
-    /// <summary>
-    /// Explicit line break.
-    /// </summary>
+    /**
+     * Explicit line break.
+     */
     public static final int LINE_BREAK = 8;
     
     /// <summary>

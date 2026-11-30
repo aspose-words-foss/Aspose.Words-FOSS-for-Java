@@ -6,65 +6,60 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the display units for an axis.
-/// </summary>
-/// <dev>
-/// Corresponds to the ST_BuiltInUnit simple type (5.7.3.6).
-/// </dev>
+/**
+ * Specifies the display units for an axis.
+ */
 public /*enum*/ final class AxisBuiltInUnit
 {
     private AxisBuiltInUnit(){}
     
-    /// <summary>
-    /// Specifies the values on the chart shall displayed as is.
-    /// </summary>
+    /**
+     * Specifies the values on the chart shall displayed as is.
+     */
     public static final int NONE = 0;
-    /// <summary>
-    /// Specifies the values on the chart shall be divided by a user-defined divisor. This value is not supported
-    /// by the new chart types of MS Office 2016.
-    /// </summary>
+    /**
+     * Specifies the values on the chart shall be divided by a user-defined divisor. This value is not supported by the new chart types of MS Office 2016.
+     */
     public static final int CUSTOM = 1;
-    /// <summary>
-    /// Specifies the values on the chart shall be divided by 1,000,000,000.
-    /// </summary>
+    /**
+     * Specifies the values on the chart shall be divided by 1,000,000,000.
+     */
     public static final int BILLIONS = 2;
-    /// <summary>
-    /// Specifies the values on the chart shall be divided by 100,000,000.
-    /// </summary>
+    /**
+     * Specifies the values on the chart shall be divided by 100,000,000.
+     */
     public static final int HUNDRED_MILLIONS = 3;
-    /// <summary>
-    /// Specifies the values on the chart shall be divided by 100.
-    /// </summary>
+    /**
+     * Specifies the values on the chart shall be divided by 100.
+     */
     public static final int HUNDREDS = 4;
-    /// <summary>
-    /// Specifies the values on the chart shall be divided by 100,000.
-    /// </summary>
+    /**
+     * Specifies the values on the chart shall be divided by 100,000.
+     */
     public static final int HUNDRED_THOUSANDS = 5;
-    /// <summary>
-    /// Specifies the values on the chart shall be divided by 1,000,000.
-    /// </summary>
+    /**
+     * Specifies the values on the chart shall be divided by 1,000,000.
+     */
     public static final int MILLIONS = 6;
-    /// <summary>
-    /// Specifies the values on the chart shall be divided by 10,000,000.
-    /// </summary>
+    /**
+     * Specifies the values on the chart shall be divided by 10,000,000.
+     */
     public static final int TEN_MILLIONS = 7;
-    /// <summary>
-    /// Specifies the values on the chart shall be divided by 10,000.
-    /// </summary>
+    /**
+     * Specifies the values on the chart shall be divided by 10,000.
+     */
     public static final int TEN_THOUSANDS = 8;
-    /// <summary>
-    /// Specifies the values on the chart shall be divided by 1,000.
-    /// </summary>
+    /**
+     * Specifies the values on the chart shall be divided by 1,000.
+     */
     public static final int THOUSANDS = 9;
-    /// <summary>
-    /// Specifies the values on the chart shall be divided by 1,000,000,000,0000.
-    /// </summary>
+    /**
+     * Specifies the values on the chart shall be divided by 1,000,000,000,0000.
+     */
     public static final int TRILLIONS = 10;
-    /// <summary>
-    /// Specifies the values on the chart shall be divided by 0.01. This value is supported only by the new chart
-    /// types of MS Office 2016.
-    /// </summary>
+    /**
+     * Specifies the values on the chart shall be divided by 0.01. This value is supported only by the new chart types of MS Office 2016.
+     */
     public static final int PERCENTAGE = 11;
     
     /// <summary>

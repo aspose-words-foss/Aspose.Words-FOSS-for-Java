@@ -24,7 +24,7 @@ public class TestUri
         msAssert.areEqual(new msUri("C:/Test.docx").getLocalPath(), expected);
         msAssert.areEqual(new msUri("C:\\Test.docx").getLocalPath(), expected);
 
-        // WORDSNET-785
+        // FIX 785
         msAssert.areEqual(new msUri("   file:C:/Test.docx").getLocalPath(), expected);
         msAssert.areEqual(new msUri("   file:/C:/Test.docx").getLocalPath(), expected);
         msAssert.areEqual(new msUri("   file://C:/Test.docx").getLocalPath(), expected);

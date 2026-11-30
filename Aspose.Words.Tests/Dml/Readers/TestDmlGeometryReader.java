@@ -149,7 +149,7 @@ public class TestDmlGeometryReader
     }
 
     /// <summary>
-    /// Test is concerned with WORDSNET-14145
+    /// Test is concerned with WORDSNET-14145.
     /// Checks that connection sites are validated after reading and
     /// invalid sites were skipped while reading.
     /// </summary>
@@ -202,7 +202,7 @@ public class TestDmlGeometryReader
     }
 
     /// <summary>
-    /// Test is concerned with WORDSNET-14145
+    /// Test is concerned with WORDSNET-14145.
     /// Checks that in case when attributes of the sites and child elements are missed or empty
     /// then such sites were skipped while reading.
     /// </summary>

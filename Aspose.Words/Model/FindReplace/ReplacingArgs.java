@@ -9,13 +9,20 @@ import com.aspose.ms.System.Text.RegularExpressions.Match;
 import com.aspose.ArgumentUtil;
 
 
-/// <summary>
-/// Provides data for a custom replace operation.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/find-and-replace/">Find and Replace</a> documentation article.</para>
-/// </summary>
-/// <seealso cref="IReplacingCallback"/>
-/// <seealso cref="Range"/>
-/// <seealso cref="Range.Replace(string, string, FindReplaceOptions)"/>
+/**
+ * Provides data for a custom replace operation.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/find-and-replace/">
+ * Find and Replace
+ * </a>
+ *  documentation article.
+ * </p>
+ *
+ * @see com.aspose.words.IReplacingCallback
+ * @see com.aspose.words.Range
+ * @see com.aspose.words.Range#replace(java.lang.String, java.lang.String, com.aspose.words.FindReplaceOptions)
+ */
 public class ReplacingArgs
 {
     /// <summary>
@@ -41,32 +48,62 @@ public class ReplacingArgs
     //JAVA: property accessor is internalized
 	Match getMatchInternal() { return mMatch; }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * The {@link java.util.regex.Matcher} resulting from a single regular expression match during a <b>Replace</b>.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * <tt>
+	 * Matcher.start()
+	 * </tt>
+	 *  gets the zero-based starting position of the match from the start of the find and replace range.
+	 * </p>
+	 * </p>
+	 *
+	 * @return The corresponding {@link java.util.regex.Matcher} value.
+	 */
 	public java.util.regex.Matcher getMatch() { return Match.toJava(getMatchInternal()); }
 
-    /// <summary>
-    /// Gets the node that contains the beginning of the match.
-    /// </summary>
+    /**
+     * Gets the node that contains the beginning of the match.
+     *
+     * @return The node that contains the beginning of the match.
+     */
     public Node getMatchNode() { return mMatchNode; };
 
     private Node mMatchNode;
 
-    /// <summary>
-    /// Gets the node that contains the end of the match.
-    /// </summary>
+    /**
+     * Gets the node that contains the end of the match.
+     *
+     * @return The node that contains the end of the match.
+     */
     public Node getMatchEndNode() { return mMatchEndNode; };
 
     private Node mMatchEndNode;
 
-    /// <summary>
-    /// Gets the zero-based starting position of the match from the start of
-    /// the node that contains the beginning of the match.
-    /// </summary>
+    /**
+     * Gets the zero-based starting position of the match from the start of the node that contains the beginning of the match.
+     *
+     * @return The zero-based starting position of the match from the start of the node that contains the beginning of the match.
+     */
     public int getMatchOffset() { return mMatchOffset; }
 
-    /// <summary>
-    /// Gets or sets the replacement string.
-    /// </summary>
+    /**
+     * Gets the replacement string.
+     *
+     * @return The replacement string.
+     */
     public String getReplacement() { return mReplacement; }
+    /**
+     * Sets the replacement string.
+     *
+     * @param value The replacement string.
+     */
     public void setReplacement(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
@@ -74,16 +111,37 @@ public class ReplacingArgs
     }
     private String mGroupName;
 
-    /// <summary>
-    /// Identifies, by index, a captured group in the <see cref="Match"/>
-    /// that is to be replaced with the <see cref="Replacement"/> string.
-    /// </summary>
-    /// <remarks>
-    /// <ms><p><see cref="GroupIndex"/> has effect only when <see cref="GroupName"/> is <c>null</c>.</p></ms>
-    /// <cpp><p><see cref="GroupIndex"/> has effect only when <see cref="GroupName"/> is <c>null</c>.</p></cpp>
-    /// <p>Default is zero.</p>
-    /// </remarks>
+    /**
+     * Identifies, by index, a captured group in the {@link com.aspose.words.ReplacingArgs#getMatch()} that is to be replaced with the {@link com.aspose.words.ReplacingArgs#getReplacement()} / {@link com.aspose.words.ReplacingArgs#setReplacement(java.lang.String)} string.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Default is zero.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getGroupIndex() { return mGroupIndex; }
+    /**
+     * Identifies, by index, a captured group in the {@link com.aspose.words.ReplacingArgs#getMatch()} that is to be replaced with the {@link com.aspose.words.ReplacingArgs#getReplacement()} / {@link com.aspose.words.ReplacingArgs#setReplacement(java.lang.String)} string.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Default is zero.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setGroupIndex(int value) { mGroupIndex = value; }
 
     private /*final*/ Match mMatch;

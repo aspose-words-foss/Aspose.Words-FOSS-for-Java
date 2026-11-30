@@ -34,7 +34,7 @@ import com.aspose.ms.System.Text.Encoding;
         {
             int length = (reader.readUInt16() & 0xFFFF) * 2;
 
-            // WORDSNET-5512 Resilience from reading invalid strings.
+            // FIX 5512. Resilience from reading invalid strings.
             if (!StreamUtil.hasEnoughBytesToRead(reader, length))
                 length = 0;
 

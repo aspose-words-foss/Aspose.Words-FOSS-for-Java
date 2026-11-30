@@ -71,7 +71,7 @@ import com.aspose.Debug;
                 }
                 case /*"panose1"*/2:
                 {
-                    // WORDSNET-20762 Panose can be null, need to check it.
+                    // FIX 20762. Panose can be null, need to check it.
                     String panose = xmlReader.readVal();
                     if (StringUtil.hasChars(panose))
                         fontInfo.setPanose(NrxXmlUtil.hexToBytes(panose, FontInfo.PANOSE_LENGTH));
@@ -82,7 +82,7 @@ import com.aspose.Debug;
                     String charset = xmlReader.readVal();
                     if (StringUtil.hasChars(charset))
                     {
-                        // WORDSNET-19353 0x prefix is not allowed. Make format parsable.
+                        // FIX 19353. 0x prefix is not allowed. Make format parsable.
                         fontInfo.setCharset(NrxXmlUtil.hexToInt(charset.replace("x", "")));
                     }
                     else

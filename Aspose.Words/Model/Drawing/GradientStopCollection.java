@@ -11,14 +11,24 @@ import java.util.Iterator;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// Contains a collection of <see cref="GradientStop"/> objects.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-graphic-elements/">Working with Graphic Elements</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// You do not create instances of this class directly.
-/// Use the <see cref="Fill.GradientStops"/> property to access gradient stops of fill objects.
-/// </remarks>
+/**
+ * Contains a collection of {@link com.aspose.words.GradientStop} objects.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-graphic-elements/">
+ * Working with Graphic Elements
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * You do not create instances of this class directly. Use the {@link com.aspose.words.Fill#getGradientStops()} property to access gradient stops of fill objects.
+ * </p>
+ */
 public class GradientStopCollection implements Iterable<GradientStop>
 {
     /// <summary>
@@ -32,9 +42,11 @@ public class GradientStopCollection implements Iterable<GradientStop>
         mThemeProvider = themeProvider;
     }
 
-    /// <summary>
-    /// Gets or sets a <see cref="GradientStop"/> object in the collection.
-    /// </summary>
+    /**
+     * Gets a {@link com.aspose.words.GradientStop} object in the collection.
+     *
+     * @return A {@link com.aspose.words.GradientStop} object in the collection.
+     */
     public GradientStop get(int index)
     {
         if ((index < 0) || (index >= getCount()))
@@ -48,6 +60,11 @@ public class GradientStopCollection implements Iterable<GradientStop>
 
         return gradientStop;
     }
+    /**
+     * Sets a {@link com.aspose.words.GradientStop} object in the collection.
+     *
+     * @param value A {@link com.aspose.words.GradientStop} object in the collection.
+     */
     public void set(int index, GradientStop value)
     {
         ArgumentUtil.checkNotNull(value, "GradientStop");
@@ -74,9 +91,9 @@ public class GradientStopCollection implements Iterable<GradientStop>
         mParentFill.getGradientStops().set(index, value.getDmlGradientStop());
     }
 
-    /// <summary>
-    /// Inserts a <see cref="GradientStop"/> to the collection at a specified index.
-    /// </summary>
+    /**
+     * Inserts a {@link com.aspose.words.GradientStop} to the collection at a specified index.
+     */
     public GradientStop insert(int index, GradientStop gradientStop)
     {
         ArgumentUtil.checkNotNull(gradientStop, "GradientStop");
@@ -96,18 +113,19 @@ public class GradientStopCollection implements Iterable<GradientStop>
         return gradientStop;
     }
 
-    /// <summary>
-    /// Adds a specified <see cref="GradientStop"/> to a gradient.
-    /// </summary>
+    /**
+     * Adds a specified {@link com.aspose.words.GradientStop} to a gradient.
+     */
     public GradientStop add(GradientStop gradientStop)
     {
         return insert(getCount(), gradientStop);
     }
 
-    /// <summary>
-    /// Removes a <see cref="GradientStop"/> from the collection at a specified index.
-    /// </summary>
-    /// <returns>Removed <see cref="GradientStop"/>.</returns>
+    /**
+     * Removes a {@link com.aspose.words.GradientStop} from the collection at a specified index.
+     *
+     * @return Removed {@link com.aspose.words.GradientStop}.
+     */
     public GradientStop removeAt(int index)
     {
         if (getCount() <= 2)
@@ -126,10 +144,11 @@ public class GradientStopCollection implements Iterable<GradientStop>
         return gradientStop;
     }
 
-    /// <summary>
-    /// Removes a specified <see cref="GradientStop"/> from the collection.
-    /// </summary>
-    /// <returns><c>true</c> if gradient stop was successfully removed, otherwise <c>false</c>.</returns>
+    /**
+     * Removes a specified {@link com.aspose.words.GradientStop} from the collection.
+     *
+     * @return {@code true} if gradient stop was successfully removed, otherwise {@code false}.
+     */
     public boolean remove(GradientStop gradientStop)
     {
         if (getGradientStops().remove(gradientStop))
@@ -142,9 +161,9 @@ public class GradientStopCollection implements Iterable<GradientStop>
     }
 
     //>>>>>>>> #region  IEnumerator implementation
-    /// <summary>
-    /// Returns an enumerator that iterates through the collection.
-    /// </summary>
+    /**
+     * Returns an enumerator that iterates through the collection.
+     */
     public Iterator<GradientStop> iterator()
     {
         return getGradientStops().iterator();
@@ -157,9 +176,11 @@ public class GradientStopCollection implements Iterable<GradientStop>
     //Iterator iterator()
     //<<<<<<<< #endregion 
 
-    /// <summary>
-    /// Gets an integer value indicating the number of items in the collection.
-    /// </summary>
+    /**
+     * Gets an integer value indicating the number of items in the collection.
+     *
+     * @return An integer value indicating the number of items in the collection.
+     */
     public int getCount() { return mParentFill.getGradientStops().size(); }
 
     /// <summary>

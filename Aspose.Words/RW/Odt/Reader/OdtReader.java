@@ -122,7 +122,7 @@ import com.aspose.ms.System.IO.StreamReader;
         switch (gStringSwitchMap.of(mimeType))
         {
             case/*OdtContentTypes.OPEN_DOCUMENT_TEXT*/0:
-            // WORDSNET-23560 Added 'OpenDocument Master Document' mime type.
+            // FIX 23560. Added 'OpenDocument Master Document' mime type.
             case
         /*OdtContentTypes.OPEN_DOCUMENT_MASTER_DOCUMENT*/1:
                 return LoadFormat.ODT;

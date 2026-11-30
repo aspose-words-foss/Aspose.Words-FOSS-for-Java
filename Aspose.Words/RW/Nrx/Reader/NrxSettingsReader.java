@@ -29,7 +29,7 @@ import com.aspose.StringUtil;
                 case /*"rsidRoot"*/0:
                 {  
                     attrVal = xmlReader.readVal();
-                    // WORDSNET-16208 Do not set document properties when attribute "val" is missed in "rsid" or "rsidRoot".
+                    // FIX 16208 - Do not set document properties when attribute "val" is missed in "rsid" or "rsidRoot".
                     if (StringUtil.hasChars(attrVal))
                         docPr.RsidRoot = NrxXmlUtil.hexToInt(attrVal);
                     break;

@@ -6,7 +6,7 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import com.aspose.Debug;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 
@@ -24,8 +24,8 @@ class OfficeMathToShapeConverter
         mDocument = document;
         mSaveFormat = saveFormat;
 
-        mConvertedOfficeMathToShape = new HashMap<OfficeMath, Shape>();
-        mShapeToConvertedOfficeMath = new HashMap<ShapeBase, OfficeMath>();
+        mConvertedOfficeMathToShape = new LinkedHashMap<OfficeMath, Shape>();
+        mShapeToConvertedOfficeMath = new LinkedHashMap<ShapeBase, OfficeMath>();
     }
 
     /*virtual*/ /*VisitorAction*/int visitOfficeMathStart(OfficeMath officeMath, DocumentValidator validator)
@@ -89,7 +89,7 @@ class OfficeMathToShapeConverter
     /// Keys are instances of <see cref="OfficeMath"/>.
     /// Values are instances of <see cref="Shape"/>.
     /// </summary>
-    private /*final*/ HashMap<OfficeMath, Shape> mConvertedOfficeMathToShape;
+    private /*final*/ LinkedHashMap<OfficeMath, Shape> mConvertedOfficeMathToShape;
 
     /// <summary>
     /// Maps original ShapeBase objects to converted OfficeMath objects
@@ -97,6 +97,6 @@ class OfficeMathToShapeConverter
     /// Keys are instances of <see cref="ShapeBase"/>.
     /// Values are instances of <see cref="OfficeMath"/>.
     /// </summary>
-    private /*final*/ HashMap<ShapeBase, OfficeMath> mShapeToConvertedOfficeMath;
+    private /*final*/ LinkedHashMap<ShapeBase, OfficeMath> mShapeToConvertedOfficeMath;
 }
 

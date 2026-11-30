@@ -12,10 +12,16 @@ import com.aspose.ConvertUtilCore;
 import com.aspose.Debug;
 
 
-/// <summary>
-/// Represents special formatting applied to some area of a table with assigned table style.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-tables/">Working with Tables</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents special formatting applied to some area of a table with assigned table style.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-tables/">
+ * Working with Tables
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSource, IParaAttrSource, IRunAttrSource, Cloneable
 {
     ConditionalStyle(/*TableStyleOverrideType*/int overrideType)
@@ -30,9 +36,9 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
         mParentStyle = parentStyle;
     }
 
-    /// <summary>
-    /// Clears formatting of this conditional style.
-    /// </summary>
+    /**
+     * Clears formatting of this conditional style.
+     */
     public void clearFormatting()
     {
         if (mParaPr != null)
@@ -72,9 +78,9 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
         return lhs;
     }
 
-    /// <summary>
-    /// Compares this conditional style with the specified object.
-    /// </summary>
+    /**
+     * Compares this conditional style with the specified object.
+     */
     public /*override*/ boolean equals(Object obj)
     {
         if (msObject.referenceEquals(null, obj))
@@ -104,10 +110,9 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
             (getTablePr().equals(style.getTablePr(), Style.COMPARISON_IGNORABLE_KEYS));
     }
 
-    /// <summary>
-    /// Calculates hash code for this object.
-    /// </summary>
-    /// <javaName>int hashCode()</javaName>
+    /**
+     * Calculates hash code for this object.
+     */
     public /*override*/ int hashCode()
     {
         int hashCode = /*enum.hashCode()=(int)value*/getOverrideType();
@@ -129,12 +134,20 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
 
     //>>>>>>>> #region  IBorderAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IBorderAttrSource.*/getDirectBorderAttr(int key)
     {
         return (mCellPr != null) ? mCellPr.get(key) : null;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IBorderAttrSource.*/fetchInheritedBorderAttr(int key)
     {
@@ -146,12 +159,20 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
         return CellPr.fetchDefaultAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IBorderAttrSource.*/setBorderAttr(int key, Object value)
     {
         getCellPr().setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public SortedList<Integer, Integer> /*IBorderAttrSource.*/getPossibleBorderKeys() { return CellPr.POSSIBLE_BORDER_KEYS; }
 
@@ -159,6 +180,10 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
 
     //>>>>>>>> #region  IShadingAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IShadingAttrSource.*/fetchInheritedShadingAttr(int key)
     {
@@ -169,12 +194,20 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
 
     //>>>>>>>> #region  IParaAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IParaAttrSource.*/setParaAttr(int key, Object value)
     {
         getParaPr().setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IParaAttrSource.*/removeParaAttr(int key)
     {
@@ -182,6 +215,10 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
             mParaPr.remove(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IParaAttrSource.*/clearParaAttrs()
     {
@@ -189,6 +226,10 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
             mParaPr.clear();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IParaAttrSource.*/fetchInheritedParaAttr(int key)
     {
@@ -203,18 +244,30 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
         return mParentStyle.getStyles().getDefaultParaPr().fetchAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IParaAttrSource.*/getDirectParaAttr(int key)
     {
         return (mParaPr != null) ? mParaPr.getDirectAttr(key) : null;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IParaAttrSource.*/getDirectParaAttr(int key, /*RevisionsView*/int revisionsView)
     {
         return (mParaPr != null) ? mParaPr.getDirectAttr(key, revisionsView) : null;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IParaAttrSource.*/fetchParaAttr(int key)
     {
@@ -226,18 +279,30 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
 
     //>>>>>>>> #region  IRunAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key)
     {
         return ((IRunAttrSource)this).getDirectRunAttr(key, RevisionsView.ORIGINAL);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key, /*RevisionsView*/int revisionsView)
     {
         return (mRunPr != null) ? mRunPr.getDirectAttr(key, revisionsView) : null;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/fetchInheritedRunAttr(int key)
     {
@@ -245,12 +310,20 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
         return (value != null) ? value : mParentStyle.getFontAttr(key, true);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/setRunAttr(int key, Object value)
     {
         getRunPr().setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/removeRunAttr(int key)
     {
@@ -258,6 +331,10 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
             mRunPr.remove(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/clearRunAttrs()
     {
@@ -324,9 +401,11 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
         return fetchInheritedCellAttr(key);
     }
 
-    /// <summary>
-    /// Gets the paragraph formatting of the conditional style.
-    /// </summary>
+    /**
+     * Gets the paragraph formatting of the conditional style.
+     *
+     * @return The paragraph formatting of the conditional style.
+     */
     public ParagraphFormat getParagraphFormat()
     {
         if (mParagraphFormatCache == null)
@@ -334,9 +413,11 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
         return mParagraphFormatCache;
     }
 
-    /// <summary>
-    /// Gets the character formatting of the conditional style.
-    /// </summary>
+    /**
+     * Gets the character formatting of the conditional style.
+     *
+     * @return The character formatting of the conditional style.
+     */
     public Font getFont()
     {
         if (mFontCache == null)
@@ -344,9 +425,11 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
         return mFontCache;
     }
 
-    /// <summary>
-    /// Gets a <see cref="Words.Shading"/> object that refers to the shading formatting for this conditional style.
-    /// </summary>
+    /**
+     * Gets a {@link com.aspose.words.Shading} object that refers to the shading formatting for this conditional style.
+     *
+     * @return A {@link com.aspose.words.Shading} object that refers to the shading formatting for this conditional style.
+     */
     public Shading getShading()
     {
         Shading shading = (Shading)getCellPr().get(CellAttr.SHADING);
@@ -360,9 +443,11 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
         return shading;
     }
 
-    /// <summary>
-    /// Gets the collection of default cell borders for the conditional style.
-    /// </summary>
+    /**
+     * Gets the collection of default cell borders for the conditional style.
+     *
+     * @return The collection of default cell borders for the conditional style.
+     */
     public BorderCollection getBorders()
     {
         if (mBordersCache == null)
@@ -370,33 +455,63 @@ public final class ConditionalStyle implements IBorderAttrSource, IShadingAttrSo
         return mBordersCache;
     }
 
-    /// <summary>
-    /// Gets or sets the amount of space (in points) to add to the left of the contents of table cells.
-    /// </summary>
+    /**
+     * Gets the amount of space (in points) to add to the left of the contents of table cells.
+     *
+     * @return The amount of space (in points) to add to the left of the contents of table cells.
+     */
     public double getLeftPadding() { return ConvertUtilCore.twipToPoint((/*int*/Integer)getCellAttr(CellAttr.LEFT_PADDING)); }
+    /**
+     * Sets the amount of space (in points) to add to the left of the contents of table cells.
+     *
+     * @param value The amount of space (in points) to add to the left of the contents of table cells.
+     */
     public void setLeftPadding(double value) { getCellPr().setAttr(CellAttr.LEFT_PADDING, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Gets or sets the amount of space (in points) to add to the right of the contents of table cells.
-    /// </summary>
+    /**
+     * Gets the amount of space (in points) to add to the right of the contents of table cells.
+     *
+     * @return The amount of space (in points) to add to the right of the contents of table cells.
+     */
     public double getRightPadding() { return ConvertUtilCore.twipToPoint((/*int*/Integer)getCellAttr(CellAttr.RIGHT_PADDING)); }
+    /**
+     * Sets the amount of space (in points) to add to the right of the contents of table cells.
+     *
+     * @param value The amount of space (in points) to add to the right of the contents of table cells.
+     */
     public void setRightPadding(double value) { getCellPr().setAttr(CellAttr.RIGHT_PADDING, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Gets or sets the amount of space (in points) to add above the contents of table cells.
-    /// </summary>
+    /**
+     * Gets the amount of space (in points) to add above the contents of table cells.
+     *
+     * @return The amount of space (in points) to add above the contents of table cells.
+     */
     public double getTopPadding() { return ConvertUtilCore.twipToPoint((/*int*/Integer)getCellAttr(CellAttr.TOP_PADDING)); }
+    /**
+     * Sets the amount of space (in points) to add above the contents of table cells.
+     *
+     * @param value The amount of space (in points) to add above the contents of table cells.
+     */
     public void setTopPadding(double value) { getCellPr().setAttr(CellAttr.TOP_PADDING, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Gets or sets the amount of space (in points) to add below the contents of table cells.
-    /// </summary>
+    /**
+     * Gets the amount of space (in points) to add below the contents of table cells.
+     *
+     * @return The amount of space (in points) to add below the contents of table cells.
+     */
     public double getBottomPadding() { return ConvertUtilCore.twipToPoint((/*int*/Integer)getCellAttr(CellAttr.BOTTOM_PADDING)); }
+    /**
+     * Sets the amount of space (in points) to add below the contents of table cells.
+     *
+     * @param value The amount of space (in points) to add below the contents of table cells.
+     */
     public void setBottomPadding(double value) { getCellPr().setAttr(CellAttr.BOTTOM_PADDING, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// Gets table area to which this conditional style relates.
-    /// </summary>
+    /**
+     * Gets table area to which this conditional style relates.
+     *
+     * @return Table area to which this conditional style relates. The returned value is one of {@link com.aspose.words.ConditionalStyleType} constants.
+     */
     public /*ConditionalStyleType*/int getType()
     {
         switch (mOverrideType)

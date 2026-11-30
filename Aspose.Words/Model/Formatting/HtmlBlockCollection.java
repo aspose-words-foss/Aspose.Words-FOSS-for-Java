@@ -19,7 +19,7 @@ class HtmlBlockCollection
 {
     void add(HtmlBlock htmlBlock)
     {
-        // WORDSNET-11139 Ignore items with duplicate ids.
+        // FIX 11139. Ignore items with duplicate ids.
         if (mBlocks.get(htmlBlock.getId()) != null)
             return;
 

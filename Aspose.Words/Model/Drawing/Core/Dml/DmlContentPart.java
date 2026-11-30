@@ -6,7 +6,7 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import com.aspose.OpcPackagePart;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 class DmlContentPart extends DmlNode implements IDmlCommonShapePrSource
@@ -66,10 +66,10 @@ class DmlContentPart extends DmlNode implements IDmlCommonShapePrSource
 
     /*override*/ /*DmlNodeType*/int getDmlNodeType() { return DmlNodeType.CONTENT_PART; }
 
-    HashMap<String, OpcPackagePart> getRelatedParts() { return mRelatedParts; }
+    LinkedHashMap<String, OpcPackagePart> getRelatedParts() { return mRelatedParts; }
 
     private /*BWMode*/int mBwMode;
     private OpcPackagePart mContentPart;
-    private /*final*/ HashMap<String, OpcPackagePart> mRelatedParts = new HashMap<String, OpcPackagePart>();
+    private /*final*/ LinkedHashMap<String, OpcPackagePart> mRelatedParts = new LinkedHashMap<String, OpcPackagePart>();
 }
 

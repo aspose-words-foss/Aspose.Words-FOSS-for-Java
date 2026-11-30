@@ -13,15 +13,21 @@ import com.aspose.ms.System.msString;
 import com.aspose.ms.System.StringComparison;
 
 
-/// <summary>
-/// Provides access to VBA project module.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-vba-macros/">Working with VBA Macros</a> documentation article.</para>
-/// </summary>
+/**
+ * Provides access to VBA project module.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-vba-macros/">
+ * Working with VBA Macros
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class VbaModule implements Cloneable
 {
-    /// <summary>
-    /// Creates an empty module.
-    /// </summary>
+    /**
+     * Creates an empty module.
+     */
     public VbaModule()
     {
     }
@@ -82,10 +88,11 @@ public class VbaModule implements Cloneable
         }
     }
 
-    /// <summary>
-    /// Performs a copy of the <see cref="VbaModule"/>.
-    /// </summary>
-    /// <returns>The cloned <see cref="VbaModule"/>.</returns>
+    /**
+     * Performs a copy of the {@link com.aspose.words.VbaModule}.
+     *
+     * @return The cloned {@link com.aspose.words.VbaModule}.
+     */
     public VbaModule deepClone()
     {
         VbaModule lhs = (VbaModule)memberwiseClone();
@@ -185,10 +192,17 @@ public class VbaModule implements Cloneable
         mSourceCode = encoding.getString(decompressedCode.toArray());
     }
 
-    /// <summary>
-    /// Gets or sets VBA project module name.
-    /// </summary>
+    /**
+     * Gets VBA project module name.
+     *
+     * @return VBA project module name.
+     */
     public String getName() { return mName; }
+    /**
+     * Sets VBA project module name.
+     *
+     * @param value VBA project module name.
+     */
     public void setName(String value)
     {
         mName = value;
@@ -196,10 +210,17 @@ public class VbaModule implements Cloneable
             mProject.markModified();
     }
 
-    /// <summary>
-    /// Gets or sets VBA project module source code.
-    /// </summary>
+    /**
+     * Gets VBA project module source code.
+     *
+     * @return VBA project module source code.
+     */
     public String getSourceCode() { return mSourceCode; }
+    /**
+     * Sets VBA project module source code.
+     *
+     * @param value VBA project module source code.
+     */
     public void setSourceCode(String value)
     {
         mSourceCode = value;
@@ -207,10 +228,17 @@ public class VbaModule implements Cloneable
             mProject.markModified();
     }
 
-    /// <summary>
-    /// Specifies whether the module is a procedural module, document module, class module, or designer module.
-    /// </summary>
+    /**
+     * Specifies whether the module is a procedural module, document module, class module, or designer module.
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.VbaModuleType} constants.
+     */
     public /*VbaModuleType*/int getType() { return mType; }
+    /**
+     * Specifies whether the module is a procedural module, document module, class module, or designer module.
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.VbaModuleType} constants.
+     */
     public void setType(/*VbaModuleType*/int value) { mType = value; }
 
     /// <summary>

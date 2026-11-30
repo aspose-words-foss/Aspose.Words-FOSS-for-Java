@@ -27,7 +27,7 @@ import com.aspose.ms.System.msArray;
 public class TestSections extends UnifiedTestsBase
 {
     /// <summary>
-    /// WORDSNET-1474 Setting PaperSize to Custom throws an exception.
+    /// Defect 1474 - Setting PaperSize to Custom throws an exception.
     /// </summary>
     @Test
     public void testDefect1474() throws Exception
@@ -51,7 +51,7 @@ public class TestSections extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// WORDSNET-4254 “NullReferenceException” occurs when try to save document with empty section.
+    /// Defect 4254 (fixed) - “NullReferenceException” occurs when try to save document with empty section.
     /// </summary>
     //JAVA: method is internalized
 	/*@Test*/

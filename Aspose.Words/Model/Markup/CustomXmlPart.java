@@ -12,63 +12,130 @@ import com.aspose.XmlUtilPal;
 import com.aspose.ArrayUtil;
 
 
-/// <summary>
-/// Represents a Custom XML Data Storage Part (custom XML data within a package).
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-content-control-sdt/">Structured Document Tags or Content Control</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>A DOCX or DOC document can contain one or more Custom XML Data Storage parts. Aspose.Words preserves and 
-/// allows to create and extract Custom XML Data via the <see cref="Document.CustomXmlParts"/> collection.</para>
-/// 
-/// <seealso cref="Document.CustomXmlParts"/>
-/// <seealso cref="CustomXmlPartCollection"/>
-/// </remarks>
+/**
+ * Represents a Custom XML Data Storage Part (custom XML data within a package).
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-content-control-sdt/">
+ * Structured Document Tags or Content Control
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * A DOCX or DOC document can contain one or more Custom XML Data Storage parts. Aspose.Words preserves and allows to create and extract Custom XML Data via the {@link com.aspose.words.Document#getCustomXmlParts()} / {@link com.aspose.words.Document#setCustomXmlParts(com.aspose.words.CustomXmlPartCollection)} collection.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.Document#getCustomXmlParts()
+ * @see com.aspose.words.Document#setCustomXmlParts(com.aspose.words.CustomXmlPartCollection)
+ * @see com.aspose.words.CustomXmlPartCollection
+ */
 public class CustomXmlPart implements Cloneable
 {
-    /// <summary>
-    /// Gets or sets the string that identifies this custom XML part within an OOXML document.
-    /// </summary>
-    /// <remarks>
-    /// <para>ISO/IEC 29500 specifies that this value is a GUID, but old versions of Microsoft Word allowed any
-    /// string here. Aspose.Words does the same for ECMA-376 format. But note, that Microsoft Word Online fails 
-    /// to open a document created with a non-GUID value. So, a GUID is preferred value for this property.</para>
-    /// 
-    /// <para>A valid value must be an identifier that is unique among all custom XML data parts in this document.
-    /// </para>
-    /// 
-    /// <para>The default value is an empty string. The value cannot be <c>null</c>.</para>
-    /// </remarks>
+    /**
+     * Gets the string that identifies this custom XML part within an OOXML document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * ISO/IEC 29500 specifies that this value is a GUID, but old versions of Microsoft Word allowed any string here. Aspose.Words does the same for ECMA-376 format. But note, that Microsoft Word Online fails to open a document created with a non-GUID value. So, a GUID is preferred value for this property.
+     * </p>
+     * <p>
+     * A valid value must be an identifier that is unique among all custom XML data parts in this document.
+     * </p>
+     * <p>
+     * The default value is an empty string. The value cannot be {@code null}.
+     * </p>
+     * </p>
+     *
+     * @return The string that identifies this custom XML part within an OOXML document.
+     */
     public String getId() { return mId; }
+    /**
+     * Sets the string that identifies this custom XML part within an OOXML document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * ISO/IEC 29500 specifies that this value is a GUID, but old versions of Microsoft Word allowed any string here. Aspose.Words does the same for ECMA-376 format. But note, that Microsoft Word Online fails to open a document created with a non-GUID value. So, a GUID is preferred value for this property.
+     * </p>
+     * <p>
+     * A valid value must be an identifier that is unique among all custom XML data parts in this document.
+     * </p>
+     * <p>
+     * The default value is an empty string. The value cannot be {@code null}.
+     * </p>
+     * </p>
+     *
+     * @param value The string that identifies this custom XML part within an OOXML document.
+     */
     public void setId(String value)
     {
         ArgumentUtil.checkNotNull(value, "id");
         mId = value;
     }
 
-    /// <summary>
-    /// Specifies the set of XML schemas that are associated with this custom XML part.
-    /// </summary>
+    /**
+     * Specifies the set of XML schemas that are associated with this custom XML part.
+     *
+     * @return The corresponding {@link com.aspose.words.CustomXmlSchemaCollection} value.
+     */
     public CustomXmlSchemaCollection getSchemas() { return mSchemas; }
 
-    /// <summary>
-    /// Gets or sets the XML content of this Custom XML Data Storage Part.
-    /// </summary>
-    /// <remarks>
-    /// <para>The default value is an empty byte array. The value cannot be <c>null</c>.</para>
-    /// </remarks>
+    /**
+     * Gets the XML content of this Custom XML Data Storage Part.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty byte array. The value cannot be {@code null}.
+     * </p>
+     * </p>
+     *
+     * @return The XML content of this Custom XML Data Storage Part.
+     */
     
     public byte[] getData() { return mData; }
     
+    /**
+     * Sets the XML content of this Custom XML Data Storage Part.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty byte array. The value cannot be {@code null}.
+     * </p>
+     * </p>
+     *
+     * @param value The XML content of this Custom XML Data Storage Part.
+     */
     public void setData(byte[] value)
     {
         ArgumentUtil.checkNotNull(value, "data");
         mData = value;
     }
 
-    /// <summary>
-    /// Makes a "deep enough" copy of the object. 
-    /// Does not duplicate the bytes of the <see cref="Data"/> value.
-    /// </summary>
+    /**
+     * Makes a "deep enough" copy of the object. Does not duplicate the bytes of the {@link com.aspose.words.CustomXmlPart#getData()} / {@link com.aspose.words.CustomXmlPart#setData(byte[])} value.
+     */
     public CustomXmlPart deepClone()
     {
         // Shallow copy some fields.
@@ -80,9 +147,11 @@ public class CustomXmlPart implements Cloneable
         return lhs;
     }
 
-    /// <summary>
-    /// Specifies a cyclic redundancy check (CRC) checksum of the <see cref="Data"/> content.
-    /// </summary>
+    /**
+     * Specifies a cyclic redundancy check (CRC) checksum of the {@link com.aspose.words.CustomXmlPart#getData()} / {@link com.aspose.words.CustomXmlPart#setData(byte[])} content.
+     *
+     * @return The corresponding {@code long} value.
+     */
     public long getDataChecksum() { return (com.aspose.Crc32Xfer.getCrc(mData) & 0xFFFFFFFFL); }
 
     /// <summary>

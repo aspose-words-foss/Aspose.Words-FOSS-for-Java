@@ -17,52 +17,97 @@ import com.aspose.DrColor;
 import com.aspose.ms.System.msString;
 
 
-/// <summary>
-/// Represents a structured document tag (SDT or content control) in a document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-content-control-sdt/">Structured Document Tags or Content Control</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>Structured document tags (SDTs) allow to embed customer-defined semantics as well as its
-/// behavior and appearance into a document.</para>
-///
-/// <para>In this version Aspose.Words provides a number of public methods and properties to
-/// manipulate the behavior and content of <see cref="StructuredDocumentTag"/>.
-/// Mapping of SDT nodes to custom XML packages within a document can be performed with using
-/// the <see cref="XmlMapping"/> property.</para>
-///
-/// <para><see cref="StructuredDocumentTag"/> can occur in a document in the following places:</para>
-/// <list type="bullet">
-/// <item>Block-level - Among paragraphs and tables, as a child of a <see cref="Body"/>, <see cref="HeaderFooter"/>,
-/// <see cref="Comment"/>, <see cref="Footnote"/> or a <see cref="Aspose.Words.Drawing.Shape"/> node.</item>
-/// <item>Row-level - Among rows in a table, as a child of a <see cref="Aspose.Words.Tables.Table"/> node.</item>
-/// <item>Cell-level - Among cells in a table row, as a child of a <see cref="Aspose.Words.Tables.Row"/> node.</item>
-/// <item>Inline-level - Among inline content inside, as a child of a <see cref="Paragraph"/>.</item>
-/// <item>Nested inside another <see cref="StructuredDocumentTag"/>.</item>
-/// </list>
-///
-/// </remarks>
+/**
+ * Represents a structured document tag (SDT or content control) in a document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-content-control-sdt/">
+ * Structured Document Tags or Content Control
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Structured document tags (SDTs) allow to embed customer-defined semantics as well as its behavior and appearance into a document.
+ * </p>
+ * <p>
+ * In this version Aspose.Words provides a number of public methods and properties to manipulate the behavior and content of {@link com.aspose.words.StructuredDocumentTag}. Mapping of SDT nodes to custom XML packages within a document can be performed with using the {@link com.aspose.words.StructuredDocumentTag#getXmlMapping()} property.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.StructuredDocumentTag} can occur in a document in the following places:
+ * </p>
+ * <ul>
+ * <li>
+ * Block-level - Among paragraphs and tables, as a child of a {@link com.aspose.words.Body}, {@link com.aspose.words.HeaderFooter}, {@link com.aspose.words.Comment}, {@link com.aspose.words.Footnote} or a {@link com.aspose.words.Shape} node.
+ * </li>
+ * <li>
+ * Row-level - Among rows in a table, as a child of a {@link com.aspose.words.Table} node.
+ * </li>
+ * <li>
+ * Cell-level - Among cells in a table row, as a child of a {@link com.aspose.words.Row} node.
+ * </li>
+ * <li>
+ * Inline-level - Among inline content inside, as a child of a {@link com.aspose.words.Paragraph}.
+ * </li>
+ * <li>
+ * Nested inside another {@link com.aspose.words.StructuredDocumentTag}.
+ * </li>
+ * </ul>
+ * </p>
+ */
 public class StructuredDocumentTag extends CompositeNode<Node> implements IMarkupNode, ITrackableNode, IRunAttrSource, IStructuredDocumentTag
 {
-    /// <summary>
-    /// Initializes a new instance of the <b>Structured document tag</b> class.
-    /// </summary>
-    /// <remarks>
-    /// <para>The following types of SDT can be created:</para>
-    /// <list type="bullet">
-    /// <item><see cref="Markup.SdtType.Checkbox"/></item>
-    /// <item><see cref="Markup.SdtType.DropDownList"/></item>
-    /// <item><see cref="Markup.SdtType.ComboBox"/></item>
-    /// <item><see cref="Markup.SdtType.Date"/></item>
-    /// <item><see cref="Markup.SdtType.BuildingBlockGallery"/></item>
-    /// <item><see cref="Markup.SdtType.Group"/></item>
-    /// <item><see cref="Markup.SdtType.Picture"/></item>
-    /// <item><see cref="Markup.SdtType.RichText"/></item>
-    /// <item><see cref="Markup.SdtType.PlainText"/></item>
-    /// </list>
-    /// </remarks>
-    /// <param name="doc">The owner document.</param>
-    /// <param name="type">Type of SDT node.</param>
-    /// <param name="level">Level of SDT node within the document.</param>
+    /**
+     * Initializes a new instance of the <b>Structured document tag</b> class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The following types of SDT can be created:
+     * </p>
+     * <ul>
+     * <li>
+     * {@link com.aspose.words.SdtType#CHECKBOX}
+     * </li>
+     * <li>
+     * {@link com.aspose.words.SdtType#DROP_DOWN_LIST}
+     * </li>
+     * <li>
+     * {@link com.aspose.words.SdtType#COMBO_BOX}
+     * </li>
+     * <li>
+     * {@link com.aspose.words.SdtType#DATE}
+     * </li>
+     * <li>
+     * {@link com.aspose.words.SdtType#BUILDING_BLOCK_GALLERY}
+     * </li>
+     * <li>
+     * {@link com.aspose.words.SdtType#GROUP}
+     * </li>
+     * <li>
+     * {@link com.aspose.words.SdtType#PICTURE}
+     * </li>
+     * <li>
+     * {@link com.aspose.words.SdtType#RICH_TEXT}
+     * </li>
+     * <li>
+     * {@link com.aspose.words.SdtType#PLAIN_TEXT}
+     * </li>
+     * </ul>
+     * </p>
+     *
+     * @param doc The owner document.
+     * @param type Type of SDT node. The value must be one of {@link com.aspose.words.SdtType} constants.
+     * @param level Level of SDT node within the document. The value must be one of {@link com.aspose.words.MarkupLevel} constants.
+     */
     public StructuredDocumentTag(DocumentBase doc, /*SdtType*/int type, /*MarkupLevel*/int level)
     {
     	this(doc, level);
@@ -91,29 +136,49 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         mXmlMapping = new XmlMapping(this);
     }
 
-    /// <summary>
-    /// Sets the symbol used to represent the checked state of a check box content control.
-    /// </summary>
-    /// <param name="characterCode">The character code for the specified symbol.</param>
-    /// <param name="fontName">The name of the font that contains the symbol.</param>
-    /// <remarks>
-    /// <para>Accessing this method will only work for <see cref="Markup.SdtType.Checkbox"/> SDT types.</para>
-    /// <para>For all other SDT types exception will occur.</para>
-    /// </remarks>
+    /**
+     * Sets the symbol used to represent the checked state of a check box content control.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this method will only work for {@link com.aspose.words.SdtType#CHECKBOX} SDT types.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @param characterCode The character code for the specified symbol.
+     * @param fontName The name of the font that contains the symbol.
+     */
     public void setCheckedSymbol(int characterCode, String fontName) throws Exception
     {
         setSymbol(characterCode, fontName, true);
     }
 
-    /// <summary>
-    /// Sets the symbol used to represent the unchecked state of a check box content control.
-    /// </summary>
-    /// <param name="characterCode">The character code for the specified symbol.</param>
-    /// <param name="fontName">The name of the font that contains the symbol.</param>
-    /// <remarks>
-    /// <para>Accessing this method will only work for <see cref="Markup.SdtType.Checkbox"/> SDT types.</para>
-    /// <para>For all other SDT types exception will occur.</para>
-    /// </remarks>
+    /**
+     * Sets the symbol used to represent the unchecked state of a check box content control.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this method will only work for {@link com.aspose.words.SdtType#CHECKBOX} SDT types.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @param characterCode The character code for the specified symbol.
+     * @param fontName The name of the font that contains the symbol.
+     */
     public void setUncheckedSymbol(int characterCode, String fontName) throws Exception
     {
         setSymbol(characterCode, fontName, false);
@@ -146,9 +211,9 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         return lhs;
     }
 
-    /// <summary>
-    /// Removes just this SDT node itself, but keeps the content of it inside the document tree.
-    /// </summary>
+    /**
+     * Removes just this SDT node itself, but keeps the content of it inside the document tree.
+     */
     public void removeSelfOnly() throws Exception
     {
         removeSelfOnly(true);
@@ -159,7 +224,7 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
     /// </summary>
     void removeSelfOnly(boolean isUpdateDataBoundContent) throws Exception
     {
-        // WORDSNET-13527 Update data bound content before removing this sdt.
+        // FIX 13527. Update data bound content before removing this sdt.
         if (isUpdateDataBoundContent)
             getXmlMapping().updateContent();
 
@@ -168,24 +233,49 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         coreRemoveSelfOnly();
     }
 
-    /// <include file='..\..\Docs\Text.xml' path='Topics/Topic[@name="Node.Accept"]/*'/>
-    /// <remarks>
-    /// Calls <see cref="DocumentVisitor.VisitStructuredDocumentTagStart"/>, then calls <see cref="Node.Accept"/> for all
-    /// child nodes of the smart tag and calls <see cref="DocumentVisitor.VisitStructuredDocumentTagEnd"/> at the end.
-    /// </remarks>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Enumerates over this node and all of its children. Each node calls a corresponding method on {@link com.aspose.words.DocumentVisitor}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitStructuredDocumentTagStart(com.aspose.words.StructuredDocumentTag)}, then calls {@link com.aspose.words.Node#accept(com.aspose.words.DocumentVisitor)} for all child nodes of the smart tag and calls {@link com.aspose.words.DocumentVisitor#visitStructuredDocumentTagEnd(com.aspose.words.StructuredDocumentTag)} at the end.
+     * </p>
+     *
+     * @param visitor The visitor that will visit the nodes.
+     * @return True if all nodes were visited; false if {@link com.aspose.words.DocumentVisitor} stopped the operation before visiting all nodes.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return acceptCore(visitor);
     }
 
-    /// <summary>
-    /// Clears contents of this structured document tag and displays a placeholder if it is defined.
-    /// </summary>
-    /// <remarks>
-    /// <para>It is not possible to clear contents of a structured document tag if it has revisions.</para>
-    /// <para>If this structured document tag is mapped to custom XML (with using the <see cref="XmlMapping"/>
-    /// property), the referenced XML node is cleared.</para>
-    /// </remarks>
+    /**
+     * Clears contents of this structured document tag and displays a placeholder if it is defined.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * It is not possible to clear contents of a structured document tag if it has revisions.
+     * </p>
+     * <p>
+     * If this structured document tag is mapped to custom XML (with using the {@link com.aspose.words.StructuredDocumentTag#getXmlMapping()} property), the referenced XML node is cleared.
+     * </p>
+     * </p>
+     */
     public void clear() throws Exception
     {
         SuspendMappedCustomXmlUpdateDocument suspendMappedCustomXmlUpdateDocumentResource = new SuspendMappedCustomXmlUpdateDocument(getDocument());
@@ -196,21 +286,23 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         finally { if (suspendMappedCustomXmlUpdateDocumentResource != null) suspendMappedCustomXmlUpdateDocumentResource.dispose(); }
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the start of the StructuredDocumentTag.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the start of the StructuredDocumentTag.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptStart(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitStructuredDocumentTagStart(this);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the end of the StructuredDocumentTag.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the end of the StructuredDocumentTag.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptEnd(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitStructuredDocumentTagEnd(this);
@@ -306,7 +398,7 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
 
         String stringValue = getXmlMapping().getValue();
 
-        // WORDSNET-20775 XmlMapping can be not null and not empty, but without related custom xml.
+        // FIX 20775. XmlMapping can be not null and not empty, but without related custom xml.
         // In this case we should skip it - impossible to update the non existing xml.
         if (stringValue == null)
             return;
@@ -356,7 +448,7 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
     /// </summary>
     boolean canBeUpdated()
     {
-        // WORDSNET-20475 Do not update data bound SDT in AlternateContent i.e outside of Document.
+        // FIX 20475. Do not update data bound SDT in AlternateContent i.e outside of Document.
         Node doc = getAncestor(NodeType.DOCUMENT);
         if (doc == null)
             return false;
@@ -378,7 +470,7 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
             if (InlineHelper.fetchAttr(run, FontAttr.HIDDEN) == AttrBoolEx.TRUE)
                 continue;
 
-            // WORDSNET-24644 Do not count text marked for deletion.
+            // FIX 24644. Do not count text marked for deletion.
             if(run.isDeleteRevision())
                 continue;
 
@@ -621,9 +713,17 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         return true;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IStructuredDocumentTag.*/isMultiSection() {return false; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Node /*IStructuredDocumentTag.*/getNode() { return this; }
 
@@ -775,24 +875,45 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         return null;
     }
 
-    /// <summary>
-    /// Returns <see cref="NodeType.StructuredDocumentTag"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#STRUCTURED_DOCUMENT_TAG}.
+     *
+     * @return {@link com.aspose.words.NodeType#STRUCTURED_DOCUMENT_TAG}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.STRUCTURED_DOCUMENT_TAG; }
 
-    /// <summary>
-    /// Gets the <see cref="BuildingBlock"/> containing placeholder text which should be displayed when this SDT run contents are empty,
-    /// the associated mapped XML element is empty as specified via the <see cref="XmlMapping"/> element
-    /// or the <see cref="IsShowingPlaceholderText"/> element is <c>true</c>.
-    /// </summary>
-    /// <remarks>Can be <c>null</c>, meaning that the placeholder is not applicable for this Sdt.</remarks>
+    /**
+     * Gets the {@link com.aspose.words.BuildingBlock} containing placeholder text which should be displayed when this SDT run contents are empty, the associated mapped XML element is empty as specified via the {@link com.aspose.words.StructuredDocumentTag#getXmlMapping()} element or the {@link com.aspose.words.StructuredDocumentTag#isShowingPlaceholderText()} / {@link com.aspose.words.StructuredDocumentTag#isShowingPlaceholderText(boolean)} element is {@code true}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Can be {@code null}, meaning that the placeholder is not applicable for this Sdt.
+     * </p>
+     *
+     * @return The {@link com.aspose.words.BuildingBlock} containing placeholder text which should be displayed when this SDT run contents are empty, the associated mapped XML element is empty as specified via the {@link com.aspose.words.StructuredDocumentTag#getXmlMapping()} element or the {@link com.aspose.words.StructuredDocumentTag#isShowingPlaceholderText()} / {@link com.aspose.words.StructuredDocumentTag#isShowingPlaceholderText(boolean)} element is {@code true}.
+     */
     public BuildingBlock getPlaceholder() { return mPlaceholder; }
 
-    /// <summary>
-    /// <para>Gets or sets Name of the <see cref="BuildingBlock"/> containing placeholder text.</para>
-    /// </summary>
-    /// <exception cref="InvalidOperationException">Throw if BuildingBlock with this name <see cref="BuildingBlock.Name"/> is not present in <see cref="Document.GlossaryDocument"/>.</exception>
+    /**
+     * <p>
+     * Gets or sets Name of the {@link com.aspose.words.BuildingBlock} containing placeholder text.
+     * </p>
+     *
+     * @throws java.lang.IllegalStateException Throw if BuildingBlock with this name {@link com.aspose.words.BuildingBlock#getName()} / {@link com.aspose.words.BuildingBlock#setName(java.lang.String)} is not present in {@link com.aspose.words.Document#getGlossaryDocument()} / {@link com.aspose.words.Document#setGlossaryDocument(com.aspose.words.GlossaryDocument)}.
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getPlaceholderName() { return mPlaceholderName; }
+    /**
+     * <p>
+     * Gets or sets Name of the {@link com.aspose.words.BuildingBlock} containing placeholder text.
+     * </p>
+     *
+     * @throws java.lang.IllegalStateException Throw if BuildingBlock with this name {@link com.aspose.words.BuildingBlock#getName()} / {@link com.aspose.words.BuildingBlock#setName(java.lang.String)} is not present in {@link com.aspose.words.Document#getGlossaryDocument()} / {@link com.aspose.words.Document#setGlossaryDocument(com.aspose.words.GlossaryDocument)}.
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setPlaceholderName(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
@@ -814,89 +935,151 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
             throw new IllegalStateException("BuildingBlock with such Name does not exist in the document glossary.");
     }
 
-    /// <summary>
-    /// Gets the level at which this <b>SDT</b> occurs in the document tree.
-    /// </summary>
+    /**
+     * Gets the level at which this <b>SDT</b> occurs in the document tree.
+     *
+     * @return The level at which this <b>SDT</b> occurs in the document tree. The returned value is one of {@link com.aspose.words.MarkupLevel} constants.
+     */
     public /*MarkupLevel*/int getLevel() { return mLevel; }
 
-    /// <summary>
-    /// Gets type of this <b>Structured document tag</b>.
-    /// </summary>
+    /**
+     * Gets type of this <b>Structured document tag</b>.
+     *
+     * @return Type of this <b>Structured document tag</b>. The returned value is one of {@link com.aspose.words.SdtType} constants.
+     */
     public /*SdtType*/int getSdtType()
     {
         Debug.assertTrue(getControlProperties() != null);
         return getControlProperties().getType();
     }
 
-    /// <summary>
-    /// <para>Specifies a unique read-only persistent numerical Id for this <b>SDT</b>.</para>
-    /// </summary>
-    /// <remarks>
-    /// <para> Id attribute shall follow these rules:
-    /// <list type="bullet">
-    /// <item>The document shall retain SDT ids only if the whole document is cloned <see cref="Document.Clone()"/>.</item>
-    /// <item>During <see cref="DocumentBase.ImportNode(Aspose.Words.Node,bool)"/>
-    /// Id shall be retained if import does not cause conflicts with other SDT Ids in
-    /// the target document.</item>
-    /// <item>
-    /// If multiple SDT nodes specify the same decimal number value for the Id attribute,
-    /// then the first SDT in the document shall maintain this original Id,
-    /// and all subsequent SDT nodes shall have new identifiers assigned to them when the document is loaded.
-    /// </item>
-    /// <item>During standalone SDT <see cref="StructuredDocumentTag.Clone"/> operation new unique ID will be generated for the cloned SDT node.</item>
-    /// <item>
-    /// If Id is not specified in the source document, then the SDT node shall have a new unique identifier assigned
-    /// to it when the document is loaded.
-    /// </item>
-    /// </list>
-    /// </para>
-    /// </remarks>
+    /**
+     * <p>
+     * Specifies a unique read-only persistent numerical Id for this <b>SDT</b>.
+     * </p>
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     *  Id attribute shall follow these rules:
+     * <ul>
+     * <li>
+     * The document shall retain SDT ids only if the whole document is cloned {@link com.aspose.words.Document#deepClone()}.
+     * </li>
+     * <li>
+     * During {@link com.aspose.words.DocumentBase#importNode(com.aspose.words.Node, boolean)} Id shall be retained if import does not cause conflicts with other SDT Ids in the target document.
+     * </li>
+     * <li>
+     * If multiple SDT nodes specify the same decimal number value for the Id attribute, then the first SDT in the document shall maintain this original Id, and all subsequent SDT nodes shall have new identifiers assigned to them when the document is loaded.
+     * </li>
+     * <li>
+     * During standalone SDT <b>M:Aspose.Words.Markup.StructuredDocumentTag.Clone(System.Boolean,Aspose.Words.INodeCloningListener)</b> operation new unique ID will be generated for the cloned SDT node.
+     * </li>
+     * <li>
+     * If Id is not specified in the source document, then the SDT node shall have a new unique identifier assigned to it when the document is loaded.
+     * </li>
+     * </ul>
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getId()
     {
         Debug.assertTrue(mId != UNUSED_SDT_ID);
         return mId;
     }
 
-    /// <summary>
-    /// When set to <c>true</c>, this property will prohibit a user from deleting this <b>SDT</b>.
-    /// </summary>
+    /**
+     * When set to {@code true}, this property will prohibit a user from deleting this <b>SDT</b>.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getLockContentControl() { return mLockContentControl; }
+    /**
+     * When set to {@code true}, this property will prohibit a user from deleting this <b>SDT</b>.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setLockContentControl(boolean value) { mLockContentControl = value; }
 
-    /// <summary>
-    /// When set to <c>true</c>, this property will prohibit a user from editing the contents of this <b>SDT</b>.
-    /// </summary>
+    /**
+     * When set to {@code true}, this property will prohibit a user from editing the contents of this <b>SDT</b>.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getLockContents() { return mLockContents; }
+    /**
+     * When set to {@code true}, this property will prohibit a user from editing the contents of this <b>SDT</b>.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setLockContents(boolean value) { mLockContents = value; }
 
-    /// <summary>
-    /// <para>
-    /// Specifies whether the content of this <b>SDT</b> shall be interpreted to contain placeholder text
-    /// (as opposed to regular text contents within the SDT).
-    /// </para>
-    /// <para>
-    /// if set to <c>true</c>, this state shall be resumed (showing placeholder text) upon opening this document.
-    /// </para>
-    /// </summary>
+    /**
+     * <p>
+     * Specifies whether the content of this <b>SDT</b> shall be interpreted to contain placeholder text (as opposed to regular text contents within the SDT).
+     * </p>
+     * <p>
+     * if set to {@code true}, this state shall be resumed (showing placeholder text) upon opening this document.
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isShowingPlaceholderText() { return mIsShowingPlcHdr; }
+    /**
+     * <p>
+     * Specifies whether the content of this <b>SDT</b> shall be interpreted to contain placeholder text (as opposed to regular text contents within the SDT).
+     * </p>
+     * <p>
+     * if set to {@code true}, this state shall be resumed (showing placeholder text) upon opening this document.
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void isShowingPlaceholderText(boolean value) { mIsShowingPlcHdr = value; }
 
-    /// <summary>
-    /// Specifies a tag associated with the current SDT node.
-    /// Can not be <c>null</c>.
-    /// </summary>
-    /// <remarks> A tag is an arbitrary string which applications can associate with SDT
-    ///  in order to identify it without providing a visible friendly name.</remarks>
+    /**
+     * Specifies a tag associated with the current SDT node. Can not be {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     *  A tag is an arbitrary string which applications can associate with SDT in order to identify it without providing a visible friendly name.
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getTag() { return mTag; }
+    /**
+     * Specifies a tag associated with the current SDT node. Can not be {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     *  A tag is an arbitrary string which applications can associate with SDT in order to identify it without providing a visible friendly name.
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setTag(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
         mTag = value;
     }
 
-    /// <summary>
-    /// Font formatting that will be applied to text entered into <b>SDT</b>.
-    /// </summary>
+    /**
+     * Font formatting that will be applied to text entered into <b>SDT</b>.
+     *
+     * @return The corresponding {@link com.aspose.words.Font} value.
+     */
     public Font getContentsFont()
     {
         if (mContentsFont == null)
@@ -905,9 +1088,11 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         return mContentsFont;
     }
 
-    /// <summary>
-    /// Font formatting that will be applied to the last character of text entered into <b>SDT</b>.
-    /// </summary>
+    /**
+     * Font formatting that will be applied to the last character of text entered into <b>SDT</b>.
+     *
+     * @return The corresponding {@link com.aspose.words.Font} value.
+     */
     public Font getEndCharacterFont()
     {
         if (mEndCharacterFont == null)
@@ -916,54 +1101,101 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         return mEndCharacterFont;
     }
 
-    /// <summary>
-    /// Specifies whether this <b>SDT</b> shall be removed from the WordProcessingML document when its contents
-    /// are modified.
-    /// </summary>
+    /**
+     * Specifies whether this <b>SDT</b> shall be removed from the WordProcessingML document when its contents are modified.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isTemporary() { return mIsTemporary; }
+    /**
+     * Specifies whether this <b>SDT</b> shall be removed from the WordProcessingML document when its contents are modified.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void isTemporary(boolean value) { mIsTemporary = value; }
 
-    /// <summary>
-    /// Specifies the friendly name associated with this <b>SDT</b>.
-    /// Can not be <c>null</c>.
-    /// </summary>
+    /**
+     * Specifies the friendly name associated with this <b>SDT</b>. Can not be {@code null}.
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getTitle() { return mTitle; }
+    /**
+     * Specifies the friendly name associated with this <b>SDT</b>. Can not be {@code null}.
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setTitle(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
         mTitle = value;
     }
 
-    /// <summary>
-    /// Gets <see cref="SdtListItemCollection"/> associated with this <b>SDT</b>.
-    /// </summary>
-    /// <remarks>
-    /// <para>Accessing this property will only work for <see cref="Markup.SdtType.ComboBox"/> or <see cref="Markup.SdtType.DropDownList"/>
-    /// SDT types.
-    /// </para>
-    /// <para>For all other SDT types exception will occur.</para>
-    /// </remarks>
+    /**
+     * Gets {@link com.aspose.words.SdtListItemCollection} associated with this <b>SDT</b>.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#COMBO_BOX} or {@link com.aspose.words.SdtType#DROP_DOWN_LIST} SDT types.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @return {@link com.aspose.words.SdtListItemCollection} associated with this <b>SDT</b>.
+     */
     public SdtListItemCollection getListItems()
     {
         validateUsage((getSdtType() == SdtType.COMBO_BOX) || (getSdtType() == SdtType.DROP_DOWN_LIST), ERROR_LIST_ITEMS);
         return ((SdtDropDownListBase)getControlProperties()).getListItems();
     }
 
-    /// <summary>
-    /// Gets/Sets current state of the Checkbox <b>SDT</b>.
-    /// Default value for this property is <c>false</c>.
-    /// </summary>
-    /// <remarks>
-    /// <para>Accessing this property will only work for <see cref="Markup.SdtType.Checkbox"/>
-    /// SDT types.
-    /// </para>
-    /// <para>For all other SDT types exception will occur.</para>
-    /// </remarks>
+    /**
+     * Gets/Sets current state of the Checkbox <b>SDT</b>. Default value for this property is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#CHECKBOX} SDT types.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getChecked()
     {
         validateUsage(getSdtType() == SdtType.CHECKBOX, ERROR_CHECKBOX_CHECKED);
         return ((SdtCheckBox)getControlProperties()).getChecked();
     }
+    /**
+     * Gets/Sets current state of the Checkbox <b>SDT</b>. Default value for this property is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#CHECKBOX} SDT types.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setChecked(boolean value) throws Exception
     {
         validateUsage(getSdtType() == SdtType.CHECKBOX, ERROR_CHECKBOX_CHECKED);
@@ -972,10 +1204,17 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         updateCheckboxContent(value);
     }
 
-    /// <summary>
-    /// Gets/sets the appearance of a structured document tag.
-    /// </summary>
+    /**
+     * Gets/sets the appearance of a structured document tag.
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.SdtAppearance} constants.
+     */
     public /*SdtAppearance*/int getAppearance() { return mAppearance; }
+    /**
+     * Gets/sets the appearance of a structured document tag.
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.SdtAppearance} constants.
+     */
     public void setAppearance(/*SdtAppearance*/int value)
     {
         mAppearance = value;
@@ -1023,19 +1262,47 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         return false;
     }
 
-    /// <summary>
-    /// Allows to set/get the language format for the date displayed in this <b>SDT</b>.
-    /// </summary>
-    /// <remarks>
-    /// <para>Accessing this property will only work for <see cref="Markup.SdtType.Date"/> SDT type.
-    /// </para>
-    /// <para>For all other SDT types exception will occur.</para>
-    /// </remarks>
+    /**
+     * Allows to set/get the language format for the date displayed in this <b>SDT</b>.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#DATE} SDT type.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getDateDisplayLocale()
     {
         validateUsage(getSdtType() == SdtType.DATE, ERROR_DATE_DISPLAY_LOCALE);
         return ((SdtDate)getControlProperties()).getLid();
     }
+    /**
+     * Allows to set/get the language format for the date displayed in this <b>SDT</b>.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#DATE} SDT type.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setDateDisplayLocale(int value)
     {
         validateUsage(getSdtType() == SdtType.DATE, ERROR_DATE_DISPLAY_LOCALE);
@@ -1044,20 +1311,59 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         SdtContentUpdater.updateNonBoundDataContent(this);
     }
 
-    /// <summary>
-    /// String that represents the format in which dates are displayed.
-    /// </summary>
-    /// <remarks>
-    /// <para>Can not be <c>null</c>.</para>
-    /// <para>The dates for English (U.S.) is "mm/dd/yyyy"</para>
-    /// <para>Accessing this property will only work for <see cref="Markup.SdtType.Date"/> SDT type.</para>
-    /// <para>For all other SDT types exception will occur.</para>
-    /// </remarks>
+    /**
+     * String that represents the format in which dates are displayed.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Can not be {@code null}.
+     * </p>
+     * <p>
+     * The dates for English (U.S.) is "mm/dd/yyyy"
+     * </p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#DATE} SDT type.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getDateDisplayFormat()
     {
         validateUsage(getSdtType() == SdtType.DATE, ERROR_DATE_DISPLAY_FORMAT);
         return ((SdtDate)getControlProperties()).getDateFormat();
     }
+    /**
+     * String that represents the format in which dates are displayed.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Can not be {@code null}.
+     * </p>
+     * <p>
+     * The dates for English (U.S.) is "mm/dd/yyyy"
+     * </p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#DATE} SDT type.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setDateDisplayFormat(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
@@ -1082,6 +1388,24 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         return ((SdtDate)getControlProperties()).getFullDate();
     }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Specifies the full date and time last entered into this <b>SDT</b>.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * Accessing this property will only work for {@link com.aspose.words.SdtType#DATE} SDT type.
+	 * </p>
+	 * <p>
+	 * For all other SDT types exception will occur.
+	 * </p>
+	 * </p>
+	 *
+	 * @return The corresponding {@link java.util.Date} value.
+	 */
 	public java.util.Date getFullDate() { return DateTime.toJava(getFullDateInternal()); }
     //JAVA: property accessor is internalized
 	void setFullDateInternal(DateTime value)
@@ -1092,22 +1416,67 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         SdtContentUpdater.updateNonBoundDataContent(this);
     }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Specifies the full date and time last entered into this <b>SDT</b>.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * Accessing this property will only work for {@link com.aspose.words.SdtType#DATE} SDT type.
+	 * </p>
+	 * <p>
+	 * For all other SDT types exception will occur.
+	 * </p>
+	 * </p>
+	 *
+	 * @param value The corresponding {@link java.util.Date} value.
+	 */
 	public void setFullDate(java.util.Date value) { setFullDateInternal(DateTime.fromJava(value)); }
 
-    /// <summary>
-    /// Gets/sets format in which the date for a date SDT is stored when the <b>SDT</b> is bound to an XML node in the document's data store.
-    /// Default value is <see cref="SdtDateStorageFormat.DateTime"/>
-    /// </summary>
-    /// <remarks>
-    /// <para>Accessing this property will only work for <see cref="Markup.SdtType.Date"/> SDT type.
-    /// </para>
-    /// <para>For all other SDT types exception will occur.</para>
-    /// </remarks>
+    /**
+     * Gets/sets format in which the date for a date SDT is stored when the <b>SDT</b> is bound to an XML node in the document's data store. Default value is {@link com.aspose.words.SdtDateStorageFormat#DATE_TIME}
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#DATE} SDT type.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.SdtDateStorageFormat} constants.
+     */
     public /*SdtDateStorageFormat*/int getDateStorageFormat()
     {
         validateUsage(getSdtType() == SdtType.DATE, ERROR_DATE_STORAGE_FORMAT);
         return ((SdtDate)getControlProperties()).getStoreMappedDataAs();
     }
+    /**
+     * Gets/sets format in which the date for a date SDT is stored when the <b>SDT</b> is bound to an XML node in the document's data store. Default value is {@link com.aspose.words.SdtDateStorageFormat#DATE_TIME}
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#DATE} SDT type.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.SdtDateStorageFormat} constants.
+     */
     public void setDateStorageFormat(/*SdtDateStorageFormat*/int value)
     {
         validateUsage(getSdtType() == SdtType.DATE, ERROR_DATE_STORAGE_FORMAT);
@@ -1116,20 +1485,47 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         SdtContentUpdater.updateNonBoundDataContent(this);
     }
 
-    /// <summary>
-    /// Specifies the type of calendar for this <b>SDT</b>.
-    /// Default is <see cref="SdtCalendarType.Default"/>
-    /// </summary>
-    /// <remarks>
-    /// <para>Accessing this property will only work for <see cref="Markup.SdtType.Date"/> SDT type.
-    /// </para>
-    /// <para>For all other SDT types exception will occur.</para>
-    /// </remarks>
+    /**
+     * Specifies the type of calendar for this <b>SDT</b>. Default is {@link com.aspose.words.SdtCalendarType#DEFAULT}
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#DATE} SDT type.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.SdtCalendarType} constants.
+     */
     public /*SdtCalendarType*/int getCalendarType()
     {
         validateUsage(getSdtType() == SdtType.DATE, ERROR_CALENDAR_TYPE);
         return ((SdtDate)getControlProperties()).getCalendarType();
     }
+    /**
+     * Specifies the type of calendar for this <b>SDT</b>. Default is {@link com.aspose.words.SdtCalendarType#DEFAULT}
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#DATE} SDT type.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.SdtCalendarType} constants.
+     */
     public void setCalendarType(/*SdtCalendarType*/int value)
     {
         validateUsage(getSdtType() == SdtType.DATE, ERROR_CALENDAR_TYPE);
@@ -1138,22 +1534,48 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         SdtContentUpdater.updateNonBoundDataContent(this);
     }
 
-    /// <summary>
-    /// Specifies type of building block for this <b>SDT</b>.
-    /// Can not be <c>null</c>.
-    /// </summary>
-    /// <remarks>
-    /// <para>Accessing this property will only work for <see cref="Markup.SdtType.BuildingBlockGallery"/> and
-    /// <see cref="Markup.SdtType.DocPartObj"/> SDT types. It is read-only for <b>SDT</b> of the document part type.
-    /// </para>
-    /// <para>For all other SDT types exception will occur.</para>
-    /// </remarks>
+    /**
+     * Specifies type of building block for this <b>SDT</b>. Can not be {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#BUILDING_BLOCK_GALLERY} and {@link com.aspose.words.SdtType#DOC_PART_OBJ} SDT types. It is read-only for <b>SDT</b> of the document part type.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getBuildingBlockGallery()
     {
-        // WORDSNET-15972 Provide ability to obtain document part gallery filter from "docPartObj" SDT.
+        // FIX 15972 - Provide ability to obtain document part gallery filter from "docPartObj" SDT.
         validateUsage(isSdtDocPart(), ERROR_BUILDING_BLOCK_TYPE);
         return ((SdtDocPart)getControlProperties()).getBuildingBlockType();
     }
+    /**
+     * Specifies type of building block for this <b>SDT</b>. Can not be {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#BUILDING_BLOCK_GALLERY} and {@link com.aspose.words.SdtType#DOC_PART_OBJ} SDT types. It is read-only for <b>SDT</b> of the document part type.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setBuildingBlockGallery(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
@@ -1161,21 +1583,47 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         ((SdtDocPart)getControlProperties()).setBuildingBlockType(value);
     }
 
-    /// <summary>
-    /// Specifies category of building block for this <b>SDT</b> node.
-    /// Can not be <c>null</c>.
-    /// </summary>
-    /// <remarks>
-    /// <para>Accessing this property will only work for <see cref="Markup.SdtType.BuildingBlockGallery"/> and
-    /// <see cref="Markup.SdtType.DocPartObj"/> SDT types. It is read-only for <b>SDT</b> of the document part type.
-    /// </para>
-    /// <para>For all other SDT types exception will occur.</para>
-    /// </remarks>
+    /**
+     * Specifies category of building block for this <b>SDT</b> node. Can not be {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#BUILDING_BLOCK_GALLERY} and {@link com.aspose.words.SdtType#DOC_PART_OBJ} SDT types. It is read-only for <b>SDT</b> of the document part type.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getBuildingBlockCategory()
     {
         validateUsage(isSdtDocPart(), ERROR_BUILDING_BLOCK_CATEGORY);
         return ((SdtDocPart)getControlProperties()).getBuildingBlockCategory();
     }
+    /**
+     * Specifies category of building block for this <b>SDT</b> node. Can not be {@code null}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#BUILDING_BLOCK_GALLERY} and {@link com.aspose.words.SdtType#DOC_PART_OBJ} SDT types. It is read-only for <b>SDT</b> of the document part type.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setBuildingBlockCategory(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
@@ -1183,47 +1631,85 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         ((SdtDocPart)getControlProperties()).setBuildingBlockCategory(value);
     }
 
-    /// <summary>
-    /// Specifies whether this <b>SDT</b> allows multiple lines of text.
-    /// </summary>
-    /// <remarks>
-    /// <para>Accessing this property will only work for <see cref="Markup.SdtType.RichText"/> and <see cref="Markup.SdtType.PlainText"/> SDT type.
-    /// </para>
-    /// <para>For all other SDT types exception will occur.</para>
-    /// </remarks>
+    /**
+     * Specifies whether this <b>SDT</b> allows multiple lines of text.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#RICH_TEXT} and {@link com.aspose.words.SdtType#PLAIN_TEXT} SDT type.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getMultiline()
     {
         validateUsage((getSdtType() == SdtType.RICH_TEXT) || (getSdtType() == SdtType.PLAIN_TEXT), ERROR_MULTILINE);
         return ((SdtText)getControlProperties()).isMultiline();
     }
+    /**
+     * Specifies whether this <b>SDT</b> allows multiple lines of text.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Accessing this property will only work for {@link com.aspose.words.SdtType#RICH_TEXT} and {@link com.aspose.words.SdtType#PLAIN_TEXT} SDT type.
+     * </p>
+     * <p>
+     * For all other SDT types exception will occur.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setMultiline(boolean value)
     {
         validateUsage((getSdtType() == SdtType.RICH_TEXT) || (getSdtType() == SdtType.PLAIN_TEXT), ERROR_MULTILINE);
         ((SdtText)getControlProperties()).isMultiline(value);
     }
 
-    /// <summary>
-    /// Gets or sets the color of the structured document tag.
-    /// </summary>
+    /**
+     * Gets the color of the structured document tag.
+     *
+     * @return The color of the structured document tag.
+     */
     public Color getColor()
     {
         return (getBaseColor() != null) ? getBaseColor().toNativeColor(): (DrColor.EMPTY).toNativeColor();
     }
+    /**
+     * Sets the color of the structured document tag.
+     *
+     * @param value The color of the structured document tag.
+     */
     public void setColor(Color value)
     {
         setBaseColor(DrColor.fromNativeColor(value));
     }
 
-    /// <summary>
-    /// Gets or sets the Style of the structured document tag.
-    /// </summary>
-    /// <remarks>
-    /// Only <see cref="StyleType.Character" /> style or <see cref="StyleType.Paragraph" /> style with linked character style can be set.
-    /// </remarks>
-    /// <dev>
-    /// It's ridiculous that Word uses character styles internally but exposes
-    /// linked paragraph styles in GUI and VBA. Anyway, we do the same.
-    /// </dev>
+    /**
+     * Gets the Style of the structured document tag.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Only {@link com.aspose.words.StyleType#CHARACTER} style or {@link com.aspose.words.StyleType#PARAGRAPH} style with linked character style can be set.
+     * </p>
+     *
+     * @return The Style of the structured document tag.
+     */
     public Style getStyle()
     {
         Style style = getDocument().getStyles().fetchByIstd(mContentsRunPr.getIstd(), StyleIndex.DEFAULT_PARAGRAPH_FONT);
@@ -1240,6 +1726,19 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
 
         return null;
     }
+    /**
+     * Sets the Style of the structured document tag.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Only {@link com.aspose.words.StyleType#CHARACTER} style or {@link com.aspose.words.StyleType#PARAGRAPH} style with linked character style can be set.
+     * </p>
+     *
+     * @param value The Style of the structured document tag.
+     */
     public void setStyle(Style value)
     {
         if (value == null)
@@ -1262,10 +1761,17 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         mContentsRunPr.setIstd(styleIstd);
     }
 
-    /// <summary>
-    /// Gets or sets the name of the style applied to the structured document tag.
-    /// </summary>
+    /**
+     * Gets the name of the style applied to the structured document tag.
+     *
+     * @return The name of the style applied to the structured document tag.
+     */
     public String getStyleName() { return getStyle().getName(); }
+    /**
+     * Sets the name of the style applied to the structured document tag.
+     *
+     * @param value The name of the style applied to the structured document tag.
+     */
     public void setStyleName(String value) { setStyle(getDocument().getStyles().fetchByName(value)); }
 
     /// <summary>
@@ -1373,44 +1879,37 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
     RunPr getEndCharacterRunPr() { return mEndCharRunPr; }
     void setEndCharacterRunPr(RunPr value) { mEndCharRunPr = value; }
 
-    /// <summary>
-    /// Gets an object that represents the mapping of this structured document tag to XML data
-    /// in a custom XML part of the current document.
-    /// </summary>
-    /// <remarks>
-    /// You can use the <see cref="Markup.XmlMapping.SetMapping(CustomXmlPart,string,string)"/> method of this object to map
-    /// a structured document tag to XML data.
-    /// </remarks>
-    /// <dev>
-    /// If this element is present and the parent Sdt is not of a rich text type, then the current
-    /// value of the Sdt shall be determined by finding the XML element (if any) which is
-    /// determined by the attributes on this element.
-    /// See Iso29500, chapter 1, 17.5.2.6 dataBinding (XML Mapping).
-    /// If DataBinding information does not result in an XML element, then the
-    /// application can use any algorithm desired to find the closest available match. If this information does result in an
-    /// XML element, then the contents of that element shall be used to replace the current run content within the
-    /// document.
-    /// </dev>
+    /**
+     * Gets an object that represents the mapping of this structured document tag to XML data in a custom XML part of the current document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * You can use the {@link com.aspose.words.XmlMapping#setMapping(com.aspose.words.CustomXmlPart, java.lang.String, java.lang.String)} method of this object to map a structured document tag to XML data.
+     * </p>
+     *
+     * @return An object that represents the mapping of this structured document tag to XML data in a custom XML part of the current document.
+     */
     public XmlMapping getXmlMapping() { return mXmlMapping; }
 
-    /// <summary>
-    /// Gets a string that represents the XML contained within the node in the <see cref="SaveFormat.FlatOpc"/> format.
-    /// </summary>
+    /**
+     * Gets a string that represents the XML contained within the node in the {@link com.aspose.words.SaveFormat#FLAT_OPC} format.
+     *
+     * @return A string that represents the XML contained within the node in the {@link com.aspose.words.SaveFormat#FLAT_OPC} format.
+     */
     public String getWordOpenXML() throws Exception
     {
         OpcDocumentFragmentWriter writer = new OpcDocumentFragmentWriter();
         return writer.saveToString(this);
     }
 
-    /// <summary>
-    /// Gets a string that represents the XML contained within the node in the <see cref="SaveFormat.FlatOpc"/> format.
-    ///
-    /// Unlike the <see cref="WordOpenXML"/> property, this method generates a stripped-down document that excludes any non-content-related parts.
-    /// </summary>
-    /// <dev>
-    /// This is experimental API to understand uncertain needs of important customer.
-    /// Later we could try rework it using Node.ToString() pattern.
-    /// </dev>
+    /**
+     * Gets a string that represents the XML contained within the node in the {@link com.aspose.words.SaveFormat#FLAT_OPC} format. Unlike the {@link com.aspose.words.StructuredDocumentTag#getWordOpenXML()} property, this method generates a stripped-down document that excludes any non-content-related parts.
+     *
+     * @return A string that represents the XML contained within the node in the {@link com.aspose.words.SaveFormat#FLAT_OPC} format.
+     */
     public String getWordOpenXMLMinimal() throws Exception
     {
         OpcDocumentFragmentWriter writer = new OpcDocumentFragmentWriter(true);
@@ -1453,7 +1952,7 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
     {
         Node lastChild = getLastNonAnnotationChild();
 
-        // WORDSNET-18147 A rare case when a SDT content's last child is a specific table.
+        // FIX 18147. A rare case when a SDT content's last child is a specific table.
         if ((lastChild != null) && (lastChild.getNodeType() == NodeType.TABLE))
         {
             Table table = (Table)lastChild;
@@ -1480,29 +1979,69 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
         return node != null;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*MarkupLevel*/int /*IMarkupNode.*/getLevel_IMarkupNode() { return getLevel(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public EditRevision /*ITrackableNode.*/getInsertRevision() { return getContentsRunPr().getInsertRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ITrackableNode.*/setInsertRevision(EditRevision value) { getContentsRunPr().setInsertRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public EditRevision /*ITrackableNode.*/getDeleteRevision() { return getContentsRunPr().getDeleteRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ITrackableNode.*/setDeleteRevision(EditRevision value) { getContentsRunPr().setDeleteRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public MoveRevision /*IMoveTrackableNode.*/getMoveFromRevision() { return getContentsRunPr().getMoveFromRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/setMoveFromRevision(MoveRevision value) { getContentsRunPr().setMoveFromRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public MoveRevision /*IMoveTrackableNode.*/getMoveToRevision() { return getContentsRunPr().getMoveToRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/setMoveToRevision(MoveRevision value) { getContentsRunPr().setMoveToRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/removeMoveRevisions()
     {
@@ -1520,42 +2059,66 @@ public class StructuredDocumentTag extends CompositeNode<Node> implements IMarku
     /// </summary>
     String getContentValue() { return msString.trim(getText(), G_BREAKS); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key)
     {
         return mContentsRunPr.get(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key, /*RevisionsView*/int revisionsView)
     {
         return mContentsRunPr.getDirectAttr(key, revisionsView);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/fetchInheritedRunAttr(int key)
     {
         return mContentsRunPr.fetchInheritedAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/setRunAttr(int key, Object value)
     {
         mContentsRunPr.setAttr(key, value);
 
-        // WORDSNET-15602 Sets attribute for both RunPr collections - SDT and SDT Content.
+        // FIX 15602. Sets attribute for both RunPr collections - SDT and SDT Content.
         if (getSdtType() == SdtType.CHECKBOX)
         {
             setCheckboxRunAttr(key, value);
         }
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/removeRunAttr(int key)
     {
         mContentsRunPr.remove(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/clearRunAttrs()
     {

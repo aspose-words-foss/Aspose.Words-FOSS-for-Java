@@ -6,7 +6,7 @@ package com.aspose;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import java.util.Map;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 
 
@@ -22,7 +22,7 @@ public class XmlTextReaderNamespaceStorage
 
     public Map<String, String> convertTo()
     {
-        Map<String, String> namesapcesMap = new HashMap<String, String>();
+        Map<String, String> namesapcesMap = new LinkedHashMap<String, String>();
 
         for (Map.Entry<String, String> item : (Iterable<Map.Entry<String, String>>) mNamespaces)
         {

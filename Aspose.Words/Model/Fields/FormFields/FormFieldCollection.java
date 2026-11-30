@@ -11,11 +11,16 @@ import java.util.ArrayList;
 
 
 
-/// <summary>
-/// A collection of <see cref="FormField"/> objects that represent all the form fields in a range.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-form-fields/">Working with Form Fields</a> documentation article.</para>
-/// </summary>
-/// <dev>Facade wrapper for a collection of form field objects.</dev>
+/**
+ * A collection of {@link com.aspose.words.FormField} objects that represent all the form fields in a range.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-form-fields/">
+ * Working with Form Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class FormFieldCollection implements Iterable<FormField>
 {
     FormFieldCollection(Node parent)
@@ -30,25 +35,54 @@ public class FormFieldCollection implements Iterable<FormField>
         mItems = new NodeCollection(nodeRange.getDocument(), new FormFieldMatcher(nodeRange), true);
     }
 
-    /// <summary>
-    /// Returns the number of form fields in the collection.
-    /// </summary>
+    /**
+     * Returns the number of form fields in the collection.
+     *
+     * @return The number of form fields in the collection.
+     */
     public int getCount() { return mItems.getCount(); }
 
-    /// <summary>
-    /// Returns a form field at the specified index.
-    /// </summary>
-    /// <include file='..\..\Docs\Text.xml' path='Topics/Topic[@name="NodeCollection.IndexerCommon"]/*'/>
-    /// <param name="index">An index into the collection.</param>
+    /**
+     * Returns a form field at the specified index.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The index is zero-based.
+     * </p>
+     * <p>
+     * Negative indexes are allowed and indicate access from the back of the collection. For example -1 means the last item, -2 means the second before last and so on.
+     * </p>
+     * <p>
+     * If index is greater than or equal to the number of items in the list, this returns a null reference.
+     * </p>
+     * <p>
+     * If index is negative and its absolute value is greater than the number of items in the list, this returns a null reference.
+     * </p>
+     * </p>
+     *
+     * @param index An index into the collection.
+     * @return A form field at the specified index.
+     */
     public FormField get(int index) { return (FormField)mItems.get(index); }
 
-    /// <summary>
-    /// Returns a form field by bookmark name.
-    /// </summary>
-    /// <remarks>
-    /// Returns <c>null</c> if the form field with the specified bookmark name cannot be found.
-    /// </remarks>
-    /// <param name="bookmarkName">Case-insensitive bookmark name.</param>
+    /**
+     * Returns a form field by bookmark name.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Returns {@code null} if the form field with the specified bookmark name cannot be found.
+     * </p>
+     *
+     * @param bookmarkName Case-insensitive bookmark name.
+     * @return A form field by bookmark name.
+     */
     public FormField get(String bookmarkName)
     {
         ArgumentUtil.checkHasChars(bookmarkName, "bookmarkName");
@@ -62,34 +96,46 @@ public class FormFieldCollection implements Iterable<FormField>
     }
 
 
-    /// <summary>
-    /// Removes a form field with the specified name.
-    /// </summary>
-    /// <remarks>
-    /// If there is a bookmark associated with the form field, the bookmark is not removed.
-    /// </remarks>
-    /// <param name="formField">The case-insensitive name of the form field to remove.</param>
+    /**
+     * Removes a form field with the specified name.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If there is a bookmark associated with the form field, the bookmark is not removed.
+     * </p>
+     *
+     * @param formField The case-insensitive name of the form field to remove.
+     */
     public void remove(String formField) throws Exception
     {
         ArgumentUtil.checkHasChars(formField, "formField");
         removeInternal(this.get(formField));
     }
 
-    /// <summary>
-    /// Removes a form field at the specified index.
-    /// </summary>
-    /// <remarks>
-    /// If there is a bookmark associated with the form field, the bookmark is not removed.
-    /// </remarks>
-    /// <param name="index">The zero-based index of the form field to remove.</param>
+    /**
+     * Removes a form field at the specified index.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * If there is a bookmark associated with the form field, the bookmark is not removed.
+     * </p>
+     *
+     * @param index The zero-based index of the form field to remove.
+     */
     public void removeAt(int index) throws Exception
     {
         removeInternal(this.get(index));
     }
 
-    /// <summary>
-    /// Removes all form fields from this collection and from the document.
-    /// </summary>
+    /**
+     * Removes all form fields from this collection and from the document.
+     */
     public void clear() throws Exception
     {
         // SPEED This is a proper way for removing.
@@ -101,9 +147,9 @@ public class FormFieldCollection implements Iterable<FormField>
         }
     }
 
-    /// <summary>
-    /// Returns an enumerator object.
-    /// </summary>
+    /**
+     * Returns an enumerator object.
+     */
     public Iterator<FormField> iterator()
     {
         return mItems.getNodeEnumerator();

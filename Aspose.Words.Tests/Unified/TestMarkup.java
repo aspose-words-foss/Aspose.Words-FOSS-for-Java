@@ -346,7 +346,7 @@ public class TestMarkup extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// WORDSNET-16454 Preserve Custom Payload in OOXML
+    /// Defect 16454 (fixed) - Preserve Custom Payload in OOXML
     /// </summary>
     @Test
     public void testCustomParts() throws Exception
@@ -383,9 +383,9 @@ public class TestMarkup extends UnifiedTestsBase
     /// Cell level SDT is incorrectly updated from placeholder.
     /// </summary>
     /// <remarks>
-    /// AM. This issue was introduced by WORDSNET-9337
+    /// AM. This issue was introduced by WORDSNET-9337.
     /// To quickly remove regression I decided to limit WORDSNET-9337 functionality by inline SDT only and
-    /// raised separate WORDSNET-9886
+    /// raised separate WORDSNET-9886.
     /// </remarks>
     @Test
     public void testJira9811() throws Exception
@@ -413,7 +413,7 @@ public class TestMarkup extends UnifiedTestsBase
     // FOSS TestDocShapes removed: reads AutoText-with-shape glossary from a DOC (.dot); DOC load removed.
 
     /// <summary>
-    /// Relates to WORDSNET-9962 Customer code snippet.
+    /// Relates to WORDSNET-9962. Customer code snippet.
     /// </summary>
     private static void createCover(Document docx, Document docBuildingBlocks, String coverName)
     {

@@ -297,7 +297,7 @@ public abstract class OpcPackageBase
         if (msString.startsWith(targetName, "/", StringComparison.ORDINAL))
             return targetName;
 
-        // WORDSNET-8253 In some cases rels Target can be equals "NULL" or "null"
+        // AN (FIX 8253) In some cases rels Target can be equals "NULL" or "null"
         // MS Word does not throws when encounters such target as image uri, so we should not throw as well
         // such resource is not reachable anyway, so return an empty string
         if (StringUtil.equalsIgnoreCase(targetName, "NULL"))

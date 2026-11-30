@@ -31,7 +31,7 @@ import com.aspose.ms.System.Collections.msArrayList;
 import java.util.ArrayList;
 import com.aspose.ms.System.Collections.msStack;
 import com.aspose.IntToObjDictionary;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.words.ref.Ref;
 
 
@@ -198,7 +198,7 @@ abstract class DocxDocumentReaderBase extends NrxDocumentReaderBase implements I
             if (terminalStyleList == null)
                 style.getParaPr().setListId(list.getListId());
 
-            // WORDSNET-11410 MS Word removes reference to style from the list definition if
+            // FIX 11410. MS Word removes reference to style from the list definition if
             // list definition of this style hasn't reference to the style.
             if ((styleList != null) && (styleList.getListDef().getListStyleIstd() == StyleIndex.NO_LIST))
             {
@@ -214,7 +214,7 @@ abstract class DocxDocumentReaderBase extends NrxDocumentReaderBase implements I
     {
         if (mAltChunkCollection.size() > 0)
         {
-            // WORDSNET-18541 Word creates missed in main document reserved styles from the scratch even if they are
+            // FIX 18541. Word creates missed in main document reserved styles from the scratch even if they are
             // importing with KeepSourceStyles mode.
             getDocument().getStyles().ensureMinimum();
 
@@ -232,9 +232,9 @@ abstract class DocxDocumentReaderBase extends NrxDocumentReaderBase implements I
                 if ((refParent != null) && (refParent.getNodeType() == NodeType.BODY))
                     isFirstChildInBody = msObject.referenceEquals(((Body)refParent).getFirstChild(), referenceContainer);
 
-                // WORDSNET-16555 Word takes in attention headers/footers of "AltChunk" document, which placed
+                // FIX 16555 - Word takes in attention headers/footers of "AltChunk" document, which placed
                 // as first child in the section body. Related tests: TestJira7382, TestJira11451.
-                // WORDSNET-20804 Word also always processes headers/footers of multi-section AltChunk documents.
+                // FIX 20804 - Word also always processes headers/footers of multi-section AltChunk documents.
                 if (isFirstChildInBody || (altChunkDocument.getSections().getCount() > 1))
                     resolveHeadersFooters(altChunkDocument, referenceContainer, importFormatMode);
 
@@ -282,7 +282,7 @@ abstract class DocxDocumentReaderBase extends NrxDocumentReaderBase implements I
             // Get first paragraph inserted from altChunk.
             Paragraph firstAltChunkParagraph = ms.as(paragraphWithAltChunk.getNextNonAnnotationSibling(), Paragraph.class);
 
-            // WORDSNET-18893 Preserve frame attrs from paragraph with altChunk.
+            // FIX 18893. Preserve frame attrs from paragraph with altChunk.
             if (firstAltChunkParagraph != null)
                 mirrorFrameAttrs(paragraphWithAltChunk, firstAltChunkParagraph);
 
@@ -292,7 +292,7 @@ abstract class DocxDocumentReaderBase extends NrxDocumentReaderBase implements I
 
             if (firstAltChunkParagraph != null)
             {
-                // WORDSNET-10134 Preserve ParaPr from the first AltChunk paragraph.
+                // FIX 10134. Preserve ParaPr from the first AltChunk paragraph.
                 paragraphWithAltChunk.setParaPr(AttrCollectionExtension.deepClone(firstAltChunkParagraph.getParaPr()));
                 paragraphWithAltChunk.setParagraphBreakRunPr(AttrCollectionExtension.deepClone(firstAltChunkParagraph.getParagraphBreakRunPr()));
 
@@ -321,10 +321,10 @@ abstract class DocxDocumentReaderBase extends NrxDocumentReaderBase implements I
                 sdtWithAltChunk.insertAfter(sdtWithAltChunk.getParentNode().getNextSibling(),
                     sdtParagraph, referenceNode);
 
-                // WORDSNET-19346 Copy the style of the first altChunk para to the parent sdt para.
+                // FIX 19346. Copy the style of the first altChunk para to the parent sdt para.
                 Paragraph sdtParentPara = ms.as(sdtWithAltChunk.getParentNode(), Paragraph.class);
 
-                // WORDSNET-24805 Resiliency, do not assign wrong type style.
+                // FIX 24805. Resiliency, do not assign wrong type style.
                 if ((sdtParentPara != null) && (sdtParagraph.getParagraphStyle().getType() == StyleType.PARAGRAPH))
                     sdtParentPara.getParagraphFormat().setStyle(sdtParagraph.getParagraphStyle());
 
@@ -351,7 +351,7 @@ abstract class DocxDocumentReaderBase extends NrxDocumentReaderBase implements I
         // WORDSNET-28630 Ensure minimum altChunk document.
         altChunkDocument.ensureMinimum();
 
-        // WORDSNET-16262 Validate current content of the last section body before insertion to avoid exception.
+        // FIX 16262 Validate current content of the last section body before insertion to avoid exception.
         Body lastSectBody = altChunkDocument.getLastSection().getBody();
         lastSectBody.ensureMinimum();
 
@@ -468,7 +468,7 @@ abstract class DocxDocumentReaderBase extends NrxDocumentReaderBase implements I
         String tagName = getXmlReader().getLocalName();
         while (getXmlReader().readChild(tagName))
         {
-            // WORDSNET-14472 Adding a Callback event that notifies the progress of loading document.
+            // FIX 14472. Adding a Callback event that notifies the progress of loading document.
             progressProcessor.execute(getXmlReader().getUnderlyingStream());
 
             if ("sectPr".equals(getXmlReader().getLocalName()))
@@ -476,7 +476,7 @@ abstract class DocxDocumentReaderBase extends NrxDocumentReaderBase implements I
                 // When sectPr occurs in body it contains properties for the last section of the document.
                 // We just apply those properties to the current section and assume it is last.
 
-                // WORDSNET-8383 Final sectPr is not last element of body but Word reads them.
+                // FIX 8383. Final sectPr is not last element of body but Word reads them.
                 // Preserve and apply final section properties at document reading ends.
                 readGlobalSectPr(true);
             }
@@ -486,7 +486,7 @@ abstract class DocxDocumentReaderBase extends NrxDocumentReaderBase implements I
             }
         }
 
-        // WORDSNET-10436 <w:br> element might be read at the end of the body, so need to add new paragraph to write it.
+        // FIX 10436. <w:br> element might be read at the end of the body, so need to add new paragraph to write it.
         if (getXmlReader().getRunTextBuilder().length() > 0)
             flushRun(getDocument());
     }
@@ -535,11 +535,11 @@ abstract class DocxDocumentReaderBase extends NrxDocumentReaderBase implements I
     public /*override*/ IEmbeddedObject getEmbeddedObject(String id) throws Exception
     {
         OpcPackagePart olePart = getRelationshipTargetPart(id);
-        // WORDSNET-Defect 1581. We should check the presence of OLE object data before preceding.
+        // FIX Defect 1581. We should check the presence of OLE object data before preceding.
         if (olePart == null)
             return null;
 
-        // WORDSNET-15758 System.InvalidCastException is thrown while loading DOC file.
+        // FIX 15758 - System.InvalidCastException is thrown while loading DOC file.
         // One OLE package may be referred more than once in document. Need to reset position.
         olePart.getStream().setPosition(0);
 
@@ -656,7 +656,7 @@ abstract class DocxDocumentReaderBase extends NrxDocumentReaderBase implements I
         }
         else
         {
-            // WORDSNET-8253 The document contains rels with Target="NULL"
+            // AN FIX 8253 - The document contains rels with Target="NULL"
             // I found nothing about such target in DOCX specification,
             // but I suppose MS Word consider such target as noimage, or just ignore it
             // let's load NoImage if we encounter such Target of an image
@@ -693,7 +693,7 @@ abstract class DocxDocumentReaderBase extends NrxDocumentReaderBase implements I
     {
         OpcRelationship rel = mXmlReader.getPart().getRels().getById(src);
 
-        // WORDSNET-23938 Resilience for missing relationship part.
+        // FIX 23938. Resilience for missing relationship part.
         return (rel == null) || rel.isExternal();
     }
 
@@ -960,7 +960,7 @@ abstract class DocxDocumentReaderBase extends NrxDocumentReaderBase implements I
 
     private /*final*/ ArrayList<Integer> mPictureBulletTranslation = new ArrayList<Integer>();
 
-    private /*final*/ HashMap<String, byte[]> mImageBytesByPartName = new HashMap<String, byte[]>();
+    private /*final*/ LinkedHashMap<String, byte[]> mImageBytesByPartName = new LinkedHashMap<String, byte[]>();
 
 	//JAVA-added for string switch emulation
 	private static final StringSwitchMap gStringSwitchMap = new StringSwitchMap

@@ -9,17 +9,18 @@ import com.aspose.ms.System.ms;
 import com.aspose.ms.System.msObject;
 import com.aspose.ms.System.msString;
 
-/// <summary>
-/// Represents individual (a person) bibliography source contributor.
-/// </summary>
+/**
+ * Represents individual (a person) bibliography source contributor.
+ */
 public final class Person
 {
-    /// <summary>
-    /// Initialize a new instance of the <see cref="Person"/> class.
-    /// </summary>
-    /// <param name="last">The last name.</param>
-    /// <param name="first">The last name.</param>
-    /// <param name="middle">The last name.</param>
+    /**
+     * Initialize a new instance of the {@link com.aspose.words.Person} class.
+     *
+     * @param last The last name.
+     * @param first The last name.
+     * @param middle The last name.
+     */
     public Person(String last, String first, String middle)
     {
         setLast(last);
@@ -27,24 +28,48 @@ public final class Person
         setMiddle(middle);
     }
 
-    /// <summary>
-    /// Gets or sets the last name of a person.
-    /// </summary>
-    public String getLast() { return mLast; }; public void setLast(String value) { mLast = value; };
+    /**
+     * Gets the last name of a person.
+     *
+     * @return The last name of a person.
+     */
+    public String getLast() { return mLast; };
+    /**
+     * Sets the last name of a person.
+     *
+     * @param value The last name of a person.
+     */
+    public void setLast(String value) { mLast = value; };
 
     private String mLast;
 
-    /// <summary>
-    /// Gets or sets the first name of a person.
-    /// </summary>
-    public String getFirst() { return mFirst; }; public void setFirst(String value) { mFirst = value; };
+    /**
+     * Gets the first name of a person.
+     *
+     * @return The first name of a person.
+     */
+    public String getFirst() { return mFirst; };
+    /**
+     * Sets the first name of a person.
+     *
+     * @param value The first name of a person.
+     */
+    public void setFirst(String value) { mFirst = value; };
 
     private String mFirst;
 
-    /// <summary>
-    /// Gets or sets the middle name of a person.
-    /// </summary>
-    public String getMiddle() { return mMiddle; }; public void setMiddle(String value) { mMiddle = value; };
+    /**
+     * Gets the middle name of a person.
+     *
+     * @return The middle name of a person.
+     */
+    public String getMiddle() { return mMiddle; };
+    /**
+     * Sets the middle name of a person.
+     *
+     * @param value The middle name of a person.
+     */
+    public void setMiddle(String value) { mMiddle = value; };
 
     private String mMiddle;
 

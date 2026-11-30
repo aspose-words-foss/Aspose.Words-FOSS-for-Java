@@ -44,7 +44,7 @@ class ImportInfoCollector implements INodeCloningListener
             }
             case NodeType.PARAGRAPH:
             {
-                // WORDSNET-22709 Collect info about used in direct attributes ListDefIds within source document.
+                // FIX 22709. Collect info about used in direct attributes ListDefIds within source document.
                 Paragraph srcPara = (Paragraph)source;
                 if (!hasStyleListInDirectAttrs())
                 {

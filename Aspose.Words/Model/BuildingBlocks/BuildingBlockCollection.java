@@ -8,18 +8,30 @@ package com.aspose.words;
 import com.aspose.ms.System.Collections.msArrayList;
 
 
-/// <summary>
-/// A collection of <see cref="BuildingBlock"/> objects in the document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/aspose-words-document-object-model/">Aspose.Words Document Object Model (DOM)</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>You do not create instances of this class directly. To access a collection 
-/// of building blocks use the <see cref="GlossaryDocument.BuildingBlocks"/> property.</para>
-/// 
-/// <seealso cref="GlossaryDocument"/>
-/// <seealso cref="GlossaryDocument.BuildingBlocks"/>
-/// <seealso cref="BuildingBlock"/>
-/// </remarks>
+/**
+ * A collection of {@link com.aspose.words.BuildingBlock} objects in the document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/aspose-words-document-object-model/">
+ * Aspose.Words Document Object Model (DOM)
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * You do not create instances of this class directly. To access a collection of building blocks use the {@link com.aspose.words.GlossaryDocument#getBuildingBlocks()} property.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.GlossaryDocument
+ * @see com.aspose.words.GlossaryDocument#getBuildingBlocks()
+ * @see com.aspose.words.BuildingBlock
+ */
 public class BuildingBlockCollection extends NodeCollection<BuildingBlock>
 {
     BuildingBlockCollection(GlossaryDocument parent)
@@ -28,17 +40,38 @@ public class BuildingBlockCollection extends NodeCollection<BuildingBlock>
 	
     }
 
-    /// <summary>
-    /// Retrieves a building block at the given index.
-    /// </summary>
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="NodeCollection.IndexerCommon"]/*'/>
-    /// <param name="index">An index into the list of building blocks.</param>
+    /**
+     * Retrieves a building block at the given index.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The index is zero-based.
+     * </p>
+     * <p>
+     * Negative indexes are allowed and indicate access from the back of the collection. For example -1 means the last item, -2 means the second before last and so on.
+     * </p>
+     * <p>
+     * If index is greater than or equal to the number of items in the list, this returns a null reference.
+     * </p>
+     * <p>
+     * If index is negative and its absolute value is greater than the number of items in the list, this returns a null reference.
+     * </p>
+     * </p>
+     *
+     * @param index An index into the list of building blocks.
+     * @return The corresponding {@link com.aspose.words.BuildingBlock} value.
+     */
     public /*new*/ BuildingBlock get(int index) { return (BuildingBlock)super.get(index); }
 
-    /// <summary>
-    /// Copies all building blocks from the collection to a new array of building blocks.
-    /// </summary>
-    /// <returns>An array of building blocks.</returns>
+    /**
+     * Copies all building blocks from the collection to a new array of building blocks.
+     *
+     * @return An array of building blocks.
+     */
     public /*new*/ BuildingBlock[] toArray()
     {
         return msArrayList.toArray(this.<BuildingBlock>toList(), new BuildingBlock[0]);

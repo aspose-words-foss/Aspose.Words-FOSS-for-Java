@@ -7,42 +7,39 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the compound line style of a <see cref="Shape"/>.
-/// </summary>
-/// <seealso cref="Stroke.LineStyle"/>
-/// <dev>
-/// This enum name violates the rule "enum name equals property name", but I have to avoid
-/// collision between Aspose.Words.LineStyle and this line style because otherwise it will
-/// be too hard to port to Java as all types are in the same namespace in Java.
-/// </dev>
+/**
+ * Specifies the compound line style of a {@link com.aspose.words.Shape}.
+ *
+ * @see com.aspose.words.Stroke#getLineStyle()
+ * @see com.aspose.words.Stroke#setLineStyle(int)
+ */
 public /*enum*/ final class ShapeLineStyle
 {
     private ShapeLineStyle(){}
     
-    /// <summary>
-    /// Single line.
-    /// </summary>
+    /**
+     * Single line.
+     */
     public static final int SINGLE = 0;
-    /// <summary>
-    /// Double lines of equal width.
-    /// </summary>
+    /**
+     * Double lines of equal width.
+     */
     public static final int DOUBLE = 1;
-    /// <summary>
-    /// Double lines, one thick, one thin.
-    /// </summary>
+    /**
+     * Double lines, one thick, one thin.
+     */
     public static final int THICK_THIN = 2;
-    /// <summary>
-    /// Double lines, one thin, one thick.
-    /// </summary>
+    /**
+     * Double lines, one thin, one thick.
+     */
     public static final int THIN_THICK = 3;
-    /// <summary>
-    /// Three lines, thin, thick, thin.
-    /// </summary>
+    /**
+     * Three lines, thin, thick, thin.
+     */
     public static final int TRIPLE = 4;
-    /// <summary>
-    /// Default value is <see cref="Single"/>.
-    /// </summary>
+    /**
+     * Default value is {@link com.aspose.words.ShapeLineStyle#SINGLE}.
+     */
     public static final int DEFAULT = SINGLE;
     
     /// <summary>

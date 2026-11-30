@@ -6,7 +6,7 @@ package com.aspose;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import org.testng.annotations.Test;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import org.testng.Assert;
 import com.aspose.ms.NUnit.Framework.msAssert;
@@ -24,7 +24,7 @@ public class TestDictionaryGeneric
     @Test
     public void testAdd()
     {
-        HashMap<String, String> dictionary = new HashMap<String, String>();
+        LinkedHashMap<String, String> dictionary = new LinkedHashMap<String, String>();
         msDictionary.add(dictionary, G_FIRST_KEY, G_FIRST_VALUE);
         msDictionary.add(dictionary, G_SECOND_KEY, G_SECOND_VALUE);
         msAssert.areEqual(2, dictionary.size());
@@ -38,7 +38,7 @@ public class TestDictionaryGeneric
     @Test
     public void testAddDuplicate()
     {
-        HashMap<String, String> dictionary = new HashMap<String, String>();
+        LinkedHashMap<String, String> dictionary = new LinkedHashMap<String, String>();
         msDictionary.add(dictionary, G_FIRST_KEY, G_FIRST_VALUE);
         testAddDuplicate(dictionary, G_FIRST_KEY);
     }
@@ -46,7 +46,7 @@ public class TestDictionaryGeneric
     /// <summary>
     /// Tests the addition of a duplicate key to a dictionary.
     /// </summary>
-    private static void testAddDuplicate(HashMap<String, String> dictionary, String duplicateKey)
+    private static void testAddDuplicate(LinkedHashMap<String, String> dictionary, String duplicateKey)
     {
         try
         {
@@ -66,7 +66,7 @@ public class TestDictionaryGeneric
     @Test
     public void testClear()
     {
-        HashMap<String, String> dictionary = new HashMap<String, String>();
+        LinkedHashMap<String, String> dictionary = new LinkedHashMap<String, String>();
         msDictionary.add(dictionary, G_FIRST_KEY, G_FIRST_VALUE);
         msDictionary.add(dictionary, G_SECOND_KEY, G_SECOND_VALUE);
         dictionary.clear();
@@ -79,7 +79,7 @@ public class TestDictionaryGeneric
     @Test
     public void testContains()
     {
-        HashMap<String, String> dictionary = new HashMap<String, String>();
+        LinkedHashMap<String, String> dictionary = new LinkedHashMap<String, String>();
         msDictionary.add(dictionary, G_FIRST_KEY, G_FIRST_VALUE);
         msAssert.isTrue(dictionary.containsKey(G_FIRST_KEY));
         msAssert.isTrue(dictionary.containsValue(G_FIRST_VALUE));
@@ -93,7 +93,7 @@ public class TestDictionaryGeneric
     @Test
     public void testEnumerator()
     {
-        HashMap<String, String> dictionary = new HashMap<String, String>();
+        LinkedHashMap<String, String> dictionary = new LinkedHashMap<String, String>();
         msDictionary.add(dictionary, G_FIRST_KEY, G_FIRST_VALUE);
         msDictionary.add(dictionary, G_SECOND_KEY, G_SECOND_VALUE);
 
@@ -104,7 +104,7 @@ public class TestDictionaryGeneric
     /// <summary>
     /// Tests a single pass of a dictionary enumerator.
     /// </summary>
-    private static void testEnumerator(HashMap<String, String> dictionary, Iterator<Map.Entry<String, String>> enumerator)
+    private static void testEnumerator(LinkedHashMap<String, String> dictionary, Iterator<Map.Entry<String, String>> enumerator)
     {
         String[] keys = new String[dictionary.size()];
         String[] values = new String[dictionary.size()];
@@ -144,7 +144,7 @@ public class TestDictionaryGeneric
     @Test
     public void testRemove()
     {
-        HashMap<String, String> dictionary = new HashMap<String, String>();
+        LinkedHashMap<String, String> dictionary = new LinkedHashMap<String, String>();
         msDictionary.add(dictionary, G_FIRST_KEY, G_FIRST_VALUE);
         boolean isRemoved = msDictionary.remove(dictionary, G_SECOND_KEY);
         msAssert.isFalse(isRemoved);
@@ -165,7 +165,7 @@ public class TestDictionaryGeneric
     @Test
     public void testCount()
     {
-        HashMap<String, String> dictionary = new HashMap<String, String>();
+        LinkedHashMap<String, String> dictionary = new LinkedHashMap<String, String>();
         msDictionary.add(dictionary, G_FIRST_KEY, G_FIRST_VALUE);
         msAssert.areEqual(1, dictionary.size());
 
@@ -185,7 +185,7 @@ public class TestDictionaryGeneric
     @Test
     public void testGetSet()
     {
-        HashMap<String, String> dictionary = new HashMap<String, String>();
+        LinkedHashMap<String, String> dictionary = new LinkedHashMap<String, String>();
         dictionary.put(G_FIRST_KEY, G_FIRST_VALUE);
         dictionary.put(G_FIRST_KEY, G_SECOND_VALUE);
         msAssert.areEqual(1, dictionary.size());
@@ -203,11 +203,11 @@ public class TestDictionaryGeneric
     @Test
     public void testCopyCtor()
     {
-        HashMap<String, String> dictionary1 = new HashMap<String, String>();
+        LinkedHashMap<String, String> dictionary1 = new LinkedHashMap<String, String>();
         dictionary1.put(G_FIRST_KEY, G_FIRST_VALUE);
         dictionary1.put(G_SECOND_KEY, G_SECOND_VALUE);
 
-        HashMap<String, String> dictionary2 = new HashMap<String, String>(dictionary1);
+        LinkedHashMap<String, String> dictionary2 = new LinkedHashMap<String, String>(dictionary1);
         msAssert.areEqual(2, dictionary2.size());
         msAssert.areEqual(G_FIRST_VALUE, dictionary2.get(G_FIRST_KEY));
         msAssert.areEqual(G_SECOND_VALUE, dictionary2.get(G_SECOND_KEY));
@@ -224,10 +224,10 @@ public class TestDictionaryGeneric
     @Test
     public void testCaseSensitiveDictionary()
     {
-        testCaseSensitiveDictionary(new HashMap<String, String>());
+        testCaseSensitiveDictionary(new LinkedHashMap<String, String>());
     }
 
-    private static void testCaseSensitiveDictionary(HashMap<String, String> dictionary)
+    private static void testCaseSensitiveDictionary(LinkedHashMap<String, String> dictionary)
     {
         // Add two values to a dictionary with keys which differ only by character case and
         // ensure that they are considered to be separate dictionary entries.
@@ -259,7 +259,7 @@ public class TestDictionaryGeneric
     @Test
     public void testKeyEnumeration()
     {
-        HashMap<String, String> dictionary = new HashMap<String, String>();
+        LinkedHashMap<String, String> dictionary = new LinkedHashMap<String, String>();
         dictionary.put(G_FIRST_KEY, G_FIRST_VALUE);
         dictionary.put(G_SECOND_KEY, G_SECOND_VALUE);
 
@@ -289,7 +289,7 @@ public class TestDictionaryGeneric
     @Test
     public void testValueEnumeration()
     {
-        HashMap<String, String> dictionary = new HashMap<String, String>();
+        LinkedHashMap<String, String> dictionary = new LinkedHashMap<String, String>();
         dictionary.put(G_FIRST_KEY, G_FIRST_VALUE);
         dictionary.put(G_SECOND_KEY, G_SECOND_VALUE);
 

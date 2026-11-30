@@ -10,27 +10,37 @@ import com.aspose.LocaleClassifier;
 import com.aspose.HashSetGeneric;
 
 
-/// <summary>
-/// Allows to set up language preferences.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/specify-load-options/">Specify Load Options</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Implements 'Set the Office Language Preferences' dialog in Word.
-/// </remarks>
+/**
+ * Allows to set up language preferences.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/specify-load-options/">
+ * Specify Load Options
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Implements 'Set the Office Language Preferences' dialog in Word.
+ * </p>
+ */
 public class LanguagePreferences
 {
-    /// <summary>
-    /// Adds additional editing language.
-    /// </summary>
+    /**
+     * Adds additional editing language.
+     */
     public void addEditingLanguage(/*EditingLanguage*/int language)
     {
         mEditingLanguages.add(language);
     }
 
-    /// <summary>
-    /// Adds additional editing languages.
-    /// </summary>
-    /// <javaName>void addEditingLanguages(int[] languages)</javaName>
+    /**
+     * Adds additional editing languages.
+     */
     public void addEditingLanguages(/*EditingLanguage*/int[] languages)
     {
         ArgumentUtil.checkNotNull(languages, "languages");
@@ -39,11 +49,27 @@ public class LanguagePreferences
             addEditingLanguage(language);
     }
 
-    /// <summary>
-    /// <para>Gets or sets default editing language.</para>
-    /// <para>The default value is <see cref="EditingLanguage.EnglishUS"/>.</para>
-    /// </summary>
+    /**
+     * <p>
+     * Gets or sets default editing language.
+     * </p>
+     * <p>
+     * The default value is {@link com.aspose.words.EditingLanguage#ENGLISH_US}.
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.EditingLanguage} constants.
+     */
     public /*EditingLanguage*/int getDefaultEditingLanguage() { return mDefaultEditingLanguage; }
+    /**
+     * <p>
+     * Gets or sets default editing language.
+     * </p>
+     * <p>
+     * The default value is {@link com.aspose.words.EditingLanguage#ENGLISH_US}.
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.EditingLanguage} constants.
+     */
     public void setDefaultEditingLanguage(/*EditingLanguage*/int value) { mDefaultEditingLanguage = value; }
 
     /// <summary>

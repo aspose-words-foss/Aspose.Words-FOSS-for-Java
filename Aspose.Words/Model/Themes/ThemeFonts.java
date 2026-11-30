@@ -5,20 +5,23 @@ package com.aspose.words;
 
 // ********* THIS FILE IS AUTO PORTED *********
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.ms.System.msString;
 import com.aspose.StringUtil;
 
 
-/// <summary>
-/// Represents a collection of fonts in the font scheme, allowing to specify different fonts for different languages <see cref="Latin"/>, <see cref="EastAsian"/> and <see cref="ComplexScript"/>.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-styles-and-themes/">Working with Styles and Themes</a> documentation article.</para>
-/// </summary>
-/// <dev>
-/// Corresponds to 5.1.4.1.24 majorFont (Major Font) or 5.1.4.1.25 minorFont (Minor fonts).
-/// </dev>
+/**
+ * Represents a collection of fonts in the font scheme, allowing to specify different fonts for different languages {@link com.aspose.words.ThemeFonts#getLatin()} / {@link com.aspose.words.ThemeFonts#setLatin(java.lang.String)}, {@link com.aspose.words.ThemeFonts#getEastAsian()} / {@link com.aspose.words.ThemeFonts#setEastAsian(java.lang.String)} and {@link com.aspose.words.ThemeFonts#getComplexScript()} / {@link com.aspose.words.ThemeFonts#setComplexScript(java.lang.String)}.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-styles-and-themes/">
+ * Working with Styles and Themes
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ThemeFonts implements Cloneable
 {
     ThemeFonts()
@@ -41,17 +44,24 @@ public class ThemeFonts implements Cloneable
         if (LatinFontInfo != null)
             lhs.LatinFontInfo = LatinFontInfo.deepClone();
 
-        lhs.mSupplementalFonts = new HashMap<String, ThemeSupplementalFont>();
+        lhs.mSupplementalFonts = new LinkedHashMap<String, ThemeSupplementalFont>();
         for (Map.Entry<String, ThemeSupplementalFont> entry : mSupplementalFonts.entrySet())
             msDictionary.add(lhs.mSupplementalFonts, entry.getKey(), entry.getValue().deepClone());
 
         return lhs;
     }
 
-    /// <summary>
-    /// Specifies font name for Latin characters.
-    /// </summary>
+    /**
+     * Specifies font name for Latin characters.
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getLatin() { return LatinFontInfo != null ? LatinFontInfo.getName() : ""; }
+    /**
+     * Specifies font name for Latin characters.
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setLatin(String value)
     {
         if (msString.equals(value, getLatin()))
@@ -61,10 +71,17 @@ public class ThemeFonts implements Cloneable
         mIsModified = true;
     }
 
-    /// <summary>
-    /// Specifies font name for EastAsian characters.
-    /// </summary>
+    /**
+     * Specifies font name for EastAsian characters.
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getEastAsian() { return EastAsianFontInfo != null ? EastAsianFontInfo.getName() : ""; }
+    /**
+     * Specifies font name for EastAsian characters.
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setEastAsian(String value)
     {
         if (msString.equals(value, getEastAsian()))
@@ -74,10 +91,17 @@ public class ThemeFonts implements Cloneable
         mIsModified = true;
     }
 
-    /// <summary>
-    /// Specifies font name for ComplexScript characters.
-    /// </summary>
+    /**
+     * Specifies font name for ComplexScript characters.
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getComplexScript() { return ComplexScriptFontInfo != null ? ComplexScriptFontInfo.getName() : ""; }
+    /**
+     * Specifies font name for ComplexScript characters.
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setComplexScript(String value)
     {
         if (msString.equals(value, getComplexScript()))
@@ -113,8 +137,8 @@ public class ThemeFonts implements Cloneable
 
     private boolean mIsModified;
 
-    private HashMap<String, ThemeSupplementalFont> mSupplementalFonts = 
-        new HashMap<String, ThemeSupplementalFont>();
+    private LinkedHashMap<String, ThemeSupplementalFont> mSupplementalFonts = 
+        new LinkedHashMap<String, ThemeSupplementalFont>();
 
     //JAVA-added .Net MemberwiseClone emulation
     protected Object memberwiseClone()

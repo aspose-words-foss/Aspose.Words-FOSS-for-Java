@@ -10,29 +10,57 @@ import java.util.Iterator;
 import com.aspose.SortedStringListGeneric;
 
 
-/// <summary>
-/// A collection of individual bookmarks outline level.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-bookmarks/">Working with Bookmarks</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>Key is a case-insensitive string bookmark name. Value is a int bookmark outline level.</para>
-/// <para>Bookmark outline level may be a value from 0 to 9. Specify 0 and Word bookmark will not be displayed in the document outline.
-/// Specify 1 and Word bookmark will be displayed in the document outline at level 1; 2 for level 2 and so on.</para>
-/// </remarks>
+/**
+ * A collection of individual bookmarks outline level.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-bookmarks/">
+ * Working with Bookmarks
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Key is a case-insensitive string bookmark name. Value is a int bookmark outline level.
+ * </p>
+ * <p>
+ * Bookmark outline level may be a value from 0 to 9. Specify 0 and Word bookmark will not be displayed in the document outline. Specify 1 and Word bookmark will be displayed in the document outline at level 1; 2 for level 2 and so on.
+ * </p>
+ * </p>
+ */
 public class BookmarksOutlineLevelCollection implements Iterable<Map.Entry<String, Integer>>
 {
-    /// <summary>
-    /// Gets the number of elements contained in the collection.
-    /// </summary>
+    /**
+     * Gets the number of elements contained in the collection.
+     *
+     * @return The number of elements contained in the collection.
+     */
     public int getCount() { return mItems.getCount(); }
 
-    /// <overloads>Provides access to the collection items.</overloads>
-    /// <summary>
-    /// Gets or a sets a bookmark outline level by the bookmark name.
-    /// </summary>
-    /// <param name="name">Case-insensitive name of the bookmark.</param>
-    /// <returns>The outline level of the bookmark. Valid range is 0 to 9.</returns>
+    /**
+     * <overloads>
+     * Provides access to the collection items.
+     * </overloads>
+     * Gets or a sets a bookmark outline level by the bookmark name.
+     *
+     * @param name Case-insensitive name of the bookmark.
+     * @return The outline level of the bookmark. Valid range is 0 to 9.
+     */
     public int get(String name) { return mItems.get(name); }
+    /**
+     * <overloads>
+     * Provides access to the collection items.
+     * </overloads>
+     * Gets or a sets a bookmark outline level by the bookmark name.
+     *
+     * @param name Case-insensitive name of the bookmark.
+     * @param value The outline level of the bookmark. Valid range is 0 to 9.
+     */
     public void set(String name, int value)
     {
         if ((value < 0) || (value > 9))
@@ -42,12 +70,19 @@ public class BookmarksOutlineLevelCollection implements Iterable<Map.Entry<Strin
     }
 
 
-    /// <summary>
-    /// Gets or sets a bookmark outline level at the specified index.
-    /// </summary>
-    /// <param name="index">Zero-based index of the bookmark.</param>
-    /// <returns>The outline level of the bookmark. Valid range is 0 to 9.</returns>
+    /**
+     * Gets a bookmark outline level at the specified index.
+     *
+     * @param index Zero-based index of the bookmark.
+     * @return The outline level of the bookmark. Valid range is 0 to 9.
+     */
     public int get(int index) { return mItems.getValues().get(index); }
+    /**
+     * Sets a bookmark outline level at the specified index.
+     *
+     * @param index Zero-based index of the bookmark.
+     * @param value The outline level of the bookmark. Valid range is 0 to 9.
+     */
     public void set(int index, int value)
     {
         if ((value < 0) || (value > 9))
@@ -57,11 +92,12 @@ public class BookmarksOutlineLevelCollection implements Iterable<Map.Entry<Strin
         mItems.set(key, value);
     }
 
-    /// <summary>
-    /// Adds a bookmark to the collection.
-    /// </summary>
-    /// <param name="name">The case-insensitive name of the bookmark to add.</param>
-    /// <param name="outlineLevel">The outline level of the bookmark. Valid range is 0 to 9.</param>
+    /**
+     * Adds a bookmark to the collection.
+     *
+     * @param name The case-insensitive name of the bookmark to add.
+     * @param outlineLevel The outline level of the bookmark. Valid range is 0 to 9.
+     */
     public void add(String name, int outlineLevel)
     {
         if ((outlineLevel < 0) || (outlineLevel > 9))
@@ -70,55 +106,59 @@ public class BookmarksOutlineLevelCollection implements Iterable<Map.Entry<Strin
         mItems.add(name, outlineLevel);
     }
 
-    /// <summary>
-    /// Determines whether the collection contains a bookmark with the given name.
-    /// </summary>
-    /// <param name="name">Case-insensitive name of the bookmark to locate.</param>
-    /// <returns><c>true</c> if item is found in the collection; otherwise, <c>false</c>.</returns>
+    /**
+     * Determines whether the collection contains a bookmark with the given name.
+     *
+     * @param name Case-insensitive name of the bookmark to locate.
+     * @return {@code true} if item is found in the collection; otherwise, {@code false}.
+     */
     public boolean contains(String name)
     {
         return mItems.containsKey(name);
     }
 
-    /// <summary>
-    /// Returns the zero-based index of the specified bookmark in the collection.
-    /// </summary>
-    /// <param name="name">The case-insensitive name of the bookmark.</param>
-    /// <returns>The zero based index. Negative value if not found.</returns>
+    /**
+     * Returns the zero-based index of the specified bookmark in the collection.
+     *
+     * @param name The case-insensitive name of the bookmark.
+     * @return The zero based index. Negative value if not found.
+     */
     public int indexOfKey(String name)
     {
         return mItems.indexOfKey(name);
     }
 
-    /// <summary>
-    /// Removes a bookmark with the specified name from the collection.
-    /// </summary>
-    /// <param name="name">The case-insensitive name of the bookmark.</param>
+    /**
+     * Removes a bookmark with the specified name from the collection.
+     *
+     * @param name The case-insensitive name of the bookmark.
+     */
     public void remove(String name)
     {
         mItems.remove(name);
     }
 
-    /// <summary>
-    /// Removes a bookmark at the specified index.
-    /// </summary>
-    /// <param name="index">The zero based index.</param>
+    /**
+     * Removes a bookmark at the specified index.
+     *
+     * @param index The zero based index.
+     */
     public void removeAt(int index)
     {
         mItems.removeAt(index);
     }
 
-    /// <summary>
-    /// Removes all elements from the collection.
-    /// </summary>
+    /**
+     * Removes all elements from the collection.
+     */
     public void clear()
     {
         mItems.clear();
     }
 
-    /// <summary>
-    /// Returns an <ms>enumerator</ms><java>iterator</java><cpp>enumerator</cpp> object that can be used to iterate over all items in the collection.
-    /// </summary>
+    /**
+     * Returns an iterator object that can be used to iterate over all items in the collection.
+     */
     public Iterator<Map.Entry<String, Integer>> iterator()
     {
         return mItems.iterator();

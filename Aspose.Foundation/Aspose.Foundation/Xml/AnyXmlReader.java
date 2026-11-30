@@ -10,7 +10,7 @@ import java.util.Map;
 import com.aspose.ms.System.msString;
 import com.aspose.ms.System.Xml.XmlNodeType;
 import com.aspose.ms.System.Guid;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.ms.System.Xml.XmlTextReader;
 
@@ -414,7 +414,7 @@ public class AnyXmlReader
     /// </summary>
     public String readOuterXml(IXmlUpdater xmlUpdater, XmlTextReaderNamespaceStorage namespaceStorage)
     {
-        // WORDSJAVA-944 Charts in Docx xml markup: xml attribute order changed.
+        // FIX WORDSJAVA-944: Charts in Docx xml markup: xml attribute order changed.
         String result = XmlUtilPal.readOuterXml(mReader, xmlUpdater, namespaceStorage);
 
         // Ideally, we only need to skip ignorable whitespace after the end till the next node.
@@ -422,8 +422,8 @@ public class AnyXmlReader
         // This is a reasonably safe autoportable hack that has no effect in .NET but helps Java to skip till the next node correctly.
         while ((mReader.getNodeType() == XmlNodeType.WHITESPACE) ||
                 (mReader.getNodeType() == XmlNodeType.TEXT) ||
-                (mReader.getNodeType() == XmlNodeType.COMMENT) || // WORDSNET-7199
-                (mReader.getNodeType() == XmlNodeType.SIGNIFICANT_WHITESPACE)) // WORDSNET-13242
+                (mReader.getNodeType() == XmlNodeType.COMMENT) || // FIX 7199.
+                (mReader.getNodeType() == XmlNodeType.SIGNIFICANT_WHITESPACE)) // WORDSNET-13242.
         {
             mReader.read();
         }
@@ -438,7 +438,7 @@ public class AnyXmlReader
     {
         // WORKAROUND: Java doesn't support XmlTextReader.GetNamespacesInScope()
 
-        HashMap<String, String> namespaces = new HashMap<String, String>();
+        LinkedHashMap<String, String> namespaces = new LinkedHashMap<String, String>();
 
         while (mReader.moveToNextAttribute())
         {

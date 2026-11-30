@@ -16,7 +16,7 @@ import com.aspose.HashSetGeneric;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.Debug;
 import com.aspose.ms.System.msString;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.AnyXmlReader;
 import java.lang.Integer;
 import com.aspose.words.ref.Ref;
@@ -149,7 +149,7 @@ class BibliographyXmlBuilder
     /// <remarks>
     /// See also TestLinksAndReferences.GenerateBibliographyLocales
     /// </remarks>
-    private static HashMap<Integer, String> loadLocales()
+    private static LinkedHashMap<Integer, String> loadLocales()
     {
     	/*JAVA-added try/catch to wrap a checked exception into unchecked one*/
     	try
@@ -161,7 +161,7 @@ class BibliographyXmlBuilder
 
             	String rootElement = reader.getLocalName();
 
-            	HashMap<Integer, String> result = new HashMap<Integer, String>();
+            	LinkedHashMap<Integer, String> result = new LinkedHashMap<Integer, String>();
 
             	if (reader.readChild(rootElement))
             	{
@@ -195,11 +195,11 @@ class BibliographyXmlBuilder
     }
 
     private /*final*/ ArrayList<Source> mSources = new ArrayList<Source>();
-    private /*final*/ HashMap<String, String> mOptions = new HashMap<String, String>();
+    private /*final*/ LinkedHashMap<String, String> mOptions = new LinkedHashMap<String, String>();
     private /*final*/ String mName;
     private /*final*/ int mDefaultLcid;
 
-    private static /*final*/ HashMap<Integer, String> G_LOCALES = loadLocales();
+    private static /*final*/ LinkedHashMap<Integer, String> G_LOCALES = loadLocales();
     private static final String LOCALES_RESOURCE_NAME = "Aspose.Words.Resources.Bibliography.BibliographyLocales.xml";
 }
 

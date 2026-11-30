@@ -260,7 +260,7 @@ public class TestOther extends UnifiedTestsBase
 
     /// <summary>
     /// WORDSNET-25109 ZIP archive is loaded as TXT document into Aspose.Words.
-    /// Duplicates WORDSNET-24982
+    /// Duplicates WORDSNET-24982.
     /// </summary>
     @Test (expectedExceptions = UnsupportedFileFormatException.class)
     public void test25109() throws Exception
@@ -282,7 +282,7 @@ public class TestOther extends UnifiedTestsBase
     }
 
     /// <summary>
-    /// Relates to WORDSNET-25454
+    /// Relates to WORDSNET-25454.
     /// Another file that is successfully opened by Word as TXT format.
     /// </summary>
     @Test

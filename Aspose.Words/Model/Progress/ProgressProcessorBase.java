@@ -10,7 +10,7 @@ import com.aspose.Debug;
 import com.aspose.ms.System.IO.Stream;
 import com.aspose.DoublePal;
 import com.aspose.ms.System.Collections.msDictionary;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -181,7 +181,7 @@ abstract class ProgressProcessorBase<CallbackType extends Object, ArgsType exten
     /// <summary>
     /// Stores "Stage type -> Progress" map.
     /// </summary>
-    private /*final*/ HashMap<Integer, Double> mProgressByStages = new HashMap<Integer, Double>();
+    private /*final*/ LinkedHashMap<Integer, Double> mProgressByStages = new LinkedHashMap<Integer, Double>();
 
     /// <summary>
     /// Overall key for "stage type -> progress" mapping. Actually it is the stub and does not exist in the enumeration.

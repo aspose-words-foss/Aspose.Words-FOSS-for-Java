@@ -30,7 +30,7 @@ class AssemblyConstants
     /// Leading zero removed from minor version.
     /// Note: Fib.cs packs the first four characters of this string, so keep the "yy.m" shape.
     /// </summary>
-    static final String VERSION = "26.3.0";
+    static final String VERSION = "26.4.0";
 
     /// <summary>
     /// Embed this string into all produced documents.

@@ -138,7 +138,7 @@ import com.aspose.ms.System.msString;
 
         DmlExtensionListWriter.write(cNvPr.getExtensions(), writer);
 
-        // WORDSNET-17029 Write namespaces to preserve links between shapes.
+        // FIX - 17029 - Write namespaces to preserve links between shapes.
         if (cNvPr.getConnectionStart() != null)
             writeShapeConnectionsAttributes(builder, "a:stCxn", cNvPr.getConnectionStart());
         if (cNvPr.getConnectionEnd() != null)

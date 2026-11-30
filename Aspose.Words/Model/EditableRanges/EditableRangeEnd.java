@@ -7,23 +7,35 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Represents an end of an editable range in a Word document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/aspose-words-document-object-model/">Aspose.Words Document Object Model (DOM)</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>A complete editable range  in a Word document consists of a <see cref="EditableRangeStart"/>
-/// and a matching <see cref="EditableRangeEnd"/> with the same Id.</p>
-///
-/// <p><see cref="EditableRangeStart"/> and <see cref="EditableRangeEnd"/> are just markers inside a document
-/// that specify where the editable range starts and ends.</p>
-///
-/// <p>Use the <see cref="EditableRange"/> class as a "facade" to work with an editable range 
-/// as a single object.</p>
-///
-/// <note>Currently editable ranges are supported only at the inline-level, that is inside <see cref="Paragraph"/>,
-/// but editable range start and editable range end can be in different paragraphs.</note>
-/// </remarks>
+/**
+ * Represents an end of an editable range in a Word document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/aspose-words-document-object-model/">
+ * Aspose.Words Document Object Model (DOM)
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * A complete editable range in a Word document consists of a {@link com.aspose.words.EditableRangeEnd#getEditableRangeStart()} and a matching {@link com.aspose.words.EditableRangeEnd} with the same Id.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.EditableRangeEnd#getEditableRangeStart()} and {@link com.aspose.words.EditableRangeEnd} are just markers inside a document that specify where the editable range starts and ends.
+ * </p>
+ * <p>
+ * Use the {@link com.aspose.words.EditableRange} class as a "facade" to work with an editable range as a single object.
+ * </p>
+ * <note>
+ * Currently editable ranges are supported only at the inline-level, that is inside {@link com.aspose.words.Paragraph}, but editable range start and editable range end can be in different paragraphs.
+ * </note>
+ * </p>
+ */
 public final class EditableRangeEnd extends Node implements IDisplaceableByCustomXml, INodeWithAnnotationId
 {
     EditableRangeEnd(DocumentBase doc)
@@ -39,34 +51,55 @@ public final class EditableRangeEnd extends Node implements IDisplaceableByCusto
         mId = id;
     }
 
-    /// <summary>
-    /// Corresponding <see cref="Aspose.Words.EditableRangeStart"/>, received by ID.
-    /// </summary>
+    /**
+     * Corresponding {@link com.aspose.words.EditableRangeStart}, received by ID.
+     *
+     * @return The corresponding {@link com.aspose.words.EditableRangeStart} value.
+     */
     public EditableRangeStart getEditableRangeStart() throws Exception { return EditableRangeFinder.findEditableRangeStart(this.getDocument(), getId()); }
 
-    /// <summary>
-    /// Accepts a visitor.
-    /// </summary>
-    /// <remarks>
-    /// <p>Calls <see cref="DocumentVisitor.VisitEditableRangeEnd"/>.</p>
-    /// <p>For more info see the Visitor design pattern.</p>
-    /// </remarks>
-    /// <param name="visitor">The visitor that will visit the node.</param>
-    /// <returns><c>false</c> if the visitor requested the enumeration to stop.</returns>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitEditableRangeEnd(com.aspose.words.EditableRangeEnd)}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     *
+     * @param visitor The visitor that will visit the node.
+     * @return {@code false} if the visitor requested the enumeration to stop.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return visitorActionToBool(visitor.visitEditableRangeEnd(this));
     }
 
-    /// <summary>
-    /// Specifies the identifier of the editable range.
-    /// </summary>
+    /**
+     * Specifies the identifier of the editable range.
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getId() { return mId; }
+    /**
+     * Specifies the identifier of the editable range.
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setId(int value) { mId = value; }
 
-    /// <summary>
-    /// Returns <see cref="Aspose.Words.NodeType.EditableRangeEnd"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#EDITABLE_RANGE_END}.
+     *
+     * @return {@link com.aspose.words.NodeType#EDITABLE_RANGE_END}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.EDITABLE_RANGE_END; }
 
     /// <summary>
@@ -76,27 +109,42 @@ public final class EditableRangeEnd extends Node implements IDisplaceableByCusto
     /*DisplacedByType*/int getDisplacedBy() { return mDisplacedBy; }
     void setDisplacedBy(/*DisplacedByType*/int value) { mDisplacedBy = value; }
 
-    /// <summary>
-    /// Specifies that placement of the editable range node is directly linked with the location of the physical
-    /// presentation of a custom XML element in the document.
-    /// </summary>
-    /// <dev>
-    /// The two same properties DisplacedBy and IDisplaceableByCustomXml.DisplacedByCustomXml have been implemented
-    /// for Java porter. The porter does not support a case when a class contains "internal" property and explicitly
-    /// defined interface property with same name.
-    /// </dev>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*DisplacedByType*/int /*IDisplaceableByCustomXml.*/getDisplacedByCustomXml() { return mDisplacedBy; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IDisplaceableByCustomXml.*/setDisplacedByCustomXml(/*DisplacedByType*/int value) { mDisplacedBy = value; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public int /*INodeWithAnnotationId.*/getIdInternal() { return getId(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*INodeWithAnnotationId.*/setIdInternal(int value) { mId = value; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public int /*INodeWithAnnotationId.*/getParentIdInternal() { return Comment.NO_PARENT; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*INodeWithAnnotationId.*/setParentIdInternal(int value) { }
 

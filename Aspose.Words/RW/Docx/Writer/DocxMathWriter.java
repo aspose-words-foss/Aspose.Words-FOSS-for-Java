@@ -307,7 +307,7 @@ package com.aspose.words;
             case MathAttr.VERTICAL_JUSTIFICATION:
                 {
                     /*MathVerticalJustification*/int vj = (/*MathVerticalJustification*/Integer)value;
-                    if (vj != MathVerticalJustification.BOTTOM) // WORDSNET-26354
+                    if (vj != MathVerticalJustification.BOTTOM) // FIX 26354 
                         builder.writeVal("m:vertJc", DocxEnum.mathVerticalJustificationTypeToDocx(vj));
                     else
                         builder.writeEmptyElement("m:vertJc");

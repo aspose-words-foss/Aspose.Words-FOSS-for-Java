@@ -11,14 +11,14 @@ import com.aspose.ms.System.IO.BinaryWriter;
 import com.aspose.ms.System.IO.SeekOrigin;
 
 
-/// <summary>
-/// The CommandButton control runs a macro that performs an action when a user clicks it.
-/// </summary>
+/**
+ * The CommandButton control runs a macro that performs an action when a user clicks it.
+ */
 public class CommandButtonControl extends Forms2OleControl
 {
-    /// <summary>
-    /// Initializes a new instance of <see cref="CommandButtonControl"/> class.
-    /// </summary>
+    /**
+     * Initializes a new instance of {@link com.aspose.words.CommandButtonControl} class.
+     */
     public CommandButtonControl()
     {
     	this("CommandButton");
@@ -135,14 +135,18 @@ public class CommandButtonControl extends Forms2OleControl
         return (/*uint*/int)(writer.getBaseStream().getPosition() - startPos);
     }
 
-    /// <summary>
-    /// Gets a Clsid of the embedded object.
-    /// </summary>
+    /**
+     * Gets a Clsid of the embedded object.
+     *
+     * @return A Clsid of the embedded object.
+     */
     protected /*override*/ String getClsidVirtual() { return COMMAND_BUTTON_CONTROL_CLSID; }
 
-    /// <summary>
-    /// Gets type of Forms 2.0 control.
-    /// </summary>
+    /**
+     * Gets type of Forms 2.0 control.
+     *
+     * @return Type of Forms 2.0 control. The returned value is one of {@link com.aspose.words.Forms2OleControlType} constants.
+     */
     public /*override*/ /*Forms2OleControlType*/int getType() { return Forms2OleControlType.COMMAND_BUTTON; }
 
     /// <summary>

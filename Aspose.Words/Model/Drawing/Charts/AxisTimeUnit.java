@@ -6,33 +6,33 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the unit of time for axes.
-/// </summary>
+/**
+ * Specifies the unit of time for axes.
+ */
 public /*enum*/ final class AxisTimeUnit
 {
     private AxisTimeUnit(){}
     
     // Corresponds ST_TimeUnit simple type (5.7.3.50).
 
-    /// <summary>
-    /// Specifies that unit was not set explicitly and default value should be used.
-    /// </summary>
+    /**
+     * Specifies that unit was not set explicitly and default value should be used.
+     */
     public static final int AUTOMATIC = 0;
 
-    /// <summary>
-    /// Specifies that the chart data shall be shown in days.
-    /// </summary>
+    /**
+     * Specifies that the chart data shall be shown in days.
+     */
     public static final int DAYS = 1;
 
-    /// <summary>
-    /// Specifies that the chart data shall be shown in months.
-    /// </summary>
+    /**
+     * Specifies that the chart data shall be shown in months.
+     */
     public static final int MONTHS = 2;
 
-    /// <summary>
-    /// Specifies that the chart data shall be shown in years.
-    /// </summary>
+    /**
+     * Specifies that the chart data shall be shown in years.
+     */
     public static final int YEARS = 3;
     
     /// <summary>

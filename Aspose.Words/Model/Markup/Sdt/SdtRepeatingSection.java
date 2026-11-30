@@ -153,14 +153,14 @@ class SdtRepeatingSection extends SdtControlProperties
             ? repeatingSection.getXmlMapping().getMappedNodesCount()
             : 0;
 
-        // WORDSNET-16155 AW must not remove repeating sections, when document contains invalid XPath in SDT.
+        // FIX 16155. AW must not remove repeating sections, when document contains invalid XPath in SDT.
         // Don't analyze nested sections, at this case order of sections can be wrong (see TestJira16155).
         if (dataItemCount == 0)
             return;
 
         CompositeNode parentNode = repeatingSection;
 
-        // WORDSNET-24905 RepeatingSectionItem is not immediate child of RepeatingSection.
+        // FIX 24905. RepeatingSectionItem is not immediate child of RepeatingSection.
         if ((repeatingSection.getFirstChild() != null) && (repeatingSection.getFirstChild().getNodeType() == NodeType.TABLE))
             parentNode = ((CompositeNode)repeatingSection.getFirstChild());
 
@@ -344,7 +344,7 @@ class SdtRepeatingSection extends SdtControlProperties
             }
             else
             {
-                // WORDSNET-12206 If XPath has no node index, add it
+                // FIX 12206 - If XPath has no node index, add it
                 if (childXPath.length() >= rootXPath.length() &&
                     StringUtil.equalsIgnoreCase(childXPath.substring((0), (0) + (rootXPath.length())), rootXPath) &&
                     (childXPath.length() == rootXPath.length() || childXPath.charAt(rootXPath.length()) == '/'))

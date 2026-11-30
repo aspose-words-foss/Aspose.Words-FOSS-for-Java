@@ -7,14 +7,24 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Control characters often encountered in documents.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-control-characters/">Working With Control Characters</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Provides both char and string versions of the same constants. For example:
-/// string <see cref="LineBreak"/> and char <see cref="LineBreakChar"/> have the same value.
-/// </remarks>
+/**
+ * Control characters often encountered in documents.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-control-characters/">
+ * Working With Control Characters
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Provides both char and string versions of the same constants. For example: string {@link com.aspose.words.ControlChar#LINE_BREAK} and char {@link com.aspose.words.ControlChar#LINE_BREAK_CHAR} have the same value.
+ * </p>
+ */
 public /*static*/ class ControlChar
 {
 	/* Simulation of static class by using private constructor */
@@ -53,71 +63,84 @@ public /*static*/ class ControlChar
     /// classes for footnotes and endnotes.
     /// </summary>
     static final char ANNOTATION_REF_CHAR = (char)5;
-    /// <summary>
-    /// End of a table cell or end of a table row character: (char)7 or "\a".
-    /// </summary>
+    /**
+     * End of a table cell or end of a table row character: (char)7 or "\a".
+     */
     public static final char CELL_CHAR = (char)7;
-    /// <summary>
-    /// Tab character: (char)9 or "\t".
-    /// </summary>
+    /**
+     * Tab character: (char)9 or "\t".
+     */
     public static final char TAB_CHAR = (char)9;
-    /// <summary>
-    /// Line feed character: (char)10 or "\n".
-    /// </summary>
+    /**
+     * Line feed character: (char)10 or "\n".
+     */
     public static final char LINE_FEED_CHAR = (char)10;
-    /// <summary>
-    /// Line break character: (char)11 or "\v".
-    /// </summary>
+    /**
+     * Line break character: (char)11 or "\v".
+     */
     public static final char LINE_BREAK_CHAR = (char)11;
-    /// <summary>
-    /// Page break character: (char)12 or "\f".
-    /// </summary>
+    /**
+     * Page break character: (char)12 or "\f".
+     */
     public static final char PAGE_BREAK_CHAR = (char)12;
-    /// <summary>
-    /// End of section character: (char)12 or "\f".
-    /// </summary>
+    /**
+     * End of section character: (char)12 or "\f".
+     */
     public static final char SECTION_BREAK_CHAR = (char)12;
-    /// <summary>
-    /// End of paragraph character: (char)13 or "\r".
-    /// </summary>
+    /**
+     * End of paragraph character: (char)13 or "\r".
+     */
     public static final char PARAGRAPH_BREAK_CHAR = (char)13;
-    /// <summary>
-    /// End of column character: (char)14.
-    /// </summary>
+    /**
+     * End of column character: (char)14.
+     */
     public static final char COLUMN_BREAK_CHAR = (char)14;
-    /// <summary>
-    /// Start of MS Word field character: (char)19.
-    /// </summary>
+    /**
+     * Start of MS Word field character: (char)19.
+     */
     public static final char FIELD_START_CHAR = (char)19;
-    /// <summary>
-    /// Field separator character separates field code from field value. Optional in some fields. Value: (char)20.
-    /// </summary>
+    /**
+     * Field separator character separates field code from field value. Optional in some fields. Value: (char)20.
+     */
     public static final char FIELD_SEPARATOR_CHAR = (char)20;
-    /// <summary>
-    /// End of MS Word field character: (char)21.
-    /// </summary>
+    /**
+     * End of MS Word field character: (char)21.
+     */
     public static final char FIELD_END_CHAR = (char)21;
-    /// <summary>
-    /// Non-breaking Hyphen in Microsoft Word is (char)30.
-    /// </summary>
-    /// <remarks>
-    /// <p>Non-breaking Hyphen in Microsoft Word does not correspond to the
-    /// Unicode character U+2011 non-breaking hyphen but instead represents
-    /// internal information that tells Microsoft Word to display a hyphen and not to break a line.</p>
-    /// <p>Useful info: http://www.cs.tut.fi/~jkorpela/dashes.html#linebreaks.</p>
-    /// </remarks>
+    /**
+     * Non-breaking Hyphen in Microsoft Word is (char)30.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Non-breaking Hyphen in Microsoft Word does not correspond to the Unicode character U+2011 non-breaking hyphen but instead represents internal information that tells Microsoft Word to display a hyphen and not to break a line.
+     * </p>
+     * <p>
+     * Useful info: http://www.cs.tut.fi/~jkorpela/dashes.html#linebreaks.
+     * </p>
+     * </p>
+     */
     public static final char NON_BREAKING_HYPHEN_CHAR = (char)30;
-    /// <summary>
-    /// Optional Hyphen in Microsoft Word is (char)31.
-    /// </summary>
-    /// <remarks>
-    /// <p>Optional Hyphen in Microsoft Word does not correspond to the Unicode character U+00AD soft hyphen.
-    /// Instead, it inserts internal information that tells Word about a possible hyphenation point.</p>
-    /// </remarks>
+    /**
+     * Optional Hyphen in Microsoft Word is (char)31.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Optional Hyphen in Microsoft Word does not correspond to the Unicode character U+00AD soft hyphen. Instead, it inserts internal information that tells Word about a possible hyphenation point.
+     * </p>
+     * </p>
+     */
     public static final char OPTIONAL_HYPHEN_CHAR = (char)31;
-    /// <summary>
-    /// Space character: (char)32.
-    /// </summary>
+    /**
+     * Space character: (char)32.
+     */
     public static final char SPACE_CHAR = (char)32;
 
     /// <summary>
@@ -130,9 +153,9 @@ public /*static*/ class ControlChar
     /// \ - backslash.
     /// </summary>
     static final char BACKSLASH_CHAR = '\\';
-    /// <summary>
-    /// Non-breaking space character: (char)160.
-    /// </summary>
+    /**
+     * Non-breaking space character: (char)160.
+     */
     public static final char NON_BREAKING_SPACE_CHAR = '\u00a0';
     /// <summary>
     /// Unicode Yen currency character.
@@ -143,9 +166,9 @@ public /*static*/ class ControlChar
     /// </summary>
     static final char UNICODE_OPTIONAL_HYPHEN_CHAR = '\u00ad';
 
-    /// <summary>
-    /// This is the "o" character used as a default value in text input form fields.
-    /// </summary>
+    /**
+     * This is the "o" character used as a default value in text input form fields.
+     */
     public static final char DEFAULT_TEXT_INPUT_CHAR = '\u2002';
 
     /// <summary>
@@ -264,50 +287,49 @@ public /*static*/ class ControlChar
     /// Annotation (comment) reference character: "\x0005".
     /// </summary>
     static /*final*/ String ANNOTATION_REF = Character.toString(ANNOTATION_REF_CHAR);
-    /// <summary>
-    /// End of a table cell or end of a table row character: "\x0007" or "\a".
-    /// </summary>
+    /**
+     * End of a table cell or end of a table row character: "\x0007" or "\a".
+     */
     public static /*final*/ String CELL = Character.toString(CELL_CHAR);
-    /// <summary>
-    /// Tab character: "\x0009" or "\t".
-    /// </summary>
+    /**
+     * Tab character: "\x0009" or "\t".
+     */
     public static /*final*/ String TAB = Character.toString(TAB_CHAR);
-    /// <summary>
-    /// Line feed character: "\x000a" or "\n". Same as <see cref="LineFeed"/>.
-    /// </summary>
+    /**
+     * Line feed character: "\x000a" or "\n". Same as {@link com.aspose.words.ControlChar#LINE_FEED}.
+     */
     public static /*final*/ String LF = Character.toString(LINE_FEED_CHAR);
-    /// <summary>
-    /// Line feed character: "\x000a" or "\n". Same as <see cref="Lf"/>.
-    /// </summary>
+    /**
+     * Line feed character: "\x000a" or "\n". Same as {@link com.aspose.words.ControlChar#LF}.
+     */
     public static /*final*/ String LINE_FEED = Character.toString(LINE_FEED_CHAR);
-    /// <summary>
-    /// Line break character: "\x000b" or "\v".
-    /// </summary>
+    /**
+     * Line break character: "\x000b" or "\v".
+     */
     public static /*final*/ String LINE_BREAK = Character.toString(LINE_BREAK_CHAR);
-    /// <summary>
-    /// Page break character: "\x000c" or "\f". Note it has the same value as <see cref="SectionBreak"/>.
-    /// </summary>
+    /**
+     * Page break character: "\x000c" or "\f". Note it has the same value as {@link com.aspose.words.ControlChar#SECTION_BREAK}.
+     */
     public static /*final*/ String PAGE_BREAK = Character.toString(PAGE_BREAK_CHAR);
-    /// <summary>
-    /// End of section character: "\x000c" or "\f". Note it has the same value as <see cref="PageBreak"/>.
-    /// </summary>
+    /**
+     * End of section character: "\x000c" or "\f". Note it has the same value as {@link com.aspose.words.ControlChar#PAGE_BREAK}.
+     */
     public static /*final*/ String SECTION_BREAK = Character.toString(SECTION_BREAK_CHAR);
-    /// <summary>
-    /// Carriage return character: "\x000d" or "\r". Same as <see cref="ParagraphBreak"/>.
-    /// </summary>
+    /**
+     * Carriage return character: "\x000d" or "\r". Same as {@link com.aspose.words.ControlChar#PARAGRAPH_BREAK}.
+     */
     public static /*final*/ String CR = Character.toString(PARAGRAPH_BREAK_CHAR);
-    /// <summary>
-    /// End of paragraph character: "\x000d" or "\r". Same as <see cref="Cr"/>
-    /// </summary>
+    /**
+     * End of paragraph character: "\x000d" or "\r". Same as {@link com.aspose.words.ControlChar#CR}
+     */
     public static /*final*/ String PARAGRAPH_BREAK = Character.toString(PARAGRAPH_BREAK_CHAR);
-    /// <summary>
-    /// End of column character: "\x000e".
-    /// </summary>
+    /**
+     * End of column character: "\x000e".
+     */
     public static /*final*/ String COLUMN_BREAK = Character.toString(COLUMN_BREAK_CHAR);
-    /// <summary>
-    /// Carriage return followed by line feed character: "\x000d\x000a" or "\r\n".
-    /// Not used as such in Microsoft Word documents, but commonly used in text files for paragraph breaks.
-    /// </summary>
+    /**
+     * Carriage return followed by line feed character: "\x000d\x000a" or "\r\n". Not used as such in Microsoft Word documents, but commonly used in text files for paragraph breaks.
+     */
     public static /*final*/ String CR_LF = CR + LF;
 
     static /*final*/ String FIELD_START = Character.toString(FIELD_START_CHAR);
@@ -321,9 +343,9 @@ public /*static*/ class ControlChar
 
     static /*final*/ String SPACE = Character.toString(SPACE_CHAR);
 
-    /// <summary>
-    /// Non-breaking space character: "\x00a0".
-    /// </summary>
+    /**
+     * Non-breaking space character: "\x00a0".
+     */
     public static /*final*/ String NON_BREAKING_SPACE = Character.toString(NON_BREAKING_SPACE_CHAR);
 
     /// <summary>

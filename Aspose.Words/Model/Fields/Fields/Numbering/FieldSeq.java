@@ -10,13 +10,24 @@ import com.aspose.StringUtil;
 import com.aspose.NullableInt32;
 
 
-/// <summary>
-/// Implements the SEQ field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Sequentially numbers chapters, tables, figures, and other user-defined lists of items in a document.
-/// </remarks>
+/**
+ * Implements the SEQ field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Sequentially numbers chapters, tables, figures, and other user-defined lists of items in a document.
+ * </p>
+ */
 public class FieldSeq extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -61,16 +72,30 @@ public class FieldSeq extends Field implements IFieldCodeTokenInfoProvider
 
     private boolean isSequenceIdentifierMissing() { return !StringUtil.hasChars(getSequenceIdentifier()); }
 
-    /// <summary>
-    /// Gets or sets the name assigned to the series of items that are to be numbered.
-    /// </summary>
+    /**
+     * Gets the name assigned to the series of items that are to be numbered.
+     *
+     * @return The name assigned to the series of items that are to be numbered.
+     */
     public String getSequenceIdentifier() { return getFieldCodeCache().getArgumentAsString(SEQUENCE_IDENTIFIER_ARGUMENT_INDEX); }
+    /**
+     * Sets the name assigned to the series of items that are to be numbered.
+     *
+     * @param value The name assigned to the series of items that are to be numbered.
+     */
     public void setSequenceIdentifier(String value) throws Exception { getFieldCodeCache().setArgument(SEQUENCE_IDENTIFIER_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets a bookmark name that refers to an item elsewhere in the document rather than in the current location.
-    /// </summary>
+    /**
+     * Gets a bookmark name that refers to an item elsewhere in the document rather than in the current location.
+     *
+     * @return A bookmark name that refers to an item elsewhere in the document rather than in the current location.
+     */
     public String getBookmarkName() { return getFieldCodeCache().getArgumentAsString(BOOKMARK_NAME_ARGUMENT_INDEX); }
+    /**
+     * Sets a bookmark name that refers to an item elsewhere in the document rather than in the current location.
+     *
+     * @param value A bookmark name that refers to an item elsewhere in the document rather than in the current location.
+     */
     public void setBookmarkName(String value) throws Exception { getFieldCodeCache().setArgument(BOOKMARK_NAME_ARGUMENT_INDEX, value); }
 
     boolean hasBookmarkName() { return StringUtil.hasChars(getBookmarkName()); }
@@ -93,33 +118,57 @@ public class FieldSeq extends Field implements IFieldCodeTokenInfoProvider
     boolean getHideFieldResult() { return getFieldCodeCache().hasSwitch(HIDE_FIELD_RESULT_SWITCH); }
     void setHideFieldResult(boolean value) throws Exception { getFieldCodeCache().setSwitch(HIDE_FIELD_RESULT_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert the next sequence number for the specified item.
-    /// </summary>
+    /**
+     * Gets whether to insert the next sequence number for the specified item.
+     *
+     * @return Whether to insert the next sequence number for the specified item.
+     */
     public boolean getInsertNextNumber() { return getFieldCodeCache().hasSwitch(INSERT_NEXT_NUMBER_SWITCH); }
+    /**
+     * Sets whether to insert the next sequence number for the specified item.
+     *
+     * @param value Whether to insert the next sequence number for the specified item.
+     */
     public void setInsertNextNumber(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_NEXT_NUMBER_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets an integer number to reset the sequence number to. Returns -1 if the number is absent.
-    /// </summary>
+    /**
+     * Gets an integer number to reset the sequence number to. Returns -1 if the number is absent.
+     *
+     * @return An integer number to reset the sequence number to.
+     */
     public String getResetNumber() { return getFieldCodeCache().getSwitchArgumentAsString(RESET_NUMBER_SWITCH); }
+    /**
+     * Sets an integer number to reset the sequence number to. Returns -1 if the number is absent.
+     *
+     * @param value An integer number to reset the sequence number to.
+     */
     public void setResetNumber(String value) throws Exception { getFieldCodeCache().setSwitchAsInt32(RESET_NUMBER_SWITCH, value); }
 
     boolean hasResetNumberSwitch() { return getFieldCodeCache().hasSwitch(RESET_NUMBER_SWITCH); }
 
     NullableInt32 getResetNumberAsInt32() { return getFieldCodeCache().getSwitchArgumentAsInt32(RESET_NUMBER_SWITCH); }
 
-    /// <summary>
-    /// Gets or sets an integer number representing a heading level to reset the sequence number to.
-    /// Returns -1 if the number is absent.
-    /// </summary>
+    /**
+     * Gets an integer number representing a heading level to reset the sequence number to. Returns -1 if the number is absent.
+     *
+     * @return An integer number representing a heading level to reset the sequence number to.
+     */
     public String getResetHeadingLevel() { return getFieldCodeCache().getSwitchArgumentAsString(RESET_HEADING_LEVEL_SWITCH); }
+    /**
+     * Sets an integer number representing a heading level to reset the sequence number to. Returns -1 if the number is absent.
+     *
+     * @param value An integer number representing a heading level to reset the sequence number to.
+     */
     public void setResetHeadingLevel(String value) throws Exception { getFieldCodeCache().setSwitchAsInt32(RESET_HEADING_LEVEL_SWITCH, value); }
 
     boolean hasResetHeadingLevelSwitch() { return getFieldCodeCache().hasSwitch(RESET_HEADING_LEVEL_SWITCH); }
 
     NullableInt32 getResetHeadingLevelAsInt32() { return getFieldCodeCache().getSwitchArgumentAsInt32(RESET_HEADING_LEVEL_SWITCH); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

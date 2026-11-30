@@ -25,9 +25,9 @@ class ArabicDotTxtNumberingStyle extends TxtNumberingStyle
     {
     	super(false, true, NumberStyle.ARABIC);
 	
-        // WORDSNET-10612 We should take in account list items with entirely empty list label.
+        // FIX 10612. We should take in account list items with entirely empty list label.
         // (?!.) was added to the regex pattern to check it.
-        // WORDSNET-10993 To correctly recognize trailing '.' we need to find all digits, including leading '0'. So, in regex pattern ^[1-9]\d* was replaced with ^\d+
+        // FIX 10993. To correctly recognize trailing '.' we need to find all digits, including leading '0'. So, in regex pattern ^[1-9]\d* was replaced with ^\d+
         // But as '0' can not start a list, we should check it additionally.
         mRegex = new Regex("^\\d+(\\.|\\s|(?!.))", RegexOptions.COMPILED);
     }
@@ -47,7 +47,7 @@ class ArabicDotTxtNumberingStyle extends TxtNumberingStyle
 
     /*override*/ TxtNumberingInfo detectNumbering(String text)
     {
-        // Resilience for text, which is consists from a single integer number. For example see test file for WORDSNET-9958
+        // Resilience for text, which is consists from a single integer number. For example see test file for WORDSNET-9958.
         if (FormatterPal.isInteger(text))
             return null;
 
@@ -64,7 +64,7 @@ class ArabicDotTxtNumberingStyle extends TxtNumberingStyle
             if (!match.getSuccess())
                 break;
 
-            // WORDSNET-10612 If there is no '.' or whitespace after list number,
+            // FIX 10612. If there is no '.' or whitespace after list number,
             // then whole 'match' is a value of list number part, otherwise we should strip last '.' or whitespace.
             trailingListNumChar = match.getValue().charAt(match.getValue().length() - 1);
             String value = StringUtil.isDigit(trailingListNumChar) ? match.getValue() : match.getValue().substring((0), (0) + (match.getValue().length()-1));
@@ -80,7 +80,7 @@ class ArabicDotTxtNumberingStyle extends TxtNumberingStyle
         if (numberList.size() == 0)
             return null;
 
-        // WORDSNET-10993 Don't make list item if we are not detecting numbering with whitespaces, but list number ends with whitespace.
+        // FIX 10993. Don't make list item if we are not detecting numbering with whitespaces, but list number ends with whitespace.
         // Not allowed trailing whitespace is the same as required dot in our design.
         if (!getDetectNumberingWithWhitespaces() && (trailingListNumChar != '.'))
             return null;

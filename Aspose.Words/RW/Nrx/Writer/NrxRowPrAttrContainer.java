@@ -69,7 +69,7 @@ class NrxRowPrAttrContainer
                 }
                 case TableAttr.HORIZONTAL_ALIGNMENT:
                 {
-                    // WORDSNET-6139 See "part 1 reference c059575_ISO_IEC_29500-1_2011 22.9.2.18 ST_XAlign (Horizontal Alignment Location)".
+                    // FIX 6139. See "part 1 reference c059575_ISO_IEC_29500-1_2011 22.9.2.18 ST_XAlign (Horizontal Alignment Location)".
                     // Acceptable values: center, inside, left, outside, right
                     /*HorizontalAlignment*/int ha = (/*HorizontalAlignment*/Integer)value;
                     if (ha != HorizontalAlignment.NONE)
@@ -78,7 +78,7 @@ class NrxRowPrAttrContainer
                 }
                 case TableAttr.VERTICAL_ALIGNMENT:
                 {
-                    // WORDSNET-6139 See "part 1 reference c059575_ISO_IEC_29500-1_2011 22.9.2.20 ST_YAlign (Vertical Alignment Location)".
+                    // FIX 6139. See "part 1 reference c059575_ISO_IEC_29500-1_2011 22.9.2.20 ST_YAlign (Vertical Alignment Location)".
                     // Acceptable values: bottom, center, inline, inside, outside, top.
                     /*VerticalAlignment*/int va = (/*VerticalAlignment*/Integer)value;
                     if (va != VerticalAlignment.NONE)
@@ -86,11 +86,11 @@ class NrxRowPrAttrContainer
                     break;
                 }
                 case TableAttr.FRAME_LEFT:
-                    // WORDSNET-3623 See test remarks.
+                    // FIX 3623. See test remarks.
                     wX = FormatterPal.intToXml((/*int*/Integer)value + 1);
                     break;
                 case TableAttr.FRAME_TOP:
-                    // WORDSNET-3623 See test remarks.
+                    // FIX 3623. See test remarks.
                     wY = FormatterPal.intToXml((/*int*/Integer)value + 1);
                     break;
                 case TableAttr.ALLOW_OVERLAP:

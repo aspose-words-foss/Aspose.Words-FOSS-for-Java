@@ -57,7 +57,7 @@ class VmlGeoTextWriter
             }
             case ShapeAttr.GEO_TEXT_TEXT:
             {
-                // WORDSNET-9375 According to MSW behavior, we should use LF instead of CRLF.
+                // FIX 9375. According to MSW behavior, we should use LF instead of CRLF.
                 mString = ((String)value).replace("\r\n", "\n");
                 break;
             }

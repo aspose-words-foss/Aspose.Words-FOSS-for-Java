@@ -8,17 +8,18 @@ package com.aspose.words;
 import com.aspose.ms.System.Globalization.msCultureInfo;
 
 
-/// <summary>
-/// When implemented, provides a <see cref="CultureInfo"/> object that should be used during the update of a particular field.
-/// </summary>
+/**
+ * When implemented, provides a {@link com.aspose.words.net.System.Globalization.CultureInfo} object that should be used during the update of a particular field.
+ */
 public interface IFieldUpdateCultureProvider
 {
-    /// <summary>
-    /// Returns a <see cref="CultureInfo"/> object to be used during the field's update.
-    /// </summary>
-    /// <param name="culture">The name of the culture requested for the field being updated.</param>
-    /// <param name="field">The field being updated.</param>
-    /// <returns>The culture object that should be used for the field's update.</returns>
+    /**
+     * Returns a {@link com.aspose.words.net.System.Globalization.CultureInfo} object to be used during the field's update.
+     *
+     * @param culture The name of the culture requested for the field being updated.
+     * @param field The field being updated.
+     * @return The culture object that should be used for the field's update.
+     */
     public com.aspose.words.net.System.Globalization.CultureInfo getCulture(String culture, Field field);
 }
 

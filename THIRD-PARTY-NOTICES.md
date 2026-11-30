@@ -37,6 +37,10 @@ The changes, as a patch against the original sources, and how to rebuild the jar
 The jar contains Woodstox only (`com.ctc.wstx`). Its schema validation adapters (`com.ctc.wstx.msv`) are compiled against the
 Multi-Schema Validator; MSV is not bundled and not used by this library.
 
+In the Maven Central jar (since 26.4) these classes are also renamed: the package `com.ctc.wstx` becomes
+`com.aspose.words.internal.wstx`, and the references to it in the classes and in `META-INF/services` are rewritten to match (see
+`PUBLISHING.md`). The code is otherwise the jar above.
+
 ### 1.2 Stax2 API 4.2.1
 
 - Project: https://github.com/FasterXML/stax2-api
@@ -74,6 +78,10 @@ FIPS 140 module and must not be represented as one. Applications that need the c
 Bouncy Castle site.
 
 The changes, as a patch against the original sources, and how to rebuild the jar: [third-party/bc-fips](third-party/bc-fips/README.md).
+
+In the Maven Central jar (since 26.4) these classes are also renamed: the package `org.bouncycastle` becomes
+`com.aspose.words.internal.bouncycastle`, and the references to it are rewritten to match (see `PUBLISHING.md`). The code is
+otherwise the jar above.
 
 The licence as it stands in the 2.0.x sources the jar is built from (`org.bouncycastle.LICENSE`):
 

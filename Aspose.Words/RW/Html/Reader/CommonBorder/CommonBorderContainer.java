@@ -151,7 +151,7 @@ class CommonBorderContainer
 
         BordersInfo firstParaBorders = getParaBorders(0);
 
-        // WORDSNET-19178 Do not apply the common border to an empty paragraph after multiple tables.
+        // FIX WORDNET-19178 - Do not apply the common border to an empty paragraph after multiple tables.
         // However, we should apply borders single empty paragraphs inside conatiners with borders.
         if (!firstParaBorders.isVisible() && ((firstPara.getChildNodes(NodeType.ANY, false).getCount() > 0) || !mIsMultipleTablesAdded))
         {

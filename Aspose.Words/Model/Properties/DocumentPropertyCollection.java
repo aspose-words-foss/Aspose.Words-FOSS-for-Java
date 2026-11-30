@@ -11,13 +11,32 @@ import java.util.Map;
 import com.aspose.SortedStringListGeneric;
 
 
-/// <summary>
-/// Base class for <see cref="BuiltInDocumentProperties"/> and <see cref="CustomDocumentProperties"/> collections.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/work-with-document-properties/">Work with Document Properties</a> documentation article.</para>
-/// </summary>
-/// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentProperties.Common"]/*'/>
-/// <seealso cref="BuiltInDocumentProperties"/>
-/// <seealso cref="CustomDocumentProperties"/>
+/**
+ * Base class for {@link com.aspose.words.BuiltInDocumentProperties} and {@link com.aspose.words.CustomDocumentProperties} collections.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/work-with-document-properties/">
+ * Work with Document Properties
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * The names of the properties are case-insensitive.
+ * </p>
+ * <p>
+ * The properties in the collection are sorted alphabetically by name.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.BuiltInDocumentProperties
+ * @see com.aspose.words.CustomDocumentProperties
+ */
 public abstract class DocumentPropertyCollection implements Iterable<DocumentProperty>
 {
      /// <summary>
@@ -27,19 +46,32 @@ public abstract class DocumentPropertyCollection implements Iterable<DocumentPro
     {
     }
 
-    /// <summary>
-    /// Gets number of items in the collection.
-    /// </summary>
+    /**
+     * Gets number of items in the collection.
+     *
+     * @return Number of items in the collection.
+     */
     public int getCount() { return mItems.getCount(); }
 
-    /// <overloads>Provides access to the collection items.</overloads>
-    /// <summary>
-    /// Returns a <see cref="DocumentProperty"/> object by the name of the property.
-    /// </summary>
-    /// <remarks>
-    /// <p>Returns <c>null</c> if a property with the specified name is not found.</p>
-    /// </remarks>
-    /// <param name="name">The case-insensitive name of the property to retrieve.</param>
+    /**
+     * <overloads>
+     * Provides access to the collection items.
+     * </overloads>
+     * Returns a {@link com.aspose.words.DocumentProperty} object by the name of the property.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Returns {@code null} if a property with the specified name is not found.
+     * </p>
+     * </p>
+     *
+     * @param name The case-insensitive name of the property to retrieve.
+     * @return The corresponding {@link com.aspose.words.DocumentProperty} value.
+     */
     public /*virtual*/ DocumentProperty get(String name)
     {
         ArgumentUtil.checkHasChars(name, "name");
@@ -47,16 +79,27 @@ public abstract class DocumentPropertyCollection implements Iterable<DocumentPro
     }
 
 
-    /// <summary>
-    /// Returns a <see cref="DocumentProperty"/> object by index.
-    /// </summary>
-    /// <java><include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentProperties.JavaSlow"]/*'/></java>
-    /// <param name="index">Zero-based index of the <see cref="DocumentProperty"/> to retrieve.</param>
+    /**
+     * Returns a {@link com.aspose.words.DocumentProperty} object by index.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * <b>Note: </b> In Java this method is slow because iterates over all nodes.
+     * </p>
+     * </p>
+     *
+     * @param index Zero-based index of the {@link com.aspose.words.DocumentProperty} to retrieve.
+     * @return A {@link com.aspose.words.DocumentProperty} object by index.
+     */
     public DocumentProperty get(int index) { return mItems.getByIndex(index); }
 
-    /// <summary>
-    /// Returns an <ms>enumerator</ms><java>iterator</java><cpp>enumerator</cpp> object that can be used to iterate over all items in the collection.
-    /// </summary>
+    /**
+     * Returns an iterator object that can be used to iterate over all items in the collection.
+     */
     public Iterator<DocumentProperty> iterator()
     {
         // RK This was originally implemented as iterator over items, not over dictionary entries
@@ -107,50 +150,72 @@ public abstract class DocumentPropertyCollection implements Iterable<DocumentPro
         return property;
     }
 
-    /// <summary>
-    /// Returns <c>true</c> if a property with the specified name exists in the collection.
-    /// </summary>
-    /// <param name="name">The case-insensitive name of the property.</param>
-    /// <returns><c>true</c> if the property exists in the collection; <c>false</c> otherwise.</returns>
+    /**
+     * Returns {@code true} if a property with the specified name exists in the collection.
+     *
+     * @param name The case-insensitive name of the property.
+     * @return {@code true} if the property exists in the collection; {@code false} otherwise.
+     */
     public boolean contains(String name)
     {
         return mItems.containsKey(name);
     }
 
-    /// <summary>
-    /// Gets the index of a property by name.
-    /// </summary>
-    /// <java><include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentProperties.JavaSlow"]/*'/></java>
-    /// <param name="name">The case-insensitive name of the property.</param>
-    /// <returns>The zero based index. Negative value if not found.</returns>
+    /**
+     * Gets the index of a property by name.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * <b>Note: </b> In Java this method is slow because iterates over all nodes.
+     * </p>
+     * </p>
+     *
+     * @param name The case-insensitive name of the property.
+     * @return The zero based index. Negative value if not found.
+     */
     public int indexOf(String name)
     {
         return mItems.indexOfKey(name);
     }
 
-    /// <summary>
-    /// Removes a property with the specified name from the collection.
-    /// </summary>
-    /// <param name="name">The case-insensitive name of the property.</param>
+    /**
+     * Removes a property with the specified name from the collection.
+     *
+     * @param name The case-insensitive name of the property.
+     */
     public void remove(String name)
     {
         ArgumentUtil.checkHasChars(name, "name");
         mItems.remove(name);
     }
 
-    /// <summary>
-    /// Removes a property at the specified index.
-    /// </summary>
-    /// <java><include file='..\Docs\Text.xml' path='Topics/Topic[@name="DocumentProperties.JavaSlow"]/*'/></java>
-    /// <param name="index">The zero based index.</param>
+    /**
+     * Removes a property at the specified index.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * <b>Note: </b> In Java this method is slow because iterates over all nodes.
+     * </p>
+     * </p>
+     *
+     * @param index The zero based index.
+     */
     public void removeAt(int index)
     {
         mItems.removeAt(index);
     }
 
-    /// <summary>
-    /// Removes all properties from the collection.
-    /// </summary>
+    /**
+     * Removes all properties from the collection.
+     */
     public void clear()
     {
         mItems.clear();

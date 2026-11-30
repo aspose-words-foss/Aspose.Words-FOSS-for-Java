@@ -6,34 +6,31 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the appearance of a structured document tag.
-/// </summary>
-/// <dev>
-/// Represents items of the 2.5.4.2 ST_SdtAppearance simple type.
-/// </dev>
+/**
+ * Specifies the appearance of a structured document tag.
+ */
 public /*enum*/ final class SdtAppearance
 {
     private SdtAppearance(){}
     
-    /// <summary>
-    /// Represents a structured document tag shown as a shaded rectangle or bounding box.
-    /// </summary>
+    /**
+     * Represents a structured document tag shown as a shaded rectangle or bounding box.
+     */
     public static final int BOUNDING_BOX = 0;
 
-    /// <summary>
-    /// Represents a structured document tag shown as start and end markers.
-    /// </summary>
+    /**
+     * Represents a structured document tag shown as start and end markers.
+     */
     public static final int TAGS = 1;
 
-    /// <summary>
-    /// Represents a structured document tag that is not shown.
-    /// </summary>
+    /**
+     * Represents a structured document tag that is not shown.
+     */
     public static final int HIDDEN = 2;
 
-    /// <summary>
-    /// Defaults to <see cref="BoundingBox"/>.
-    /// </summary>
+    /**
+     * Defaults to {@link com.aspose.words.SdtAppearance#BOUNDING_BOX}.
+     */
     public static final int DEFAULT = BOUNDING_BOX;
     
     /// <summary>

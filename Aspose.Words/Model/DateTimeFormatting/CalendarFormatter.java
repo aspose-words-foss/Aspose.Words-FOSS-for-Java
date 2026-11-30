@@ -28,8 +28,8 @@ abstract class CalendarFormatter
 
     String format(DateTime value, char token, int tokenLength, String formatString, int tokenPosition)
     {
-        // WORDSNET-12995 .NET does not understand 'Y', only 'y'.
-        // WORDSNET-4350 .Net does not understand 'D', only 'd'. Same for 'S'.
+        // FIX 12995 .NET does not understand 'Y', only 'y'.
+        // FIX 4350 .Net does not understand 'D', only 'd'. Same for 'S'.
         if ((token == 'Y') || (token == 'D') || (token == 'S'))
             token = Character.toLowerCase(token);
 
@@ -40,7 +40,7 @@ abstract class CalendarFormatter
 
         mDayPatternMet = mDayPatternMet || (token == 'd');
 
-        // WORDSNET-14872 .NET treats a single char date/time format string as a standard (non-custom) specifier,
+        // FIX 14872 .NET treats a single char date/time format string as a standard (non-custom) specifier,
         // should prepend % so it treats it as a custom format string.
         StringBuilder pattern = new StringBuilder(tokenLength + 1);
         if (tokenLength == 1)

@@ -6,53 +6,98 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Represents an add-in task pane object.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/work-with-office-add-ins/">Work with Office Add-ins</a> documentation article.</para>
-/// </summary>
-/// <dev>2.2.8 CT_OsfTaskpane. This essence has public constructor.</dev>
+/**
+ * Represents an add-in task pane object.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/work-with-office-add-ins/">
+ * Work with Office Add-ins
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class TaskPane
 {
-    /// <summary>
-    /// Specifies the index, enumerating from the outside to the inside, of this task pane among other persisted
-    /// task panes docked in the same default location.
-    /// </summary>
-    public int getRow() { return mRow; }; public void setRow(int value) { mRow = value; };
+    /**
+     * Specifies the index, enumerating from the outside to the inside, of this task pane among other persisted task panes docked in the same default location.
+     *
+     * @return The corresponding {@code int} value.
+     */
+    public int getRow() { return mRow; };
+    /**
+     * Specifies the index, enumerating from the outside to the inside, of this task pane among other persisted task panes docked in the same default location.
+     *
+     * @param value The corresponding {@code int} value.
+     */
+    public void setRow(int value) { mRow = value; };
 
     private int mRow;
 
-    /// <summary>
-    /// Specifies the default width value for this task pane instance.
-    /// </summary>
-    public double getWidth() { return mWidth; }; public void setWidth(double value) { mWidth = value; };
+    /**
+     * Specifies the default width value for this task pane instance.
+     *
+     * @return The corresponding {@code double} value.
+     */
+    public double getWidth() { return mWidth; };
+    /**
+     * Specifies the default width value for this task pane instance.
+     *
+     * @param value The corresponding {@code double} value.
+     */
+    public void setWidth(double value) { mWidth = value; };
 
     private double mWidth;
 
-    /// <summary>
-    /// Specifies whether the task pane is locked to the document in the UI and cannot be closed by the user.
-    /// </summary>
-    public boolean isLocked() { return mIsLocked; }; public void isLocked(boolean value) { mIsLocked = value; };
+    /**
+     * Specifies whether the task pane is locked to the document in the UI and cannot be closed by the user.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
+    public boolean isLocked() { return mIsLocked; };
+    /**
+     * Specifies whether the task pane is locked to the document in the UI and cannot be closed by the user.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
+    public void isLocked(boolean value) { mIsLocked = value; };
 
     private boolean mIsLocked;
 
-    /// <summary>
-    /// Specifies whether the task pane shows as visible by default when the document opens.
-    /// </summary>
-    public boolean isVisible() { return mIsVisible; }; public void isVisible(boolean value) { mIsVisible = value; };
+    /**
+     * Specifies whether the task pane shows as visible by default when the document opens.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
+    public boolean isVisible() { return mIsVisible; };
+    /**
+     * Specifies whether the task pane shows as visible by default when the document opens.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
+    public void isVisible(boolean value) { mIsVisible = value; };
 
     private boolean mIsVisible;
 
-    /// <summary>
-    /// Specifies the last-docked location of this task pane object.
-    /// </summary>
-    /// <dev>In the spec this value represents as string.</dev>
-    public /*TaskPaneDockState*/int getDockState() { return mDockState; }; public void setDockState(/*TaskPaneDockState*/int value) { mDockState = value; };
+    /**
+     * Specifies the last-docked location of this task pane object.
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.TaskPaneDockState} constants.
+     */
+    public /*TaskPaneDockState*/int getDockState() { return mDockState; };
+    /**
+     * Specifies the last-docked location of this task pane object.
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.TaskPaneDockState} constants.
+     */
+    public void setDockState(/*TaskPaneDockState*/int value) { mDockState = value; };
 
     private /*TaskPaneDockState*/int mDockState;
 
-    /// <summary>
-    /// Represents an web extension object.
-    /// </summary>
+    /**
+     * Represents an web extension object.
+     *
+     * @return The corresponding {@link com.aspose.words.WebExtension} value.
+     */
     public WebExtension getWebExtension() { return mExtension; }
 
     private /*final*/ WebExtension mExtension = new WebExtension();

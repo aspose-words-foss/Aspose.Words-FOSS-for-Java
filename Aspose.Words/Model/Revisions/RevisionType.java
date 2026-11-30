@@ -5,9 +5,9 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the type of change being tracked in <see cref="Revision"/>.
-/// </summary>
+/**
+ * Specifies the type of change being tracked in {@link com.aspose.words.Revision}.
+ */
 // Additional comments are placed to indicate correspondence to MS Word DOM wdRevisionType enum.
 public /*enum*/ final class RevisionType
 {
@@ -15,16 +15,16 @@ public /*enum*/ final class RevisionType
     
     // wdRevisionInsert - Insertion. 
     // wdRevisionCellInsertion - Table cell inserted. 
-    /// <summary>
-    /// New content was inserted in the document.
-    /// </summary>
+    /**
+     * New content was inserted in the document.
+     */
     public static final int INSERTION = 0;
 
     // wdRevisionDelete - Deletion. 
     // wdRevisionCellDeletion - Table cell deleted. 
-    /// <summary>
-    /// Content was removed from the document.
-    /// </summary>
+    /**
+     * Content was removed from the document.
+     */
     public static final int DELETION = 1;
     
     // wdRevisionSectionProperty - Section property changed. 
@@ -34,22 +34,22 @@ public /*enum*/ final class RevisionType
     // wdRevisionProperty - Property changed. 
     // wdRevisionDisplayField - Field display changed. 
     // wdRevisionParagraphNumber - Paragraph number changed. 
-    /// <summary>
-    /// Change of formatting was applied to the parent node.
-    /// </summary>
+    /**
+     * Change of formatting was applied to the parent node.
+     */
     public static final int FORMAT_CHANGE = 2;
 
     // wdRevisionStyleDefinition - Style definition changed. 
-    /// <summary>
-    /// Change of formatting was applied to the parent style.
-    /// </summary>
+    /**
+     * Change of formatting was applied to the parent style.
+     */
     public static final int STYLE_DEFINITION_CHANGE = 3;
 
     // wdRevisionMovedFrom - Content moved from. 
     // wdRevisionMovedTo - Content moved to. 
-    /// <summary>
-    /// Content was moved in the document.
-    /// </summary>
+    /**
+     * Content was moved in the document.
+     */
     public static final int MOVING = 4;
 
     // not supported in model

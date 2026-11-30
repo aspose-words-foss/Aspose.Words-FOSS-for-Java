@@ -7,48 +7,77 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Represents a web extension object.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/work-with-office-add-ins/">Work with Office Add-ins</a> documentation article.</para>
-/// </summary>
-/// <dev>2.2.7 CT_OsfWebExtension</dev>
+/**
+ * Represents a web extension object.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/work-with-office-add-ins/">
+ * Work with Office Add-ins
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class WebExtension
 {
     // Hide ctr.
     WebExtension() { }
 
-    /// <summary>
-    /// Uniquely identifies the web extension instance in the current document.
-    /// </summary>
-    public String getId() { return mId; }; public void setId(String value) { mId = value; };
+    /**
+     * Uniquely identifies the web extension instance in the current document.
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
+    public String getId() { return mId; };
+    /**
+     * Uniquely identifies the web extension instance in the current document.
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
+    public void setId(String value) { mId = value; };
 
     private String mId;
 
-    /// <summary>
-    /// Specifies whether the user can interact with the web extension or not.
-    /// </summary>
-    public boolean isFrozen() { return mIsFrozen; }; public void isFrozen(boolean value) { mIsFrozen = value; };
+    /**
+     * Specifies whether the user can interact with the web extension or not.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
+    public boolean isFrozen() { return mIsFrozen; };
+    /**
+     * Specifies whether the user can interact with the web extension or not.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
+    public void isFrozen(boolean value) { mIsFrozen = value; };
 
     private boolean mIsFrozen;
 
-    /// <summary>
-    /// Specifies the primary reference to an web extension.
-    /// </summary>
+    /**
+     * Specifies the primary reference to an web extension.
+     *
+     * @return The corresponding {@link com.aspose.words.WebExtensionReference} value.
+     */
     public WebExtensionReference getReference() { return mReference; }
 
-    /// <summary>
-    /// Specifies a list of web extension bindings.
-    /// </summary>
+    /**
+     * Specifies a list of web extension bindings.
+     *
+     * @return The corresponding {@link com.aspose.words.WebExtensionBindingCollection} value.
+     */
     public WebExtensionBindingCollection getBindings() { return mBindings; }
 
-    /// <summary>
-    /// Specifies alternate references to a web extension.
-    /// </summary>
+    /**
+     * Specifies alternate references to a web extension.
+     *
+     * @return The corresponding {@link com.aspose.words.WebExtensionReferenceCollection} value.
+     */
     public WebExtensionReferenceCollection getAlternateReferences() { return mAlternateReferences; }
 
-    /// <summary>
-    /// Represents a set of web extension custom properties.
-    /// </summary>
+    /**
+     * Represents a set of web extension custom properties.
+     *
+     * @return The corresponding {@link com.aspose.words.WebExtensionPropertyCollection} value.
+     */
     public WebExtensionPropertyCollection getProperties() { return mProperties; }
 
     /// <summary>

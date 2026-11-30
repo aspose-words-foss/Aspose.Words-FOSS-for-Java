@@ -167,7 +167,7 @@ package com.aspose.words;
     /// </summary>
     /// <remarks>
     /// We cannot use the '&amp;nbsp;' reference defined in HTML, because it is not valid in XML.
-    /// This allows users to load our HTML into XmlDocument even when DTD validation is off. See WORDSNET-1011 
+    /// This allows users to load our HTML into XmlDocument even when DTD validation is off. See WORDSNET-1011. 
     /// </remarks>
     static final String NO_BREAK_SPACE_HTML_NUMERIC_REF = "&#xa0;";
 

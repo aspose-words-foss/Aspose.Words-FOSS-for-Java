@@ -8,7 +8,7 @@ package com.aspose.words;
 import org.testng.annotations.Test;
 import org.testng.annotations.BeforeClass;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.BytesHash;
 import com.aspose.ms.System.IO.Stream;
 import com.aspose.ms.System.IO.File;
@@ -59,7 +59,7 @@ public class TestGoogleProof
             mAllFiles = new ArrayList<String>();
             collectAllFiles(dir);
 
-            HashMap<BytesHash, String> guids = new HashMap<BytesHash, String>();
+            LinkedHashMap<BytesHash, String> guids = new LinkedHashMap<BytesHash, String>();
 
             for (String fileName : mAllFiles)
             {

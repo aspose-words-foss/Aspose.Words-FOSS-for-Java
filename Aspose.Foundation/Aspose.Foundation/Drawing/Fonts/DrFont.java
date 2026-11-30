@@ -289,7 +289,7 @@ public class DrFont
         if (isSmallCaps)
             result = result * SMALL_CAPS_SIZE_FACTOR;
 
-        // WORDSNET-3751 It seems that MS Word performs rounding to half points after applying size factor.
+        // FIX 3751: It seems that MS Word performs rounding to half points after applying size factor.
         return (float)ConvertUtilCore.halfPointToPoint((int)msMath.round(result, 0, MidpointRounding.AWAY_FROM_ZERO));
     }
 

@@ -6,13 +6,24 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Implements the SHAPE field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Retrieves the specified text.
-/// </remarks>
+/**
+ * Implements the SHAPE field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Retrieves the specified text.
+ * </p>
+ */
 public class FieldShape extends Field
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -21,10 +32,17 @@ public class FieldShape extends Field
         return updater.update();
     }
 
-    /// <summary>
-    /// Gets or sets the text to retrieve.
-    /// </summary>
+    /**
+     * Gets the text to retrieve.
+     *
+     * @return The text to retrieve.
+     */
     public String getText() { return getFieldCodeCache().getArgumentAsString(TEXT_ARGUMENT_INDEX); }
+    /**
+     * Sets the text to retrieve.
+     *
+     * @param value The text to retrieve.
+     */
     public void setText(String value) throws Exception { getFieldCodeCache().setArgument(TEXT_ARGUMENT_INDEX, value); }
 
     private static final int TEXT_ARGUMENT_INDEX = 0;

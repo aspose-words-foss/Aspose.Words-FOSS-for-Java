@@ -5,7 +5,7 @@
 
   <groupId>org.aspose</groupId>
   <artifactId>aspose-words-foss</artifactId>
-  <version>26.3.0</version>
+  <version>26.4.0</version>
   <packaging>jar</packaging>
 
   <name>Aspose.Words FOSS for Java</name>
@@ -55,8 +55,8 @@
     </resources>
     <plugins>
       <!-- Bundle prebuilt jars: unzip into target/classes BEFORE compile (the compile classpath always starts with
-           the output directory). Fails closed on Git-LFS pointer text. No dependency on, install-file of or shade of
-           the bundled jars, so the published POM is this POM. -->
+           the output directory). Fails closed on Git-LFS pointer text. No dependency on or install-file of the bundled
+           jars, so the published POM is this POM; maven-shade-plugin below renames their packages in the jar. -->
       <plugin>
         <artifactId>maven-antrun-plugin</artifactId><version>3.1.0</version>
         <executions><execution><id>bundle-prebuilt-jars</id><phase>generate-resources</phase><goals><goal>run</goal></goals>
@@ -117,7 +117,7 @@
         <configuration><archive>
           <addMavenDescriptor>false</addMavenDescriptor>
           <manifestEntries>
-            <Bundled-Dependencies>org.bouncycastle:bc-fips:2.0.0;bcutil-fips:2.0.3;bcpkix-fips:2.0.7, com.fasterxml.woodstox:woodstox-core:6.5.2-aspose</Bundled-Dependencies>
+            <Bundled-Dependencies>org.bouncycastle:bc-fips:2.0.0;bcutil-fips:2.0.3;bcpkix-fips:2.0.7 (as com.aspose.words.internal.bouncycastle), com.fasterxml.woodstox:woodstox-core:6.5.2-aspose (as com.aspose.words.internal.wstx)</Bundled-Dependencies>
             <Implementation-Title>Aspose.Words FOSS for Java</Implementation-Title>
             <Implementation-Vendor>Aspose Pty Ltd</Implementation-Vendor>
             <Implementation-Version>${project.version}</Implementation-Version>
@@ -125,13 +125,41 @@
           </manifestEntries>
         </archive></configuration>
       </plugin>
+      <!-- The two bundled libraries move into our own package, in the jar only: their classes and every reference to
+           them (our classes, their own classes, string constants, META-INF/services) are rewritten. An application can
+           then have its own Woodstox or Bouncy Castle (bcprov) on the class path without the two copies mixing. Only
+           this project's own jar is shaded; the ten ordinary dependencies stay separate and are listed in the pom. -->
+      <plugin>
+        <artifactId>maven-shade-plugin</artifactId><version>3.6.0</version>
+        <executions><execution><id>relocate-bundled</id><phase>package</phase><goals><goal>shade</goal></goals>
+          <configuration>
+            <artifactSet><includes><include>org.aspose:aspose-words-foss</include></includes></artifactSet>
+            <createDependencyReducedPom>false</createDependencyReducedPom>
+            <relocations>
+              <relocation><pattern>com.ctc.wstx</pattern><shadedPattern>com.aspose.words.internal.wstx</shadedPattern></relocation>
+              <relocation><pattern>org.bouncycastle</pattern><shadedPattern>com.aspose.words.internal.bouncycastle</shadedPattern></relocation>
+            </relocations>
+            <transformers>
+              <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+            </transformers>
+          </configuration></execution></executions>
+      </plugin>
       <plugin>
         <artifactId>maven-source-plugin</artifactId><version>3.4.0</version>
         <executions><execution><id>attach-sources</id><goals><goal>jar-no-fork</goal></goals></execution></executions>
       </plugin>
       <plugin>
         <artifactId>maven-javadoc-plugin</artifactId><version>3.12.0</version>
-        <configuration><outputDirectory>${project.build.directory}/apidocs</outputDirectory><failOnError>false</failOnError><quiet>true</quiet><additionalOptions><additionalOption>-Xdoclint:none</additionalOption></additionalOptions></configuration>
+        <!-- The javadoc jar documents the public API only, the same packages as the commercial product: com.aspose.words,
+             com.aspose.words.ref and com.aspose.words.net.*. Hence the source roots without Aspose.Foundation (com.aspose) and
+             without com.aspose.ms.* and com.aspose.words.utils. javadoc then cannot resolve the internal types those classes
+             use and reports them (thousands of "cannot find symbol"); that is expected and does not affect the pages, but the
+             error limit must be high, or javadoc stops loading sources after 100 errors. Members the porter marks
+             @ReservedForInternalUse carry "@deprecated Reserved for internal use." (foss-port\Port-Javadoc.ps1). -->
+        <configuration><outputDirectory>${project.build.directory}/apidocs</outputDirectory><failOnError>false</failOnError><quiet>true</quiet>
+          <sourcepath>${project.basedir}/Aspose.Words${path.separator}${project.basedir}/ms/src/main${path.separator}${project.basedir}/ms/src/release</sourcepath>
+          <sourceFileExcludes><sourceFileExclude>com/aspose/ms/**</sourceFileExclude><sourceFileExclude>utils/**</sourceFileExclude><sourceFileExclude>ModuleInfoGenerator.java</sourceFileExclude></sourceFileExcludes>
+          <additionalOptions><additionalOption>-Xdoclint:none</additionalOption><additionalOption>-Xmaxerrs 100000</additionalOption></additionalOptions></configuration>
         <executions><execution><id>attach-javadocs</id><goals><goal>jar</goal></goals></execution></executions>
       </plugin>
       <plugin>

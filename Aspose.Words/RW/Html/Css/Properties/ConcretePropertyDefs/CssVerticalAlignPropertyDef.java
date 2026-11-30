@@ -48,7 +48,7 @@ class CssVerticalAlignPropertyDef extends CssIndividualSimplePropertyDef
                 break;
             case CssValueType.IDENTIFIER:
             {
-                // WORDSNET-11645 MS Word imports baseline as bottom though this doesn't provide proper look.
+                // FIX 11645 - MS Word imports baseline as bottom though this doesn't provide proper look.
                 // Don't see how we can do better so here we duplicates MS Word's behavior.
                 if (cssValue.equals(CssValue.Baseline))
                     cellFormat.setVerticalAlignment(CellVerticalAlignment.BOTTOM);

@@ -24,7 +24,7 @@ import com.aspose.MathUtil;
 import com.aspose.ms.System.Text.RegularExpressions.Regex;
 import com.aspose.ms.System.Text.RegularExpressions.MatchCollection;
 import com.aspose.ms.System.StringComparison;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 
 
@@ -71,7 +71,7 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
             // RK There are usually several shape level elements shapetype, shape, OLEObject,
             // some return null. For example, when o:OLEObject occurs after v:shape, we want
             // to keep the shape object, not null.
-            // WORDSNET-11137 We should check, that current shape is not within an array already.
+            // FIX 11137. We should check, that current shape is not within an array already.
             // For example, this possible if current shape is OLE control.
             if ((curShape != null) && (!shapes.contains(curShape)))
                 msArrayList.add(shapes, curShape);
@@ -267,7 +267,7 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
                 break;
         }
 
-        // WORDSNET-22742 Deferred binding of the fill sources.
+        // FIX 22742. Deferred binding of the fill sources.
         // In case some bindings were unavailable at the time the markup was parsed.
         resolveFillSources(context);
 
@@ -461,7 +461,7 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
                     }
                     else
                     {
-                        // WORDSNET-4014 Index was outside the bounds of the array.
+                        // FIX 4014 - Index was outside the bounds of the array.
                         // RK coordsize is an empty string in this file. MS Word seems to default to 1000.
                         coordSize = msSize.ctor(1000, 1000);
                     }
@@ -596,7 +596,7 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
             }
         }
 
-        // AN: Set from and to of line shape here to fix the issue WORDSNET-17731.
+        // AN: Set from and to of line shape here to fix the issue #17731.
         // In the document 'to' is specified before 'from', that is why width and height were calculated improperly.
         // WORDSNET-14928 Preserve vertices of the line to avoid inversion of the slope.
         // This code placed before detection of the shape type to avoid processing of the "line" type (o:spt="20").
@@ -800,7 +800,7 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
         if (shape.requiresBoundsRecalculation())
             shape.updateSizeAndPosition();
 
-        // WORDSNET-22742 Deferred binding of the fill sources.
+        // FIX 22742. Deferred binding of the fill sources.
         // In case some bindings were unavailable at the time the markup was parsed.
         resolveFillSources(context);
     }
@@ -871,7 +871,7 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
         shape.setLeft(isInGroup ? left : ConvertUtilCore.twipToPoint(left));
         shape.setTop(isInGroup ? top : ConvertUtilCore.twipToPoint(top));
 
-        // WORDSNET-4811 Safe set of shape of props.
+        // FIX 4811. Safe set of shape of props.
         int deltaW = toVal.getX().getValue() - fromVal.getX().getValue();
         shape.setWidthSafe(Math.abs(isInGroup ? deltaW : ConvertUtilCore.twipToPoint(deltaW)));
 
@@ -962,7 +962,7 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
 
     private static int getCoordinate(double pos, boolean isInGroup)
     {
-        // WORDSNET-19773 Position of nested shape does not need the conversion to "twips".
+        // FIX 19773 - Position of nested shape does not need the conversion to "twips".
         return isInGroup ? MathUtil.castDoubleToInt(pos) : ConvertUtilCore.pointToTwip(pos);
     }
 
@@ -1166,7 +1166,7 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
                 // According to spec: "auto - Uses the order that the shapes appear in the page, bottom to top".
                 int zIndex = StringUtil.equalsIgnoreCase(value, "auto")
                     ? 0
-                    // WORDSNET-22259 Resilient reading of Int64 values (truncating for a while).
+                    // FIX 22259. Resilient reading of Int64 values (truncating for a while).
                     : ZOrderUtil.truncateLongToInt(FormatterPal.parseInt64(value));
 
                 if (zIndex < 0)
@@ -1219,7 +1219,7 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
                 break;
 
             // These are available since Word 2007 and specify shape position and size in percent.
-            // WORDSNET-21025 MS Word ignores the decimal part of mso-XXX-percent values.
+            // FIX 21025. MS Word ignores the decimal part of mso-XXX-percent values.
             case /*"mso-left-percent"*/128:
                 shape.setShapeAttrInternal(ShapeAttr.LEFT_PERCENT, FormatterPal.xmlToInt(value));
                 break;
@@ -1324,7 +1324,7 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
                     setFixedAttribute(shape, ShapeAttr.LINE_OPACITY, value);
                     break;
                 case /*"color"*/148:
-                    // WORDSNET-11252 Seems, MS Word reads this attribute, but does not write this again to stroke element upon resaving.
+                    // FIX 11252. Seems, MS Word reads this attribute, but does not write this again to stroke element upon resaving.
                     // Instead, it overrides 'strokecolor' attribute with this color.
                     shape.setShapeAttrInternal(ShapeAttr.LINE_COLOR, VmlColor.vmlToColor(value));
                     break;
@@ -1502,7 +1502,7 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
         {
             String value = formulaParts[1];
 
-            // WORDSNET-10350 Value can be negative, so should check all integers, not only positive ones.
+            // FIX 10350. Value can be negative, so should check all integers, not only positive ones.
             // This also done for all other formula Params below.
             if (!FormatterPal.isInteger(value))
             {
@@ -1511,7 +1511,7 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
             }
             else
             {
-                // WORDSNET-10350 MSW converts all values to the values in range 0-65535.
+                // FIX 10350. MSW converts all values to the values in range 0-65535.
                 formula.Param1 = FormatterPal.xmlToIntAsUnsigned(value);
             }
         }
@@ -1551,7 +1551,7 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
 
     private static int getRefOperand(String value)
     {
-        // WORDSNET-21467 Word ignores string case and reads both 'lineDrawn' and 'linedrawn'.
+        // FIX-21467. Word ignores string case and reads both 'lineDrawn' and 'linedrawn'.
         value = value.toLowerCase();
         switch (gStringSwitchMap.of(value))
         {
@@ -1619,7 +1619,7 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
                     break;
                 case /*"extrusionok"*/183:
                 {
-                    // WORDSNET-22286 Resilent reading of non-standard boolean values as false.
+                    // FIX 22286. Resilent reading of non-standard boolean values as false.
                     setBoolAttribute(shape, ShapeAttr.GEOMETRY_THREE_DOK, value, false);
                     break;
                 }
@@ -2360,8 +2360,8 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
         for (int i = 0; i < props.length; i++)
             nameValues[i] = VmlNameValue.fromString(props[i]);
 
-        // WORDSNET-10921 The problem occurred because there was empty entry in the props array.
-        // WORDSNET-13610 The problem is very similar to 10921, but in this case in props array there is invalid data.
+        // FIX 10921 - The problem occurred because there was empty entry in the props array.
+        // FIX 13610 - The problem is very similar to 10921, but in this case in props array there is invalid data.
         // In both cases final nameValues array can contain null entries. so to fix we need to remove null entries from array.
         return removeNullEntries(nameValues);
     }
@@ -2414,7 +2414,7 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
     /// </summary>
     private static void setShapeType(ShapeBase shape, String type) throws Exception
     {
-        // WORDSNET-14341 It seems, MS Word recognizes "#imageNN" in type string as custom shape type.
+        // FIX 14341. It seems, MS Word recognizes "#imageNN" in type string as custom shape type.
         if (msString.startsWith(type, "#image", StringComparison.ORDINAL))
             shape.setShapeAttrInternal(ShapeAttr.SHAPE_TYPE, ShapeType.CUSTOM_SHAPE);
         else
@@ -2429,7 +2429,7 @@ class VmlShapeReader extends VmlShapeReaderBase implements INrxVmlReader
         Debug.assertTrue((context != null) && (context.getXmlReader() != null) &&
             (context.getXmlReader().getFillSourceMap() != null));
 
-        HashMap<ShapeBase, String> fillSources = context.getXmlReader().getFillSourceMap();
+        LinkedHashMap<ShapeBase, String> fillSources = context.getXmlReader().getFillSourceMap();
         if (fillSources.size() == 0)
             return;
 

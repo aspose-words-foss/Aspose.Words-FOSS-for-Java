@@ -6,41 +6,41 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how document is printed out. 
-/// </summary>
+/**
+ * Specifies how document is printed out.
+ */
 public /*enum*/ final class MultiplePagesType
 {
     private MultiplePagesType(){}
     
-    /// <summary>
-    /// Normal printing, no multiple pages specified.
-    /// </summary>
+    /**
+     * Normal printing, no multiple pages specified.
+     */
     public static final int NORMAL = 0;
 
-    /// <summary>
-    /// Swaps left and right margins on facing pages.
-    /// </summary>
+    /**
+     * Swaps left and right margins on facing pages.
+     */
     public static final int MIRROR_MARGINS = 1;
 
-    /// <summary>
-    /// Prints two pages per sheet.
-    /// </summary>
+    /**
+     * Prints two pages per sheet.
+     */
     public static final int TWO_PAGES_PER_SHEET = 2;
 
-    /// <summary>
-    /// Specifies whether to print the document as a book fold.
-    /// </summary>
+    /**
+     * Specifies whether to print the document as a book fold.
+     */
     public static final int BOOK_FOLD_PRINTING = 3;
 
-    /// <summary>
-    /// Specifies whether to print the document as a reverse book fold.
-    /// </summary>
+    /**
+     * Specifies whether to print the document as a reverse book fold.
+     */
     public static final int BOOK_FOLD_PRINTING_REVERSE = 4;
 
-    /// <summary>
-    /// Default value is <see cref="Normal"/>
-    /// </summary>
+    /**
+     * Default value is {@link com.aspose.words.MultiplePagesType#NORMAL}
+     */
     public static final int DEFAULT = NORMAL;
     
     /// <summary>

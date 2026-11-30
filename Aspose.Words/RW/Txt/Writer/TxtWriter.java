@@ -31,7 +31,7 @@ class TxtWriter extends TxtWriterBase
     TxtWriter()
     {
         mCachedListLabelsStack = new msStack<ListLabel>();
-        // WORDSNET-455 and 4821 When user calls Run.ToTxt, then this stack is empty and it causes an exception.
+        // FIX 455 and 4821 When user calls Run.ToTxt, then this stack is empty and it causes an exception.
         // The list was populated only when processing paragraph start and of course customer can just call Run.ToTxt.
         // So we push just one dummy item to the stack and it works.
         mCachedListLabelsStack.push(null);
@@ -49,7 +49,7 @@ class TxtWriter extends TxtWriterBase
         // the paragraph, null value is also used as a flag that list label has been already written to file.
         mCachedListLabelsStack.push(paragraph.hasListLabel() ? paragraph.getListLabel() : null);
 
-        // WORDSNET-19050 Start accumulating text for the paragraph inside a table.
+        // FIX 19050. Start accumulating text for the paragraph inside a table.
         if (getSaveOptions().getPreserveTableLayout() && isInTable())
             getTableBuilder().startParagraph(paragraph);
 
@@ -100,9 +100,9 @@ class TxtWriter extends TxtWriterBase
                 }
             }
 
-            // WORDSNET-8213 We should add ControlChar.RightToLeftMarkChar before each RtL run.
-            // WORDSNET-16814 AddBidiMarks option is introduced to add RTL control marks only when this option is enabled.
-            // WORDSNET-17853 The algorithm of adding BiDi marks is improved, so that BiDi marks now are wrapping current
+            // FIX 8213. We should add ControlChar.RightToLeftMarkChar before each RtL run.
+            // FIX 16814. AddBidiMarks option is introduced to add RTL control marks only when this option is enabled.
+            // FIX 17853. The algorithm of adding BiDi marks is improved, so that BiDi marks now are wrapping current
             // run and their type is chosen depending on BiDi property of this and previous/next run and BiDi category
             // of first/last character of this run.
             if (getSaveOptions().getAddBidiMarks())
@@ -150,7 +150,7 @@ class TxtWriter extends TxtWriterBase
             if (listLabel != null)
                 appendText(buildListLabel(listLabel));
 
-            // WORDSNET-8796 MS Word writes the end of table cell as CR only (not CR+LF).
+            // FIX 8796. MS Word writes the end of table cell as CR only (not CR+LF).
             appendText((paragraph.isEndOfCell() && !getSaveOptions().getPreserveTableLayout())
                 ? ControlChar.CR
                 : getSaveOptions().getParagraphBreak());
@@ -201,7 +201,7 @@ class TxtWriter extends TxtWriterBase
     {
         if (getSaveOptions().getPreserveTableLayout())
         {
-            // WORDSNET-6949 The problem occurs because "previous" cells (HorizontalMerge == CellMerge.Previous) were skipped
+            // FIX 6949 - The problem occurs because "previous" cells (HorizontalMerge == CellMerge.Previous) were skipped
             // but nested tables inside these cells were processed.
             // Disable processing of the "previous" cells content.
             if (!getTableBuilder().startCell(cell))
@@ -209,7 +209,7 @@ class TxtWriter extends TxtWriterBase
         }
         else if (cell.getCellPr().isMergedToPrevious())
         {
-            // WORDSNET-7020 The problem occurs because merged cells aren't skipped when PreserveTableLayout option is false.
+            // FIX 7020 - The problem occurs because merged cells aren't skipped when PreserveTableLayout option is false.
             // All the merged cells in a range are processed and saved to output. It causes data duplication.
             // Skip the merged cells to avoid data duplication in an output.
             return VisitorAction.SKIP_THIS_NODE;
@@ -226,7 +226,7 @@ class TxtWriter extends TxtWriterBase
 
     public /*override*/ /*VisitorAction*/int visitCommentStart(Comment comment)
     {
-        // WORDSNET-25287 Put comment into a separate line.
+        // FIX 25287. Put comment into a separate line.
         if ((getBuilder().length() > 0) && (getBuilder().charAt(getBuilder().length() - 1) != '\r') && (getBuilder().charAt(getBuilder().length() - 1) != '\n'))
             appendText(getSaveOptions().getParagraphBreak());
 
@@ -325,7 +325,7 @@ class TxtWriter extends TxtWriterBase
         }
         else
         {
-            // WORDSNET-19780 Append BlockQuote defined in HtmlBlock of the paragraph, if any.
+            // FIX 19780. Append BlockQuote defined in HtmlBlock of the paragraph, if any.
             // IN. I think we should write it only once even when line is split due to limit of max page size.
             if (isAtStart() && (mBlockQuoteLevel > 0))
                 msStringBuilder.append(getBuilder(), msString.format("{0} ", msString.newString('>', mBlockQuoteLevel)));
@@ -533,7 +533,7 @@ class TxtWriter extends TxtWriterBase
     /// </remarks>
     private String buildListLabel(ListLabel listLabel)
     {
-        // WORDSNET-17778 The ListIndentation option is introduced.
+        // FIX 17778. The ListIndentation option is introduced.
         String indent = getSaveOptions().getListIndentation().getIndent(listLabel.getListLevel().getLevelNumber());
 
         String label = (getSaveOptions().getSimplifyListLabels())

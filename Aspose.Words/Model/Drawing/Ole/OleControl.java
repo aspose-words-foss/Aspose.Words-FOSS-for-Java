@@ -16,10 +16,16 @@ import com.aspose.ArgumentUtil;
 import com.aspose.ms.System.IO.Stream;
 
 
-/// <summary>
-/// Represents OLE ActiveX control.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-ole-objects/">Working with Ole Objects</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents OLE ActiveX control.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-ole-objects/">
+ * Working with Ole Objects
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class OleControl implements IEmbeddedObject
 {
     /// <summary>
@@ -193,19 +199,28 @@ public class OleControl implements IEmbeddedObject
         return (objInfo != null) && ((objInfo.getFlags1() & OdtPersist1.OCX) != 0);
     }
 
-    /// <summary>
-    /// Gets or sets name of the ActiveX control.
-    /// </summary>
+    /**
+     * Gets name of the ActiveX control.
+     *
+     * @return Name of the ActiveX control.
+     */
     public String getName() { return mName; }
+    /**
+     * Sets name of the ActiveX control.
+     *
+     * @param value Name of the ActiveX control.
+     */
     public void setName(String value)
     {
         ArgumentUtil.checkHasChars(value, "Name");
         mName = value;
     }
 
-    /// <summary>
-    /// Returns <c>true</c> if the control is a <see cref="Forms2OleControl"/>.
-    /// </summary>
+    /**
+     * Returns {@code true} if the control is a {@link com.aspose.words.Forms2OleControl}.
+     *
+     * @return {@code true} if the control is a {@link com.aspose.words.Forms2OleControl}.
+     */
     public boolean isForms2OleControl() { return isForms2OleClsid(getClsidVirtual()); }
 
     /// <summary>
@@ -213,9 +228,10 @@ public class OleControl implements IEmbeddedObject
     /// </summary>
     /*virtual*/ ClipboardFormat getClipboardFormat() { return null; }
 
-    /// <summary>
-    /// Returns instance of <see cref="OleObject"/> object.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public OleObject /*IEmbeddedObject.*/getOleObject() throws Exception
     {
@@ -245,16 +261,20 @@ public class OleControl implements IEmbeddedObject
         return new OleObject(storage);
     }
 
-    /// <summary>
-    /// Returns the extension (with the leading dot).
-    /// The extension must be for the inner (e.g. unwrapped) data that can be saved directly to a file.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public String /*IEmbeddedObject.*/getExtensionForUser(String progId)
     {
         return "";
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public String /*IEmbeddedObject.*/getFileNameForUser()
     {
@@ -269,42 +289,59 @@ public class OleControl implements IEmbeddedObject
         // Nothing to do.
     }
 
-    /// <summary>
-    /// Gets a boolean value, indicating either the embedded object is Forms2Ole control.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IEmbeddedObject.*/isForms2OleControlInternal() { return isForms2OleControl(); }
 
-    /// <summary>
-    /// Gets a Clsid of the embedded object.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public String /*IEmbeddedObject.*/getClsidInternal() { return getClsidVirtual(); }
 
-    /// <summary>
-    /// Gets or sets Id of the embedded object.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public int /*IEmbeddedObject.*/getId() { return mId; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IEmbeddedObject.*/setId(int value) { mId = value; }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IEmbeddedObject.*/isEmpty() { return false; }
 
-    /// <summary>
-    /// Gets a Clsid of the embedded object.
-    /// </summary>
+    /**
+     * Gets a Clsid of the embedded object.
+     *
+     * @return A Clsid of the embedded object.
+     */
     protected /*virtual*/ String getClsidVirtual() { return Guid.Empty.toString(); }
 
-    /// <summary>
-    /// Gets a UserType of the control.
-    /// </summary>
+    /**
+     * Gets a UserType of the control.
+     *
+     * @return A UserType of the control.
+     */
     protected /*virtual*/ String getUserType() { return ""; }
 
-    /// <summary>
-    /// Gets a ProgId of the control.
-    /// </summary>
+    /**
+     * Gets a ProgId of the control.
+     *
+     * @return A ProgId of the control.
+     */
     protected /*virtual*/ String getProgId() { return ""; }
 
     /// <summary>

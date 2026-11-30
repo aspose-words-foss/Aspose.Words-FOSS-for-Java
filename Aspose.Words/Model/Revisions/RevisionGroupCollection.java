@@ -11,17 +11,29 @@ import java.util.Iterator;
 import java.util.ArrayList;
 import com.aspose.ms.System.msObject;
 import com.aspose.StringUtil;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
-/// <summary>
-/// A collection of <see cref="RevisionGroup"/> objects that represent revision groups in the document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/track-changes-in-a-document/">Track Changes in a Document</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>You do not create instances of this class directly. Use the <see cref="RevisionCollection.Groups"/>
-/// property to get revision groups present in a document.</para>
-/// </remarks>
+/**
+ * A collection of {@link com.aspose.words.RevisionGroup} objects that represent revision groups in the document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/track-changes-in-a-document/">
+ * Track Changes in a Document
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * You do not create instances of this class directly. Use the {@link com.aspose.words.RevisionCollection#getGroups()} property to get revision groups present in a document.
+ * </p>
+ * </p>
+ */
 public final class RevisionGroupCollection implements Iterable<RevisionGroup>
 {
     RevisionGroupCollection(DocumentBase doc)
@@ -47,9 +59,9 @@ public final class RevisionGroupCollection implements Iterable<RevisionGroup>
         collectExtraEditRevisions(doc);
     }
 
-    /// <summary>
-    /// Returns an enumerator object.
-    /// </summary>
+    /**
+     * Returns an enumerator object.
+     */
     public Iterator<RevisionGroup> iterator()
     {
         return mItems.iterator();
@@ -58,14 +70,18 @@ public final class RevisionGroupCollection implements Iterable<RevisionGroup>
     //JAVA-deleted non-generic namesake:
     //Iterator iterator()
 
-    /// <summary>
-    /// Returns a revision group at the specified index.
-    /// </summary>
+    /**
+     * Returns a revision group at the specified index.
+     *
+     * @return A revision group at the specified index.
+     */
     public RevisionGroup get(int index) { return mItems.get(index); }
 
-    /// <summary>
-    /// Returns the number of revision groups in the collection.
-    /// </summary>
+    /**
+     * Returns the number of revision groups in the collection.
+     *
+     * @return The number of revision groups in the collection.
+     */
     public int getCount() { return mItems.size(); }
 
     /// <summary>
@@ -213,7 +229,7 @@ public final class RevisionGroupCollection implements Iterable<RevisionGroup>
 
         for (Row row : (Iterable<Row>) table.getRows())
         {
-            // WORDSNET-23305 Ignore empty format revisions.
+            // FIX 23305. Ignore empty format revisions.
             if ((row.getTablePr().getFormatRevision() != null) && (row.getTablePr().getFormatRevision().getRevPr().getCount() > 0))
                 msArrayList.add(revList, row.getTablePr().getFormatRevision());
 
@@ -655,7 +671,7 @@ public final class RevisionGroupCollection implements Iterable<RevisionGroup>
         ParaAttr.RSID_P              /* 1580 */
     };
 
-    private /*final*/ HashMap<RevisionBase, RevisionGroup> mRevisionBaseToGroupMap = new HashMap<RevisionBase, RevisionGroup>();
+    private /*final*/ LinkedHashMap<RevisionBase, RevisionGroup> mRevisionBaseToGroupMap = new LinkedHashMap<RevisionBase, RevisionGroup>();
 
     private /*final*/ ArrayList<RevisionGroup> mItems = new ArrayList<RevisionGroup>();
 }

@@ -75,7 +75,7 @@ class DocxStylesReader
             initDefaultRunPr(reader);
         }
 
-        // WORDSNET-23715 Fix base styles before we started to resolve toggle issues.
+        // FIX 23715. Fix base styles before we started to resolve toggle issues.
         reader.getDocument().getStyles().fixUpBasedOnStyles();
         // WORDSNET-26869 Fixed style name case issue.
         reader.getDocument().getStyles().fixUpCaseIssue();
@@ -280,7 +280,7 @@ class DocxStylesReader
                     isCustomStyle = xmlReader.getValueAsBool();
                     break;
                 case /*"default"*/21:
-                    // WORDSNET-23886 Read as boolean, instead of just as 'true' value.
+                    // FIX 23886. Read as boolean, instead of just as 'true' value.
                     isDefault = xmlReader.getValueAsBool();
                     break;
                 case /*"styleId"*/22:
@@ -362,7 +362,7 @@ class DocxStylesReader
                     break;
                 case /*"rsid"*/33:
                 {
-                    // WORDSNET-5028, xmlReader.ReadVal() can be not hex value, so we try parse and on error return int.MinValue
+                    // FIX 5028, xmlReader.ReadVal() can be not hex value, so we try parse and on error return int.MinValue
                     int rsid = NrxXmlUtil.tryHexToInt(xmlReader.readVal());
                     if (rsid != Integer.MIN_VALUE)
                         style.setRsid(rsid);
@@ -381,7 +381,7 @@ class DocxStylesReader
             }
         }
 
-        // RESILIENCY WORDSNET-22563 The problem occurred because the table style does not have name.
+        // RESILIENCY FIX 22563 - The problem occurred because the table style does not have name.
         // We ignored such styles, however MS Word read them normally.
         // It seems styleId and StyleName are interchangeable. So if id is not specified we use name of the style instead id,
         // and if name is not specified we use id instead of name.
@@ -396,7 +396,7 @@ class DocxStylesReader
         {
             NrxStyleUtil.setStyleNameAndIdentifiers(name, styles, isCustomStyle, !isCustomStyle, true, style);
 
-            // WORDSNET-15791 There is no style id. MS Word reads it okay, so do we now.
+            // FIX 15791 There is no style id. MS Word reads it okay, so do we now.
             if (!StringUtil.hasChars(styleId))
                 styleId = name;
 
@@ -407,7 +407,7 @@ class DocxStylesReader
         if (aliases != null)
             aliasesArray = msString.split(aliases, ',');
 
-        // WORDSNET-5506 RK If a style has no name, it will not be properly initialized by the above code,
+        // FIX 5506 RK If a style has no name, it will not be properly initialized by the above code,
         // it is better to ignore such style completely.
         if (StringUtil.hasChars(style.getName()))
         {
@@ -443,7 +443,7 @@ class DocxStylesReader
             case /*"tcPr"*/36:
             {
                 DocxReaderFactory.getCellPrReader().read(reader, tableStyle.getCellPr());
-                // WORDSNET-25389 Seems Word ignores TextOrientation property in table style.
+                // FIX 25389. Seems Word ignores TextOrientation property in table style.
                 tableStyle.getCellPr().remove(CellAttr.ORIENTATION);
                 break;
             }
@@ -518,7 +518,7 @@ class DocxStylesReader
     /// </summary>
     private static void initDefaultParaPr(DocxDocumentReaderBase reader)
     {
-        // WORDSNET-19598 In case of missing the 'pPrDefault' element inside the 'docDefaults' (styles.xml)
+        // FIX 19598. In case of missing the 'pPrDefault' element inside the 'docDefaults' (styles.xml)
         // Chinese preferred language doesn't need any 'spacing' attributes.
         //
         int defaultEditingLanguage = (int)reader.getLoadOptions().getLanguagePreferences().getDefaultEditingLanguage();

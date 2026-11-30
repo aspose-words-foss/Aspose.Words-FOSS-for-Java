@@ -6,56 +6,56 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the pixel format for the generated images of document pages.
-/// </summary>
+/**
+ * Specifies the pixel format for the generated images of document pages.
+ */
 public /*enum*/ final class ImagePixelFormat
 {
     private ImagePixelFormat(){}
     
-    /// <summary>
-    /// 16 bits per pixel, RGB.
-    /// </summary>
+    /**
+     * 16 bits per pixel, RGB.
+     */
     public static final int FORMAT_16_BPP_RGB_555 = 0;
-    /// <summary>
-    /// 16 bits per pixel, RGB.
-    /// </summary>
+    /**
+     * 16 bits per pixel, RGB.
+     */
     public static final int FORMAT_16_BPP_RGB_565 = 1;
-    /// <summary>
-    /// 16 bits per pixel, ARGB.
-    /// </summary>
+    /**
+     * 16 bits per pixel, ARGB.
+     */
     public static final int FORMAT_16_BPP_ARGB_1555 = 2;
-    /// <summary>
-    /// 24 bits per pixel, RGB.
-    /// </summary>
+    /**
+     * 24 bits per pixel, RGB.
+     */
     public static final int FORMAT_24_BPP_RGB = 3;
-    /// <summary>
-    /// 32 bits per pixel, RGB.
-    /// </summary>
+    /**
+     * 32 bits per pixel, RGB.
+     */
     public static final int FORMAT_32_BPP_RGB = 4;
-    /// <summary>
-    /// 32 bits per pixel, ARGB.
-    /// </summary>
+    /**
+     * 32 bits per pixel, ARGB.
+     */
     public static final int FORMAT_32_BPP_ARGB = 5;
-    /// <summary>
-    /// 32 bits per pixel, ARGB, premultiplied alpha.
-    /// </summary>
+    /**
+     * 32 bits per pixel, ARGB, premultiplied alpha.
+     */
     public static final int FORMAT_32_BPP_P_ARGB = 6;
-    /// <summary>
-    /// 48 bits per pixel, RGB.
-    /// </summary>
+    /**
+     * 48 bits per pixel, RGB.
+     */
     public static final int FORMAT_48_BPP_RGB = 7;
-    /// <summary>
-    /// 64 bits per pixel, ARGB.
-    /// </summary>
+    /**
+     * 64 bits per pixel, ARGB.
+     */
     public static final int FORMAT_64_BPP_ARGB = 8;
-    /// <summary>
-    /// 64 bits per pixel, ARGB, premultiplied alpha.
-    /// </summary>
+    /**
+     * 64 bits per pixel, ARGB, premultiplied alpha.
+     */
     public static final int FORMAT_64_BPP_P_ARGB = 9;
-    /// <summary>
-    /// 1 bit per pixel, Indexed.
-    /// </summary>
+    /**
+     * 1 bit per pixel, Indexed.
+     */
     public static final int FORMAT_1_BPP_INDEXED = 10;
     
     /// <summary>

@@ -8,13 +8,24 @@ package com.aspose.words;
 import com.aspose.ms.System.msString;
 
 
-/// <summary>
-/// Implements the INFO field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Inserts information about a document property.
-/// </remarks>
+/**
+ * Implements the INFO field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Inserts information about a document property.
+ * </p>
+ */
 public class FieldInfo extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -62,18 +73,36 @@ public class FieldInfo extends Field implements IFieldCodeTokenInfoProvider
         }
     }
 
-    /// <summary>
-    /// Gets or sets the type of the document property to insert.
-    /// </summary>
+    /**
+     * Gets the type of the document property to insert.
+     *
+     * @return The type of the document property to insert.
+     */
     public String getInfoType() { return getFieldCodeCache().getArgumentAsString(INFO_TYPE_ARGUMENT_INDEX); }
+    /**
+     * Sets the type of the document property to insert.
+     *
+     * @param value The type of the document property to insert.
+     */
     public void setInfoType(String value) throws Exception { getFieldCodeCache().setArgument(INFO_TYPE_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets an optional value that updates the property.
-    /// </summary>
+    /**
+     * Gets an optional value that updates the property.
+     *
+     * @return An optional value that updates the property.
+     */
     public String getNewValue() { return getFieldCodeCache().getArgumentAsString(NEW_VALUE_ARGUMENT_INDEX); }
+    /**
+     * Sets an optional value that updates the property.
+     *
+     * @param value An optional value that updates the property.
+     */
     public void setNewValue(String value) throws Exception { getFieldCodeCache().setArgument(NEW_VALUE_ARGUMENT_INDEX, value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

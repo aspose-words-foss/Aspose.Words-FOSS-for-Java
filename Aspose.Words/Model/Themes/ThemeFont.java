@@ -6,35 +6,34 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the types of theme font names for document themes.
-/// </summary>
-/// <remarks>
-/// Specifies a theme font type which can be referenced as a theme font within the parent object properties.
-/// This theme font is a reference to one of the predefined theme fonts, located in the document's
-/// Theme part, which allows for font information to be set centrally in the document.
-/// </remarks>
-/// <dev>
-/// See https://docs.microsoft.com/en-us/office/vba/api/excel.font.themefont
-/// and ISO29500 17.18.96 ST_Theme (Theme Font).
-/// </dev>
+/**
+ * Specifies the types of theme font names for document themes.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Specifies a theme font type which can be referenced as a theme font within the parent object properties. This theme font is a reference to one of the predefined theme fonts, located in the document's Theme part, which allows for font information to be set centrally in the document.
+ * </p>
+ */
 public /*enum*/ final class ThemeFont
 {
     private ThemeFont(){}
     
-    /// <summary>
-    /// No theme font.
-    /// </summary>
+    /**
+     * No theme font.
+     */
     public static final int NONE = 0;
 
-    /// <summary>
-    /// Major theme font.
-    /// </summary>
+    /**
+     * Major theme font.
+     */
     public static final int MAJOR = 1;
 
-    /// <summary>
-    /// Minor theme font.
-    /// </summary>
+    /**
+     * Minor theme font.
+     */
     public static final int MINOR = 2;
     
     /// <summary>

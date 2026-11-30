@@ -6,18 +6,25 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// When implemented, allows to override default comparison expressions evaluation for the <see cref="FieldIf"/> and <see cref="FieldCompare"/> fields.
-/// </summary>
-/// <seealso cref="FieldOptions.ComparisonExpressionEvaluator"/>
+/**
+ * When implemented, allows to override default comparison expressions evaluation for the {@link com.aspose.words.FieldIf} and {@link com.aspose.words.FieldCompare} fields.
+ *
+ * @see com.aspose.words.FieldOptions#getComparisonExpressionEvaluator()
+ * @see com.aspose.words.FieldOptions#setComparisonExpressionEvaluator(com.aspose.words.IComparisonExpressionEvaluator)
+ */
 public interface IComparisonExpressionEvaluator
 {
-    /// <summary>
-    /// Evaluates comparison expression.
-    /// </summary>
-    /// <remarks>
-    /// The implementation should return <c>null</c> to indicate that the default evaluation should be performed.
-    /// </remarks>
+    /**
+     * Evaluates comparison expression.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The implementation should return {@code null} to indicate that the default evaluation should be performed.
+     * </p>
+     */
     public ComparisonEvaluationResult evaluate(Field field, ComparisonExpression expression);
 }
 

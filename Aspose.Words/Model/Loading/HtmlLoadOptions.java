@@ -7,24 +7,31 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Allows to specify additional options when loading HTML document into a <see cref="Document"/> object.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/specify-load-options/">Specify Load Options</a> documentation article.</para>
-/// </summary>
+/**
+ * Allows to specify additional options when loading HTML document into a {@link com.aspose.words.Document} object.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/specify-load-options/">
+ * Specify Load Options
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class HtmlLoadOptions extends LoadOptions
 {
-    /// <summary>
-    /// Initializes a new instance of this class with default values.
-    /// </summary>
+    /**
+     * Initializes a new instance of this class with default values.
+     */
     public HtmlLoadOptions()
     {
         // Empty constructor.
     }
 
-    /// <summary>
-    /// A shortcut to initialize a new instance of this class with the specified password to load an encrypted document.
-    /// </summary>
-    /// <param name="password">The password to open an encrypted document. Can be <c>null</c> or empty string.</param>
+    /**
+     * A shortcut to initialize a new instance of this class with the specified password to load an encrypted document.
+     *
+     * @param password The password to open an encrypted document. Can be {@code null} or empty string.
+     */
     public HtmlLoadOptions(String password)
     {
     	super(password);
@@ -32,12 +39,13 @@ public class HtmlLoadOptions extends LoadOptions
         // Empty constructor.
     }
 
-    /// <summary>
-    /// A shortcut to initialize a new instance of this class with properties set to the specified values.
-    /// </summary>
-    /// <param name="loadFormat">The format of the document to be loaded.</param>
-    /// <param name="password">The password to open an encrypted document. Can be <c>null</c> or empty string.</param>
-    /// <param name="baseUri">The string that will be used to resolve relative URIs to absolute. Can be <c>null</c> or empty string.</param>
+    /**
+     * A shortcut to initialize a new instance of this class with properties set to the specified values.
+     *
+     * @param loadFormat The format of the document to be loaded. The value must be one of {@link com.aspose.words.LoadFormat} constants.
+     * @param password The password to open an encrypted document. Can be {@code null} or empty string.
+     * @param baseUri The string that will be used to resolve relative URIs to absolute. Can be {@code null} or empty string.
+     */
     public HtmlLoadOptions(/*LoadFormat*/int loadFormat, String password, String baseUri)
     {
     	super(loadFormat, password, baseUri);
@@ -91,94 +99,204 @@ public class HtmlLoadOptions extends LoadOptions
         return settings;
     }
 
-    /// <summary>
-    /// Gets or sets a value indicating whether to support VML images.
-    /// </summary>
+    /**
+     * Gets a value indicating whether to support VML images.
+     *
+     * @return A value indicating whether to support VML images.
+     */
     public boolean getSupportVml() { return mSupportVml; }
+    /**
+     * Sets a value indicating whether to support VML images.
+     *
+     * @param value A value indicating whether to support VML images.
+     */
     public void setSupportVml(boolean value) { mSupportVml = value; }
 
-    /// <summary>
-    /// The number of milliseconds to wait before the web request times out. The default value is 100000 milliseconds
-    /// (100 seconds).
-    /// </summary>
-    /// <remarks>
-    /// The number of milliseconds that Aspose.Words waits for a response, when loading external resources (images, style
-    /// sheets) linked in HTML and MHTML documents.
-    /// </remarks>
+    /**
+     * The number of milliseconds to wait before the web request times out. The default value is 100000 milliseconds (100 seconds).
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The number of milliseconds that Aspose.Words waits for a response, when loading external resources (images, style sheets) linked in HTML and MHTML documents.
+     * </p>
+     *
+     * @return The corresponding {@code int} value.
+     */
     public int getWebRequestTimeout() { return mWebRequestTimeout; }
+    /**
+     * The number of milliseconds to wait before the web request times out. The default value is 100000 milliseconds (100 seconds).
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The number of milliseconds that Aspose.Words waits for a response, when loading external resources (images, style sheets) linked in HTML and MHTML documents.
+     * </p>
+     *
+     * @param value The corresponding {@code int} value.
+     */
     public void setWebRequestTimeout(int value) { mWebRequestTimeout = value; }
 
-    /// <summary>
-    /// Gets or sets preferred type of document nodes that will represent imported &lt;input&gt; and &lt;select&gt; elements.
-    /// Default value is <see cref="HtmlControlType.FormField"/>.
-    /// </summary>
-    /// <remarks>
-    /// Please note that setting this property does not guarantee that all imported controls will be of the specified type.
-    /// If an HTML control is not representable with document nodes of the preferred type, Aspose.Words will use
-    /// a compatible <see cref="HtmlControlType"/> for that control.
-    /// </remarks>
+    /**
+     * Gets preferred type of document nodes that will represent imported <input> and <select> elements. Default value is {@link com.aspose.words.HtmlControlType#FORM_FIELD}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Please note that setting this property does not guarantee that all imported controls will be of the specified type. If an HTML control is not representable with document nodes of the preferred type, Aspose.Words will use a compatible {@link com.aspose.words.HtmlControlType} for that control.
+     * </p>
+     *
+     * @return Preferred type of document nodes that will represent imported <input> and <select> elements. The returned value is one of {@link com.aspose.words.HtmlControlType} constants.
+     */
     public /*HtmlControlType*/int getPreferredControlType() { return mPreferredControlType; }
+    /**
+     * Sets preferred type of document nodes that will represent imported <input> and <select> elements. Default value is {@link com.aspose.words.HtmlControlType#FORM_FIELD}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Please note that setting this property does not guarantee that all imported controls will be of the specified type. If an HTML control is not representable with document nodes of the preferred type, Aspose.Words will use a compatible {@link com.aspose.words.HtmlControlType} for that control.
+     * </p>
+     *
+     * @param value Preferred type of document nodes that will represent imported <input> and <select> elements. The value must be one of {@link com.aspose.words.HtmlControlType} constants.
+     */
     public void setPreferredControlType(/*HtmlControlType*/int value) { mPreferredControlType = value; }
 
-    /// <summary>
-    /// Gets or sets a value indicating whether to ignore &lt;noscript&gt; HTML elements.
-    /// Default value is <c>false</c>.
-    /// </summary>
-    /// <remarks>
-    /// Like MS Word, Aspose.Words does not support scripts and by default loads content of &lt;noscript&gt; elements
-    /// into the resulting document. In most browsers, however, scripts are supported and content from &lt;noscript&gt;
-    /// is not visible. Setting this property to <c>true</c> forces Aspose.Words to ignore all &lt;noscript&gt; elements
-    /// and helps to produce documents that look closer to what is seen in browsers.
-    /// </remarks>
+    /**
+     * Gets a value indicating whether to ignore <noscript> HTML elements. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Like MS Word, Aspose.Words does not support scripts and by default loads content of <noscript> elements into the resulting document. In most browsers, however, scripts are supported and content from <noscript> is not visible. Setting this property to {@code true} forces Aspose.Words to ignore all <noscript> elements and helps to produce documents that look closer to what is seen in browsers.
+     * </p>
+     *
+     * @return A value indicating whether to ignore <noscript> HTML elements.
+     */
     public boolean getIgnoreNoscriptElements() { return mIgnoreNoscriptElements; }
+    /**
+     * Sets a value indicating whether to ignore <noscript> HTML elements. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Like MS Word, Aspose.Words does not support scripts and by default loads content of <noscript> elements into the resulting document. In most browsers, however, scripts are supported and content from <noscript> is not visible. Setting this property to {@code true} forces Aspose.Words to ignore all <noscript> elements and helps to produce documents that look closer to what is seen in browsers.
+     * </p>
+     *
+     * @param value A value indicating whether to ignore <noscript> HTML elements.
+     */
     public void setIgnoreNoscriptElements(boolean value) { mIgnoreNoscriptElements = value; }
 
-    /// <summary>
-    /// Gets or sets a value indicating whether to convert loaded SVG images to the EMF format.
-    /// Default value is <c>false</c> and, if possible, loaded SVG images are stored as is without conversion.
-    /// </summary>
-    /// <remarks>
-    /// <para>
-    /// Newer versions of MS Word support SVG images natively. If the MS Word version specified in load options supports
-    /// SVG, Aspose.Words will store SVG images as is without conversion. If SVG is not supported, loaded SVG images will be
-    /// converted to the EMF format.
-    /// </para>
-    /// <para>
-    /// If, however, this option is set to <c>true</c>, Aspose.Words will convert loaded SVG images to EMF even if SVG
-    /// images are supported by the specified version of MS Word.
-    /// </para>
-    /// </remarks>
+    /**
+     * Gets a value indicating whether to convert loaded SVG images to the EMF format. Default value is {@code false} and, if possible, loaded SVG images are stored as is without conversion.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Newer versions of MS Word support SVG images natively. If the MS Word version specified in load options supports SVG, Aspose.Words will store SVG images as is without conversion. If SVG is not supported, loaded SVG images will be converted to the EMF format.
+     * </p>
+     * <p>
+     * If, however, this option is set to {@code true}, Aspose.Words will convert loaded SVG images to EMF even if SVG images are supported by the specified version of MS Word.
+     * </p>
+     * </p>
+     *
+     * @return A value indicating whether to convert loaded SVG images to the EMF format.
+     */
     public boolean getConvertSvgToEmf() { return mConvertSvgToEmf; }
+    /**
+     * Sets a value indicating whether to convert loaded SVG images to the EMF format. Default value is {@code false} and, if possible, loaded SVG images are stored as is without conversion.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Newer versions of MS Word support SVG images natively. If the MS Word version specified in load options supports SVG, Aspose.Words will store SVG images as is without conversion. If SVG is not supported, loaded SVG images will be converted to the EMF format.
+     * </p>
+     * <p>
+     * If, however, this option is set to {@code true}, Aspose.Words will convert loaded SVG images to EMF even if SVG images are supported by the specified version of MS Word.
+     * </p>
+     * </p>
+     *
+     * @param value A value indicating whether to convert loaded SVG images to the EMF format.
+     */
     public void setConvertSvgToEmf(boolean value) { mConvertSvgToEmf = value; }
 
-    /// <summary>
-    /// Gets or sets a value that specifies how properties of block-level elements are imported.
-    /// Default value is <see cref="BlockImportMode.Merge"/>.
-    /// </summary>
-    public /*BlockImportMode*/int getBlockImportMode() { return mBlockImportMode; }; public void setBlockImportMode(/*BlockImportMode*/int value) { mBlockImportMode = value; };
+    /**
+     * Gets a value that specifies how properties of block-level elements are imported. Default value is {@link com.aspose.words.BlockImportMode#MERGE}.
+     *
+     * @return A value that specifies how properties of block-level elements are imported. The returned value is one of {@link com.aspose.words.BlockImportMode} constants.
+     */
+    public /*BlockImportMode*/int getBlockImportMode() { return mBlockImportMode; };
+    /**
+     * Sets a value that specifies how properties of block-level elements are imported. Default value is {@link com.aspose.words.BlockImportMode#MERGE}.
+     *
+     * @param value A value that specifies how properties of block-level elements are imported. The value must be one of {@link com.aspose.words.BlockImportMode} constants.
+     */
+    public void setBlockImportMode(/*BlockImportMode*/int value) { mBlockImportMode = value; };
 
     private /*BlockImportMode*/int mBlockImportMode;
 
-    /// <summary>
-    /// Gets or sets a value indicating whether to support @font-face rules and whether to load declared fonts.
-    /// Default value is <c>false</c>.
-    /// </summary>
-    /// <remarks>
-    /// <para>
-    /// If this option is enabled, fonts declared in @font-face rules are loaded and embedded into the resulting document's
-    /// font definitions (see <see cref="DocumentBase.FontInfos"/>). This makes the loaded fonts available for rendering but
-    /// doesn't automatically enable embedding of the fonts upon saving. In order to save the document with loaded fonts,
-    /// the <see cref="FontInfoCollection.EmbedTrueTypeFonts"/> property of the <see cref="DocumentBase.FontInfos"/>
-    /// collection should be set to <c>true</c>.
-    /// </para>
-    /// <para>
-    /// Supported font formats are TTF, EOT, and WOFF.
-    /// </para>
-    /// <para>
-    /// @font-face rules are not supported when loading SVG images.
-    /// </para>
-    /// </remarks>
-    public boolean getSupportFontFaceRules() { return mSupportFontFaceRules; }; public void setSupportFontFaceRules(boolean value) { mSupportFontFaceRules = value; };
+    /**
+     * Gets a value indicating whether to support @font-face rules and whether to load declared fonts. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If this option is enabled, fonts declared in @font-face rules are loaded and embedded into the resulting document's font definitions (see {@link com.aspose.words.DocumentBase#getFontInfos()}). This makes the loaded fonts available for rendering but doesn't automatically enable embedding of the fonts upon saving. In order to save the document with loaded fonts, the {@link com.aspose.words.FontInfoCollection#getEmbedTrueTypeFonts()} / {@link com.aspose.words.FontInfoCollection#setEmbedTrueTypeFonts(boolean)} property of the {@link com.aspose.words.DocumentBase#getFontInfos()} collection should be set to {@code true}.
+     * </p>
+     * <p>
+     * Supported font formats are TTF, EOT, and WOFF.
+     * </p>
+     * <p>
+     *
+     * @font-face rules are not supported when loading SVG images.
+     * </p>
+     * </p>
+     * @return A value indicating whether to support @font-face rules and whether to load declared fonts.
+     */
+    public boolean getSupportFontFaceRules() { return mSupportFontFaceRules; };
+    /**
+     * Sets a value indicating whether to support @font-face rules and whether to load declared fonts. Default value is {@code false}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If this option is enabled, fonts declared in @font-face rules are loaded and embedded into the resulting document's font definitions (see {@link com.aspose.words.DocumentBase#getFontInfos()}). This makes the loaded fonts available for rendering but doesn't automatically enable embedding of the fonts upon saving. In order to save the document with loaded fonts, the {@link com.aspose.words.FontInfoCollection#getEmbedTrueTypeFonts()} / {@link com.aspose.words.FontInfoCollection#setEmbedTrueTypeFonts(boolean)} property of the {@link com.aspose.words.DocumentBase#getFontInfos()} collection should be set to {@code true}.
+     * </p>
+     * <p>
+     * Supported font formats are TTF, EOT, and WOFF.
+     * </p>
+     * <p>
+     *
+     * @font-face rules are not supported when loading SVG images.
+     * </p>
+     * </p>
+     * @param value A value indicating whether to support @font-face rules and whether to load declared fonts.
+     */
+    public void setSupportFontFaceRules(boolean value) { mSupportFontFaceRules = value; };
 
     private boolean mSupportFontFaceRules;
 

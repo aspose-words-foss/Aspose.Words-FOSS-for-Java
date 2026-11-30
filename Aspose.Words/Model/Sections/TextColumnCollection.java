@@ -7,26 +7,38 @@ package com.aspose.words;
 import com.aspose.ConvertUtilCore;
 
 
-/// <summary>
-/// A collection of <see cref="TextColumn"/> objects that represent all the columns of text in a section of a document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-sections/">Working with Sections</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>Use <see cref="SetCount"/> to set the number of text columns.</p>
-/// <p>To make all columns equal width and spaced evenly, set <see cref="EvenlySpaced"/> to <c>true</c>
-/// and specify the amount of space between the columns in <see cref="Spacing"/>. MS Word will
-/// automatically calculate column widths.</p>
-/// <p>If you have <see cref="EvenlySpaced"/> set to <c>false</c>, you need to specify width and spacing for each
-/// column individually. Use the indexer to access individual <see cref="TextColumn"/> objects.</p>
-/// <p>When using custom column widths, make sure the sum of all column widths and spacings between them
-/// equals page width minus left and right page margins.</p>
-/// <seealso cref="PageSetup"/>
-/// <seealso cref="Section"/>
-/// </remarks>
-/// <dev>
-/// This is a pure presentation class. Does not store any model data, just provides friendly
-/// access to section attributes that are related to managing text columns.
-/// </dev>
+/**
+ * A collection of {@link com.aspose.words.TextColumn} objects that represent all the columns of text in a section of a document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-sections/">
+ * Working with Sections
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Use {@link com.aspose.words.TextColumnCollection#setCount(int)} to set the number of text columns.
+ * </p>
+ * <p>
+ * To make all columns equal width and spaced evenly, set {@link com.aspose.words.TextColumnCollection#getEvenlySpaced()} / {@link com.aspose.words.TextColumnCollection#setEvenlySpaced(boolean)} to {@code true} and specify the amount of space between the columns in {@link com.aspose.words.TextColumnCollection#getSpacing()} / {@link com.aspose.words.TextColumnCollection#setSpacing(double)}. MS Word will automatically calculate column widths.
+ * </p>
+ * <p>
+ * If you have {@link com.aspose.words.TextColumnCollection#getEvenlySpaced()} / {@link com.aspose.words.TextColumnCollection#setEvenlySpaced(boolean)} set to {@code false}, you need to specify width and spacing for each column individually. Use the indexer to access individual {@link com.aspose.words.TextColumn} objects.
+ * </p>
+ * <p>
+ * When using custom column widths, make sure the sum of all column widths and spacings between them equals page width minus left and right page margins.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.PageSetup
+ * @see com.aspose.words.Section
+ */
 public class TextColumnCollection
 {
     /// <summary>
@@ -40,15 +52,21 @@ public class TextColumnCollection
         mPageSetup = pageSetup;
     }
 
-    /// <summary>
-    /// Arranges text into the specified number of text columns.
-    /// </summary>
-    /// <remarks>
-    /// <p>When <see cref="EvenlySpaced"/> is <c>false</c> and you increase the number of columns,
-    /// new <see cref="TextColumn"/> objects are created with zero width and spacing.
-    /// You need to set width and spacing for the new columns.</p>
-    /// </remarks>
-    /// <param name="newCount">The number of columns the text is to be arranged into.</param>
+    /**
+     * Arranges text into the specified number of text columns.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@link com.aspose.words.TextColumnCollection#getEvenlySpaced()} / {@link com.aspose.words.TextColumnCollection#setEvenlySpaced(boolean)} is {@code false} and you increase the number of columns, new {@link com.aspose.words.TextColumn} objects are created with zero width and spacing. You need to set width and spacing for the new columns.
+     * </p>
+     * </p>
+     *
+     * @param newCount The number of columns the text is to be arranged into.
+     */
     public void setCount(int newCount)
     {
         if ((newCount < MIN_COLUMNS) || (newCount > MAX_COLUMNS))
@@ -57,47 +75,94 @@ public class TextColumnCollection
         setAttr(SectAttr.COLUMNS_COUNT, newCount);
     }
 
-    /// <summary>
-    /// True if text columns are of equal width and evenly spaced.
-    /// </summary>
+    /**
+     * True if text columns are of equal width and evenly spaced.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getEvenlySpaced() { return (/*boolean*/Boolean)fetchAttr(SectAttr.COLUMNS_EVENLY_SPACED); }
+    /**
+     * True if text columns are of equal width and evenly spaced.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setEvenlySpaced(boolean value) { setAttr(SectAttr.COLUMNS_EVENLY_SPACED, value); }
 
-    /// <summary>
-    /// When columns are evenly spaced, gets or sets the amount of space between each column in points.
-    /// </summary>
-    /// <remarks>
-    /// Has effect only when <see cref="EvenlySpaced"/> is set to <c>true</c>.
-    /// </remarks>
+    /**
+     * When columns are evenly spaced, gets or sets the amount of space between each column in points.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Has effect only when {@link com.aspose.words.TextColumnCollection#getEvenlySpaced()} / {@link com.aspose.words.TextColumnCollection#setEvenlySpaced(boolean)} is set to {@code true}.
+     * </p>
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getSpacing() { return ConvertUtilCore.twipToPoint((/*int*/Integer)fetchAttr(SectAttr.COLUMNS_SPACING)); }
+    /**
+     * When columns are evenly spaced, gets or sets the amount of space between each column in points.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Has effect only when {@link com.aspose.words.TextColumnCollection#getEvenlySpaced()} / {@link com.aspose.words.TextColumnCollection#setEvenlySpaced(boolean)} is set to {@code true}.
+     * </p>
+     *
+     * @param value The corresponding {@code double} value.
+     */
     public void setSpacing(double value) { setAttr(SectAttr.COLUMNS_SPACING, ConvertUtilCore.pointToTwip(value)); }
 
-    /// <summary>
-    /// When columns are evenly spaced, gets the width of the columns.
-    /// </summary>
-    /// <remarks>
-    /// <p>Has effect only when <see cref="EvenlySpaced"/> is set to <c>true</c>.</p>
-    /// </remarks>
+    /**
+     * When columns are evenly spaced, gets the width of the columns.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Has effect only when {@link com.aspose.words.TextColumnCollection#getEvenlySpaced()} / {@link com.aspose.words.TextColumnCollection#setEvenlySpaced(boolean)} is set to {@code true}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getWidth()
     {
         double totalColumnsWidth = mPageSetup.getContentWidthInTextDirection() - getSpacing() * (getCount() - 1);
         return totalColumnsWidth / getCount();
     }
 
-    /// <summary>
-    /// When <c>true</c>, adds a vertical line between columns.
-    /// </summary>
+    /**
+     * When {@code true}, adds a vertical line between columns.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getLineBetween() { return (/*boolean*/Boolean)fetchAttr(SectAttr.COLUMNS_LINE_BETWEEN); }
+    /**
+     * When {@code true}, adds a vertical line between columns.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setLineBetween(boolean value) { mPageSetup.getParent().setSectionAttr(SectAttr.COLUMNS_LINE_BETWEEN, value); }
 
-    /// <summary>
-    /// Gets the number of columns in the section of a document.
-    /// </summary>
+    /**
+     * Gets the number of columns in the section of a document.
+     *
+     * @return The number of columns in the section of a document.
+     */
     public int getCount() { return getColumnsCount(); }
 
-    /// <summary>
-    /// Returns a text column at the specified index.
-    /// </summary>
+    /**
+     * Returns a text column at the specified index.
+     *
+     * @return A text column at the specified index.
+     */
     public TextColumn get(int index) { return getColumns().get(index); }
 
     /// <summary>

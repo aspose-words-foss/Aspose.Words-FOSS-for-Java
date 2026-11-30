@@ -30,7 +30,7 @@ class PasswordHash implements Cloneable
         // andrnosk: WORDSNET-9724 We have to use algorithm, spin count and salt values specified inside document 
         // to calculate correct hash.
         CryptAlgorithmSid = passwordHash.CryptAlgorithmSid > 0 ? passwordHash.CryptAlgorithmSid : DEFAULT_ALGORITHM_SID;
-        // WORDSNET-22989 AW should to use value from the document file even it is zero.
+        // FIX 22989. AW should to use value from the document file even it is zero.
         CryptSpinCount = passwordHash.isEmpty() ? DEFAULT_SPIN_COUNT : passwordHash.CryptSpinCount;
         Salt = (passwordHash.Salt != null) ? passwordHash.Salt : DEFAULT_SALT;
 
@@ -43,7 +43,7 @@ class PasswordHash implements Cloneable
         byte[] legacyHashBytes = Encoding.getUnicode().getBytes(legacyHashString);
         System.arraycopy(legacyHashBytes, 0, initialBytes, 16, legacyHashBytes.length);
 
-        // WORDSNET-10286 Cryptographic hashing algorithm SHA-512 (w:cryptAlgorithmSid="14") was defined for document
+        // FIX 10286. Cryptographic hashing algorithm SHA-512 (w:cryptAlgorithmSid="14") was defined for document
         // and hence should be used to compute a hash value.
         Hash = calculateDocxHash(CryptAlgorithmSid, initialBytes, CryptSpinCount);
     }

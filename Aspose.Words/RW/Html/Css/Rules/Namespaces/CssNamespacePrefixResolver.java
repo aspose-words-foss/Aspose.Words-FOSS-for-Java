@@ -10,7 +10,7 @@ import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.StringUtil;
 import com.aspose.FormatterPal;
 import com.aspose.ms.System.msString;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.HashSetGeneric;
 import com.aspose.words.ref.Ref;
 
@@ -74,7 +74,7 @@ class CssNamespacePrefixResolver
         return msString.equals(usedPrefix, prefix);
     }
 
-    private /*final*/ HashMap<String, String> mNamespaceToPrefixMap = new HashMap<String, String>();
+    private /*final*/ LinkedHashMap<String, String> mNamespaceToPrefixMap = new LinkedHashMap<String, String>();
 
     private /*final*/ HashSetGeneric<String> mUsedPrefixes = new HashSetGeneric<String>();
 }

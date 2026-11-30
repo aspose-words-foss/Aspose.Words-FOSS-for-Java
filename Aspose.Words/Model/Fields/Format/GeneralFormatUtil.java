@@ -9,7 +9,7 @@ import com.aspose.ms.java.collections.StringSwitchMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.DictionaryExtension;
 import com.aspose.CharCase;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -197,8 +197,8 @@ import java.util.HashMap;
         }
     }
 
-    private static /*final*/ HashMap<Integer, String> G_GENERAL_FORMAT_TO_STRING_MAP = new HashMap<Integer, String>();
-    private static /*final*/ HashMap<String, Integer> G_STRING_TO_GENERAL_FORMAT_MAP = new HashMap<String, Integer>();
+    private static /*final*/ LinkedHashMap<Integer, String> G_GENERAL_FORMAT_TO_STRING_MAP = new LinkedHashMap<Integer, String>();
+    private static /*final*/ LinkedHashMap<String, Integer> G_STRING_TO_GENERAL_FORMAT_MAP = new LinkedHashMap<String, Integer>();
     static/* GeneralFormatUtil()*/
     {
         addMapEntry(GeneralFormat.AIUEO, "AIUEO");

@@ -7,29 +7,29 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Implement this interface if you want to receive notifications when nodes are inserted or removed in the document.
-/// </summary>
+/**
+ * Implement this interface if you want to receive notifications when nodes are inserted or removed in the document.
+ */
 public interface INodeChangingCallback
 {
-    /// <summary>
-    /// Called just before a node belonging to this document is about to be inserted into another node.
-    /// </summary>
+    /**
+     * Called just before a node belonging to this document is about to be inserted into another node.
+     */
     public void nodeInserting(NodeChangingArgs args) throws Exception;
 
-    /// <summary>
-    /// Called when a node belonging to this document has been inserted into another node. 
-    /// </summary>
+    /**
+     * Called when a node belonging to this document has been inserted into another node.
+     */
     public void nodeInserted(NodeChangingArgs args) throws Exception;
 
-    /// <summary>
-    /// Called just before a node belonging to this document is about to be removed from the document.
-    /// </summary>
+    /**
+     * Called just before a node belonging to this document is about to be removed from the document.
+     */
     public void nodeRemoving(NodeChangingArgs args) throws Exception;
 
-    /// <summary>
-    /// Called when a node belonging to this document has been removed from its parent.
-    /// </summary>
+    /**
+     * Called when a node belonging to this document has been removed from its parent.
+     */
     public void nodeRemoved(NodeChangingArgs args) throws Exception;
 }
 

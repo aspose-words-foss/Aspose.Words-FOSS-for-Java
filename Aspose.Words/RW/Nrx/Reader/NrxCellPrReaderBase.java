@@ -31,7 +31,7 @@ abstract class NrxCellPrReaderBase
 
         if (reader.getLoadOptions().getSkipFormatting())
         {
-            // WORDSNET-13301 Text of second and later cells of a merged cell range in fixed table layout was included
+            // FIX 13301. Text of second and later cells of a merged cell range in fixed table layout was included
             // in extracted text, although it should not be displayed.
             readHMergeOnly(xmlReader, cellPr);
             return;
@@ -52,7 +52,7 @@ abstract class NrxCellPrReaderBase
                     break;
                 case /*"gridSpan"*/2:
                 {
-                    // WORDSNET-22961 In accordance with [MS-OI29500] Word treats a gridSpan of 0 the same as a grid span of 1.
+                    // FIX 22961. In accordance with [MS-OI29500] Word treats a gridSpan of 0 the same as a grid span of 1.
                     int gridSpan = xmlReader.readIntVal();
                     cellPr.setAttr(CellAttr.SYS_CELL_SPAN, (gridSpan == 0) ? 1 : gridSpan);
                     break;
@@ -114,12 +114,12 @@ abstract class NrxCellPrReaderBase
                     break;
                 }
                 case /*"tblHeader"*/21:
-                    // WORDSNET-19201 Implement reading of the 'tblHeader' element from
+                    // FIX 19201. Implement reading of the 'tblHeader' element from
                     // table cell properties level.
                     reader.GlobalRowPr.setAttr(TableAttr.HEADING_FORMAT, xmlReader.readBoolVal());
                     break;
                 case /*"tcPr"*/22:
-                    // WORDSNET-22773 Implemented reading of a nested 'tcPr' element from a parent 'tcPr'.
+                    // FIX 22773. Implemented reading of a nested 'tcPr' element from a parent 'tcPr'.
                     read(reader, cellPr);
                     break;
                 default:
@@ -129,7 +129,7 @@ abstract class NrxCellPrReaderBase
             }
         }
 
-        // WORDSNET-14978 Allow preferred width for first cell in merge only and ignore rest.
+        // FIX 14978. Allow preferred width for first cell in merge only and ignore rest.
         if(cellPr.getHorizontalMerge() == CellMerge.PREVIOUS)
             cellPr.remove(CellAttr.PREFERRED_WIDTH);
     }

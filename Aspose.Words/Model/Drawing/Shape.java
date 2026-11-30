@@ -15,23 +15,35 @@ import java.awt.Color;
 import com.aspose.ArrayUtil;
 
 
-/// <summary>
-/// Represents an object in the drawing layer, such as an AutoShape, textbox, freeform, OLE object, ActiveX control, or picture.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-shapes/">Working with Shapes</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>Using the <see cref="Shape"/> class you can create or modify shapes in a Microsoft Word document.</p>
-///
-/// <p>An important property of a shape is its <see cref="ShapeBase.ShapeType"/>. Shapes of different
-/// types can have different capabilities in a Word document. For example, only image and OLE shapes
-/// can have images inside them. Most of the shapes can have text, but not all.</p>
-///
-/// <p>Shapes that can have text, can contain <see cref="Aspose.Words.Paragraph"/> and
-/// <see cref="Aspose.Words.Tables.Table"/> nodes as children.</p>
-///
-/// <seealso cref="ShapeBase"/>
-/// <seealso cref="GroupShape"/>
-/// </remarks>
+/**
+ * Represents an object in the drawing layer, such as an AutoShape, textbox, freeform, OLE object, ActiveX control, or picture.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-shapes/">
+ * Working with Shapes
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Using the {@link com.aspose.words.Shape} class you can create or modify shapes in a Microsoft Word document.
+ * </p>
+ * <p>
+ * An important property of a shape is its {@link com.aspose.words.ShapeBase#getShapeType()}. Shapes of different types can have different capabilities in a Word document. For example, only image and OLE shapes can have images inside them. Most of the shapes can have text, but not all.
+ * </p>
+ * <p>
+ * Shapes that can have text, can contain {@link com.aspose.words.Paragraph} and {@link com.aspose.words.Table} nodes as children.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.ShapeBase
+ * @see com.aspose.words.GroupShape
+ */
 public final class Shape extends ShapeBase implements ITextBox, IStrokable
 {
     /// <summary>
@@ -55,14 +67,22 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
     	super(doc, markupLanguage);
 	 }
 
-    /// <summary>
-    /// Creates a new shape object.
-    /// </summary>
-    /// <remarks>
-    /// <p>You should specify desired shape properties after you created a shape.</p>
-    /// </remarks>
-    /// <param name="doc">The owner document.</param>
-    /// <param name="shapeType">The type of the shape to create.</param>
+    /**
+     * Creates a new shape object.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * You should specify desired shape properties after you created a shape.
+     * </p>
+     * </p>
+     *
+     * @param doc The owner document.
+     * @param shapeType The type of the shape to create. The value must be one of {@link com.aspose.words.ShapeType} constants.
+     */
     public Shape(DocumentBase doc, /*ShapeType*/int shapeType)
     {
     	this(doc, ShapeMarkupLanguage.VML);
@@ -73,31 +93,50 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
         setShapeType(shapeType);
     }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="Node.Accept"]/*'/>
-    /// <remarks>
-    /// Calls <see cref="DocumentVisitor.VisitShapeStart"/>, then calls <see cref="Node.Accept"/>
-    /// for all child nodes of the shape and calls <see cref="DocumentVisitor.VisitShapeEnd"/> at the end.
-    /// </remarks>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Enumerates over this node and all of its children. Each node calls a corresponding method on {@link com.aspose.words.DocumentVisitor}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitShapeStart(com.aspose.words.Shape)}, then calls {@link com.aspose.words.Node#accept(com.aspose.words.DocumentVisitor)} for all child nodes of the shape and calls {@link com.aspose.words.DocumentVisitor#visitShapeEnd(com.aspose.words.Shape)} at the end.
+     * </p>
+     *
+     * @param visitor The visitor that will visit the nodes.
+     * @return True if all nodes were visited; false if {@link com.aspose.words.DocumentVisitor} stopped the operation before visiting all nodes.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return acceptCore(visitor);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the start of the shape.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the start of the shape.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptStart(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitShapeStart(this);
     }
 
-    /// <summary>
-    /// Accepts a visitor for visiting the end of the shape.
-    /// </summary>
-    /// <param name="visitor">The document visitor.</param>
-    /// <returns>The action to be taken by the visitor.</returns>
+    /**
+     * Accepts a visitor for visiting the end of the shape.
+     *
+     * @param visitor The document visitor.
+     * @return The action to be taken by the visitor. The returned value is one of {@link com.aspose.words.VisitorAction} constants.
+     */
     public /*override*/ /*VisitorAction*/int acceptEnd(DocumentVisitor visitor) throws Exception
     {
         return visitor.visitShapeEnd(this);
@@ -189,12 +228,10 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
         return false;
     }
 
-    /// <summary>
-    /// Gets the sum of horizontal margins.
-    /// </summary>
-    /// <remarks>
-    /// It is used to calculate how much space is left for text box contents in a container of a certain size.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public float /*ITextBox.*/getHorizontalMargins_ITextBox()
     {
@@ -328,7 +365,7 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
 
         getFillCore().setImageBytes(getImageData().getImageBytes());
         getFillCore().setFillType(FillTypeCore.PICTURE);
-        // WORDSNET-17052 Converted image data is not visible due to attribute "Filled" does not set.
+        // FIX 17052 - Converted image data is not visible due to attribute "Filled" does not set.
         setFilled(true);
 
         // Reset ImageBytes.
@@ -356,37 +393,43 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
 
     //>>>>>>>> #region  IStrokable implementation
 
-    /// <summary>
-    /// Gets or sets the foreground color for the stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="DrColor.Black"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DrColor /*IStrokable.*/getStrokeForeColor() { return getStrokeCore().getColorInternal(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeForeColor(DrColor value) { getStrokeCore().setColorInternal(value); }
 
-    /// <summary>
-    /// Gets the base foreground color without modifiers for the stroke.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DrColor /*IStrokable.*/getStrokeBaseForeColor() { return getStrokeCore().getColorInternalUnmodified(); }
 
-    /// <summary>
-    /// Gets or sets the background color for the stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="DrColor.White"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DrColor /*IStrokable.*/getStrokeBackColor() { return getStrokeCore().getColor2Internal(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeBackColor(DrColor value) { getStrokeCore().setColor2Internal(value); }
 
-    /// <summary>
-    /// Gets or sets a ThemeColor object that represents the stroke foreground color.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ThemeColor*/int /*IStrokable.*/getStrokeForeThemeColor() throws Exception
     {
@@ -402,6 +445,10 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
             ? ThemeColor.NONE
             : ((DmlSchemeColor)curDmlColor).getValue();
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeForeThemeColor(/*ThemeColor*/int value) throws Exception
     {
@@ -431,9 +478,10 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
         }
     }
 
-    /// <summary>
-    /// Gets or sets a ThemeColor object that represents the stroke background color.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ThemeColor*/int /*IStrokable.*/getStrokeBackThemeColor() throws Exception
     {
@@ -449,6 +497,10 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
             ? ThemeColor.NONE
             : ((DmlSchemeColor)curDmlColor).getValue();
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeBackThemeColor(/*ThemeColor*/int value) throws Exception
     {
@@ -476,9 +528,10 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
         }
     }
 
-    /// <summary>
-    /// Gets or sets a double value that lightens or darkens the stroke foreground color.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IStrokable.*/getStrokeForeTintAndShade()
     {
@@ -508,6 +561,10 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
                     : 0.0d;
         }
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeForeTintAndShade(double value)
     {
@@ -549,9 +606,10 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
         }
     }
 
-    /// <summary>
-    /// Gets or sets a double value that lightens or darkens the stroke background color.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IStrokable.*/getStrokeBackTintAndShade()
     {
@@ -581,6 +639,10 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
                     : 0.0d;
         }
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeBackTintAndShade(double value)
     {
@@ -626,208 +688,252 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
         }
     }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether the stroke is visible.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <c>true</c>.</p>
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IStrokable.*/getStrokeVisible() { return getStrokeCore().getOn(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeVisible(boolean value) { getStrokeCore().setOn(value); }
 
-    /// <summary>
-    /// Gets or sets a value between 0.0 (opaque) and 1.0 (clear) representing the degree of transparency
-    /// of the stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is 0.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IStrokable.*/getStrokeTransparency() { return 1.0 - getStrokeCore().getOpacity(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeTransparency(double value) { getStrokeCore().setOpacity(1.0 - value); }
 
-    /// <summary>
-    /// Defines the brush thickness that strokes the path of a shape in points.
-    /// </summary>
-    /// <remarks>
-    /// The default value is 0.75.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IStrokable.*/getWeight() { return getStrokeCore().getWeight(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setWeight(double value) { getStrokeCore().setWeight(value); }
 
-    /// <summary>
-    /// Specifies the dot and dash pattern for a stroke.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="DashStyle.Solid"/>.</p>
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*DashStyle*/int /*IStrokable.*/getDashStyle() { return getStrokeCore().getDashStyle(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setDashStyle(/*DashStyle*/int value) { getStrokeCore().setDashStyle(value); }
 
-    /// <summary>
-    /// Defines the join style of a polyline.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="JoinStyle.Round"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*JoinStyle*/int /*IStrokable.*/getJoinStyle() { return getStrokeCore().getJoinStyle(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setJoinStyle(/*JoinStyle*/int value) { getStrokeCore().setJoinStyle(value); }
 
-    /// <summary>
-    /// Defines the cap style for the end of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="EndCap.Flat"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*EndCap*/int /*IStrokable.*/getEndCap() { return getStrokeCore().getEndCap(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setEndCap(/*EndCap*/int value) { getStrokeCore().setEndCap(value); }
 
-    /// <summary>
-    /// Defines the line style of the stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="ShapeLineStyle.Single"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ShapeLineStyle*/int /*IStrokable.*/getLineStyle() { return getStrokeCore().getLineStyle(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setLineStyle(/*ShapeLineStyle*/int value) { getStrokeCore().setLineStyle(value); }
 
-    /// <summary>
-    /// Defines the arrowhead for the start of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="ArrowType.None"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ArrowType*/int /*IStrokable.*/getStartArrowType() { return getStrokeCore().getStartArrowType(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStartArrowType(/*ArrowType*/int value) { getStrokeCore().setStartArrowType(value); }
 
-    /// <summary>
-    /// Defines the arrowhead for the end of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="ArrowType.None"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ArrowType*/int /*IStrokable.*/getEndArrowType() { return getStrokeCore().getEndArrowType(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setEndArrowType(/*ArrowType*/int value) { getStrokeCore().setEndArrowType(value); }
 
-    /// <summary>
-    /// Defines the arrowhead width for the start of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="ArrowWidth.Medium"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ArrowWidth*/int /*IStrokable.*/getStartArrowWidth() { return getStrokeCore().getStartArrowWidth(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStartArrowWidth(/*ArrowWidth*/int value) { getStrokeCore().setStartArrowWidth(value); }
 
-    /// <summary>
-    /// Defines the arrowhead length for the start of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="ArrowLength.Medium"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ArrowLength*/int /*IStrokable.*/getStartArrowLength() { return getStrokeCore().getStartArrowLength(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStartArrowLength(/*ArrowLength*/int value) { getStrokeCore().setStartArrowLength(value); }
 
-    /// <summary>
-    /// Defines the arrowhead width for the end of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="ArrowWidth.Medium"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ArrowWidth*/int /*IStrokable.*/getEndArrowWidth() { return getStrokeCore().getEndArrowWidth(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setEndArrowWidth(/*ArrowWidth*/int value) { getStrokeCore().setEndArrowWidth(value); }
 
-    /// <summary>
-    /// Defines the arrowhead length for the end of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="ArrowLength.Medium"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ArrowLength*/int /*IStrokable.*/getEndArrowLength() { return getStrokeCore().getEndArrowLength(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setEndArrowLength(/*ArrowLength*/int value) { getStrokeCore().setEndArrowLength(value); }
 
-    /// <summary>
-    /// Defines the type of fill used for the background of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="LineFillType.Solid"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*LineFillType*/int /*IStrokable.*/getLineFillType() { return getStrokeCore().getLineFillType(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setLineFillType(/*LineFillType*/int value) { getStrokeCore().setLineFillType(value); }
 
-    /// <summary>
-    /// Gets the image for a stroke image or pattern fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public byte[] /*IStrokable.*/getStrokeImageBytes() throws Exception { return getStrokeCore().getImageBytes(); }
 
-    /// <summary>
-    /// Gets a <see cref="IThemeProvider"/> object.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public IThemeProvider /*IStrokable.*/getStrokeThemeProvider() { return getDocumentTheme(); }
 
-    /// <summary>
-    /// Gets or sets a <see cref="DmlFill"/> object of the stroke fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public 
     DmlFill /*IStrokable.*/getStrokeFill() { return getStrokeCore().getStrokeFill(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeFill(DmlFill value) { getStrokeCore().setStrokeFill(value); }
 
     //<<<<<<<< #endregion 
 
-    /// <summary>
-    /// Returns <see cref="Aspose.Words.NodeType.Shape"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#SHAPE}.
+     *
+     * @return {@link com.aspose.words.NodeType#SHAPE}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.SHAPE; }
 
-    /// <summary>
-    /// Returns <see cref="Aspose.Words.StoryType.Textbox"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.StoryType#TEXTBOX}.
+     *
+     * @return {@link com.aspose.words.StoryType#TEXTBOX}. The returned value is one of {@link com.aspose.words.StoryType} constants.
+     */
     
     public /*StoryType*/int getStoryType() { return StoryType.TEXTBOX; }
 
-    /// <summary>
-    /// Returns <c>true</c> if an extrusion effect is enabled.
-    /// </summary>
+    /**
+     * Returns {@code true} if an extrusion effect is enabled.
+     *
+     * @return {@code true} if an extrusion effect is enabled.
+     */
     public boolean getExtrusionEnabled() { return getGraphicData().getExtrusionEnabled(); }
 
-    /// <summary>
-    /// Returns <c>true</c> if a shadow effect is enabled.
-    /// </summary>
+    /**
+     * Returns {@code true} if a shadow effect is enabled.
+     *
+     * @return {@code true} if a shadow effect is enabled.
+     */
     public boolean getShadowEnabled() { return getGraphicData().getShadowEnabled(); }
 
-    /// <summary>
-    /// Defines a stroke for a shape.
-    /// </summary>
+    /**
+     * Defines a stroke for a shape.
+     *
+     * @return The corresponding {@link com.aspose.words.Stroke} value.
+     */
     public Stroke getStroke()
     {
         if (mStroke == null)
@@ -836,69 +942,213 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
         return mStroke;
     }
 
-    /// <summary>
-    /// Defines whether the path will be stroked.
-    /// </summary>
-    /// <remarks>
-    /// <p>This is a shortcut to the <see cref="Aspose.Words.Drawing.Stroke.On"/> property.</p>
-    /// <p>The default value is <c>true</c>.</p>
-    /// </remarks>
+    /**
+     * Defines whether the path will be stroked.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This is a shortcut to the {@link com.aspose.words.Stroke#getOn()} / {@link com.aspose.words.Stroke#setOn(boolean)} property.
+     * </p>
+     * <p>
+     * The default value is {@code true}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getStroked() { return getStroke().getOn(); }
+    /**
+     * Defines whether the path will be stroked.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This is a shortcut to the {@link com.aspose.words.Stroke#getOn()} / {@link com.aspose.words.Stroke#setOn(boolean)} property.
+     * </p>
+     * <p>
+     * The default value is {@code true}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setStroked(boolean value) { getStroke().setOn(value); }
 
-    /// <summary>
-    /// Defines the brush thickness that strokes the path of a shape in points.
-    /// </summary>
-    /// <remarks>
-    /// <p>This is a shortcut to the <see cref="Aspose.Words.Drawing.Stroke.Weight"/> property.</p>
-    /// <p>The default value is 0.75.</p>
-    /// </remarks>
+    /**
+     * Defines the brush thickness that strokes the path of a shape in points.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This is a shortcut to the {@link com.aspose.words.Stroke#getWeight()} / {@link com.aspose.words.Stroke#setWeight(double)} property.
+     * </p>
+     * <p>
+     * The default value is 0.75.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getStrokeWeight() { return getStroke().getWeight(); }
+    /**
+     * Defines the brush thickness that strokes the path of a shape in points.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This is a shortcut to the {@link com.aspose.words.Stroke#getWeight()} / {@link com.aspose.words.Stroke#setWeight(double)} property.
+     * </p>
+     * <p>
+     * The default value is 0.75.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code double} value.
+     */
     public void setStrokeWeight(double value) { getStroke().setWeight(value); }
 
-    /// <summary>
-    /// Defines the color of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// <p>This is a shortcut to the <see cref="Aspose.Words.Drawing.Stroke.Color"/> property.</p>
-    /// <p>The default value is
-    /// <see cref="System.Drawing.Color.Black"/>.
-    /// </p>
-    /// </remarks>
+    /**
+     * Defines the color of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This is a shortcut to the {@link com.aspose.words.Stroke#getColor()} / {@link com.aspose.words.Stroke#setColor(java.awt.Color)} property.
+     * </p>
+     * <p>
+     * The default value is {@link java.awt.Color#getBlack()}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getStrokeColor() { return getStroke().getColor(); }
+    /**
+     * Defines the color of a stroke.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This is a shortcut to the {@link com.aspose.words.Stroke#getColor()} / {@link com.aspose.words.Stroke#setColor(java.awt.Color)} property.
+     * </p>
+     * <p>
+     * The default value is {@link java.awt.Color#getBlack()}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setStrokeColor(Color value) { getStroke().setColor(value); }
 
-    /// <summary>
-    /// Determines whether the closed path of the shape will be filled.
-    /// </summary>
-    /// <remarks>
-    /// <p>This is a shortcut to the <see cref="Fill.Visible"/> property.</p>
-    /// <p>The default value is <c>true</c>.</p>
-    /// </remarks>
+    /**
+     * Determines whether the closed path of the shape will be filled.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This is a shortcut to the {@link com.aspose.words.Fill#getVisible()} / {@link com.aspose.words.Fill#setVisible(boolean)} property.
+     * </p>
+     * <p>
+     * The default value is {@code true}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getFilled() { return getFillCore().getOn(); }
+    /**
+     * Determines whether the closed path of the shape will be filled.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This is a shortcut to the {@link com.aspose.words.Fill#getVisible()} / {@link com.aspose.words.Fill#setVisible(boolean)} property.
+     * </p>
+     * <p>
+     * The default value is {@code true}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setFilled(boolean value) { getFillCore().setOn(value); }
 
-    /// <summary>
-    /// Defines the brush color that fills the closed path of the shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>This is a shortcut to the <see cref="Fill.Color"/> property.</p>
-    /// <p>The default value is
-    /// <see cref="System.Drawing.Color.White"/>.
-    /// </p>
-    /// </remarks>
+    /**
+     * Defines the brush color that fills the closed path of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This is a shortcut to the {@link com.aspose.words.Fill#getColor()} / {@link com.aspose.words.Fill#setColor(java.awt.Color)} property.
+     * </p>
+     * <p>
+     * The default value is {@link java.awt.Color#getWhite()}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.awt.Color} value.
+     */
     public Color getFillColor() { return ((IFillable)this).getFilledColor(); }
+    /**
+     * Defines the brush color that fills the closed path of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This is a shortcut to the {@link com.aspose.words.Fill#getColor()} / {@link com.aspose.words.Fill#setColor(java.awt.Color)} property.
+     * </p>
+     * <p>
+     * The default value is {@link java.awt.Color#getWhite()}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.awt.Color} value.
+     */
     public void setFillColor(Color value) { ((IFillable)this).setFilledColor(value); }
 
-    /// <summary>
-    /// Returns <c>true</c> if the shape has image bytes or links an image.
-    /// </summary>
+    /**
+     * Returns {@code true} if the shape has image bytes or links an image.
+     *
+     * @return {@code true} if the shape has image bytes or links an image.
+     */
     public boolean hasImage() throws Exception { return (canHaveImage() && getImageData().hasImage()); }
 
-    /// <summary>
-    /// Provides access to the image of the shape.
-    /// Returns <c>null</c> if the shape cannot have an image.
-    /// </summary>
+    /**
+     * Provides access to the image of the shape. Returns {@code null} if the shape cannot have an image.
+     *
+     * @return The corresponding {@link com.aspose.words.ImageData} value.
+     */
     public ImageData getImageData()
     {
         if (!canHaveImage())
@@ -914,14 +1164,18 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
         return mImageDataCache;
     }
 
-    /// <summary>
-    /// Provides access to the OLE data of a shape. For a shape that is not an OLE object or ActiveX control, returns <c>null</c>.
-    /// </summary>
+    /**
+     * Provides access to the OLE data of a shape. For a shape that is not an OLE object or ActiveX control, returns {@code null}.
+     *
+     * @return The corresponding {@link com.aspose.words.OleFormat} value.
+     */
     public OleFormat getOleFormat() { return getGraphicData().getOleFormat(); }
 
-    /// <summary>
-    /// Defines attributes that specify how text is displayed in a shape.
-    /// </summary>
+    /**
+     * Defines attributes that specify how text is displayed in a shape.
+     *
+     * @return The corresponding {@link com.aspose.words.TextBox} value.
+     */
     public TextBox getTextBox()
     {
         if (mTextBoxCache == null)
@@ -929,25 +1183,32 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
         return mTextBoxCache;
     }
 
-    /// <summary>
-    /// Defines the text of the text path (of a WordArt object).
-    /// </summary>
+    /**
+     * Defines the text of the text path (of a WordArt object).
+     *
+     * @return The corresponding {@link com.aspose.words.TextPath} value.
+     */
     public TextPath getTextPath() { return getGraphicData().getTextPath(); }
 
-    /// <summary>
-    /// Gets the first paragraph in the shape.
-    /// </summary>
+    /**
+     * Gets the first paragraph in the shape.
+     *
+     * @return The first paragraph in the shape.
+     */
     public Paragraph getFirstParagraph() { return (Paragraph)getChild(NodeType.PARAGRAPH, 0, false); }
 
-    /// <summary>
-    /// Gets the last paragraph in the shape.
-    /// </summary>
+    /**
+     * Gets the last paragraph in the shape.
+     *
+     * @return The last paragraph in the shape.
+     */
     public Paragraph getLastParagraph() { return (Paragraph)getChild(NodeType.PARAGRAPH, -1, false); }
 
-    /// <summary>
-    /// Provides access to the properties of the horizontal rule shape.
-    /// For a shape that is not a horizontal rule, returns <c>null</c>.
-    /// </summary>
+    /**
+     * Provides access to the properties of the horizontal rule shape. For a shape that is not a horizontal rule, returns {@code null}.
+     *
+     * @return The corresponding {@link com.aspose.words.HorizontalRuleFormat} value.
+     */
     public HorizontalRuleFormat getHorizontalRuleFormat()
     {
         if (isHorizontalRule())
@@ -960,10 +1221,11 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
         return null;
     }
 
-    /// <summary>
-    /// Provides access to the adjustment raw values of a shape.
-    /// For a shape that does not contain any adjustment raw values, it returns an empty collection.
-    /// </summary>
+    /**
+     * Provides access to the adjustment raw values of a shape. For a shape that does not contain any adjustment raw values, it returns an empty collection.
+     *
+     * @return The corresponding {@link com.aspose.words.AdjustmentCollection} value.
+     */
     public AdjustmentCollection getAdjustments() { return getGraphicData().getAdjustments(); }
 
     /// <summary>
@@ -996,9 +1258,11 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
     /// </summary>
     boolean isOoxmlControl() { return isOleControl() && (getEmbeddedObject() instanceof OoxmlObject); }
 
-    /// <summary>
-    /// Gets <see cref="Aspose.Words.Drawing.SignatureLine"/> object if the shape is a signature line. Returns <c>null</c> otherwise.
-    /// </summary>
+    /**
+     * Gets {@link com.aspose.words.SignatureLine} object if the shape is a signature line. Returns {@code null} otherwise.
+     *
+     * @return {@link com.aspose.words.SignatureLine} object if the shape is a signature line.
+     */
     public SignatureLine getSignatureLine()
     {
         if (getDirectShapeAttrInternal(ShapeAttr.IS_SIGNATURE_LINE) == null)
@@ -1206,12 +1470,24 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
     /// </summary>
     boolean hasFillImage() throws Exception { return (canHaveFillImage() && ArrayUtil.hasData(getFillCore().getImageBytes())); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*TextBoxWrapMode*/int /*ITextBox.*/getTextBoxWrapMode_ITextBox() { return getTextBox().getTextBoxWrapMode(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*LayoutFlow*/int /*ITextBox.*/getTextboxLayoutFlow_ITextBox() { return getLayoutFlow(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*ITextBox.*/hasVerticalTextFlow_ITextBox() { return hasVerticalTextFlow(); }
 
@@ -1234,31 +1510,47 @@ public final class Shape extends ShapeBase implements ITextBox, IStrokable
         return hasVerticalTextFlow;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ShapeMarkupLanguage*/byte /*ITextBox.*/getMarkupLanguage_ITextBox() { return getMarkupLanguage(); }
 
-    /// <summary>
-    /// Returns <c>true</c> if this <see cref="Shape"/> has a <see cref="Drawing.Charts.Chart"/>.
-    /// </summary>
+    /**
+     * Returns {@code true} if this {@link com.aspose.words.Shape} has a {@link com.aspose.words.Chart}.
+     *
+     * @return {@code true} if this {@link com.aspose.words.Shape} has a {@link com.aspose.words.Chart}.
+     */
     public boolean hasChart()
     {
         return (getDmlNode() != null) &&
             ((getDmlNode().getDmlNodeType() == DmlNodeType.CHART) || (getDmlNode().getDmlNodeType() == DmlNodeType.CHART_EX));
     }
 
-    /// <summary>
-    /// Returns <c>true</c> if this <see cref="Shape"/> has a SmartArt object.
-    /// </summary>
+    /**
+     * Returns {@code true} if this {@link com.aspose.words.Shape} has a SmartArt object.
+     *
+     * @return {@code true} if this {@link com.aspose.words.Shape} has a SmartArt object.
+     */
     public boolean hasSmartArt()
     {
         return ((getDmlNode() != null) && (getDmlNode().getDmlNodeType() == DmlNodeType.DIAGRAM));
     }
 
-    /// <summary>
-    /// Provides access to the chart properties if this shape has a <see cref="Drawing.Charts.Chart"/>.
-    /// </summary>
-    /// <remarks>This property will return the <see cref="Drawing.Charts.Chart"/> object only if <see cref="HasChart"/>
-    /// property is <c>true</c> for this <see cref="Shape"/>, and will throw an exception otherwise.</remarks>
+    /**
+     * Provides access to the chart properties if this shape has a {@link com.aspose.words.Chart}.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * This property will return the {@link com.aspose.words.Chart} object only if {@link com.aspose.words.Shape#hasChart()} property is {@code true} for this {@link com.aspose.words.Shape}, and will throw an exception otherwise.
+     * </p>
+     *
+     * @return The corresponding {@link com.aspose.words.Chart} value.
+     */
     public Chart getChart()
     {
         if (hasChart())

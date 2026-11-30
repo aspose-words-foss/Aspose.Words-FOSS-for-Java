@@ -389,7 +389,7 @@ class VmlEnum
                 return "gradientRadial";
             case FillTypeCore.SHADE_SCALE:
             case FillTypeCore.SHADE_UNSCALE:
-            // WORDSNET-18702 The analogue of FillType.Shade in VML is fill type 'gradient'.
+            // FIX 18702. The analogue of FillType.Shade in VML is fill type 'gradient'.
             case FillTypeCore.SHADE:
                 return "gradient";
             case FillTypeCore.PATTERN:

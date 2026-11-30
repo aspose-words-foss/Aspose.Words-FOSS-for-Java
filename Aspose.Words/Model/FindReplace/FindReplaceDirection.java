@@ -6,21 +6,21 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies direction for replace operations.
-/// </summary>
+/**
+ * Specifies direction for replace operations.
+ */
 public /*enum*/ final class FindReplaceDirection
 {
     private FindReplaceDirection(){}
     
-    /// <summary>
-    /// Matched items are replaced from first to last.
-    /// </summary>
+    /**
+     * Matched items are replaced from first to last.
+     */
     public static final int FORWARD = 0;
 
-    /// <summary>
-    /// Matched items are replaced from last back to first.
-    /// </summary>
+    /**
+     * Matched items are replaced from last back to first.
+     */
     public static final int BACKWARD = 1;
     
     /// <summary>

@@ -122,7 +122,7 @@ class NodeRange implements Iterable<Node>
 
             int startOffset = getStart().getOffset();
             result = run.splitBefore(startOffset);
-            // WORDSNET-8573 Reset the length cached in the DocumentPosition instance to prevent NodeRangePosition.IsEof failure.
+            // FIX Jira 8573: Reset the length cached in the DocumentPosition instance to prevent NodeRangePosition.IsEof failure.
             getStart().resetLength();
             getStart().moveNodeStart();
 
@@ -139,7 +139,7 @@ class NodeRange implements Iterable<Node>
         {
             Run run = (Run)getEnd().getNode();
             run.splitAfter(getEnd().getOffset());
-            // WORDSNET-8573 Reset the length cached in the DocumentPosition instance to prevent NodeRangePosition.IsEof failure.
+            // FIX Jira 8573: Reset the length cached in the DocumentPosition instance to prevent NodeRangePosition.IsEof failure.
             getEnd().resetLength();
             getEnd().moveNodeEnd();
         }

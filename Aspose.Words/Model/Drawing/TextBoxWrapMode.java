@@ -7,22 +7,22 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies how text wraps inside a shape.
-/// </summary>
+/**
+ * Specifies how text wraps inside a shape.
+ */
 public /*enum*/ final class TextBoxWrapMode
 {
     private TextBoxWrapMode(){}
     
-    /// <summary>
-    /// Text wraps inside a shape.
-    /// </summary>
+    /**
+     * Text wraps inside a shape.
+     */
     public static final int SQUARE = 0;
 // In MS Word I've only seen Square and None.
 //        ByPoints = 1,
-    /// <summary>
-    /// Text does not wrap inside a shape.
-    /// </summary>
+    /**
+     * Text does not wrap inside a shape.
+     */
     public static final int NONE = 2;
 //        TopBottom = 3,
 //        Through = 4

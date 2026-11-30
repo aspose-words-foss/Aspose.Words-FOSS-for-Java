@@ -6,38 +6,31 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the layout mode for a section allowing to define the document grid behavior.
-/// </summary>
+/**
+ * Specifies the layout mode for a section allowing to define the document grid behavior.
+ */
 public /*enum*/ final class SectionLayoutMode
 {
     private SectionLayoutMode(){}
     
-    /// <summary>
-    /// Specifies that no document grid shall be applied to the contents of the corresponding section in the document.
-    /// </summary>
+    /**
+     * Specifies that no document grid shall be applied to the contents of the corresponding section in the document.
+     */
     public static final int DEFAULT = 0;
 
-    /// <summary>
-    /// Specifies that the corresponding section shall have both the additional line pitch and character pitch
-    /// added to each line and character within it in order to maintain a specific number
-    /// of lines per page and characters per line.
-    /// Characters will not be automatically aligned with gridlines on typing.
-    /// </summary>
+    /**
+     * Specifies that the corresponding section shall have both the additional line pitch and character pitch added to each line and character within it in order to maintain a specific number of lines per page and characters per line. Characters will not be automatically aligned with gridlines on typing.
+     */
     public static final int GRID = 1;
 
-    /// <summary>
-    /// Specifies that the corresponding section shall have additional line pitch added to each line within it
-    /// in order to maintain the specified number of lines per page.
-    /// </summary>
+    /**
+     * Specifies that the corresponding section shall have additional line pitch added to each line within it in order to maintain the specified number of lines per page.
+     */
     public static final int LINE_GRID = 2;
 
-    /// <summary>
-    /// Specifies that the corresponding section shall have both the additional line pitch and character pitch
-    /// added to each line and character within it in order to maintain a specific number
-    /// of lines per page and characters per line. 
-    /// Characters will be automatically aligned with gridlines on typing.
-    /// </summary>
+    /**
+     * Specifies that the corresponding section shall have both the additional line pitch and character pitch added to each line and character within it in order to maintain a specific number of lines per page and characters per line. Characters will be automatically aligned with gridlines on typing.
+     */
     public static final int SNAP_TO_CHARS = 3;
     
     /// <summary>

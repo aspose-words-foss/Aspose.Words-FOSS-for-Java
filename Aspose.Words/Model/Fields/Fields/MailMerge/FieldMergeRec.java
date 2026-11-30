@@ -7,14 +7,24 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Implements the MERGEREC field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// At the moment the MERGEREC and MERGESEQ fields implement the same functionality because we don't know for sure
-/// how to skip records in Aspose.Words mail merge.
-/// </remarks>
+/**
+ * Implements the MERGEREC field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * At the moment the MERGEREC and MERGESEQ fields implement the same functionality because we don't know for sure how to skip records in Aspose.Words mail merge.
+ * </p>
+ */
 public class FieldMergeRec extends Field
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception

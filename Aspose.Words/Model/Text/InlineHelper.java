@@ -118,7 +118,7 @@ import com.aspose.Debug;
 
         if (paraStyle != null)
         {
-            // WORDSNET-5894 Use Normal style in case Character style is applied to paragraph.
+            // FIX 5894. Use Normal style in case Character style is applied to paragraph.
             if (paraStyle.getType() == StyleType.CHARACTER)
                 paraStyle = styles.getBySti(StyleIdentifier.NORMAL, false);
 
@@ -132,14 +132,14 @@ import com.aspose.Debug;
             paraStyle.expandRunPr(dstRunPr, paraFlags);
         }
 
-        // WORDSNET-6033 Paragraph style (part of linked style) assigned to run. Ignore such style.
+        // FIX 6033. Paragraph style (part of linked style) assigned to run. Ignore such style.
         if ((charStyle != null) && (charStyle.getType() != StyleType.PARAGRAPH))
         {
             boolean isIgnoreHyperlinkCharStyle = ((flags & RunPrExpandFlags.IGNORE_HYPERLINK_CHAR_STYLE) != 0);
             boolean isIgnoreCharStyle = (isIgnoreHyperlinkCharStyle && (charStyle.getStyleIdentifier() == StyleIdentifier.HYPERLINK));
             if (!isIgnoreCharStyle)
             {
-                // WORDSNET-25424 Expand style revised properties if requested.
+                // FIX 25424. Expand style revised properties if requested.
                 boolean isRevised = (flags & RunPrExpandFlags.REVISED) != 0;
                 charStyle.expandRunPr(dstRunPr, isRevised ? RunPrExpandFlags.REVISED : RunPrExpandFlags.NORMAL);
             }
@@ -151,7 +151,7 @@ import com.aspose.Debug;
                     (!dstRunPr.contains(FontAttr.SMALL_CAPS) && charStyle.getFont().getSmallCaps()))
                     dstRunPr.setAttr(FontAttr.ALL_CAPS, AttrBoolEx.TRUE);
 
-                // WORDSNET-24506 Font family of the Hyperlink style shouldn't be ignored
+                // FIX  WORDSNET-24506 Font family of the Hyperlink style shouldn't be ignored
                 for (int attribute : RunPr.FONT_NAME_ATTRIBUTES)
                 {
                     Object value = charStyle.getFontAttr(attribute, false);
@@ -210,7 +210,7 @@ import com.aspose.Debug;
         }
     }
 
-    // WORDSNET-23840
+    // FIX 23840.
     // It appears that MS Word has some illogical exception regarding attribute inheritance:
     // TextFill effect with solid color should not be inherited if the local color is specified (including auto value).
     // Local TextFill effect still overrides a local color.
@@ -235,7 +235,7 @@ import com.aspose.Debug;
             return null;
 
         // In order to get revised run properties we must use revised paragraph style for it.
-        // WORDSNET-24396 Handle also AfterChanges flag to get proper style while calculating positive difference.
+        // FIX 24396. Handle also AfterChanges flag to get proper style while calculating positive difference.
         /*RevisionsView*/int revisionsView = ((flags & RunPrExpandFlags.REVISED) != 0) ||
                                       ((flags & RunPrExpandFlags.AFTER_CHANGES) != 0)
             ? RevisionsView.FINAL
@@ -253,7 +253,7 @@ import com.aspose.Debug;
             return null;
 
         return (para.isInCell() &&
-               // WORDSNET-11447 IsInCell is true, but ParentTable is null when row or cell is cloned.
+               // WORDSNET-11447: IsInCell is true, but ParentTable is null when row or cell is cloned.
                (para.getParentTable() != null))
                 ? para.getParentTable().getStyle()
                 : null;
@@ -269,7 +269,7 @@ import com.aspose.Debug;
         // Try to find the value specified in the character style.
         Style charStyle = getCharacterStyle(inline, RunPrExpandFlags.NORMAL, false);
 
-        // WORDSNET-19994 Do not consider a character style whose type isn't equal to 'StyleType.Character'.
+        // FIX 19994. Do not consider a character style whose type isn't equal to 'StyleType.Character'.
         Object value = ((charStyle != null) && (charStyle.getType() == StyleType.CHARACTER))
             ? charStyle.getFontAttr(fontAttr, false)
             : null;
@@ -278,7 +278,7 @@ import com.aspose.Debug;
         {
             if (value instanceof AttrBoolEx)
             {
-                // WORDSNET-27952 Toggle attributes not resolved correctly when defined in Character style and Paragraph style.
+                // FIX 27952 - Toggle attributes not resolved correctly when defined in Character style and Paragraph style.
                 // DM This is a *partial* fix to resolve between toggle attributes in Character style and Paragraph style
                 // according to ECMA-376 17.7.3. Table styles are ignored.
                 value = resolveToggleAttribute(inline, fontAttr, (AttrBoolEx)value);
@@ -289,7 +289,7 @@ import com.aspose.Debug;
             // Next, get the value from the paragraph style.
             value = getAttrFromParagraphStyle(inline, fontAttr);
 
-            // WORDSNET-11068 After all get value from table style.
+            // FIX 11068. After all get value from table style.
             if ((value == null) && isInTable(inline))
                 value = getAttrFromTableStyle(inline, fontAttr);
         }

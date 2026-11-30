@@ -9,23 +9,29 @@ import java.util.ArrayList;
 import com.aspose.ms.System.Collections.msArrayList;
 
 
-/// <summary>
-/// Builds a complex field argument consisting of fields, nodes, and plain text.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
+/**
+ * Builds a complex field argument consisting of fields, nodes, and plain text.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class FieldArgumentBuilder implements IFieldBuildingBlock
 {
-    /// <summary>
-    /// Initializes an instance of the <see cref="FieldArgumentBuilder"/> class.
-    /// </summary>
+    /**
+     * Initializes an instance of the {@link com.aspose.words.FieldArgumentBuilder} class.
+     */
     public FieldArgumentBuilder()
     {
         mBuildingBlocks = new ArrayList<IFieldBuildingBlock>();
     }
 
-    /// <summary>
-    /// Adds a plain text to the argument.
-    /// </summary>
+    /**
+     * Adds a plain text to the argument.
+     */
     public FieldArgumentBuilder addText(String text)
     {
         msArrayList.add(mBuildingBlocks, new TextFieldBuildingBlock(text));
@@ -33,12 +39,17 @@ public class FieldArgumentBuilder implements IFieldBuildingBlock
         return this;
     }
 
-    /// <summary>
-    /// Adds a node to the argument.
-    /// </summary>
-    /// <remarks>
-    /// Only text level nodes are supported at the moment.
-    /// </remarks>
+    /**
+     * Adds a node to the argument.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Only text level nodes are supported at the moment.
+     * </p>
+     */
     public FieldArgumentBuilder addNode(Inline node)
     {
         msArrayList.add(mBuildingBlocks, new NodeFieldBuildingBlock(node));
@@ -46,9 +57,9 @@ public class FieldArgumentBuilder implements IFieldBuildingBlock
         return this;
     }
 
-    /// <summary>
-    /// Adds a field represented by a <see cref="FieldBuilder"/> to the argument.
-    /// </summary>
+    /**
+     * Adds a field represented by a {@link com.aspose.words.FieldBuilder} to the argument.
+     */
     public FieldArgumentBuilder addField(FieldBuilder fieldBuilder)
     {
         msArrayList.add(mBuildingBlocks, fieldBuilder);
@@ -56,6 +67,10 @@ public class FieldArgumentBuilder implements IFieldBuildingBlock
         return this;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFieldBuildingBlock.*/buildBlock(DocumentBuilder documentBuilder) throws Exception
     {

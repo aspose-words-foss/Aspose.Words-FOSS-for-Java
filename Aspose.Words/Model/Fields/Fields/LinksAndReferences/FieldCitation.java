@@ -19,19 +19,30 @@ import com.aspose.NullableBool;
 import com.aspose.NullableBoolUtil;
 import com.aspose.StringUtil;
 import com.aspose.HashSetGeneric;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 import java.util.Map;
 import com.aspose.words.ref.Ref;
 
 
-/// <summary>
-/// Implements the CITATION field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Inserts the contents of the <b>Source</b> element with a specified <b>Tag</b> element using a bibliographic style.
-/// </remarks>
+/**
+ * Implements the CITATION field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Inserts the contents of the <b>Source</b> element with a specified <b>Tag</b> element using a bibliographic style.
+ * </p>
+ */
 public class FieldCitation extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -297,8 +308,8 @@ public class FieldCitation extends Field implements IFieldCodeTokenInfoProvider
 
     private static ISetGeneric<String> findNonUniqueLastNames(Iterable<Source> sources)
     {
-        HashMap<String, HashSetGeneric<Person>> allLastNames =
-            new HashMap<String, HashSetGeneric<Person>>();
+        LinkedHashMap<String, HashSetGeneric<Person>> allLastNames =
+            new LinkedHashMap<String, HashSetGeneric<Person>>();
 
         for (Source source : sources)
         {
@@ -370,67 +381,140 @@ public class FieldCitation extends Field implements IFieldCodeTokenInfoProvider
             .buildXml();
     }
 
-    /// <summary>
-    /// Gets or sets a value that matches the <b>Tag</b> element's value of the source to insert.
-    /// </summary>
+    /**
+     * Gets a value that matches the <b>Tag</b> element's value of the source to insert.
+     *
+     * @return A value that matches the <b>Tag</b> element's value of the source to insert.
+     */
     public String getSourceTag() { return getFieldCodeCache().getArgumentAsString(SOURCE_TAG_ARGUMENT_INDEX); }
+    /**
+     * Sets a value that matches the <b>Tag</b> element's value of the source to insert.
+     *
+     * @param value A value that matches the <b>Tag</b> element's value of the source to insert.
+     */
     public void setSourceTag(String value) throws Exception { getFieldCodeCache().setArgument(SOURCE_TAG_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets the language ID that is used in conjunction with the specified bibliographic style to format the citation
-    /// in the document.
-    /// </summary>
+    /**
+     * Gets the language ID that is used in conjunction with the specified bibliographic style to format the citation in the document.
+     *
+     * @return The language ID that is used in conjunction with the specified bibliographic style to format the citation in the document.
+     */
     public String getFormatLanguageId() { return getFieldCodeCache().getSwitchArgumentAsString(FORMAT_LANGUAGE_ID_SWITCH); }
+    /**
+     * Sets the language ID that is used in conjunction with the specified bibliographic style to format the citation in the document.
+     *
+     * @param value The language ID that is used in conjunction with the specified bibliographic style to format the citation in the document.
+     */
     public void setFormatLanguageId(String value) throws Exception { getFieldCodeCache().setSwitch(FORMAT_LANGUAGE_ID_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a prefix that is prepended to the citation.
-    /// </summary>
+    /**
+     * Gets a prefix that is prepended to the citation.
+     *
+     * @return A prefix that is prepended to the citation.
+     */
     public String getPrefix() { return getFieldCodeCache().getSwitchArgumentAsString(PREFIX_SWITCH); }
+    /**
+     * Sets a prefix that is prepended to the citation.
+     *
+     * @param value A prefix that is prepended to the citation.
+     */
     public void setPrefix(String value) throws Exception { getFieldCodeCache().setSwitch(PREFIX_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a suffix that is appended to the citation.
-    /// </summary>
+    /**
+     * Gets a suffix that is appended to the citation.
+     *
+     * @return A suffix that is appended to the citation.
+     */
     public String getSuffix() { return getFieldCodeCache().getSwitchArgumentAsString(SUFFIX_SWITCH); }
+    /**
+     * Sets a suffix that is appended to the citation.
+     *
+     * @param value A suffix that is appended to the citation.
+     */
     public void setSuffix(String value) throws Exception { getFieldCodeCache().setSwitch(SUFFIX_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether the author information is suppressed from the citation.
-    /// </summary>
+    /**
+     * Gets whether the author information is suppressed from the citation.
+     *
+     * @return Whether the author information is suppressed from the citation.
+     */
     public boolean getSuppressAuthor() { return getFieldCodeCache().hasSwitch(SUPPRESS_AUTHOR_SWITCH); }
+    /**
+     * Sets whether the author information is suppressed from the citation.
+     *
+     * @param value Whether the author information is suppressed from the citation.
+     */
     public void setSuppressAuthor(boolean value) throws Exception { getFieldCodeCache().setSwitch(SUPPRESS_AUTHOR_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether the title information is suppressed from the citation.
-    /// </summary>
+    /**
+     * Gets whether the title information is suppressed from the citation.
+     *
+     * @return Whether the title information is suppressed from the citation.
+     */
     public boolean getSuppressTitle() { return getFieldCodeCache().hasSwitch(SUPPRESS_TITLE_SWITCH); }
+    /**
+     * Sets whether the title information is suppressed from the citation.
+     *
+     * @param value Whether the title information is suppressed from the citation.
+     */
     public void setSuppressTitle(boolean value) throws Exception { getFieldCodeCache().setSwitch(SUPPRESS_TITLE_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether the year information is suppressed from the citation.
-    /// </summary>
+    /**
+     * Gets whether the year information is suppressed from the citation.
+     *
+     * @return Whether the year information is suppressed from the citation.
+     */
     public boolean getSuppressYear() { return getFieldCodeCache().hasSwitch(SUPPRESS_YEAR_SWITCH); }
+    /**
+     * Sets whether the year information is suppressed from the citation.
+     *
+     * @param value Whether the year information is suppressed from the citation.
+     */
     public void setSuppressYear(boolean value) throws Exception { getFieldCodeCache().setSwitch(SUPPRESS_YEAR_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a page number associated with the citation.
-    /// </summary>
+    /**
+     * Gets a page number associated with the citation.
+     *
+     * @return A page number associated with the citation.
+     */
     public String getPageNumber() { return getFieldCodeCache().getSwitchArgumentAsString(PAGE_NUMBER_SWITCH); }
+    /**
+     * Sets a page number associated with the citation.
+     *
+     * @param value A page number associated with the citation.
+     */
     public void setPageNumber(String value) throws Exception { getFieldCodeCache().setSwitch(PAGE_NUMBER_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a volume number associated with the citation.
-    /// </summary>
+    /**
+     * Gets a volume number associated with the citation.
+     *
+     * @return A volume number associated with the citation.
+     */
     public String getVolumeNumber() { return getFieldCodeCache().getSwitchArgumentAsString(VOLUME_NUMBER_SWITCH); }
+    /**
+     * Sets a volume number associated with the citation.
+     *
+     * @param value A volume number associated with the citation.
+     */
     public void setVolumeNumber(String value) throws Exception { getFieldCodeCache().setSwitch(VOLUME_NUMBER_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets a value that matches the <b>Tag</b> element's value of another source to be included in the citation.
-    /// </summary>
+    /**
+     * Gets a value that matches the <b>Tag</b> element's value of another source to be included in the citation.
+     *
+     * @return A value that matches the <b>Tag</b> element's value of another source to be included in the citation.
+     */
     public String getAnotherSourceTag() { return getFieldCodeCache().getSwitchArgumentAsString(ANOTHER_SOURCE_TAG_SWITCH); }
+    /**
+     * Sets a value that matches the <b>Tag</b> element's value of another source to be included in the citation.
+     *
+     * @param value A value that matches the <b>Tag</b> element's value of another source to be included in the citation.
+     */
     public void setAnotherSourceTag(String value) throws Exception { getFieldCodeCache().setSwitch(ANOTHER_SOURCE_TAG_SWITCH, value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

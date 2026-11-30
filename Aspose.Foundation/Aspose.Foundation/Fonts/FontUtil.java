@@ -12,7 +12,7 @@ import com.aspose.ms.System.Text.Encoding;
 import com.aspose.ms.System.Drawing.FontStyle;
 import com.aspose.ms.System.msArray;
 import com.aspose.ms.System.IO.Stream;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.Collections.msDictionary;
 
 
@@ -51,7 +51,7 @@ public /*static*/ class FontUtil
     /// </summary>
     public static boolean isSymbolic(String fontName)
     {
-        // WORDSNET-20983 Despite 'Segoe UI Symbol' font contains 'Symbol' in its name,
+        // FIX 20983. Despite 'Segoe UI Symbol' font contains 'Symbol' in its name,
         // Word does not consider it as a symbolic font.
         // WORDSNET-26687 Similar issue with 'Noto Sans Symbols' font.
         if (msString.equals(fontName, "Segoe UI Symbol", StringComparison.ORDINAL_IGNORE_CASE))
@@ -446,7 +446,7 @@ public /*static*/ class FontUtil
     /// <summary>
     /// The fonts' offset factors used for position of subscript glyphs.
     /// </summary>
-    private static HashMap<String, Float> gFontSubscriptOffsetFactors;
+    private static LinkedHashMap<String, Float> gFontSubscriptOffsetFactors;
 
     /// <summary>
     /// Default offset factor used to position subscript glyphs.
@@ -487,7 +487,7 @@ public /*static*/ class FontUtil
             {
                 if (gFontSubscriptOffsetFactors == null)
                 {
-                    gFontSubscriptOffsetFactors = new HashMap<String, Float>();
+                    gFontSubscriptOffsetFactors = new LinkedHashMap<String, Float>();
                     msDictionary.add(gFontSubscriptOffsetFactors, "Arial", 0.07f);
                     msDictionary.add(gFontSubscriptOffsetFactors, "Courier New", 0.105f);
                     msDictionary.add(gFontSubscriptOffsetFactors, "SimSun", 0.065f);

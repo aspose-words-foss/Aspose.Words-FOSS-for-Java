@@ -85,7 +85,7 @@ abstract class Cmap extends TTTable
             return new CmapUcs2(subtable.getCharMap(), subtable.getLanguage(), record.getPlatformId(), record.getEncodingId());
         }
 
-        // WORDSNET-6283 Mac fonts in most cases contains encoding records for Mac and Unicode platforms.
+        // FIX 6283: Mac fonts in most cases contains encoding records for Mac and Unicode platforms.
         // Mac platform uses specific encodings which should be translated to Unicode. For example MacRomanEncoding.
         // Don't use it for now. Try to use Unicode platform.
         // kvk: Unicode encoding id = 1 should have special treatment for some Unicode ranges. Ignore it for now.
@@ -98,7 +98,7 @@ abstract class Cmap extends TTTable
             return new CmapUcs2(subtable.getCharMap(), subtable.getLanguage(), PLATFORM_ID_MICROSOFT, MICROSOFT_ENCODING_ID_UNICODE_UCS_2);
         }
 
-        // WORDSNET-12916 Customer is using fonts (probably obsolete) with only format 2 cmap and PRC encoding.
+        // FIX 12916: Customer is using fonts (probably obsolete) with only format 2 cmap and PRC encoding.
         record = tryGetEncodingRecord(encodingRecords, PLATFORM_ID_MICROSOFT, 2);
         if (record != null)
         {

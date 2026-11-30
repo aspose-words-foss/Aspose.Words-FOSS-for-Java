@@ -6,21 +6,21 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Allows to specify whether to work with the original or revised version of a document.
-/// </summary>
+/**
+ * Allows to specify whether to work with the original or revised version of a document.
+ */
 public /*enum*/ final class RevisionsView
 {
     private RevisionsView(){}
     
-    /// <summary>
-    /// Specifies original version of a document.
-    /// </summary>
+    /**
+     * Specifies original version of a document.
+     */
     public static final int ORIGINAL = 0;
 
-    /// <summary>
-    /// Specifies revised version of a document.
-    /// </summary>
+    /**
+     * Specifies revised version of a document.
+     */
     public static final int FINAL = 1;
     
     /// <summary>

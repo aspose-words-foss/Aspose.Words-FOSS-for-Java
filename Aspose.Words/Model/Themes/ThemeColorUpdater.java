@@ -104,7 +104,7 @@ class ThemeColorUpdater
             OfficeColor.resolve(themeColor, runPr.get(FontAttr.THEME_TINT), runPr.get(FontAttr.THEME_SHADE), theme);
 
         // Don't want to update colors too often so let some threshold.
-        // WORDSNET-16424 Do not update color when resolved color is empty.
+        // FIX 16424. Do not update color when resolved color is empty.
         if ((newColor != null) && (!newColor.isEmpty()) && (maxComponentDelta(runPr.getColor(), newColor) > 3))
             runPr.setColor(newColor);
     }

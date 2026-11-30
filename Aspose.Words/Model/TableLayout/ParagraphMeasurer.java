@@ -75,7 +75,7 @@ class ParagraphMeasurer
             case NodeType.RUN:
             {
                 Run run = (Run)node;
-                // WORDSJAVA-862/864: Fetch font only once per Run and pass it to
+                // FIX WORDSJAVA-862/864: Fetch font only once per Run and pass it to
                 // all child method calls. Fetching font and it's attributes is very expensive
                 // operation: this fix raised performance up to 2 times on IBM performance tests.
                 DrFont font = getDrawingFont(run.getFont(), run.fetchDocumentOrGlossaryMain());
@@ -89,7 +89,7 @@ class ParagraphMeasurer
             {
                 ShapeBase shape = (ShapeBase)node;
 
-                // WORDSNET-16273 Take in attention shapes with "Square" wrap type.
+                // FIX 16273 - Take in attention shapes with "Square" wrap type.
                 if (shape.isInline() || ((shape.getWrapType() == WrapType.SQUARE) && (shape.getWrapSide() == WrapSide.BOTH)))
                 {
                     width.setMin(Math.max(width.getMin(), shape.getWidth()));

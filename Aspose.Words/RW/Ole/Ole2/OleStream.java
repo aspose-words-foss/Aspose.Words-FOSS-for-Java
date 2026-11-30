@@ -116,7 +116,7 @@ class OleStream extends Ole2StreamBase
             MonikerBase moniker;
             if (UriUtil.isHrefWithScheme(mPath))
             {
-                // WORDSNET-16067 If link to URI resources, MS Word inserts UrlMoniker
+                // FIX 16067. If link to URI resources, MS Word inserts UrlMoniker
                 moniker = new UrlMoniker(mPath);
             }
             else

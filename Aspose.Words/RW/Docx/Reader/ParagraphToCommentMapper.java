@@ -7,7 +7,7 @@ package com.aspose.words;
 
 import com.aspose.HashSetGeneric;
 import com.aspose.IntToObjDictionary;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import com.aspose.ms.System.Collections.msDictionary;
 import com.aspose.RandomUtil;
@@ -26,7 +26,7 @@ class ParagraphToCommentMapper
         mDurableIdsUsedInComments = new HashSetGeneric<Integer>();
         mParaIdsUsedInComments = new HashSetGeneric<Integer>();
         mParaIdToCommentEx = new IntToObjDictionary<CommentEx>();
-        mParaIdToCommentExtensible = new HashMap<Integer, CommentExtensible>();
+        mParaIdToCommentExtensible = new LinkedHashMap<Integer, CommentExtensible>();
         mParaIdToParagraphMap = new IntToObjDictionary<Paragraph>();
     }
 
@@ -133,7 +133,7 @@ class ParagraphToCommentMapper
     /// </summary>
     void mapParaIdAndParentParaId(int paraId, int paraIdParent, boolean done)
     {
-        // WORDSNET-24514 Use last "CommentEx" occurrence from the sequence.
+        // FIX 24514. Use last "CommentEx" occurrence from the sequence.
         getParaIdToCommentEx().set(paraId, new CommentEx(paraIdParent, done));
     }
 
@@ -216,9 +216,9 @@ class ParagraphToCommentMapper
     /// <summary>
     /// Maps ParaId to <see cref="CommentExtensible"/> object which stores additional comment information.
     /// </summary>
-    private HashMap<Integer, CommentExtensible> getParaIdToCommentExtensible() { return mParaIdToCommentExtensible; };
+    private LinkedHashMap<Integer, CommentExtensible> getParaIdToCommentExtensible() { return mParaIdToCommentExtensible; };
 
-    private HashMap<Integer, CommentExtensible> mParaIdToCommentExtensible;
+    private LinkedHashMap<Integer, CommentExtensible> mParaIdToCommentExtensible;
 
     /// <summary>
     /// Maps ParaId to Paragraph node.

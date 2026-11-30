@@ -6,41 +6,41 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Dml text effect for text runs.
-/// </summary>
+/**
+ * Dml text effect for text runs.
+ */
 public /*enum*/ final class TextDmlEffect
 {
     private TextDmlEffect(){}
     
-    /// <summary>
-    /// Glow effect, in which a color blurred outline is added outside the edges of the object.
-    /// </summary>
+    /**
+     * Glow effect, in which a color blurred outline is added outside the edges of the object.
+     */
     public static final int GLOW = 0;
 
-    /// <summary>
-    /// Fill overlay effect.
-    /// </summary>
+    /**
+     * Fill overlay effect.
+     */
     public static final int FILL = 1;
 
-    /// <summary>
-    /// Shadow effect.
-    /// </summary>
+    /**
+     * Shadow effect.
+     */
     public static final int SHADOW = 2;
 
-    /// <summary>
-    /// Outline effect.
-    /// </summary>
+    /**
+     * Outline effect.
+     */
     public static final int OUTLINE = 3;
 
-    /// <summary>
-    /// 3D effect.
-    /// </summary>
+    /**
+     * 3D effect.
+     */
     public static final int EFFECT_3_D = 4;
 
-    /// <summary>
-    /// Reflection effect.
-    /// </summary>
+    /**
+     * Reflection effect.
+     */
     public static final int REFLECTION = 5;
     
     /// <summary>

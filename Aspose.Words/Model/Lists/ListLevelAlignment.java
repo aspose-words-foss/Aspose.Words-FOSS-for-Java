@@ -7,27 +7,34 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies alignment for the list number or bullet.
-/// </summary>
-/// <remarks>
-/// <p>Used as a value for the <see cref="ListLevel.Alignment"/> property.</p>
-/// </remarks>
+/**
+ * Specifies alignment for the list number or bullet.
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Used as a value for the {@link com.aspose.words.ListLevel#getAlignment()} / {@link com.aspose.words.ListLevel#setAlignment(int)} property.
+ * </p>
+ * </p>
+ */
 public /*enum*/ final class ListLevelAlignment
 {
     private ListLevelAlignment(){}
     
-    /// <summary>
-    /// The list label is aligned to the left of the number position.
-    /// </summary>
+    /**
+     * The list label is aligned to the left of the number position.
+     */
     public static final int LEFT = 0;
-    /// <summary>
-    /// The list label is centered at the number position.
-    /// </summary>
+    /**
+     * The list label is centered at the number position.
+     */
     public static final int CENTER = 1;
-    /// <summary>
-    /// This list label is aligned to the right of the number position.
-    /// </summary>
+    /**
+     * This list label is aligned to the right of the number position.
+     */
     public static final int RIGHT = 2;
     
     /// <summary>

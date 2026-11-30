@@ -8,10 +8,16 @@ package com.aspose.words;
 import java.awt.Color;
 
 
-/// <summary>
-/// Represents shadow formatting for an object.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-graphic-elements/">Working with Graphic Elements</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents shadow formatting for an object.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-graphic-elements/">
+ * Working with Graphic Elements
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ShadowFormat
 {
     /// <summary>
@@ -22,50 +28,87 @@ public class ShadowFormat
         mParent = parent;
     }
 
-    /// <summary>
-    /// Clears shadow format.
-    /// </summary>
+    /**
+     * Clears shadow format.
+     */
     public void clear()
     {
         mParent.removeShadow();
     }
 
-    /// <summary>
-    /// Gets or sets the specified <see cref="ShadowType"/> for ShadowFormat.
-    /// </summary>
-    /// <remarks>
-    /// Setting a new shadow type will reset Color and Transparency values to their default ones.
-    /// Therefore, it makes sense to first set the desired shadow type and only then Color and Transparency values.
-    /// </remarks>
+    /**
+     * Gets the specified {@link com.aspose.words.ShadowType} for ShadowFormat.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Setting a new shadow type will reset Color and Transparency values to their default ones. Therefore, it makes sense to first set the desired shadow type and only then Color and Transparency values.
+     * </p>
+     *
+     * @return The specified {@link com.aspose.words.ShadowType} for ShadowFormat. The returned value is one of {@link com.aspose.words.ShadowType} constants.
+     */
     public /*ShadowType*/int getType() { return mParent.getShadowType(); }
+    /**
+     * Sets the specified {@link com.aspose.words.ShadowType} for ShadowFormat.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Setting a new shadow type will reset Color and Transparency values to their default ones. Therefore, it makes sense to first set the desired shadow type and only then Color and Transparency values.
+     * </p>
+     *
+     * @param value The specified {@link com.aspose.words.ShadowType} for ShadowFormat. The value must be one of {@link com.aspose.words.ShadowType} constants.
+     */
     public void setType(/*ShadowType*/int value)
     {
         if (mParent.getShadowType() != value )
             mParent.setShadowType(value);
     }
 
-    /// <summary>
-    /// Returns <c>true</c> if the formatting applied to this instance is visible.
-    /// </summary>
-    /// <remarks>
-    /// Unlike <see cref="Clear()"/>, assigning <c>false</c> to Visible does not clear the formatting,
-    /// it only hides the shape effect.
-    /// </remarks>
+    /**
+     * Returns {@code true} if the formatting applied to this instance is visible.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Unlike {@link com.aspose.words.ShadowFormat#clear()}, assigning {@code false} to Visible does not clear the formatting, it only hides the shape effect.
+     * </p>
+     *
+     * @return {@code true} if the formatting applied to this instance is visible.
+     */
     public boolean getVisible() { return mParent.getVisible(); }
     void setVisible(boolean value) { throw new UnsupportedOperationException(); }
 
-    /// <summary>
-    /// Gets or sets a <see cref="System.Drawing.Color"/> object that represents the color for the shadow.
-    /// The default value is <see cref="System.Drawing.Color.Black"/>.
-    /// </summary>
+    /**
+     * Gets a {@link java.awt.Color} object that represents the color for the shadow. The default value is {@link java.awt.Color#getBlack()}.
+     *
+     * @return A {@link java.awt.Color} object that represents the color for the shadow.
+     */
     public Color getColor() { return mParent.getShadowColors(); }
+    /**
+     * Sets a {@link java.awt.Color} object that represents the color for the shadow. The default value is {@link java.awt.Color#getBlack()}.
+     *
+     * @param value A {@link java.awt.Color} object that represents the color for the shadow.
+     */
     public void setColor(Color value) { mParent.setShadowColors(value); }
 
-    /// <summary>
-    /// Gets or sets the degree of transparency for the shadow effect as a value between 0.0 (opaque) and 1.0 (clear).
-    /// The default value is 0.0.
-    /// </summary>
+    /**
+     * Gets the degree of transparency for the shadow effect as a value between 0.0 (opaque) and 1.0 (clear). The default value is 0.0.
+     *
+     * @return The degree of transparency for the shadow effect as a value between 0.0 (opaque) and 1.0 (clear).
+     */
     public double getTransparency() { return mParent.getShadowTransparency(); }
+    /**
+     * Sets the degree of transparency for the shadow effect as a value between 0.0 (opaque) and 1.0 (clear). The default value is 0.0.
+     *
+     * @param value The degree of transparency for the shadow effect as a value between 0.0 (opaque) and 1.0 (clear).
+     */
     public void setTransparency(double value) { mParent.setShadowTransparency(value); }
 
     /// <summary>

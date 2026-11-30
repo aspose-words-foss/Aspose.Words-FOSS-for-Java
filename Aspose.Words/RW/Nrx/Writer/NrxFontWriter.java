@@ -26,7 +26,7 @@ import com.aspose.ms.System.StringComparison;
 
         if (StringUtil.hasChars(fontInfo.getAltName()))
         {
-            // WORDSNET-19341 On Linux String.IndexOf() works slightly different and returns zero 
+            // Fix WORDSNET-19341 On Linux String.IndexOf() works slightly different and returns zero 
             // instead of negative value (like on Windows), use String.Contains() instead of IndexOf() 
             // to make it works on both Linux and Windows the same way.
             String altName = fontInfo.getAltName();

@@ -6,9 +6,9 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Enumerates available types of a web extension store.
-/// </summary>
+/**
+ * Enumerates available types of a web extension store.
+ */
 public /*enum*/ final class WebExtensionStoreType
 {
     private WebExtensionStoreType(){}
@@ -17,33 +17,33 @@ public /*enum*/ final class WebExtensionStoreType
     /// Specifies that the store type is SharePoint corporate catalog.
     /// </summary>
     public static final int SP_CATALOG = 0;
-    /// <summary>
-    /// Specifies that the store type is Office.com.
-    /// </summary>
+    /**
+     * Specifies that the store type is Office.com.
+     */
     public static final int OMEX = 1;
     /// <summary>
     /// Specifies that the store type is a SharePoint web application.
     /// </summary>
     public static final int SP_APP = 2;
-    /// <summary>
-    /// Specifies that the store type is an Exchange server.
-    /// </summary>
+    /**
+     * Specifies that the store type is an Exchange server.
+     */
     public static final int EXCHANGE = 3;
-    /// <summary>
-    /// Specifies that the store type is a file system share.
-    /// </summary>
+    /**
+     * Specifies that the store type is a file system share.
+     */
     public static final int FILE_SYSTEM = 4;
-    /// <summary>
-    /// Specifies that the store type is the system registry.
-    /// </summary>
+    /**
+     * Specifies that the store type is the system registry.
+     */
     public static final int REGISTRY = 5;
-    /// <summary>
-    /// Specifies that the store type is Centralized Deployment via Exchange.
-    /// </summary>
+    /**
+     * Specifies that the store type is Centralized Deployment via Exchange.
+     */
     public static final int EX_CATALOG = 6;
-    /// <summary>
-    /// Default value.
-    /// </summary>
+    /**
+     * Default value.
+     */
     public static final int DEFAULT = SP_CATALOG; // Default value according to spec (MS-OWEXML).
 
     

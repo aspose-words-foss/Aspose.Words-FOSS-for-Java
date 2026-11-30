@@ -121,7 +121,7 @@ final class NodeRangeFieldCodeTokenizer implements IFieldCodeTokenizer, IDisposa
     	/*JAVA-added try/catch to wrap a checked exception into unchecked one*/
     	try
     	{
-        	// WORDSNET-6971 Don't exit on grandchild fields.
+        	// FIX 6971 Don't exit on grandchild fields.
         	if (isBeyondChildField() &&
             	(getCurrentToken() == FieldCodeToken.CHILD_FIELD_SEPARATOR) &&
             	(getCurrentNode().getNodeType() == NodeType.FIELD_END))
@@ -132,7 +132,7 @@ final class NodeRangeFieldCodeTokenizer implements IFieldCodeTokenizer, IDisposa
             	return true;
         	}
 
-        	// WORDSNET-13861 Tables are required to be enclosed in double quotes when used as IF arguments.
+        	// FIX 13861 Tables are required to be enclosed in double quotes when used as IF arguments.
         	// However, do not allow crash when encountering one.
         	Node unquotedTable = (getCurrentNode() != null) && (getCurrentNode().getNodeType() == NodeType.TABLE) && !isInDoubleQuotes()
             	? getCurrentNode()
@@ -187,7 +187,7 @@ final class NodeRangeFieldCodeTokenizer implements IFieldCodeTokenizer, IDisposa
     /// </summary>
     private boolean setTokenFromNode(Node unquotedTable) throws Exception
     {
-        // WORDSNET-20330 Don't set token from current node if it's child of unquoted table, but extract nested fields.
+        // FIX 20330 - Don't set token from current node if it's child of unquoted table, but extract nested fields.
         boolean isChildOfUnquotedTable = (unquotedTable != null) && getCurrentNode().isAncestorNode(unquotedTable);
 
         if (getCurrentNode() instanceof FieldChar)
@@ -212,7 +212,7 @@ final class NodeRangeFieldCodeTokenizer implements IFieldCodeTokenizer, IDisposa
                 mChildFieldNestingLevel++;
                 mFieldStarts.push((FieldStart)getCurrentNode());
 
-                // WORDSNET-6971 Don't exit on grandchild fields.
+                // FIX 6971 Don't exit on grandchild fields.
                 if (isInTopLevelChildField())
                 {
                     mTopLevelChildFieldStart = getCurrentNode();
@@ -240,7 +240,7 @@ final class NodeRangeFieldCodeTokenizer implements IFieldCodeTokenizer, IDisposa
 
                 mLockCount--;
 
-                // WORDSNET-6971 Don't exit on grandchild fields.
+                // FIX 6971 Don't exit on grandchild fields.
                 if (isInTopLevelChildField())
                 {
                     setCurrentToken(FieldCodeToken.CHILD_FIELD_SEPARATOR);
@@ -276,7 +276,7 @@ final class NodeRangeFieldCodeTokenizer implements IFieldCodeTokenizer, IDisposa
                     mLockCount--;
                 }
 
-                // WORDSNET-6971 Don't exit on grandchild fields.
+                // FIX 6971 Don't exit on grandchild fields.
                 if (isBeyondChildField())
                 {
                     // If a field result is forced to be empty then corresponding field separator token was not returned.

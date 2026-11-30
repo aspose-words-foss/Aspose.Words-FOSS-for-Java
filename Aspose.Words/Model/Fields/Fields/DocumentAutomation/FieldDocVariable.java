@@ -10,10 +10,16 @@ import com.aspose.ms.System.msString;
 import java.util.Map;
 
 
-/// <summary>
-/// Implements DOCVARIABLE field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
+/**
+ * Implements DOCVARIABLE field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class FieldDocVariable extends Field
 {
     /*override*/ FieldUpdateAction updateCore()
@@ -26,7 +32,7 @@ public class FieldDocVariable extends Field
 
         if (msString.isNullOrEmpty(result))
         {
-            // WORDSNET-18909 Insert error message if variable is empty or not found
+            // WORDSNET-18909: Insert error message if variable is empty or not found
             // and there is any not empty variable.
             if (isAnyNotEmpty(doc.getVariables()))
                 return new FieldUpdateActionInsertErrorMessage(this, "Error! No document variable supplied.");
@@ -51,10 +57,17 @@ public class FieldDocVariable extends Field
         return false;
     }
 
-    /// <summary>
-    /// Gets or sets the name of the document variable to retrieve.
-    /// </summary>
+    /**
+     * Gets the name of the document variable to retrieve.
+     *
+     * @return The name of the document variable to retrieve.
+     */
     public String getVariableName() { return getFieldCodeCache().getArgumentAsString(VARIABLE_NAME_ARGUMENT_INDEX); }
+    /**
+     * Sets the name of the document variable to retrieve.
+     *
+     * @param value The name of the document variable to retrieve.
+     */
     public void setVariableName(String value) throws Exception { getFieldCodeCache().setArgument(VARIABLE_NAME_ARGUMENT_INDEX, value); }
 
     private static final int VARIABLE_NAME_ARGUMENT_INDEX = 0;

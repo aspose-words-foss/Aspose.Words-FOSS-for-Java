@@ -378,7 +378,7 @@ import com.aspose.Debug;
 
         builder.startElement("wp:docPr");
         builder.writeAttribute("id", shapePr.ShapeId, ShapePr.SHAPE_ID_DEFAULT);
-        // WORDSNET-21316 We must always write the name attribute. This is the method that always writes a string attribute.
+        // FIX 21316 We must always write the name attribute. This is the method that always writes a string attribute.
         builder.writeAttributeString("name", (shapePr.ShapeName != null) ? (String)shapePr.ShapeName : ShapePr.SHAPE_NAME_DEFAULT);
         builder.writeAttribute("descr", shapePr.ShapeDescription);
         builder.writeAttribute("title", shapePr.ShapeTitle);

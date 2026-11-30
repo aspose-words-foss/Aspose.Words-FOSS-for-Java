@@ -12,11 +12,18 @@ import com.aspose.FormatterPal;
 import com.aspose.ArrayUtil;
 
 
-/// <summary>
-/// Represents a custom or built-in document property.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/work-with-document-properties/">Work with Document Properties</a> documentation article.</para>
-/// </summary>
-/// <seealso cref="DocumentPropertyCollection"/>
+/**
+ * Represents a custom or built-in document property.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/work-with-document-properties/">
+ * Work with Document Properties
+ * </a>
+ *  documentation article.
+ * </p>
+ *
+ * @see com.aspose.words.DocumentPropertyCollection
+ */
 public class DocumentProperty implements Cloneable
 {
     DocumentProperty(String name, Object value)
@@ -27,20 +34,38 @@ public class DocumentProperty implements Cloneable
         this.setValue(value);
     }
 
-    /// <summary>
-    /// Returns the name of the property.
-    /// </summary>
-    /// <remarks>
-    /// <para>Cannot be <c>null</c> and cannot be an empty string.</para>
-    /// </remarks>
+    /**
+     * Returns the name of the property.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null} and cannot be an empty string.
+     * </p>
+     * </p>
+     *
+     * @return The name of the property.
+     */
     public String getName() { return mName; }
 
-    /// <summary>
-    /// Gets or sets the value of the property.
-    /// </summary>
-    /// <remarks>
-    /// <para>Cannot be <c>null</c>.</para>
-    /// </remarks>
+    /**
+     * Gets the value of the property.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * </p>
+     *
+     * @return The value of the property.
+     */
     public Object getValue()
     {
         Object value = getValueInternal();
@@ -54,7 +79,7 @@ public class DocumentProperty implements Cloneable
             for (int i = 0; i < ((String) value).length(); i++) // spare parenthesis for java autoporting
             { // spare parenthesis for java autoporting
             	char ch = ((String) value).charAt(i);
-                // WORDSNET-12511 Word replaces characters below 0x09 with its HEX representation while displays it in UI.
+                // FIX 12511. Word replaces characters below 0x09 with its HEX representation while displays it in UI.
                 if (ch <= 0x08)
                     msStringBuilder.appendFormat(sb, "_x{0:X4}_", (int)ch);
                 else
@@ -66,6 +91,21 @@ public class DocumentProperty implements Cloneable
 
         return value;
     }
+    /**
+     * Sets the value of the property.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Cannot be {@code null}.
+     * </p>
+     * </p>
+     *
+     * @param value The value of the property.
+     */
     public void setValue(Object value)
     {
         if (value instanceof java.util.Date)
@@ -92,20 +132,26 @@ public class DocumentProperty implements Cloneable
         mDefaultValueInternal = null;
     }
 
-    /// <summary>
-    /// Gets the data type of the property.
-    /// </summary>
+    /**
+     * Gets the data type of the property.
+     *
+     * @return The data type of the property. The returned value is one of {@link com.aspose.words.PropertyType} constants.
+     */
     
     public /*PropertyType*/int getType() { return getPropertyTypeFromValue(getValueInternal()); }
 
-    /// <summary>
-    /// Gets the source of a linked custom document property.
-    /// </summary>
+    /**
+     * Gets the source of a linked custom document property.
+     *
+     * @return The source of a linked custom document property.
+     */
     public String getLinkSource() { return mLinkTarget; }
 
-    /// <summary>
-    /// Shows whether this property is linked to content or not.
-    /// </summary>
+    /**
+     * Shows whether this property is linked to content or not.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isLinkToContent()
     {
         return (StringUtil.hasChars(mLinkTarget));
@@ -125,14 +171,19 @@ public class DocumentProperty implements Cloneable
         mLinkTarget = value;
     }
 
-    /// <summary>
-    /// Returns the property value as a string formatted according to the current locale.
-    /// </summary>
-    /// <remarks>
-    /// <p>Converts a boolean property into "Y" or "N".
-    /// Converts a date property into a short date string.
-    /// For all other types converts a property using Object.ToString().</p>
-    /// </remarks>
+    /**
+     * Returns the property value as a string formatted according to the current locale.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Converts a boolean property into "Y" or "N". Converts a date property into a short date string. For all other types converts a property using Object.ToString().
+     * </p>
+     * </p>
+     */
     public /*override*/ String toString()
     {
         switch (getType())
@@ -144,7 +195,7 @@ public class DocumentProperty implements Cloneable
                 // Return only the date part since no time part is stored in a date time property.
                 return ((DateTime)getValueInternal()).toShortDateString();
             case PropertyType.DOUBLE:
-                // TestDocumentInformation.testJira12287Original()
+                // FIX TestDocumentInformation.testJira12287Original()
                 // .Net formats '1.0' as '1'. Let's Java does the same.
                 return FormatterPal.doubleToStr((/*double*/Double) getValueInternal());
             case PropertyType.STRING:
@@ -154,23 +205,33 @@ public class DocumentProperty implements Cloneable
         }
     }
 
-    /// <summary>
-    /// Returns the property value as integer.
-    /// </summary>
-    /// <remarks>
-    /// Throws an exception if the property type is not <see cref="PropertyType.Number"/>.
-    /// </remarks>
+    /**
+     * Returns the property value as integer.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Throws an exception if the property type is not {@link com.aspose.words.PropertyType#NUMBER}.
+     * </p>
+     */
     public int toInt()
     {
         return (/*int*/Integer)getValueInternal();
     }
 
-    /// <summary>
-    /// Returns the property value as double.
-    /// </summary>
-    /// <remarks>
-    /// Throws an exception if the property type is not <see cref="PropertyType.Number"/>.
-    /// </remarks>
+    /**
+     * Returns the property value as double.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Throws an exception if the property type is not {@link com.aspose.words.PropertyType#NUMBER}.
+     * </p>
+     */
     public double toDouble()
     {
         return (/*double*/Double)getValueInternal();
@@ -190,28 +251,58 @@ public class DocumentProperty implements Cloneable
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Returns the property value as <b>DateTime</b> in UTC.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * Throws an exception if the property type is not {@link com.aspose.words.PropertyType#DATE_TIME}.
+	 * </p>
+	 * <p>
+	 * Microsoft Word stores only the date part (no time) for custom date properties.
+	 * </p>
+	 * </p>
+	 */
 	public java.util.Date toDateTime()
 	{
 		return DateTime.toJava(toDateTimeInternal());
 	}
 
-    /// <summary>
-    /// Returns the property value as bool.
-    /// </summary>
-    /// <remarks>
-    /// <p>Throws an exception if the property type is not <see cref="PropertyType.Boolean"/>.</p>
-    /// </remarks>
+    /**
+     * Returns the property value as bool.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Throws an exception if the property type is not {@link com.aspose.words.PropertyType#BOOLEAN}.
+     * </p>
+     * </p>
+     */
     public boolean toBool()
     {
         return (/*boolean*/Boolean)getValueInternal();
     }
 
-    /// <summary>
-    /// Returns the property value as byte array.
-    /// </summary>
-    /// <remarks>
-    /// <p>Throws an exception if the property type is not <see cref="PropertyType.ByteArray"/>.</p>
-    /// </remarks>
+    /**
+     * Returns the property value as byte array.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Throws an exception if the property type is not {@link com.aspose.words.PropertyType#BYTE_ARRAY}.
+     * </p>
+     * </p>
+     */
     public byte[] toByteArray()
     {
         return (byte[])getValueInternal();

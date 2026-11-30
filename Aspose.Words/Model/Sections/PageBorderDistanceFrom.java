@@ -6,22 +6,24 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the positioning of the page border relative to the page margin.
-/// </summary>
-/// <seealso cref="PageSetup"/>
-/// <seealso cref="PageSetup.BorderDistanceFrom"/>
+/**
+ * Specifies the positioning of the page border relative to the page margin.
+ *
+ * @see com.aspose.words.PageSetup
+ * @see com.aspose.words.PageSetup#getBorderDistanceFrom()
+ * @see com.aspose.words.PageSetup#setBorderDistanceFrom(int)
+ */
 public /*enum*/ final class PageBorderDistanceFrom
 {
     private PageBorderDistanceFrom(){}
     
-    /// <summary>
-    /// Border position is measured from the page margin.
-    /// </summary>
+    /**
+     * Border position is measured from the page margin.
+     */
     public static final int TEXT = 0;
-    /// <summary>
-    /// Border position is measured from the page edge.
-    /// </summary>
+    /**
+     * Border position is measured from the page edge.
+     */
     public static final int PAGE_EDGE = 1;
     
     /// <summary>

@@ -6,26 +6,40 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the formatting for the <see cref="FieldIndex"/> fields in a document.
-/// </summary>
+/**
+ * Specifies the formatting for the {@link com.aspose.words.FieldIndex} fields in a document.
+ */
 public /*enum*/ final class FieldIndexFormat
 {
     private FieldIndexFormat(){}
     
-    /// <summary>From template.</summary>
+    /**
+     * From template.
+     */
     public static final int TEMPLATE = 0;
-    /// <summary>Classic.</summary>
+    /**
+     * Classic.
+     */
     public static final int CLASSIC = 1;
-    /// <summary>Fancy.</summary>
+    /**
+     * Fancy.
+     */
     public static final int FANCY = 2;
-    /// <summary>Modern.</summary>
+    /**
+     * Modern.
+     */
     public static final int MODERN = 3;
-    /// <summary>Bulleted.</summary>
+    /**
+     * Bulleted.
+     */
     public static final int BULLETED = 4;
-    /// <summary>Formal.</summary>
+    /**
+     * Formal.
+     */
     public static final int FORMAL = 5;
-    /// <summary>Simple.</summary>
+    /**
+     * Simple.
+     */
     public static final int SIMPLE = 6;
     
     /// <summary>

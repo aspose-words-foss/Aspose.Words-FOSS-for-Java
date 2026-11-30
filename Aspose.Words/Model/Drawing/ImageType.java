@@ -7,69 +7,58 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the type (format) of an image in a Microsoft Word document.
-/// </summary>
-/// <seealso cref="ImageData.ImageType"/>
-/// <dev>
-/// Do not renumber these. The values correspond to MSOBLIPTYPE in the Binary Drawing format.
-/// </dev>
+/**
+ * Specifies the type (format) of an image in a Microsoft Word document.
+ *
+ * @see com.aspose.words.ImageData#getImageType()
+ */
 public /*enum*/ final class ImageType
 {
     private ImageType(){}
     
-    /// <summary>
-    /// The is no image data.
-    /// </summary>
-    /// <dev>
-    /// The spec says: "An error occurred during loading."
-    /// I've seen this in some places, more likely it means "this blip record is unused".
-    /// </dev>
+    /**
+     * The is no image data.
+     */
     public static final int NO_IMAGE = 0;
-    /// <summary>
-    /// An unknown image type or image type that cannot be directly stored inside a Microsoft Word document.
-    /// </summary>
+    /**
+     * An unknown image type or image type that cannot be directly stored inside a Microsoft Word document.
+     */
     public static final int UNKNOWN = 1;
-    /// <summary>
-    /// Windows Enhanced Metafile.
-    /// </summary>
+    /**
+     * Windows Enhanced Metafile.
+     */
     public static final int EMF = 2;
-    /// <summary>
-    /// Windows Metafile.
-    /// </summary>
+    /**
+     * Windows Metafile.
+     */
     public static final int WMF = 3;
-    /// <summary>
-    /// Macintosh PICT. An existing image will be preserved in a document, but inserting new
-    /// PICT images into a document is not supported.
-    /// </summary>
+    /**
+     * Macintosh PICT. An existing image will be preserved in a document, but inserting new PICT images into a document is not supported.
+     */
     public static final int PICT = 4;
-    /// <summary>
-    /// JPEG JFIF.
-    /// </summary>
+    /**
+     * JPEG JFIF.
+     */
     public static final int JPEG = 5;
-    /// <summary>
-    /// Portable Network Graphics.
-    /// </summary>
+    /**
+     * Portable Network Graphics.
+     */
     public static final int PNG = 6;
-    /// <summary>
-    /// Windows Bitmap.
-    /// </summary>
-    /// <dev>
-    /// Note this is BMP in my model, but in a Word document this is stored as a DIB.
-    /// DIB is basically a BMP without a header.
-    /// </dev>
+    /**
+     * Windows Bitmap.
+     */
     public static final int BMP = 7;
-    /// <summary>
-    /// Encapsulated PostScript.
-    /// </summary>
+    /**
+     * Encapsulated PostScript.
+     */
     public static final int EPS = 8;
-    /// <summary>
-    /// WebP.
-    /// </summary>
+    /**
+     * WebP.
+     */
     public static final int WEB_P = 9;
-    /// <summary>
-    /// GIF
-    /// </summary>
+    /**
+     * GIF
+     */
     public static final int GIF = 10;
     // <dev>
     // I've seen image type 18. It was actually JPEG. We support it, but no need to show in the public API.

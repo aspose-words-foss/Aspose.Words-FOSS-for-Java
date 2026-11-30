@@ -8,11 +8,16 @@ package com.aspose.words;
 import com.aspose.ArgumentUtil;
 
 
-/// <summary>
-/// Provides access to the axis title properties.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with
-/// Charts</a> documentation article.</para>
-/// </summary>
+/**
+ * Provides access to the axis title properties.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ChartAxisTitle
 {
     /// <summary>
@@ -23,26 +28,59 @@ public class ChartAxisTitle
         mTitleHolder = chartTitleHolder;
     }
 
-    /// <summary>
-    /// Gets or sets the text of the axis title.
-    /// If <c>null</c> or empty value is specified, auto generated title will be shown.
-    /// </summary>
-    /// <remarks>Use <see cref="Show"/> option if you need to show the title.</remarks>
+    /**
+     * Gets the text of the axis title. If {@code null} or empty value is specified, auto generated title will be shown.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Use {@link com.aspose.words.ChartAxisTitle#getShow()} / {@link com.aspose.words.ChartAxisTitle#setShow(boolean)} option if you need to show the title.
+     * </p>
+     *
+     * @return The text of the axis title.
+     */
     public String getText() { return getDmlTitle().getText(); }
+    /**
+     * Sets the text of the axis title. If {@code null} or empty value is specified, auto generated title will be shown.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Use {@link com.aspose.words.ChartAxisTitle#getShow()} / {@link com.aspose.words.ChartAxisTitle#setShow(boolean)} option if you need to show the title.
+     * </p>
+     *
+     * @param value The text of the axis title.
+     */
     public void setText(String value) { getDmlTitle().setText(value); }
 
-    /// <summary>
-    /// Determines whether other chart elements shall be allowed to overlap the title.
-    /// The default value is <c>false</c>.
-    /// </summary>
+    /**
+     * Determines whether other chart elements shall be allowed to overlap the title. The default value is {@code false}.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getOverlay() { return getDmlTitle().getOverlay(); }
+    /**
+     * Determines whether other chart elements shall be allowed to overlap the title. The default value is {@code false}.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setOverlay(boolean value) { getDmlTitle().setOverlay(value); }
 
-    /// <summary>
-    /// Determines whether the title shall be shown for the axis.
-    /// The default value is <c>false</c>.
-    /// </summary>
+    /**
+     * Determines whether the title shall be shown for the axis. The default value is {@code false}.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getShow() { return !mTitleHolder.getTitleDeleted(); }
+    /**
+     * Determines whether the title shall be shown for the axis. The default value is {@code false}.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setShow(boolean value)
     {
         if (getShow() == value)
@@ -60,23 +98,47 @@ public class ChartAxisTitle
         mTitleHolder.setTitleDeleted(!value);
     }
 
-    /// <summary>
-    /// Provides access to the font formatting of the axis title.
-    /// </summary>
+    /**
+     * Provides access to the font formatting of the axis title.
+     *
+     * @return The corresponding {@link com.aspose.words.Font} value.
+     */
     public Font getFont() { return getDmlTitle().getFont(); }
 
-    /// <summary>
-    /// Provides access to fill and line formatting of the axis title.
-    /// </summary>
+    /**
+     * Provides access to fill and line formatting of the axis title.
+     *
+     * @return The corresponding {@link com.aspose.words.ChartFormat} value.
+     */
     public ChartFormat getFormat() { return getDmlTitle().getFormat(); }
 
-    /// <summary>
-    /// Gets or sets the orientation of the axis title text.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="ShapeTextOrientation.Horizontal"/>.
-    /// </remarks>
+    /**
+     * Gets the orientation of the axis title text.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is {@link com.aspose.words.ShapeTextOrientation#HORIZONTAL}.
+     * </p>
+     *
+     * @return The orientation of the axis title text. The returned value is one of {@link com.aspose.words.ShapeTextOrientation} constants.
+     */
     public /*ShapeTextOrientation*/int getOrientation() { return getDmlTitle().getOrientation(); }
+    /**
+     * Sets the orientation of the axis title text.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is {@link com.aspose.words.ShapeTextOrientation#HORIZONTAL}.
+     * </p>
+     *
+     * @param value The orientation of the axis title text. The value must be one of {@link com.aspose.words.ShapeTextOrientation} constants.
+     */
     public void setOrientation(/*ShapeTextOrientation*/int value)
     {
         if (isChartEx())
@@ -85,13 +147,33 @@ public class ChartAxisTitle
         getDmlTitle().setOrientation(value);
     }
 
-    /// <summary>
-    /// Gets or sets the rotation of the axis title in degrees.
-    /// </summary>
-    /// <remarks>
-    /// The range of acceptable values is from -180 to 180 inclusive.
-    /// </remarks>
+    /**
+     * Gets the rotation of the axis title in degrees.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The range of acceptable values is from -180 to 180 inclusive.
+     * </p>
+     *
+     * @return The rotation of the axis title in degrees.
+     */
     public int getRotation() { return getDmlTitle().getRotation(); }
+    /**
+     * Sets the rotation of the axis title in degrees.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The range of acceptable values is from -180 to 180 inclusive.
+     * </p>
+     *
+     * @param value The rotation of the axis title in degrees.
+     */
     public void setRotation(int value)
     {
         if (isChartEx())

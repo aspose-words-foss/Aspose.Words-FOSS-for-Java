@@ -6,7 +6,7 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import com.aspose.ms.System.Collections.msDictionary;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.words.ref.RefDouble;
 
 
@@ -29,5 +29,5 @@ class DmlGuideValueProviderStub implements IDmlGuideValueProvider
         return this;
     }
 
-    private /*final*/ HashMap<String, Double> mNameToValue = new HashMap<String, Double>();
+    private /*final*/ LinkedHashMap<String, Double> mNameToValue = new LinkedHashMap<String, Double>();
 }

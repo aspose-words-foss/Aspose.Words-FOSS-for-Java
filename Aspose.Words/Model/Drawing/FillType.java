@@ -6,41 +6,41 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies fill type for a fillable object.
-/// </summary>
+/**
+ * Specifies fill type for a fillable object.
+ */
 public /*enum*/ final class FillType
 {
     private FillType(){}
     
-    /// <summary>
-    /// Solid fill.
-    /// </summary>
+    /**
+     * Solid fill.
+     */
     public static final int SOLID = 1;
 
-    /// <summary>
-    /// Patterned fill.
-    /// </summary>
+    /**
+     * Patterned fill.
+     */
     public static final int PATTERNED = 2;
 
-    /// <summary>
-    /// Gradient fill.
-    /// </summary>
+    /**
+     * Gradient fill.
+     */
     public static final int GRADIENT = 3;
 
-    /// <summary>
-    /// Textured fill.
-    /// </summary>
+    /**
+     * Textured fill.
+     */
     public static final int TEXTURED = 4;
 
-    /// <summary>
-    /// Fill is the same as the background.
-    /// </summary>
+    /**
+     * Fill is the same as the background.
+     */
     public static final int BACKGROUND = 5;
 
-    /// <summary>
-    /// Picture fill.
-    /// </summary>
+    /**
+     * Picture fill.
+     */
     public static final int PICTURE = 6;
     
     /// <summary>

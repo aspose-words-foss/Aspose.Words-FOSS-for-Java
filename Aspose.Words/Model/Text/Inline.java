@@ -10,13 +10,26 @@ import com.aspose.FontUtil;
 import com.aspose.ms.System.msObject;
 
 
-/// <summary>
-/// Base class for inline-level nodes that can have character formatting associated with them, but cannot have child nodes of their own.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/logical-levels-of-nodes-in-a-document/">Logical Levels of Nodes in a Document</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>A class derived from <see cref="Inline"/> can be a child of <see cref="Paragraph"/>.</p>
-/// </remarks>
+/**
+ * Base class for inline-level nodes that can have character formatting associated with them, but cannot have child nodes of their own.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/logical-levels-of-nodes-in-a-document/">
+ * Logical Levels of Nodes in a Document
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * A class derived from {@link com.aspose.words.Inline} can be a child of {@link com.aspose.words.Paragraph}.
+ * </p>
+ * </p>
+ */
 public abstract class Inline extends Node implements IInline, ITrackableNode
 {
     Inline(DocumentBase doc, RunPr runPr)
@@ -29,14 +42,18 @@ public abstract class Inline extends Node implements IInline, ITrackableNode
         mRunPr = runPr;
     }
 
-    /// <summary>
-    /// Retrieves the parent <see cref="Paragraph"/> of this node.
-    /// </summary>
+    /**
+     * Retrieves the parent {@link com.aspose.words.Paragraph} of this node.
+     *
+     * @return The corresponding {@link com.aspose.words.Paragraph} value.
+     */
     public Paragraph getParentParagraph() { return (Paragraph)getAncestor(NodeType.PARAGRAPH); }
 
-    /// <summary>
-    /// Provides access to the font formatting of this object.
-    /// </summary>
+    /**
+     * Provides access to the font formatting of this object.
+     *
+     * @return The corresponding {@link com.aspose.words.Font} value.
+     */
     public Font getFont()
     {
         if (mFont == null)
@@ -44,19 +61,39 @@ public abstract class Inline extends Node implements IInline, ITrackableNode
         return mFont;
     }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsInsertRevision"]/*'/>
+    /**
+     * Returns true if this object was inserted in Microsoft Word while change tracking was enabled.
+     *
+     * @return True if this object was inserted in Microsoft Word while change tracking was enabled.
+     */
     public boolean isInsertRevision() { return InlineHelper.isInsertRevision(this); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsDeleteRevision"]/*'/>
+    /**
+     * Returns true if this object was deleted in Microsoft Word while change tracking was enabled.
+     *
+     * @return True if this object was deleted in Microsoft Word while change tracking was enabled.
+     */
     public boolean isDeleteRevision() { return InlineHelper.isDeleteRevision(this); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsMoveFromRevision"]/*'/>
+    /**
+     * Returns {@code true} if this object was moved (deleted) in Microsoft Word while change tracking was enabled.
+     *
+     * @return {@code true} if this object was moved (deleted) in Microsoft Word while change tracking was enabled.
+     */
     public boolean isMoveFromRevision() { return InlineHelper.isMoveFromRevision(this); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsMoveToRevision"]/*'/>
+    /**
+     * Returns {@code true} if this object was moved (inserted) in Microsoft Word while change tracking was enabled.
+     *
+     * @return {@code true} if this object was moved (inserted) in Microsoft Word while change tracking was enabled.
+     */
     public boolean isMoveToRevision() { return InlineHelper.isMoveToRevision(this); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsFormatRevision"]/*'/>
+    /**
+     * Returns true if formatting of the object was changed in Microsoft Word while change tracking was enabled.
+     *
+     * @return True if formatting of the object was changed in Microsoft Word while change tracking was enabled.
+     */
     public boolean isFormatRevision() { return InlineHelper.isFormatRevision(this); }
 
     /// <summary>
@@ -96,8 +133,16 @@ public abstract class Inline extends Node implements IInline, ITrackableNode
         mRunPr = value;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public RunPr /*IInline.*/getRunPr_IInline() { return mRunPr; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IInline.*/setRunPr_IInline(RunPr value) { mRunPr = value; }
 
@@ -118,15 +163,24 @@ public abstract class Inline extends Node implements IInline, ITrackableNode
         return InlineHelper.getExpandedRunPr(this, flags);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Paragraph /*IInline.*/getParentParagraph_IInline() { return this.getParentParagraph(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DocumentBase /*IInline.*/getDocument_IInline() { return this.getDocument(); }
 
-    /// <summary>
-    /// Creates a fully expanded version of the RunPr object.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public RunPr /*IInline.*/getExpandedRunPr_IInline(/*RunPrExpandFlags*/int flags)
     {
@@ -153,7 +207,7 @@ public abstract class Inline extends Node implements IInline, ITrackableNode
             ? getRunPr().getComplexNameOther().resolve(theme)
             : getRunPr().getNameOther();
 
-        // WORDSNET-22241 Saving the Checkbox SDT with the symbolic font.
+        // FIX 22241. Saving the Checkbox SDT with the symbolic font.
         if (getParentNode() != null)
         {
             // WORDSNET-27559 Do not write character as symbol inside PlainText SDT.
@@ -166,12 +220,12 @@ public abstract class Inline extends Node implements IInline, ITrackableNode
                 return true;
         }
 
-        // WORDSNET-17859 This character excluded from common SYM processing and should be written as symbol.
-        // WORDSNET-19401 The font shouldn't be the theme font.
+        // FIX 17859. This character excluded from common SYM processing and should be written as symbol.
+        // FIX 19401. The font shouldn't be the theme font.
         if ((text.length() > 0) && (text.charAt(0) == 0xA0) && FontUtil.isSymbolic(fontNameOther))
             return true;
 
-        // WORDSNET-23237 Write SYM if font is symbolic only.
+        // FIX 23237. Write SYM if font is symbolic only.
         if (!Run.isSymbolicCharacter(text) || !FontUtil.isSymbolic(fontNameOther))
             return false;
 
@@ -189,24 +243,40 @@ public abstract class Inline extends Node implements IInline, ITrackableNode
 
     //>>>>>>>> #region  IRunAttrSource
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key)
     {
         return mRunPr.getDirectAttr(key, RevisionsView.ORIGINAL);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key, /*RevisionsView*/int revisionsView)
     {
         return mRunPr.getDirectAttr(key, revisionsView);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/fetchInheritedRunAttr(int fontAttr)
     {
         return InlineHelper.fetchInheritedAttr(this, fontAttr);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/setRunAttr(int key, Object value)
     {
@@ -221,12 +291,20 @@ public abstract class Inline extends Node implements IInline, ITrackableNode
             mRunPr.setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/removeRunAttr(int key)
     {
         mRunPr.remove(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/clearRunAttrs()
     {
@@ -238,26 +316,62 @@ public abstract class Inline extends Node implements IInline, ITrackableNode
     private RunPr mRunPr;
     private Font mFont;
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public EditRevision /*ITrackableNode.*/getInsertRevision() { return getRunPr().getInsertRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ITrackableNode.*/setInsertRevision(EditRevision value) { getRunPr().setInsertRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public EditRevision /*ITrackableNode.*/getDeleteRevision() { return getRunPr().getDeleteRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ITrackableNode.*/setDeleteRevision(EditRevision value) { getRunPr().setDeleteRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public MoveRevision /*IMoveTrackableNode.*/getMoveFromRevision() { return getRunPr().getMoveFromRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/setMoveFromRevision(MoveRevision value) { getRunPr().setMoveFromRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public MoveRevision /*IMoveTrackableNode.*/getMoveToRevision() { return getRunPr().getMoveToRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/setMoveToRevision(MoveRevision value) { getRunPr().setMoveToRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/removeMoveRevisions()
     {

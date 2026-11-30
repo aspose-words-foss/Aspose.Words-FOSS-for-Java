@@ -6,21 +6,21 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies available options for trailing spaces handling during import from <see cref="LoadFormat.Text"/> file.
-/// </summary>
+/**
+ * Specifies available options for trailing spaces handling during import from {@link com.aspose.words.LoadFormat#TEXT} file.
+ */
 public /*enum*/ final class TxtTrailingSpacesOptions
 {
     private TxtTrailingSpacesOptions(){}
     
-    /// <summary>
-    /// Trailing spaces are trimmed.
-    /// </summary>
+    /**
+     * Trailing spaces are trimmed.
+     */
     public static final int TRIM = 0;
 
-    /// <summary>
-    ///  Trailing spaces are preserved.
-    /// </summary>
+    /**
+     * Trailing spaces are preserved.
+     */
     public static final int PRESERVE = 1;
     
     /// <summary>

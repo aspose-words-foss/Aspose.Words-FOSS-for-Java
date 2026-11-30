@@ -24,7 +24,7 @@ class RunPr extends WordAttrCollection implements IRunAttrSource, IMathRunPr
     /// otherwise When processing run properties we preserve only insert and delete revisions.
     /// </summary>
     /// <remarks>
-    /// WORDSNET-7098
+    /// FIX 7098
     /// </remarks>
     void acceptRunSpecificFormatRevision(boolean isSymbolicRun)
     {
@@ -96,7 +96,7 @@ class RunPr extends WordAttrCollection implements IRunAttrSource, IMathRunPr
     {
         boolean hasThemeColor = contains(FontAttr.THEME_COLOR);
 
-        // WORDSNET-14587 When we expand with global defaults and there is no ThemeColor
+        // FIX 14587. When we expand with global defaults and there is no ThemeColor
         // in styles hierarchy and in direct attributes, then we will get this global
         // ThemeColor in dstAttrs. So, remove global default ThemeColor from destination
         // collection to eliminate possible difference in comparisons.
@@ -551,7 +551,7 @@ class RunPr extends WordAttrCollection implements IRunAttrSource, IMathRunPr
     
     protected /*override*/ int getDefaultCapacity()
     {
-        // WORDSNET-21593 Reduce default capacity to optimize memory consumption.
+        // FIX 21593. Reduce default capacity to optimize memory consumption.
         return 4;
     }
 
@@ -561,7 +561,7 @@ class RunPr extends WordAttrCollection implements IRunAttrSource, IMathRunPr
     /// </summary>
     static boolean isSameFormatting(RunPr runPrA, RunPr runPrB)
     {
-        // WORDSNET-14279 Ignore keys depending on BiDi formatting.
+        // FIX 14279. Ignore keys depending on BiDi formatting.
         int[] keysToIgnore = runPrB.getBidi().toBool()
             ? Run.KEYS_TO_IGNORE_IN_COMPARISON_ON_JOIN_RTL_RUNS
             : Run.KEYS_TO_IGNORE_IN_COMPARISON_ON_JOIN_LTR_RUNS;

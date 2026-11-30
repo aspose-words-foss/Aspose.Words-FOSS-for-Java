@@ -9,7 +9,7 @@ import com.aspose.ms.System.IO.Stream;
 import com.aspose.ms.System.IO.SeekOrigin;
 import com.aspose.ms.System.IO.BinaryReader;
 import com.aspose.ms.System.Collections.msDictionary;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -211,7 +211,7 @@ public class CompoundStream extends Stream
 
     private /*final*/ Stream mSrcStream;
 
-    private /*final*/ HashMap<Long, byte[]> mCachedSectBytes = new HashMap<Long, byte[]>(CACHE_SIZE);
+    private /*final*/ LinkedHashMap<Long, byte[]> mCachedSectBytes = new LinkedHashMap<Long, byte[]>(CACHE_SIZE);
 
     /// <summary>
     /// Sector index from last FAT search. Greatly reduces FAT search count needed.

@@ -1,42 +1,18 @@
-classes/
-*.iws
-TODO/
+# Ant build output: classes and the jar
+/classes/
 /lib/
-SourcesForJavadoc/
-CsPorterConfig.xml.old
-tmp.14/
-apidoc/
-tmp.xmldoc/
-CsPorterReport.xml
-.idea/workspace.xml
-TestConfig/
-test-output/
+# Third-party jars downloaded by the Ant target fetch-libs
+/libs/
+# Test data downloaded by the Ant target fetch-test-data, and the test results
 /test-data/
-test-report/
-coverage/
-.idea/misc.xml
-Aspose.TestBenchmark/target/
-Aspose.Words.Tests.Benchmark/target/
-vcpkg/
-out/
-build/
-.gradle/
-.idea/caches/
-Aspose.Words.Shaping.HarfBuzz.Dll/Release/
-Aspose.Words.Shaping.HarfBuzz.Dll/x64/
-harfbuzz-shaping-engine-dll/x64/Release/
-harfbuzz-shaping-engine-dll/Release/
-harfbuzz-shaping-engine-dll/x64/Debug/
-harfbuzz-shaping-engine-dll/Debug/
-harfbuzz-shaping-engine-dll/.vc/
-harfbuzz-shaping-engine-dll/v15
+/test-output/
+# Maven build output
+/target/
+# IntelliJ IDEA: the shared project files are tracked, personal ones are not
 .idea/*
 !.idea/libraries/
-.vs
-.scannerwork/
-
-# The porter report of the reduced (FOSS) port is state and is versioned - see foss-port/README.md
-!/foss-port/config-foss/CsPorterReport.xml
-# Third-party jars downloaded by the Ant target fetch-libs.
-/libs/
-target/
+.idea/workspace.xml
+.idea/misc.xml
+.idea/caches/
+*.iws
+/out/

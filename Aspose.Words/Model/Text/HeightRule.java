@@ -7,26 +7,24 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies the rule for determining the height of an object.
-/// </summary>
+/**
+ * Specifies the rule for determining the height of an object.
+ */
 public /*enum*/ final class HeightRule
 {
     private HeightRule(){}
     
-    /// <summary>
-    /// The height will be at least the specified height in points. It will grow, if needed,
-    /// to accommodate all text inside an object.
-    /// </summary>
+    /**
+     * The height will be at least the specified height in points. It will grow, if needed, to accommodate all text inside an object.
+     */
     public static final int AT_LEAST = 0;
-    /// <summary>
-    /// The height is specified exactly in points. Please note that if the text cannot
-    /// fit inside the object of this height, it will appear truncated.
-    /// </summary>
+    /**
+     * The height is specified exactly in points. Please note that if the text cannot fit inside the object of this height, it will appear truncated.
+     */
     public static final int EXACTLY = 1;
-    /// <summary>
-    /// The height will grow automatically to accommodate all text inside an object.
-    /// </summary>
+    /**
+     * The height will grow automatically to accommodate all text inside an object.
+     */
     public static final int AUTO = 2;
     
     /// <summary>

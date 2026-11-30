@@ -6,27 +6,27 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how Aspose.Words exports element widths and heights to HTML, MHTML and EPUB.
-/// </summary>
-/// <seealso cref="HtmlSaveOptions.TableWidthOutputMode"/>
+/**
+ * Specifies how Aspose.Words exports element widths and heights to HTML, MHTML and EPUB.
+ *
+ * @see com.aspose.words.HtmlSaveOptions#getTableWidthOutputMode()
+ * @see com.aspose.words.HtmlSaveOptions#setTableWidthOutputMode(int)
+ */
 public /*enum*/ final class HtmlElementSizeOutputMode
 {
     private HtmlElementSizeOutputMode(){}
     
-    /// <summary>
-    /// All element sizes, both in absolute and relative units, specified in the document are exported.
-    /// </summary>
+    /**
+     * All element sizes, both in absolute and relative units, specified in the document are exported.
+     */
     public static final int ALL = 0;
-    /// <summary>
-    /// Element sizes are exported only if they are specified in relative units in the document. 
-    /// Fixed sizes are not exported in this mode. Visual agents will calculate missing sizes to make 
-    /// document layout more natural.
-    /// </summary>
+    /**
+     * Element sizes are exported only if they are specified in relative units in the document. Fixed sizes are not exported in this mode. Visual agents will calculate missing sizes to make document layout more natural.
+     */
     public static final int RELATIVE_ONLY = 1;
-    /// <summary>
-    /// Element sizes are not exported. Visual agents will build layout automatically according to relationship between elements.
-    /// </summary>
+    /**
+     * Element sizes are not exported. Visual agents will build layout automatically according to relationship between elements.
+     */
     public static final int NONE = 2;
     
     /// <summary>

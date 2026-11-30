@@ -10,13 +10,24 @@ import com.aspose.ms.System.msString;
 import com.aspose.ms.System.IO.Path;
 
 
-/// <summary>
-/// Implements the TEMPLATE field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Retrieves the file name of the template used by the current document.
-/// </remarks>
+/**
+ * Implements the TEMPLATE field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Retrieves the file name of the template used by the current document.
+ * </p>
+ */
 public class FieldTemplate extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -46,12 +57,23 @@ public class FieldTemplate extends Field implements IFieldCodeTokenInfoProvider
         return templateName;
     }
 
-    /// <summary>
-    /// Gets or sets whether to include the full file path name.
-    /// </summary>
+    /**
+     * Gets whether to include the full file path name.
+     *
+     * @return Whether to include the full file path name.
+     */
     public boolean getIncludeFullPath() { return getFieldCodeCache().hasSwitch(INCLUDE_FULL_PATH_SWITCH); }
+    /**
+     * Sets whether to include the full file path name.
+     *
+     * @param value Whether to include the full file path name.
+     */
     public void setIncludeFullPath(boolean value) throws Exception { getFieldCodeCache().setSwitch(INCLUDE_FULL_PATH_SWITCH, value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

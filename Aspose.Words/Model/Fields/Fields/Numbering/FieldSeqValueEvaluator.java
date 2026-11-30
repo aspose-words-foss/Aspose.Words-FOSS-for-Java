@@ -13,7 +13,7 @@ import com.aspose.StringUtil;
 import com.aspose.Debug;
 import com.aspose.DictionaryExtension;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -229,7 +229,7 @@ class FieldSeqValueEvaluator extends FieldExtractor
 
     private /*final*/ ArrayList<FieldSeq> mSequenceItems = new ArrayList<FieldSeq>();
     private /*final*/ StringToIntDictionary mBookmarkSequenceEnds;
-    private /*final*/ HashMap<FieldStart, Integer> mSequenceItemValues = new HashMap<FieldStart, Integer>();
+    private /*final*/ LinkedHashMap<FieldStart, Integer> mSequenceItemValues = new LinkedHashMap<FieldStart, Integer>();
     private StringToObjDictionary<FieldSeqValueEvaluator.SequenceState> mSequenceStates;
 
     private static final int INVALID_INT_32_VALUE = -1;

@@ -6,25 +6,24 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how Aspose.Words should render EMF+ Dual metafiles.
-/// </summary>
+/**
+ * Specifies how Aspose.Words should render EMF+ Dual metafiles.
+ */
 public /*enum*/ final class EmfPlusDualRenderingMode
 {
     private EmfPlusDualRenderingMode(){}
     
-    /// <summary>
-    /// Aspose.Words tries to render EMF+ part of EMF+ Dual metafile. If some of the EMF+ records are not supported
-    /// then Aspose.Words renders EMF part of EMF+ Dual metafile.
-    /// </summary>
+    /**
+     * Aspose.Words tries to render EMF+ part of EMF+ Dual metafile. If some of the EMF+ records are not supported then Aspose.Words renders EMF part of EMF+ Dual metafile.
+     */
     public static final int EMF_PLUS_WITH_FALLBACK = 0;
-    /// <summary>
-    /// Aspose.Words renders EMF+ part of EMF+ Dual metafile.
-    /// </summary>
+    /**
+     * Aspose.Words renders EMF+ part of EMF+ Dual metafile.
+     */
     public static final int EMF_PLUS = 1;
-    /// <summary>
-    /// Aspose.Words renders EMF part of EMF+ Dual metafile.
-    /// </summary>
+    /**
+     * Aspose.Words renders EMF part of EMF+ Dual metafile.
+     */
     public static final int EMF = 2;
     
     /// <summary>

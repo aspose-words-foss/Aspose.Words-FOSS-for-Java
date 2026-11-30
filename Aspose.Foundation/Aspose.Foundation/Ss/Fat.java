@@ -61,7 +61,7 @@ class Fat extends SectCollection
         int fatEntriesForData = super.getCount();
         int fatEntriesForFat = MathUtil.divUp(fatEntriesForData, Sector.FAT_ENTRIES_IN_SECTOR);
 
-        // WORDSNET-1016 sending document via Outlook resulting in corruption of the file.
+        // FIX 1016 - sending document via Outlook resulting in corruption of the file.
         // There were 0x80 fat entries for data. This requires a complete 1 sector of fat.
         // But when we write 0x81 fat entries, it actually requires 2 sectors of fat.
         // So we have to recalculate the required number of sectors for the fat once again.

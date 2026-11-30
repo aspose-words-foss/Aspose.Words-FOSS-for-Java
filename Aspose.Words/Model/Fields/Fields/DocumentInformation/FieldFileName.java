@@ -10,15 +10,29 @@ import com.aspose.StringUtil;
 import com.aspose.ms.System.IO.Path;
 
 
-/// <summary>
-/// Implements the FILENAME field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>Retrieves the name of the current document from its storage location.</p>
-/// <p>In the current implementation, uses the <see cref="Document.OriginalFileName"/> property to retrieve
-/// the file name. If the document was loaded from a stream or created blank, uses the name of the file that is being saved to (if known).</p>
-/// </remarks>
+/**
+ * Implements the FILENAME field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Retrieves the name of the current document from its storage location.
+ * </p>
+ * <p>
+ * In the current implementation, uses the {@link com.aspose.words.Document#getOriginalFileName()} property to retrieve the file name. If the document was loaded from a stream or created blank, uses the name of the file that is being saved to (if known).
+ * </p>
+ * </p>
+ */
 public class FieldFileName extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ FieldUpdateAction updateCore() throws Exception
@@ -44,12 +58,23 @@ public class FieldFileName extends Field implements IFieldCodeTokenInfoProvider
         return fileName;
     }
 
-    /// <summary>
-    /// Gets or sets whether to include the full file path name.
-    /// </summary>
+    /**
+     * Gets whether to include the full file path name.
+     *
+     * @return Whether to include the full file path name.
+     */
     public boolean getIncludeFullPath() { return getFieldCodeCache().hasSwitch(INCLUDE_FULL_PATH_SWITCH); }
+    /**
+     * Sets whether to include the full file path name.
+     *
+     * @param value Whether to include the full file path name.
+     */
     public void setIncludeFullPath(boolean value) throws Exception { getFieldCodeCache().setSwitch(INCLUDE_FULL_PATH_SWITCH, value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

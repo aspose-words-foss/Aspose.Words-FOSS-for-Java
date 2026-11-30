@@ -70,7 +70,7 @@ class ImageDataUtil
     /// </summary>
     private static byte[] loadImageBytesCore(String fileName, DocumentBase doc) throws Exception
     {
-        // WORDSNET-9480 The problem occurred because ImageData.ToByteArray method throws when it cannot read an image bytes.
+        // FIX 9480 - The problem occurred because ImageData.ToByteArray method throws when it cannot read an image bytes.
         // Made code resilient. No-image is returned in case of some problems.
         byte[] imageBytes = null;
         try

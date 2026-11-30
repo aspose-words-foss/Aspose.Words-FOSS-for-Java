@@ -299,7 +299,7 @@ class ParagraphTocEntry implements ITocEntry
 
         while ((currentNode != null) && !isLastEntryNodeProcessed)
         {
-            // WORDSNET-6150 Field start and end are valid nodes for TOC entry's start or end.
+            // FIX 6150 Field start and end are valid nodes for TOC entry's start or end.
             switch (currentNode.getNodeType())
             {
                 case NodeType.FIELD_START:
@@ -337,7 +337,7 @@ class ParagraphTocEntry implements ITocEntry
 
                     Run run = (Run)currentNode;
 
-                    // WORDSNET-20677 Deleted and hidden runs are skipped.
+                    // FIX 20677 Deleted and hidden runs are skipped.
                     if (!run.isHiddenOrDeleted())
                     {
                         int validCharPosition = findValidChar(run.getText(), step);
@@ -368,7 +368,7 @@ class ParagraphTocEntry implements ITocEntry
 
                     break;
                 }
-                // WORDSNET-7297 TOC entry can include Shape, GroupShape or DrawingML nodes at the beginning or end.
+                // FIX 7297 TOC entry can include Shape, GroupShape or DrawingML nodes at the beginning or end.
                 case NodeType.SHAPE:
                 {
                     if (((Shape)currentNode).isInline())

@@ -6,21 +6,22 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Defines the endnote position.
-/// </summary>
-/// <seealso cref="EndnoteOptions"/>
+/**
+ * Defines the endnote position.
+ *
+ * @see com.aspose.words.EndnoteOptions
+ */
 public /*enum*/ final class EndnotePosition
 {
     private EndnotePosition(){}
     
-    /// <summary>
-    /// Endnotes are output at the end of the section.
-    /// </summary>
+    /**
+     * Endnotes are output at the end of the section.
+     */
     public static final int END_OF_SECTION = 0;
-    /// <summary>
-    /// Endnotes are output at the end of the document.
-    /// </summary>
+    /**
+     * Endnotes are output at the end of the document.
+     */
     public static final int END_OF_DOCUMENT = 3;
     
     /// <summary>

@@ -403,7 +403,7 @@ class FieldIncludeTextUpdater
 
     private String getSourceFileName() throws Exception
     {
-        // WORDSNET-11245 if SourceFullName parameter contains fields we should not normalize text in field argument
+        // WORDSNET-11245: if SourceFullName parameter contains fields we should not normalize text in field argument
         FieldArgument argument = mField.getFieldCodeCache().getArgument(mFieldCode.getSourceFullNameArgumentIndex());
         if (argument == null || !argument.containsChildFields())
             return mFieldCode.getSourceFullName();

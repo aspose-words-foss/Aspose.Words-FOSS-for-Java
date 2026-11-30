@@ -219,7 +219,7 @@ class OleObject implements IEmbeddedObject
             return;
 
         Ole10Header header = new Ole10Header(reader);
-        // WORDSNET-3576 “System.OutOfMemoryException” occurs during extracting OLE10 object from document.
+        // FIX 3576 - “System.OutOfMemoryException” occurs during extracting OLE10 object from document.
         // RK This file has OLE10 data in some other format, probably corrupted as MS Word does not like
         // it much either. MS Word even crashes sometimes.
         if (header.Header1 == 0x0002)
@@ -228,7 +228,7 @@ class OleObject implements IEmbeddedObject
             {
                 case 0x0001:
                 {
-                    // WORDSNET-10087 Ole10NativeStream ends with filename2 if header2 is 0x0001, so there is no content.
+                    // FIX 10087 - Ole10NativeStream ends with filename2 if header2 is 0x0001, so there is no content.
                     break;
                 }
                 case 0x0003:
@@ -263,12 +263,12 @@ class OleObject implements IEmbeddedObject
 
         Debug.assertTrue(isOle1());
 
-        // WORDSNET-10249 The problem occurred because there are Ole10NativeStream with zero length in the document.
+        // FIX 10249 - The problem occurred because there are Ole10NativeStream with zero length in the document.
         // Write nothing into the output stream in such case.
         if (getOle10NativeStream().getLength() == 0)
             return null;
 
-        // WORDSNET-10248 The problem occurred because in the document there are two OLE objects, which refer to the same Ole10NativeStream.
+        // FIX 10248 - The problem occurred because in the document there are two OLE objects, which refer to the same Ole10NativeStream.
         // So to resolve the issue set stream position to 0 before reading it.
         getOle10NativeStream().setPosition(0);
 
@@ -302,12 +302,12 @@ class OleObject implements IEmbeddedObject
         {
             Stream workbookStream = mData.getStreamSafe("Workbook");
 
-            // WORDSNET-9995 The XLS file appears hidden in Excel after extracting. We have to unhide it before saving.
+            // FIX 9995 The XLS file appears hidden in Excel after extracting. We have to unhide it before saving.
             OleUtil.unhideExcel97Workbook(workbookStream);
         }
         else if (isExcel12(oleInfo.ProgId))
         {
-            // WORDSNET-8477 Perform these checks to keep contentsStream equal to null,
+            // FIX 8477. Perform these checks to keep contentsStream equal to null,
             // if mData do not have proper stream.
             if (mData.containsKey("Package"))
             {
@@ -335,13 +335,13 @@ class OleObject implements IEmbeddedObject
             }
             else if (mData.containsKey("Workbook"))
             {
-                // WORDSNET-8477 We should rely on mData content to be able to unwrap Excel97Workbook.
+                // FIX 8477. We should rely on mData content to be able to unwrap Excel97Workbook.
                 OleUtil.unhideExcel97Workbook(mData.getStreamSafe("Workbook"));
             }
         }
         else if ((oleInfo.EmbeddingType == OleEmbeddingType.OLE_2_STREAM_PACKAGE))
         {
-            // WORDSNET-12589 The XLSX file is wrapped into a structured storage. We need to extract it.
+            // FIX 12589 The XLSX file is wrapped into a structured storage. We need to extract it.
             contentsStream = mData.getStreamSafe("Package");
         }
         else if ((oleInfo.EmbeddingType == OleEmbeddingType.OLE_2_STREAM_EMBEDDED_ODF))
@@ -350,7 +350,7 @@ class OleObject implements IEmbeddedObject
         }
         else if (msString.startsWith(progId, "Outlook.FileAttach", StringComparison.ORDINAL))
         {
-            // WORDSNET-3983 The extracted embedded OLE object is corrupted.
+            // FIX 3983 - The extracted embedded OLE object is corrupted.
             // RK The object is Outlook.FileAttach that contains the actual data (another OLE object)
             // inside it. The customers want to extract the inner object that is inside the attachment.
             // So I think it is fair to automatically unwrap Outlook attachment objects.
@@ -359,14 +359,14 @@ class OleObject implements IEmbeddedObject
         else if ((msString.startsWith(oleInfo.ProgId, "AcroExch.Document", StringComparison.ORDINAL) ||
                   msString.startsWith(oleInfo.ProgId, "Acrobat.Document", StringComparison.ORDINAL)))
         {
-            // WORDSNET-5238 Extracted PDF document can’t be opened by Adobe PDF Reader 7.
+            // FIX 5238 - Extracted PDF document can’t be opened by Adobe PDF Reader 7.
             contentsStream = mData.getStreamSafe("CONTENTS");
         }
         else if ((msString.startsWith(progId, "MailMsgAtt", StringComparison.ORDINAL) ||
             msString.startsWith(progId, "Outlook.MsgAttach", StringComparison.ORDINAL)))
         {
-            // WORDSNET-10314 Unwrap MailMsgAtt OLE objects, so the extracted file can be opened by outlook.
-            // WORDSNET-4542 The same problem with Outlook.MsgAttach OLE objects. Fixed by adding one more condition.
+            // FIX 10314 - Unwrap MailMsgAtt OLE objects, so the extracted file can be opened by outlook.
+            // FIX 4542 - The same problem with Outlook.MsgAttach OLE objects. Fixed by adding one more condition.
             contentsStorage = mData.getStorageSafe("MAPIMessage");
         }
         else if (msString.startsWith(progId, "ISISServer", StringComparison.ORDINAL))

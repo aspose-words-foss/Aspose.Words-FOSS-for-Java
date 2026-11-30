@@ -55,7 +55,7 @@ abstract class DmlNode extends Graphic implements IDmlExtensionListSource, Clone
         mShape.setShapeAttrInternal(ShapeAttr.WIDTH, validWidth);
         mShape.setShapeAttrInternal(ShapeAttr.GRAPHIC_FRAME_EXT_WIDTH, (double)ConvertUtilCore.pointToEmu(validWidth));
 
-        // WORDSNET-16239 Convert to EMUs only if shape is not in group.
+        // FIX 16239. Convert to EMUs only if shape is not in group.
         if (getDml().isTopLevel())
             validWidth = ConvertUtilCore.pointToEmu(validWidth);
 
@@ -68,7 +68,7 @@ abstract class DmlNode extends Graphic implements IDmlExtensionListSource, Clone
         mShape.setShapeAttrInternal(ShapeAttr.HEIGHT, validHeight);
         mShape.setShapeAttrInternal(ShapeAttr.GRAPHIC_FRAME_EXT_HEIGHT, (double)ConvertUtilCore.pointToEmu(validHeight));
 
-        // WORDSNET-16239 Convert to EMUs only if shape is not in group.
+        // FIX 16239. Convert to EMUs only if shape is not in group.
         if (getDml().isTopLevel())
             validHeight = ConvertUtilCore.pointToEmu(validHeight);
 
@@ -594,7 +594,7 @@ abstract class DmlNode extends Graphic implements IDmlExtensionListSource, Clone
 
     /*override*/ boolean getHidden()
     {
-        // WORDSNET-16976 Take "Hidden" value from non-visual properties for nested shapes.
+        // FIX 16976 - Take "Hidden" value from non-visual properties for nested shapes.
         if (!mShape.isTopLevel() && (getNonVisualPr() != null) && (getNonVisualPr().getNvDrawingProperties() != null))
                 return getNonVisualPr().getNvDrawingProperties().getHidden();
 
@@ -744,7 +744,7 @@ abstract class DmlNode extends Graphic implements IDmlExtensionListSource, Clone
                 DmlCnvPrShape nvPr = (mNonVisualPr != null) && (mNonVisualPr.getCNvProperties() != null) ?
                     ms.as(getNonVisualPr().getCNvProperties(), DmlCnvPrShape.class) : null;
 
-                // WORDSNET-17530 Take in account “txBox” attribute of the "cNvSpPr", while determining DML textbox.
+                // FIX 17530 - Take in account “txBox” attribute of the "cNvSpPr", while determining DML textbox.
                 shapeType = (nvPr != null) && nvPr.getTextBox() ? ShapeType.TEXT_BOX : shapeType;
             }
 

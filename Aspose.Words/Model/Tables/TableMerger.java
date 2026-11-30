@@ -170,7 +170,7 @@ class TableMerger
     /// </summary>
     private static boolean isTableMergeNeeded(Table table1, Table table2, boolean combineGrids)
     {
-        // WORDSNET-10543 If at least one of the tables has no cells, then we do not compare their formatting at all.
+        // FIX 10543. If at least one of the tables has no cells, then we do not compare their formatting at all.
         if (!table1.hasCells() || !table2.hasCells())
             return false;
 
@@ -251,7 +251,7 @@ class TableMerger
         {
             Table table = adjacentTables.get(tableIndex);
 
-            // WORDSNET-10636 Table in glossary may not have parent.
+            // FIX 10636. Table in glossary may not have parent.
             // Also table can be removed by TableValidator.
             if (table.getParentNode() == null)
                 continue;
@@ -578,7 +578,7 @@ class TableMerger
                     combinedColumns = getColumnCountFromCombinedGrid(combinedGrid, combinedColumnRight);
                     int combinedColumnsCount = combinedColumns - combinedColumnsBeforeCell;
 
-                    // WORDSJAVA-2144 - Can't load RTF with 0-columns merged table inside.
+                    // WORDSJAVA-2144 Can't load RTF with 0-columns merged table inside.
                     Debug.assertTrue(combinedColumnsCount >= 0);
 
                     cell.getCellPr().setGridSpan(combinedColumnsCount);

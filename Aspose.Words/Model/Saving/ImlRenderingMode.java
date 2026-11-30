@@ -6,26 +6,28 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how ink (InkML) objects are rendered to fixed page formats.
-/// </summary>
+/**
+ * Specifies how ink (InkML) objects are rendered to fixed page formats.
+ */
 public /*enum*/ final class ImlRenderingMode
 {
     private ImlRenderingMode(){}
     
-    /// <summary>
-    /// If fall-back shape is available for ink (InkML) object, Aspose.Words renders fall-back shape instead of the InkML.
-    /// </summary>
-    /// <remarks>
-    /// Please note that after saving a document to a fixed page format with fall-back rendering mode,
-    /// InkML objects in the AW document model are permanently replaced with their fall-back counterparts.
-    /// As a result, saving the same document again will always use fall-back shapes, even if <see cref="ImlRenderingMode"/> is set to <see cref="InkML"/>.
-    /// </remarks>
+    /**
+     * If fall-back shape is available for ink (InkML) object, Aspose.Words renders fall-back shape instead of the InkML.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Please note that after saving a document to a fixed page format with fall-back rendering mode, InkML objects in the AW document model are permanently replaced with their fall-back counterparts. As a result, saving the same document again will always use fall-back shapes, even if {@link com.aspose.words.ImlRenderingMode} is set to {@link com.aspose.words.ImlRenderingMode#INK_ML}.
+     * </p>
+     */
     public static final int FALLBACK = 0;
-    /// <summary>
-    /// Aspose.Words ignores fall-back shape of ink (InkML) object and renders InkML itself.
-    /// This is the default mode.
-    /// </summary>
+    /**
+     * Aspose.Words ignores fall-back shape of ink (InkML) object and renders InkML itself. This is the default mode.
+     */
     public static final int INK_ML = 1;
     
     /// <summary>

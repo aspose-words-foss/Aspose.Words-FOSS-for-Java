@@ -10,21 +10,32 @@ import com.aspose.StringUtil;
 import com.aspose.ArrayUtil;
 import com.aspose.ms.System.msString;
 
-/// <summary>
-/// Specifies write protection settings for a document.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/protect-or-encrypt-a-document/">Protect or Encrypt a Document</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <para>Write protection specifies whether the author has recommended that 
-/// the document is to be opened as read-only and/or require a password to modify a document.</para>
-/// 
-/// <para>Write protection is different from document protection. Write protection is specified in 
-/// Microsoft Word in the options of the Save As dialog box.</para>
-/// 
-/// <para>You do not create instances of this class directly. You access document protection settings
-/// via the <see cref="Document.WriteProtection"/> property.</para>
-/// 
-/// </remarks>
+/**
+ * Specifies write protection settings for a document.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/protect-or-encrypt-a-document/">
+ * Protect or Encrypt a Document
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * Write protection specifies whether the author has recommended that the document is to be opened as read-only and/or require a password to modify a document.
+ * </p>
+ * <p>
+ * Write protection is different from document protection. Write protection is specified in Microsoft Word in the options of the Save As dialog box.
+ * </p>
+ * <p>
+ * You do not create instances of this class directly. You access document protection settings via the {@link com.aspose.words.Document#getWriteProtection()} property.
+ * </p>
+ * </p>
+ */
 public class WriteProtection implements Cloneable
 {
     /// <summary>
@@ -44,20 +55,34 @@ public class WriteProtection implements Cloneable
         return lhs;
     }
 
-    /// <summary>
-    /// Specifies whether the document author has recommended that the document be opened as read-only.
-    /// </summary>
+    /**
+     * Specifies whether the document author has recommended that the document be opened as read-only.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getReadOnlyRecommended() { return mReadOnlyRecommended; }
+    /**
+     * Specifies whether the document author has recommended that the document be opened as read-only.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setReadOnlyRecommended(boolean value) { mReadOnlyRecommended = value; }
 
-    /// <summary>
-    /// Sets the write protection password for the document. 
-    /// </summary>
-    /// <remarks>
-    /// <para>If a password is set, Microsoft Word will require the user to enter it or open 
-    /// the document as read-only.</para>
-    /// </remarks>
-    /// <param name="password">The password to set. Cannot be <c>null</c>, but can be an empty string.</param>
+    /**
+     * Sets the write protection password for the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * If a password is set, Microsoft Word will require the user to enter it or open the document as read-only.
+     * </p>
+     * </p>
+     *
+     * @param password The password to set. Cannot be {@code null}, but can be an empty string.
+     */
     public void setPassword(String password)
     {
         ArgumentUtil.checkNotNull(password, "password");
@@ -70,10 +95,9 @@ public class WriteProtection implements Cloneable
         mPasswordHash.Hash = null;
     }
 
-    /// <summary>
-    /// Returns <c>true</c> if the specified password is the same as the write-protection password the document was protected with.
-    /// If document is not write-protected with password then returns <c>false</c>.
-    /// </summary>
+    /**
+     * Returns {@code true} if the specified password is the same as the write-protection password the document was protected with. If document is not write-protected with password then returns {@code false}.
+     */
     public boolean validatePassword(String password)
     {
         if (StringUtil.hasChars(password))
@@ -111,9 +135,11 @@ public class WriteProtection implements Cloneable
     /// </summary>
     PasswordHash getPasswordHash() { return mPasswordHash; }
 
-    /// <summary>
-    /// Returns <c>true</c> when a write protection password is set.
-    /// </summary>
+    /**
+     * Returns {@code true} when a write protection password is set.
+     *
+     * @return {@code true} when a write protection password is set.
+     */
     public boolean isWriteProtected() { return (StringUtil.hasChars(mPassword) || !mPasswordHash.isEmpty()); }
 
     /// <summary>

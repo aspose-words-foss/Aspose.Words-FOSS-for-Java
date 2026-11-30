@@ -6,21 +6,21 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies how lists are exported into Markdown.
-/// </summary>
+/**
+ * Specifies how lists are exported into Markdown.
+ */
 public /*enum*/ final class MarkdownListExportMode
 {
     private MarkdownListExportMode(){}
     
-    /// <summary>
-    /// Export list items compatible with Markdown syntax.
-    /// </summary>
+    /**
+     * Export list items compatible with Markdown syntax.
+     */
     public static final int MARKDOWN_SYNTAX = 0;
 
-    /// <summary>
-    /// Export list items as plain text.
-    /// </summary>
+    /**
+     * Export list items as plain text.
+     */
     public static final int PLAIN_TEXT = 1;
     
     /// <summary>

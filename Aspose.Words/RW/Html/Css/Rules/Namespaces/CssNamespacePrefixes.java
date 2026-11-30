@@ -9,7 +9,7 @@ import com.aspose.Debug;
 import com.aspose.StringUtil;
 import com.aspose.DictionaryExtension;
 import com.aspose.ms.System.Collections.msDictionary;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.words.ref.Ref;
 
 
@@ -73,6 +73,6 @@ class CssNamespacePrefixes
     /// <summary>
     /// Maps declared CSS namespace prefixes to namespace names. Keys are not empty.
     /// </summary>
-    private /*final*/ HashMap<String, CssNamespace> mPrefixToNamespaceMap = new HashMap<String, CssNamespace>();
+    private /*final*/ LinkedHashMap<String, CssNamespace> mPrefixToNamespaceMap = new LinkedHashMap<String, CssNamespace>();
 }
 

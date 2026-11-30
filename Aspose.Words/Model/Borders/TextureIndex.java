@@ -6,179 +6,175 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies shading texture.
-/// </summary>
+/**
+ * Specifies shading texture.
+ */
 public /*enum*/ final class TextureIndex
 {
     private TextureIndex(){}
     
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_10_PERCENT = 3;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_12_PT_5_PERCENT = 37;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_15_PERCENT = 38;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_17_PT_5_PERCENT = 39;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_20_PERCENT = 4;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_22_PT_5_PERCENT = 40;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_25_PERCENT = 5;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_27_PT_5_PERCENT = 41;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_2_PT_5_PERCENT = 35;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_30_PERCENT = 6;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_32_PT_5_PERCENT = 42;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_35_PERCENT = 43;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_37_PT_5_PERCENT = 44;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_40_PERCENT = 7;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_42_PT_5_PERCENT = 45;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_45_PERCENT = 46;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_47_PT_5_PERCENT = 47;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_50_PERCENT = 8;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_52_PT_5_PERCENT = 48;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_55_PERCENT = 49;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_57_PT_5_PERCENT = 50;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_5_PERCENT = 2;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_60_PERCENT = 9;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_62_PT_5_PERCENT = 51;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_65_PERCENT = 52;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_67_PT_5_PERCENT = 53;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_70_PERCENT = 10;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_72_PT_5_PERCENT = 54;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_75_PERCENT = 11;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_77_PT_5_PERCENT = 55;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_7_PT_5_PERCENT = 36;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_80_PERCENT = 12;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_82_PT_5_PERCENT = 56;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_85_PERCENT = 57;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_87_PT_5_PERCENT = 58;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_90_PERCENT = 13;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_92_PT_5_PERCENT = 59;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_95_PERCENT = 60;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_97_PT_5_PERCENT = 61;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_CROSS = 24;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_DARK_CROSS = 18;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_DARK_DIAGONAL_CROSS = 19;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_DARK_DIAGONAL_DOWN = 16;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_DARK_DIAGONAL_UP = 17;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_DARK_HORIZONTAL = 14;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_DARK_VERTICAL = 15;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_DIAGONAL_CROSS = 25;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_DIAGONAL_DOWN = 22;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_DIAGONAL_UP = 23;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_HORIZONTAL = 20;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_NONE = 0;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_SOLID = 1;
-    /// <summary>
-    /// </summary>
+    /**
+     */
     public static final int TEXTURE_VERTICAL = 21;
-    /// <summary>
-    /// Specifies that there shall be no pattern used on the current shaded region 
-    /// (i.e. the pattern shall be a complete fill with the background color).
-    /// </summary>
-    /// <dev>
-    /// Actually the Word does not renders shading with such pattern type i.e. shading is invisible (WORDSNET-17402).
-    /// </dev>
+    /**
+     * Specifies that there shall be no pattern used on the current shaded region (i.e. the pattern shall be a complete fill with the background color).
+     */
     public static final int TEXTURE_NIL = 65535;
     
     /// <summary>

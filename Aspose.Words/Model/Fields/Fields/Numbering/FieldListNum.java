@@ -12,10 +12,16 @@ import com.aspose.StringUtil;
 import com.aspose.FormatterPal;
 
 
-/// <summary>
-/// Implements the LISTNUM field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
+/**
+ * Implements the LISTNUM field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class FieldListNum extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ NodeRange getFakeResult() throws Exception
@@ -65,22 +71,37 @@ public class FieldListNum extends Field implements IFieldCodeTokenInfoProvider
         }
     }
 
-    /// <summary>
-    /// Gets or sets the name of the abstract numbering definition used for the numbering.
-    /// </summary>
+    /**
+     * Gets the name of the abstract numbering definition used for the numbering.
+     *
+     * @return The name of the abstract numbering definition used for the numbering.
+     */
     public String getListName() { return getFieldCodeCache().getArgumentAsString(LIST_NAME_ARGUMENT_INDEX); }
+    /**
+     * Sets the name of the abstract numbering definition used for the numbering.
+     *
+     * @param value The name of the abstract numbering definition used for the numbering.
+     */
     public void setListName(String value) throws Exception { getFieldCodeCache().setArgument(LIST_NAME_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Returns a value indicating whether the name of an abstract numbering definition
-    /// is provided by the field's code.
-    /// </summary>
+    /**
+     * Returns a value indicating whether the name of an abstract numbering definition is provided by the field's code.
+     *
+     * @return A value indicating whether the name of an abstract numbering definition is provided by the field's code.
+     */
     public boolean hasListName() { return getFieldCodeCache().hasArgument(LIST_NAME_ARGUMENT_INDEX); }
 
-    /// <summary>
-    /// Gets or sets the level in the list, overriding the default behavior of the field.
-    /// </summary>
+    /**
+     * Gets the level in the list, overriding the default behavior of the field.
+     *
+     * @return The level in the list, overriding the default behavior of the field.
+     */
     public String getListLevel() { return getFieldCodeCache().getSwitchArgumentAsString(LIST_LEVEL_SWITCH); }
+    /**
+     * Sets the level in the list, overriding the default behavior of the field.
+     *
+     * @param value The level in the list, overriding the default behavior of the field.
+     */
     public void setListLevel(String value) throws Exception { getFieldCodeCache().setSwitchAsInt32(LIST_LEVEL_SWITCH, value); }
 
     int getListLevelAsInt32() { return parseIntSwitchValue(getListLevel()); }
@@ -100,10 +121,17 @@ public class FieldListNum extends Field implements IFieldCodeTokenInfoProvider
         return value - 1;
     }
 
-    /// <summary>
-    /// Gets or sets the starting value for this field.
-    /// </summary>
+    /**
+     * Gets the starting value for this field.
+     *
+     * @return The starting value for this field.
+     */
     public String getStartingNumber() { return getFieldCodeCache().getSwitchArgumentAsString(STARTING_NUMBER_SWITCH); }
+    /**
+     * Sets the starting value for this field.
+     *
+     * @param value The starting value for this field.
+     */
     public void setStartingNumber(String value) throws Exception { getFieldCodeCache().setSwitchAsInt32(STARTING_NUMBER_SWITCH, value); }
 
     int getStartingNumberAsInt32() { return parseIntSwitchValue(getStartingNumber()); }
@@ -123,6 +151,10 @@ public class FieldListNum extends Field implements IFieldCodeTokenInfoProvider
         return value;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {

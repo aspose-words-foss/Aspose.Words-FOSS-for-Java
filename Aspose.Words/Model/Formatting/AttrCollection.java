@@ -305,7 +305,7 @@ abstract class AttrCollection extends SortedShortListIntegerFallback
 
                 if (srcValue instanceof ComplexFontName)
                 {
-                    // WORDSJAVA-1127 Aspose.Words for Java consumes too much memory during PDF conversion.
+                    // FIX WORDSJAVA-1127: Aspose.Words for Java consumes too much memory during PDF conversion.
                     // ComplexFontName is immutable object so we don't need to clone it.
                     newValue = srcValue;
                 }
@@ -388,7 +388,7 @@ abstract class AttrCollection extends SortedShortListIntegerFallback
             }
             else if (srcComplex instanceof ComplexFontName)
             {
-                // WORDSJAVA-1127 Aspose.Words for Java consumes too much memory during PDF conversion.
+                // FIX WORDSJAVA-1127: Aspose.Words for Java consumes too much memory during PDF conversion.
                 // ComplexFontName is immutable object so we don't need to clone it.
                 newValue = srcComplex;
             }
@@ -503,7 +503,7 @@ abstract class AttrCollection extends SortedShortListIntegerFallback
                 // If we have a complex attribute, we must clone.
                 if (childValue instanceof IComplexAttr)
                 {
-                    // WORDSJAVA-1127 Aspose.Words for Java consumes too much memory during PDF conversion.
+                    // FIX WORDSJAVA-1127: Aspose.Words for Java consumes too much memory during PDF conversion.
                     // ComplexFontName is immutable object so we don't need to clone it.
                     if (!(childValue instanceof ComplexFontName))
                     {
@@ -562,7 +562,7 @@ abstract class AttrCollection extends SortedShortListIntegerFallback
             case ParaAttr.SYS_FIRST_LINE_INDENT_97:
             case ParaAttr.SYS_LEFT_INDENT_97:
             case ParaAttr.SYS_RIGHT_INDENT_97:
-            // WORDSNET-18265 Added attribute.
+            // FIX 18265. Added attribute.
             case WordAttrCollection.SYS_DIRECT_ATTRS_BACKUP:
                 return true;
             default:

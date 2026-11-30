@@ -104,7 +104,7 @@ class MarkdownTableWriter
             flushParagraphs();
 
             // Fill with empty cells to the end and finish split row.
-            // WORDSNET-25339 Resilience when number of columns in table cannot be determined properly.
+            // FIX 25339 Resilience when number of columns in table cannot be determined properly.
             msStringBuilder.append(getBuilder(), CellBlock.SEPARATOR_CHAR, Math.max(0, getColsCount() - getCurCell().getColumnIndex()));
             msStringBuilder.append(getBuilder(), getParagraphBreak());
 
@@ -178,7 +178,7 @@ class MarkdownTableWriter
         else
         {
             // Close last cell.
-            // WORDSNET-25339 Resilience when number of columns in table cannot be determined properly.
+            // FIX 25339. Resilience when number of columns in table cannot be determined properly.
             msStringBuilder.append(getBuilder(), CellBlock.SEPARATOR_CHAR, Math.max(1, getColsCount() - getCurCell().getColumnIndex()));
             msStringBuilder.append(getBuilder(), getParagraphBreak());
 
@@ -284,14 +284,14 @@ class MarkdownTableWriter
 
         getBuilder().append(CellBlock.SEPARATOR_CHAR);
 
-        // WORDSNET-25339 Loop through the all columns of table
+        // FIX 25339. Loop through the all columns of table
         // instead of all cells of the current row.
         for (int i = 0; i < getColsCount(); i++)
         {
             // It is not necessary, but lets add one indentation space for better looking.
             getBuilder().append(' ');
 
-            // WORDSNET-20425 New option is introduced to control over alignment of the tables content.
+            // FIX 20425. New option is introduced to control over alignment of the tables content.
             /*ParagraphAlignment*/int alignment = ParagraphAlignment.LEFT;
             if ((i < row.getCells().getCount()) && row.getCells().get(i).getFirstParagraph() != null)
                 alignment = getParagraphAlignment(row.getCells().get(i).getFirstParagraph());
@@ -373,7 +373,7 @@ class MarkdownTableWriter
         int colIndex = cell.getColumnIndex();
 
         Row row = cell.getParentRow().getNextRow();
-        // WORDSNET-25335 Get rid of row.NextRow in clause to avoid null reference exception.
+        // FIX 25335. Get rid of row.NextRow in clause to avoid null reference exception.
         while ((row != null) && (row.getCells().get(colIndex) != null) && (row.getCells().get(colIndex).getCellPr().getVerticalMerge() == CellMerge.PREVIOUS))
         {
             result++;

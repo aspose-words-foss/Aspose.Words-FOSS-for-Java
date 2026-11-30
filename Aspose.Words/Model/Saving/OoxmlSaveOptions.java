@@ -7,31 +7,32 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Can be used to specify additional options when saving a document into the <see cref="Words.SaveFormat.Docx"/>,
-/// <see cref="Words.SaveFormat.Docm"/>, <see cref="Words.SaveFormat.Dotx"/>, <see cref="Words.SaveFormat.Dotm"/> or
-/// <see cref="Words.SaveFormat.FlatOpc"/> format.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/specify-save-options/">Specify Save Options</a> documentation article.</para>
-/// </summary>
+/**
+ * Can be used to specify additional options when saving a document into the {@link com.aspose.words.SaveFormat#DOCX}, {@link com.aspose.words.SaveFormat#DOCM}, {@link com.aspose.words.SaveFormat#DOTX}, {@link com.aspose.words.SaveFormat#DOTM} or {@link com.aspose.words.SaveFormat#FLAT_OPC} format.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/specify-save-options/">
+ * Specify Save Options
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class OoxmlSaveOptions extends SaveOptions
 {
-    /// <summary>
-    /// Initializes a new instance of this class that can be used to save a document in the <see cref="Words.SaveFormat.Docx"/> format.
-    /// </summary>
+    /**
+     * Initializes a new instance of this class that can be used to save a document in the {@link com.aspose.words.SaveFormat#DOCX} format.
+     */
     public OoxmlSaveOptions()
     {
     	this(SaveFormat.DOCX);
 	
     }
 
-    /// <summary>
-    /// Initializes a new instance of this class that can be used to save a document in the <see cref="Words.SaveFormat.Docx"/>,
-    /// <see cref="Words.SaveFormat.Docm"/>, <see cref="Words.SaveFormat.Dotx"/>, <see cref="Words.SaveFormat.Dotm"/> or
-    /// <see cref="Words.SaveFormat.FlatOpc"/> format.
-    /// </summary>
-    /// <param name="saveFormat">Can be <see cref="Words.SaveFormat.Docx"/>, <see cref="Words.SaveFormat.Docm"/>,
-    /// <see cref="Words.SaveFormat.Dotx"/>, <see cref="Words.SaveFormat.Dotm"/> or <see cref="Words.SaveFormat.FlatOpc"/>.
-    /// </param>
+    /**
+     * Initializes a new instance of this class that can be used to save a document in the {@link com.aspose.words.SaveFormat#DOCX}, {@link com.aspose.words.SaveFormat#DOCM}, {@link com.aspose.words.SaveFormat#DOTX}, {@link com.aspose.words.SaveFormat#DOTM} or {@link com.aspose.words.SaveFormat#FLAT_OPC} format.
+     *
+     * @param saveFormat Can be {@link com.aspose.words.SaveFormat#DOCX}, {@link com.aspose.words.SaveFormat#DOCM}, {@link com.aspose.words.SaveFormat#DOTX}, {@link com.aspose.words.SaveFormat#DOTM} or {@link com.aspose.words.SaveFormat#FLAT_OPC}. The value must be one of {@link com.aspose.words.SaveFormat} constants.
+     */
     public OoxmlSaveOptions(/*SaveFormat*/int saveFormat)
     {
         setWriteClrSchemeMapping(true);
@@ -76,12 +77,17 @@ public class OoxmlSaveOptions extends SaveOptions
         setWrite2019LatentStyle(false);
     }
 
-    /// <summary>
-    /// Specifies the format in which the document will be saved if this save options object is used.
-    /// Can be <see cref="Words.SaveFormat.Docx"/>, <see cref="Words.SaveFormat.Docm"/>,
-    /// <see cref="Words.SaveFormat.Dotx"/>, <see cref="Words.SaveFormat.Dotm"/> or <see cref="Words.SaveFormat.FlatOpc"/>.
-    /// </summary>
+    /**
+     * Specifies the format in which the document will be saved if this save options object is used. Can be {@link com.aspose.words.SaveFormat#DOCX}, {@link com.aspose.words.SaveFormat#DOCM}, {@link com.aspose.words.SaveFormat#DOTX}, {@link com.aspose.words.SaveFormat#DOTM} or {@link com.aspose.words.SaveFormat#FLAT_OPC}.
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.SaveFormat} constants.
+     */
     public /*override*/ /*SaveFormat*/int getSaveFormat() { return mSaveFormat; }
+    /**
+     * Specifies the format in which the document will be saved if this save options object is used. Can be {@link com.aspose.words.SaveFormat#DOCX}, {@link com.aspose.words.SaveFormat#DOCM}, {@link com.aspose.words.SaveFormat#DOTX}, {@link com.aspose.words.SaveFormat#DOTM} or {@link com.aspose.words.SaveFormat#FLAT_OPC}.
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.SaveFormat} constants.
+     */
     public /*override*/ void setSaveFormat(/*SaveFormat*/int value) { setSaveFormatCore(value); }
 
     private void setSaveFormatCore(/*SaveFormat*/int saveFormat)
@@ -103,20 +109,46 @@ public class OoxmlSaveOptions extends SaveOptions
         }
     }
 
-    /// <summary>
-    /// Gets/sets a password to encrypt document using ECMA376 Standard encryption algorithm.
-    /// </summary>
-    /// <remarks>
-    /// <para>In order to save document without encryption this property should be <c>null</c> or empty string.</para>
-    /// </remarks>
-    public String getPassword() { return mPassword; }; public void setPassword(String value) { mPassword = value; };
+    /**
+     * Gets/sets a password to encrypt document using ECMA376 Standard encryption algorithm.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * In order to save document without encryption this property should be {@code null} or empty string.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
+    public String getPassword() { return mPassword; };
+    /**
+     * Gets/sets a password to encrypt document using ECMA376 Standard encryption algorithm.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * In order to save document without encryption this property should be {@code null} or empty string.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
+    public void setPassword(String value) { mPassword = value; };
 
     private String mPassword;
 
-    /// <summary>
-    /// Specifies the OOXML version for the output document.
-    /// The default value is <see cref="OoxmlCompliance.Ecma376_2006"/>.
-    /// </summary>
+    /**
+     * Specifies the OOXML version for the output document. The default value is {@link com.aspose.words.OoxmlCompliance#ECMA_376_2006}.
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.OoxmlCompliance} constants.
+     */
     public /*OoxmlCompliance*/int getCompliance()
     {
         switch (getComplianceCore())
@@ -131,6 +163,11 @@ public class OoxmlSaveOptions extends SaveOptions
                 throw new IllegalStateException("Unknown OOXML version value.");
         }
     }
+    /**
+     * Specifies the OOXML version for the output document. The default value is {@link com.aspose.words.OoxmlCompliance#ECMA_376_2006}.
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.OoxmlCompliance} constants.
+     */
     public void setCompliance(/*OoxmlCompliance*/int value)
     {
         switch (value)
@@ -149,34 +186,67 @@ public class OoxmlSaveOptions extends SaveOptions
         }
     }
 
-    /// <summary>
-    /// Keeps original representation of legacy control characters.
-    /// </summary>
-    public boolean getKeepLegacyControlChars() { return mKeepLegacyControlChars; }; public void setKeepLegacyControlChars(boolean value) { mKeepLegacyControlChars = value; };
+    /**
+     * Keeps original representation of legacy control characters.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
+    public boolean getKeepLegacyControlChars() { return mKeepLegacyControlChars; };
+    /**
+     * Keeps original representation of legacy control characters.
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
+    public void setKeepLegacyControlChars(boolean value) { mKeepLegacyControlChars = value; };
 
     private boolean mKeepLegacyControlChars;
 
-    /// <summary>
-    /// Specifies the compression level used to save document.
-    /// The default value is <see cref="Aspose.Words.Saving.CompressionLevel.Normal"/>.
-    /// </summary>
-    public /*CompressionLevel*/int getCompressionLevel() { return mCompressionLevel; }; public void setCompressionLevel(/*CompressionLevel*/int value) { mCompressionLevel = value; };
+    /**
+     * Specifies the compression level used to save document. The default value is {@link com.aspose.words.CompressionLevel#NORMAL}.
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.CompressionLevel} constants.
+     */
+    public /*CompressionLevel*/int getCompressionLevel() { return mCompressionLevel; };
+    /**
+     * Specifies the compression level used to save document. The default value is {@link com.aspose.words.CompressionLevel#NORMAL}.
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.CompressionLevel} constants.
+     */
+    public void setCompressionLevel(/*CompressionLevel*/int value) { mCompressionLevel = value; };
 
     private /*CompressionLevel*/int mCompressionLevel;
 
-    /// <summary>
-    /// Specifies whether or not to use ZIP64 format extensions for the output document.
-    /// The default value is <see cref="Saving.Zip64Mode.Never"/>.
-    /// </summary>
-    /// <seealso cref="Zip64Mode"/>
-    public /*Zip64Mode*/int getZip64Mode() { return mZip64Mode; }; public void setZip64Mode(/*Zip64Mode*/int value) { mZip64Mode = value; };
+    /**
+     * Specifies whether or not to use ZIP64 format extensions for the output document. The default value is {@link com.aspose.words.Zip64Mode#NEVER}.
+     *
+     * @see com.aspose.words.OoxmlSaveOptions#getZip64Mode()
+     * @see com.aspose.words.OoxmlSaveOptions#setZip64Mode(int)
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.Zip64Mode} constants.
+     */
+    public /*Zip64Mode*/int getZip64Mode() { return mZip64Mode; };
+    /**
+     * Specifies whether or not to use ZIP64 format extensions for the output document. The default value is {@link com.aspose.words.Zip64Mode#NEVER}.
+     *
+     * @see com.aspose.words.OoxmlSaveOptions#getZip64Mode()
+     * @see com.aspose.words.OoxmlSaveOptions#setZip64Mode(int)
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.Zip64Mode} constants.
+     */
+    public void setZip64Mode(/*Zip64Mode*/int value) { mZip64Mode = value; };
 
     private /*Zip64Mode*/int mZip64Mode;
 
-    /// <summary>
-    /// Gets or sets <see cref="Aspose.Words.Saving.DigitalSignatureDetails"/> object used to sign a document.
-    /// </summary>
-    public DigitalSignatureDetails getDigitalSignatureDetails() { return mDigitalSignatureDetails; }; public void setDigitalSignatureDetails(DigitalSignatureDetails value) { mDigitalSignatureDetails = value; };
+    /**
+     * Gets {@link com.aspose.words.DigitalSignatureDetails} object used to sign a document.
+     *
+     * @return {@link com.aspose.words.DigitalSignatureDetails} object used to sign a document.
+     */
+    public DigitalSignatureDetails getDigitalSignatureDetails() { return mDigitalSignatureDetails; };
+    /**
+     * Sets {@link com.aspose.words.DigitalSignatureDetails} object used to sign a document.
+     *
+     * @param value {@link com.aspose.words.DigitalSignatureDetails} object used to sign a document.
+     */
+    public void setDigitalSignatureDetails(DigitalSignatureDetails value) { mDigitalSignatureDetails = value; };
 
     private DigitalSignatureDetails mDigitalSignatureDetails;
 
@@ -209,28 +279,28 @@ public class OoxmlSaveOptions extends SaveOptions
     private boolean mWriteClrSchemeMapping;
 
     /// <summary>
-    /// Refers to WORDSNET-6575 Used to avoid accept lot of golds.
+    /// Refers to WORDSNET-6575. Used to avoid accept lot of golds.
     /// </summary>
     boolean getWriteWordCountOption() { return mWriteWordCountOption; }; void setWriteWordCountOption(boolean value) { mWriteWordCountOption = value; };
 
     private boolean mWriteWordCountOption;
 
     /// <summary>
-    /// Refers to WORDSNET-9070 Used to avoid accept lot of golds.
+    /// Refers to WORDSNET-9070. Used to avoid accept lot of golds.
     /// </summary>
     boolean getWriteDoNotTrackMovesCorrectly() { return mWriteDoNotTrackMovesCorrectly; }; void setWriteDoNotTrackMovesCorrectly(boolean value) { mWriteDoNotTrackMovesCorrectly = value; };
 
     private boolean mWriteDoNotTrackMovesCorrectly;
 
     /// <summary>
-    /// Refers to WORDSNET-14123 Used to avoid accepting lot of golds.
+    /// Refers to WORDSNET-14123. Used to avoid accepting lot of golds.
     /// </summary>
     boolean getWriteExtendedIds() { return mWriteExtendedIds; }; void setWriteExtendedIds(boolean value) { mWriteExtendedIds = value; };
 
     private boolean mWriteExtendedIds;
 
     /// <summary>
-    /// Refers to WORDSNET-22367 Used to avoid accepting lot of golds.
+    /// Refers to WORDSNET-22367. Used to avoid accepting lot of golds.
     /// </summary>
     boolean getWrite2019LatentStyle() { return mWrite2019LatentStyle; }; void setWrite2019LatentStyle(boolean value) { mWrite2019LatentStyle = value; };
 
@@ -249,7 +319,7 @@ public class OoxmlSaveOptions extends SaveOptions
     /// Controls whether LatentStyles collection is written to output document file.
     /// </summary>
     /// <remarks>
-    /// Relates to WORDSNET-24602
+    /// Relates to WORDSNET-24602.
     /// </remarks>
     boolean getWriteLatentStyles() { return mWriteLatentStyles; }; void setWriteLatentStyles(boolean value) { mWriteLatentStyles = value; };
 

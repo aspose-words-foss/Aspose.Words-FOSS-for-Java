@@ -101,7 +101,7 @@ class ShapeSizeValidationHelper
         double tolerance = ConvertUtilCore.mmToPoint(1.0); // 1 mm
         boolean isOutsideMargins = ps.getContentLeft() - leftOnPage > tolerance || ps.getContentTop() - topOnPage > tolerance;
 
-        // WORDSNET-12462 If a shape is placed inside page margins, scale it to be inside them,
+        // FIX 12462. If a shape is placed inside page margins, scale it to be inside them,
         // if a shape is placed outside page margins, scale it to be inside page.
         double allowedWidth = isOutsideMargins ? ps.getPageWidth() - leftOnPage : ps.getContentRight() - leftOnPage;
         double allowedHeight = isOutsideMargins ? ps.getPageHeight() - topOnPage : ps.getContentBottom() - topOnPage;
@@ -184,7 +184,7 @@ class ShapeSizeValidationHelper
         if ((width > 0) && (height > 0))
             return false;
 
-        // WORDSNET-21405 Requires scaling if the container is a textbox.
+        // FIX 21405. Requires scaling if the container is a textbox.
         Shape parentShape = ms.as(shape.getAncestor(NodeType.SHAPE), Shape.class);
         if ((parentShape != null) && parentShape.isTextBox())
             return true;
@@ -198,7 +198,7 @@ class ShapeSizeValidationHelper
             Cell parentCell = (Cell)shape.getAncestor(NodeType.CELL);
             if (isExceedsMaxShapeSize(imageSize))
             {
-                // WORDSNET-20267 If table width is Auto then there is no container width to scale.
+                // FIX 20267. If table width is Auto then there is no container width to scale.
                 if ((parentCell == null) || !parentCell.getParentTable().getAllowAutoFit())
                     scaleRequired = true;
             }
@@ -217,9 +217,9 @@ class ShapeSizeValidationHelper
                 }
                 else
                 {
-                    // WORDSNET-10718 MS Word scales large images to fit on page.
+                    // FIX 10718. MS Word scales large images to fit on page.
                     // It scales to the narrowest column regardless in which column this shape resides. 
-                    // WORDSNET-18016 Shape might be inside SDT.
+                    // FIX 18016. Shape might be inside SDT.
                     SizeD pageMinContentSize = getPageMinContentSize(shape, (Paragraph)shape.getAncestor(NodeType.PARAGRAPH));
                     if (imageSize.isExceeds(pageMinContentSize) && !pageMinContentSize.isEmpty())
                         scaleRequired = true;
@@ -310,7 +310,7 @@ class ShapeSizeValidationHelper
         }
         else
         {
-            // WORDSNET-10718 MS Word scales to the narrowest column regardless in which column this shape resides. 
+            // FIX 10718. MS Word scales to the narrowest column regardless in which column this shape resides. 
             SizeD pageMinContentSize = getPageMinContentSize(shape, parentParagraph);
             if (!pageMinContentSize.isEmpty())
                 targetSize = pageMinContentSize;

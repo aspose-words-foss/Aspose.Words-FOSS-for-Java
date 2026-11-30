@@ -6,38 +6,40 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Possible values for how large or small the document appears on the screen in Microsoft Word.
-/// </summary>
-/// <seealso cref="ViewOptions"/>
-/// <seealso cref="ViewOptions.ZoomType"/>
+/**
+ * Possible values for how large or small the document appears on the screen in Microsoft Word.
+ *
+ * @see com.aspose.words.ViewOptions
+ * @see com.aspose.words.ViewOptions#getZoomType()
+ * @see com.aspose.words.ViewOptions#setZoomType(int)
+ */
 public /*enum*/ final class ZoomType
 {
     private ZoomType(){}
     
-    /// <summary>
-    /// Zoom percentage is set explicitly. It is not recalculated automatically when control size changes.
-    /// </summary>
+    /**
+     * Zoom percentage is set explicitly. It is not recalculated automatically when control size changes.
+     */
     public static final int CUSTOM = 0;
 
-    /// <summary>
-    /// Indicates to use the explicit zoom percentage. Same as <see cref="Custom"/>.
-    /// </summary>
+    /**
+     * Indicates to use the explicit zoom percentage. Same as {@link com.aspose.words.ZoomType#CUSTOM}.
+     */
     public static final int NONE = CUSTOM;
 
-    /// <summary>
-    /// Zoom percentage is automatically recalculated to fit one full page.
-    /// </summary>
+    /**
+     * Zoom percentage is automatically recalculated to fit one full page.
+     */
     public static final int FULL_PAGE = 1;
 
-    /// <summary>
-    /// Zoom percentage is automatically recalculated to fit page width.
-    /// </summary>
+    /**
+     * Zoom percentage is automatically recalculated to fit page width.
+     */
     public static final int PAGE_WIDTH = 2;
 
-    /// <summary>
-    /// Zoom percentage is automatically recalculated to fit text.
-    /// </summary>
+    /**
+     * Zoom percentage is automatically recalculated to fit text.
+     */
     public static final int TEXT_FIT = 3;
     
     /// <summary>

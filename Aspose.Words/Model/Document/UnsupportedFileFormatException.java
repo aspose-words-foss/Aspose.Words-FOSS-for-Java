@@ -7,10 +7,16 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Thrown during document load, when the document format is not recognized or not supported by Aspose.Words.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/programming-with-documents/">Programming with Documents</a> documentation article.</para>
-/// </summary>
+/**
+ * Thrown during document load, when the document format is not recognized or not supported by Aspose.Words.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/programming-with-documents/">
+ * Programming with Documents
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class UnsupportedFileFormatException extends Exception
 {
     /// <summary>

@@ -16,7 +16,7 @@ class FieldCodeXE
     /// </summary>
     FieldCodeXE(FieldXE field)
     {
-        // WORDSNET-22419 NullReferenceException occurs during UpdateFields.
+        // FIX 22419 - NullReferenceException occurs during UpdateFields.
         mTextRange = field.getTextRange();
         mText = field.getText();
         mIsBold = field.isBold();

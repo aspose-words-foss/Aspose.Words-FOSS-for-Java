@@ -2288,7 +2288,7 @@ class ShapePrBag
                 case ShapeAttr.SHAPE_TYPE:
                     ShapeType = value;
                     break;
-                // WORDSNET-16589 Skip readonly attribute.
+                // FIX 16589 - Skip readonly attribute.
                 case ShapeAttr.GFX_DATA:
                     break;
                 case ShapeAttr.CONNECTOR_RULE:

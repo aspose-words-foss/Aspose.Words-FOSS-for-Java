@@ -10,25 +10,35 @@ import com.aspose.ms.System.Collections.msArrayList;
 import java.util.ArrayList;
 
 
-/// <summary>
-/// Represents a collection of instances of the <see cref="Frameset"/> class.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/programming-with-documents/">Programming with Documents</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents a collection of instances of the {@link com.aspose.words.Frameset} class.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/programming-with-documents/">
+ * Programming with Documents
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class FramesetCollection implements Iterable<Frameset>
 {
-    /// <summary>
-    /// Gets the number of frames or frames pages contained in the collection.
-    /// </summary>
+    /**
+     * Gets the number of frames or frames pages contained in the collection.
+     *
+     * @return The number of frames or frames pages contained in the collection.
+     */
     public int getCount() { return mItems.size(); }
 
-    /// <summary>
-    /// Gets a frame or frames page at the specified index.
-    /// </summary>
+    /**
+     * Gets a frame or frames page at the specified index.
+     *
+     * @return A frame or frames page at the specified index.
+     */
     public Frameset get(int index) { return mItems.get(index); }
 
-    /// <summary>
-    /// Returns an enumerator that iterates through the collection.
-    /// </summary>
+    /**
+     * Returns an enumerator that iterates through the collection.
+     */
     public Iterator<Frameset> iterator()
     {
         return mItems.iterator();

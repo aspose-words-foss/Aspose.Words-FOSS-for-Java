@@ -8,26 +8,32 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Represents a continuous range of pages.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/programming-with-documents/">Programming with Documents</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents a continuous range of pages.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/programming-with-documents/">
+ * Programming with Documents
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public final class PageRange
 {
-    /// <summary>
-    /// Creates a new page range object.
-    /// </summary>
-    /// <param name="from">
-    /// The starting page zero-based index.
-    /// </param>
-    /// <param name="to">
-    /// The ending page zero-based index. 
-    /// If it exceeds the index of the last page in the document, 
-    /// it is truncated to fit in the document on rendering.
-    /// </param>
-    /// <remarks>
-    /// <ms><see cref="int.MaxValue"/></ms><java><b>Integer.MAX_VALUE</b></java><cpp><see cref="int.MaxValue"/></cpp> means the last page in the document.
-    /// </remarks>
+    /**
+     * Creates a new page range object.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <b>Integer.MAX_VALUE</b> means the last page in the document.
+     * </p>
+     *
+     * @param from The starting page zero-based index.
+     * @param to The ending page zero-based index. If it exceeds the index of the last page in the document, it is truncated to fit in the document on rendering.
+     */
     public PageRange(int from, int to)
     {
         if (from < 0)

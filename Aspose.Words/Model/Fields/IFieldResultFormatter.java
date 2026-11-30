@@ -8,41 +8,61 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Implement this interface if you want to control how the field result is formatted.
-/// </summary>
+/**
+ * Implement this interface if you want to control how the field result is formatted.
+ */
 public interface IFieldResultFormatter
 {
-    /// <summary>
-    /// Called when Aspose.Words applies a numeric format switch, i.e. \# "#.##".
-    /// </summary>
-    /// <remarks>
-    /// The implementation should return <c>null</c> to indicate that the default formatting should be applied.
-    /// </remarks>
+    /**
+     * Called when Aspose.Words applies a numeric format switch, i.e. \# "#.##".
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The implementation should return {@code null} to indicate that the default formatting should be applied.
+     * </p>
+     */
     public String formatNumeric(double value, String format);
 
-    /// <summary>
-    /// Called when Aspose.Words applies a date/time format switch, i.e. \@ "dd.MM.yyyy".
-    /// </summary>
-    /// <remarks>
-    /// The implementation should return <c>null</c> to indicate that the default formatting should be applied.
-    /// </remarks>
+    /**
+     * Called when Aspose.Words applies a date/time format switch, i.e. \@ "dd.MM.yyyy".
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The implementation should return {@code null} to indicate that the default formatting should be applied.
+     * </p>
+     */
     public String formatDateTime(java.util.Date value, String format, /*CalendarType*/int calendarType);
 
-    /// <summary>
-    /// Called when Aspose.Words applies a capitalization format switch, i.e. \* Upper.
-    /// </summary>
-    /// <remarks>
-    /// The implementation should return <c>null</c> to indicate that the default formatting should be applied.
-    /// </remarks>
+    /**
+     * Called when Aspose.Words applies a capitalization format switch, i.e. \* Upper.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The implementation should return {@code null} to indicate that the default formatting should be applied.
+     * </p>
+     */
     public String format(String value, /*GeneralFormat*/int format);
 
-    /// <summary>
-    /// Called when Aspose.Words applies a number format switch, i.e. \* Ordinal.
-    /// </summary>
-    /// <remarks>
-    /// The implementation should return <c>null</c> to indicate that the default formatting should be applied.
-    /// </remarks>
+    /**
+     * Called when Aspose.Words applies a number format switch, i.e. \* Ordinal.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The implementation should return {@code null} to indicate that the default formatting should be applied.
+     * </p>
+     */
     public String format(double value, /*GeneralFormat*/int format);
 }
 

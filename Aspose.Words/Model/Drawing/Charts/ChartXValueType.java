@@ -6,47 +6,38 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Allows to specify type of an X value of a chart series.
-/// </summary>
+/**
+ * Allows to specify type of an X value of a chart series.
+ */
 public /*enum*/ final class ChartXValueType
 {
     private ChartXValueType(){}
     
-    /// <summary>
-    /// Specifies that an X value is a string category.
-    /// </summary>
+    /**
+     * Specifies that an X value is a string category.
+     */
     public static final int STRING = 0;
 
-    /// <summary>
-    /// Specifies that an X value is a double-precision floating-point number.
-    /// </summary>
+    /**
+     * Specifies that an X value is a double-precision floating-point number.
+     */
     public static final int DOUBLE = 1;
 
-    /// <summary>
-    /// Specifies that an X value is a date and time of day.
-    /// </summary>
-    /// <dev>
-    /// Values of this type are locale-specific in Word 2016 charts: correct datetime format must be specified to
-    /// correctly display value/axis labels. See TestChartDataApi tests.
-    /// And even if allowed, this value type may be not useful/correct for some chart types of Word 2016.
-    /// </dev>
+    /**
+     * Specifies that an X value is a date and time of day.
+     */
     public static final int DATE_TIME = 2;
 
-    /// <summary>
-    /// Specifies that an X value is a time of day.
-    /// </summary>
-    /// <dev>
-    /// Values of this type are locale-specific in Word 2016 charts: correct time format must be specified to
-    /// correctly display value/axis labels. See TestChartDataApi tests.
-    /// And even if allowed, this value type may be not useful/correct for some chart types of Word 2016.
-    /// </dev>
+    /**
+     * Specifies that an X value is a time of day.
+     */
     public static final int TIME = 3;
 
-    /// <summary>
-    /// Specifies that an X value is a multilevel value.
-    /// </summary>
-    /// <seealso cref="ChartMultilevelValue"/>
+    /**
+     * Specifies that an X value is a multilevel value.
+     *
+     * @see com.aspose.words.ChartMultilevelValue
+     */
     public static final int MULTILEVEL = 4;
     
     /// <summary>

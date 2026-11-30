@@ -6,7 +6,7 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 import com.aspose.ms.System.Collections.msDictionary;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.ArrayList;
 import com.aspose.ms.System.Collections.msArrayList;
 import com.aspose.DictionaryExtension;
@@ -140,7 +140,7 @@ class DuplicateStyleRemover extends IstdVisitor
     /// </summary>
     private void fillReplacingStyleMap(StyleCollection styles)
     {
-        HashMap<Integer, ArrayList<Style>> hashes = getStylesByHashMap(styles);
+        LinkedHashMap<Integer, ArrayList<Style>> hashes = getStylesByHashMap(styles);
         ArrayList<Style> equalStyles = new ArrayList<Style>();
 
         for (ArrayList<Style> list : (Iterable<ArrayList<Style>>) hashes.values())
@@ -229,9 +229,9 @@ class DuplicateStyleRemover extends IstdVisitor
     /// <summary>
     /// Gets a map of styles by their hash codes.
     /// </summary>
-    private static HashMap<Integer, ArrayList<Style>> getStylesByHashMap(StyleCollection styles)
+    private static LinkedHashMap<Integer, ArrayList<Style>> getStylesByHashMap(StyleCollection styles)
     {
-        HashMap<Integer, ArrayList<Style>> map = new HashMap<Integer, ArrayList<Style>>();
+        LinkedHashMap<Integer, ArrayList<Style>> map = new LinkedHashMap<Integer, ArrayList<Style>>();
 
         for (Style style : styles)
         {
@@ -537,7 +537,7 @@ class DuplicateStyleRemover extends IstdVisitor
         final int MAX_NESTING = 4;
         collectReferencedStyles(style, referencedStyles, MAX_NESTING, true);
 
-        HashMap<Integer, Integer> hashByIstd = new HashMap<Integer, Integer>();
+        LinkedHashMap<Integer, Integer> hashByIstd = new LinkedHashMap<Integer, Integer>();
         msDictionary.add(hashByIstd, style.getIstd(), hashCode);
 
         for (Style referencedStyle : referencedStyles)
@@ -605,7 +605,7 @@ class DuplicateStyleRemover extends IstdVisitor
     /// <summary>
     /// The map of styles to replace: old Istd to new Istd.
     /// </summary>
-    private /*final*/ HashMap<Integer, Integer> mReplacingStyleMap = new HashMap<Integer, Integer>();
+    private /*final*/ LinkedHashMap<Integer, Integer> mReplacingStyleMap = new LinkedHashMap<Integer, Integer>();
 
     private /*final*/ ArrayList<Style> mStylesToRemove = new ArrayList<Style>();
 }

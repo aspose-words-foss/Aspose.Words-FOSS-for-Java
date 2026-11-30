@@ -284,7 +284,7 @@ final class FieldCodeParser implements IDisposable
                 {
                     // Found the end of the current token, exit.
                     endProbingSwitch();
-                    // WORDSNET-26152 set the end position after the last token.
+                    // FIX 26152: set the end position after the last token.
                     finalizeToken();
                     // This can probably move beyond the range.
                     mTokenizer.moveToNextToken();
@@ -308,7 +308,7 @@ final class FieldCodeParser implements IDisposable
             mTokenizer.moveToNextToken();
         }
 
-        // WORDSNET-26152 set the end position after the last token.
+        // FIX 26152: set the end position after the last token.
         finalizeToken();
 
         mIsEof = true;
@@ -438,8 +438,8 @@ final class FieldCodeParser implements IDisposable
     /// <returns>True if the character delimits a token, false to continue parse.</returns>
     private boolean processTextChar(boolean isEscaped, boolean ignoreSymbolicQuotes)
     {
-        // WORDSNET-4241 the first character of the field code sets the field language.
-        // WORDSNET-4848 Support Japanese formatting picture elements.
+        // FIX 4241 - the first character of the field code sets the field language.
+        // FIX 4848 - Support Japanese formatting picture elements.
         setLanguages();
 
         char c = mTokenizer.getCurrentChar();
@@ -514,7 +514,7 @@ final class FieldCodeParser implements IDisposable
         {
             // A whitespace after a token, exit.
             endProbingSwitch();
-            // WORDSNET-26152 set the end position after the last token.
+            // FIX 26152: set the end position after the last token.
             finalizeToken();
 
             return true;
@@ -547,7 +547,7 @@ final class FieldCodeParser implements IDisposable
                     appendToken();
                     closeDoubleQuotes();
 
-                    // WORDSNET-26152 set the end position after the last token.
+                    // FIX 26152: set the end position after the last token.
                     moveNextAndFinalizeToken();
                 }
                 else
@@ -621,7 +621,7 @@ final class FieldCodeParser implements IDisposable
                 // If we have not collected any argument chars before the switch, make the current token
                 // a switch right away. Otherwise, return the argument first.
                 isSwitch(!mArgumentBuilder.hasContent());
-                // WORDSNET-26152 set the end position after the last token.
+                // FIX 26152: set the end position after the last token.
                 moveNextAndFinalizeToken();
 
                 return true;

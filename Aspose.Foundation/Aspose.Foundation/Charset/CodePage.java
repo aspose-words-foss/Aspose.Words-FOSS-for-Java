@@ -8,7 +8,7 @@ package com.aspose;
 import com.aspose.ms.System.Text.Encoding;
 import java.util.Map;
 import com.aspose.ms.System.Collections.msDictionary;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 /// <summary>
@@ -229,7 +229,7 @@ public /*static*/ class CodePage
     /// <summary>
     /// Maps known BOMs to CodePages.
     /// </summary>
-    private static /*final*/ HashMap<byte[], Integer> G_BOM_TO_CODE_PAGE = new HashMap<byte[], Integer>(6);
+    private static /*final*/ LinkedHashMap<byte[], Integer> G_BOM_TO_CODE_PAGE = new LinkedHashMap<byte[], Integer>(6);
 
 
     static/* CodePage()*/

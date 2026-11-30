@@ -9,7 +9,7 @@ import com.aspose.ms.java.collections.StringSwitchMap;
 import com.aspose.AnyXmlReader;
 import com.aspose.ms.System.IO.Stream;
 import java.util.Map;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import com.aspose.ms.System.msString;
 import com.aspose.StringUtil;
 import com.aspose.FormatterPal;
@@ -64,7 +64,7 @@ class NrxXmlReader extends AnyXmlReader
     /// <param name="xml">This can be an XML document or fragment.</param>
     /// <param name="namespaces">Key is prefix, value is namespace uri.</param>
     /// <param name="warningCallback">"Callback" for register warning.</param>
-    NrxXmlReader(String xml, HashMap<String, String> namespaces, IWarningCallback warningCallback)
+    NrxXmlReader(String xml, LinkedHashMap<String, String> namespaces, IWarningCallback warningCallback)
     {
     	this(xml, namespaces, warningCallback, WarningSource.NRX);
 	
@@ -475,7 +475,7 @@ class NrxXmlReader extends AnyXmlReader
         // So, correct the type if needed.
         // WORDSNET-13442 In case when length value contains universal measure unit and type of measure unit is "nil"
         // then length can not be ignored, so type "nil"(0) updated to points (after re-savings MSW store length in points).
-        // WORDSNET-19279 If the type is missing, then the type is a points.
+        // FIX 19279. If the type is missing, then the type is a points.
         if (isPercentage)
             type = PreferredWidthType.PERCENT;
         else if (!hasType || (isUniversalMeasure && ((type == PreferredWidthType.PERCENT) || (type == 0))))
@@ -517,7 +517,7 @@ class NrxXmlReader extends AnyXmlReader
     /// Instead use <see cref="ReadAttributeAsEmus"/>, <see cref="ReadValAsTwips"/> and <see cref="ReadValAsHalfPoints"/>
     /// to read measures from OOXML data.
     /// </summary>
-    /// <remarks>WORDSNET-10435 Returns double instead of float, as it can be a very large values.</remarks>
+    /// <remarks>FIX 10435. Returns double instead of float, as it can be a very large values.</remarks>
     static double convertUniversalMeasure(String value, /*NrxUnit*/int targetUnit,
         OoxmlComplianceInfo complianceInfo)
     {
@@ -564,14 +564,14 @@ class NrxXmlReader extends AnyXmlReader
             if (Double.isNaN(numericVal))
                 return Double.NaN;
 
-            // WORDSNET-11357 Should truncate values that have not units part.
+            // FIX 11357. Should truncate values that have not units part.
             if (!valueHasUnitsPart)
                 numericVal = MathUtil.castDoubleToInt(numericVal);
 
             /*NrxUnit*/int sourceUnit = unitFromString(
                 value.substring((splitIndex + 1), (splitIndex + 1) + (value.length() - splitIndex - 1)), targetUnit);
 
-            // WORDSNET-25829 Read zero value in case of invalid measurement.
+            // FIX 25829. Read zero value in case of invalid measurement.
             if (sourceUnit == NrxUnit.NONE)
                 result = 0.0;
             else
@@ -812,7 +812,7 @@ class NrxXmlReader extends AnyXmlReader
     /// <summary>
     /// The [Shape, FillSource] pairs for deferred binding.
     /// </summary>
-    HashMap<ShapeBase, String> getFillSourceMap() { return mFillSourceMap; }
+    LinkedHashMap<ShapeBase, String> getFillSourceMap() { return mFillSourceMap; }
 
     /// <summary>
     /// Used for WML only.
@@ -830,7 +830,7 @@ class NrxXmlReader extends AnyXmlReader
     private /*final*/ IWarningCallback mWarningCallback;
     private /*final*/ /*WarningSource*/int mWarningSource;
     private /*final*/ msStack<FormFieldPr> mFormFieldPrStack = new msStack<FormFieldPr>();
-    private /*final*/ HashMap<ShapeBase, String> mFillSourceMap = new HashMap<ShapeBase, String>();
+    private /*final*/ LinkedHashMap<ShapeBase, String> mFillSourceMap = new LinkedHashMap<ShapeBase, String>();
 
     private static Regex gUniversalMeasureRegex;
 

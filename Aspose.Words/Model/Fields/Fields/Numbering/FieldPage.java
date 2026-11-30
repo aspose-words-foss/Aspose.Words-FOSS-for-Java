@@ -6,18 +6,29 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Implements the PAGE field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Retrieves the number of the current page.
-/// </remarks>
+/**
+ * Implements the PAGE field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Retrieves the number of the current page.
+ * </p>
+ */
 public class FieldPage extends Field
 {
     /*override*/ Section getPageNumberFormatSection() throws Exception
     {
-        // WORDSNET-4764 Parent section from the document object module is not always correct.
+        // FIX 4764 - Parent section from the document object module is not always correct.
         // If the field is in a header/footer and the next section inherits this header/footer,
         // such field will still have the original parent section in the document object model.
         // Use the section set by Layout engine.

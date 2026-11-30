@@ -48,12 +48,23 @@ class CssBoxBorders
     /// <summary>
     /// Applies CSS borders style, width and color styles to model borders.
     /// </summary>
-    void toModelBorders(BorderCollection modelBorders) throws Exception
+    void toModelBorders(TablePr tablePr, boolean isRtl)
     {
-        mTop.toModelBorder(modelBorders.getTop());
-        mRight.toModelBorder(modelBorders.getRight());
-        mBottom.toModelBorder(modelBorders.getBottom());
-        mLeft.toModelBorder(modelBorders.getLeft());
+        mTop.toModelBorder(tablePr, TableAttr.BORDER_TOP);
+        mRight.toModelBorder(tablePr, isRtl ? TableAttr.BORDER_LEFT : TableAttr.BORDER_RIGHT);
+        mBottom.toModelBorder(tablePr, TableAttr.BORDER_BOTTOM);
+        mLeft.toModelBorder(tablePr, isRtl ? TableAttr.BORDER_RIGHT : TableAttr.BORDER_LEFT);
+    }
+
+    /// <summary>
+    /// Applies CSS borders style, width and color styles to model borders.
+    /// </summary>
+    void toModelBorders(CellPr cellPr, boolean isRtl)
+    {
+        mTop.toModelBorder(cellPr, CellAttr.BORDER_TOP);
+        mRight.toModelBorder(cellPr, isRtl ? CellAttr.BORDER_LEFT : CellAttr.BORDER_RIGHT);
+        mBottom.toModelBorder(cellPr, CellAttr.BORDER_BOTTOM);
+        mLeft.toModelBorder(cellPr, isRtl ? CellAttr.BORDER_RIGHT : CellAttr.BORDER_LEFT);
     }
 
     /// <summary>

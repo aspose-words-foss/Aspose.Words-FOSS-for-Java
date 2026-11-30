@@ -10,54 +10,24 @@ import com.aspose.StringUtil;
 import com.aspose.DrColor;
 
 
-/// <summary>
-/// Represents a frames page or a single frame on a frames page.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/programming-with-documents/">Programming with Documents</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// If the <see cref="ChildFramesets"/> property contains items, this instance is a frames page, otherwise it is
-/// a single frame.
-/// </remarks>
-/// <dev>
-/// The class represents both ordinary frame (window) and frameset (set of frames).
-/// 
-/// I don't like to split this class into separate classes for frame and frameset in two reasons:
-///   - It simplifies reader because DOC uses one structure to defines them both.
-///   - Proposed public API seems to has imitate Word's behavior i.e. split frame into two frames so 
-///     is seems to me that dynamic frame type (Frame/Frameset) is better approach.
-/// 
-/// RK I am happy with this design. We are not making it public yet, so we can tweak things later if needed.
-/// An interesting observation in MS Word Automation this is called Frameset, not Frame. They use Frameset to represent
-/// functionality of both a single frame and a frameset. Maybe we should call this Frameset too?
-/// 
-/// Just in case we want to make our Frameset to look more like MS Word Automation Frameset here is how MS Word looks like:
-/// Frameset
-///    ChildFramesetCount
-///    ChildFramesetItem
-///
-///    FrameDefaultURL
-///    FrameDisplayBorders
-///    FrameLinkToFile
-///    FrameName
-///    FrameResizable
-///    FrameScrollbarType
-///
-///    FramesetBorderColor    
-///    FramesetBorderWidth
-///
-///    Height
-///    HeightType
-///    
-///    ParentFrameset
-///    
-///    Type (frame/frameset)
-///
-///    Width
-///    WidthType
-///
-///    AddNewFrame (top, bottom. left or right)
-///    Delete - deletes this frameset object
-/// </dev>
+/**
+ * Represents a frames page or a single frame on a frames page.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/programming-with-documents/">
+ * Programming with Documents
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * If the {@link com.aspose.words.Frameset#getChildFramesets()} property contains items, this instance is a frames page, otherwise it is a single frame.
+ * </p>
+ */
 public class Frameset
 {
     /// <summary>
@@ -76,10 +46,17 @@ public class Frameset
         mIsFrameLinkToFile = value;
     }
 
-    /// <summary>
-    /// Gets or sets the web page URL or document file name to display in this frame.
-    /// </summary>
+    /**
+     * Gets the web page URL or document file name to display in this frame.
+     *
+     * @return The web page URL or document file name to display in this frame.
+     */
     public String getFrameDefaultUrl() { return (hasChild() ? null : mFrameDefaultUrl); }
+    /**
+     * Sets the web page URL or document file name to display in this frame.
+     *
+     * @param value The web page URL or document file name to display in this frame.
+     */
     public void setFrameDefaultUrl(String value)
     {
         if (hasChild())
@@ -91,11 +68,17 @@ public class Frameset
         mFrameDefaultUrl = value;
     }
 
-    /// <summary>
-    /// Gets or sets a value indicating whether the web page or document file name specified in the
-    /// <see cref="FrameDefaultUrl"/> property is an external resource the frame is linked with.
-    /// </summary>
+    /**
+     * Gets a value indicating whether the web page or document file name specified in the {@link com.aspose.words.Frameset#getFrameDefaultUrl()} / {@link com.aspose.words.Frameset#setFrameDefaultUrl(java.lang.String)} property is an external resource the frame is linked with.
+     *
+     * @return A value indicating whether the web page or document file name specified in the {@link com.aspose.words.Frameset#getFrameDefaultUrl()} / {@link com.aspose.words.Frameset#setFrameDefaultUrl(java.lang.String)} property is an external resource the frame is linked with.
+     */
     public boolean isFrameLinkToFile() { return !hasChild() && mIsFrameLinkToFile; }
+    /**
+     * Sets a value indicating whether the web page or document file name specified in the {@link com.aspose.words.Frameset#getFrameDefaultUrl()} / {@link com.aspose.words.Frameset#setFrameDefaultUrl(java.lang.String)} property is an external resource the frame is linked with.
+     *
+     * @param value A value indicating whether the web page or document file name specified in the {@link com.aspose.words.Frameset#getFrameDefaultUrl()} / {@link com.aspose.words.Frameset#setFrameDefaultUrl(java.lang.String)} property is an external resource the frame is linked with.
+     */
     public void isFrameLinkToFile(boolean value)
     {
         if (hasChild())
@@ -107,9 +90,11 @@ public class Frameset
         mIsFrameLinkToFile = value;
     }
 
-    /// <summary>
-    /// Gets the collection of child frames and frames pages.
-    /// </summary>
+    /**
+     * Gets the collection of child frames and frames pages.
+     *
+     * @return The collection of child frames and frames pages.
+     */
     public FramesetCollection getChildFramesets() { return mChildFramesets; }
 
     /// <summary>

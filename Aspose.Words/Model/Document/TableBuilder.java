@@ -143,7 +143,7 @@ class TableBuilder
 
         mBuilder.moveTo(nextPara, 0);
 
-        // WORDSNET-21602 To avoid unwanted cell merging in the next table (if any) reset merge.
+        // FIX 21602. To avoid unwanted cell merging in the next table (if any) reset merge.
         mBuilder.getCellFormat().setVerticalMerge(CellMerge.NONE);
         mBuilder.getCellFormat().setHorizontalMerge(CellMerge.NONE);
 

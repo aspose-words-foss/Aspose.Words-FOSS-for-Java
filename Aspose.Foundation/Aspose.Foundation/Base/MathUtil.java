@@ -141,7 +141,7 @@ public /*static*/ class MathUtil
     /// </summary>
     public static int doubleToInt(double value)
     {
-        // WORDSJAVA-2352, WORDSJAVA-2641- '(int)double.PositiveInfinity' returns int.MinValue on .Net.
+        // WORDSJAVA-2352, WORDSJAVA-2641 '(int)double.PositiveInfinity' returns int.MinValue on .Net.
         // '(int)double.MaxValue', '(int)double.NaN' - the same.
         if (Double.isInfinite(value) || Double.isNaN(value) || value == Double.MAX_VALUE)
             return Integer.MIN_VALUE;

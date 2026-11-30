@@ -10,13 +10,24 @@ import com.aspose.StringUtil;
 import com.aspose.Debug;
 import com.aspose.words.ref.RefBoolean;
 
-/// <summary>
-/// Implements the REF field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Inserts the text or graphics represented by the specified bookmark.
-/// </remarks>
+/**
+ * Implements the REF field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Inserts the text or graphics represented by the specified bookmark.
+ * </p>
+ */
 public class FieldRef extends Field implements IFieldCodeTokenInfoProvider, IMergeFieldSurrogate
 {
     /*override*/ /*FieldUpdateStage*/int getUpdateStage() throws Exception
@@ -30,7 +41,7 @@ public class FieldRef extends Field implements IFieldCodeTokenInfoProvider, IMer
 
     /*override*/ FieldUpdateAction updateCore() throws Exception
     {
-        // WORDSNET-6330 Exception is thrown on bookmark seek if name of bookmark is not specified.
+        // Jira 6330 Exception is thrown on bookmark seek if name of bookmark is not specified.
         if (!StringUtil.hasChars(getBookmarkName()))
             return new FieldUpdateActionInsertErrorMessage(this, NO_BOOKMARK_NAME_GIVEN_ERROR_MESSAGE);
 
@@ -171,6 +182,10 @@ public class FieldRef extends Field implements IFieldCodeTokenInfoProvider, IMer
             rangeEnd != null || range.isEndIncluded());
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {
@@ -197,81 +212,155 @@ public class FieldRef extends Field implements IFieldCodeTokenInfoProvider, IMer
         }
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public String /*IMergeFieldSurrogate.*/getMergeFieldName()
     {
         return getBookmarkName();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IMergeFieldSurrogate.*/canWorkAsMergeField()
     {
         return true;
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IMergeFieldSurrogate.*/isMergeValueRequired()
     {
         return true;
     }
 
-    /// <summary>
-    /// Gets or sets the referenced bookmark's name.
-    /// </summary>
+    /**
+     * Gets the referenced bookmark's name.
+     *
+     * @return The referenced bookmark's name.
+     */
     public String getBookmarkName() { return getFieldCodeCache().getArgumentAsString(BOOKMARK_NAME_ARGUMENT_INDEX); }
+    /**
+     * Sets the referenced bookmark's name.
+     *
+     * @param value The referenced bookmark's name.
+     */
     public void setBookmarkName(String value) throws Exception { getFieldCodeCache().setArgument(BOOKMARK_NAME_ARGUMENT_INDEX, value); }
 
-    /// <summary>
-    /// Gets or sets the character sequence that is used to separate sequence numbers and page numbers.
-    /// </summary>
+    /**
+     * Gets the character sequence that is used to separate sequence numbers and page numbers.
+     *
+     * @return The character sequence that is used to separate sequence numbers and page numbers.
+     */
     public String getNumberSeparator() { return getFieldCodeCache().getSwitchArgumentAsString(NUMBER_SEPARATOR_SWITCH); }
+    /**
+     * Sets the character sequence that is used to separate sequence numbers and page numbers.
+     *
+     * @param value The character sequence that is used to separate sequence numbers and page numbers.
+     */
     public void setNumberSeparator(String value) throws Exception { getFieldCodeCache().setSwitch(NUMBER_SEPARATOR_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to increment footnote, endnote, and annotation numbers that are
-    /// marked by the bookmark, and insert the corresponding footnote, endnote, and comment text.
-    /// </summary>
+    /**
+     * Gets whether to increment footnote, endnote, and annotation numbers that are marked by the bookmark, and insert the corresponding footnote, endnote, and comment text.
+     *
+     * @return Whether to increment footnote, endnote, and annotation numbers that are marked by the bookmark, and insert the corresponding footnote, endnote, and comment text.
+     */
     public boolean getIncludeNoteOrComment() { return getFieldCodeCache().hasSwitch(INCLUDE_NOTE_OR_COMMENT_SWITCH); }
+    /**
+     * Sets whether to increment footnote, endnote, and annotation numbers that are marked by the bookmark, and insert the corresponding footnote, endnote, and comment text.
+     *
+     * @param value Whether to increment footnote, endnote, and annotation numbers that are marked by the bookmark, and insert the corresponding footnote, endnote, and comment text.
+     */
     public void setIncludeNoteOrComment(boolean value) throws Exception { getFieldCodeCache().setSwitch(INCLUDE_NOTE_OR_COMMENT_SWITCH, value); }
 
     private boolean getInsertParagraphNumberInAnyContext() { return (getInsertParagraphNumber() || getInsertParagraphNumberInRelativeContext() || getInsertParagraphNumberInFullContext()); }
 
     private boolean getInsertParagraphNumberOrRelativePosition() { return getInsertParagraphNumberInAnyContext() || getInsertRelativePosition(); }
 
-    /// <summary>
-    /// Gets or sets whether to create a hyperlink to the bookmarked paragraph.
-    /// </summary>
+    /**
+     * Gets whether to create a hyperlink to the bookmarked paragraph.
+     *
+     * @return Whether to create a hyperlink to the bookmarked paragraph.
+     */
     public boolean getInsertHyperlink() { return getFieldCodeCache().hasSwitch(INSERT_HYPERLINK_SWITCH); }
+    /**
+     * Sets whether to create a hyperlink to the bookmarked paragraph.
+     *
+     * @param value Whether to create a hyperlink to the bookmarked paragraph.
+     */
     public void setInsertHyperlink(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_HYPERLINK_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert the paragraph number of the referenced paragraph exactly as it appears in the document.
-    /// </summary>
+    /**
+     * Gets whether to insert the paragraph number of the referenced paragraph exactly as it appears in the document.
+     *
+     * @return Whether to insert the paragraph number of the referenced paragraph exactly as it appears in the document.
+     */
     public boolean getInsertParagraphNumber() { return getFieldCodeCache().hasSwitch(INSERT_PARAGRAPH_NUMBER_SWITCH); }
+    /**
+     * Sets whether to insert the paragraph number of the referenced paragraph exactly as it appears in the document.
+     *
+     * @param value Whether to insert the paragraph number of the referenced paragraph exactly as it appears in the document.
+     */
     public void setInsertParagraphNumber(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_PARAGRAPH_NUMBER_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert the relative position of the referenced paragraph.
-    /// </summary>
+    /**
+     * Gets whether to insert the relative position of the referenced paragraph.
+     *
+     * @return Whether to insert the relative position of the referenced paragraph.
+     */
     public boolean getInsertRelativePosition() { return getFieldCodeCache().hasSwitch(INSERT_RELATIVE_POSITION_SWITCH); }
+    /**
+     * Sets whether to insert the relative position of the referenced paragraph.
+     *
+     * @param value Whether to insert the relative position of the referenced paragraph.
+     */
     public void setInsertRelativePosition(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_RELATIVE_POSITION_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert the paragraph number of the referenced paragraph in relative context.
-    /// </summary>
+    /**
+     * Gets whether to insert the paragraph number of the referenced paragraph in relative context.
+     *
+     * @return Whether to insert the paragraph number of the referenced paragraph in relative context.
+     */
     public boolean getInsertParagraphNumberInRelativeContext() { return getFieldCodeCache().hasSwitch(INSERT_PARAGRAPH_NUMBER_IN_RELATIVE_CONTEXT_SWITCH); }
+    /**
+     * Sets whether to insert the paragraph number of the referenced paragraph in relative context.
+     *
+     * @param value Whether to insert the paragraph number of the referenced paragraph in relative context.
+     */
     public void setInsertParagraphNumberInRelativeContext(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_PARAGRAPH_NUMBER_IN_RELATIVE_CONTEXT_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to suppress non-delimiter characters.
-    /// </summary>
+    /**
+     * Gets whether to suppress non-delimiter characters.
+     *
+     * @return Whether to suppress non-delimiter characters.
+     */
     public boolean getSuppressNonDelimiters() { return getFieldCodeCache().hasSwitch(SUPPRESS_NON_DELIMITERS_SWITCH); }
+    /**
+     * Sets whether to suppress non-delimiter characters.
+     *
+     * @param value Whether to suppress non-delimiter characters.
+     */
     public void setSuppressNonDelimiters(boolean value) throws Exception { getFieldCodeCache().setSwitch(SUPPRESS_NON_DELIMITERS_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether to insert the paragraph number of the referenced paragraph in full context.
-    /// </summary>
+    /**
+     * Gets whether to insert the paragraph number of the referenced paragraph in full context.
+     *
+     * @return Whether to insert the paragraph number of the referenced paragraph in full context.
+     */
     public boolean getInsertParagraphNumberInFullContext() { return getFieldCodeCache().hasSwitch(INSERT_PARAGRAPH_NUMBER_IN_FULL_CONTEXT_SWITCH); }
+    /**
+     * Sets whether to insert the paragraph number of the referenced paragraph in full context.
+     *
+     * @param value Whether to insert the paragraph number of the referenced paragraph in full context.
+     */
     public void setInsertParagraphNumberInFullContext(boolean value) throws Exception { getFieldCodeCache().setSwitch(INSERT_PARAGRAPH_NUMBER_IN_FULL_CONTEXT_SWITCH, value); }
 
     private static final int BOOKMARK_NAME_ARGUMENT_INDEX = 0;

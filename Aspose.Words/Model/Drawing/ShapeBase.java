@@ -32,38 +32,47 @@ import com.aspose.GeometryUtil;
 import com.aspose.UriUtil;
 
 
-/// <summary>
-/// Base class for objects in the drawing layer, such as an AutoShape, freeform, OLE object, ActiveX control, or picture.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-shapes/">Working with Shapes</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>This is an abstract class. The two derived classes that you can instantiate
-/// are <see cref="Shape"/> and <see cref="GroupShape"/>.</p>
-///
-/// <p>A shape is a node in the document tree.</p>
-///
-/// <p>If the shape is a child of a <see cref="Paragraph"/> object, then the shape is said to be "top-level".
-/// Top-level shapes are measured and positioned in points.</p>
-///
-/// <p>A shape can also occur as a child of a <see cref="GroupShape"/> object when several shapes
-/// are grouped. Child shapes of a group shape are positioned in the coordinate space and units
-/// defined by the <see cref="CoordSize"/> and <see cref="CoordOrigin"/> properties of the parent
-/// group shape.</p>
-///
-/// <p>A shape can be positioned inline with text or floating. The positioning method is controlled
-/// using the <see cref="WrapType"/> property.</p>
-///
-/// <p>When a shape is floating, it is positioned relative to something (e.g the current paragraph,
-/// the margin or the page). The relative positioning of the shape is specified using the
-/// <see cref="RelativeHorizontalPosition"/> and <see cref="RelativeVerticalPosition"/> properties.</p>
-///
-/// <p>A floating shape be positioned explicitly using the <see cref="Left"/> and <see cref="Top"/>
-/// properties or aligned relative to some other object using the <see cref="HorizontalAlignment"/>
-/// and <see cref="VerticalAlignment"/> properties.</p>
-///
-/// <seealso cref="Shape"/>
-/// <seealso cref="GroupShape"/>
-/// </remarks>
+/**
+ * Base class for objects in the drawing layer, such as an AutoShape, freeform, OLE object, ActiveX control, or picture.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-shapes/">
+ * Working with Shapes
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * This is an abstract class. The two derived classes that you can instantiate are {@link com.aspose.words.Shape} and {@link com.aspose.words.GroupShape}.
+ * </p>
+ * <p>
+ * A shape is a node in the document tree.
+ * </p>
+ * <p>
+ * If the shape is a child of a {@link com.aspose.words.Paragraph} object, then the shape is said to be "top-level". Top-level shapes are measured and positioned in points.
+ * </p>
+ * <p>
+ * A shape can also occur as a child of a {@link com.aspose.words.GroupShape} object when several shapes are grouped. Child shapes of a group shape are positioned in the coordinate space and units defined by the {@link com.aspose.words.ShapeBase#getCoordSize()} / {@link com.aspose.words.ShapeBase#setCoordSize(java.awt.Dimension)} and {@link com.aspose.words.ShapeBase#getCoordOrigin()} / {@link com.aspose.words.ShapeBase#setCoordOrigin(java.awt.Point)} properties of the parent group shape.
+ * </p>
+ * <p>
+ * A shape can be positioned inline with text or floating. The positioning method is controlled using the {@link com.aspose.words.ShapeBase#getWrapType()} / {@link com.aspose.words.ShapeBase#setWrapType(int)} property.
+ * </p>
+ * <p>
+ * When a shape is floating, it is positioned relative to something (e.g the current paragraph, the margin or the page). The relative positioning of the shape is specified using the {@link com.aspose.words.ShapeBase#getRelativeHorizontalPosition()} / {@link com.aspose.words.ShapeBase#setRelativeHorizontalPosition(int)} and {@link com.aspose.words.ShapeBase#getRelativeVerticalPosition()} / {@link com.aspose.words.ShapeBase#setRelativeVerticalPosition(int)} properties.
+ * </p>
+ * <p>
+ * A floating shape be positioned explicitly using the {@link com.aspose.words.ShapeBase#getLeft()} / {@link com.aspose.words.ShapeBase#setLeft(double)} and {@link com.aspose.words.ShapeBase#getTop()} / {@link com.aspose.words.ShapeBase#setTop(double)} properties or aligned relative to some other object using the {@link com.aspose.words.ShapeBase#getHorizontalAlignment()} / {@link com.aspose.words.ShapeBase#setHorizontalAlignment(int)} and {@link com.aspose.words.ShapeBase#getVerticalAlignment()} / {@link com.aspose.words.ShapeBase#setVerticalAlignment(int)} properties.
+ * </p>
+ * </p>
+ *
+ * @see com.aspose.words.Shape
+ * @see com.aspose.words.GroupShape
+ */
 public abstract class ShapeBase extends
     CompositeNode<Node> implements
     IInline,
@@ -76,12 +85,12 @@ public abstract class ShapeBase extends
     ISoftEdge,
     IShadow
 {
-    /// <summary>
-    /// Ctor, available to derived classes only.
-    /// </summary>
-    /// <param name="doc">The owner document. Will be <c>null</c> when loading VML shape
-    /// type definitions from the embedded resource.</param>
-    /// <param name="markupLanguage">Shape markup language: DrawingML or Vml</param>
+    /**
+     * Ctor, available to derived classes only.
+     *
+     * @param doc The owner document. Will be {@code null} when loading VML shape type definitions from the embedded resource.
+     * @param markupLanguage Shape markup language: DrawingML or Vml The value must be one of {@link com.aspose.words.ShapeMarkupLanguage} constants.
+     */
     protected ShapeBase(DocumentBase doc, /*ShapeMarkupLanguage*/byte markupLanguage)
     {
     	super(doc);
@@ -94,27 +103,40 @@ public abstract class ShapeBase extends
 
     //>>>>>>>> #region  IInline interface implementation.
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Paragraph /*IInline.*/getParentParagraph_IInline() { return getParentParagraph(); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DocumentBase /*IInline.*/getDocument_IInline() { return getDocument(); }
 
-    /// <summary>
-    /// Fully expands font properties of the shape character into direct formatting.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public RunPr /*IInline.*/getExpandedRunPr_IInline(/*RunPrExpandFlags*/int flags)
     {
         return InlineHelper.getExpandedRunPr(this, flags);
     }
 
-    /// <summary>
-    /// Provides direct access to the font formatting of the shape anchor character.
-    /// These attributes only have effect for top level inline shapes.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public RunPr /*IInline.*/getRunPr_IInline() { return mRunPr; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IInline.*/setRunPr_IInline(RunPr value) { mRunPr = value; }
 
@@ -122,8 +144,16 @@ public abstract class ShapeBase extends
 
     //>>>>>>>> #region  IShape interface implementation.
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public int /*IShape.*/getZOrder_IShape() { return getZOrder(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IShape.*/setZOrder_IShape(int value) { setZOrder(value); }
 
@@ -131,12 +161,20 @@ public abstract class ShapeBase extends
 
     //>>>>>>>> #region  IShapeAttrSource interface implementation.
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IShapeAttrSource.*/getDirectShapeAttr(int key)
     {
         return mShapePr.getDirectAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IShapeAttrSource.*/fetchInheritedShapeAttr(int key)
     {
@@ -150,6 +188,10 @@ public abstract class ShapeBase extends
             return ShapePr.fetchDefaultAttr(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IShapeAttrSource.*/fetchShapeAttr(int key)
     {
@@ -157,12 +199,20 @@ public abstract class ShapeBase extends
         return (value != null) ? value : fetchInheritedShapeAttrInternal(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IShapeAttrSource.*/setShapeAttr(int key, Object value)
     {
         mShapePr.setAttr(key, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IShapeAttrSource.*/removeShapeAttr(int key)
     {
@@ -202,26 +252,62 @@ public abstract class ShapeBase extends
 
     //>>>>>>>> #region  ITrackableNode interface implementation.
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public EditRevision /*ITrackableNode.*/getInsertRevision() { return getRunPr().getInsertRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ITrackableNode.*/setInsertRevision(EditRevision value) { getRunPr().setInsertRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public EditRevision /*ITrackableNode.*/getDeleteRevision() { return getRunPr().getDeleteRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ITrackableNode.*/setDeleteRevision(EditRevision value) { getRunPr().setDeleteRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public MoveRevision /*IMoveTrackableNode.*/getMoveFromRevision() { return getRunPr().getMoveFromRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/setMoveFromRevision(MoveRevision value) { getRunPr().setMoveFromRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public MoveRevision /*IMoveTrackableNode.*/getMoveToRevision() { return getRunPr().getMoveToRevision(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/setMoveToRevision(MoveRevision value) { getRunPr().setMoveToRevision(value); }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IMoveTrackableNode.*/removeMoveRevisions()
     {
@@ -233,36 +319,60 @@ public abstract class ShapeBase extends
 
     //>>>>>>>> #region  IRunAttrSource interface implementation.
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int fontAttr)
     {
         return mRunPr.getDirectAttr(fontAttr);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/getDirectRunAttr(int key, /*RevisionsView*/int revisionsView)
     {
         return mRunPr.getDirectAttr(key, revisionsView);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Object /*IRunAttrSource.*/fetchInheritedRunAttr(int fontAttr)
     {
         return InlineHelper.fetchInheritedAttr(this, fontAttr);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/setRunAttr(int fontAttr, Object value)
     {
         mRunPr.setAttr(fontAttr, value);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/removeRunAttr(int key)
     {
         mRunPr.remove(key);
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IRunAttrSource.*/clearRunAttrs()
     {
@@ -273,9 +383,10 @@ public abstract class ShapeBase extends
 
     //>>>>>>>> #region  IFillable implementation
 
-    /// <summary>
-    /// Changes type of the fill to Solid.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/solid()
     {
@@ -300,9 +411,10 @@ public abstract class ShapeBase extends
         }
     }
 
-    /// <summary>
-    /// Gets a PresetTexture for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*PresetTexture*/int /*IFillable.*/getPresetTexture() throws Exception
     {
@@ -310,9 +422,10 @@ public abstract class ShapeBase extends
         return FillUtil.getTextureByHash(textureHash);
     }
 
-    /// <summary>
-    /// Gets a PatternType for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*PatternType*/int /*IFillable.*/getPatternType() throws Exception
     {
@@ -337,9 +450,10 @@ public abstract class ShapeBase extends
         }
     }
 
-    /// <summary>
-    /// Changes type of the fill to preset texture.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/presetTextured(/*PresetTexture*/int presetTexture)
     {
@@ -370,9 +484,10 @@ public abstract class ShapeBase extends
         }
     }
 
-    /// <summary>
-    /// Changes type of the fill to a pattern.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/patterned(/*PatternType*/int patternType)
     {
@@ -408,9 +523,10 @@ public abstract class ShapeBase extends
         }
     }
 
-    /// <summary>
-    /// Changes type of the fill to two-color gradient.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/twoColorGradient(/*GradientStyle*/int style, /*GradientVariant*/int variant)
     {
@@ -444,9 +560,10 @@ public abstract class ShapeBase extends
         getFillCore().setRotateWithShape(true);
     }
 
-    /// <summary>
-    /// Changes type of the fill to gradient.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/oneColorGradient(/*GradientStyle*/int style, /*GradientVariant*/int variant, double degree)
     {
@@ -507,9 +624,10 @@ public abstract class ShapeBase extends
         getFillCore().setRotateWithShape(true);
     }
 
-    /// <summary>
-    /// Changes the fill type to single image.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setImage(byte[] imageBytes)
     {
@@ -522,9 +640,10 @@ public abstract class ShapeBase extends
         getFillCore().setImageBytes(imageBytes);
     }
 
-    /// <summary>
-    /// Sets specified fill to this object.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFill(IFill fill)
     {
@@ -550,9 +669,10 @@ public abstract class ShapeBase extends
         fill.setParent(this);
     }
 
-    /// <summary>
-    /// Returns a double value representing transparency of a specified color.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getTransparency(DmlColor color)
     {
@@ -562,9 +682,10 @@ public abstract class ShapeBase extends
         return (1.0 - color.getAlpha().getValue());
     }
 
-    /// <summary>
-    /// Sets a specified value to a transparency of specified color .
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setTransparency(DmlColor color, double value)
     {
@@ -573,39 +694,53 @@ public abstract class ShapeBase extends
 
     //>>>>>>>> #region  The public properties of old Fill object for compatibility.
 
-    /// <summary>
-    /// Gets or sets a Color object that represents the foreground color for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Color /*IFillable.*/getFilledColor() { return getFillCore().getColorInternal().toNativeColor(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFilledColor(Color value)
     {
         getFillCore().setColorInternal(DrColor.fromNativeColor(value));
-        // WORDSNET-5726 Alpha equal to 255 means color is fully opaque.
+        // FIX 5726. Alpha equal to 255 means color is fully opaque.
         // Hence, if it less then 255 we should convert it to the Opacity.
         if ((value.getAlpha() & 0xFF) < 255)
             getFillCore().setOpacity((value.getAlpha() & 0xFF) / 255d);
     }
 
-    /// <summary>
-    /// Gets or sets a boolean value indicating whether a Fill applied to an object is visible.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IFillable.*/getOldOn() { return getFillCore().getOn(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setOldOn(boolean value) { getFillCore().setOn(value); }
 
-    /// <summary>
-    /// Gets or sets a double value between 0.0 (clear) and 1.0 (opaque) representing the degree
-    /// of opacity of the specified fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getOldOpacity() { return getFillCore().getOpacity(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setOldOpacity(double value)
     {
-        // WORDSNET-12980 If color was not initialized yet, then let's initialize it
+        // FIX 12980. If color was not initialized yet, then let's initialize it
         // with the new empty color, otherwise opacity will not be set
         // (see DmlFill.Opacity for details).
         // This case is related to DML shapes with "DmlNodeType.Picture" type. Such shapes already have picture
@@ -619,40 +754,45 @@ public abstract class ShapeBase extends
         getFillCore().setOpacity(value);
     }
 
-    /// <summary>
-    /// Gets the raw bytes of the fill texture or pattern.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <c>null</c>.</p>
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public byte[] /*IFillable.*/getFillableImageBytes() throws Exception { return getFillCore().getImageBytes(); }
 
     //<<<<<<<< #endregion 
 
-    /// <summary>
-    /// Gets or sets a Color object that represents the foreground color for the fill.
-    /// </summary>
-    /// <dev>
-    /// Word VBA also changes transparency to fully opaque color only for gradient fills.
-    /// However, we do it for some other fill types for a moment as well (Solid, for example).
-    /// </dev>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Color /*IFillable.*/getFillableForeColor() { return getFillCore().getColorInternal().toColorFixAlpha().toNativeColor(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableForeColor(Color value) { getFillCore().setColorInternal(DrColor.fromNativeColor(value)); }
 
-    /// <summary>
-    /// Gets a Color object that represents the base foreground color without modifiers for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Color /*IFillable.*/getFillableBaseForeColor() { return getFillCore().getColorInternalUnmodified().toColorFixAlpha().toNativeColor(); }
 
-    /// <summary>
-    /// Gets or sets a Color object that represents the background color for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Color /*IFillable.*/getFillableBackColor() { return getFillCore().getColor2Internal().toColorFixAlpha().toNativeColor(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableBackColor(Color value)
     {
@@ -664,9 +804,10 @@ public abstract class ShapeBase extends
     }
 
 
-    /// <summary>
-    /// Gets or sets a ThemeColor object that represents the foreground color for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ThemeColor*/int /*IFillable.*/getFillableForeThemeColor() throws Exception
     {
@@ -681,6 +822,10 @@ public abstract class ShapeBase extends
             ? ThemeColor.NONE
             : ((DmlSchemeColor)curDmlColor).getValue();
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableForeThemeColor(/*ThemeColor*/int value) throws Exception
     {
@@ -718,9 +863,10 @@ public abstract class ShapeBase extends
         }
     }
 
-    /// <summary>
-    /// Gets or sets a ThemeColor object that represents the background color for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ThemeColor*/int /*IFillable.*/getFillableBackThemeColor() throws Exception
     {
@@ -735,6 +881,10 @@ public abstract class ShapeBase extends
             ? ThemeColor.NONE
             : ((DmlSchemeColor)curDmlColor).getValue();
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableBackThemeColor(/*ThemeColor*/int value) throws Exception
     {
@@ -794,9 +944,10 @@ public abstract class ShapeBase extends
         }
     }
 
-    /// <summary>
-    /// Gets or sets a double value that lightens or darkens the foreground color.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getFillableForeTintAndShade()
     {
@@ -827,6 +978,10 @@ public abstract class ShapeBase extends
                     : 0.0d;
         }
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableForeTintAndShade(double value)
     {
@@ -873,9 +1028,10 @@ public abstract class ShapeBase extends
         }
     }
 
-    /// <summary>
-    /// Gets or sets a double value that lightens or darkens the background color.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getFillableBackTintAndShade()
     {
@@ -906,6 +1062,10 @@ public abstract class ShapeBase extends
                     : 0.0d;
         }
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableBackTintAndShade(double value)
     {
@@ -952,20 +1112,29 @@ public abstract class ShapeBase extends
         }
     }
 
-    /// <summary>
-    /// Gets or sets a boolean value indicating whether a Fill applied to an object is visible.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IFillable.*/getFillableVisible() { return getFillCore().getOn(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableVisible(boolean value) { getFillCore().setOn(value); }
 
-    /// <summary>
-    /// Gets or sets a double value between 0.0 (opaque) and 1.0 (clear) representing the degree
-    /// of transparency of the specified fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getFillableTransparency() { return (1.0 - getFillCore().getOpacity()); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableTransparency(double value)
     {
@@ -977,23 +1146,30 @@ public abstract class ShapeBase extends
         getFillCore().setOpacity((1.0 - value));
     }
 
-    /// <summary>
-    /// Gets or sets a boolean value indicating whether the fill rotates with the specified object.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IFillable.*/getRotateWithObject() { return getFillCore().getRotateWithShape(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setRotateWithObject(boolean value) { getFillCore().setRotateWithShape(value); }
 
-    /// <summary>
-    /// Gets fill type.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FillTypeCore*/int /*IFillable.*/getFillType() { return getFillCore().getFillType(); }
 
-    /// <summary>
-    /// Gets or sets the alignment for tile texture fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*TextureAlignment*/int /*IFillable.*/getTextureAlignment()
     {
@@ -1010,6 +1186,10 @@ public abstract class ShapeBase extends
             ? TextureAlignment.NONE
             : FillUtil.dmlRectangleToTextureAlignment(dmlBlipFillTile.getAlignment());
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setTextureAlignment(/*TextureAlignment*/int value)
     {
@@ -1030,15 +1210,17 @@ public abstract class ShapeBase extends
         dmlBlipFillTile.setAlignment(FillUtil.textureToDmlRectangleAlignment(value));
     }
 
-    /// <summary>
-    /// Gets IThemeProvider object.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public IThemeProvider /*IFillable.*/getFillableThemeProvider() { return getDocumentTheme(); }
 
-    /// <summary>
-    /// Gets or sets the angle of the gradient fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getGradientAngle()
     {
@@ -1047,6 +1229,10 @@ public abstract class ShapeBase extends
 
         return getFillCore().getAngle();
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setGradientAngle(double value)
     {
@@ -1056,22 +1242,24 @@ public abstract class ShapeBase extends
         getFillCore().setAngle(value);
     }
 
-    /// <summary>
-    /// Gets the gradient variant for the fill as an integer value from 1 to 4 for most gradient fills.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*GradientVariant*/int /*IFillable.*/getGradientVariant() { return getFillCore().getGradientVariant(); }
 
-    /// <summary>
-    /// Gets the gradient style for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*GradientStyle*/int /*IFillable.*/getGradientStyle() { return getFillCore().getGradientStyle(); }
 
-    /// <summary>
-    /// Gets a collection of <see cref="GradientStop"/> objects for the fill.
-    /// </summary>
-    /// <remarks>This is facade for <see cref="DmlGradientFill.GradientStops"/> collection.</remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public GradientStopCollection /*IFillable.*/getGradientStops()
     {
@@ -1089,9 +1277,10 @@ public abstract class ShapeBase extends
 
     //>>>>>>>> #region  IGlow implementation
 
-    /// <summary>
-    /// Removes glow from the parent object;
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IGlow.*/removeGlow()
     {
@@ -1101,9 +1290,10 @@ public abstract class ShapeBase extends
         getDmlShape().getEffects().removeEffect(DmlShapeEffectType.GLOW);
     }
 
-    /// <summary>
-    /// Gets or sets a Color object that represents the color for a glow effect.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Color /*IGlow.*/getColor()
     {
@@ -1114,6 +1304,10 @@ public abstract class ShapeBase extends
         return glow.getColor().createDrColor(getDocumentTheme(), null).toNativeColor();
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IGlow.*/setColor(Color value)
     {
@@ -1121,10 +1315,10 @@ public abstract class ShapeBase extends
         glow.setColor(DmlHexRgbColor.fromDrColor(DrColor.fromNativeColor(value)));
     }
 
-    /// <summary>
-    /// Gets or sets a double value between 0.0 (opaque) and 1.0 (clear) representing the degree
-    /// of transparency for the glow effect.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IGlow.*/getTransparency()
     {
@@ -1138,6 +1332,10 @@ public abstract class ShapeBase extends
 
         return 1.0 - alpha.getValue();
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IGlow.*/setTransparency(double value)
     {
@@ -1150,9 +1348,10 @@ public abstract class ShapeBase extends
         glow.getColor().updateAlpha(1.0 - value);
     }
 
-    /// <summary>
-    /// Gets or sets the length of the radius for a glow effect.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IGlow.*/getRadius()
     {
@@ -1162,6 +1361,10 @@ public abstract class ShapeBase extends
 
         return ConvertUtilCore.emuToPoint(glow.getRadius());
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IGlow.*/setRadius(double value)
     {
@@ -1173,9 +1376,10 @@ public abstract class ShapeBase extends
 
     //>>>>>>>> #region  IReflection implementation
 
-    /// <summary>
-    /// Removes reflection from the parent object;
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IReflection.*/removeReflection()
     {
@@ -1185,9 +1389,10 @@ public abstract class ShapeBase extends
         getDmlShape().getEffects().removeEffect(DmlShapeEffectType.REFLECTION);
     }
 
-    /// <summary>
-    /// Gets or sets a double value that specifies the degree of blur effect applied to the reflection effect in points.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IReflection.*/getBlur()
     {
@@ -1197,6 +1402,10 @@ public abstract class ShapeBase extends
 
         return ConvertUtilCore.emuToPoint(reflection.getBlurRadius());
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IReflection.*/setBlur(double value)
     {
@@ -1206,9 +1415,10 @@ public abstract class ShapeBase extends
         reflection.setBlurRadius(ConvertUtilCore.pointToEmu(value));
     }
 
-    /// <summary>
-    /// Gets or sets the amount of separation of the reflected image from the object in points.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IReflection.*/getDistance()
     {
@@ -1218,6 +1428,10 @@ public abstract class ShapeBase extends
 
         return ConvertUtilCore.emuToPoint(reflection.getDistance());
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IReflection.*/setDistance(double value)
     {
@@ -1227,10 +1441,10 @@ public abstract class ShapeBase extends
         reflection.setDistance(ConvertUtilCore.pointToEmu(value));
     }
 
-    /// <summary>
-    /// Gets or sets a double value between 0.0 and 1.0 representing the size of the reflection
-    /// as a percentage of the reflected object.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IReflection.*/getReflectionSize()
     {
@@ -1240,6 +1454,10 @@ public abstract class ShapeBase extends
 
         return reflection.getEndPosition();
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IReflection.*/setReflectionSize(double value)
     {
@@ -1249,10 +1467,10 @@ public abstract class ShapeBase extends
         reflection.setEndPosition(value);
     }
 
-    /// <summary>
-    /// Gets or sets a double value between 0.0 (opaque) and 1.0 (clear) representing the degree
-    /// of transparency for the reflection effect.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IReflection.*/getReflectionTransparency()
     {
@@ -1262,6 +1480,10 @@ public abstract class ShapeBase extends
 
         return 1.0 - reflection.getStartAlpha();
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IReflection.*/setReflectionTransparency(double value)
     {
@@ -1275,9 +1497,10 @@ public abstract class ShapeBase extends
 
     //>>>>>>>> #region  ISoftEdge implementation
 
-    /// <summary>
-    /// Removes soft edge from the parent object;
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ISoftEdge.*/removeSoftEdge()
     {
@@ -1287,9 +1510,10 @@ public abstract class ShapeBase extends
         getDmlShape().getEffects().removeEffect(DmlShapeEffectType.SOFT_EDGES);
     }
 
-    /// <summary>
-    /// Gets or sets the length of the radius for a soft edge effect.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*ISoftEdge.*/getEdgeRadius()
     {
@@ -1299,6 +1523,10 @@ public abstract class ShapeBase extends
 
         return ConvertUtilCore.emuToPoint(softEdge.getRadius());
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*ISoftEdge.*/setEdgeRadius(double value)
     {
@@ -1310,23 +1538,29 @@ public abstract class ShapeBase extends
 
     //>>>>>>>> #region  IShadow implementation
 
-    /// <summary>
-    /// Removes shadow from the parent object;
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IShadow.*/removeShadow()
     {
         getGraphicData().removeShadow();
     }
 
-    /// <summary>
-    /// Gets or sets a <see cref="ShadowType"/> value for the shadow effect.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ShadowType*/int /*IShadow.*/getShadowType()
     {
         return getGraphicData().getShadowType();
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IShadow.*/setShadowType(/*ShadowType*/int value)
     {
@@ -1334,25 +1568,36 @@ public abstract class ShapeBase extends
         getGraphicData().setShadowType(value);
     }
 
-    /// <summary>
-    /// Gets a boolean value indicating whether shadow effect is visible.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IShadow.*/getVisible() { return getGraphicData().getShadowEnabled(); }
 
-    /// <summary>
-    /// Gets or sets <see cref="System.Drawing.Color"/> object that represents the color for a shadow effect.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Color /*IShadow.*/getShadowColors() { return getGraphicData().getShadowColor(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IShadow.*/setShadowColors(Color value) { getGraphicData().setShadowColor(value); }
 
-    /// <summary>
-    /// Gets or sets the degree of transparency for a shadow effect.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IShadow.*/getShadowTransparency() { return getGraphicData().getShadowTransparency(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IShadow.*/setShadowTransparency(double value) { getGraphicData().setShadowTransparency(value); }
     //<<<<<<<< #endregion 
@@ -1383,6 +1628,9 @@ public abstract class ShapeBase extends
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Converts a value from the local coordinate space into the coordinate space of the parent shape.
+	 */
 	public java.awt.geom.Point2D.Float localToParent(java.awt.geom.Point2D.Float value)
 	{
 		return msPointF.toJava(localToParentInternal(msPointF.fromJava(value)));
@@ -2386,7 +2634,7 @@ public abstract class ShapeBase extends
             value = (compatVersion && !isWrapTopBottom && isTopLevelCell) ? 0f : value;
         }
 
-        // WORDSNET-9014 If shape is not inline, and value is less then 635 EMU (1 Twip) MS Word uses the zero value.
+        // FIX WORDSNET - 9014 - If shape is not inline, and value is less then 635 EMU (1 Twip) MS Word uses the zero value.
         // Checked for top and bottom values. Use the same logic for the left and right values.
         // This change in the right and left values does not affect the existing tests.
         return (value < ConvertUtilCore.POINTS_PER_TWIP) ? 0f : value;
@@ -2496,9 +2744,11 @@ public abstract class ShapeBase extends
         return effect;
     }
 
-    /// <summary>
-    /// Gets fill formatting for the shape.
-    /// </summary>
+    /**
+     * Gets fill formatting for the shape.
+     *
+     * @return Fill formatting for the shape.
+     */
     public Fill getFill()
     {
         if (mFill == null)
@@ -2507,9 +2757,11 @@ public abstract class ShapeBase extends
         return mFill;
     }
 
-    /// <summary>
-    /// Gets shadow formatting for the shape.
-    /// </summary>
+    /**
+     * Gets shadow formatting for the shape.
+     *
+     * @return Shadow formatting for the shape.
+     */
     public ShadowFormat getShadowFormat()
     {
         if (mShadow == null)
@@ -2518,9 +2770,11 @@ public abstract class ShapeBase extends
         return mShadow;
     }
 
-    /// <summary>
-    /// Gets glow formatting for the shape.
-    /// </summary>
+    /**
+     * Gets glow formatting for the shape.
+     *
+     * @return Glow formatting for the shape.
+     */
     public GlowFormat getGlow()
     {
         if (mGlowFormat == null)
@@ -2529,9 +2783,11 @@ public abstract class ShapeBase extends
         return mGlowFormat;
     }
 
-    /// <summary>
-    /// Gets reflection formatting for the shape.
-    /// </summary>
+    /**
+     * Gets reflection formatting for the shape.
+     *
+     * @return Reflection formatting for the shape.
+     */
     public ReflectionFormat getReflection()
     {
         if (mReflectionFormat == null)
@@ -2540,9 +2796,11 @@ public abstract class ShapeBase extends
         return mReflectionFormat;
     }
 
-    /// <summary>
-    /// Gets soft edge formatting for the shape.
-    /// </summary>
+    /**
+     * Gets soft edge formatting for the shape.
+     *
+     * @return Soft edge formatting for the shape.
+     */
     public SoftEdgeFormat getSoftEdge()
     {
         if (mSoftEdgeFormat == null)
@@ -2551,64 +2809,194 @@ public abstract class ShapeBase extends
         return mSoftEdgeFormat;
     }
 
-    /// <summary>
-    /// Defines the text displayed when the mouse pointer moves over the shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is an empty string.</p>
-    /// </remarks>
+    /**
+     * Defines the text displayed when the mouse pointer moves over the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getScreenTip() { return (String)fetchShapeAttrInternal(ShapeAttr.SCREEN_TIP); }
+    /**
+     * Defines the text displayed when the mouse pointer moves over the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setScreenTip(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
         setShapeAttrInternal(ShapeAttr.SCREEN_TIP, value);
     }
 
-    /// <summary>
-    /// Gets or sets the full hyperlink address for a shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is an empty string.</p>
-    ///
-    /// <p>Below are examples of valid values for this property:</p>
-    /// <p>Full URI: <c>https://www.aspose.com/</c>.</p>
-    /// <p>Full file name: <c>C:\\My Documents\\SalesReport.doc</c>.</p>
-    /// <para>Relative URI: <c>../../../resource.txt</c></para>
-    /// <p>Relative file name: <c>..\\My Documents\\SalesReport.doc</c>.</p>
-    /// <p>Bookmark within another document: <c>https://www.aspose.com/Products/Default.aspx#Suites</c></p>
-    /// <p>Bookmark within this document: <c>#BookmakName</c>.</p>
-    /// </remarks>
+    /**
+     * Gets the full hyperlink address for a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * <p>
+     * Below are examples of valid values for this property:
+     * </p>
+     * <p>
+     * Full URI: {@code https://www.aspose.com/}.
+     * </p>
+     * <p>
+     * Full file name: {@code C:\\My Documents\\SalesReport.doc}.
+     * </p>
+     * <p>
+     * Relative URI: {@code ../../../resource.txt}
+     * </p>
+     * <p>
+     * Relative file name: {@code ..\\My Documents\\SalesReport.doc}.
+     * </p>
+     * <p>
+     * Bookmark within another document: {@code https://www.aspose.com/Products/Default.aspx#Suites}
+     * </p>
+     * <p>
+     * Bookmark within this document: {@code #BookmakName}.
+     * </p>
+     * </p>
+     *
+     * @return The full hyperlink address for a shape.
+     */
     public String getHRef() { return (String)fetchShapeAttrInternal(ShapeAttr.HYPERLINK_ADDRESS); }
+    /**
+     * Sets the full hyperlink address for a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * <p>
+     * Below are examples of valid values for this property:
+     * </p>
+     * <p>
+     * Full URI: {@code https://www.aspose.com/}.
+     * </p>
+     * <p>
+     * Full file name: {@code C:\\My Documents\\SalesReport.doc}.
+     * </p>
+     * <p>
+     * Relative URI: {@code ../../../resource.txt}
+     * </p>
+     * <p>
+     * Relative file name: {@code ..\\My Documents\\SalesReport.doc}.
+     * </p>
+     * <p>
+     * Bookmark within another document: {@code https://www.aspose.com/Products/Default.aspx#Suites}
+     * </p>
+     * <p>
+     * Bookmark within this document: {@code #BookmakName}.
+     * </p>
+     * </p>
+     *
+     * @param value The full hyperlink address for a shape.
+     */
     public void setHRef(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
         getGraphicData().setHRef(value);
     }
 
-    /// <summary>
-    /// Gets or sets the target frame for the shape hyperlink.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is an empty string.</p>
-    /// </remarks>
+    /**
+     * Gets the target frame for the shape hyperlink.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * </p>
+     *
+     * @return The target frame for the shape hyperlink.
+     */
     public String getTarget() { return (String)fetchShapeAttrInternal(ShapeAttr.HYPERLINK_TARGET); }
+    /**
+     * Sets the target frame for the shape hyperlink.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * </p>
+     *
+     * @param value The target frame for the shape hyperlink.
+     */
     public void setTarget(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
         setShapeAttrInternal(ShapeAttr.HYPERLINK_TARGET, value);
     }
 
-    /// <summary>
-    /// Defines alternative text to be displayed instead of a graphic.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is an empty string.</p>
-    /// </remarks>
+    /**
+     * Defines alternative text to be displayed instead of a graphic.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@link java.lang.String} value.
+     */
     public String getAlternativeText()
     {
         String altText = getGraphicData().getAlternativeText();
         return StringUtil.hasChars(altText) ? altText : "";
     }
+    /**
+     * Defines alternative text to be displayed instead of a graphic.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is an empty string.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@link java.lang.String} value.
+     */
     public void setAlternativeText(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
@@ -2616,27 +3004,76 @@ public abstract class ShapeBase extends
         getGraphicData().setAlternativeText(value);
     }
 
-    /// <summary>
-    /// Gets or sets the flag that specifies whether the shape is decorative in the document.
-    /// </summary>
-    /// <remarks>
-    /// Note that shape having not empty <see cref="ShapeBase.AlternativeText"/> cannot be decorative.
-    /// </remarks>
+    /**
+     * Gets the flag that specifies whether the shape is decorative in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Note that shape having not empty {@link com.aspose.words.ShapeBase#getAlternativeText()} / {@link com.aspose.words.ShapeBase#setAlternativeText(java.lang.String)} cannot be decorative.
+     * </p>
+     *
+     * @return The flag that specifies whether the shape is decorative in the document.
+     */
     public boolean isDecorative() { return getGraphicData().getDecorative(); }
+    /**
+     * Sets the flag that specifies whether the shape is decorative in the document.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Note that shape having not empty {@link com.aspose.words.ShapeBase#getAlternativeText()} / {@link com.aspose.words.ShapeBase#setAlternativeText(java.lang.String)} cannot be decorative.
+     * </p>
+     *
+     * @param value The flag that specifies whether the shape is decorative in the document.
+     */
     public void isDecorative(boolean value) { getGraphicData().setDecorative(value); }
 
-    /// <summary>
-    /// Gets or sets the title (caption) of the current shape object.
-    /// </summary>
-    /// <remarks>
-    /// <para>Default is empty string.</para>
-    /// <para>Cannot be <c>null</c>, but can be an empty string.</para>
-    /// </remarks>
+    /**
+     * Gets the title (caption) of the current shape object.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * <p>
+     * Cannot be {@code null}, but can be an empty string.
+     * </p>
+     * </p>
+     *
+     * @return The title (caption) of the current shape object.
+     */
     public String getTitle()
     {
         String title = getGraphicData().getTitle();
         return StringUtil.hasChars(title) ? title : "";
     }
+    /**
+     * Sets the title (caption) of the current shape object.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * <p>
+     * Cannot be {@code null}, but can be an empty string.
+     * </p>
+     * </p>
+     *
+     * @param value The title (caption) of the current shape object.
+     */
     public void setTitle(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
@@ -2644,18 +3081,47 @@ public abstract class ShapeBase extends
         getGraphicData().setTitle(value);
     }
 
-    /// <summary>
-    /// Gets or sets the optional shape name.
-    /// </summary>
-    /// <remarks>
-    /// <para>Default is empty string.</para>
-    /// <para>Cannot be <c>null</c>, but can be an empty string.</para>
-    /// </remarks>
+    /**
+     * Gets the optional shape name.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * <p>
+     * Cannot be {@code null}, but can be an empty string.
+     * </p>
+     * </p>
+     *
+     * @return The optional shape name.
+     */
     public String getName()
     {
         String name = getGraphicData().getName();
         return StringUtil.hasChars(name) ? name : "";
     }
+    /**
+     * Sets the optional shape name.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Default is empty string.
+     * </p>
+     * <p>
+     * Cannot be {@code null}, but can be an empty string.
+     * </p>
+     * </p>
+     *
+     * @param value The optional shape name.
+     */
     public void setName(String value)
     {
         ArgumentUtil.checkNotNull(value, "value");
@@ -2663,35 +3129,57 @@ public abstract class ShapeBase extends
         getGraphicData().setName(value);
     }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsInsertRevision"]/*'/>
+    /**
+     * Returns true if this object was inserted in Microsoft Word while change tracking was enabled.
+     *
+     * @return True if this object was inserted in Microsoft Word while change tracking was enabled.
+     */
     public boolean isInsertRevision() { return InlineHelper.isInsertRevision(this); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsDeleteRevision"]/*'/>
+    /**
+     * Returns true if this object was deleted in Microsoft Word while change tracking was enabled.
+     *
+     * @return True if this object was deleted in Microsoft Word while change tracking was enabled.
+     */
     public boolean isDeleteRevision() { return InlineHelper.isDeleteRevision(this); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsMoveFromRevision"]/*'/>
+    /**
+     * Returns {@code true} if this object was moved (deleted) in Microsoft Word while change tracking was enabled.
+     *
+     * @return {@code true} if this object was moved (deleted) in Microsoft Word while change tracking was enabled.
+     */
     public boolean isMoveFromRevision() { return InlineHelper.isMoveFromRevision(this); }
 
-    /// <include file='..\Docs\Text.xml' path='Topics/Topic[@name="IsMoveToRevision"]/*'/>
+    /**
+     * Returns {@code true} if this object was moved (inserted) in Microsoft Word while change tracking was enabled.
+     *
+     * @return {@code true} if this object was moved (inserted) in Microsoft Word while change tracking was enabled.
+     */
     public boolean isMoveToRevision() { return InlineHelper.isMoveToRevision(this); }
 
-    /// <summary>
-    /// Returns <c>true</c> if this shape is not a child of a group shape.
-    /// </summary>
+    /**
+     * Returns {@code true} if this shape is not a child of a group shape.
+     *
+     * @return {@code true} if this shape is not a child of a group shape.
+     */
     public boolean isTopLevel()
     {
         return (getParentNode() == null) ||
             ((getParentNode().getNodeType() != NodeType.GROUP_SHAPE) && (getParentNode().getNodeType() != NodeType.SHAPE));
     }
 
-    /// <summary>
-    /// Returns <c>true</c> if this is a group shape.
-    /// </summary>
+    /**
+     * Returns {@code true} if this is a group shape.
+     *
+     * @return {@code true} if this is a group shape.
+     */
     public boolean isGroup() { return (getShapeType() == ShapeType.GROUP); }
 
-    /// <summary>
-    /// Returns <c>true</c> if this shape is an image shape.
-    /// </summary>
+    /**
+     * Returns {@code true} if this shape is an image shape.
+     *
+     * @return {@code true} if this shape is an image shape.
+     */
     public boolean isImage() { return (getShapeType() == ShapeType.IMAGE); }
 
     /// <summary>
@@ -2699,30 +3187,46 @@ public abstract class ShapeBase extends
     /// </summary>
     boolean isTextBox() { return getShapeType() == ShapeType.TEXT_BOX; }
 
-    /// <summary>
-    /// Returns <c>true</c> if this shape is a horizontal rule.
-    /// </summary>
+    /**
+     * Returns {@code true} if this shape is a horizontal rule.
+     *
+     * @return {@code true} if this shape is a horizontal rule.
+     */
     public boolean isHorizontalRule() { return getGraphicData().isHorizontalRule(); }
 
-    /// <summary>
-    /// Returns <c>true</c> if this shape is a WordArt object.
-    /// </summary>
-    /// <remarks>
-    /// Works till 2007 compatibility mode.
-    /// In 2010 and higher compatibility mode WordArt is just a TextBox with fancy fonts.
-    /// </remarks>
+    /**
+     * Returns {@code true} if this shape is a WordArt object.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Works till 2007 compatibility mode. In 2010 and higher compatibility mode WordArt is just a TextBox with fancy fonts.
+     * </p>
+     *
+     * @return {@code true} if this shape is a WordArt object.
+     */
     public boolean isWordArt() { return getGraphicData().isWordArt(); }
 
-    /// <summary>
-    /// Returns <c>true</c> if the shape type allows the shape to have an image.
-    /// </summary>
-    /// <remarks>
-    /// <para>Although Microsoft Word has a special shape type for images, it appears that in Microsoft Word documents any shape
-    /// except a group shape can have an image, therefore this property returns <c>true</c> for all shapes except <see cref="GroupShape"/>.</para>
-    /// </remarks>
+    /**
+     * Returns {@code true} if the shape type allows the shape to have an image.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Although Microsoft Word has a special shape type for images, it appears that in Microsoft Word documents any shape except a group shape can have an image, therefore this property returns {@code true} for all shapes except {@link com.aspose.words.GroupShape}.
+     * </p>
+     * </p>
+     *
+     * @return {@code true} if the shape type allows the shape to have an image.
+     */
     public boolean canHaveImage()
     {
-        // WORDSNET-19771 We used to think that only Image and Ole shapes can have an image, but it appears
+        // FIX 19771 We used to think that only Image and Ole shapes can have an image, but it appears
         // more shape types, for example rectangle can have an image. So I changed to include all shape types
         // and exclude only well known ones that cannot have an image.
         switch (getShapeType())
@@ -2734,205 +3238,699 @@ public abstract class ShapeBase extends
         }
     }
 
-    /// <summary>
-    /// Specifies whether the shape's anchor is locked.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <c>false</c>.</p>
-    /// <p>Has effect only for top level shapes.</p>
-    ///
-    /// <p>This property affects behavior of the shape's anchor in Microsoft Word.
-    /// When the anchor is not locked, moving the shape in Microsoft Word can move
-    /// the shape's anchor too.</p>
-    /// </remarks>
+    /**
+     * Specifies whether the shape's anchor is locked.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * <p>
+     * This property affects behavior of the shape's anchor in Microsoft Word. When the anchor is not locked, moving the shape in Microsoft Word can move the shape's anchor too.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getAnchorLocked() { return (/*boolean*/Boolean)fetchShapeAttrInternal(ShapeAttr.ANCHOR_LOCKED); }
+    /**
+     * Specifies whether the shape's anchor is locked.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * <p>
+     * This property affects behavior of the shape's anchor in Microsoft Word. When the anchor is not locked, moving the shape in Microsoft Word can move the shape's anchor too.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setAnchorLocked(boolean value) { setShapeAttrInternal(ShapeAttr.ANCHOR_LOCKED, value); }
 
-    /// <summary>
-    /// Specifies whether the shape's aspect ratio is locked.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value depends on the <see cref="Drawing.ShapeType"/>, for the <see cref="Drawing.ShapeType.Image"/> it is <c>true</c>
-    /// but for the other shape types it is <c>false</c>.</p>
-    /// <p>Has effect for top level shapes only.</p>
-    /// </remarks>
+    /**
+     * Specifies whether the shape's aspect ratio is locked.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value depends on the {@link com.aspose.words.ShapeType}, for the {@link com.aspose.words.ShapeType#IMAGE} it is {@code true} but for the other shape types it is {@code false}.
+     * </p>
+     * <p>
+     * Has effect for top level shapes only.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getAspectRatioLocked() { return getGraphicData().getAspectRatioLocked(); }
+    /**
+     * Specifies whether the shape's aspect ratio is locked.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value depends on the {@link com.aspose.words.ShapeType}, for the {@link com.aspose.words.ShapeType#IMAGE} it is {@code true} but for the other shape types it is {@code false}.
+     * </p>
+     * <p>
+     * Has effect for top level shapes only.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setAspectRatioLocked(boolean value) { getGraphicData().setAspectRatioLocked(value); }
 
-    /// <summary>
-    /// Gets or sets a value that specifies whether this shape can overlap other shapes.
-    /// </summary>
-    /// <remarks>
-    /// <para>This property affects behavior of the shape in Microsoft Word.
-    /// Aspose.Words ignores the value of this property.</para>
-    /// <para>This property is applicable only to top level shapes.</para>
-    /// <p>The default value is <c>true</c>.</p>
-    /// </remarks>
+    /**
+     * Gets a value that specifies whether this shape can overlap other shapes.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property affects behavior of the shape in Microsoft Word. Aspose.Words ignores the value of this property.
+     * </p>
+     * <p>
+     * This property is applicable only to top level shapes.
+     * </p>
+     * <p>
+     * The default value is {@code true}.
+     * </p>
+     * </p>
+     *
+     * @return A value that specifies whether this shape can overlap other shapes.
+     */
     public boolean getAllowOverlap() { return (/*boolean*/Boolean)fetchShapeAttrInternal(ShapeAttr.ALLOW_OVERLAP); }
+    /**
+     * Sets a value that specifies whether this shape can overlap other shapes.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * This property affects behavior of the shape in Microsoft Word. Aspose.Words ignores the value of this property.
+     * </p>
+     * <p>
+     * This property is applicable only to top level shapes.
+     * </p>
+     * <p>
+     * The default value is {@code true}.
+     * </p>
+     * </p>
+     *
+     * @param value A value that specifies whether this shape can overlap other shapes.
+     */
     public void setAllowOverlap(boolean value) { setShapeAttrInternal(ShapeAttr.ALLOW_OVERLAP, value); }
 
-    /// <summary>
-    /// Specifies whether the shape is below or above text.
-    /// </summary>
-    /// <remarks>
-    /// <p>Has effect only for top level shapes.</p>
-    /// <p>The default value is <c>false</c>.</p>
-    ///
-    /// <seealso cref="ZOrder"/>
-    /// </remarks>
+    /**
+     * Specifies whether the shape is below or above text.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ShapeBase#getZOrder()
+     * @see com.aspose.words.ShapeBase#setZOrder(int)
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean getBehindText() { return (/*boolean*/Boolean)fetchShapeAttrInternal(ShapeAttr.BEHIND_TEXT); }
+    /**
+     * Specifies whether the shape is below or above text.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ShapeBase#getZOrder()
+     * @see com.aspose.words.ShapeBase#setZOrder(int)
+     * @param value The corresponding {@code boolean} value.
+     */
     public void setBehindText(boolean value) { setShapeAttrInternal(ShapeAttr.BEHIND_TEXT, value); }
 
-    /// <summary>
-    /// A quick way to determine if this shape is positioned inline with text.
-    /// </summary>
-    /// <remarks>
-    /// <p>Has effect only for top level shapes.</p>
-    /// </remarks>
+    /**
+     * A quick way to determine if this shape is positioned inline with text.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isInline() { return (getWrapType() == WrapType.INLINE); }
 
-    /// <summary>
-    /// Gets or sets the position of the left edge of the containing block of the shape.
-    /// </summary>
-    /// <remarks>
-    /// <include file='..\Docs\Drawing.xml' path='Topics/Topic[@name="LocationUnits"]/*'/>
-    /// <p>The default value is 0.</p>
-    /// <p>Has effect only for floating shapes.</p>
-    /// </remarks>
+    /**
+     * Gets the position of the left edge of the containing block of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For a top-level shape, the value is in points and relative to the shape anchor.
+     * </p>
+     * <p>
+     * For shapes in a group, the value is in the coordinate space and units of the parent group.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * <p>
+     * Has effect only for floating shapes.
+     * </p>
+     * </p>
+     *
+     * @return The position of the left edge of the containing block of the shape.
+     */
     public double getLeft() { return (/*double*/Double)fetchShapeAttrInternal(ShapeAttr.LEFT); }
+    /**
+     * Sets the position of the left edge of the containing block of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For a top-level shape, the value is in points and relative to the shape anchor.
+     * </p>
+     * <p>
+     * For shapes in a group, the value is in the coordinate space and units of the parent group.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * <p>
+     * Has effect only for floating shapes.
+     * </p>
+     * </p>
+     *
+     * @param value The position of the left edge of the containing block of the shape.
+     */
     public void setLeft(double value) { setShapeAttrInternal(ShapeAttr.LEFT, value); }
 
-    /// <summary>
-    /// Gets or sets the position of the top edge of the containing block of the shape.
-    /// </summary>
-    /// <remarks>
-    /// <include file='..\Docs\Drawing.xml' path='Topics/Topic[@name="LocationUnits"]/*'/>
-    /// <p>The default value is 0.</p>
-    /// <p>Has effect only for floating shapes.</p>
-    /// </remarks>
+    /**
+     * Gets the position of the top edge of the containing block of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For a top-level shape, the value is in points and relative to the shape anchor.
+     * </p>
+     * <p>
+     * For shapes in a group, the value is in the coordinate space and units of the parent group.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * <p>
+     * Has effect only for floating shapes.
+     * </p>
+     * </p>
+     *
+     * @return The position of the top edge of the containing block of the shape.
+     */
     public double getTop() { return (/*double*/Double)fetchShapeAttrInternal(ShapeAttr.TOP); }
+    /**
+     * Sets the position of the top edge of the containing block of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For a top-level shape, the value is in points and relative to the shape anchor.
+     * </p>
+     * <p>
+     * For shapes in a group, the value is in the coordinate space and units of the parent group.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * <p>
+     * Has effect only for floating shapes.
+     * </p>
+     * </p>
+     *
+     * @param value The position of the top edge of the containing block of the shape.
+     */
     public void setTop(double value) { setShapeAttrInternal(ShapeAttr.TOP, value); }
 
-    /// <summary>
-    /// Gets the position of the right edge of the containing block of the shape.
-    /// </summary>
-    /// <remarks>
-    /// <include file='..\Docs\Drawing.xml' path='Topics/Topic[@name="LocationUnits"]/*'/>
-    /// </remarks>
+    /**
+     * Gets the position of the right edge of the containing block of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For a top-level shape, the value is in points and relative to the shape anchor.
+     * </p>
+     * <p>
+     * For shapes in a group, the value is in the coordinate space and units of the parent group.
+     * </p>
+     * </p>
+     *
+     * @return The position of the right edge of the containing block of the shape.
+     */
     public double getRight() { return getLeft() + getWidth(); }
 
-    /// <summary>
-    /// Gets the position of the bottom edge of the containing block of the shape.
-    /// </summary>
-    /// <remarks>
-    /// <include file='..\Docs\Drawing.xml' path='Topics/Topic[@name="LocationUnits"]/*'/>
-    /// </remarks>
+    /**
+     * Gets the position of the bottom edge of the containing block of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For a top-level shape, the value is in points and relative to the shape anchor.
+     * </p>
+     * <p>
+     * For shapes in a group, the value is in the coordinate space and units of the parent group.
+     * </p>
+     * </p>
+     *
+     * @return The position of the bottom edge of the containing block of the shape.
+     */
     public double getBottom() { return getTop() + getHeight(); }
 
-    /// <summary>
-    /// Gets or sets the width of the containing block of the shape.
-    /// </summary>
-    /// <remarks>
-    /// <include file='..\Docs\Drawing.xml' path='Topics/Topic[@name="SizeUnits"]/*'/>
-    /// <p>The default value is 0.</p>
-    /// </remarks>
+    /**
+     * Gets the width of the containing block of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For a top-level shape, the value is in points.
+     * </p>
+     * <p>
+     * For shapes in a group, the value is in the coordinate space and units of the parent group.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @return The width of the containing block of the shape.
+     */
     public double getWidth() { return (/*double*/Double)fetchShapeAttrInternal(ShapeAttr.WIDTH); }
+    /**
+     * Sets the width of the containing block of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For a top-level shape, the value is in points.
+     * </p>
+     * <p>
+     * For shapes in a group, the value is in the coordinate space and units of the parent group.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @param value The width of the containing block of the shape.
+     */
     public void setWidth(double value) throws Exception
     {
         setWidthLockAspectRatioSensitive(value, true);
         resetRelSizeValue(ShapeAttr.WIDTH_PERCENT);
     }
 
-    /// <summary>
-    /// Gets or sets the height of the containing block of the shape.
-    /// </summary>
-    /// <remarks>
-    /// <include file='..\Docs\Drawing.xml' path='Topics/Topic[@name="SizeUnits"]/*'/>
-    /// <p>The default value is 0.</p>
-    /// </remarks>
+    /**
+     * Gets the height of the containing block of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For a top-level shape, the value is in points.
+     * </p>
+     * <p>
+     * For shapes in a group, the value is in the coordinate space and units of the parent group.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @return The height of the containing block of the shape.
+     */
     public double getHeight() { return (/*double*/Double)fetchShapeAttrInternal(ShapeAttr.HEIGHT); }
+    /**
+     * Sets the height of the containing block of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * For a top-level shape, the value is in points.
+     * </p>
+     * <p>
+     * For shapes in a group, the value is in the coordinate space and units of the parent group.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @param value The height of the containing block of the shape.
+     */
     public void setHeight(double value) throws Exception
     {
         setHeightLockAspectRatioSensitive(value, true);
-        // WORDSNET-16362 MSW automation resets relative height while absolute height value changing.
+        // FIX 16362 - MSW automation resets relative height while absolute height value changing.
         resetRelSizeValue(ShapeAttr.HEIGHT_PERCENT);
     }
 
-    /// <summary>
-    /// Returns or sets the distance (in points) between the document text and the top edge of the shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is 0.</p>
-    /// <p>Has effect only for top level shapes.</p>
-    /// </remarks>
+    /**
+     * Gets the distance (in points) between the document text and the top edge of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * </p>
+     *
+     * @return The distance (in points) between the document text and the top edge of the shape.
+     */
     public double getDistanceTop() { return ConvertUtilCore.emuToPoint((/*int*/Integer)fetchShapeAttrInternal(ShapeAttr.DISTANCE_TOP)); }
+    /**
+     * Sets the distance (in points) between the document text and the top edge of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * </p>
+     *
+     * @param value The distance (in points) between the document text and the top edge of the shape.
+     */
     public void setDistanceTop(double value) { setShapeAttrInternal(ShapeAttr.DISTANCE_TOP, ConvertUtilCore.pointToEmu(value)); }
 
-    /// <summary>
-    /// Returns or sets the distance (in points) between the document text and the bottom edge of the shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is 0.</p>
-    /// <p>Has effect only for top level shapes.</p>
-    /// </remarks>
+    /**
+     * Gets the distance (in points) between the document text and the bottom edge of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * </p>
+     *
+     * @return The distance (in points) between the document text and the bottom edge of the shape.
+     */
     public double getDistanceBottom() { return ConvertUtilCore.emuToPoint((/*int*/Integer)fetchShapeAttrInternal(ShapeAttr.DISTANCE_BOTTOM)); }
+    /**
+     * Sets the distance (in points) between the document text and the bottom edge of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * </p>
+     *
+     * @param value The distance (in points) between the document text and the bottom edge of the shape.
+     */
     public void setDistanceBottom(double value) { setShapeAttrInternal(ShapeAttr.DISTANCE_BOTTOM, ConvertUtilCore.pointToEmu(value)); }
 
-    /// <summary>
-    /// Returns or sets the distance (in points) between the document text and the left edge of the shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is 1/8 inch.</p>
-    /// <p>Has effect only for top level shapes.</p>
-    /// </remarks>
+    /**
+     * Gets the distance (in points) between the document text and the left edge of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 1/8 inch.
+     * </p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * </p>
+     *
+     * @return The distance (in points) between the document text and the left edge of the shape.
+     */
     public double getDistanceLeft() { return ConvertUtilCore.emuToPoint((/*int*/Integer)fetchShapeAttrInternal(ShapeAttr.DISTANCE_LEFT)); }
+    /**
+     * Sets the distance (in points) between the document text and the left edge of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 1/8 inch.
+     * </p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * </p>
+     *
+     * @param value The distance (in points) between the document text and the left edge of the shape.
+     */
     public void setDistanceLeft(double value) { setShapeAttrInternal(ShapeAttr.DISTANCE_LEFT, ConvertUtilCore.pointToEmu(value)); }
 
-    /// <summary>
-    /// Returns or sets the distance (in points) between the document text and the right edge of the shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is 1/8 inch.</p>
-    /// <p>Has effect only for top level shapes.</p>
-    /// </remarks>
+    /**
+     * Gets the distance (in points) between the document text and the right edge of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 1/8 inch.
+     * </p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * </p>
+     *
+     * @return The distance (in points) between the document text and the right edge of the shape.
+     */
     public double getDistanceRight() { return ConvertUtilCore.emuToPoint((/*int*/Integer)fetchShapeAttrInternal(ShapeAttr.DISTANCE_RIGHT)); }
+    /**
+     * Sets the distance (in points) between the document text and the right edge of the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 1/8 inch.
+     * </p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * </p>
+     *
+     * @param value The distance (in points) between the document text and the right edge of the shape.
+     */
     public void setDistanceRight(double value) { setShapeAttrInternal(ShapeAttr.DISTANCE_RIGHT, ConvertUtilCore.pointToEmu(value)); }
 
-    /// <summary>
-    /// Defines the angle (in degrees) that a shape is rotated.
-    /// Positive value corresponds to clockwise rotation angle.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is 0.</p>
-    /// </remarks>
+    /**
+     * Defines the angle (in degrees) that a shape is rotated. Positive value corresponds to clockwise rotation angle.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code double} value.
+     */
     public double getRotation() { return getGraphicData().getRotation(); }
+    /**
+     * Defines the angle (in degrees) that a shape is rotated. Positive value corresponds to clockwise rotation angle.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code double} value.
+     */
     public void setRotation(double value) { getGraphicData().setRotation(value); }
 
-    /// <summary>
-    /// Determines the display order of overlapping shapes.
-    /// </summary>
-    /// <remarks>
-    /// <p>Has effect only for top level shapes.</p>
-    /// <p>The default value is 0.</p>
-    ///
-    /// <p>The number represents the stacking precedence. A shape with a higher number will be displayed
-    /// as if it were overlapping (in "front" of) a shape with a lower number. </p>
-    ///
-    /// <p>The order of overlapping shapes is independent for shapes in the header and in the main
-    /// text of the document.</p>
-    ///
-    /// <p>The display order of child shapes in a group shape is determined by their order
-    /// inside the group shape.</p>
-    ///
-    /// <seealso cref="BehindText"/>
-    /// </remarks>
+    /**
+     * Determines the display order of overlapping shapes.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * <p>
+     * The number represents the stacking precedence. A shape with a higher number will be displayed as if it were overlapping (in "front" of) a shape with a lower number.
+     * </p>
+     * <p>
+     * The order of overlapping shapes is independent for shapes in the header and in the main text of the document.
+     * </p>
+     * <p>
+     * The display order of child shapes in a group shape is determined by their order inside the group shape.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ShapeBase#getBehindText()
+     * @see com.aspose.words.ShapeBase#setBehindText(boolean)
+     * @return The corresponding {@code int} value.
+     */
     public int getZOrder() { return (/*int*/Integer)fetchShapeAttrInternal(ShapeAttr.Z_ORDER); }
+    /**
+     * Determines the display order of overlapping shapes.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * <p>
+     * The default value is 0.
+     * </p>
+     * <p>
+     * The number represents the stacking precedence. A shape with a higher number will be displayed as if it were overlapping (in "front" of) a shape with a lower number.
+     * </p>
+     * <p>
+     * The order of overlapping shapes is independent for shapes in the header and in the main text of the document.
+     * </p>
+     * <p>
+     * The display order of child shapes in a group shape is determined by their order inside the group shape.
+     * </p>
+     * </p>
+     *
+     * @see com.aspose.words.ShapeBase#getBehindText()
+     * @see com.aspose.words.ShapeBase#setBehindText(boolean)
+     * @param value The corresponding {@code int} value.
+     */
     public void setZOrder(int value) { setShapeAttrInternal(ShapeAttr.Z_ORDER, value); }
 
-    /// <summary>
-    /// Returns the immediate parent paragraph.
-    /// </summary>
-    /// <remarks>For child shapes of a group shape and child shapes of an Office Math object always returns <c>null</c>.</remarks>
+    /**
+     * Returns the immediate parent paragraph.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * For child shapes of a group shape and child shapes of an Office Math object always returns {@code null}.
+     * </p>
+     *
+     * @return The immediate parent paragraph.
+     */
     public Paragraph getParentParagraph() { return ms.as(getParentNode(), Paragraph.class); }
 
     /// <summary>
@@ -2948,6 +3946,27 @@ public abstract class ShapeBase extends
 	
     RectangleF getBoundsInternal() { return new RectangleF((float)getLeft(), (float)getTop(), (float)getWidth(), (float)getHeight()); }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets the location and size of the containing block of the shape.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * Ignores aspect ratio lock upon setting.
+	 * </p>
+	 * <p>
+	 * <p>
+	 * For a top-level shape, the value is in points and relative to the shape anchor.
+	 * </p>
+	 * <p>
+	 * For shapes in a group, the value is in the coordinate space and units of the parent group.
+	 * </p>
+	 * </p>
+	 *
+	 * @return The location and size of the containing block of the shape.
+	 */
 	public java.awt.geom.Rectangle2D.Float getBounds() { return RectangleF.toJava(getBoundsInternal()); }
     //JAVA: property accessor is internalized
 	
@@ -2959,6 +3978,27 @@ public abstract class ShapeBase extends
         setHeightCore(value.getHeight(), false);
     }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Sets the location and size of the containing block of the shape.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * Ignores aspect ratio lock upon setting.
+	 * </p>
+	 * <p>
+	 * <p>
+	 * For a top-level shape, the value is in points and relative to the shape anchor.
+	 * </p>
+	 * <p>
+	 * For shapes in a group, the value is in the coordinate space and units of the parent group.
+	 * </p>
+	 * </p>
+	 *
+	 * @param value The location and size of the containing block of the shape.
+	 */
 	public void setBounds(java.awt.geom.Rectangle2D.Float value) { setBoundsInternal(RectangleF.fromJava(value)); }
 
     /// <summary>
@@ -2975,6 +4015,19 @@ public abstract class ShapeBase extends
         return convertLocalToTopmostAnchor(getBoundsInternal());
     }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets the location and size of the containing block of the shape in points, relative to the anchor of the topmost shape.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * The returned bounds do not include the rotation of this shape or the rotation of the parent group shape, if any.
+	 * </p>
+	 *
+	 * @return The location and size of the containing block of the shape in points, relative to the anchor of the topmost shape.
+	 */
 	public java.awt.geom.Rectangle2D.Float getBoundsInPoints() { return RectangleF.toJava(getBoundsInPointsInternal()); }
 
     /// <summary>
@@ -2984,6 +4037,11 @@ public abstract class ShapeBase extends
     //JAVA: property accessor is internalized
 	RectangleF getBoundsWithEffectsInternal() { return getsBoundsWithEffects(); }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets final extent that this shape object has after applying drawing effects. Value is measured in points.
+	 *
+	 * @return Final extent that this shape object has after applying drawing effects.
+	 */
 	public java.awt.geom.Rectangle2D.Float getBoundsWithEffects() { return RectangleF.toJava(getBoundsWithEffectsInternal()); }
 
     /// <summary>
@@ -3011,6 +4069,9 @@ public abstract class ShapeBase extends
     }
 
 	//JAVA-added public wrapper for internalized method
+	/**
+	 * Adds to the source rectangle values of the effect extent and returns the final rectangle.
+	 */
 	public java.awt.geom.Rectangle2D.Float adjustWithEffects(java.awt.geom.Rectangle2D.Float source)
 	{
 		return RectangleF.toJava(adjustWithEffectsInternal(RectangleF.fromJava(source)));
@@ -3021,14 +4082,18 @@ public abstract class ShapeBase extends
         return (float)ConvertUtilCore.emuToPoint((/*int*/Integer)fetchShapeAttrInternal(attr));
     }
 
-    /// <summary>
-    /// Gets the shape type.
-    /// </summary>
+    /**
+     * Gets the shape type.
+     *
+     * @return The shape type. The returned value is one of {@link com.aspose.words.ShapeType} constants.
+     */
     public /*ShapeType*/int getShapeType() { return getGraphicData().getShapeType(); }
 
-    /// <summary>
-    /// Gets MarkupLanguage used for this graphic object.
-    /// </summary>
+    /**
+     * Gets MarkupLanguage used for this graphic object.
+     *
+     * @return MarkupLanguage used for this graphic object. The returned value is one of {@link com.aspose.words.ShapeMarkupLanguage} constants.
+     */
     public /*ShapeMarkupLanguage*/byte getMarkupLanguage() { return mMarkupLanguage; }
 
     /// <summary>
@@ -3047,15 +4112,57 @@ public abstract class ShapeBase extends
     //JAVA: property accessor is internalized
 	/*SizeF*/long getSizeInPointsInternal() { return getBoundsInPointsInternal().getSize(); }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * Gets the size of the shape in points.
+	 * <javaMember type="method">
+	 * Gets the size of the shape in points.
+	 * </javaMember>
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * Point2D.Float is used as return type because we need in float dimension values here. One should to assume that Point2D's <i>x == width</i> and <i>y == height</i>.
+	 * </p>
+	 * </p>
+	 *
+	 * @return The size of the shape in points.
+	 */
 	public java.awt.geom.Point2D.Float getSizeInPoints() { return msSizeF.toJava(getSizeInPointsInternal()); }
 
-    /// <summary>
-    /// Switches the orientation of a shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="Aspose.Words.Drawing.FlipOrientation.None"/>.</p>
-    /// </remarks>
+    /**
+     * Switches the orientation of a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.FlipOrientation#NONE}.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is a bitwise combination of {@link com.aspose.words.FlipOrientation} constants.
+     */
     public /*FlipOrientation*/int getFlipOrientation() { return getGraphicData().getFlipOrientation(); }
+    /**
+     * Switches the orientation of a shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.FlipOrientation#NONE}.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be a bitwise combination of {@link com.aspose.words.FlipOrientation} constants.
+     */
     public void setFlipOrientation(/*FlipOrientation*/int value) { getGraphicData().setFlipOrientation(value); }
 
     /// <summary>
@@ -3070,65 +4177,188 @@ public abstract class ShapeBase extends
         return parentGroup == null ? FlipOrientation.NONE : parentGroup.getFlipOrientation();
     }
 
-    /// <summary>
-    /// Specifies relative to what the shape is positioned horizontally.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="AsposeRelativeHorizontalPosition.Column"/>.</p>
-    /// <p>Has effect only for top level floating shapes.</p>
-    /// </remarks>
+    /**
+     * Specifies relative to what the shape is positioned horizontally.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.RelativeHorizontalPosition#COLUMN}.
+     * </p>
+     * <p>
+     * Has effect only for top level floating shapes.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.RelativeHorizontalPosition} constants.
+     */
     public /*RelativeHorizontalPosition*/int getRelativeHorizontalPosition() { return (/*RelativeHorizontalPosition*/Integer)fetchShapeAttrInternal(ShapeAttr.RELATIVE_HORIZONTAL_POSITION); }
+    /**
+     * Specifies relative to what the shape is positioned horizontally.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.RelativeHorizontalPosition#COLUMN}.
+     * </p>
+     * <p>
+     * Has effect only for top level floating shapes.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.RelativeHorizontalPosition} constants.
+     */
     public void setRelativeHorizontalPosition(/*RelativeHorizontalPosition*/int value) { setShapeAttrInternal(ShapeAttr.RELATIVE_HORIZONTAL_POSITION, value); }
 
-    /// <summary>
-    /// Specifies relative to what the shape is positioned vertically.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="AsposeRelativeVerticalPosition.Paragraph"/>.</p>
-    /// <p>Has effect only for top level floating shapes.</p>
-    /// </remarks>
+    /**
+     * Specifies relative to what the shape is positioned vertically.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.RelativeVerticalPosition#PARAGRAPH}.
+     * </p>
+     * <p>
+     * Has effect only for top level floating shapes.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.RelativeVerticalPosition} constants.
+     */
     public /*RelativeVerticalPosition*/int getRelativeVerticalPosition() { return (/*RelativeVerticalPosition*/Integer)fetchShapeAttrInternal(ShapeAttr.RELATIVE_VERTICAL_POSITION); }
+    /**
+     * Specifies relative to what the shape is positioned vertically.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.RelativeVerticalPosition#PARAGRAPH}.
+     * </p>
+     * <p>
+     * Has effect only for top level floating shapes.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.RelativeVerticalPosition} constants.
+     */
     public void setRelativeVerticalPosition(/*RelativeVerticalPosition*/int value) { setShapeAttrInternal(ShapeAttr.RELATIVE_VERTICAL_POSITION, value); }
 
-    /// <summary>
-    /// Gets or sets the value of shape's relative size in horizontal direction.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="Aspose.Words.Drawing.RelativeHorizontalSize"/>.</p>
-    /// <p>Has effect only if <see cref="ShapeBase.WidthRelative"/> is set.</p>
-    /// </remarks>
+    /**
+     * Gets the value of shape's relative size in horizontal direction.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.RelativeHorizontalSize}.
+     * </p>
+     * <p>
+     * Has effect only if {@link com.aspose.words.ShapeBase#getWidthRelative()} / {@link com.aspose.words.ShapeBase#setWidthRelative(float)} is set.
+     * </p>
+     * </p>
+     *
+     * @return The value of shape's relative size in horizontal direction. The returned value is one of {@link com.aspose.words.RelativeHorizontalSize} constants.
+     */
     public /*RelativeHorizontalSize*/int getRelativeHorizontalSize()
     {
         return (/*RelativeHorizontalSize*/Integer)fetchShapeAttrInternal(ShapeAttr.RELATIVE_WIDTH);
     }
+    /**
+     * Sets the value of shape's relative size in horizontal direction.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.RelativeHorizontalSize}.
+     * </p>
+     * <p>
+     * Has effect only if {@link com.aspose.words.ShapeBase#getWidthRelative()} / {@link com.aspose.words.ShapeBase#setWidthRelative(float)} is set.
+     * </p>
+     * </p>
+     *
+     * @param value The value of shape's relative size in horizontal direction. The value must be one of {@link com.aspose.words.RelativeHorizontalSize} constants.
+     */
     public void setRelativeHorizontalSize(/*RelativeHorizontalSize*/int value)
     {
         setShapeAttrInternal(ShapeAttr.RELATIVE_WIDTH, value);
     }
 
-    /// <summary>
-    /// Gets or sets the value of shape's relative size in vertical direction.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="Aspose.Words.Drawing.RelativeVerticalSize.Margin"/>.</p>
-    /// <p>Has effect only if <see cref="ShapeBase.HeightRelative"/> is set.</p>
-    /// </remarks>
+    /**
+     * Gets the value of shape's relative size in vertical direction.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.RelativeVerticalSize#MARGIN}.
+     * </p>
+     * <p>
+     * Has effect only if {@link com.aspose.words.ShapeBase#getHeightRelative()} / {@link com.aspose.words.ShapeBase#setHeightRelative(float)} is set.
+     * </p>
+     * </p>
+     *
+     * @return The value of shape's relative size in vertical direction. The returned value is one of {@link com.aspose.words.RelativeVerticalSize} constants.
+     */
     public /*RelativeVerticalSize*/int getRelativeVerticalSize()
     {
         return (/*RelativeVerticalSize*/Integer)fetchShapeAttrInternal(ShapeAttr.RELATIVE_HEIGHT);
     }
+    /**
+     * Sets the value of shape's relative size in vertical direction.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.RelativeVerticalSize#MARGIN}.
+     * </p>
+     * <p>
+     * Has effect only if {@link com.aspose.words.ShapeBase#getHeightRelative()} / {@link com.aspose.words.ShapeBase#setHeightRelative(float)} is set.
+     * </p>
+     * </p>
+     *
+     * @param value The value of shape's relative size in vertical direction. The value must be one of {@link com.aspose.words.RelativeVerticalSize} constants.
+     */
     public void setRelativeVerticalSize(/*RelativeVerticalSize*/int value)
     {
         setShapeAttrInternal(ShapeAttr.RELATIVE_HEIGHT, value);
     }
 
-    /// <summary>
-    /// Gets or sets the value that represents shape's relative left position in percent.
-    /// </summary>
+    /**
+     * Gets the value that represents shape's relative left position in percent.
+     *
+     * @return The value that represents shape's relative left position in percent.
+     */
     public float getLeftRelative()
     {
         return getShapePr().get(ShapeAttr.LEFT_PERCENT) == null ? 0f : ((float)(/*int*/Integer)getLeftPercent() / 10f);
     }
+    /**
+     * Sets the value that represents shape's relative left position in percent.
+     *
+     * @param value The value that represents shape's relative left position in percent.
+     */
     public void setLeftRelative(float value)
     {
         if (value == 0)
@@ -3137,13 +4367,20 @@ public abstract class ShapeBase extends
             setShapeAttrInternal(ShapeAttr.LEFT_PERCENT, (int)msMath.truncate(value * 10f));
     }
 
-    /// <summary>
-    /// Gets or sets the value that represents shape's relative top position in percent.
-    /// </summary>
+    /**
+     * Gets the value that represents shape's relative top position in percent.
+     *
+     * @return The value that represents shape's relative top position in percent.
+     */
     public float getTopRelative()
     {
         return getShapePr().get(ShapeAttr.TOP_PERCENT) == null ? 0f : ((float)(/*int*/Integer)getTopPercent() / 10f);
     }
+    /**
+     * Sets the value that represents shape's relative top position in percent.
+     *
+     * @param value The value that represents shape's relative top position in percent.
+     */
     public void setTopRelative(float value)
     {
         if (value == 0)
@@ -3152,13 +4389,20 @@ public abstract class ShapeBase extends
             setShapeAttrInternal(ShapeAttr.TOP_PERCENT, (int)msMath.truncate(value * 10f));
     }
 
-    /// <summary>
-    /// Gets or sets the value that represents the percentage of shape's relative height.
-    /// </summary>
+    /**
+     * Gets the value that represents the percentage of shape's relative height.
+     *
+     * @return The value that represents the percentage of shape's relative height.
+     */
     public float getHeightRelative()
     {
         return getShapePr().get(ShapeAttr.HEIGHT_PERCENT) == null ? 0f : ((float)(/*int*/Integer)getHeightPercent() / 10f);
     }
+    /**
+     * Sets the value that represents the percentage of shape's relative height.
+     *
+     * @param value The value that represents the percentage of shape's relative height.
+     */
     public void setHeightRelative(float value)
     {
         if (value < 0)
@@ -3179,13 +4423,20 @@ public abstract class ShapeBase extends
         }
     }
 
-    /// <summary>
-    /// Gets or sets the value that represents the percentage of shape's relative width.
-    /// </summary>
+    /**
+     * Gets the value that represents the percentage of shape's relative width.
+     *
+     * @return The value that represents the percentage of shape's relative width.
+     */
     public float getWidthRelative()
     {
         return getShapePr().get(ShapeAttr.WIDTH_PERCENT) == null ? 0f : ((float)(/*int*/Integer)getWidthPercent() / 10f);
     }
+    /**
+     * Sets the value that represents the percentage of shape's relative width.
+     *
+     * @param value The value that represents the percentage of shape's relative width.
+     */
     public void setWidthRelative(float value)
     {
         if (value < 0)
@@ -3206,44 +4457,160 @@ public abstract class ShapeBase extends
         }
     }
 
-    /// <summary>
-    /// Specifies how the shape is positioned horizontally.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="AsposeHorizontalAlignment.None"/>.</p>
-    /// <p>Has effect only for top level floating shapes.</p>
-    /// </remarks>
+    /**
+     * Specifies how the shape is positioned horizontally.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.HorizontalAlignment#NONE}.
+     * </p>
+     * <p>
+     * Has effect only for top level floating shapes.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.HorizontalAlignment} constants.
+     */
     public /*HorizontalAlignment*/int getHorizontalAlignment() { return (/*HorizontalAlignment*/Integer)fetchShapeAttrInternal(ShapeAttr.HORIZONTAL_ALIGNMENT); }
+    /**
+     * Specifies how the shape is positioned horizontally.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.HorizontalAlignment#NONE}.
+     * </p>
+     * <p>
+     * Has effect only for top level floating shapes.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.HorizontalAlignment} constants.
+     */
     public void setHorizontalAlignment(/*HorizontalAlignment*/int value) { setShapeAttrInternal(ShapeAttr.HORIZONTAL_ALIGNMENT, value); }
 
-    /// <summary>
-    /// Specifies how the shape is positioned vertically.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="AsposeVerticalAlignment.None"/>.</p>
-    /// <p>Has effect only for top level floating shapes.</p>
-    /// </remarks>
+    /**
+     * Specifies how the shape is positioned vertically.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.VerticalAlignment#NONE}.
+     * </p>
+     * <p>
+     * Has effect only for top level floating shapes.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.VerticalAlignment} constants.
+     */
     public /*VerticalAlignment*/int getVerticalAlignment() { return (/*VerticalAlignment*/Integer)fetchShapeAttrInternal(ShapeAttr.VERTICAL_ALIGNMENT); }
+    /**
+     * Specifies how the shape is positioned vertically.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.VerticalAlignment#NONE}.
+     * </p>
+     * <p>
+     * Has effect only for top level floating shapes.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.VerticalAlignment} constants.
+     */
     public void setVerticalAlignment(/*VerticalAlignment*/int value) { setShapeAttrInternal(ShapeAttr.VERTICAL_ALIGNMENT, value); }
 
-    /// <summary>
-    /// Defines whether the shape is inline or floating. For floating shapes defines the wrapping mode for text around the shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="AsposeWrapType.None"/>.</p>
-    /// <p>Has effect only for top level shapes.</p>
-    /// </remarks>
+    /**
+     * Defines whether the shape is inline or floating. For floating shapes defines the wrapping mode for text around the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.WrapType#NONE}.
+     * </p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.WrapType} constants.
+     */
     public /*WrapType*/int getWrapType() { return (/*WrapType*/Integer)fetchShapeAttrInternal(ShapeAttr.WRAP_TYPE); }
+    /**
+     * Defines whether the shape is inline or floating. For floating shapes defines the wrapping mode for text around the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.WrapType#NONE}.
+     * </p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.WrapType} constants.
+     */
     public void setWrapType(/*WrapType*/int value) { setShapeAttrInternal(ShapeAttr.WRAP_TYPE, value); }
 
-    /// <summary>
-    /// Specifies how the text is wrapped around the shape.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="AsposeWrapSide.Both"/>.</p>
-    /// <p>Has effect only for top level shapes.</p>
-    /// </remarks>
+    /**
+     * Specifies how the text is wrapped around the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.WrapSide#BOTH}.
+     * </p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * </p>
+     *
+     * @return The corresponding {@code int} value. The returned value is one of {@link com.aspose.words.WrapSide} constants.
+     */
     public /*WrapSide*/int getWrapSide() { return (/*WrapSide*/Integer)fetchShapeAttrInternal(ShapeAttr.WRAP_SIDE); }
+    /**
+     * Specifies how the text is wrapped around the shape.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@link com.aspose.words.WrapSide#BOTH}.
+     * </p>
+     * <p>
+     * Has effect only for top level shapes.
+     * </p>
+     * </p>
+     *
+     * @param value The corresponding {@code int} value. The value must be one of {@link com.aspose.words.WrapSide} constants.
+     */
     public void setWrapSide(/*WrapSide*/int value) { setShapeAttrInternal(ShapeAttr.WRAP_SIDE, value); }
 
     /// <summary>
@@ -3255,6 +4622,21 @@ public abstract class ShapeBase extends
     //JAVA: property accessor is internalized
 	/*Point*/long getCoordOriginInternal() { return msPoint.ctor(getCoordOriginX(), getCoordOriginY()); }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * The coordinates at the top-left corner of the containing block of this shape.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * The default value is (0,0).
+	 * </p>
+	 * </p>
+	 *
+	 * @return The corresponding {@link java.awt.Point} value.
+	 */
 	public java.awt.Point getCoordOrigin() { return msPoint.toJava(getCoordOriginInternal()); }
     //JAVA: property accessor is internalized
 	void setCoordOriginInternal(/*Point*/long value)
@@ -3263,6 +4645,21 @@ public abstract class ShapeBase extends
         setCoordOriginY(msPoint.getY(value));
     }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * The coordinates at the top-left corner of the containing block of this shape.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * The default value is (0,0).
+	 * </p>
+	 * </p>
+	 *
+	 * @param value The corresponding {@link java.awt.Point} value.
+	 */
 	public void setCoordOrigin(java.awt.Point value) { setCoordOriginInternal(msPoint.fromJava(value)); }
 
     /// <summary>
@@ -3274,6 +4671,21 @@ public abstract class ShapeBase extends
     //JAVA: property accessor is internalized
 	/*Size*/long getCoordSizeInternal() { return msSize.ctor(getCoordSizeWidth(), getCoordSizeHeight()); }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * The width and height of the coordinate space inside the containing block of this shape.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * The default value is (1000, 1000).
+	 * </p>
+	 * </p>
+	 *
+	 * @return The corresponding {@link java.awt.Dimension} value.
+	 */
 	public java.awt.Dimension getCoordSize() { return msSize.toJava(getCoordSizeInternal()); }
     //JAVA: property accessor is internalized
 	void setCoordSizeInternal(/*Size*/long value)
@@ -3289,11 +4701,28 @@ public abstract class ShapeBase extends
         setCoordSizeSafe(value);
     }
 	//JAVA-added public wrapper for internalized property accessor
+	/**
+	 * The width and height of the coordinate space inside the containing block of this shape.
+	 * <p>
+	 * <strong>
+	 * Remarks:
+	 * </strong>
+	 * </p>
+	 * <p>
+	 * <p>
+	 * The default value is (1000, 1000).
+	 * </p>
+	 * </p>
+	 *
+	 * @param value The corresponding {@link java.awt.Dimension} value.
+	 */
 	public void setCoordSize(java.awt.Dimension value) { setCoordSizeInternal(msSize.fromJava(value)); }
 
-    /// <summary>
-    /// Provides access to the font formatting of this object.
-    /// </summary>
+    /**
+     * Provides access to the font formatting of this object.
+     *
+     * @return The corresponding {@link com.aspose.words.Font} value.
+     */
     public Font getFont()
     {
         if (mFontCache == null)
@@ -3301,32 +4730,82 @@ public abstract class ShapeBase extends
         return mFontCache;
     }
 
-    /// <summary>
-    /// Indicates that shape is a <see cref="SignatureLine"/>.
-    /// </summary>
+    /**
+     * Indicates that shape is a {@link com.aspose.words.SignatureLine}.
+     *
+     * @return The corresponding {@code boolean} value.
+     */
     public boolean isSignatureLine() { return (/*boolean*/Boolean)fetchShapeAttrInternal(ShapeAttr.IS_SIGNATURE_LINE); }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether the shape is displayed inside a table or outside of it.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <c>true</c>.</p>
-    /// <p>Has effect only for top level shapes, the property <see cref="WrapType"/> of which is set to value
-    /// other than <see cref="Inline"/>.</p>
-    /// </remarks>
+    /**
+     * Gets a flag indicating whether the shape is displayed inside a table or outside of it.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code true}.
+     * </p>
+     * <p>
+     * Has effect only for top level shapes, the property {@link com.aspose.words.ShapeBase#getWrapType()} / {@link com.aspose.words.ShapeBase#setWrapType(int)} of which is set to value other than {@link com.aspose.words.Inline}.
+     * </p>
+     * </p>
+     *
+     * @return A flag indicating whether the shape is displayed inside a table or outside of it.
+     */
     public boolean isLayoutInCell() { return (/*boolean*/Boolean)fetchShapeAttrInternal(ShapeAttr.ALLOW_IN_CELL); }
+    /**
+     * Sets a flag indicating whether the shape is displayed inside a table or outside of it.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * The default value is {@code true}.
+     * </p>
+     * <p>
+     * Has effect only for top level shapes, the property {@link com.aspose.words.ShapeBase#getWrapType()} / {@link com.aspose.words.ShapeBase#setWrapType(int)} of which is set to value other than {@link com.aspose.words.Inline}.
+     * </p>
+     * </p>
+     *
+     * @param value A flag indicating whether the shape is displayed inside a table or outside of it.
+     */
     public void isLayoutInCell(boolean value) { setShapeAttrInternal(ShapeAttr.ALLOW_IN_CELL, value); }
 
-    /// <summary>
-    /// Gets or sets a boolean value indicating whether the shape is visible.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <c>false</c>.
-    /// </remarks>
+    /**
+     * Gets a boolean value indicating whether the shape is visible.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     *
+     * @return A boolean value indicating whether the shape is visible.
+     */
     public boolean getHidden()
     {
         return getGraphicData().getHidden();
     }
+    /**
+     * Sets a boolean value indicating whether the shape is visible.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * The default value is {@code false}.
+     * </p>
+     *
+     * @param value A boolean value indicating whether the shape is visible.
+     */
     public void setHidden(boolean value)
     {
         getGraphicData().setHidden(value);
@@ -3710,7 +5189,7 @@ public abstract class ShapeBase extends
     /// Indicates that this shape's media can be rendered.
     /// </summary>
     /// <remarks>
-    /// WORDSNET-8002 It appears that DrawingML object can contain not only images
+    /// FIX 8002. It appears that DrawingML object can contain not only images
     /// but any media file such as QuickTime movie in the problematic file.
     /// Avoid to pass such DrawingML into layout engine.
     /// </remarks>

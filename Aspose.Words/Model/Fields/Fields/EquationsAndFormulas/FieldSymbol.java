@@ -15,13 +15,24 @@ import com.aspose.ms.System.StringComparison;
 import com.aspose.ms.System.Text.Encoding;
 
 
-/// <summary>
-/// Implements a SYMBOL field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Retrieves the character whose code point value is specified in decimal or hexadecimal.
-/// </remarks>
+/**
+ * Implements a SYMBOL field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Retrieves the character whose code point value is specified in decimal or hexadecimal.
+ * </p>
+ */
 public class FieldSymbol extends Field implements IFieldCodeTokenInfoProvider
 {
     /*override*/ NodeRange getFakeResult()
@@ -48,7 +59,7 @@ public class FieldSymbol extends Field implements IFieldCodeTokenInfoProvider
 
     private String getResultText()
     {
-        // WORDSNET-11095 Field can have incorrect syntax, without character code.
+        // FIX (WORDSNET-11095): Field can have incorrect syntax, without character code.
         if (!getFieldCodeCache().hasArgument(0))
             return ERRONEOUS_RESULT;
 
@@ -60,7 +71,7 @@ public class FieldSymbol extends Field implements IFieldCodeTokenInfoProvider
 
         if (!isUnicode())
         {
-            // WORDSNET-12021 The symbol is considered ANSI unless the /u char is specified explicitly.
+            // FIX 12021 The symbol is considered ANSI unless the /u char is specified explicitly.
 
             if (intCharCode > 0xFF)
                 return ERRONEOUS_RESULT;
@@ -88,10 +99,17 @@ public class FieldSymbol extends Field implements IFieldCodeTokenInfoProvider
         return null;
     }
 
-    /// <summary>
-    /// Gets or sets the character's code point value in decimal or hexadecimal.
-    /// </summary>
+    /**
+     * Gets the character's code point value in decimal or hexadecimal.
+     *
+     * @return The character's code point value in decimal or hexadecimal.
+     */
     public String getCharacterCode() { return getFieldCodeCache().getArgumentAsString(CHARACTER_CODE_ARGUMENT_INDEX); }
+    /**
+     * Sets the character's code point value in decimal or hexadecimal.
+     *
+     * @param value The character's code point value in decimal or hexadecimal.
+     */
     public void setCharacterCode(String value) throws Exception { getFieldCodeCache().setArgument(CHARACTER_CODE_ARGUMENT_INDEX, value); }
 
     /// <summary>
@@ -104,6 +122,10 @@ public class FieldSymbol extends Field implements IFieldCodeTokenInfoProvider
             : FormatterPal.tryParseInt(getCharacterCode());
     }
 
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FieldSwitchType*/int /*IFieldCodeTokenInfoProvider.*/getSwitchType(String switchName)
     {
@@ -134,42 +156,84 @@ public class FieldSymbol extends Field implements IFieldCodeTokenInfoProvider
             msString.startsWith(getCharacterCode(), "0X", StringComparison.ORDINAL);
     }
 
-    /// <summary>
-    /// Gets or sets the name of the font of the character retrieved by the field.
-    /// </summary>
+    /**
+     * Gets the name of the font of the character retrieved by the field.
+     *
+     * @return The name of the font of the character retrieved by the field.
+     */
     public String getFontName() { return getFieldCodeCache().getSwitchArgumentAsString(FONT_NAME_SWITCH); }
+    /**
+     * Sets the name of the font of the character retrieved by the field.
+     *
+     * @param value The name of the font of the character retrieved by the field.
+     */
     public void setFontName(String value) throws Exception { getFieldCodeCache().setSwitch(FONT_NAME_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets the size in points of the font of the character retrieved by the field.
-    /// </summary>
+    /**
+     * Gets the size in points of the font of the character retrieved by the field.
+     *
+     * @return The size in points of the font of the character retrieved by the field.
+     */
     public String getFontSize() { return getFieldCodeCache().getSwitchArgumentAsString(FONT_SIZE_SWITCH); }
+    /**
+     * Sets the size in points of the font of the character retrieved by the field.
+     *
+     * @param value The size in points of the font of the character retrieved by the field.
+     */
     public void setFontSize(String value) throws Exception { getFieldCodeCache().setSwitchAsDouble(FONT_SIZE_SWITCH, value); }
 
     private double getFontSizeAsDouble() { return getFieldCodeCache().getSwitchArgumentAsDouble(FONT_SIZE_SWITCH); }
 
-    /// <summary>
-    /// Gets or sets whether the character code is interpreted as the value of an ANSI character.
-    /// </summary>
+    /**
+     * Gets whether the character code is interpreted as the value of an ANSI character.
+     *
+     * @return Whether the character code is interpreted as the value of an ANSI character.
+     */
     public boolean isAnsi() { return getFieldCodeCache().hasSwitch(IS_ANSI_SWITCH); }
+    /**
+     * Sets whether the character code is interpreted as the value of an ANSI character.
+     *
+     * @param value Whether the character code is interpreted as the value of an ANSI character.
+     */
     public void isAnsi(boolean value) throws Exception { getFieldCodeCache().setSwitch(IS_ANSI_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether the character code is interpreted as the value of a Unicode character.
-    /// </summary>
+    /**
+     * Gets whether the character code is interpreted as the value of a Unicode character.
+     *
+     * @return Whether the character code is interpreted as the value of a Unicode character.
+     */
     public boolean isUnicode() { return getFieldCodeCache().hasSwitch(IS_UNICODE_SWITCH); }
+    /**
+     * Sets whether the character code is interpreted as the value of a Unicode character.
+     *
+     * @param value Whether the character code is interpreted as the value of a Unicode character.
+     */
     public void isUnicode(boolean value) throws Exception { getFieldCodeCache().setSwitch(IS_UNICODE_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether the character code is interpreted as the value of a SHIFT-JIS character.
-    /// </summary>
+    /**
+     * Gets whether the character code is interpreted as the value of a SHIFT-JIS character.
+     *
+     * @return Whether the character code is interpreted as the value of a SHIFT-JIS character.
+     */
     public boolean isShiftJis() { return getFieldCodeCache().hasSwitch(IS_SHIFT_JIS_SWITCH); }
+    /**
+     * Sets whether the character code is interpreted as the value of a SHIFT-JIS character.
+     *
+     * @param value Whether the character code is interpreted as the value of a SHIFT-JIS character.
+     */
     public void isShiftJis(boolean value) throws Exception { getFieldCodeCache().setSwitch(IS_SHIFT_JIS_SWITCH, value); }
 
-    /// <summary>
-    /// Gets or sets whether the character retrieved by the field affects the line spacing of the paragraph.
-    /// </summary>
+    /**
+     * Gets whether the character retrieved by the field affects the line spacing of the paragraph.
+     *
+     * @return Whether the character retrieved by the field affects the line spacing of the paragraph.
+     */
     public boolean getDontAffectsLineSpacing() { return getFieldCodeCache().hasSwitch(DONT_AFFECTS_LINE_SPACING_SWITCH); }
+    /**
+     * Sets whether the character retrieved by the field affects the line spacing of the paragraph.
+     *
+     * @param value Whether the character retrieved by the field affects the line spacing of the paragraph.
+     */
     public void setDontAffectsLineSpacing(boolean value) throws Exception { getFieldCodeCache().setSwitch(DONT_AFFECTS_LINE_SPACING_SWITCH, value); }
 
     private static final int CHARACTER_CODE_ARGUMENT_INDEX = 0;

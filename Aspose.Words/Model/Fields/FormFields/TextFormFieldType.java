@@ -7,37 +7,36 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the type of a text form field.
-/// </summary>
+/**
+ * Specifies the type of a text form field.
+ */
 public /*enum*/ final class TextFormFieldType
 {
     private TextFormFieldType(){}
     
-    /// <summary>
-    /// The text form field can contain any text.
-    /// </summary>
+    /**
+     * The text form field can contain any text.
+     */
     public static final int REGULAR = 0;
-    /// <summary>
-    /// The text form field can contain only numbers.
-    /// </summary>
+    /**
+     * The text form field can contain only numbers.
+     */
     public static final int NUMBER = 1;
-    /// <summary>
-    /// The text form field can contain only a valid date value.
-    /// </summary>
+    /**
+     * The text form field can contain only a valid date value.
+     */
     public static final int DATE = 2;
-    /// <summary>
-    /// The text form field value is the current date when the field is updated.
-    /// </summary>
+    /**
+     * The text form field value is the current date when the field is updated.
+     */
     public static final int CURRENT_DATE = 3;
-    /// <summary>
-    /// The text form field value is the current time when the field is updated.
-    /// </summary>
+    /**
+     * The text form field value is the current time when the field is updated.
+     */
     public static final int CURRENT_TIME = 4;
-    /// <summary>
-    /// The text form field value is calculated from the expression specified in
-    /// the <see cref="FormField.TextInputDefault"/> property.
-    /// </summary>
+    /**
+     * The text form field value is calculated from the expression specified in the {@link com.aspose.words.FormField#getTextInputDefault()} / {@link com.aspose.words.FormField#setTextInputDefault(java.lang.String)} property.
+     */
     public static final int CALCULATED = 5;
     
     /// <summary>

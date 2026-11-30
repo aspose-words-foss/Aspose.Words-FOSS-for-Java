@@ -43,7 +43,7 @@ import com.aspose.ms.System.Text.Encoding;
         }
         else
         {
-            // WORDSNET-4502 A string is longer than maximum that can be encoded by a byte. Let's truncate.
+            // FIX 4502. A string is longer than maximum that can be encoded by a byte. Let's truncate.
             final int MAX_1252_STRING_LENGTH = 0xff;
             int length = (((byte)Math.min(value.length(), MAX_1252_STRING_LENGTH)) & 0xFF);
             writer.writeByte((byte)length);

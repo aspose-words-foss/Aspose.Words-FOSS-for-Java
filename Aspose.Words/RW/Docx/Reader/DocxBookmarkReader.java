@@ -64,7 +64,7 @@ import com.aspose.ms.System.Collections.msDictionary;
             bookmarkEnd.setDisplacedBy(annotation.getDisplacedBy());
             reader.addCrossStructureAnnotation(bookmarkEnd);
 
-            // WORDSNET-4063 RK There are two bookmarks with the same id in this file. 
+            // FIX 4063. RK There are two bookmarks with the same id in this file. 
             // MS Word reads it okay so should we. We now remove the id-to-name mapping once 
             // bookmark end was found, it will allow the second bookmark to be processed okay.
             msDictionary.remove(reader.getIdToBookmarkName(), annotation.getId());

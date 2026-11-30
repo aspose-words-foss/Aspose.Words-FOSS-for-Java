@@ -9,43 +9,74 @@ import com.aspose.ms.System.msString;
 import com.aspose.StringUtil;
 
 
-/// <summary>
-/// Represents a run of characters with the same font formatting.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/programming-with-documents/">Programming with Documents</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// <p>All text of the document is stored in runs of text.</p>
-/// <p><see cref="Run"/> can only be a child of <see cref="Paragraph"/> or inline <see cref="Aspose.Words.Markup.StructuredDocumentTag"/>.</p>
-/// </remarks>
+/**
+ * Represents a run of characters with the same font formatting.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/programming-with-documents/">
+ * Programming with Documents
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * <p>
+ * All text of the document is stored in runs of text.
+ * </p>
+ * <p>
+ * {@link com.aspose.words.Run} can only be a child of {@link com.aspose.words.Paragraph} or inline {@link com.aspose.words.StructuredDocumentTag}.
+ * </p>
+ * </p>
+ */
 public class Run extends Inline
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="Run"/> class.
-    /// </summary>
-    /// <remarks>
-    /// <p>When <see cref="Run"/> is created, it belongs to the specified document, but is not
-    /// yet part of the document and <see cref="Node.ParentNode"/> is <c>null</c>.</p>
-    /// <p>To append <see cref="Run"/> to the document use <see cref="CompositeNode.InsertAfter{T}(T, Node)"/> or <see cref="CompositeNode.InsertBefore{T}(T, Node)"/>
-    /// on the paragraph where you want the run inserted.</p>
-    /// </remarks>
-    /// <param name="doc">The owner document.</param>
+    /**
+     * Initializes a new instance of the {@link com.aspose.words.Run} class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@link com.aspose.words.Run} is created, it belongs to the specified document, but is not yet part of the document and {@link com.aspose.words.Node#getParentNode()} is {@code null}.
+     * </p>
+     * <p>
+     * To append {@link com.aspose.words.Run} to the document use {@link com.aspose.words.CompositeNode#insertAfter(com.aspose.words.Node, com.aspose.words.Node)} or {@link com.aspose.words.CompositeNode#insertBefore(com.aspose.words.Node, com.aspose.words.Node)} on the paragraph where you want the run inserted.
+     * </p>
+     * </p>
+     *
+     * @param doc The owner document.
+     */
     public Run(DocumentBase doc)
     {
     	this(doc, "");
 	
     }
 
-    /// <summary>
-    /// Initializes a new instance of the <b>Run</b> class.
-    /// </summary>
-    /// <remarks>
-    /// <p>When <see cref="Run"/> is created, it belongs to the specified document, but is not
-    /// yet part of the document and <see cref="Node.ParentNode"/> is <c>null</c>.</p>
-    /// <p>To append <see cref="Run"/> to the document use <see cref="CompositeNode.InsertAfter{T}(T, Node)"/> or <see cref="CompositeNode.InsertBefore{T}(T, Node)"/>
-    /// on the paragraph where you want the run inserted.</p>
-    /// </remarks>
-    /// <param name="doc">The owner document.</param>
-    /// <param name="text">The text of the run.</param>
+    /**
+     * Initializes a new instance of the <b>Run</b> class.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * When {@link com.aspose.words.Run} is created, it belongs to the specified document, but is not yet part of the document and {@link com.aspose.words.Node#getParentNode()} is {@code null}.
+     * </p>
+     * <p>
+     * To append {@link com.aspose.words.Run} to the document use {@link com.aspose.words.CompositeNode#insertAfter(com.aspose.words.Node, com.aspose.words.Node)} or {@link com.aspose.words.CompositeNode#insertBefore(com.aspose.words.Node, com.aspose.words.Node)} on the paragraph where you want the run inserted.
+     * </p>
+     * </p>
+     *
+     * @param doc The owner document.
+     * @param text The text of the run.
+     */
     public Run(DocumentBase doc, String text)
     {
     	this(doc, text, new RunPr());
@@ -62,17 +93,26 @@ public class Run extends Inline
         mText = text;
     }
 
-    /// <summary>
-    /// Returns <see cref="NodeType.Run"/>.
-    /// </summary>
+    /**
+     * Returns {@link com.aspose.words.NodeType#RUN}.
+     *
+     * @return {@link com.aspose.words.NodeType#RUN}. The returned value is one of {@link com.aspose.words.NodeType} constants.
+     */
     public /*override*/ /*NodeType*/int getNodeType() { return NodeType.RUN; }
 
-    /// <summary>
-    /// Gets or sets the text of the run.
-    /// </summary>
+    /**
+     * Gets the text of the run.
+     *
+     * @return The text of the run.
+     */
     
     public String getText() { return mText; }
     
+    /**
+     * Sets the text of the run.
+     *
+     * @param value The text of the run.
+     */
     public void setText(String value)
     {
         if (value == null)
@@ -107,14 +147,18 @@ public class Run extends Inline
         mText = value;
     }
 
-    /// <summary>
-    /// Gets a boolean value indicating either the run is a phonetic guide.
-    /// </summary>
+    /**
+     * Gets a boolean value indicating either the run is a phonetic guide.
+     *
+     * @return A boolean value indicating either the run is a phonetic guide.
+     */
     public boolean isPhoneticGuide() { return getRunPr().contains(FontAttr.RUBY); }
 
-    /// <summary>
-    /// Gets a <see cref="PhoneticGuide"/> object.
-    /// </summary>
+    /**
+     * Gets a {@link com.aspose.words.Run#getPhoneticGuide()} object.
+     *
+     * @return A {@link com.aspose.words.Run#getPhoneticGuide()} object.
+     */
     public PhoneticGuide getPhoneticGuide()
     {
         if (mPhoneticGuide == null)
@@ -138,15 +182,25 @@ public class Run extends Inline
         return true;
     }
 
-    /// <summary>
-    /// Accepts a visitor.
-    /// </summary>
-    /// <remarks>
-    /// <p>Calls <see cref="DocumentVisitor.VisitRun"/>.</p>
-    /// <p>For more info see the Visitor design pattern.</p>
-    /// </remarks>
-    /// <param name="visitor">The visitor that will visit the node.</param>
-    /// <returns><c>false</c> if the visitor requested the enumeration to stop.</returns>
+    /**
+     * Accepts a visitor.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * <p>
+     * Calls {@link com.aspose.words.DocumentVisitor#visitRun(com.aspose.words.Run)}.
+     * </p>
+     * <p>
+     * For more info see the Visitor design pattern.
+     * </p>
+     * </p>
+     *
+     * @param visitor The visitor that will visit the node.
+     * @return {@code false} if the visitor requested the enumeration to stop.
+     */
     public /*override*/ boolean accept(DocumentVisitor visitor) throws Exception
     {
         return visitorActionToBool(visitor.visitRun(this));

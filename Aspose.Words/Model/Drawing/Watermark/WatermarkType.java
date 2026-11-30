@@ -6,28 +6,32 @@ package com.aspose.words;
 // ********* THIS FILE IS AUTO PORTED *********
 
 
-/// <summary>
-/// Specifies the watermark type.
-/// </summary>
+/**
+ * Specifies the watermark type.
+ */
 public /*enum*/ final class WatermarkType
 {
     private WatermarkType(){}
     
-    /// <summary>
-    /// Indicates that the text will be used as a watermark.
-    /// <p>Such a watermark corresponds to a WordArt object.</p>
-    /// </summary>
+    /**
+     * Indicates that the text will be used as a watermark.
+     * <p>
+     * Such a watermark corresponds to a WordArt object.
+     * </p>
+     */
     public static final int TEXT = 0;
 
-    /// <summary>
-    /// Indicates that the image will be used as a watermark.
-    /// <p>Such a watermark corresponds to a shape with image.</p>
-    /// </summary>
+    /**
+     * Indicates that the image will be used as a watermark.
+     * <p>
+     * Such a watermark corresponds to a shape with image.
+     * </p>
+     */
     public static final int IMAGE = 1;
 
-    /// <summary>
-    /// Indicates watermark is no set.
-    /// </summary>
+    /**
+     * Indicates watermark is no set.
+     */
     public static final int NONE = 2;
     
     /// <summary>

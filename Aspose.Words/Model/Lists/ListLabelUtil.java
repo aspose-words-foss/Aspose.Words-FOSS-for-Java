@@ -79,7 +79,7 @@ interface IListLabelBuildBehaviour
             listId = finalListId;
 
         List list = para.getDocument().getLists().getListByListId(listId);
-        // WORDSNET-13576 Do not number paragraphs referred to not existent list.
+        // FIX 13576. Do not number paragraphs referred to not existent list.
         if (list == null)
             listLabelAction = ListLabelAction.CLEAR;
 
@@ -90,7 +90,7 @@ interface IListLabelBuildBehaviour
 
             ListNumberState state = generator.getNextListNumberState(list, listLevel);
 
-            // WORDSNET-5554 Set LocaleId to be able to determine correct LocalizedOrdinalSuffix.
+            // FIX 5554. Set LocaleId to be able to determine correct LocalizedOrdinalSuffix.
             state.setLocaleId(para.getParagraphBreakFont().getLocaleId());
 
             if (listLabelAction == ListLabelAction.UPDATE_AND_SET)
@@ -185,7 +185,7 @@ interface IListLabelBuildBehaviour
             {
                 case NodeType.BOOKMARK_START:
                 case NodeType.BOOKMARK_END:
-                // WORDSNET-25064 Skip editable range nodes as well.
+                // FIX 25064. Skip editable range nodes as well.
                 case NodeType.EDITABLE_RANGE_START:
                 case NodeType.EDITABLE_RANGE_END:
                 {
@@ -227,7 +227,7 @@ interface IListLabelBuildBehaviour
         if (para.isInCell())
             return true;
 
-        // WORDSNET-13523 MS Word displays list label for PageBreakChar,
+        // FIX 13523. MS Word displays list label for PageBreakChar,
         // if following compatibility option is set.
         if (para.getDocument().getDocPr().CompatibilityOptions.getSplitPgBreakAndParaMark())
             return true;
@@ -393,17 +393,17 @@ interface IListLabelBuildBehaviour
         {
             char c = levelPr.getNumberFormat().charAt(i);
 
-            // WORDSNET-14314 MS Word does not show non-printable characters in list label
+            // FIX 14314. MS Word does not show non-printable characters in list label
             // in fixed file formats. Some of them are characters from Unicode category 'Format'.
             //
-            // WORDSJAVA-1908 '-' is acceptable symbol
+            // WORDSJAVA-1908. '-' is acceptable symbol
             if (Character.getType(c) == Character.FORMAT && c != '\u00AD')
                 continue;
 
             if (ListLevel.isLevelNumberValid(c))
             {
-                // WORDSNET-12589 Avoid to build label if NumberStyle is None.
-                // WORDSNET-17863 Check NumberStyle of list level of current placeholder instead of NumberStyle of list
+                // FIX 12589. Avoid to build label if NumberStyle is None.
+                // FIX 17863. Check NumberStyle of list level of current placeholder instead of NumberStyle of list
                 // level of current paragraph. In addition, Word ignores bulleted list levels in placeholders.
                 // See [MS-OI29500], 2.1.285: If the numFmt is bullet, Word will use the literal text in lvlText,
                 // ignoring %x syntax in lvlText.
@@ -467,7 +467,7 @@ interface IListLabelBuildBehaviour
             numberStyle = NumberStyle.ARABIC;
         }
 
-        // WORDSNET-5554 We should take state.LocaleId into consideration, to handle language depended OrdinalSuffix.
+        // FIX 5554. We should take state.LocaleId into consideration, to handle language depended OrdinalSuffix.
         return NumberConverter.numberToLocalizedString(number, numberStyle, levelPrOfLabel.getCustomNumberStyle(), true, state.getLocaleId());
     }
 

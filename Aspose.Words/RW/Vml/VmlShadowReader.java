@@ -49,7 +49,7 @@ class VmlShadowReader extends VmlShapeReaderBase
                     setShadowMatrix(shape, value);
                     break;
                 case /*"obscured"*/9:
-                    // WORDSNET-19502 Added handling of invalid values.
+                    // FIX 19502. Added handling of invalid values.
                     setBoolAttributeForce(shape, ShapeAttr.SHADOW_OBSCURED, value);
                     break;
                 default:

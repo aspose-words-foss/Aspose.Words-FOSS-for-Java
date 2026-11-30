@@ -7,16 +7,14 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Implement this interface if you want to have your own custom method called to 
-/// capture loss of fidelity warnings that can occur during document loading or saving.
-/// </summary>
+/**
+ * Implement this interface if you want to have your own custom method called to capture loss of fidelity warnings that can occur during document loading or saving.
+ */
 public interface IWarningCallback
 {
-    /// <summary>
-    /// Aspose.Words invokes this method when it encounters some issue during document loading 
-    /// or saving that might result in loss of formatting or data fidelity.
-    /// </summary>
+    /**
+     * Aspose.Words invokes this method when it encounters some issue during document loading or saving that might result in loss of formatting or data fidelity.
+     */
     public void warning(WarningInfo info);
 }
 

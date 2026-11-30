@@ -7,13 +7,24 @@ package com.aspose.words;
 
 import com.aspose.StringUtil;
 
-/// <summary>
-/// Implements the USERADDRESS field.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-fields/">Working with Fields</a> documentation article.</para>
-/// </summary>
-/// <remarks>
-/// Retrieves the current user's postal address.
-/// </remarks>
+/**
+ * Implements the USERADDRESS field.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-fields/">
+ * Working with Fields
+ * </a>
+ *  documentation article.
+ * </p>
+ * <p>
+ * <strong>
+ * Remarks:
+ * </strong>
+ * </p>
+ * <p>
+ * Retrieves the current user's postal address.
+ * </p>
+ */
 public class FieldUserAddress extends Field
 {
     /*override*/ FieldUpdateAction updateCore()
@@ -27,10 +38,17 @@ public class FieldUserAddress extends Field
         return new FieldUpdateActionApplyResult(this, result);
     }
 
-    /// <summary>
-    /// Gets or sets the current user's postal address.
-    /// </summary>
+    /**
+     * Gets the current user's postal address.
+     *
+     * @return The current user's postal address.
+     */
     public String getUserAddress() { return getFieldCodeCache().getArgumentAsString(USER_ADDRESS_ARGUMENT_INDEX); }
+    /**
+     * Sets the current user's postal address.
+     *
+     * @param value The current user's postal address.
+     */
     public void setUserAddress(String value) throws Exception { getFieldCodeCache().setArgument(USER_ADDRESS_ARGUMENT_INDEX, value); }
 
     private static final int USER_ADDRESS_ARGUMENT_INDEX = 0;

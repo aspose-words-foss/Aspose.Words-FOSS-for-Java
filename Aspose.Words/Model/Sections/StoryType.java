@@ -9,86 +9,84 @@ import com.aspose.Debug;
 import com.aspose.ms.System.Collections.msStack;
 
 
-/// <summary>
-/// Text of a Word document is stored in stories. <see cref="StoryType"/> identifies a story.
-/// </summary>
+/**
+ * Text of a Word document is stored in stories. {@link com.aspose.words.StoryType} identifies a story.
+ */
 public /*enum*/ final class StoryType
 {
     private StoryType(){}
     
-    /// <summary>
-    /// Default value. There is no such story in the document.
-    /// </summary>
+    /**
+     * Default value. There is no such story in the document.
+     */
     public static final int NONE     = 0;
-    /// <summary>
-    /// Contains the main text of the document, represented by <see cref="Aspose.Words.Body"/>.
-    /// </summary>
+    /**
+     * Contains the main text of the document, represented by {@link com.aspose.words.Body}.
+     */
     public static final int MAIN_TEXT = 1;
-    /// <summary>
-    /// Contains footnote text, represented by <see cref="Aspose.Words.Notes.Footnote"/>.
-    /// </summary>
+    /**
+     * Contains footnote text, represented by {@link com.aspose.words.Footnote}.
+     */
     public static final int FOOTNOTES = 2;
-    /// <summary>
-    /// Contains endnotes text, represented by <see cref="Aspose.Words.Notes.Footnote"/>.
-    /// </summary>
+    /**
+     * Contains endnotes text, represented by {@link com.aspose.words.Footnote}.
+     */
     public static final int ENDNOTES = 3;
-    /// <summary>
-    /// Contains document comments (annotations), represented by <see cref="Aspose.Words.Comment"/>.
-    /// </summary>
+    /**
+     * Contains document comments (annotations), represented by {@link com.aspose.words.Comment}.
+     */
     public static final int COMMENTS = 4;
-    /// <summary>
-    /// Contains shape or textbox text, represented by <see cref="Aspose.Words.Drawing.Shape"/>.
-    /// </summary>
+    /**
+     * Contains shape or textbox text, represented by {@link com.aspose.words.Shape}.
+     */
     public static final int TEXTBOX = 5;
-    /// <summary>
-    /// Contains text of the even pages header, represented by <see cref="Aspose.Words.HeaderFooter"/>.
-    /// </summary>
+    /**
+     * Contains text of the even pages header, represented by {@link com.aspose.words.HeaderFooter}.
+     */
     public static final int EVEN_PAGES_HEADER = 6;
-    /// <summary>
-    /// Contains text of the primary header. When header is different for odd and even pages,
-    /// contains text of the odd pages header. Represented by <see cref="Aspose.Words.HeaderFooter"/>.
-    /// </summary>
+    /**
+     * Contains text of the primary header. When header is different for odd and even pages, contains text of the odd pages header. Represented by {@link com.aspose.words.HeaderFooter}.
+     */
     public static final int PRIMARY_HEADER = 7;
-    /// <summary>
-    /// Contains text of the even pages footer, represented by <see cref="Aspose.Words.HeaderFooter"/>.
-    /// </summary>
+    /**
+     * Contains text of the even pages footer, represented by {@link com.aspose.words.HeaderFooter}.
+     */
     public static final int EVEN_PAGES_FOOTER = 8;
-    /// <summary>
-    /// Contains text of the primary footer. When footer is different for odd and even pages,
-    /// contains text of the odd pages footer. Represented by <see cref="Aspose.Words.HeaderFooter"/>.
-    /// </summary>
+    /**
+     * Contains text of the primary footer. When footer is different for odd and even pages, contains text of the odd pages footer. Represented by {@link com.aspose.words.HeaderFooter}.
+     */
     public static final int PRIMARY_FOOTER = 9;
-    /// <summary>
-    /// Contains text of the first page header, represented by <see cref="Aspose.Words.HeaderFooter"/>.
-    /// </summary>
+    /**
+     * Contains text of the first page header, represented by {@link com.aspose.words.HeaderFooter}.
+     */
     public static final int FIRST_PAGE_HEADER = 10;
-    /// <summary>
-    /// Contains text of the first page footer, represented by <see cref="Aspose.Words.HeaderFooter"/>.
-    /// </summary>
+    /**
+     * Contains text of the first page footer, represented by {@link com.aspose.words.HeaderFooter}.
+     */
     public static final int FIRST_PAGE_FOOTER = 11;
-    /// <summary>
-    /// Contains the text of the footnote separator. <dev>Represented by <see cref="Aspose.Words.Notes.FootnoteSeparator"/>.</dev>
-    /// </summary>
+    /**
+     * Contains the text of the footnote separator.
+     */
     public static final int FOOTNOTE_SEPARATOR = 12;
-    /// <summary>
-    /// Contains the text of the footnote continuation separator. <dev>Represented by <see cref="Aspose.Words.Notes.FootnoteSeparator"/>.</dev>
-    /// </summary>
+    /**
+     * Contains the text of the footnote continuation separator.
+     */
     public static final int FOOTNOTE_CONTINUATION_SEPARATOR = 13;
-    /// <summary>
-    /// Contains the text of the footnote continuation notice separator. <dev>Represented by <see cref="Aspose.Words.Notes.FootnoteSeparator"/>.</dev>
-    /// </summary>
+    /**
+     * Contains the text of the footnote continuation notice separator.
+     */
     public static final int FOOTNOTE_CONTINUATION_NOTICE = 14;
-    /// <summary>
-    /// Contains the text of the endnote separator. <dev>Represented by <see cref="Aspose.Words.Notes.FootnoteSeparator"/>.</dev>
-    /// </summary>
+    /**
+     * Contains the text of the endnote separator.
+     */
     public static final int ENDNOTE_SEPARATOR = 15;
-    /// <summary>
-    /// Contains the text of the endnote continuation separator. <dev>Represented by <see cref="Aspose.Words.Notes.FootnoteSeparator"/>.</dev>
-    /// </summary>
+    /**
+     * Contains the text of the endnote continuation separator.
+     */
     public static final int ENDNOTE_CONTINUATION_SEPARATOR = 16;
-    /// <summary>
-    /// Contains the text of the endnote continuation notice separator. <dev>Represented by <see cref="Aspose.Words.Notes.FootnoteSeparator"/>.</dev>
-    /// </summary>
+    /**
+     * Contains the text of the endnote continuation notice separator.
+     */
     public static final int ENDNOTE_CONTINUATION_NOTICE = 17;
     
     /// <summary>

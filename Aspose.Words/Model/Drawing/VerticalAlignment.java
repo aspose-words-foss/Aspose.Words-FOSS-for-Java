@@ -7,49 +7,48 @@ package com.aspose.words;
 
 
 
-/// <summary>
-/// Specifies vertical alignment of a floating shape, text frame or a floating table.
-/// </summary>
-/// <seealso cref="ShapeBase.VerticalAlignment"/>
-/// <dev>
-/// Do not renumber. The values are taken from the RTF specification.
-/// </dev>
+/**
+ * Specifies vertical alignment of a floating shape, text frame or a floating table.
+ *
+ * @see com.aspose.words.ShapeBase#getVerticalAlignment()
+ * @see com.aspose.words.ShapeBase#setVerticalAlignment(int)
+ */
 public /*enum*/ final class VerticalAlignment
 {
     private VerticalAlignment(){}
     
-    /// <summary>
-    /// The object is explicitly positioned, usually using its <b>Top</b> property.
-    /// </summary>
+    /**
+     * The object is explicitly positioned, usually using its <b>Top</b> property.
+     */
     public static final int NONE = 0;
-    /// <summary>
-    /// Specifies that the object shall be at the top of the vertical alignment base.
-    /// </summary>
+    /**
+     * Specifies that the object shall be at the top of the vertical alignment base.
+     */
     public static final int TOP = 1;
-    /// <summary>
-    /// Specifies that the object shall be centered with respect to the vertical alignment base.
-    /// </summary>
+    /**
+     * Specifies that the object shall be centered with respect to the vertical alignment base.
+     */
     public static final int CENTER = 2;
-    /// <summary>
-    /// Specifies that the object shall be at the bottom of the vertical alignment base.
-    /// </summary>
+    /**
+     * Specifies that the object shall be at the bottom of the vertical alignment base.
+     */
     public static final int BOTTOM = 3;
-    /// <summary>
-    /// Specifies that the object shall be inside of the horizontal alignment base.
-    /// </summary>
+    /**
+     * Specifies that the object shall be inside of the horizontal alignment base.
+     */
     public static final int INSIDE = 4;
-    /// <summary>
-    /// Specifies that the object shall be outside of the vertical alignment base.
-    /// </summary>
+    /**
+     * Specifies that the object shall be outside of the vertical alignment base.
+     */
     public static final int OUTSIDE = 5;
-    /// <summary>
-    /// Not documented. Seems to be a possible value for floating paragraphs and tables.
-    /// </summary>
+    /**
+     * Not documented. Seems to be a possible value for floating paragraphs and tables.
+     */
     public static final int INLINE = -1;
 
-    /// <summary>
-    /// Same as <see cref="None"/>.
-    /// </summary>
+    /**
+     * Same as {@link com.aspose.words.VerticalAlignment#NONE}.
+     */
     public static final int DEFAULT = NONE;
     
     /// <summary>

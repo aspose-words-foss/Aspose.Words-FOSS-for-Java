@@ -15,10 +15,16 @@ import com.aspose.Debug;
 import java.awt.Color;
 
 
-/// <summary>
-/// Represents the formatting of a chart element.
-/// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-charts/">Working with Charts</a> documentation article.</para>
-/// </summary>
+/**
+ * Represents the formatting of a chart element.
+ * <p>
+ * To learn more, visit the
+ * <a href="https://docs.aspose.com/words/java/working-with-charts/">
+ * Working with Charts
+ * </a>
+ *  documentation article.
+ * </p>
+ */
 public class ChartFormat implements IFillable, IStrokable
 {
     ChartFormat(IChartFormatSource parent)
@@ -26,9 +32,9 @@ public class ChartFormat implements IFillable, IStrokable
         mParent = parent;
     }
 
-    /// <summary>
-    /// Resets the fill of the chart element to have the default value.
-    /// </summary>
+    /**
+     * Resets the fill of the chart element to have the default value.
+     */
     public void setDefaultFill()
     {
         if (!isDefined())
@@ -88,9 +94,10 @@ public class ChartFormat implements IFillable, IStrokable
 
     //>>>>>>>> #region  IFillable implementation
 
-    /// <summary>
-    /// Changes type of the fill to Solid.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/solid()
     {
@@ -104,9 +111,10 @@ public class ChartFormat implements IFillable, IStrokable
         getFillCore().setColor2Internal(DrColor.WHITE);
     }
 
-    /// <summary>
-    /// Changes type of the fill to preset texture.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/presetTextured(/*PresetTexture*/int presetTexture)
     {
@@ -123,9 +131,10 @@ public class ChartFormat implements IFillable, IStrokable
         setFillCore(blipFill);
     }
 
-    /// <summary>
-    /// Changes type of the fill to a pattern.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/patterned(/*PatternType*/int patternType)
     {
@@ -145,9 +154,10 @@ public class ChartFormat implements IFillable, IStrokable
         setFillCore(patternFill);
     }
 
-    /// <summary>
-    /// Gets a <see cref="PresetTexture"/> for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*PresetTexture*/int /*IFillable.*/getPresetTexture() throws Exception
     {
@@ -155,9 +165,10 @@ public class ChartFormat implements IFillable, IStrokable
         return FillUtil.getTextureByHash(textureHash);
     }
 
-    /// <summary>
-    /// Gets a <see cref="PatternType"/> of the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*PatternType*/int /*IFillable.*/getPatternType()
     {
@@ -166,9 +177,10 @@ public class ChartFormat implements IFillable, IStrokable
             : PatternType.NONE;
     }
 
-    /// <summary>
-    /// Changes type of the fill to gradient.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/oneColorGradient(/*GradientStyle*/int style, /*GradientVariant*/int variant, double degree)
     {
@@ -179,9 +191,10 @@ public class ChartFormat implements IFillable, IStrokable
         oneColorGradient(color, style, variant, degree);
     }
 
-    /// <summary>
-    /// Changes type of the fill to two-color gradient.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/twoColorGradient(/*GradientStyle*/int style, /*GradientVariant*/int variant)
     {
@@ -198,9 +211,10 @@ public class ChartFormat implements IFillable, IStrokable
         twoColorGradient(color1, color2, style, variant);
     }
 
-    /// <summary>
-    /// Changes the fill type to single image.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setImage(byte[] imageBytes)
     {
@@ -210,9 +224,10 @@ public class ChartFormat implements IFillable, IStrokable
         getFillCore().setImageBytes(imageBytes);
     }
 
-    /// <summary>
-    /// Sets the specified fill to the parent chart element.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFill(IFill fill)
     {
@@ -225,9 +240,10 @@ public class ChartFormat implements IFillable, IStrokable
         setFillCore(dmlFill);
     }
 
-    /// <summary>
-    /// Returns a double value representing transparency of a specified color.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getTransparency(DmlColor color)
     {
@@ -237,9 +253,10 @@ public class ChartFormat implements IFillable, IStrokable
         return (1.0 - color.getAlpha().getValue());
     }
 
-    /// <summary>
-    /// Sets a specified value to a transparency of specified color .
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setTransparency(DmlColor color, double value)
     {
@@ -248,51 +265,68 @@ public class ChartFormat implements IFillable, IStrokable
 
     //>>>>>>>> #region  The properties of the old Fill API for compatibility.
 
-    /// <summary>
-    /// Gets or sets a <see cref="Color"/> object that represents a color of the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Color /*IFillable.*/getFilledColor() { return ((IFillable)this).getFillableForeColor(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFilledColor(Color value) { ((IFillable)this).setFillableForeColor(value); }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether a fill applied to the parent chart element is visible.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IFillable.*/getOldOn() { return ((IFillable)this).getFillableVisible(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setOldOn(boolean value) { ((IFillable)this).setFillableVisible(value); }
 
-    /// <summary>
-    /// Gets or sets a double value between 0.0 (clear) and 1.0 (opaque) representing the degree of opacity
-    /// of the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getOldOpacity() { return 1.0 - ((IFillable)this).getFillableTransparency(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setOldOpacity(double value) { ((IFillable)this).setFillableTransparency(1.0 - value); }
 
-    /// <summary>
-    /// Gets the raw bytes of the fill texture or pattern.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is null.</p>
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public byte[] /*IFillable.*/getFillableImageBytes() { return (getFillCore().getDmlFillType() == DmlFillType.BLIP_FILL) ? ((DmlBlipFill)getFillCore()).getBlip().getEmbedImage() : null; }
 
     //<<<<<<<< #endregion 
 
-    /// <summary>
-    /// Gets or sets a <see cref="Color"/> object that represents a color of the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Color /*IFillable.*/getFillableForeColor()
     {
         // Transparency/Opacity properties are stored as color alpha: return color with 0xff alpha here.
         return getFillCore().getColorInternal().toColorFixAlpha().toNativeColor();
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableForeColor(Color value)
     {
@@ -304,20 +338,23 @@ public class ChartFormat implements IFillable, IStrokable
         getFillCore().setColorInternal(DrColor.fromNativeColor(value));
     }
 
-    /// <summary>
-    /// Gets or sets a <see cref="Color"/> object that represents a base color of the fill without modifiers.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Color /*IFillable.*/getFillableBaseForeColor() { return getFillCore().getColorInternalUnmodified().toColorFixAlpha().toNativeColor(); }
 
-    /// <summary>
-    /// Gets or sets a <see cref="Color"/> object that represents an additional color of the fill.
-    /// </summary>
-    /// <remarks>
-    /// This is an end color of a gradient fill or a background color of a pattern fill.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public Color /*IFillable.*/getFillableBackColor() { return getFillCore().getColor2Internal().toColorFixAlpha().toNativeColor(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableBackColor(Color value)
     {
@@ -327,43 +364,68 @@ public class ChartFormat implements IFillable, IStrokable
             getFillCore().setColor2Internal(DrColor.fromNativeColor(value));
     }
 
-    /// <summary>
-    /// Gets or sets a ThemeColor object that represents the foreground color for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ThemeColor*/int /*IFillable.*/getFillableForeThemeColor() { return ThemeColor.NONE; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableForeThemeColor(/*ThemeColor*/int value) { throw new UnsupportedOperationException(ERROR_NOT_IMPLEMENTED); }
 
-    /// <summary>
-    /// Gets or sets a ThemeColor object that represents the background color for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ThemeColor*/int /*IFillable.*/getFillableBackThemeColor() { return ThemeColor.NONE; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableBackThemeColor(/*ThemeColor*/int value) { throw new UnsupportedOperationException(ERROR_NOT_IMPLEMENTED); }
 
-    /// <summary>
-    /// Gets or sets a double value that lightens or darkens the foreground color.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getFillableForeTintAndShade() { return 0.0; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableForeTintAndShade(double value) { throw new UnsupportedOperationException(ERROR_NOT_IMPLEMENTED); }
 
-    /// <summary>
-    /// Gets or sets a double value that lightens or darkens the background color.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getFillableBackTintAndShade() { return 0.0; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableBackTintAndShade(double value) { throw new UnsupportedOperationException(ERROR_NOT_IMPLEMENTED); }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether a fill applied to the parent chart element is visible.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IFillable.*/getFillableVisible() { return getFillCore().getOn(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableVisible(boolean value)
     {
@@ -371,12 +433,16 @@ public class ChartFormat implements IFillable, IStrokable
         getFillCore().setOn(value);
     }
 
-    /// <summary>
-    /// Gets or sets a double value between 0.0 (opaque) and 1.0 (clear) representing the degree of transparency
-    /// of the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getFillableTransparency() { return 1.0 - getFillCore().getOpacity(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setFillableTransparency(double value)
     {
@@ -390,15 +456,16 @@ public class ChartFormat implements IFillable, IStrokable
         getFillCore().setOpacity(1.0 - value);
     }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether the fill rotates with the specified object.
-    /// </summary>
-    /// <dev>
-    /// Couldn't find a way to change this option in MS Word, it is always disabled. And cannot find a way to rotate
-    /// a chart in MS Word, the corresponding button is always disabled too.
-    /// </dev>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IFillable.*/getRotateWithObject() { return getFillCore().getRotateWithShape(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setRotateWithObject(boolean value)
     {
@@ -406,15 +473,17 @@ public class ChartFormat implements IFillable, IStrokable
         getFillCore().setRotateWithShape(value);
     }
 
-    /// <summary>
-    /// Gets fill type.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*FillTypeCore*/int /*IFillable.*/getFillType() { return getFillCore().getFillType(); }
 
-    /// <summary>
-    /// Gets or sets the alignment for tile texture fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*TextureAlignment*/int /*IFillable.*/getTextureAlignment()
     {
@@ -428,6 +497,10 @@ public class ChartFormat implements IFillable, IStrokable
 
         return FillUtil.dmlRectangleToTextureAlignment(blipFillTile.getAlignment());
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setTextureAlignment(/*TextureAlignment*/int value)
     {
@@ -445,29 +518,37 @@ public class ChartFormat implements IFillable, IStrokable
         blipFillTile.setAlignment(FillUtil.textureToDmlRectangleAlignment(value));
     }
 
-    /// <summary>
-    /// Gets or sets the angle of the gradient fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IFillable.*/getGradientAngle() { return getFillCore().getAngle(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IFillable.*/setGradientAngle(double value) { getFillCore().setAngle(value); }
 
-    /// <summary>
-    /// Gets the gradient variant for the fill as an integer value from 1 to 4 for most gradient fills.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*GradientVariant*/int /*IFillable.*/getGradientVariant() { return getFillCore().getGradientVariant(); }
 
-    /// <summary>
-    /// Gets the gradient style for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*GradientStyle*/int /*IFillable.*/getGradientStyle() { return getFillCore().getGradientStyle(); }
 
-    /// <summary>
-    /// Gets the gradient stops collection for the fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public GradientStopCollection /*IFillable.*/getGradientStops()
     {
@@ -483,24 +564,30 @@ public class ChartFormat implements IFillable, IStrokable
         return gradientFill.getGradientStopCollection();
     }
 
-    /// <summary>
-    /// Gets a <see cref="IThemeProvider"/> object.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public IThemeProvider /*IFillable.*/getFillableThemeProvider() { return (mParent.getThemeProvider() != null) ? mParent.getThemeProvider() : Theme.getBuiltInTheme(); }
     //<<<<<<<< #endregion 
 
     //>>>>>>>> #region  IStrokable implementation
 
-    /// <summary>
-    /// Gets or sets the foreground color for the stroke.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DrColor /*IStrokable.*/getStrokeForeColor()
     {
         // Transparency/Opacity properties are stored as color alpha: return color with 0xff alpha here.
         return getStrokeCore().getColorInternal().toColorFixAlpha();
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeForeColor(DrColor value)
     {
@@ -514,17 +601,23 @@ public class ChartFormat implements IFillable, IStrokable
         getStrokeCore().setColorInternal(value);
     }
 
-    /// <summary>
-    /// Gets a base foreground color for the stroke without modifiers.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DrColor /*IStrokable.*/getStrokeBaseForeColor() { return getStrokeCore().getColorInternalUnmodified().toColorFixAlpha(); }
 
-    /// <summary>
-    /// Gets or sets the background color for the stroke.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DrColor /*IStrokable.*/getStrokeBackColor() { return getStrokeCore().getColor2Internal().toColorFixAlpha(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeBackColor(DrColor value)
     {
@@ -532,43 +625,68 @@ public class ChartFormat implements IFillable, IStrokable
         getStrokeCore().setColor2Internal(value);
     }
 
-    /// <summary>
-    /// Gets or sets a ThemeColor object that represents the foreground color for the stroke.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ThemeColor*/int /*IStrokable.*/getStrokeForeThemeColor() { return ThemeColor.NONE; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeForeThemeColor(/*ThemeColor*/int value) { throw new UnsupportedOperationException(ERROR_NOT_IMPLEMENTED); }
 
-    /// <summary>
-    /// Gets or sets a ThemeColor object that represents the background color for the stroke.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ThemeColor*/int /*IStrokable.*/getStrokeBackThemeColor() { return ThemeColor.NONE; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeBackThemeColor(/*ThemeColor*/int value) { throw new UnsupportedOperationException(ERROR_NOT_IMPLEMENTED); }
 
-    /// <summary>
-    /// Gets or sets a double value that lightens or darkens the foreground color.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IStrokable.*/getStrokeForeTintAndShade() { return 0.0; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeForeTintAndShade(double value) { throw new UnsupportedOperationException(ERROR_NOT_IMPLEMENTED); }
 
-    /// <summary>
-    /// Gets or sets a double value that lightens or darkens the background color.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IStrokable.*/getStrokeBackTintAndShade() { return 0.0; }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeBackTintAndShade(double value) { throw new UnsupportedOperationException(ERROR_NOT_IMPLEMENTED); }
 
-    /// <summary>
-    /// Gets or sets a flag indicating whether the stroke is visible.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public boolean /*IStrokable.*/getStrokeVisible() { return getStrokeCore().getOn(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeVisible(boolean value)
     {
@@ -579,12 +697,16 @@ public class ChartFormat implements IFillable, IStrokable
             getStrokeCore().setFill(new DmlSolidFill());
     }
 
-    /// <summary>
-    /// Gets or sets a value between 0.0 (opaque) and 1.0 (clear) representing the degree of transparency
-    /// of the stroke.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IStrokable.*/getStrokeTransparency() { return 1.0 - getStrokeCore().getOpacity(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeTransparency(double value)
     {
@@ -598,9 +720,10 @@ public class ChartFormat implements IFillable, IStrokable
         getStrokeCore().setOpacity(1.0 - value);
     }
 
-    /// <summary>
-    /// Defines the brush thickness that strokes the path of a chart element in points.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public double /*IStrokable.*/getWeight()
     {
@@ -614,6 +737,10 @@ public class ChartFormat implements IFillable, IStrokable
 
         return getStrokeCore().getWeight();
     }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setWeight(double value)
     {
@@ -621,14 +748,16 @@ public class ChartFormat implements IFillable, IStrokable
         getStrokeCore().setWeight(value);
     }
 
-    /// <summary>
-    /// Specifies the dot and dash pattern for a stroke.
-    /// </summary>
-    /// <remarks>
-    /// <p>The default value is <see cref="DashStyle.Solid"/>.</p>
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*DashStyle*/int /*IStrokable.*/getDashStyle() { return getStrokeCore().getDashStyle(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setDashStyle(/*DashStyle*/int value)
     {
@@ -636,14 +765,16 @@ public class ChartFormat implements IFillable, IStrokable
         getStrokeCore().setDashStyle(value);
     }
 
-    /// <summary>
-    /// Defines the join style of a polyline.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="JoinStyle.Round"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*JoinStyle*/int /*IStrokable.*/getJoinStyle() { return getStrokeCore().getJoinStyle(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setJoinStyle(/*JoinStyle*/int value)
     {
@@ -651,14 +782,16 @@ public class ChartFormat implements IFillable, IStrokable
         getStrokeCore().setJoinStyle(value);
     }
 
-    /// <summary>
-    /// Defines the cap style for the end of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="EndCap.Flat"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*EndCap*/int /*IStrokable.*/getEndCap() { return getStrokeCore().getEndCap(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setEndCap(/*EndCap*/int value)
     {
@@ -666,14 +799,16 @@ public class ChartFormat implements IFillable, IStrokable
         getStrokeCore().setEndCap(value);
     }
 
-    /// <summary>
-    /// Defines the line style of the stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="ShapeLineStyle.Single"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ShapeLineStyle*/int /*IStrokable.*/getLineStyle() { return getStrokeCore().getLineStyle(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setLineStyle(/*ShapeLineStyle*/int value)
     {
@@ -681,14 +816,16 @@ public class ChartFormat implements IFillable, IStrokable
         getStrokeCore().setLineStyle(value);
     }
 
-    /// <summary>
-    /// Defines the arrowhead for the start of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="ArrowType.None"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ArrowType*/int /*IStrokable.*/getStartArrowType() { return getStrokeCore().getStartArrowType(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStartArrowType(/*ArrowType*/int value)
     {
@@ -696,14 +833,16 @@ public class ChartFormat implements IFillable, IStrokable
         getStrokeCore().setStartArrowType(value);
     }
 
-    /// <summary>
-    /// Defines the arrowhead for the end of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="ArrowType.None"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ArrowType*/int /*IStrokable.*/getEndArrowType() { return getStrokeCore().getEndArrowType(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setEndArrowType(/*ArrowType*/int value)
     {
@@ -711,14 +850,16 @@ public class ChartFormat implements IFillable, IStrokable
         getStrokeCore().setEndArrowType(value);
     }
 
-    /// <summary>
-    /// Defines the arrowhead width for the start of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="ArrowWidth.Medium"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ArrowWidth*/int /*IStrokable.*/getStartArrowWidth() { return getStrokeCore().getStartArrowWidth(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStartArrowWidth(/*ArrowWidth*/int value)
     {
@@ -726,14 +867,16 @@ public class ChartFormat implements IFillable, IStrokable
         getStrokeCore().setStartArrowWidth(value);
     }
 
-    /// <summary>
-    /// Defines the arrowhead length for the start of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="ArrowLength.Medium"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ArrowLength*/int /*IStrokable.*/getStartArrowLength() { return getStrokeCore().getStartArrowLength(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStartArrowLength(/*ArrowLength*/int value)
     {
@@ -741,14 +884,16 @@ public class ChartFormat implements IFillable, IStrokable
         getStrokeCore().setStartArrowLength(value);
     }
 
-    /// <summary>
-    /// Defines the arrowhead width for the end of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="ArrowWidth.Medium"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ArrowWidth*/int /*IStrokable.*/getEndArrowWidth() { return getStrokeCore().getEndArrowWidth(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setEndArrowWidth(/*ArrowWidth*/int value)
     {
@@ -756,14 +901,16 @@ public class ChartFormat implements IFillable, IStrokable
         getStrokeCore().setEndArrowWidth(value);
     }
 
-    /// <summary>
-    /// Defines the arrowhead length for the end of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="ArrowLength.Medium"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*ArrowLength*/int /*IStrokable.*/getEndArrowLength() { return getStrokeCore().getEndArrowLength(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setEndArrowLength(/*ArrowLength*/int value)
     {
@@ -771,14 +918,16 @@ public class ChartFormat implements IFillable, IStrokable
         getStrokeCore().setEndArrowLength(value);
     }
 
-    /// <summary>
-    /// Defines the type of fill used for the background of a stroke.
-    /// </summary>
-    /// <remarks>
-    /// The default value is <see cref="LineFillType.Solid"/>.
-    /// </remarks>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public /*LineFillType*/int /*IStrokable.*/getLineFillType() { return getStrokeCore().getLineFillType(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setLineFillType(/*LineFillType*/int value)
     {
@@ -786,31 +935,40 @@ public class ChartFormat implements IFillable, IStrokable
         getStrokeCore().setLineFillType(value);
     }
 
-    /// <summary>
-    /// Gets the image for a stroke image or pattern fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public byte[] /*IStrokable.*/getStrokeImageBytes() throws Exception { return getStrokeCore().getImageBytes(); }
 
-    /// <summary>
-    /// Gets a <see cref="IThemeProvider"/> object.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public IThemeProvider /*IStrokable.*/getStrokeThemeProvider() { return mParent.getThemeProvider(); }
 
-    /// <summary>
-    /// Gets or sets a <see cref="DmlFill"/> object of the stroke fill.
-    /// </summary>
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public DmlFill /*IStrokable.*/getStrokeFill() { return getStrokeCore().getFill(); }
+    /**
+     *
+     * @deprecated Reserved for internal use.
+     */
     @ReservedForInternalUse @Deprecated
     public void /*IStrokable.*/setStrokeFill(DmlFill value) { getStrokeCore().setFill(value); }
 
     //<<<<<<<< #endregion 
 
-    /// <summary>
-    /// Gets fill formatting for the parent chart element.
-    /// </summary>
+    /**
+     * Gets fill formatting for the parent chart element.
+     *
+     * @return Fill formatting for the parent chart element.
+     */
     public Fill getFill()
     {
         if (mFill == null)
@@ -819,9 +977,11 @@ public class ChartFormat implements IFillable, IStrokable
         return mFill;
     }
 
-    /// <summary>
-    /// Gets line formatting for the parent chart element.
-    /// </summary>
+    /**
+     * Gets line formatting for the parent chart element.
+     *
+     * @return Line formatting for the parent chart element.
+     */
     public Stroke getStroke()
     {
         if (mLine == null)
@@ -830,18 +990,40 @@ public class ChartFormat implements IFillable, IStrokable
         return mLine;
     }
 
-    /// <summary>
-    /// Gets or sets the shape type of the parent chart element.
-    /// </summary>
-    /// <remarks>
-    /// Currently, the property can only be used for data labels.
-    /// </remarks>
+    /**
+     * Gets the shape type of the parent chart element.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Currently, the property can only be used for data labels.
+     * </p>
+     *
+     * @return The shape type of the parent chart element. The returned value is one of {@link com.aspose.words.ChartShapeType} constants.
+     */
     public /*ChartShapeType*/int getShapeType() { return mParent.getShapeType(); }
+    /**
+     * Sets the shape type of the parent chart element.
+     * <p>
+     * <strong>
+     * Remarks:
+     * </strong>
+     * </p>
+     * <p>
+     * Currently, the property can only be used for data labels.
+     * </p>
+     *
+     * @param value The shape type of the parent chart element. The value must be one of {@link com.aspose.words.ChartShapeType} constants.
+     */
     public void setShapeType(/*ChartShapeType*/int value) { mParent.setShapeType(value); }
 
-    /// <summary>
-    /// Gets a flag indicating whether any format is defined.
-    /// </summary>
+    /**
+     * Gets a flag indicating whether any format is defined.
+     *
+     * @return A flag indicating whether any format is defined.
+     */
     public boolean isDefined() { return mParent.isFormatDefined(); }
 
     /// <summary>
